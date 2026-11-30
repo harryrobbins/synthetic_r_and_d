@@ -105,8 +105,10 @@ after the first build, a few GB of RAM) and scan each project field.
 
 Output: `concepts.jsonl`, one line per project: `[{page_id, title, surface, field, span, score, how}]`.
 
-**Linking accuracy check.** Hand-label 200 mentions sampled across sectors (100 unambiguous, 100 ambiguous) as
-right, wrong or not-a-concept. This is the only manual step, about an hour.
+**Linking accuracy check.** Label 200 mentions sampled across sectors (100 unambiguous, 100 ambiguous) as
+right, wrong or not-a-concept. The labeller is a separate agent, not the one that built the pipeline, and it
+labels blind: it sees the mention, its context and the candidate articles, and picks the right one without being
+shown the pipeline's choice. A person spot-checks about 20 of those labels to confirm the labeller is reliable.
 
 ### Phase 4: concept fingerprint and evaluation
 

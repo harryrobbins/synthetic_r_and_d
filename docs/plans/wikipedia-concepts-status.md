@@ -44,8 +44,9 @@ The scripts are on disk, so nothing needs redesigning.
 
 ## Waiting on Harry
 
-- Label the 200 mentions in `label_sample.csv` once it exists (about an hour). Until then the page-length prior
-  weight is untuned and linking accuracy is unmeasured.
+- Nothing on labelling: the 200-mention sample will be labelled by a separate agent that sees each mention, its
+  context and the candidate articles but not the pipeline's choice. Harry may spot-check about 20 of its labels.
+  Until that is done the page-length prior weight is untuned and linking accuracy is unmeasured.
 - The five decisions at the end of the visualisation plan.
 
 ## Other things noticed
