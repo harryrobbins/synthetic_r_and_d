@@ -26,23 +26,45 @@
   and for 25 the right article was not among the candidates.
 - Measured: 7,260,699 articles, 17.3M aliases, 89.3% short-description coverage, 756,735 tokens embedded.
 
-## Round 2, under way
+## Round 2: stopped part-way, moved to ms (2026-11-30 16:40)
 
-Link quality now matters because the next use is showing concepts to people. The subagent is fixing junk links
-(fragments, everyday adjectives, invented names), missing senses (adding candidates from disambiguation pages),
-plain titles losing to odd qualified pages, and UK/US spelling variants. The first sample is now a tuning set.
-It will draw a fresh 200 (`label_sample_2.csv`) for the final accuracy figure, to be blind-labelled by a new
-agent that has not seen the pipeline's choices.
+The work moved from the laptop to ms so it can continue with the laptop closed. Round 2 is committed as work in
+progress. `fingerprint/wikiconcepts/ROUND2_NOTES.md` is the detailed handover: what changed per file, which
+error patterns are fixed, and the exact next steps. Read it first.
 
-## If the subagent's session is lost
+Dev-set numbers so far (the first 200 labelled mentions, now a tuning set): precision of kept links went from
+0.64 to 0.75, junk links kept fell from 38 to 15, and retrieval is unchanged from round 1.
 
-Round 1 is in git. Round 2 changes are in the working tree under `fingerprint/wikiconcepts/`; diff them against
-the last commit, and rerun `link.py` then `run.py` (reruns make no API calls for cached texts).
+**To continue on ms** (clone at `~/containers/r_and_d`):
+
+1. Check the data is in place (see "Data on ms" below).
+2. Follow "Next steps" in `ROUND2_NOTES.md`: rerun `link.py`, `eval_labels.py`, draw `label_sample_2.csv`,
+   rerun `run.py`, then the reproducibility check.
+3. Blind-label `label_sample_2.csv` with a fresh agent that has not seen the pipeline's choices (the method is in
+   the linking plan, Phase 3; the blinding script used for the first sample was inline, so rebuild it from
+   `labels/blind_sample.jsonl` as the format to copy). That gives the final accuracy figure.
+4. Commit and push as work lands.
+5. The visualisation plan is not started and still awaits Harry's go-ahead and decisions.
+
+## Data on ms
+
+Nothing heavy is in git. On ms the same paths are used as on the laptop:
+
+| Path | What | How it got there |
+|---|---|---|
+| `~/data/enwiki-20261101/*.sql.gz` | Dumps: page, redirect, page_props, linktarget, pagelinks | Downloading on ms in tmux session `wikidumps` (`get.sh` there); `sha1check.log` appears when finished and verified |
+| `~/data/wikipedia/20261101/aliases.sqlite` | Built alias database, 2.1 GB | Copied from the laptop |
+| `fingerprint/wikiconcepts/cache/embeddings.sqlite` | Embedding cache, 146 MB | Copied from the laptop, so reruns make no API calls |
+| `~/data/enwiki-20261101/enwiki.duckdb` | Link tables used for disambiguation-page candidates and, later, the graph | Copied from the laptop if the copy finished; otherwise rebuild on ms with `uv run tools/wikiwalk.py load-dumps --dumps ~/data/enwiki-20261101` in `~/containers/company-names` once the dumps are down (about 30 minutes) |
+| `.env` | Proxy key and base URL | Copied from the laptop; not in git |
+
+Check each of these exists and is complete before relying on it; the copies were started as the laptop was about
+to close.
 
 ## Waiting on Harry
 
 - Spot-check 20 labels in `fingerprint/wikiconcepts/labels/spot_check.csv` (optional, about five minutes).
-- The five decisions at the end of the visualisation plan.
+- The five decisions at the end of the visualisation plan, and a go-ahead to build the explorer.
 
 ## Other things noticed
 

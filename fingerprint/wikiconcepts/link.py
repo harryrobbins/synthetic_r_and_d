@@ -31,6 +31,10 @@ matches never overlap. Candidate filters at match time:
   - codes: a surface glued to an identifier ("LDS-398") is dropped.
   - common phrases: a multi-token surface made only of common words is kept only if it matches an article
     title, not just a redirect ("real-time" -> Real time (media) is dropped; "machine learning" stays).
+  - one capitalised word inside a longer capitalised name that Wikipedia does not know ("Project Stratus").
+  - a slash-glued piece of a unit or ratio ("mm2" in "N/mm2").
+  - candidates whose title qualifier names a non-concept type: journals, data pages, works, games, companies
+    ("Datasheet (Warhammer 40,000)", "Acetic acid (data page)").
   - a mention whose single remaining candidate is reachable only by stripping a "(qualifier)" is dropped
     ("tooling" -> Tooling (bookbinding)).
   - person/work/place targets: candidates whose short description marks them as a person, a creative work, a
@@ -38,10 +42,17 @@ matches never overlap. Candidate filters at match time:
     and places are fictional, so these links are almost always spurious.
   - at most MAX_CANDS candidates per mention, the longest articles kept.
 
-Disambiguation (Phase 3), only for mentions with two or more candidates: the paragraph is embedded once and each
-candidate as "title: short description"; score = cosine + LAMBDA * ln(page_len). The top candidate is kept if it
-beats the runner-up by MARGIN, else the mention is unresolved. LAMBDA and MARGIN are untuned defaults; run.py
-re-chooses under other values from the stored cosines without any API call. The optional LLM step is not built.
+Disambiguation (Phase 3): the paragraph is embedded once and each candidate as "title: short description";
+score = cosine + LAMBDA * ln(page_len) + BETA * primary, where primary means the surface (or its US spelling) is
+the article's title or a redirect to it. The top candidate is kept if it beats the runner-up by MARGIN, else the
+mention is unresolved. If no candidate is primary and the best cosine is below TAU, or a single candidate's cosine
+is below TAU_SINGLE, the mention is "nil" (no candidate is meant). Then a corpus pass drops concepts linked in
+claims of SECTOR_SPREAD or more sectors as generic vocabulary. Parameters were tuned on the 200-mention dev set
+(eval_labels.py). run.py and eval_labels.py re-choose from the stored cosines without API calls. The optional LLM
+step is not built.
+
+Candidates come from titles, titles with a "(qualifier)" removed, redirects, US-spelling variants of the text, and
+(source 4) the outgoing links of the surface's disambiguation page (build_aliases.py).
 """
 import argparse
 import csv
@@ -67,9 +78,15 @@ FIELDS = ["field_science_technology", "knowledge_at_start", "advance_sought", "u
           "work_to_overcome_uncertainties"]
 MODEL = "openai/text-embedding-3-small"
 MAX_N = 8
-MAX_CANDS = 10
-LAMBDA = 0.01
-MARGIN = 0.01
+MAX_CANDS = 25
+# Choice parameters, tuned on the 200-mention dev set (labels/; see eval_labels.py --grid). The grid is flat near
+# the optimum (differences of 1-2 mentions), so these are the middle of the good region, not a sharp optimum.
+LAMBDA = 0.01       # weight of ln(page_len), a crude popularity prior
+MARGIN = 0.02       # top candidate must beat the runner-up by this much, else "unresolved"
+BETA = 0.1          # bonus for a primary-topic candidate (exact title or redirect match)
+TAU = 0.3           # no primary candidate and best cosine below TAU -> "nil" (none of the candidates is meant)
+TAU_SINGLE = 0.12   # a single candidate whose cosine with the paragraph is below this -> "nil"
+SECTOR_SPREAD = 5   # a concept linked in claims of this many sectors or more is generic vocabulary -> dropped
 MAX_CHARS = 6000
 TOKEN_BUDGET = 5_000_000  # stop before sending more than this (estimated) to the embeddings endpoint in one run
 TOKEN = re.compile(r"\w+")
@@ -106,7 +123,35 @@ NONCONCEPT = re.compile(
     # places and clubs
     r"village|hamlet|civil parish|suburb of|municipality|commune in|county in|neighbo(u)?rhood|"
     r"census-designated|unincorporated community|(city|town) in|electoral ward|"
-    r"football club|cricket club|rugby (union|league) (club|team))\b", re.I)
+    r"football club|cricket club|rugby (union|league) (club|team)|postcode (area|district)|postal district|"
+    r"(card|board|video|tabletop|role-playing) game)\b", re.I)
+# a "(qualifier)" naming a type that is never a technical concept: journals, data pages, works, games, companies
+TYPE_QUALIFIER = re.compile(
+    r"\((\S+ ){0,3}(journal|magazine|newspaper|periodical|data page|book|novel|novella|poem|play|film|album|EP|"
+    r"song|single|band|musician|rapper|card game|board game|video game|game|TV series|series|comics?|character|"
+    r"Warhammer 40,000|company|brand|horse|ship|missile|missile family|opera|musical|software company)\)$", re.I)
+# UK -> US spelling variants, looked up alongside the text's own spelling ("electrolyser" -> "electrolyzer")
+VARIANTS = [("isations", "izations"), ("isation", "ization"), ("ising", "izing"), ("ised", "ized"), ("isers", "izers"),
+            ("iser", "izer"), ("ises", "izes"), ("ise", "ize"), ("ysers", "yzers"), ("yser", "yzer"), ("ysing", "yzing"),
+            ("ysed", "yzed"), ("yses", "yzes"), ("yse", "yze"), ("ours", "ors"), ("our", "or"), ("tres", "ters"),
+            ("tre", "ter"), ("ogues", "ogs"), ("ogue", "og"), ("elling", "eling"), ("elled", "eled"), ("ellers", "elers"),
+            ("eller", "eler")]
+
+
+def us_variant(norm):
+    out, changed = [], False
+    for t in norm.split(" "):
+        u = t
+        if len(t) >= 5 and not t.isdigit():
+            for a, b in VARIANTS:
+                if t.endswith(a) and len(t) - len(a) >= 3:
+                    u = t[:-len(a)] + b
+                    break
+            for a, b in (("aemo", "emo"), ("oestr", "estr"), ("aesth", "esth"), ("sulph", "sulf")):
+                u = u.replace(a, b)
+        changed |= u != t
+        out.append(u)
+    return " ".join(out) if changed else None
 
 
 # ------------------------------------------------------------------ text loading
@@ -226,14 +271,23 @@ def scan(doc, lex, stats):
                 if n > 1 and not all(joins[i:i + n - 1]):
                     continue
                 norm = " ".join(t[2].lower() for t in toks[i:i + n])
-                rows = lex.alias.get(norm)
-                if not rows:
+                rows = list(lex.alias.get(norm) or [])
+                var = us_variant(norm)
+                vrows = [r for r in (lex.alias.get(var) or []) if r not in rows] if var else []
+                if not rows and not vrows:
                     continue
+                if vrows:
+                    stats["variant_spelling_lookups_hit"] += 1
+                    rows += vrows
                 s, e = toks[i][0], toks[i + n - 1][1]
                 text_toks = [t[2] for t in toks[i:i + n]]
                 low = norm.split(" ")
                 if CODE_NEXT.match(text[e:e + 4]) and (text[e:e + 1] in "-_/" or text_toks[-1].isupper()):
                     stats["drop_code_like"] += 1  # "LDS-398", "HPC-DR-01": an identifier, not a concept
+                    continue
+                if (s >= 2 and text[s - 1] == "/" and text[s - 2].isalnum()) or (
+                        text[e:e + 1] == "/" and text[e + 1:e + 2].isalnum()):
+                    stats["drop_slash_compound"] += 1  # a piece of a unit or ratio: "N/mm2", "kNm/deg"
                     continue
                 if n == 1 and norm in CALENDAR:
                     stats["drop_calendar_abbreviation"] += 1
@@ -253,6 +307,12 @@ def scan(doc, lex, stats):
                     if not proper:
                         stats["drop_common_word"] += 1
                         continue
+                if n == 1 and text_toks[0][:1].isupper() and text_toks[0][1:].islower() and \
+                        not sentence_initial(text, s) and not titlecase_line(text, s) and (
+                        (i > 0 and joins[i - 1] and toks[i - 1][2][:1].isupper() and not sentence_initial(text, toks[i - 1][0]))
+                        or (i + 1 < len(toks) and joins[i] and toks[i + 1][2][:1].isupper())):
+                    stats["drop_part_of_name"] += 1  # one word of a longer capitalised name: "Project Stratus"
+                    continue
                 okrows = [(pid, src) for orig, pid, src in rows if case_ok(text_toks, orig.split(" "))]
                 if not okrows:
                     stats["drop_case"] += 1
@@ -260,19 +320,26 @@ def scan(doc, lex, stats):
                 if n > 1 and all(t in lex.common for t in low) and not any(src == 1 for _, src in okrows):
                     stats["drop_common_phrase_redirect_only"] += 1  # "real-time" -> Real time (media)
                     continue
-                ok = sorted({pid for pid, _ in okrows})
+                src_of = {}
+                for pid, src in okrows:
+                    src_of[pid] = min(src_of.get(pid, 9), src)
+                ok = sorted(src_of)
                 kept = [p for p in ok if not (lex.art[p][1] and NONCONCEPT.search(lex.art[p][1]))]
                 stats["drop_nonconcept_candidates"] += len(ok) - len(kept)
+                k2 = [p for p in kept if not TYPE_QUALIFIER.search(lex.art[p][0])]
+                stats["drop_type_qualifier_candidates"] += len(kept) - len(k2)  # Datasheet (Warhammer 40,000)
+                kept = k2
                 if not kept:
                     stats["drop_nonconcept_mention"] += 1
                     continue
-                if len(kept) == 1 and all(src == 2 for pid, src in okrows if pid == kept[0]):
+                if len(kept) == 1 and src_of[kept[0]] in (2, 4):
                     stats["drop_single_qualifier_only"] += 1  # "tooling" -> Tooling (bookbinding)
                     continue
                 if len(kept) > MAX_CANDS:
                     stats["truncated_candidate_lists"] += 1
-                    kept = sorted(kept, key=lambda p: (-lex.art[p][2], p))[:MAX_CANDS]
-                hit = (n, {"field": field, "para": k, "span": [s, e], "surface": text[s:e], "cand_ids": kept})
+                    kept = sorted(kept, key=lambda p: (src_of[p] not in (1, 3), -lex.art[p][2], p))[:MAX_CANDS]
+                hit = (n, {"field": field, "para": k, "span": [s, e], "surface": text[s:e], "cand_ids": kept,
+                           "primary": [int(src_of[p] in (1, 3)) for p in kept]})
                 break
             if hit:
                 out.append(hit[1])
@@ -346,11 +413,18 @@ class EmbedCache:
 
 
 # ------------------------------------------------------------------ choice (shared with run.py)
-def choose(cands, lam=LAMBDA, margin=MARGIN):
-    """cands: [[page_id, title, page_len, cos]]. Returns (page_id or None, score, how)."""
+def choose(cands, lam=LAMBDA, margin=MARGIN, beta=BETA, tau=TAU, tau1=TAU_SINGLE):
+    """cands: [[page_id, title, page_len, cos, primary]]; primary = 1 if the surface (or its US spelling) is the
+    article's own title or a redirect to it. score = cos + lam * ln(page_len) + beta * primary.
+    Returns (page_id or None, score, how) with how in unambiguous / embedding / unresolved / nil."""
     if len(cands) == 1:
+        if cands[0][3] is not None and cands[0][3] < tau1:
+            return None, cands[0][3], "nil"
         return cands[0][0], 1.0, "unambiguous"
-    sc = sorted(((c[3] + lam * math.log(max(c[2], 1)), c[0]) for c in cands), key=lambda x: (-x[0], x[1]))
+    sc = sorted(((c[3] + lam * math.log(max(c[2], 1)) + beta * c[4], c[0], c[3]) for c in cands),
+                key=lambda x: (-x[0], x[1]))
+    if not any(c[4] for c in cands) and sc[0][2] < tau:
+        return None, round(sc[0][0], 6), "nil"
     if sc[0][0] - sc[1][0] >= margin:
         return sc[0][1], round(sc[0][0], 6), "embedding"
     return None, round(sc[0][0], 6), "unresolved"
@@ -369,10 +443,9 @@ def link(docs, lex, cache, stats):
     found = [scan(d, lex, stats) for d in docs]
     texts = []
     for d, ms in zip(docs, found):
-        for m in ms:
-            if len(m["cand_ids"]) > 1:
-                texts.append(context_of(d["paras"], m["para"]))
-                texts.extend(cand_text(lex.art[p]) for p in m["cand_ids"])
+        for m in ms:  # every mention: single candidates are checked against TAU_SINGLE
+            texts.append(context_of(d["paras"], m["para"]))
+            texts.extend(cand_text(lex.art[p]) for p in m["cand_ids"])
     vecs = cache.get(texts) if texts else None
     vi = 0
     out = []
@@ -380,14 +453,12 @@ def link(docs, lex, cache, stats):
         recs = []
         for m in ms:
             ids = m["cand_ids"]
-            if len(ids) == 1:
-                cands = [[ids[0], lex.art[ids[0]][0], lex.art[ids[0]][2], None]]
-            else:
-                ctx = vecs[vi]
-                cv = vecs[vi + 1:vi + 1 + len(ids)]
-                vi += 1 + len(ids)
-                cos = cv @ ctx / (np.linalg.norm(cv, axis=1) * np.linalg.norm(ctx))
-                cands = [[p, lex.art[p][0], lex.art[p][2], round(float(c), 6)] for p, c in zip(ids, cos)]
+            ctx = vecs[vi]
+            cv = vecs[vi + 1:vi + 1 + len(ids)]
+            vi += 1 + len(ids)
+            cos = cv @ ctx / (np.linalg.norm(cv, axis=1) * np.linalg.norm(ctx))
+            cands = [[p, lex.art[p][0], lex.art[p][2], round(float(c), 6), pr]
+                     for p, c, pr in zip(ids, cos, m["primary"])]
             pid, score, how = choose(cands)
             recs.append({"field": m["field"], "para": m["para"], "span": m["span"], "surface": m["surface"],
                          "page_id": pid, "title": lex.art[pid][0] if pid else None, "score": score, "how": how,
@@ -396,17 +467,36 @@ def link(docs, lex, cache, stats):
     return out
 
 
+def mark_generic(outs, sector, stats):
+    """Corpus-level generality: a concept linked in claims of SECTOR_SPREAD or more different sectors is everyday
+    vocabulary of R&D writing ("bespoke", "workflow", "calibration"), not a technical concept of the claim.
+    Its mentions become how = "generic" (page_id kept in `generic`, not used for the fingerprint)."""
+    spread = defaultdict(set)
+    for o in outs:
+        for m in o["mentions"]:
+            if m["page_id"] is not None:
+                spread[m["page_id"]].add(sector[o["claim_id"]])
+    gen = {p for p, s in spread.items() if len(s) >= SECTOR_SPREAD}
+    for o in outs:
+        for m in o["mentions"]:
+            if m["page_id"] in gen:
+                stats["generic_mentions"] += 1
+                m["generic"] = m["page_id"]
+                m["page_id"], m["title"], m["how"] = None, None, "generic"
+    stats["generic_concepts"] = len(gen)
+
+
 # ------------------------------------------------------------------ label sample
-def label_sample(out, docs, recs, lex, path):
+def label_sample(out, docs, recs, lex, path, seed=20261130, exclude_surfaces=frozenset()):
     sector = {r["claim_id"]: r.get("sector") or "(cohort 1)" for r in recs}
     core = [(o, d) for o, d in zip(out, docs) if re.fullmatch(r"[CN]\d+", o["claim_id"])]
     pools = {"unambiguous": defaultdict(list), "ambiguous": defaultdict(list)}
     for o, d in core:
         for m in o["mentions"]:
             kind = "unambiguous" if m["how"] == "unambiguous" else "ambiguous" if m["how"] == "embedding" else None
-            if kind:
+            if kind and m["surface"].lower() not in exclude_surfaces:
                 pools[kind][sector[o["claim_id"]]].append((o, d, m))
-    rng = random.Random(20261130)
+    rng = random.Random(seed)
     rows = []
     for kind, by in pools.items():
         secs = sorted(by)
@@ -423,7 +513,7 @@ def label_sample(out, docs, recs, lex, path):
             s, e = m["span"]
             snip = (text[max(0, s - 140):s] + "[[" + text[s:e] + "]]" + text[e:e + 140]).replace("\n", " ")
             art = lex.art[m["page_id"]]
-            ranked = sorted(m["cands"], key=lambda c: -(c[3] or 0) - LAMBDA * math.log(max(c[2], 1)))
+            ranked = sorted(m["cands"], key=lambda c: -(c[3] or 0) - LAMBDA * math.log(max(c[2], 1)) - BETA * c[4])
             ru = next((c for c in ranked if c[0] != m["page_id"]), None)
             rows.append({"sample": kind, "claim_id": o["claim_id"], "sector": sector[o["claim_id"]],
                          "field": m["field"], "surface": m["surface"], "context": snip,
@@ -447,6 +537,8 @@ def write_jsonl(path, out):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--aliases", default=str(Path.home() / "data/wikipedia/20261101/aliases.sqlite"))
+    ap.add_argument("--draw-sample-2", action="store_true",
+                    help="write label_sample_2.csv (fresh 200, surfaces of the first sample excluded) if absent")
     args = ap.parse_args()
     recs = load_records()
     aif, packs = documents(recs)
@@ -455,6 +547,7 @@ def main():
     for d in aif + packs:
         for _, text in d["paras"]:
             norms.update(n for _, _, n in ngrams(*tokens_of(text)))
+    norms |= {v for v in map(us_variant, sorted(norms)) if v}
     lex.load(norms)
     print(f"{len(norms):,} distinct n-grams looked up, {sum(1 for v in lex.alias.values() if v):,} hit the alias table",
           file=sys.stderr)
@@ -462,10 +555,16 @@ def main():
     stats = {"aif": Counter(), "pack": Counter()}
     out_aif = link(aif, lex, cache, stats["aif"])
     out_pack = link(packs, lex, cache, stats["pack"])
+    sector = {r["claim_id"]: r.get("sector") or "(cohort 1)" for r in recs}
+    mark_generic(out_aif + out_pack, sector, stats["aif"])
     write_jsonl(HERE / "concepts.jsonl", out_aif)
     write_jsonl(HERE / "concepts_longform.jsonl", out_pack)
     # label_sample.csv is frozen once written (it is being hand-labelled); never overwrite it
     n = 0 if (HERE / "label_sample.csv").exists() else label_sample(out_aif, aif, recs, lex, HERE / "label_sample.csv")
+    p2 = HERE / "label_sample_2.csv"
+    if args.draw_sample_2 and not p2.exists():
+        first = {r["surface"].lower() for r in csv.DictReader((HERE / "label_sample.csv").open(encoding="utf-8"))}
+        n += label_sample(out_aif, aif, recs, lex, p2, seed=20261201, exclude_surfaces=frozenset(first))
     batches, texts, tokens = cache.usage()
     summary = {"api_calls_this_run": cache.api_calls, "tokens_this_run": cache.tokens_this_run,
                "cache_batches_total": batches, "cache_texts_embedded_total": texts, "cache_tokens_total": tokens,

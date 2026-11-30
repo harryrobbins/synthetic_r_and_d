@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["wordfreq>=3.1"]
+# dependencies = ["wordfreq>=3.1", "duckdb>=1.1"]
 # ///
 """Phase 1 of the Wikipedia concept-linking prototype: the alias dictionary.
 
@@ -16,11 +16,18 @@ Writes <out-dir>/aliases.sqlite (default ~/data/wikipedia/20261101, outside git)
     alias(norm, orig, page_id, source)                              normalised surface -> article
         norm   : NFKC, lower case, underscores -> spaces, tokens = \\w+ runs joined by one space
         orig   : the same tokens with the original casing (used for the case check at match time)
-        source : 1 = title, 2 = title with trailing "(qualifier)" removed, 3 = redirect
+        source : 1 = title, 2 = title with trailing "(qualifier)" removed, 3 = redirect,
+                 4 = outgoing link of the disambiguation page for that surface (see add_disambig_links)
     common_word(word, rank)                                         wordfreq top-20k English words, 0 = most frequent
 and fingerprint/wikiconcepts/manifest.json (dump date, files, sizes, sha1, row and filter counts).
 
 Stdlib parsing, one process. Takes roughly 20-40 minutes on this laptop.
+
+Source 4 needs the disambiguation pages' outgoing links, which are not in the three dumps above. They are read
+(read-only) from <dump-dir>/enwiki.duckdb, a staging database of the same dump's pagelinks/linktarget tables
+built by another project (tables pagelinks(src, lt), linktarget(lt, title), lt_canon(lt, id) = link target
+resolved to a namespace-0 page id through redirects). The build stops with an error if it is missing. Re-run only
+this step on an existing aliases.sqlite with --disambig-only.
 """
 import argparse
 import gzip
@@ -125,6 +132,68 @@ def sha1_of(path):
     return h.hexdigest()
 
 
+# ------------------------------------------------------------------ disambiguation-page links (source 4)
+def stem_ok(base_norm, link_title):
+    """A disambiguation entry is kept as a candidate only if its title contains a word sharing the first five
+    letters of the base term's head word ("aggregation" -> Protein aggregation, not Platelet). Checked on the link
+    title and on the title of the article the link resolves to."""
+    head = base_norm.split(" ")[-1]
+    pre = head[:5]
+    return any(t.startswith(pre) for t in norm_tokens(link_title))
+
+
+def add_disambig_links(path, duck_path, manifest):
+    import duckdb
+    t0 = time.time()
+    db = sqlite3.connect(path)
+    db.execute("DELETE FROM alias WHERE source = 4")
+    keep = {}
+    for pid, title in db.execute("SELECT page_id, title FROM article WHERE NOT is_disambig"):
+        if not any(rx.search(title) for _, rx in TARGET_FILTERS):
+            keep[pid] = title
+    dis = dict(db.execute("SELECT page_id, title FROM article WHERE is_disambig").fetchall())
+    con = duckdb.connect(str(duck_path), read_only=True)
+    con.execute("SET threads = 4")
+    n_dpage = con.execute("SELECT count(*) FROM page").fetchone()[0]
+    if n_dpage != manifest["counts"]["page_rows_ns0"]:
+        sys.exit(f"{duck_path} has {n_dpage} pages, the dumps have {manifest['counts']['page_rows_ns0']} "
+                 "namespace-0 pages: not the same dump")
+    rows = con.execute("""SELECT pl.src, lt.title, lc.id FROM pagelinks pl
+                          JOIN linktarget lt ON lt.lt = pl.lt JOIN lt_canon lc ON lc.lt = pl.lt
+                          WHERE pl.src IN (SELECT unnest(?::BIGINT[]))""", [sorted(dis)]).fetchall()
+    con.close()
+    c = {"links_from_disambiguation_pages": len(rows), "dropped_target_not_kept": 0, "dropped_stem_mismatch": 0}
+    out = set()
+    for src, ltitle, tid in rows:
+        if tid not in keep:
+            c["dropped_target_not_kept"] += 1
+            continue
+        title = dis[src]
+        m = QUALIFIER.match(title)
+        base = m.group(1) if m else title
+        norm = " ".join(norm_tokens(base))
+        # both the link as written and the article it resolves to must be about the term
+        # ("JSON_Schema" redirects to JSON, which is not a sense of "schema")
+        if len(norm) < 3 or not stem_ok(norm, ltitle.replace("_", " ")) or not stem_ok(norm, keep[tid]):
+            c["dropped_stem_mismatch"] += 1
+            continue
+        out.add((norm, " ".join(norm_tokens(base, lower=False)), tid, 4))
+    # a (surface, article) pair already reachable by title/qualifier/redirect keeps its better source
+    have = set()
+    for norm in sorted({o[0] for o in out}):
+        for pid, in db.execute("SELECT page_id FROM alias WHERE norm = ?", (norm,)):
+            have.add((norm, pid))
+    new = sorted(o for o in out if (o[0], o[2]) not in have)
+    db.executemany("INSERT INTO alias VALUES (?,?,?,?)", new)
+    db.commit()
+    db.close()
+    c["alias_rows_added"] = len(new)
+    c["surfaces_with_added_candidates"] = len({o[0] for o in new})
+    manifest["disambiguation_links"] = {
+        "source": str(duck_path).replace(str(Path.home()), "~") + " (read-only; tables pagelinks, linktarget, lt_canon)",
+        "bytes": duck_path.stat().st_size, "page_count_check": n_dpage, **c, "seconds": round(time.time() - t0)}
+
+
 # ------------------------------------------------------------------ build
 def main():
     ap = argparse.ArgumentParser()
@@ -132,11 +201,24 @@ def main():
                     help="folder holding the dumps; only read, never written")
     ap.add_argument("--out-dir", default=str(Path.home() / "data/wikipedia/20261101"))
     ap.add_argument("--date", default="20261101")
+    ap.add_argument("--duckdb", default=None, help="pagelinks staging DB (default <dump-dir>/enwiki.duckdb)")
+    ap.add_argument("--disambig-only", action="store_true", help="only (re)build the source-4 aliases")
     args = ap.parse_args()
     src = Path(args.dump_dir).expanduser()
     ddir = Path(args.out_dir).expanduser()
     ddir.mkdir(parents=True, exist_ok=True)
     date = args.date
+    duck = Path(args.duckdb).expanduser() if args.duckdb else src / "enwiki.duckdb"
+    if not duck.exists():
+        sys.exit(f"missing {duck}: the read-only pagelinks staging database is required for disambiguation-page "
+                 "candidates (source 4). Pass --duckdb PATH.")
+    if args.disambig_only:
+        mpath = HERE / "manifest.json"
+        manifest = json.loads(mpath.read_text())
+        add_disambig_links(ddir / "aliases.sqlite", duck, manifest)
+        mpath.write_text(json.dumps(manifest, indent=2) + "\n")
+        print(json.dumps(manifest["disambiguation_links"], indent=2))
+        return
     files = {t: src / f"enwiki-{date}-{t}.sql.gz" for t in ("page", "redirect", "page_props")}
     sums = {}
     for line in (src / f"enwiki-{date}-sha1sums.txt").read_text().splitlines():
@@ -334,6 +416,7 @@ def main():
     db.execute("VACUUM")
     db.close()
     os.replace(tmp, out)
+    add_disambig_links(out, duck, manifest)
     manifest["output"] = {"path": str(out).replace(str(Path.home()), "~"), "bytes": out.stat().st_size}
     (HERE / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     print(json.dumps(manifest, indent=2))

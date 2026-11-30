@@ -1,0 +1,96 @@
+# Round 2 (linking quality): hand-over notes
+
+Stopped mid-way on 2026-11-30 at the coordinator's request. Nothing is committed. Round 1 is commit cf66e94.
+
+## State of files on disk
+
+| file | matches the scripts on disk? |
+|---|---|
+| `link.py` | Last edit at 16:31: the part-of-name rule now only applies to Capitalised words (`text_toks[0][1:].islower()`), so mixed-case acronyms such as "GaN" are no longer dropped. Syntax checked. |
+| `concepts.jsonl`, `concepts_longform.jsonl` | **Stale by that one edit only.** Written at 16:30 by the previous `link.py`, so the two dev mentions of "GaN" (m142, m182) are missing. Rerunning `link.py` should make no API calls, because the embedding cache is intact. |
+| `results.md`, `scores.csv` | Consistent with the 16:30 `concepts*.jsonl`, so stale by the same GaN edit. |
+| `manifest.json` | Matches `~/data/wikipedia/20261101/aliases.sqlite` (16:20, built with `--disambig-only` after the last `build_aliases.py` edit). |
+| `label_sample_2.csv` | **Deleted on purpose.** It was drawn before the GaN fix and must be redrawn (see next steps). |
+| `label_sample.csv` | Untouched; frozen (sha1 5681e778...). |
+| `cache/embeddings.sqlite` | Intact, about 1.34M tokens embedded in total. Includes about 6.7k tokens from a one-off dev analysis. |
+
+An attempted full rebuild of `aliases.sqlite` was killed during the page-dump parse. Its partial `aliases.sqlite.tmp` was deleted, and the existing `aliases.sqlite` was not touched.
+
+## Changes per file
+
+- **`build_aliases.py`**
+  - Adds a new alias source 4: the outgoing links of disambiguation pages (`add_disambig_links`).
+  - A link is kept only if both the link title and the article it resolves to share the first 5 letters of the term's head word. This drops "JSON_Schema" → JSON, for example.
+  - Records the details in `manifest.json` under `disambiguation_links`.
+  - `common_word` now has a `rank` column (this was added at the end of round 1).
+  - New flags: `--duckdb PATH` and `--disambig-only` (reruns just the source-4 step, in about 1 minute).
+- **`link.py`**
+  - New filters:
+    - UK→US spelling-variant lookups (`us_variant`).
+    - Slash-glued unit pieces (`drop_slash_compound`: "mm2" in "N/mm2").
+    - A title-qualifier type filter (`TYPE_QUALIFIER`: journal, data page, games, companies and similar).
+    - The non-concept description pattern now also catches postcode areas and games.
+    - One word of a longer capitalised name (`drop_part_of_name`).
+  - Candidates are now ranked so that primary candidates come first, with `MAX_CANDS` 25.
+  - Candidates now carry a `primary` flag (reached by exact title or redirect).
+  - New `choose()`: score = cos + λ·ln(len) + β·primary, plus "nil" decisions:
+    - τ applies when no candidate is primary.
+    - `TAU_SINGLE` is a floor for single candidates, which are now embedded too.
+  - `mark_generic()`: concepts linked in claims of 5 or more sectors become `how="generic"`, with the page id kept in `m["generic"]`. This is a display filter.
+  - `--draw-sample-2` writes `label_sample_2.csv`: seed 20261201, first-sample surfaces excluded, only if the file is absent.
+  - Tuned defaults: λ 0.01, margin 0.02, β 0.1, τ 0.3, `TAU_SINGLE` 0.12, `SECTOR_SPREAD` 5.
+- **`run.py`**
+  - The fingerprint keeps generic concepts. Dropping them cost N053 → N003 its rank (1 → 5).
+  - Display views (the top-30 list and concepts per project) leave generic concepts out.
+  - New dev-set tables (via `eval_labels.py`), a sweep over λ, margin, β and τ, and an updated interpretation.
+- **`eval_labels.py`** (new)
+  - Scores any `concepts.jsonl` against `labels/`, re-choosing from stored cosines with no API calls.
+  - Flags: `--grid`, `--list`, and parameter flags.
+
+## The five error patterns
+
+| # | pattern | status |
+|---|---|---|
+| 1 | junk links | Half done. Fixed: slash units, postcode codes, game/book types, "Project Stratus"-type names, generic vocabulary (by sector spread). Remaining: attributive adjectives ("full-scale", "in-situ", "low-frequency"), heads or modifiers of longer compounds ("power analyser", "inertia base"), "reused", "robustness". |
+| 2 | missing senses | Done for candidate generation (disambiguation links). The choice is only half right: "conductivity" → Thermal conductivity is right, but "aggregation" picks Particle rather than Protein aggregation and "schema" picks Schema.org. |
+| 3 | plain title losing to an odd qualified page | Done: type filter plus β. Two cases remain: "Heuristic" vs "Heuristic (engineering)" (the label wants the qualified page) and "mica" → Micathermic heater. |
+| 4 | spelling variants | Done. "Electrolyser" cannot be fixed because "Electrolyzer" is a redirect to Electrolysis in this dump. |
+| 5 | tuning λ, margin, β, τ | Done on the dev set. The grid is flat near the optimum. |
+
+## Dev-set numbers (200 labelled mentions; measured just before the GaN edit)
+
+| | right | wrong | removed correct | kept junk | removed junk | still wrong | new, unverified | removed wrong | precision of kept links |
+|---|---|---|---|---|---|---|---|---|---|
+| before | 127 | 10 | 0 | 38 | 0 | 25 | 0 | 0 | 0.64 (unamb. 0.68, amb. 0.59) |
+| after | 120 | 7 | 10 | 15 | 23 | 6 | 11 | 8 | 0.75 (unamb. 0.80, amb. 0.71) |
+
+- Leaving out the 14 low-confidence labels gives 0.78.
+- The GaN fix should move 2 rows from "removed correct" back to "right".
+- My own judgement of the 11 unverified new links (not labels): about 3 right (Thermal conductivity, Enteric coating, Container spreader), 2 partly right (Compaction of ceramic powders, Data compaction) and the rest wrong.
+
+Retrieval matches round 1:
+- `whole`: recall@1 0.98, MRR 0.987, AUC 0.9997 (round 1: 0.9996).
+- `unambiguous_only`: 0.98 / 0.987 / 0.9998.
+- Long-form AIF test: 0.90.
+
+## Dependencies outside the repo
+
+- `~/data/enwiki-20261101/enwiki.duckdb`: read-only, about 5 GB, from another project. It supplies the tables `pagelinks(src, lt)`, `linktarget(lt, title)` and `lt_canon(lt, id)`. `build_aliases.py` exits with an error if it is missing, and checks that its page count equals the dumps' namespace-0 page count.
+  - If it is missing, rebuild it from `enwiki-20261101-pagelinks.sql.gz` and `-linktarget.sql.gz` in the same folder, or pass `--duckdb`.
+- `~/data/enwiki-20261101/enwiki-20261101-{page,redirect,page_props}.sql.gz` plus `-sha1sums.txt`: read-only dumps.
+- `~/data/wikipedia/20261101/aliases.sqlite`: built output. Rebuild with `uv run fingerprint/wikiconcepts/build_aliases.py`; the full build takes about 25 minutes.
+- On another machine, copy or rebuild both `~/data` items. The embedding cache is gitignored, so a fresh run costs about 1.3M tokens.
+
+## Next steps
+
+1. `uv run fingerprint/wikiconcepts/link.py`. Expect 0 API calls on this machine's cache.
+2. `uv run fingerprint/wikiconcepts/eval_labels.py`. Check that GaN is back and record the final dev numbers.
+3. `uv run fingerprint/wikiconcepts/link.py --draw-sample-2` writes `label_sample_2.csv`. Check its format only and do not tune afterwards. The previous draw was discarded because of the GaN fix, so say so in the report.
+4. `uv run fingerprint/wikiconcepts/run.py`, then confirm the retrieval numbers above.
+5. Reproducibility check, not yet done for round 2:
+   - Full `build_aliases.py` rebuild. Compare `manifest.json` ignoring `build_seconds` and `disambiguation_links.seconds`.
+   - Clean-cache `link.py` and `run.py`.
+   - Warm rerun: 0 API calls and identical `sha1sum` for `scores.csv`, `concepts*.jsonl`, `results.md`, `label_sample*.csv`.
+6. Optional further quality work:
+   - The attributive-adjective and compound-fragment junk needs a POS/chunk signal; spaCy was considered but not tried.
+   - Wrong granularity among disambiguation candidates (Particle vs Protein aggregation).

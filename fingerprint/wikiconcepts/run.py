@@ -33,11 +33,14 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 DATA = ROOT / "data" / "aif_cohort"
 sys.path.insert(0, str(HERE))
-from link import LAMBDA, MARGIN, choose  # noqa: E402
+import eval_labels as EV  # noqa: E402
+from link import BETA, LAMBDA, MARGIN, TAU, choose  # noqa: E402
 
 HOLT = ["C08", "C09", "C10"]
-LAMBDAS = [0.0, 0.005, 0.01, 0.02, 0.05]
-MARGINS = [0.0, 0.01, 0.03]
+SWEEP = [("λ", [0.0, 0.005, 0.02, 0.05]), ("margin", [0.0, 0.01, 0.03]), ("β", [0.0, 0.05, 0.2]), ("τ", [0.0, 0.25])]
+# link.py marks concepts linked in claims of 5+ sectors as how="generic" (page id kept in m["generic"]). That is a
+# display filter: the fingerprint keeps them, because IDF already down-weights them and dropping them cost a
+# resubmission its only shared concepts (N053 -> N003 fell from rank 1 to 5). display=True leaves them out.
 
 
 # ------------------------------------------------------------------ ground truth (organiser-only data)
@@ -66,30 +69,32 @@ def load_concepts(path):
     return [json.loads(line) for line in path.open(encoding="utf-8")]
 
 
-def chosen(m, lam, margin, unamb_only=False):
+def chosen(m, lam, margin, unamb_only=False, beta=BETA, tau=TAU, display=False):
+    if m.get("generic"):
+        return None if display else m["generic"]
     if len(m["cands"]) == 1:
-        return m["cands"][0][0]
+        return m["cands"][0][0] if unamb_only else choose(m["cands"])[0]
     if unamb_only:
         return None
-    return choose(m["cands"], lam, margin)[0]
+    return choose(m["cands"], lam, margin, beta, tau)[0]
 
 
-def claim_sets(docs, lam=LAMBDA, margin=MARGIN, unamb_only=False):
+def claim_sets(docs, lam=LAMBDA, margin=MARGIN, unamb_only=False, beta=BETA, tau=TAU, display=False):
     out = defaultdict(set)
     for d in docs:
         for m in d["mentions"]:
-            p = chosen(m, lam, margin, unamb_only)
+            p = chosen(m, lam, margin, unamb_only, beta, tau, display)
             if p is not None:
                 out[d["claim_id"]].add(p)
     return out
 
 
-def project_sets(docs, lam=LAMBDA, margin=MARGIN):
+def project_sets(docs, lam=LAMBDA, margin=MARGIN, beta=BETA, tau=TAU, display=False):
     out = defaultdict(dict)
     for d in docs:
         s = set()
         for m in d["mentions"]:
-            p = chosen(m, lam, margin)
+            p = chosen(m, lam, margin, False, beta, tau, display)
             if p is not None:
                 s.add(p)
         out[d["claim_id"]][d["project"]] = s
@@ -304,7 +309,17 @@ def main():
                    ("shortdesc_coverage", "**short-description coverage**")]:
         w(f"| {lab} | {C[k]:,} |" if isinstance(C[k], int) else f"| {lab} | {C[k]:.1%} |")
     w(f"| alias rows by source (1 title, 2 qualifier stripped, 3 redirect) | {C['alias_rows_by_source']} |")
-    w("\nBuild-time filters (counts): " + ", ".join(f"{k} {v:,}" for k, v in F.items()) + ".\n")
+    dl = man.get("disambiguation_links")
+    if dl:
+        w(f"| alias rows added from disambiguation-page links (source 4) | {dl['alias_rows_added']:,} "
+          f"({dl['surfaces_with_added_candidates']:,} surfaces) |")
+    w("\nBuild-time filters (counts): " + ", ".join(f"{k} {v:,}" for k, v in F.items()) + ".")
+    if dl:
+        w(f"Disambiguation links (read-only from `{dl['source']}`): {dl['links_from_disambiguation_pages']:,} links "
+          f"from disambiguation pages, {dl['dropped_target_not_kept']:,} to non-target pages dropped, "
+          f"{dl['dropped_stem_mismatch']:,} dropped because the link or its target title does not share the term's "
+          "stem.")
+    w("")
 
     # ---- linking stats
     nm = Counter()
@@ -313,38 +328,49 @@ def main():
             nm[m["how"]] += 1
     tot = sum(nm.values())
     w("## Phases 2-3: mentions in the 111 claims' AIF text\n")
-    w(f"{tot:,} mentions kept: unambiguous {nm['unambiguous']:,} ({nm['unambiguous'] / tot:.0%}), "
-      f"disambiguated by embedding {nm['embedding']:,} ({nm['embedding'] / tot:.0%}), "
-      f"unresolved (margin < {MARGIN}) {nm['unresolved']:,} ({nm['unresolved'] / tot:.0%}).")
+    w(f"{tot:,} mentions found: " + ", ".join(f"{k} {nm[k]:,} ({nm[k] / tot:.0%})" for k in
+                                              ("unambiguous", "embedding", "unresolved", "nil", "generic")) +
+      ". `unambiguous` = one candidate, kept; `embedding` = chosen among several; `unresolved` = top two within "
+      "the margin; `nil` = no candidate close enough to the paragraph; `generic` = concept linked in claims of 5+ "
+      "sectors (everyday R&D vocabulary), not used.")
     if lstats:
         w(f"Match-time filter counts (AIF / packs): {json.dumps(lstats.get('filter_stats', {}))}.")
         w(f"Embeddings: {lstats.get('cache_texts_embedded_total', 0):,} texts, "
           f"{lstats.get('cache_tokens_total', 0):,} tokens in total (all AIF and pack contexts plus candidate "
           "descriptions, as reported by the API; cached, so reruns cost nothing).\n")
-    lab = HERE / "label_sample.csv"
-    if lab.exists():  # the frozen hand-labelling sample: does the current linker still produce those 200 links?
-        cur = {(d["claim_id"], m["field"], d["project"], m["surface"]): set() for d in aif_core for m in d["mentions"]}
-        for d in aif_core:
+    labdir = HERE / "labels"
+    if (labdir / "labels.jsonl").exists():
+        rows_l = list(csv.DictReader((labdir / "label_sample.frozen.csv").open(encoding="utf-8")))
+        labels, blind = EV.load(labdir / "labels.jsonl"), EV.load(labdir / "blind_sample.jsonl")
+        recs = __import__("link").load_records()
+        sec = {r["claim_id"]: r.get("sector") or "(cohort 1)" for r in recs}
+        where = EV.locate(rows_l, recs)
+        aidx = defaultdict(list)
+        for d in aif:
             for m in d["mentions"]:
-                cur[(d["claim_id"], m["field"], d["project"], m["surface"])].add(m["page_id"])
-        got = Counter()
-        for r in csv.DictReader(lab.open(encoding="utf-8")):
-            hits = [v for (c, f, _, sf), v in cur.items() if c == r["claim_id"] and f == r["field"] and sf == r["surface"]]
-            pid = int(r["chosen_page_id"])
-            got[(r["sample"], "same" if any(pid in v for v in hits) else "changed" if hits else "gone")] += 1
-        w("Frozen label sample (`label_sample.csv`, 200 mentions) against the current `concepts.jsonl`: " +
-          ", ".join(f"{k[0]} {k[1]} {v}" for k, v in sorted(got.items())) +
-          " (same = surface still linked to the sampled article; changed = linked elsewhere or unresolved; "
-          "gone = no longer a mention after later filter changes).\n")
-    df = Counter(p for s in claim_sets(aif_core).values() for p in s)
-    w("### Top 30 concepts by document frequency (claims, of 111)\n")
+                aidx[(d["claim_id"], d["project"], m["field"])].append(m)
+        pick = EV.chooser(LAMBDA, MARGIN, BETA, TAU, __import__("link").SECTOR_SPREAD, aif + packs, sec)
+        res, _ = EV.score(rows_l, labels, blind, where, aidx, pick)
+        ress, _ = EV.score(rows_l, labels, blind, where, aidx, pick, soft=True)
+        w("\n### Linking accuracy on the 200-mention dev set (`labels/`, blind labels of the first sample)\n")
+        w("The parameters and filters were tuned on this set, so these numbers are optimistic; `label_sample_2.csv` "
+          "is the fresh sample for an independent measurement. Outcomes: for a `link` label, right / wrong / removed "
+          "(the mention is no longer linked: a loss); for `not_a_concept`, kept_junk / removed_junk (a win); for "
+          "`none_correct` (no candidate the labeller saw was right), still_wrong / new_unverified (linked to a page "
+          "the labeller never saw: unscored) / removed_wrong. Precision = right / all linked mentions, with "
+          "new_unverified counted as not right. Produced by `eval_labels.py`.\n")
+        w(EV.table("Before (round 1, as labelled)", EV.before(rows_l, labels)) + "\n")
+        w(EV.table("After (current linker)", res) + "\n")
+        w(EV.table("After, the 14 low-confidence labels left out", ress) + "\n")
+    df = Counter(p for s in claim_sets(aif_core, display=True).values() for p in s)
+    w("### Top 30 concepts by document frequency (claims, of 111; display output, generic concepts left out)\n")
     w("| # | concept | claims |\n|---|---|---|")
     for r, (p, n) in enumerate(sorted(df.items(), key=lambda x: (-x[1], title[x[0]]))[:30], 1):
         w(f"| {r} | {title[p]} | {n} |")
-    psets = project_sets(aif_core)
+    psets = project_sets(aif_core, display=True)
     counts = sorted((len(s), c, p) for c in psets for p, s in psets[c].items())
     vals = [n for n, _, _ in counts]
-    w(f"\n### Concepts per project ({len(vals)} projects, distinct resolved concepts)\n")
+    w(f"\n### Concepts per project ({len(vals)} projects, distinct resolved concepts, display output)\n")
     q = np.quantile(vals, [0, 0.1, 0.25, 0.5, 0.75, 0.9, 1])
     w("min / p10 / p25 / median / p75 / p90 / max: " + " / ".join(f"{v:.0f}" for v in q) + "\n")
     w("| concepts | projects |\n|---|---|")
@@ -415,25 +441,29 @@ def main():
       f"share scoring exactly 0: {(uv == 0).mean():.0%}. Lowest true pair: {tmin:.3f}; "
       f"unrelated pairs at or above it: {(uv >= tmin).sum()}.\n")
 
-    # ---- lambda / margin sweep
-    w("## λ and margin sweep (untuned; no labels yet)\n")
-    w("How much the choice of λ (weight on ln(page_len)) and margin moves the linking and retrieval. "
-      "`changed` = ambiguous mentions in the 111 claims whose chosen article differs from the default setting.\n")
-    w("| λ | margin | resolved ambiguous | unresolved | changed vs default | whole R@1 | whole MRR | whole AUC | "
-      "proj_max MRR | proj_max AUC |")
+    # ---- choice-parameter sweep
+    w("## Choice-parameter sweep (λ, margin, β, τ)\n")
+    w(f"Defaults (tuned on the dev set): λ = {LAMBDA}, margin = {MARGIN}, β = {BETA}, τ = {TAU}. Each row changes one "
+      "parameter. `changed` = ambiguous mentions in the 111 claims whose chosen article differs from the default.\n")
+    w("| parameter | value | resolved ambiguous | unresolved or nil | changed vs default | whole R@1 | whole MRR | "
+      "whole AUC | proj_max MRR | proj_max AUC |")
     w("|---|---|---|---|---|---|---|---|---|---|")
     amb = [m for d in aif_core for m in d["mentions"] if len(m["cands"]) > 1]
-    base_choice = [choose(m["cands"], LAMBDA, MARGIN)[0] for m in amb]
-    for lam in LAMBDAS:
-        for mg in MARGINS:
-            if mg != MARGIN and lam != LAMBDA:
-                continue
-            ch = [choose(m["cands"], lam, mg)[0] for m in amb]
-            e1 = evaluate(whole_matrix(claim_sets(aif_core, lam, mg), ids), ids, true_pairs, holt_pairs)
-            e2 = evaluate(projmax_matrix(project_sets(aif_core, lam, mg), ids), ids, true_pairs, holt_pairs)
-            w(f"| {lam} | {mg} | {sum(c is not None for c in ch):,} | {sum(c is None for c in ch):,} | "
-              f"{sum(a != b for a, b in zip(ch, base_choice)):,} | {e1['r1']:.2f} | {e1['mrr']:.3f} | {e1['auc']:.4f} | "
-              f"{e2['mrr']:.3f} | {e2['auc']:.4f} |")
+    base_choice = [choose(m["cands"])[0] for m in amb]
+    settings = [("default", "", dict(lam=LAMBDA, margin=MARGIN, beta=BETA, tau=TAU))]
+    for name, vals in SWEEP:
+        key = {"λ": "lam", "margin": "margin", "β": "beta", "τ": "tau"}[name]
+        for v in vals:
+            settings.append((name, v, {**dict(lam=LAMBDA, margin=MARGIN, beta=BETA, tau=TAU), key: v}))
+    for name, v, prm in settings:
+        ch = [choose(m["cands"], prm["lam"], prm["margin"], prm["beta"], prm["tau"])[0] for m in amb]
+        e1 = evaluate(whole_matrix(claim_sets(aif_core, prm["lam"], prm["margin"], False, prm["beta"], prm["tau"]), ids),
+                      ids, true_pairs, holt_pairs)
+        e2 = evaluate(projmax_matrix(project_sets(aif_core, prm["lam"], prm["margin"], prm["beta"], prm["tau"]), ids),
+                      ids, true_pairs, holt_pairs)
+        w(f"| {name} | {v} | {sum(c is not None for c in ch):,} | {sum(c is None for c in ch):,} | "
+          f"{sum(a != b for a, b in zip(ch, base_choice)):,} | {e1['r1']:.2f} | {e1['mrr']:.3f} | {e1['auc']:.4f} | "
+          f"{e2['mrr']:.3f} | {e2['auc']:.4f} |")
 
     # ---- long form
     w("\n## Long-form packs (cohort 3) and the Haiku rewrites\n")
@@ -516,9 +546,16 @@ def main():
       f"threshold works better than with embeddings. Adding concepts to embeddings keeps AUC at {ecomb['auc']:.4f} and "
       f"{ecomb['below']}/50 below, but costs embeddings their rank-1 on N059 (R@1 {ecomb['r1']:.2f}).")
     w("- **Disambiguation does not matter for retrieval here.** `unambiguous_only` (no API) is as good as `whole`, "
-      "and every λ/margin setting gives the same retrieval numbers. A wrong-but-consistent link (e.g. "
-      "'aggregation' -> Aggregation (linguistics) in both versions of a claim) still matches. The embedding step "
-      "only matters if the concepts are shown to people or compared across differently worded sources.")
+      "and the parameter sweep barely moves retrieval. A wrong-but-consistent link in both versions of a claim still "
+      "matches. Linking quality matters for showing concepts to people, which is what round 2 worked on.")
+    w("- **Round 2 (linking quality, tuned on the dev set).** Changes: candidates from disambiguation-page links "
+      "(source 4), UK->US spelling variants, a primary-topic bonus β for exact-title/redirect candidates, a title-type "
+      "filter (journals, data pages, games, companies), nil decisions (τ for candidate sets without a primary topic, "
+      "a floor for single candidates), fragment filters (slash-glued units, one word of a longer capitalised name), "
+      "and a display filter for generic vocabulary (concepts linked in claims of 5+ sectors). On the dev set the "
+      "precision of kept links rose from 0.64 to the figure in the table above and junk links fell by about "
+      "two-thirds. Retrieval is unchanged from round 1 because the generic filter applies to the display output, "
+      "not the fingerprint.")
     w("- **No house style.** Same-agent AUC is about 0.5 for every concept variant.")
     w("- **Topic collisions are the false positives**, as for the other prototypes: the top unrelated pairs are "
       "same-sector claims the generator gave the same topic (clinical triage SaaS, low-carbon modular foundations, "
@@ -527,10 +564,11 @@ def main():
       "0.80; B2 cross-wording 0.90 vs 0.86) and match hardfacts narrative (0.90). With full packs every method "
       "saturates, because the packs share names, figures and tables. The Haiku rewrites keep almost the same concept "
       "set as their source (Jaccard above 0.9), so they do not stress this fingerprint.")
-    w("- **Linking quality is not yet measured.** Residual leakage is visible in the top-30 list (Bespoke, "
-      "Generalization from 'generalise', Full scale) and in wrong senses (Aggregation (linguistics), Schema "
-      "(psychology), Datasheet (Warhammer 40,000)). Fictional product names sometimes link ('Helios'). Precision "
-      "waits for the hand labels on `label_sample.csv`.\n")
+    w("- **Remaining linking errors** (dev set): attributive adjectives linked to their noun article ('full-scale', "
+      "'in-situ', 'low-frequency', 'coarse-grained'), heads or modifiers of longer compounds that Wikipedia lacks "
+      "('power analyser', 'electrochemical impedance', 'inertia base'), right concept but wrong granularity among new "
+      "disambiguation candidates (Particle vs Protein aggregation), and senses Wikipedia has no article for. The "
+      "precision targets (90% / 80%) are not met. `label_sample_2.csv` is drawn for an untuned measurement.\n")
     (HERE / "results.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(x for x in L if x.startswith("| `") or x.startswith("| AIF") or x.startswith("| full")))
     print("wrote", HERE / "results.md", "and", HERE / "scores.csv")
