@@ -50,8 +50,10 @@ Dev-set numbers so far (the first 200 labelled mentions, now a tuning set): prec
 
 Next steps 1–4 and the blind labelling of sample 2 are done; see "Progress on ms" in `ROUND2_NOTES.md`. **Final
 untuned linking precision: 0.70** (unambiguous 0.72, ambiguous 0.69; targets 0.90 / 0.80), with 16.5% of kept
-links not a concept. Retrieval is unchanged (recall@1 0.98). The reproducibility check is still to do, and `results.md`
-lacks the comparison rows because `fingerprint/embeddings` and `fingerprint/hardfacts` are still only on the laptop.
+links not a concept. Retrieval is unchanged (recall@1 0.98). Reproducibility check done: the alias rebuild is identical; with the embedding
+cache, reruns are exact with 0 API calls; from a clean cache `scores.csv` is identical, but 3 of 9,801 mention decisions
+flip because the embedding API is not bit-deterministic. `results.md` has its comparison rows again. Round 2 is
+finished; what remains is optional quality work (see `ROUND2_NOTES.md`, step 6) and the visualisation decisions.
 
 ## Data on ms
 

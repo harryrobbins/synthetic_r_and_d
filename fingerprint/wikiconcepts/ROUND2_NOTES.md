@@ -23,7 +23,23 @@ Stopped mid-way on 2026-11-30 at the coordinator's request. Nothing is committed
   correct candidate, 33 not a concept (16.5%; target under 5%). Targets (90% / 80%) not met. Dev set was 0.76, so
   the tuning overfits a little. Labeller's judgement calls: units (kHz, kPa) marked not_a_concept; broader
   articles accepted at medium confidence (Potency (pharmacology) ×7, Extrusion, Alkali, Orchestration (computing)).
-- **The sibling prototypes `fingerprint/embeddings` and `fingerprint/hardfacts` are not on ms** (untracked, laptop
+- **Reproducibility check (step 5), done:**
+  - `enwiki.duckdb` rebuilt on ms with `wikiwalk.py load-dumps` (20 min; 19,359,520 pages, 862,974,490 ns0 links;
+    all five dumps sha1-verified).
+  - Full `build_aliases.py --out-dir ~/data/wikipedia/20261101-rebuild` (11 min): every manifest count is identical;
+    only timings, file sizes and the output path differ. The tables `alias`, `article` and `common_word` and the schema hash
+    identically to the laptop-built `aliases.sqlite`.
+  - Clean-cache `link.py` (against the rebuild) and `run.py`: `scores.csv` identical, `label_sample*.csv` identical.
+    `concepts*.jsonl` and `results.md` are **not** identical: the embedding API is not bit-deterministic (cosines
+    moved by up to 0.012 on AIF and 0.024 on long-form text), which flipped 3 of 9,801 AIF mention decisions (hierarchies, radii,
+    pruning; all to nil/unresolved) and 30 of 34,910 long-form ones. A fresh cache costs 1,308,300 tokens.
+    So exact reproduction needs the embedding cache; it is kept at `~/data/wikipedia/embeddings.sqlite.warm-backup`
+    (the clean-run cache is at `embeddings.sqlite.clean-run`).
+  - The committed outputs keep the warm (original) cache. Two warm reruns of `link.py` + `run.py`: 0 API calls,
+    identical sha1 for `scores.csv`, `concepts*.jsonl`, `results.md` and `label_sample*.csv`, and `concepts*.jsonl` and
+    `scores.csv` are unchanged from the committed versions.
+- ~~The sibling prototypes `fingerprint/embeddings` and `fingerprint/hardfacts` are not on ms~~ (copied over at 16:59;
+  `results.md` has its comparison rows again). Original note: (untracked, laptop
   only). `run.py` now skips the comparison bullets when their score files are missing, and the `results.md`
   committed from ms therefore has **no "other prototype" or "combined" rows**. Copy those two folders' `scores*.csv`
   (or the folders) to ms and rerun `run.py` to restore them.

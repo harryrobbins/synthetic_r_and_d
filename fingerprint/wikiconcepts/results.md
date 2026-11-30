@@ -120,6 +120,15 @@ Same table as `fingerprint/embeddings/results.md`. ROC-AUC: 50 true pairs vs the
 | `whole` | 0.98 | 1.00 | 0.987 | 0.9997 | 0.015 | 0.015 | 0.02 | 3/50 | 0.50 | 2,1; 1,2; 1,2 |
 | `proj_max` | 0.98 | 1.00 | 0.984 | 0.9992 | 0.021 | 0.021 | -0.00 | 3/50 | 0.50 | 2,1; 1,2; 1,2 |
 | `unambiguous_only` **(best, scores.csv)** | 0.98 | 1.00 | 0.987 | 0.9998 | 0.016 | 0.016 | 0.00 | 2/50 | 0.50 | 2,1; 1,2; 1,2 |
+| `embeddings whole/pc1 (embeddings/scores.csv)` (other prototype) | 1.00 | 1.00 | 1.000 | 0.9987 | 0.497 | 0.491 | 0.09 | 7/50 | 0.53 | 2,1; 1,2; 1,2 |
+| `hardfacts content (hardfacts/scores.csv)` (other prototype) | 1.00 | 1.00 | 1.000 | 1.0000 | 0.016 | 0.015 | 0.07 | 0/50 | 0.53 | 1,2; 1,2; 1,3 |
+| `hardfacts narrative (hardfacts/scores_narrative.csv)` (other prototype) | 0.96 | 0.98 | 0.965 | 0.9819 | 0.022 | 0.020 | 0.06 | 9/50 | 0.53 | 23,1; 23,1; 2,1 |
+| `concepts + embeddings` (combined) | 0.98 | 1.00 | 0.987 | 0.9998 | -0.031 | -0.068 | 0.07 | 2/50 | 0.53 | 2,1; 1,2; 1,2 |
+| `concepts + hardfacts narrative` (combined) | 0.96 | 0.98 | 0.973 | 0.9994 | -0.071 | -0.083 | 0.04 | 5/50 | 0.51 | 2,1; 2,1; 1,2 |
+| `embeddings + hardfacts narrative (no concepts, reference)` (combined) | 0.96 | 1.00 | 0.977 | 0.9994 | -0.019 | -0.068 | 0.09 | 6/50 | 0.54 | 2,1; 2,1; 1,2 |
+| `concepts + embeddings + hardfacts narrative` (combined) | 0.98 | 1.00 | 0.987 | 0.9997 | -0.040 | -0.073 | 0.08 | 3/50 | 0.53 | 2,1; 2,1; 1,2 |
+| `concepts + embeddings + hardfacts content` (combined) | 1.00 | 1.00 | 1.000 | 1.0000 | -0.045 | -0.075 | 0.08 | 0/50 | 0.53 | 2,1; 1,2; 1,2 |
+| `concepts + hardfacts content` (combined) | 1.00 | 1.00 | 1.000 | 1.0000 | -0.078 | -0.086 | 0.03 | 0/50 | 0.52 | 2,1; 1,2; 1,2 |
 
 Variants: `whole` = one concept set per claim; `proj_max` = per-project sets (claim-level IDF), max over project pairs; `unambiguous_only` = whole, using only mentions with a single candidate (no API at all).
 
@@ -219,7 +228,8 @@ Full packs, rewrite vs source concept-set Jaccard: v2 mean 0.93, v3 mean 0.93; c
 
 ## Interpretation
 
-- **Comparison with the other prototypes is left out**: their score files are missing (embeddings whole/pc1 (embeddings/scores.csv); hardfacts content (hardfacts/scores.csv); hardfacts narrative (hardfacts/scores_narrative.csv)). `whole` gets R@1 0.98, MRR 0.987, AUC 0.9997; `unambiguous_only` leaves 2/50 true pairs below the strongest unrelated pair.
+- **Alone, concepts are about as good as the other text-only fingerprints, not better.** `whole` gets R@1 0.98, MRR 0.987, AUC 0.9997; embeddings `whole/pc1` R@1 1.00, AUC 0.9987; hardfacts narrative R@1 0.96, AUC 0.9819. The one miss is the same weak-to-strong rearticulation (N059 -> N009) that defeats the shingle baseline; embeddings alone get it.
+- **Separability is the gain.** Concepts leave 2/50 true pairs below the strongest unrelated pair (embeddings: 7/50). Unrelated claims mostly share no concept (half score exactly 0), so a global threshold works better than with embeddings. Adding concepts to embeddings keeps AUC at 0.9998 and 2/50 below, but costs embeddings their rank-1 on N059 (R@1 0.98).
 - **Disambiguation does not matter for retrieval here.** `unambiguous_only` (no API) is as good as `whole`, and the parameter sweep barely moves retrieval. A wrong-but-consistent link in both versions of a claim still matches. Linking quality matters for showing concepts to people, which is what round 2 worked on.
 - **Round 2 (linking quality, tuned on the dev set).** Changes: candidates from disambiguation-page links (source 4), UK->US spelling variants, a primary-topic bonus β for exact-title/redirect candidates, a title-type filter (journals, data pages, games, companies), nil decisions (τ for candidate sets without a primary topic, a floor for single candidates), fragment filters (slash-glued units, one word of a longer capitalised name), and a display filter for generic vocabulary (concepts linked in claims of 5+ sectors). On the dev set the precision of kept links rose from 0.64 to the figure in the table above and junk links fell by about two-thirds. Retrieval is unchanged from round 1 because the generic filter applies to the display output, not the fingerprint.
 - **No house style.** Same-agent AUC is about 0.5 for every concept variant.
