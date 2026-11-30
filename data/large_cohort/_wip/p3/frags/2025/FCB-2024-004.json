@@ -1,0 +1,77 @@
+{
+ "overview": "Second year of FORESIGHT's hybrid physics-ML process models. In FY2024 the fryer model reached 0.6 percentage points error on unseen conditions and cut oil-content variation by 43% in a pilot closed-loop trial, but the same approach on the Stanmoor seasoning spray dryer gave 0.45% outlet moisture error and missed stickiness events, when powder reaches its sticky point and deposits on the chamber wall. In FY2025 the team added a learned model of each recipe's sticky-point temperature from composition and humidity, linked to the codified FY2022 dryer model. Outlet moisture error fell to 0.18% and the model gave 10-minute warning of 83% of stickiness events. Closed-loop control of wall deposits is not yet stable. Work continues.",
+ "aif_brief": {
+  "project_name": "Hybrid physics-ML control of fryers and spray dryers",
+  "programme": "FCB-P09 FORESIGHT: AI for demand and process - machine-learning method development for demand and process; process strand",
+  "field_science_technology": "Engineering and computer science: hybrid physics-informed machine learning of spray drying with glass-transition stickiness prediction for model-based control",
+  "dates": "Project running since July 2023; FY2025 phase July 2024 to June 2025; continues into FY2026",
+  "people": [
+   "Dr Priya Natarajan, Head of Data Science & AI (competent professional)",
+   "Dr Chidi Okafor, Principal Process Engineer, Thermal Systems (competent professional)",
+   "Dr Kieran Doyle, Head of Process Engineering (competent professional)"
+  ],
+  "baseline_facts": [
+   "FY2024 hybrid fryer model: 0.6 points oil-content error on held-out conditions; closed-loop pilot trial cut standard deviation from 1.4 to 0.8 points.",
+   "The same approach applied to the spray dryer in June 2024 gave 0.45% outlet moisture error against a 0.3% target and did not capture stickiness events.",
+   "Ferngrove's codified FY2022 dryer model ranks wall-deposition risk for 12 of 14 recipes at steady state, using glass transition temperature measured by calorimetry, but cannot predict when deposition starts during operation.",
+   "Published stickiness criteria (sticky point about 10-20 C above glass transition) are steady-state rules; dynamic prediction during changing inlet humidity and recipe changes was not reported.",
+   "Measuring glass transition for every new recipe by calorimetry takes days, too slow for reformulation."
+  ],
+  "advance_facts": [
+   "Outlet moisture error below 0.25% across recipes.",
+   "At least 80% of stickiness events predicted with 10 minutes' warning at under 1 false alarm per shift.",
+   "A learned sticky-point model from recipe composition, replacing calorimetry for screening.",
+   "Stable closed-loop control of dryer conditions to avoid deposits."
+  ],
+  "uncertainties": [
+   {
+    "uncertainty": "Whether sticky-point temperature can be predicted from composition and humidity accurately enough for control.",
+    "why_not_readily_deducible": "Glass transition of multi-component seasoning powders depends on interactions not captured by published mixing rules."
+   },
+   {
+    "uncertainty": "Whether dynamic stickiness could be predicted from the hybrid model's particle temperature and moisture states.",
+    "why_not_readily_deducible": "The model's internal states had not been validated against deposition onset."
+   },
+   {
+    "uncertainty": "Whether control actions to avoid stickiness would conflict with moisture targets.",
+    "why_not_readily_deducible": "Lowering outlet temperature reduces stickiness but raises moisture; the feasible region was unknown."
+   }
+  ],
+  "work_chronology": [
+   {
+    "date": "July to September 2024",
+    "activity": "Measured glass transition for 46 recipes at 4 humidities.",
+    "result": "Learned composition model predicted sticky point within 3.1 C."
+   },
+   {
+    "date": "October to November 2024",
+    "activity": "Linked the sticky-point model to the hybrid dryer model states.",
+    "result": "Outlet moisture error 0.18%."
+   },
+   {
+    "date": "December 2024 to February 2025",
+    "activity": "Tested stickiness-event prediction on 9 months of dryer logs with 142 logged deposit events.",
+    "result": "83% predicted at 10-minute horizon, 0.6 false alarms per shift."
+   },
+   {
+    "date": "March to May 2025",
+    "activity": "Ran a closed-loop trial adjusting inlet temperature and feed rate on the pilot dryer.",
+    "result": "Deposits cut 40% but moisture oscillated plus or minus 0.4%: controller unstable at recipe changes."
+   },
+   {
+    "date": "June 2025",
+    "activity": "Reviewed controller design.",
+    "result": "Move to constrained model-predictive control agreed for FY2026."
+   }
+  ],
+  "outcome_and_boundary": [
+   "Resolved: sticky-point prediction and dynamic stickiness warnings meet targets.",
+   "Unresolved: stable closed-loop control at recipe changes.",
+   "Excluded: production installation of warnings on the Stanmoor dryer, which is routine engineering.",
+   "Pilot output not sold."
+  ],
+  "era_notes": "Use 2023-25 terms: 'probabilistic forecasting', 'hierarchical reconciliation', 'CRPS', 'weighted quantile loss', 'interval coverage', 'conformal prediction', 'gradient-boosted trees', 'hybrid physics-ML model', 'convolutional neural network', 'anomaly detection'. Transformer-based time-series models and the time-series foundation models released in 2024 may be named only as baselines. Avoid: 'LLM', 'generative AI', 'agentic', 'ChatGPT-style', 'AI-powered' marketing language. Do not describe production deployment, dashboards or planner tools as part of the R&D.",
+  "writer_only_plant": null,
+  "writer_only_hard_negative": null
+ }
+}

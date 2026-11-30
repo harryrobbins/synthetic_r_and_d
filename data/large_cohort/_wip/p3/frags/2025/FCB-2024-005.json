@@ -1,0 +1,81 @@
+{
+ "overview": "Final year of FORESIGHT's seal inspection for recyclable mono-material packs. FY2024's polarised-light imaging with anomaly detection found 89% of channel leaks at a 3.5% false-reject rate; most misses were short leaks at the ends of seals. In FY2025 the team added thermal imaging just after the sealing jaws, which shows leaks as cool channels in the cooling seal, fused the two images in one model, and generated synthetic defect images to train and test it. Across three film structures at 150 packs per minute, the system found 98.4% of channel leaks with 0.4% false rejects. The method was codified in January 2025 and the R&D ended. Installing the system on production lines is excluded.",
+ "aif_brief": {
+  "project_name": "Machine-vision seal inspection for mono-material packs",
+  "programme": "FCB-P09 FORESIGHT: AI for demand and process - machine-learning method development; vision strand supporting the CIRCLE recyclable packaging programme; final year",
+  "field_science_technology": "Computer science: computer vision - fusion of polarised-light and thermal imaging with anomaly detection for low-contrast seal defects in mono-material films",
+  "dates": "Project running since September 2023; FY2025 phase July 2024 to January 2025 (R&D ended at codification, 31 January 2025)",
+  "people": [
+   "Dr Priya Natarajan, Head of Data Science & AI (competent professional)",
+   "Tom Haverley, Principal Polymer Engineer, sealing (competent professional)",
+   "Dr Helena Varga, Head of Packaging Technology (competent professional)"
+  ],
+  "baseline_facts": [
+   "At the end of FY2024 polarised-light imaging with a convolutional anomaly-detection model found 89% of channel leaks at 3.5% false rejects, against targets of 98% and 0.5%.",
+   "Most misses were short leaks (under 3 mm long) at seal ends, where polarised stress patterns are naturally irregular.",
+   "Imaging plus inference took 310 ms per pack, within the 400 ms available at 150 packs per minute.",
+   "Thermal imaging of seals had been reported in research for detecting contamination in opaque laminates, but not for channel leaks in translucent PE or in combination with polarised imaging.",
+   "Ferngrove had fewer than 300 genuine leak images; FY2024 validation relied on 3,200 seeded defects."
+  ],
+  "advance_facts": [
+   "At least 98% recall at or below 0.5% false rejects across all three CIRCLE film structures at 150 packs per minute.",
+   "A fused polarised and thermal imaging method for translucent seals, not previously demonstrated.",
+   "A synthetic defect method validated as representative of real leaks."
+  ],
+  "uncertainties": [
+   {
+    "uncertainty": "Whether thermal imaging after the jaws shows short end-of-seal leaks that polarised imaging misses.",
+    "why_not_readily_deducible": "The thermal signature of leaks in thin PE seals cooling in seconds was not characterised."
+   },
+   {
+    "uncertainty": "Whether fusing two imaging modes would keep within the 400 ms timing budget.",
+    "why_not_readily_deducible": "Adding a second camera and model increases latency; achievable time was unknown."
+   },
+   {
+    "uncertainty": "Whether synthetic defect images would match real ones well enough for training and validation.",
+    "why_not_readily_deducible": "Synthetic defects can teach models artefacts; their validity had to be tested against real leaks."
+   }
+  ],
+  "work_chronology": [
+   {
+    "date": "July 2024",
+    "activity": "Added a thermal camera 120 mm after the sealing jaws.",
+    "result": "Short end-of-seal leaks visible as 2-4 C cool channels."
+   },
+   {
+    "date": "August to September 2024",
+    "activity": "Built synthetic defect generation from 280 real leak images.",
+    "result": "Model trained on synthetic plus real defects matched real-only recall within 1 point on held-out real leaks."
+   },
+   {
+    "date": "September to November 2024",
+    "activity": "Developed a fused two-channel anomaly model.",
+    "result": "Recall 97.1% at 0.6% false rejects."
+   },
+   {
+    "date": "November 2024",
+    "activity": "Optimised the model for the edge processor.",
+    "result": "Total latency 18 ms inference, 340 ms with imaging."
+   },
+   {
+    "date": "December 2024 to January 2025",
+    "activity": "Validated on three film structures, 61,000 packs, 2,400 seeded and 87 natural leaks.",
+    "result": "Recall 98.4%, false rejects 0.4%."
+   },
+   {
+    "date": "January 2025",
+    "activity": "Issued close-out report and specification.",
+    "result": "Codified 31 January 2025."
+   }
+  ],
+  "outcome_and_boundary": [
+   "Resolved: all targets met on all three film structures.",
+   "R&D ended on 31 January 2025, when the method was codified.",
+   "Excluded: buying and installing the system on production lines, and operator training.",
+   "Test packs were not sold."
+  ],
+  "era_notes": "Use 2023-25 terms: 'probabilistic forecasting', 'hierarchical reconciliation', 'CRPS', 'weighted quantile loss', 'interval coverage', 'conformal prediction', 'gradient-boosted trees', 'hybrid physics-ML model', 'convolutional neural network', 'anomaly detection'. Transformer-based time-series models and the time-series foundation models released in 2024 may be named only as baselines. Avoid: 'LLM', 'generative AI', 'agentic', 'ChatGPT-style', 'AI-powered' marketing language. Do not describe production deployment, dashboards or planner tools as part of the R&D.",
+  "writer_only_plant": null,
+  "writer_only_hard_negative": null
+ }
+}

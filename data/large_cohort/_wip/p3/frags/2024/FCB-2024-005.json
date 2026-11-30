@@ -1,0 +1,86 @@
+{
+ "overview": "A FORESIGHT project, run with CIRCLE, to inspect the seals of recyclable mono-material packs at line speed. Ferngrove's move from metallised laminates to all-PE and mono-PP films removed the contrast that existing vision systems relied on: mono-PE seals are translucent, and channel leaks of 50-200 micrometres are almost invisible. Existing backlit inspection found 61% of channel leaks on the new films. In FY2024 the team tested polarised-light imaging, which shows the stress pattern in oriented PE where a seal has flowed properly, combined with a convolutional anomaly-detection model trained mostly on good seals, since defects are rare. On 3,200 seeded and 41,000 production-like packs it found 89% of channel leaks at a 3.5% false-reject rate, short of the 98% and 0.5% targets. Work continues into FY2025.",
+ "aif_brief": {
+  "project_name": "Machine-vision seal inspection for mono-material packs",
+  "programme": "FCB-P09 FORESIGHT: AI for demand and process - machine-learning method development; vision strand supporting the CIRCLE recyclable packaging programme",
+  "field_science_technology": "Computer science: computer vision - polarised-light imaging and anomaly detection for low-contrast seal defects in oriented polyethylene films",
+  "dates": "Project start September 2023; FY2024 phase September 2023 to June 2024; continues into FY2025",
+  "people": [
+   "Dr Priya Natarajan, Head of Data Science & AI (competent professional)",
+   "Tom Haverley, Principal Polymer Engineer, sealing (competent professional)",
+   "Dr Helena Varga, Head of Packaging Technology (competent professional)"
+  ],
+  "baseline_facts": [
+   "CIRCLE's all-PE MDO laminate reached full line speed in January 2024; seal window work (FCB-2023-011) widened the window to 14 C, but residual channel leaks of 50-200 micrometres still occur at about 0.3% of packs.",
+   "Backlit vision systems in use for metallised laminates detected over 95% of seal contamination; on translucent mono-PE seals Ferngrove measured 61% recall for channel leaks.",
+   "Convolutional neural network classifiers were mature by 2023 but need many defect examples; Ferngrove had fewer than 300 genuine leak images.",
+   "Published unsupervised anomaly-detection methods for industrial inspection (trained on good samples) performed well on benchmark textures but had not been shown on translucent film seals.",
+   "Polarised-light stress imaging was used in laboratory analysis of polymer films but not for in-line seal inspection.",
+   "Leak testing by vacuum decay is destructive and samples only 1 in 500 packs."
+  ],
+  "advance_facts": [
+   "In-line detection of at least 98% of channel leaks of 50 micrometres or more at 150 packs per minute, with false rejects at or below 0.5%.",
+   "A seal-imaging method that makes seal flow visible in oriented PE films, which existing vision systems cannot do.",
+   "An anomaly-detection approach that reaches this performance with few defect examples."
+  ],
+  "uncertainties": [
+   {
+    "uncertainty": "Whether polarised light shows seal defects in MDO-PE reliably across film batches.",
+    "why_not_readily_deducible": "Orientation varies between film batches, changing the stress pattern; whether defects stand out from this variation was unknown."
+   },
+   {
+    "uncertainty": "Whether anomaly detection trained on good seals could reach 98% recall at low false-reject rates.",
+    "why_not_readily_deducible": "Published results on industrial benchmarks did not include translucent seals; achievable performance had to be measured."
+   },
+   {
+    "uncertainty": "Whether imaging and inference could run within the 400 ms per pack available at 150 packs per minute.",
+    "why_not_readily_deducible": "Polarised imaging needs multiple exposures; total time was unknown."
+   },
+   {
+    "uncertainty": "How to get enough defect examples to validate recall at 98%.",
+    "why_not_readily_deducible": "Natural leaks are rare; seeded defects might not resemble real ones."
+   }
+  ],
+  "work_chronology": [
+   {
+    "date": "September to October 2023",
+    "activity": "Measured baseline backlit inspection on 12,000 packs with 180 seeded leaks.",
+    "result": "Recall 61%, false reject 1.2%."
+   },
+   {
+    "date": "November 2023",
+    "activity": "Built a polarised-light imaging rig with four polariser angles on the packaging hall form-fill-seal rig.",
+    "result": "Seal flow patterns visible; defects visible to inspectors in 93% of seeded cases."
+   },
+   {
+    "date": "December 2023 to February 2024",
+    "activity": "Trained a convolutional anomaly-detection model on 38,000 good-seal images.",
+    "result": "Recall 82% at 3.5% false reject."
+   },
+   {
+    "date": "March to April 2024",
+    "activity": "Added film-batch normalisation using reference images from each reel.",
+    "result": "Recall 89% at 3.5% false reject; batch-to-batch variation halved."
+   },
+   {
+    "date": "May 2024",
+    "activity": "Measured timing at 150 packs per minute.",
+    "result": "Imaging plus inference 310 ms per pack on an edge processor."
+   },
+   {
+    "date": "June 2024",
+    "activity": "Validated on 3,200 seeded and 41,000 production-like packs.",
+    "result": "Recall 89%, false reject 3.5%; most misses were short leaks at seal ends."
+   }
+  ],
+  "outcome_and_boundary": [
+   "Resolved: polarised imaging makes seal flow visible, and timing fits line speed.",
+   "Unresolved: recall (89%) and false rejects (3.5%) are short of targets.",
+   "Next year: a second sensing mode and synthetic defect generation.",
+   "Excluded: any production line installation."
+  ],
+  "era_notes": "Use 2023-25 terms: 'probabilistic forecasting', 'hierarchical reconciliation', 'CRPS', 'weighted quantile loss', 'interval coverage', 'conformal prediction', 'gradient-boosted trees', 'hybrid physics-ML model', 'convolutional neural network', 'anomaly detection'. Transformer-based time-series models and the time-series foundation models released in 2024 may be named only as baselines. Avoid: 'LLM', 'generative AI', 'agentic', 'ChatGPT-style', 'AI-powered' marketing language. Do not describe production deployment, dashboards or planner tools as part of the R&D.",
+  "writer_only_plant": null,
+  "writer_only_hard_negative": null
+ }
+}

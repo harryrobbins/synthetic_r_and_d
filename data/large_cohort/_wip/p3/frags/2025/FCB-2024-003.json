@@ -1,0 +1,86 @@
+{
+ "overview": "Second year of FORESIGHT's probabilistic hierarchical demand forecasting. FY2024 delivered coherent probabilistic forecasts across 40,000 series with promoted-week weighted MAPE of 44% and 76% interval coverage for established SKUs, but new and reformulated SKUs with under 26 weeks of history were badly calibrated (49% coverage, 72% weighted MAPE). In FY2025 the team developed attribute-based priors, which let a new SKU borrow strength from SKUs with similar brand, pack, recipe class and price tier, and a conformal calibration step adapted to keep intervals coherent across the hierarchy. Cold-start coverage rose to 77% and weighted MAPE fell to 51%. Calibration still slips when prices change sharply, as after the 2024 cocoa-driven price increases. Work continues. Vendor integration, dashboards and production deployment remain excluded.",
+ "aif_brief": {
+  "project_name": "Probabilistic hierarchical demand forecasting",
+  "programme": "FCB-P09 FORESIGHT: AI for demand and process - machine-learning method development for demand and process; largest FORESIGHT project in FY2025",
+  "field_science_technology": "Mathematics and computer science: statistical machine learning - cold-start priors and coherent conformal calibration for hierarchical probabilistic demand forecasts",
+  "dates": "Project running since July 2023; FY2025 phase July 2024 to June 2025; continues into FY2026",
+  "people": [
+   "Dr Priya Natarajan, Head of Data Science & AI (competent professional)",
+   "Dr Marta Kowalczyk, Principal Machine Learning Scientist, forecasting lead (competent professional)"
+  ],
+  "baseline_facts": [
+   "At the end of FY2024 Ferngrove's sample-based reconciliation gave exact coherence across about 40,000 series, CRPS 21% better than Gaussian reconciliation, and run time of 3.2 hours.",
+   "For established SKUs, promoted-week weighted MAPE was 44% and 80% interval coverage 76%.",
+   "For 412 new or reformulated SKUs with under 26 weeks of history, coverage was 49% and weighted MAPE 72%.",
+   "Published conformal prediction gives distribution-free coverage for single series under exchangeability, but promotions and price changes break exchangeability, and standard conformal intervals are not coherent across a hierarchy.",
+   "Published cold-start approaches used global models or analogue SKUs chosen by planners; neither had been combined with reconciled probabilistic forecasts.",
+   "Time-series foundation models tested in FY2024 gave no gain on promoted weeks and do not use product attributes."
+  ],
+  "advance_facts": [
+   "80% interval coverage of at least 75% for cold-start SKUs, while keeping exact coherence.",
+   "Cold-start weighted MAPE below 55%.",
+   "A conformal calibration method that preserves coherence across a reconciled hierarchy, which was not available in the published literature.",
+   "Calibration that holds through price changes of more than 10%."
+  ],
+  "uncertainties": [
+   {
+    "uncertainty": "Whether product attributes carry enough information to set useful priors for new SKUs.",
+    "why_not_readily_deducible": "How much of a new SKU's demand is explained by brand, pack, recipe class and price tier was unknown and could only be found by testing."
+   },
+   {
+    "uncertainty": "How to apply conformal calibration without breaking coherence across the hierarchy.",
+    "why_not_readily_deducible": "Conformal methods adjust each series independently; a coherent version had not been published."
+   },
+   {
+    "uncertainty": "Whether calibration would hold when exchangeability is broken by promotions and price changes.",
+    "why_not_readily_deducible": "Conformal guarantees rely on exchangeability; the size of the loss under these breaks had to be measured."
+   },
+   {
+    "uncertainty": "Whether the combined system would still run within a weekly planning cycle.",
+    "why_not_readily_deducible": "Adding priors and calibration increased computation; the total at full scale was unknown."
+   }
+  ],
+  "work_chronology": [
+   {
+    "date": "July to September 2024",
+    "activity": "Built hierarchical Bayesian attribute embeddings from 2,100 historical SKU launches.",
+    "result": "Cold-start weighted MAPE 72% to 58%; coverage 49% to 63%."
+   },
+   {
+    "date": "October to November 2024",
+    "activity": "Developed coherent conformal calibration by calibrating at the bottom level and re-projecting with residual reallocation.",
+    "result": "Coherence exact; cold-start coverage 77%; established-SKU coverage 79%."
+   },
+   {
+    "date": "December 2024",
+    "activity": "Added promotion-conditioned calibration windows.",
+    "result": "Promoted-week coverage for established SKUs 80%."
+   },
+   {
+    "date": "January to March 2025",
+    "activity": "Rolling-origin back-test over 52 weeks including the 2024 price increases on chocolate lines.",
+    "result": "Cold-start weighted MAPE 51%; coverage fell to 66% in the 6 weeks after price rises of over 10%."
+   },
+   {
+    "date": "April to May 2025",
+    "activity": "Tested weighted conformal methods that down-weight pre-price-change residuals.",
+    "result": "Post-price-change coverage 66% to 71%, short of 75%."
+   },
+   {
+    "date": "June 2025",
+    "activity": "Measured full-scale run time.",
+    "result": "4.1 hours, within the weekly cycle."
+   }
+  ],
+  "outcome_and_boundary": [
+   "Resolved: cold-start calibration (77% coverage) and coherent conformal calibration at full scale.",
+   "Unresolved: calibration after sharp price changes (71%); continues into FY2026.",
+   "Excluded and not claimed: integration with the vendor planning system, planner dashboards, the MLOps deployment pipeline and production scoring, which run in a separate production cloud account; only R&D training compute in the dedicated R&D cloud account is claimed.",
+   "Planner use of model outputs in a shadow trial was business evaluation and is excluded."
+  ],
+  "era_notes": "Use 2023-25 terms: 'probabilistic forecasting', 'hierarchical reconciliation', 'CRPS', 'weighted quantile loss', 'interval coverage', 'conformal prediction', 'gradient-boosted trees', 'hybrid physics-ML model', 'convolutional neural network', 'anomaly detection'. Transformer-based time-series models and the time-series foundation models released in 2024 may be named only as baselines. Avoid: 'LLM', 'generative AI', 'agentic', 'ChatGPT-style', 'AI-powered' marketing language. Do not describe production deployment, dashboards or planner tools as part of the R&D.",
+  "writer_only_plant": null,
+  "writer_only_hard_negative": null
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "overview": "A new FORESIGHT project on production scheduling. Ferngrove's biscuit and snack lines run hundreds of SKU runs a fortnight, and the time and yield lost at each changeover depends on which recipe follows which. Schedulers use fixed changeover tables, but after a decade of reformulation those tables are wrong by up to 40%. The project trains models that predict changeover time and yield loss from recipe and line data, then embeds those models inside the scheduling optimiser. Embedding a neural network made the optimisation intractable: over 6 hours for two lines. Embedding a tree ensemble with a decomposition by line solved each line-week in 22 minutes, and back-tests showed 9% less changeover yield loss. Coupling lines that share mixers is still unsolved. Work continues. Integration with the planning and ERP systems is excluded.",
+ "aif_brief": {
+  "project_name": "Production scheduling with learned changeover surrogates",
+  "programme": "FCB-P09 FORESIGHT: AI for demand and process - machine-learning method development; new optimisation strand in FY2025",
+  "field_science_technology": "Mathematics: operational research - mixed-integer optimisation with embedded machine-learned surrogate constraints for sequence-dependent production scheduling",
+  "dates": "Project start July 2024; FY2025 phase July 2024 to June 2025; continues into FY2026",
+  "people": [
+   "Dr Priya Natarajan, Head of Data Science & AI (competent professional)",
+   "Dr Marta Kowalczyk, Principal Machine Learning Scientist (competent professional)",
+   "Dr Kieran Doyle, Head of Process Engineering, changeover physics (competent professional)"
+  ],
+  "baseline_facts": [
+   "Ferngrove schedules 14 biscuit and snack lines over a two-week horizon, about 600 SKU runs, using fixed sequence-dependent changeover tables.",
+   "Measured against 18 months of line logs, the tables were wrong by a mean of 34 minutes per changeover and up to 40% for reformulated recipes.",
+   "Published 'optimisation with constraint learning' methods (2020-23) embed trained decision trees or ReLU neural networks as mixed-integer constraints, but had been shown on small problems with tens of decisions.",
+   "Standard scheduling solvers handle sequence-dependent setups only from fixed matrices; they cannot use predictions that depend on recipe features and line state.",
+   "Yield loss at changeover (product off-spec during transitions) was not modelled at all in the existing schedule."
+  ],
+  "advance_facts": [
+   "Learned surrogates predicting changeover time with mean error under 15 minutes and yield loss within 10%.",
+   "Embedding those surrogates in a scheduling optimiser that solves a full line-week within 30 minutes.",
+   "At least 8% lower changeover yield loss in back-tests against the current schedules.",
+   "A tractable method for surrogate-embedded scheduling at industrial scale, beyond the published small-problem results."
+  ],
+  "uncertainties": [
+   {
+    "uncertainty": "Whether changeover time and yield loss can be learned accurately from recipe features and line logs.",
+    "why_not_readily_deducible": "Changeover depends on cleaning, temperature and dough transitions; how much is predictable from available data was unknown."
+   },
+   {
+    "uncertainty": "Whether surrogate models could be embedded in a mixed-integer scheduling problem of this size and still solve in time.",
+    "why_not_readily_deducible": "Published results were on small problems; solver behaviour at about 600 runs was unknown."
+   },
+   {
+    "uncertainty": "Whether schedules optimised against surrogates would hold up when surrogates are wrong for new recipes.",
+    "why_not_readily_deducible": "Optimisers exploit model errors; robustness had to be tested."
+   },
+   {
+    "uncertainty": "How to handle coupling between lines that share mixers.",
+    "why_not_readily_deducible": "Shared resources link the per-line problems, breaking the decomposition."
+   }
+  ],
+  "work_chronology": [
+   {
+    "date": "July to August 2024",
+    "activity": "Extracted 11,800 changeovers from 18 months of line logs.",
+    "result": "Table error confirmed: mean 34 minutes."
+   },
+   {
+    "date": "September to October 2024",
+    "activity": "Trained gradient-boosted and neural surrogates for changeover time and yield loss.",
+    "result": "Changeover mean error 11 minutes; yield loss within 9%."
+   },
+   {
+    "date": "November to December 2024",
+    "activity": "Embedded a ReLU network surrogate in the mixed-integer model for two lines.",
+    "result": "No solution within 6 hours: intractable."
+   },
+   {
+    "date": "January to February 2025",
+    "activity": "Embedded a tree-ensemble surrogate with decomposition by line.",
+    "result": "Each line-week solved in 22 minutes."
+   },
+   {
+    "date": "March to April 2025",
+    "activity": "Back-tested 26 weeks of schedules.",
+    "result": "Changeover yield loss down 9%; total changeover time down 12%."
+   },
+   {
+    "date": "May 2025",
+    "activity": "Tested robustness by adding uncertainty bounds for new recipes.",
+    "result": "Schedules within 2% of nominal performance when surrogates were 20% wrong."
+   },
+   {
+    "date": "June 2025",
+    "activity": "Tried coordinating lines sharing mixers.",
+    "result": "Solve time over 4 hours: coupling unresolved."
+   }
+  ],
+  "outcome_and_boundary": [
+   "Resolved: accurate surrogates and tractable per-line scheduling with embedded surrogates.",
+   "Unresolved: coupled lines sharing mixers.",
+   "Excluded: integration with the planning and ERP systems, planner user interface, and use of schedules in production.",
+   "Cloud compute for training and solving was in the R&D account only."
+  ],
+  "era_notes": "Use 2023-25 terms: 'probabilistic forecasting', 'hierarchical reconciliation', 'CRPS', 'weighted quantile loss', 'interval coverage', 'conformal prediction', 'gradient-boosted trees', 'hybrid physics-ML model', 'convolutional neural network', 'anomaly detection'. Transformer-based time-series models and the time-series foundation models released in 2024 may be named only as baselines. Avoid: 'LLM', 'generative AI', 'agentic', 'ChatGPT-style', 'AI-powered' marketing language. Do not describe production deployment, dashboards or planner tools as part of the R&D.",
+  "writer_only_plant": null,
+  "writer_only_hard_negative": null
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "overview": "A FORESIGHT project to build process models that are reliable enough to control Kestle continuous fryers and, later, the Stanmoor seasoning spray dryer. Purely data-driven models of crisp oil content fit well within their training data but fail when potato variety, storage age or PEF dose moves outside it. Physics models of heat and mass transfer in frying generalise better but miss oil uptake during cooling. In FY2024 the team built a hybrid model: a heat and mass transfer model of the slice whose uncertain parameters, such as effective moisture diffusivity, are learned from tuber and process data, plus a learned correction term. On held-out conditions it predicted oil content with an error of 0.6 percentage points against 1.9 for a gradient-boosted model. A six-week closed-loop trial on a pilot fryer cut the spread of oil content from 1.4 to 0.8 points. Work continues into FY2025 on the dryer.",
+ "aif_brief": {
+  "project_name": "Hybrid physics-ML control of fryers and spray dryers",
+  "programme": "FCB-P09 FORESIGHT: AI for demand and process - machine-learning method development for demand and process; process strand",
+  "field_science_technology": "Engineering and computer science: hybrid physics-informed machine learning of heat and mass transfer in frying, for model-based process control",
+  "dates": "Project start July 2023; FY2024 phase July 2023 to June 2024; continues into FY2025",
+  "people": [
+   "Dr Priya Natarajan, Head of Data Science & AI (competent professional)",
+   "Dr Chidi Okafor, Principal Process Engineer, Thermal Systems (competent professional)",
+   "Dr Kieran Doyle, Head of Process Engineering (competent professional)"
+  ],
+  "baseline_facts": [
+   "Kestle crisps average about 30.8% oil after the FY2020 PEF work, with a run-to-run standard deviation of 1.4 percentage points under operator control.",
+   "A gradient-boosted model built in the FY2023 feasibility study predicted oil content with 0.5 points error in its training range but 1.9 points on held-out varieties and PEF doses.",
+   "Published physics models of crisp frying describe moisture loss and crust formation well but treat oil uptake during cooling empirically, with errors of 2-3 points on Ferngrove data.",
+   "Physics-informed and hybrid neural models were active research areas in 2023, mostly on simulated or laboratory systems; applications to continuous industrial frying with variable raw material had not been reported.",
+   "Ferngrove's FY2021-22 spray-dryer model (CFD plus drying, codified April 2022) predicts steady-state outlet moisture within 0.3% but is too slow for control and does not handle dynamic stickiness."
+  ],
+  "advance_facts": [
+   "A hybrid fryer model with oil-content error below 0.7 points on conditions outside the training data.",
+   "Closed-loop control that cuts oil-content standard deviation by at least 40%.",
+   "A method for learning physically meaningful parameters (such as effective diffusivity) from routine process data, rather than black-box corrections."
+  ],
+  "uncertainties": [
+   {
+    "uncertainty": "Whether learned parameters would stay physically meaningful or absorb model errors.",
+    "why_not_readily_deducible": "Hybrid models can trade error between physics and learned parts; whether identifiability holds with routine data was unknown."
+   },
+   {
+    "uncertainty": "Whether the hybrid model would generalise to varieties and PEF doses not seen in training.",
+    "why_not_readily_deducible": "Generalisation of hybrid models on industrial data had little published evidence."
+   },
+   {
+    "uncertainty": "Whether the model could run fast enough for control.",
+    "why_not_readily_deducible": "The physics component needed simplifying without losing accuracy; the trade-off had to be found experimentally."
+   },
+   {
+    "uncertainty": "Whether closed-loop control would stay stable with delayed laboratory oil measurements.",
+    "why_not_readily_deducible": "Oil content is measured with a 20-minute lag; controller stability with model-based estimation was untested."
+   }
+  ],
+  "work_chronology": [
+   {
+    "date": "July to September 2023",
+    "activity": "Assembled 18 months of fryer data with tuber, PEF and laboratory oil measurements (3,400 batches).",
+    "result": "Baseline confirmed: gradient-boosted error 1.9 points on held-out conditions."
+   },
+   {
+    "date": "October to December 2023",
+    "activity": "Built a reduced-order heat and mass transfer model with learned diffusivity and cooling oil-uptake terms.",
+    "result": "Error 0.9 points on held-out data; diffusivity estimates within literature range."
+   },
+   {
+    "date": "January 2024",
+    "activity": "Added a constrained learned residual.",
+    "result": "Error 0.6 points; residual contributed under 15% of prediction."
+   },
+   {
+    "date": "February 2024",
+    "activity": "Tested speed for control use.",
+    "result": "Prediction in 40 ms per step."
+   },
+   {
+    "date": "March to May 2024",
+    "activity": "Ran a six-week closed-loop trial on the pilot continuous fryer.",
+    "result": "Oil-content standard deviation 1.4 to 0.8 points; no instability."
+   },
+   {
+    "date": "June 2024",
+    "activity": "Tested the same approach on spray-dryer data.",
+    "result": "Outlet moisture error 0.45% versus 0.3% target; stickiness events not captured."
+   }
+  ],
+  "outcome_and_boundary": [
+   "Resolved: hybrid fryer model and closed-loop control meet targets on the pilot fryer.",
+   "Unresolved: extension to the spray dryer, the FY2025 work.",
+   "Excluded: installing the controller on production fryers and production monitoring.",
+   "Pilot fryer output was trial material and not sold."
+  ],
+  "era_notes": "Use 2023-25 terms: 'probabilistic forecasting', 'hierarchical reconciliation', 'CRPS', 'weighted quantile loss', 'interval coverage', 'conformal prediction', 'gradient-boosted trees', 'hybrid physics-ML model', 'convolutional neural network', 'anomaly detection'. Transformer-based time-series models and the time-series foundation models released in 2024 may be named only as baselines. Avoid: 'LLM', 'generative AI', 'agentic', 'ChatGPT-style', 'AI-powered' marketing language. Do not describe production deployment, dashboards or planner tools as part of the R&D.",
+  "writer_only_plant": null,
+  "writer_only_hard_negative": null
+ }
+}

@@ -1,0 +1,962 @@
+{
+ "claim_id": "AMB-2021",
+ "fy": 2021,
+ "period": "2021-01-01 to 2021-12-31",
+ "company_context": "Marcus Ilesworth becomes Group Chief Executive of Amberlay Insurance Group plc in January 2021. In March he launches the Claims Automation Programme, a three-year plan to settle a third of motor claims straight through from customer photographs by 2023. PRISMATIC, the computer-vision R&D programme, is its technical core. It expands to seven workstreams: segmentation (closing), repair-cost estimation, total-loss determination, on-device capture guidance, straight-through settlement decisioning, glass claims and detection of manipulated images. Damage segmentation goes into production decision support in Q4, after its R&D end point. Group headcount rises to 7,100, and R&D roles to about 1,190, the sharpest R&D hiring of the decade. SOLSTICE and ATLAS close. VERITAS adds liability extraction for automated decisions. TERRA supports the regulator's 2021 climate stress test. Pricing remediation for the new pricing-practices rules (effective January 2022) is heavy, non-R&D work. Charlotte Vane joined in February as Group Head of Tax, with a mandate to maximise reliefs, and Dominic Rees-Hartley continues as R&D Tax Manager. Tamsin Holloway takes over at Varden R&D Solutions LLP. In Q2 the work-tracking tool was migrated, with the coding scheme and apportionment method unchanged, and the CCM was told in advance. There are 307 projects.",
+ "adviser": "Varden R&D Solutions LLP",
+ "adviser_style": "Varden R&D Solutions LLP, now under Tamsin Holloway, is a volume-minded specialist with an expansive, marketing-flavoured tone. It describes PRISMATIC as 'the UK's first end-to-end AI claims engine', and uses 'pioneering', 'cutting-edge computer vision' and 'industry-first'. The underlying 2021 technical facts are genuine and specific, so the text should combine confident framing with real numbers, methods and end points. Long paragraphs in the first person plural.",
+ "overviews": [
+  {
+   "rank": 1,
+   "project_id": "AMB-2020-005",
+   "name": "PRISMATIC repair-cost estimation from images",
+   "value": 8207000,
+   "programme_id": "AMB-P08",
+   "overview": "2020 predicted repair/replace decisions with 81% agreement with engineers, but cost error stayed at 38% MAPE because hidden damage behind panels is invisible in photos. As the core of the 2021 claims automation programme, the work tests vehicle-specific structural priors and damage-propagation models to predict hidden damage and labour times. This year: Achieved: hidden-part recall of 58% via structural graph priors, cost MAPE down from 38% to 22-24% (22% on stable-price months), and labour within 17%. Open: robustness to parts-price inflation, and a 15% MAPE target. Excluded: production deployment of the estimator for decision support, and repairer network integration. December 2021: Separating physical operations from prices planned for 2022."
+  },
+  {
+   "rank": 2,
+   "project_id": "AMB-2021-003",
+   "name": "PRISMATIC total-loss determination",
+   "value": 6089000,
+   "programme_id": "AMB-P08",
+   "overview": "Determines total-loss status at first notification from photos, vehicle identity and market value, before any physical inspection. The uncertainty is whether image-derived damage extent can predict uneconomic repair with a false-total rate below 3%, given that structural damage is often hidden. This year: Achieved: 88% total-loss accuracy overall and 95% at 70% coverage with calibrated abstention. The overall false-total rate is 4%. Open: older and modified vehicles with sparse valuation data. Excluded: salvage operations and customer communications. June 2021: 87%; false totals 5%. August 2021: 88%; false totals 4%. October 2021: At 70% coverage: 95% accuracy, 2.1% false totals. December 2021: Older and modified vehicles flagged as the main error source for 2022."
+  },
+  {
+   "rank": 3,
+   "project_id": "AMB-2019-004",
+   "name": "PRISMATIC vehicle damage segmentation",
+   "value": 5668000,
+   "programme_id": "AMB-P08",
+   "overview": "2020 multi-task segmentation reached 0.74 mean IoU but fell to 0.55 on dark, wet and night-time photos. 2021 tests photometric normalisation and targeted hard-example mining; R&D ends Q3 2021 when the model meets the decisioning threshold across lighting conditions, and production hardening is excluded. This year: Resolved in September 2021: poor-light IoU raised from 0.55 to 0.69, and overall IoU to 0.76. R&D ended in September 2021. Production hardening and the Q4 2021 deployment into decision support are excluded. The model becomes the baseline for the other PRISMATIC workstreams. July 2021: Poor light 0.69; overall 0.76. September 2021: Decision threshold met in all lighting strata. R&D ended."
+  },
+  {
+   "rank": 4,
+   "project_id": "AMB-2020-004",
+   "name": "VERITAS domain-adapted transformer pretraining",
+   "value": 4880000,
+   "programme_id": "AMB-P06",
+   "overview": "2020 domain pretraining improved downstream extraction by 6 F1 points on short documents. 2021 tests sparse-attention and hierarchical encoders for 30-page engineer and medical reports that exceed standard 512-token context. This year: Achieved: hierarchical long-document model within 3 F1 points of short-document performance, with 79% cross-reference resolution. Open: final evaluation across claims and underwriting documents. Excluded: deployment into claims systems. January 2021: Benchmark ready. March 2021: F1 drop of 7 points versus short documents. May 2021: Drop of 4 points. July 2021: Cross-reference resolution 74%. September 2021: Drop of 3 points; cross-references 79%. November 2021: Training on 16k-token documents feasible on 8 GPUs. December 2021: Final evaluation across document types planned for 2022."
+  },
+  {
+   "rank": 5,
+   "project_id": "AMB-2021-005",
+   "name": "PRISMATIC straight-through settlement decisioning",
+   "value": 4765000,
+   "programme_id": "AMB-P08",
+   "overview": "Combines segmentation, repair-cost, total-loss and fraud model outputs into a straight-through settlement decision with a calibrated overall confidence. Published calibration methods assume independent model errors; PRISMATIC models share inputs, so errors are correlated and naive combination overstates confidence. This year: Achieved: straight-through settlement for 18% of claims at the target error rate, with calibration error 2.4 points. Open: raising the safe straight-through share toward 35%. Excluded: payment systems, the customer journey and operational change. March 2021: Data set built. April 2021: Claimed confidence 95% versus actual 89%. June 2021: Calibration error 3.1 points. August 2021: 2.4 points. October 2021: 18% of claims eligible. December 2021: Joint copula calibration planned for 2022."
+  },
+  {
+   "rank": 6,
+   "project_id": "AMB-2021-007",
+   "name": "PRISMATIC manipulated and reused image detection",
+   "value": 4624000,
+   "programme_id": "AMB-P08",
+   "overview": "Detects manipulated, staged and reused damage photos in the new photo-based claims journey, using perceptual hashing at scale and splice-detection CNNs. Published forensic detectors were trained on high-quality images and failed on recompressed smartphone uploads. This year: Achieved: reuse detection at 93% recall at archive scale, and splice recall raised from 38% to 61%. Open: splices after recompression (the 70% target). Excluded: investigator workflow and the counter-fraud referral process. February 2021: Set ready. April 2021: Reuse recall 93% at 0.3% false matches. June 2021: Recall 38%. August 2021: Recall 61%. October 2021: Staged-incident flags with 24% precision. December 2021: Subtle splices remain the weak point."
+  },
+  {
+   "rank": 7,
+   "project_id": "AMB-2021-004",
+   "name": "PRISMATIC on-device guided photo capture",
+   "value": 4533000,
+   "programme_id": "AMB-P08",
+   "overview": "On-device guidance that tells customers in real time how to frame and light damage photos, using compact CNNs inside the app. Uncertain whether models small enough for mid-range 2019-era phones (under 150 ms per frame) can judge photo adequacy for the downstream segmentation model. This year: Achieved: adequacy prediction correlation 0.71, and unusable photos down from 23% to 11% in trial. Open: 150 ms latency on mid-range phones. Excluded: app user-interface design and release. March 2021: Set ready. May 2021: Correlation 0.71 with downstream IoU. July 2021: 210 ms per frame; too slow. September 2021: 170 ms. November 2021: Unusable photos fell to 11%. December 2021: Quantisation-aware training planned for 2022."
+  },
+  {
+   "rank": 8,
+   "project_id": "AMB-2020-003",
+   "name": "TRIPLOCK graph neural network fraud scoring",
+   "value": 4081000,
+   "programme_id": "AMB-P05",
+   "overview": "2020 GNN scoring scaled to 20m nodes only by neighbourhood sampling, which lost ring structure. 2021 tests temporal graph networks with memory modules on the full 60m-node graph within the daily refresh window. This year: Achieved: temporal GNN on the full graph, +21% average precision, with daily inference in 2.6 hours. Open: cold start for new rings. Excluded: alert routing and investigator tools. January 2021: Ran at 20m nodes. April 2021: Full 64m graph trained in 30 hours. June 2021: 2.6 hours. August 2021: Average precision +21% over motifs. October 2021: +11%. December 2021: Newly formed rings with no history missed: cold start."
+  },
+  {
+   "rank": 9,
+   "project_id": "AMB-2020-001",
+   "name": "SOLSTICE proxy-discrimination detection",
+   "value": 4051000,
+   "programme_id": "AMB-P03",
+   "overview": "2020 counterfactual testing flagged two rating factors acting as partial proxies. 2021 validates the method on new-business and renewal models and closes the work as SOLSTICE ends. This year: Resolved: method validated on renewal and home models, with false discoveries controlled at 4%. R&D ended in October 2021. Pricing remediation decisions for the 2022 pricing-practices rules are commercial and regulatory work and are excluded. SOLSTICE ends in 2021. January 2021: Tenure grouping confounded age. March 2021: Results stable; one additional factor flagged. May 2021: Estimated false-discovery rate 4%. July 2021: One area factor flagged with a 19% proxy share. October 2021: R&D ended."
+  },
+  {
+   "rank": 10,
+   "project_id": "AMB-2021-002",
+   "name": "VERITAS liability narrative extraction for automated decisions",
+   "value": 3631000,
+   "programme_id": "AMB-P06",
+   "overview": "Extracts liability-relevant facts (manoeuvres, right of way, admissions) from accident narratives and engineer reports, feeding straight-through decisions. Uncertainty about extracting negation and hedged admissions reliably enough to drive automated outcomes. This year: Achieved: 95% precision at 76% recall, with conflicts flagged. Open: hedged and negated statements. Excluded: the decision rules and claims workflow. March 2021: Precision 91%, recall 78%. May 2021: Precision 93%. July 2021: Conflicts flagged in 11% of claims. September 2021: Precision 95% at recall 76%. November 2021: Hedged and negated statements account for 62% of remaining errors. December 2021: Hedging work carried into 2022. Programme: VERITAS: document intelligence for claims and underwriting documents (2018-2022)."
+  },
+  {
+   "rank": 11,
+   "project_id": "AMB-2020-002",
+   "name": "TERRA climate-conditioned flood and subsidence scenarios",
+   "value": 3059000,
+   "programme_id": "AMB-P04",
+   "overview": "2020 propagated climate-ensemble spread through the flood model. 2021 extends to subsidence, where soil-moisture projections are coarser, and supports the 2021 regulatory climate stress test with property-level outputs. In 2020 TERRA produced national property-level flood depth distributions for 2050 by propagating the 12-member climate ensemble. In 2021 the team extended the approach to subsidence, using projected soil-moisture deficits and the InSAR subsidence model. Coarse moisture projections were downscaled with land-cover data. The outputs supported the regulator's 2021 climate stress test, and uncertainty reporting continues in 2022. Programme: TERRA: property-level geospatial peril modelling (flood, subsidence, climate) (2016-2022). The project continues into the following year. By qualifying expenditure it ranks 11 of the top 20 in FY2021, so it is summarised here and not described in detail in the AIF."
+  },
+  {
+   "rank": 12,
+   "project_id": "AMB-2018-003",
+   "name": "SOLSTICE monotone-constrained interpretable boosting",
+   "value": 2841000,
+   "programme_id": "AMB-P03",
+   "overview": "2020 extracted pairwise interaction tables without material accuracy loss. 2021 confirms stability across model refreshes and closes the constrained-boosting work. In 2020 all 28 whitelisted interactions were published as two-way tables, with 98.6% reproduction and 67% of the gain kept, but one pair was unstable across refreshes. In 2021 the team confirmed stability over 9 monthly refits with a regularised banding scheme. The constrained-boosting R&D closed in June 2021 as SOLSTICE wound down. Programme: SOLSTICE: real-time big-data pricing engine programme (2017-2021). This is the project's final year in the claim, and later work is excluded. By qualifying expenditure it ranks 12 of the top 20 in FY2021, so it is summarised here and not described in detail in the AIF."
+  },
+  {
+   "rank": 13,
+   "project_id": "AMB-2019-001",
+   "name": "TRIPLOCK ghost-broking application fraud detection",
+   "value": 2779000,
+   "programme_id": "AMB-P05",
+   "overview": "2020 drift-robust device signals held detection at 65% through lockdown. 2021 completes adaptive retraining triggers and closes. In 2020 ghost-broking detection held at 65% through lockdown, using a 6-day unsupervised drift detector. In 2021 the team completed automated retraining triggers that combine drift statistics with matured labels, tested on simulated fraudster adaptation. Detection held at 64-66% through the year. The R&D closed in July 2021, and routine retraining is excluded. Programme: TRIPLOCK: network analytics for organised claims and application fraud (2017-2022). This is the project's final year in the claim, and later work is excluded. By qualifying expenditure it ranks 13 of the top 20 in FY2021, so it is summarised here and not described in detail in the AIF."
+  },
+  {
+   "rank": 14,
+   "project_id": "AMB-2019-002",
+   "name": "VERITAS scanned and handwritten claim form understanding",
+   "value": 2563000,
+   "programme_id": "AMB-P06",
+   "overview": "2020 reached 86% field accuracy on handwritten boxed forms. 2021 reaches 91% by combining layout priors with handwriting recognition and closes. In 2020 handwritten boxed-field accuracy reached 86%. In 2021 layout priors from form templates were combined with a sequence model for handwriting and per-field validation. Field accuracy reached 91% across 14 form types, which met the target. The R&D closed in May 2021, and routine processing of forms since then is excluded. Programme: VERITAS: document intelligence for claims and underwriting documents (2018-2022). This is the project's final year in the claim, and later work is excluded. By qualifying expenditure it ranks 14 of the top 20 in FY2021, so it is summarised here and not described in detail in the AIF."
+  },
+  {
+   "rank": 15,
+   "project_id": "AMB-2019-003",
+   "name": "ATLAS GAN-based synthetic policy and claims data",
+   "value": 2323000,
+   "programme_id": "AMB-P07",
+   "overview": "2020 privacy-constrained GANs preserved rare correlations at a usable privacy budget. 2021 completes evaluation and closes ATLAS. In 2020 conditional, privacy-constrained GANs cut rare-segment correlation error by 58%, with no measurable membership leakage. In 2021 a final evaluation compared models trained on generated data with models trained on real data across six internal modelling tasks. Gini was within 1.5 points. The ATLAS programme closed in April 2021. Programme: ATLAS: privacy-preserving data engineering (2018-2021). This is the project's final year in the claim, and later work is excluded. By qualifying expenditure it ranks 15 of the top 20 in FY2021, so it is summarised here and not described in detail in the AIF."
+  },
+  {
+   "rank": 16,
+   "project_id": "AMB-2021-006",
+   "name": "PRISMATIC windscreen and glass claims",
+   "value": 2206000,
+   "programme_id": "AMB-P08",
+   "overview": "Applies PRISMATIC damage models to windscreen and glass claims, including predicting whether ADAS camera recalibration is needed after replacement. Uncertain whether chip and crack geometry can be assessed from photos through glass reflections. The team applied PRISMATIC damage models to windscreen and glass claims, including whether replacing the windscreen requires recalibrating the forward ADAS camera. Chip and crack geometry seen through reflections was the main difficulty. Glass damage classification reached 89% accuracy on 14,000 photos, and the recalibration requirement was predicted from vehicle data with 96% accuracy. The work closed in December 2021. Programme: PRISMATIC: computer-vision claims automation from customer photographs (2019-2024). This is the project's first year in the claim. By qualifying expenditure it ranks 16 of the top 20 in FY2021, so it is summarised here and not described in detail in the AIF."
+  },
+  {
+   "rank": 17,
+   "project_id": "AMB-2021-013",
+   "name": "Home escape-of-water photo triage feasibility",
+   "value": 2155000,
+   "programme_id": null,
+   "overview": "Feasibility of triaging home escape-of-water claims from customer photos of staining and damp. Tests whether motor-trained segmentation transfers to diffuse indoor damage. This feasibility study asked whether PRISMATIC's motor-trained segmentation transfers to home escape-of-water claims, where damage is diffuse staining and damp on varied indoor surfaces. Direct transfer gave only 0.41 IoU on 4,000 labelled home photos. The study concluded that a dedicated home model was needed, which led to the 2022 home damage workstream. Programme: Stand-alone project outside the long-running programmes. This is the project's first year in the claim. By qualifying expenditure it ranks 17 of the top 20 in FY2021, so it is summarised here and not described in detail in the AIF."
+  },
+  {
+   "rank": 18,
+   "project_id": "AMB-2021-011",
+   "name": "Liability prediction from accident circumstance text",
+   "value": 1953000,
+   "programme_id": null,
+   "overview": "Predicts liability splits from free-text accident circumstances to prioritise subrogation recoveries. The team modelled liability splits (for example 50/50 or 100/0) from free-text accident circumstances, to prioritise subrogation recoveries. Using the insurance-domain transformer, liability-split accuracy reached 74% against handler outcomes on 30,000 claims. Recoveries were prioritised better in back-testing. It was a stand-alone project and closed in December 2021. Programme: Stand-alone project outside the long-running programmes. This is the project's first year in the claim. By qualifying expenditure it ranks 18 of the top 20 in FY2021, so it is summarised here and not described in detail in the AIF."
+  },
+  {
+   "rank": 19,
+   "project_id": "AMB-2021-009",
+   "name": "Flood event footprint from crowd-sourced images",
+   "value": 1784000,
+   "programme_id": null,
+   "overview": "Maps flood event footprints in near real time from crowd-sourced and social-media images, geolocated and filtered for relevance. During flood events the team geolocated and filtered crowd-sourced and social-media images to map flood footprints in near real time, ahead of satellite imagery. A relevance classifier and water-extent segmentation produced footprints that matched later survey outlines with 0.64 IoU for two 2021 summer events. It was a stand-alone project and closed in December 2021. Programme: Stand-alone project outside the long-running programmes. This is the project's first year in the claim. By qualifying expenditure it ranks 19 of the top 20 in FY2021, so it is summarised here and not described in detail in the AIF."
+  },
+  {
+   "rank": 20,
+   "project_id": "AMB-2021-010",
+   "name": "Streaming voice FNOL intent recognition",
+   "value": 1624000,
+   "programme_id": null,
+   "overview": "Streaming intent recognition for voice FNOL, deciding intent before the caller finishes speaking. For voice first notification of loss, the team built streaming intent recognition that commits to an intent before the caller finishes speaking, to cut handling time. Using streaming ASR output and incremental classification, 82% of intents were correctly identified within 4 seconds of speech. It was a stand-alone project and closed in December 2021. Programme: Stand-alone project outside the long-running programmes. This is the project's first year in the claim. By qualifying expenditure it ranks 20 of the top 20 in FY2021, so it is summarised here and not described in detail in the AIF."
+  }
+ ],
+ "aif_briefs": [
+  {
+   "rank": 1,
+   "project_id": "AMB-2020-005",
+   "project_name": "PRISMATIC repair-cost estimation from images",
+   "value": 8207000,
+   "programme": "PRISMATIC: computer-vision claims automation from customer photographs (2019-2024)",
+   "field_science_technology": "Computer science: computer vision and machine learning - predicting hidden structural damage and repair labour from customer photographs and vehicle structure priors",
+   "dates": "January 2021 - December 2021 (second year; planned to close 2022)",
+   "people": [
+    "Dr Ravi Kalsi, Head of Computer Vision, PhD Computer Vision (competent professional)",
+    "Dr Lucia Fenwright, Principal Data Scientist, PhD inertial sensing, MSc Machine Learning (competent professional)"
+   ],
+   "baseline_facts": [
+    "At the end of 2020 PRISMATIC predicted panel-level repair or replace decisions with 81% agreement with engineers (engineers agree with each other 86% of the time) and total repair cost with 38% MAPE.",
+    "Hidden damage behind panels (brackets, sensors, crash structures) accounts for about 35% of repair cost and was the main source of error. A hidden-damage likelihood based on impact location and severity had cut MAPE from 46% to 38%.",
+    "Published research had not addressed estimating hidden or internal damage from exterior photos. Industry estimating systems need a physical inspection to identify it.",
+    "Vehicle manufacturers publish body-structure repair data per model, but not in a form linked to images.",
+    "Labour times vary by repairer and vehicle, and were predicted only from industry tables.",
+    "From March 2021 the Claims Automation Programme needed cost estimates good enough for decision support on photo-only claims."
+   ],
+   "advance_facts": [
+    "Cost MAPE of 25% or better on photo-only claims.",
+    "A damage-propagation model that infers likely hidden damage from visible damage and vehicle body structure.",
+    "Labour-time prediction per operation within 15% of the time allowed by engineers.",
+    "The first image-based estimator of hidden vehicle damage that uses structural priors."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether manufacturers' structural data, converted into graphs of connected components, can predict how impact energy propagates to hidden parts.",
+     "why_not_readily_deducible": "Load paths depend on impact angle and speed, which can only be partly inferred from photos. Whether a graph prior helps was unknown."
+    },
+    {
+     "uncertainty": "Whether priors for each vehicle model generalise to models with few claims.",
+     "why_not_readily_deducible": "Over 1,400 model variants exist, and half have fewer than 50 claims."
+    },
+    {
+     "uncertainty": "Whether labour time can be predicted from images when it depends on repairer practice.",
+     "why_not_readily_deducible": "How much of the variance comes from the repairer and how much from the damage was unknown."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2021",
+     "activity": "Converted structural repair data for 310 vehicle platforms into component-connectivity graphs.",
+     "result": "Graphs covered 82% of claim volume."
+    },
+    {
+     "date": "March 2021",
+     "activity": "Graph-based propagation of predicted impact energy to hidden components.",
+     "result": "Hidden-part recall 58%; cost MAPE 31%."
+    },
+    {
+     "date": "May 2021",
+     "activity": "Platform-level sharing to cover low-volume variants.",
+     "result": "MAPE 29%."
+    },
+    {
+     "date": "July 2021",
+     "activity": "Labour-time model with repairer effects.",
+     "result": "Labour within 17% of engineer allowances."
+    },
+    {
+     "date": "September 2021",
+     "activity": "Combined estimator retrained on 2021 photo claims (190,000).",
+     "result": "MAPE 24%, but drifting upward with parts-price inflation."
+    },
+    {
+     "date": "November 2021",
+     "activity": "Price-drift analysis.",
+     "result": "Parts prices rose 11% in 2021, inflating error by 2 points."
+    },
+    {
+     "date": "December 2021",
+     "activity": "Documented results.",
+     "result": "Separating physical operations from prices planned for 2022."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Achieved: hidden-part recall of 58% via structural graph priors, cost MAPE down from 38% to 22-24% (22% on stable-price months), and labour within 17%.",
+    "Open: robustness to parts-price inflation, and a 15% MAPE target.",
+    "Excluded: production deployment of the estimator for decision support, and repairer network integration."
+   ],
+   "era_notes": "Use: transformers, long-document encoders, temporal graph networks, quantisation-aware training, MLOps, Kubernetes, climate stress testing. Avoid: LLM, generative AI, foundation models, ChatGPT, diffusion models, copilots, agentic AI.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 2,
+   "project_id": "AMB-2021-003",
+   "project_name": "PRISMATIC total-loss determination",
+   "value": 6089000,
+   "programme": "PRISMATIC: computer-vision claims automation from customer photographs (2019-2024)",
+   "field_science_technology": "Computer science: computer vision and machine learning - predicting vehicle total loss at first notification from images and valuation data",
+   "dates": "February 2021 - December 2021 (first year; planned to close 2022)",
+   "people": [
+    "Dr Ravi Kalsi, Head of Computer Vision, PhD Computer Vision (competent professional)",
+    "Dr Lucia Fenwright, Principal Data Scientist, PhD inertial sensing, MSc Machine Learning (competent professional)"
+   ],
+   "baseline_facts": [
+    "Total-loss decisions (repair is uneconomic) were made by engineers after inspection, a median of 9 days after first notification. Storage and hire costs build up meanwhile.",
+    "Industry rules of thumb (estimated repair cost over 60-70% of market value) depend on a repair estimate that is itself uncertain.",
+    "PRISMATIC's 2020 cost estimator had 38% MAPE, which is too uncertain for a threshold decision.",
+    "Amberlay's 2018 vehicle valuation model from open listings had 6.8% median error.",
+    "Published research had not addressed predicting total loss from images.",
+    "False totals (repairable vehicles written off) cost customers their cars and generate complaints. The target was under 3%."
+   ],
+   "advance_facts": [
+    "Total-loss accuracy of at least 90% at first notification, from photos, vehicle data and market value.",
+    "A false-total rate under 3%.",
+    "A direct decision model that does not depend on a precise cost estimate."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether a direct classifier can outperform a threshold on uncertain cost estimates.",
+     "why_not_readily_deducible": "The decision boundary is non-linear in damage and value, and the relative performance was unknown."
+    },
+    {
+     "uncertainty": "Whether structural damage, often invisible, can be inferred well enough to avoid false repairables.",
+     "why_not_readily_deducible": "Structural damage is the main driver of uneconomic repair."
+    },
+    {
+     "uncertainty": "Whether calibration can be achieved so that only high-confidence cases are decided automatically.",
+     "why_not_readily_deducible": "Class imbalance (12% totals) complicates calibration."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "February 2021",
+     "activity": "Assembled 260,000 claims with total-loss outcomes.",
+     "result": "12% were total losses."
+    },
+    {
+     "date": "April 2021",
+     "activity": "Threshold on estimated cost over value.",
+     "result": "84% accuracy; false totals 7%."
+    },
+    {
+     "date": "June 2021",
+     "activity": "Direct classifier on damage, structure-propagation features and value.",
+     "result": "87%; false totals 5%."
+    },
+    {
+     "date": "August 2021",
+     "activity": "Added airbag deployment and drivability flags from the FNOL questions.",
+     "result": "88%; false totals 4%."
+    },
+    {
+     "date": "October 2021",
+     "activity": "Calibrated abstention: auto-decide only above a confidence threshold.",
+     "result": "At 70% coverage: 95% accuracy, 2.1% false totals."
+    },
+    {
+     "date": "December 2021",
+     "activity": "Documented results.",
+     "result": "Older and modified vehicles flagged as the main error source for 2022."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Achieved: 88% total-loss accuracy overall and 95% at 70% coverage with calibrated abstention. The overall false-total rate is 4%.",
+    "Open: older and modified vehicles with sparse valuation data.",
+    "Excluded: salvage operations and customer communications."
+   ],
+   "era_notes": "Use: transformers, long-document encoders, temporal graph networks, quantisation-aware training, MLOps, Kubernetes, climate stress testing. Avoid: LLM, generative AI, foundation models, ChatGPT, diffusion models, copilots, agentic AI.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 3,
+   "project_id": "AMB-2019-004",
+   "project_name": "PRISMATIC vehicle damage segmentation",
+   "value": 5668000,
+   "programme": "PRISMATIC: computer-vision claims automation from customer photographs (2019-2024)",
+   "field_science_technology": "Computer science: computer vision - illumination-robust segmentation of vehicle damage in low-light and wet smartphone photographs",
+   "dates": "January 2021 - September 2021 (final year; R&D ended September 2021)",
+   "people": [
+    "Dr Ravi Kalsi, Head of Computer Vision, PhD Computer Vision (competent professional)",
+    "Dr Lucia Fenwright, Principal Data Scientist, PhD inertial sensing, MSc Machine Learning (competent professional)"
+   ],
+   "baseline_facts": [
+    "At the end of 2020 PRISMATIC's multi-task model reached 0.74 mean IoU for damage, with 81% severity accuracy, on 104,000 labelled photos.",
+    "On dark, wet or night photos (about 21% of photo claims), IoU fell to 0.55.",
+    "Published low-light enhancement methods (2018-2020) improved perceived image quality but were not shown to help damage segmentation. In 2020 tests some introduced artefacts that looked like scratches.",
+    "Water droplets and wet paint produce specular highlights resembling dents.",
+    "The Claims Automation Programme required at least 0.68 IoU in all lighting conditions for decision support."
+   ],
+   "advance_facts": [
+    "At least 0.68 IoU on poor-light photos, with overall IoU maintained at 0.74 or better.",
+    "Robustness to rain and wet-surface highlights.",
+    "Codification of the segmentation model as the decision-grade PRISMATIC component."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether photometric normalisation learnt end-to-end helps more than standalone enhancement.",
+     "why_not_readily_deducible": "Enhancement can create false damage cues, and the net effect was unknown."
+    },
+    {
+     "uncertainty": "Whether hard examples from poor light can be mined efficiently given labelling costs.",
+     "why_not_readily_deducible": "Labelling costs are high, and the sample efficiency of mining was unknown."
+    },
+    {
+     "uncertainty": "Whether wet-surface highlights can be separated from dents without depth information.",
+     "why_not_readily_deducible": "Both appear as local bright and dark patterns."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2021",
+     "activity": "Tested standalone low-light enhancement before segmentation.",
+     "result": "Poor-light IoU rose to 0.57, but false scratches increased by 12%."
+    },
+    {
+     "date": "March 2021",
+     "activity": "End-to-end learnt photometric normalisation layer.",
+     "result": "0.62."
+    },
+    {
+     "date": "May 2021",
+     "activity": "Active hard-example mining (18,000 poor-light labels).",
+     "result": "0.66."
+    },
+    {
+     "date": "July 2021",
+     "activity": "Highlight-consistency loss across augmented views.",
+     "result": "Poor light 0.69; overall 0.76."
+    },
+    {
+     "date": "September 2021",
+     "activity": "Final validation on 25,000 held-out claims, and codification.",
+     "result": "Decision threshold met in all lighting strata. R&D ended."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Resolved in September 2021: poor-light IoU raised from 0.55 to 0.69, and overall IoU to 0.76.",
+    "R&D ended in September 2021. Production hardening and the Q4 2021 deployment into decision support are excluded.",
+    "The model becomes the baseline for the other PRISMATIC workstreams."
+   ],
+   "era_notes": "Use: transformers, long-document encoders, temporal graph networks, quantisation-aware training, MLOps, Kubernetes, climate stress testing. Avoid: LLM, generative AI, foundation models, ChatGPT, diffusion models, copilots, agentic AI.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 4,
+   "project_id": "AMB-2020-004",
+   "project_name": "VERITAS domain-adapted transformer pretraining",
+   "value": 4880000,
+   "programme": "VERITAS: document intelligence for claims and underwriting documents (2018-2022)",
+   "field_science_technology": "Computer science: natural language processing - hierarchical and sparse-attention transformers for long insurance documents",
+   "dates": "January 2021 - December 2021 (second year; planned to close 2022)",
+   "people": [
+    "Dr Elspeth Quayle, NLP Lead, PhD Computational Linguistics (competent professional)"
+   ],
+   "baseline_facts": [
+    "In 2020 VERITAS pretrained an insurance-domain transformer on 4.1bn tokens from 12m documents, with a domain vocabulary of 9,000 added tokens. It improved downstream extraction by 6.0 F1 across five tasks.",
+    "The model's context is limited to 512 tokens. Engineer reports average 9,800 tokens (30 pages) and medical reports 4,200.",
+    "Sliding windows (used in 2019) lose cross-section references such as 'as noted in section 2'.",
+    "Sparse-attention long-document transformers were published in 2020. Their results were on encyclopaedia and scientific text, not structured reports with tables.",
+    "Training long-context models on 2021 GPUs was memory-limited."
+   ],
+   "advance_facts": [
+    "Extraction from 30-page reports with F1 within 2 points of short-document performance.",
+    "Cross-section reasoning, resolving 80% of cross-references.",
+    "A long-document model for insurance reports within compute budget."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether sparse attention or hierarchical encoding (section-level then document-level) works better for structured reports.",
+     "why_not_readily_deducible": "The relative performance on this genre was unknown."
+    },
+    {
+     "uncertainty": "Whether domain pretraining transfers into the long-context architecture without retraining from scratch.",
+     "why_not_readily_deducible": "Weight transfer across architectures was untested."
+    },
+    {
+     "uncertainty": "Whether tables in scanned reports can be handled in the same model.",
+     "why_not_readily_deducible": "Tables lose structure in OCR text."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2021",
+     "activity": "Built a benchmark of 900 long reports with cross-reference labels.",
+     "result": "Benchmark ready."
+    },
+    {
+     "date": "March 2021",
+     "activity": "Sparse-attention model initialised from the domain transformer.",
+     "result": "F1 drop of 7 points versus short documents."
+    },
+    {
+     "date": "May 2021",
+     "activity": "Hierarchical encoder: section-level domain transformer plus document-level transformer.",
+     "result": "Drop of 4 points."
+    },
+    {
+     "date": "July 2021",
+     "activity": "Cross-section attention links using heading structure.",
+     "result": "Cross-reference resolution 74%."
+    },
+    {
+     "date": "September 2021",
+     "activity": "Table linearisation with structure tokens.",
+     "result": "Drop of 3 points; cross-references 79%."
+    },
+    {
+     "date": "November 2021",
+     "activity": "Memory optimisation (gradient checkpointing, mixed precision).",
+     "result": "Training on 16k-token documents feasible on 8 GPUs."
+    },
+    {
+     "date": "December 2021",
+     "activity": "Documented.",
+     "result": "Final evaluation across document types planned for 2022."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Achieved: hierarchical long-document model within 3 F1 points of short-document performance, with 79% cross-reference resolution.",
+    "Open: final evaluation across claims and underwriting documents.",
+    "Excluded: deployment into claims systems."
+   ],
+   "era_notes": "Use: transformers, long-document encoders, temporal graph networks, quantisation-aware training, MLOps, Kubernetes, climate stress testing. Avoid: LLM, generative AI, foundation models, ChatGPT, diffusion models, copilots, agentic AI.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 5,
+   "project_id": "AMB-2021-005",
+   "project_name": "PRISMATIC straight-through settlement decisioning",
+   "value": 4765000,
+   "programme": "PRISMATIC: computer-vision claims automation from customer photographs (2019-2024)",
+   "field_science_technology": "Computer science: machine learning - calibrated combination of correlated vision model outputs for automated insurance claim settlement",
+   "dates": "March 2021 - December 2021 (first year; planned to 2023)",
+   "people": [
+    "Dr Ravi Kalsi, Head of Computer Vision, PhD Computer Vision (competent professional)",
+    "Dr Lucia Fenwright, Principal Data Scientist, PhD inertial sensing, MSc Machine Learning (competent professional)"
+   ],
+   "baseline_facts": [
+    "PRISMATIC models in 2021: damage segmentation (0.76 IoU), repair cost (24% MAPE), total loss (88% accuracy) and image-fraud detection. Each was calibrated on its own.",
+    "Straight-through settlement needs a single confidence that the combined decision (settle at amount X) is correct.",
+    "Published calibration methods (temperature scaling, isotonic regression; 2017-2020) calibrate single models and assume errors are independent when combining.",
+    "PRISMATIC models share the same photos and backbone, so their errors are correlated. Naive combination overstated confidence by about 2 times in a 2021 pilot.",
+    "The programme target was 33% straight-through settlement by 2023, at an error rate (settlement more than 10% from the engineer amount) under 5%."
+   ],
+   "advance_facts": [
+    "Straight-through settlement for at least 15% of claims in 2021, at an error rate under 5%.",
+    "A calibration method for combinations of correlated models.",
+    "Joint confidence estimates that are reliable within 2 percentage points."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "How to estimate the correlation of errors between models with limited labelled settlement outcomes.",
+     "why_not_readily_deducible": "Correlations vary by claim type, and the data were limited."
+    },
+    {
+     "uncertainty": "Whether a learned meta-model or an analytic combination gives better calibration.",
+     "why_not_readily_deducible": "The answer depends on data size and correlation structure."
+    },
+    {
+     "uncertainty": "Whether calibration holds as the claim mix changes.",
+     "why_not_readily_deducible": "The claim mix shifted after lockdown."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "March 2021",
+     "activity": "Assembled 48,000 claims with full engineer settlement as ground truth.",
+     "result": "Data set built."
+    },
+    {
+     "date": "April 2021",
+     "activity": "Naive combination of per-model confidences.",
+     "result": "Claimed confidence 95% versus actual 89%."
+    },
+    {
+     "date": "June 2021",
+     "activity": "Meta-model on per-model outputs and disagreement features.",
+     "result": "Calibration error 3.1 points."
+    },
+    {
+     "date": "August 2021",
+     "activity": "Correlation-aware analytic combination.",
+     "result": "2.4 points."
+    },
+    {
+     "date": "October 2021",
+     "activity": "Decision threshold for an error rate under 5%.",
+     "result": "18% of claims eligible."
+    },
+    {
+     "date": "December 2021",
+     "activity": "Documented results.",
+     "result": "Joint copula calibration planned for 2022."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Achieved: straight-through settlement for 18% of claims at the target error rate, with calibration error 2.4 points.",
+    "Open: raising the safe straight-through share toward 35%.",
+    "Excluded: payment systems, the customer journey and operational change."
+   ],
+   "era_notes": "Use: transformers, long-document encoders, temporal graph networks, quantisation-aware training, MLOps, Kubernetes, climate stress testing. Avoid: LLM, generative AI, foundation models, ChatGPT, diffusion models, copilots, agentic AI.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 6,
+   "project_id": "AMB-2021-007",
+   "project_name": "PRISMATIC manipulated and reused image detection",
+   "value": 4624000,
+   "programme": "PRISMATIC: computer-vision claims automation from customer photographs (2019-2024)",
+   "field_science_technology": "Computer science: computer vision and image forensics - detecting manipulated, staged and reused damage photographs in recompressed smartphone uploads",
+   "dates": "February 2021 - December 2021 (first year; planned to close 2022)",
+   "people": [
+    "Dr Ravi Kalsi, Head of Computer Vision, PhD Computer Vision (competent professional)",
+    "Dr Ingrid Solvang, Principal Research Scientist, graph and fraud ML, PhD Machine Learning (competent professional)"
+   ],
+   "baseline_facts": [
+    "Photo-based claims (74% of motor claims since 2020) create an incentive to submit old, borrowed or edited photos.",
+    "Published image-forensics detectors (splicing and copy-move; 2018-2020) reached high accuracy on high-quality benchmark images but dropped sharply after recompression, which phones and messaging apps apply.",
+    "Perceptual hashing detects exact or near-duplicate reuse, but at 3m photos a year naive comparison was too slow, and cropping defeated simple hashes.",
+    "EXIF metadata is easily stripped or forged.",
+    "Investigators confirmed 610 manipulated or reused photo cases in 2020."
+   ],
+   "advance_facts": [
+    "Detect reused photos (including cropped and recoloured ones) across the full 3m-photo archive, with recall of at least 90%.",
+    "Detect splicing and editing in recompressed uploads, with recall of at least 70% at under 1% false flags.",
+    "Forensics robust to recompression, which published detectors lacked."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether learned perceptual embeddings can detect cropped and recoloured reuse at archive scale.",
+     "why_not_readily_deducible": "Robustness to edits had to be traded against false matches between similar vehicles."
+    },
+    {
+     "uncertainty": "Whether splice detection can be made robust to multiple recompressions.",
+     "why_not_readily_deducible": "Compression destroys the artefacts that detectors rely on."
+    },
+    {
+     "uncertainty": "Whether staged damage (real damage, wrong incident) can be detected from images.",
+     "why_not_readily_deducible": "There is no visual artefact; only context."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "February 2021",
+     "activity": "Built an evaluation set from the 610 confirmed cases plus 20,000 controls.",
+     "result": "Set ready."
+    },
+    {
+     "date": "April 2021",
+     "activity": "Learned perceptual embeddings with approximate nearest-neighbour search.",
+     "result": "Reuse recall 93% at 0.3% false matches."
+    },
+    {
+     "date": "June 2021",
+     "activity": "Off-the-shelf splice detector on uploads.",
+     "result": "Recall 38%."
+    },
+    {
+     "date": "August 2021",
+     "activity": "Detector retrained on photos recompressed multiple times.",
+     "result": "Recall 61%."
+    },
+    {
+     "date": "October 2021",
+     "activity": "Context features for staging (location, weather, timing).",
+     "result": "Staged-incident flags with 24% precision."
+    },
+    {
+     "date": "December 2021",
+     "activity": "Documented.",
+     "result": "Subtle splices remain the weak point."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Achieved: reuse detection at 93% recall at archive scale, and splice recall raised from 38% to 61%.",
+    "Open: splices after recompression (the 70% target).",
+    "Excluded: investigator workflow and the counter-fraud referral process."
+   ],
+   "era_notes": "Use: transformers, long-document encoders, temporal graph networks, quantisation-aware training, MLOps, Kubernetes, climate stress testing. Avoid: LLM, generative AI, foundation models, ChatGPT, diffusion models, copilots, agentic AI.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 7,
+   "project_id": "AMB-2021-004",
+   "project_name": "PRISMATIC on-device guided photo capture",
+   "value": 4533000,
+   "programme": "PRISMATIC: computer-vision claims automation from customer photographs (2019-2024)",
+   "field_science_technology": "Computer science: computer vision and mobile computing - real-time on-device assessment of photo adequacy for downstream damage models",
+   "dates": "March 2021 - December 2021 (first year; planned to close 2022)",
+   "people": [
+    "Dr Ravi Kalsi, Head of Computer Vision, PhD Computer Vision (competent professional)",
+    "Dr Lucia Fenwright, Principal Data Scientist, PhD inertial sensing, MSc Machine Learning (competent professional)"
+   ],
+   "baseline_facts": [
+    "In 2020, 23% of customer damage photos were unusable for PRISMATIC (wrong angle, too far, blurred, dark), which forced follow-up requests and delays.",
+    "Generic camera-app quality checks (blur and exposure) do not judge whether the photo is adequate for damage assessment.",
+    "Compact mobile CNN architectures (2018-2020) ran classification at 20-60 ms on flagship phones. Amberlay's customers mostly use mid-range phones 2-3 years old.",
+    "PRISMATIC's segmentation model needs a server GPU and cannot run on the device.",
+    "No published method predicts on the device whether a photo will suffice for a specific downstream model."
+   ],
+   "advance_facts": [
+    "Real-time guidance under 150 ms per frame on mid-range phones.",
+    "Cut unusable photos from 23% to under 8%.",
+    "An on-device adequacy predictor distilled from the server-side damage models."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether a small model can predict the downstream model's performance on a photo.",
+     "why_not_readily_deducible": "Adequacy depends on subtle features the large model uses."
+    },
+    {
+     "uncertainty": "Whether latency targets can be met on mid-range hardware.",
+     "why_not_readily_deducible": "Hardware varies widely."
+    },
+    {
+     "uncertainty": "Whether guidance changes customer behaviour enough.",
+     "why_not_readily_deducible": "This is partly technical: guidance must be accurate enough to be trusted."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "March 2021",
+     "activity": "Labelled 60,000 photos with downstream IoU as the adequacy target.",
+     "result": "Set ready."
+    },
+    {
+     "date": "May 2021",
+     "activity": "Distilled adequacy model from the server model.",
+     "result": "Correlation 0.71 with downstream IoU."
+    },
+    {
+     "date": "July 2021",
+     "activity": "Latency on 14 mid-range phones.",
+     "result": "210 ms per frame; too slow."
+    },
+    {
+     "date": "September 2021",
+     "activity": "Architecture search under a latency constraint.",
+     "result": "170 ms."
+    },
+    {
+     "date": "November 2021",
+     "activity": "Field trial with 6,000 customers.",
+     "result": "Unusable photos fell to 11%."
+    },
+    {
+     "date": "December 2021",
+     "activity": "Documented.",
+     "result": "Quantisation-aware training planned for 2022."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Achieved: adequacy prediction correlation 0.71, and unusable photos down from 23% to 11% in trial.",
+    "Open: 150 ms latency on mid-range phones.",
+    "Excluded: app user-interface design and release."
+   ],
+   "era_notes": "Use: transformers, long-document encoders, temporal graph networks, quantisation-aware training, MLOps, Kubernetes, climate stress testing. Avoid: LLM, generative AI, foundation models, ChatGPT, diffusion models, copilots, agentic AI.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 8,
+   "project_id": "AMB-2020-003",
+   "project_name": "TRIPLOCK graph neural network fraud scoring",
+   "value": 4081000,
+   "programme": "TRIPLOCK: network analytics for organised claims and application fraud (2017-2022)",
+   "field_science_technology": "Computer science: machine learning - temporal graph networks with memory for fraud detection on a 60m-node claims graph",
+   "dates": "January 2021 - December 2021 (second year; planned to close 2022)",
+   "people": [
+    "Dr Mei-Lin Hartigan, Head of Counter-Fraud Analytics, PhD Graph Algorithms (competent professional)",
+    "Dr Ingrid Solvang, Principal Research Scientist, graph and fraud ML, PhD Machine Learning (competent professional)"
+   ],
+   "baseline_facts": [
+    "In 2020 TRIPLOCK's heterogeneous GNN improved average precision over motif features by 14%, using cluster-based sampling and time encodings on a 20m-node subgraph.",
+    "Full 60m-node temporal modelling was not achieved, and neighbourhood sampling lost 3-hop ring structure in 30% of rings.",
+    "Temporal graph network architectures with node memory were published in 2020, and tested on graphs of up to a few million edges.",
+    "Generalisation to unseen ring types was weaker (+6%).",
+    "The graph had grown to 64m nodes and 210m edges."
+   ],
+   "advance_facts": [
+    "Temporal GNN on the full 64m-node graph within the daily refresh window.",
+    "Average precision improvement over motifs of at least 20%.",
+    "Better generalisation to unseen ring types (at least +12%)."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether node-memory temporal architectures can scale by about 50 times.",
+     "why_not_readily_deducible": "Memory updates are sequential in time, which limits parallelism."
+    },
+    {
+     "uncertainty": "Whether memory captures slow ring formation over months.",
+     "why_not_readily_deducible": "Memory decay over long horizons was untested."
+    },
+    {
+     "uncertainty": "Whether generalisation improves with temporal memory.",
+     "why_not_readily_deducible": "This was unknown."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2021",
+     "activity": "Implemented a temporal graph network with node memory.",
+     "result": "Ran at 20m nodes."
+    },
+    {
+     "date": "April 2021",
+     "activity": "Parallelised memory updates by time-sliced batches.",
+     "result": "Full 64m graph trained in 30 hours."
+    },
+    {
+     "date": "June 2021",
+     "activity": "Daily incremental inference.",
+     "result": "2.6 hours."
+    },
+    {
+     "date": "August 2021",
+     "activity": "Long-horizon memory with multi-rate decay.",
+     "result": "Average precision +21% over motifs."
+    },
+    {
+     "date": "October 2021",
+     "activity": "Unseen-ring-type evaluation.",
+     "result": "+11%."
+    },
+    {
+     "date": "December 2021",
+     "activity": "Analysis of misses.",
+     "result": "Newly formed rings with no history missed: cold start."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Achieved: temporal GNN on the full graph, +21% average precision, with daily inference in 2.6 hours.",
+    "Open: cold start for new rings.",
+    "Excluded: alert routing and investigator tools."
+   ],
+   "era_notes": "Use: transformers, long-document encoders, temporal graph networks, quantisation-aware training, MLOps, Kubernetes, climate stress testing. Avoid: LLM, generative AI, foundation models, ChatGPT, diffusion models, copilots, agentic AI.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 9,
+   "project_id": "AMB-2020-001",
+   "project_name": "SOLSTICE proxy-discrimination detection",
+   "value": 4051000,
+   "programme": "SOLSTICE: real-time big-data pricing engine programme (2017-2021)",
+   "field_science_technology": "Computer science: statistical machine learning - validating counterfactual proxy-discrimination tests across new-business and renewal pricing models",
+   "dates": "January 2021 - October 2021 (final year; R&D ended October 2021)",
+   "people": [
+    "Dr Rhiannon Talbot, Head of Pricing Science, PhD Statistical Learning, FIA (competent professional)"
+   ],
+   "baseline_facts": [
+    "In 2020 SOLSTICE developed a counterfactual test that perturbs factors within risk-equivalent groups. It found two rating factors acting as partial proxies (proxy shares of 22% and 31%), stable in 96% of bootstrap resamples.",
+    "The method had been applied only to new-business motor models.",
+    "Renewal models, which the 2022 pricing-practices rules will align with new business, use different features, including tenure.",
+    "Ecological (area-level) inference was shown to be biased by 30-50%.",
+    "Published fairness tooling still assumed protected attributes."
+   ],
+   "advance_facts": [
+    "Validate the method on renewal and home models.",
+    "Measure false-discovery control across 3,000 factors.",
+    "Codify the method for model governance."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether risk-equivalent grouping works for renewal features such as tenure, which are correlated with age.",
+     "why_not_readily_deducible": "Grouping could confound age and tenure."
+    },
+    {
+     "uncertainty": "Whether false discoveries are controlled at scale.",
+     "why_not_readily_deducible": "Multiple testing across 3,000 factors was unaddressed."
+    },
+    {
+     "uncertainty": "Whether home models behave similarly.",
+     "why_not_readily_deducible": "Home models use different geography."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2021",
+     "activity": "Applied to renewal motor models.",
+     "result": "Tenure grouping confounded age."
+    },
+    {
+     "date": "March 2021",
+     "activity": "Age-stratified grouping.",
+     "result": "Results stable; one additional factor flagged."
+    },
+    {
+     "date": "May 2021",
+     "activity": "False-discovery-rate control via knockoff factors.",
+     "result": "Estimated false-discovery rate 4%."
+    },
+    {
+     "date": "July 2021",
+     "activity": "Applied to home models.",
+     "result": "One area factor flagged with a 19% proxy share."
+    },
+    {
+     "date": "October 2021",
+     "activity": "Codified and handed to model governance.",
+     "result": "R&D ended."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Resolved: method validated on renewal and home models, with false discoveries controlled at 4%. R&D ended in October 2021.",
+    "Pricing remediation decisions for the 2022 pricing-practices rules are commercial and regulatory work and are excluded.",
+    "SOLSTICE ends in 2021."
+   ],
+   "era_notes": "Use: transformers, long-document encoders, temporal graph networks, quantisation-aware training, MLOps, Kubernetes, climate stress testing. Avoid: LLM, generative AI, foundation models, ChatGPT, diffusion models, copilots, agentic AI.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 10,
+   "project_id": "AMB-2021-002",
+   "project_name": "VERITAS liability narrative extraction for automated decisions",
+   "value": 3631000,
+   "programme": "VERITAS: document intelligence for claims and underwriting documents (2018-2022)",
+   "field_science_technology": "Computer science: natural language processing - extracting liability facts, admissions and hedged statements from accident narratives",
+   "dates": "March 2021 - December 2021 (first year; planned to close 2022)",
+   "people": [
+    "Dr Elspeth Quayle, NLP Lead, PhD Computational Linguistics (competent professional)"
+   ],
+   "baseline_facts": [
+    "Liability decisions (who was at fault) were made by handlers reading accident narratives, engineer reports and statements.",
+    "VERITAS's domain transformer (2020) gave +6.0 F1 on extraction tasks. Long-document handling reached within 3-4 F1 of short documents in 2021.",
+    "Published negation and hedge detection (clinical NLP, 2009-2020) addressed medical text, not accident narratives with legalistic hedging ('may have been', 'I don't think I').",
+    "Automated decisions need high precision: wrongly extracting an admission is costly.",
+    "Amberlay had 26,000 narratives with handler-coded liability facts."
+   ],
+   "advance_facts": [
+    "Extract manoeuvres, right of way and admissions with precision of at least 95% at recall of at least 80%.",
+    "Correct handling of negation and hedging, with error under 5%.",
+    "Liability-fact extraction feeding straight-through decisions."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether hedged admissions can be distinguished from admissions reliably.",
+     "why_not_readily_deducible": "Hedging is subtle and varies by writer."
+    },
+    {
+     "uncertainty": "Whether facts spread across several documents can be reconciled.",
+     "why_not_readily_deducible": "Narratives conflict."
+    },
+    {
+     "uncertainty": "Whether precision targets are reachable with 26,000 examples.",
+     "why_not_readily_deducible": "The learning curve was unknown."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "March 2021",
+     "activity": "Fine-tuned the domain transformer on liability facts.",
+     "result": "Precision 91%, recall 78%."
+    },
+    {
+     "date": "May 2021",
+     "activity": "Negation and hedge tagging as an auxiliary task.",
+     "result": "Precision 93%."
+    },
+    {
+     "date": "July 2021",
+     "activity": "Cross-document reconciliation.",
+     "result": "Conflicts flagged in 11% of claims."
+    },
+    {
+     "date": "September 2021",
+     "activity": "Precision-oriented thresholding.",
+     "result": "Precision 95% at recall 76%."
+    },
+    {
+     "date": "November 2021",
+     "activity": "Error analysis.",
+     "result": "Hedged and negated statements account for 62% of remaining errors."
+    },
+    {
+     "date": "December 2021",
+     "activity": "Documented.",
+     "result": "Hedging work carried into 2022."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Achieved: 95% precision at 76% recall, with conflicts flagged.",
+    "Open: hedged and negated statements.",
+    "Excluded: the decision rules and claims workflow."
+   ],
+   "era_notes": "Use: transformers, long-document encoders, temporal graph networks, quantisation-aware training, MLOps, Kubernetes, climate stress testing. Avoid: LLM, generative AI, foundation models, ChatGPT, diffusion models, copilots, agentic AI.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  }
+ ]
+}

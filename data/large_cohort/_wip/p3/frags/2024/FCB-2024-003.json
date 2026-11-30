@@ -1,0 +1,86 @@
+{
+ "overview": "FORESIGHT's largest project. Ferngrove plans production and stock from forecasts for about 40,000 SKU-customer-week series, organised in a hierarchy from total business to individual SKU at individual customer. Demand is heavily promoted, intermittent at low levels, and constantly churned by reformulated and new SKUs. Published reconciliation methods give coherent forecasts across a hierarchy but assume roughly Gaussian errors and a stable hierarchy, and the FY2023 feasibility study showed their 80% intervals covered only 58% of outcomes in promoted weeks. In FY2024 the team developed promotion-aware base models with cannibalisation features and a sample-based reconciliation that does not assume Gaussian errors. In back-tests, promoted-week weighted MAPE fell from 61% to 44% and interval coverage rose to 76%, but for new SKUs with under 26 weeks of history coverage was only 49%. Work continues into FY2025. Vendor integration, dashboards and production deployment are excluded.",
+ "aif_brief": {
+  "project_name": "Probabilistic hierarchical demand forecasting",
+  "programme": "FCB-P09 FORESIGHT: AI for demand and process - machine-learning method development for demand and process, started July 2023 after a FY2023 feasibility study",
+  "field_science_technology": "Mathematics and computer science: statistical machine learning - probabilistic forecasting and non-Gaussian reconciliation across large, changing hierarchies of intermittent, promoted time series",
+  "dates": "Project start July 2023; FY2024 phase July 2023 to June 2024; continues into FY2025",
+  "people": [
+   "Dr Priya Natarajan, Head of Data Science & AI (competent professional)",
+   "Dr Marta Kowalczyk, Principal Machine Learning Scientist, forecasting lead (competent professional)"
+  ],
+  "baseline_facts": [
+   "Ferngrove forecasts about 40,000 SKU-customer-week series in a seven-level hierarchy (total, division, brand, category, SKU, customer, SKU-customer); 38% of SKU-customer series have zero demand in more than half of weeks.",
+   "The FY2023 feasibility study measured the existing planning system's statistical forecast at 38% weighted MAPE overall and 61% in promoted weeks at SKU-customer-week level.",
+   "Published trace-minimisation (MinT-style) reconciliation, established since 2019, produces coherent point forecasts and Gaussian intervals; on Ferngrove data its 80% intervals covered 58% of outcomes in promoted weeks.",
+   "Gradient-boosted tree models, which led a major public retail forecasting competition in 2020, and deep models such as DeepAR-style and transformer-based architectures give good point forecasts but are not coherent across a hierarchy and are poorly calibrated for intermittent series.",
+   "Time-series foundation models released in late 2023 and 2024 offered zero-shot forecasts; in feasibility tests they did not use promotion plans and gave 52% promoted-week weighted MAPE.",
+   "No published method handled promotion cannibalisation between sibling SKUs within a reconciled probabilistic framework, or a hierarchy whose leaves change through reformulation."
+  ],
+  "advance_facts": [
+   "Coherent probabilistic forecasts across the full hierarchy with 80% intervals covering 78-82% of outcomes for established SKUs, including promoted weeks.",
+   "Promoted-week weighted MAPE below 45% at SKU-customer-week level.",
+   "A reconciliation method that works on forecast samples from non-Gaussian, intermittent base models and preserves coherence for every sample.",
+   "A representation of cannibalisation between sibling SKUs that improves both promoted and non-promoted sibling forecasts; this goes beyond published reconciliation and competition methods."
+  ],
+  "uncertainties": [
+   {
+    "uncertainty": "Whether sample-based reconciliation could keep calibration at the bottom level while enforcing coherence for 40,000 series.",
+    "why_not_readily_deducible": "Published reconciliation theory gives guarantees for Gaussian errors; behaviour for intermittent, skewed distributions was unknown, and the computational load at this scale was untested."
+   },
+   {
+    "uncertainty": "How to model cannibalisation so that a promotion lowers sibling forecasts by the right amount.",
+    "why_not_readily_deducible": "Cannibalisation varies by brand, pack and depth of discount; whether it could be learned from the data available without overfitting was not known."
+   },
+   {
+    "uncertainty": "Whether base models trained on established SKUs could forecast reformulated SKUs that replace them.",
+    "why_not_readily_deducible": "The relationship between a replaced SKU's history and its successor's demand had not been modelled in a reconciled setting."
+   },
+   {
+    "uncertainty": "Whether gains in back-tests would be stable across seasons and the 2022-23 inflation period.",
+    "why_not_readily_deducible": "Demand patterns shifted with price increases; stability under such shifts could only be found by rolling-origin testing."
+   }
+  ],
+  "work_chronology": [
+   {
+    "date": "July to August 2023",
+    "activity": "Built a rolling-origin back-test over 104 weeks of history and reproduced the published reconciliation baseline.",
+    "result": "Baseline confirmed: 61% promoted-week weighted MAPE, 58% interval coverage in promoted weeks."
+   },
+   {
+    "date": "September to November 2023",
+    "activity": "Developed gradient-boosted quantile base models with promotion depth, display and sibling-promotion features.",
+    "result": "Promoted-week weighted MAPE 49%; sibling-promotion features improved non-promoted siblings by 4 points."
+   },
+   {
+    "date": "December 2023 to January 2024",
+    "activity": "Developed sample-based reconciliation using a copula over base-model quantiles and projected each sample onto the coherent subspace.",
+    "result": "Coherence exact for all samples; CRPS improved 21% over Gaussian reconciliation; run time 3.2 hours for the full hierarchy."
+   },
+   {
+    "date": "February 2024",
+    "activity": "Tested time-series foundation models as base models within the reconciliation.",
+    "result": "No gain over gradient-boosted base models on promoted weeks; retained as a comparison only."
+   },
+   {
+    "date": "March to April 2024",
+    "activity": "Tuned cannibalisation through a learned sibling-interaction term and re-ran the back-test.",
+    "result": "Promoted-week weighted MAPE 44%; 80% coverage 76% for established SKUs."
+   },
+   {
+    "date": "May to June 2024",
+    "activity": "Evaluated new SKUs with under 26 weeks of history (412 SKUs).",
+    "result": "Coverage 49% and weighted MAPE 72%: cold-start remains the main gap."
+   }
+  ],
+  "outcome_and_boundary": [
+   "Resolved: coherent, non-Gaussian probabilistic reconciliation at full scale, and promoted-week accuracy (44%) within target for established SKUs.",
+   "Unresolved: calibration for new and reformulated SKUs (49% coverage); this is the FY2025 work.",
+   "Excluded and not claimed: integration with the vendor planning system, planner dashboards, the MLOps deployment pipeline and production scoring, which run in a separate production cloud account; only R&D training compute in the dedicated R&D cloud account is claimed.",
+   "Model outputs were not used to drive production planning during the R&D phase."
+  ],
+  "era_notes": "Use 2023-25 terms: 'probabilistic forecasting', 'hierarchical reconciliation', 'CRPS', 'weighted quantile loss', 'interval coverage', 'conformal prediction', 'gradient-boosted trees', 'hybrid physics-ML model', 'convolutional neural network', 'anomaly detection'. Transformer-based time-series models and the time-series foundation models released in 2024 may be named only as baselines. Avoid: 'LLM', 'generative AI', 'agentic', 'ChatGPT-style', 'AI-powered' marketing language. Do not describe production deployment, dashboards or planner tools as part of the R&D.",
+  "writer_only_plant": null,
+  "writer_only_hard_negative": null
+ }
+}
