@@ -46,6 +46,13 @@ Dev-set numbers so far (the first 200 labelled mentions, now a tuning set): prec
 4. Commit and push as work lands.
 5. The visualisation plan is not started and still awaits Harry's go-ahead and decisions.
 
+## Progress on ms (2026-11-30 evening)
+
+Next steps 1–4 and the blind labelling of sample 2 are done; see "Progress on ms" in `ROUND2_NOTES.md`. **Final
+untuned linking precision: 0.70** (unambiguous 0.72, ambiguous 0.69; targets 0.90 / 0.80), with 16.5% of kept
+links not a concept. Retrieval is unchanged (recall@1 0.98). The reproducibility check is still to do, and `results.md`
+lacks the comparison rows because `fingerprint/embeddings` and `fingerprint/hardfacts` are still only on the laptop.
+
 ## Data on ms
 
 Nothing heavy is in git. On ms the same paths are used as on the laptop:

@@ -16,7 +16,13 @@ Stopped mid-way on 2026-11-30 at the coordinator's request. Nothing is committed
   It has 200 rows (100 unambiguous, 100 ambiguous), 147 distinct surfaces and no overlap with the first sample's
   surfaces. No tuning after the draw.
 - `labels/make_blind_sample_2.py` writes `labels/blind_sample_2.jsonl` (same format as `blind_sample.jsonl`; candidates
-  sorted by title so the choice is not signalled). A fresh agent is labelling it into `labels/labels_2.jsonl`.
+  sorted by title so the choice is not signalled). A fresh agent labelled it blind into `labels/labels_2.jsonl` (it read only the blind file).
+- **Final, untuned accuracy (sample 2)**, from `eval_labels.py --labels labels/labels_2.jsonl --sample label_sample_2.csv
+  --blind labels/blind_sample_2.jsonl`: precision of kept links **0.70** (unambiguous 72/100, ambiguous 69/100);
+  0.73 leaving out low-confidence labels. Of 200 kept links: 141 right, 5 wrong among candidates, 21 with no
+  correct candidate, 33 not a concept (16.5%; target under 5%). Targets (90% / 80%) not met. Dev set was 0.76, so
+  the tuning overfits a little. Labeller's judgement calls: units (kHz, kPa) marked not_a_concept; broader
+  articles accepted at medium confidence (Potency (pharmacology) ×7, Extrusion, Alkali, Orchestration (computing)).
 - **The sibling prototypes `fingerprint/embeddings` and `fingerprint/hardfacts` are not on ms** (untracked, laptop
   only). `run.py` now skips the comparison bullets when their score files are missing, and the `results.md`
   committed from ms therefore has **no "other prototype" or "combined" rows**. Copy those two folders' `scores*.csv`
