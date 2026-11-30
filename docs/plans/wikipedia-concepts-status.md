@@ -55,6 +55,18 @@ cache, reruns are exact with 0 API calls; from a clean cache `scores.csv` is ide
 flip because the embedding API is not bit-deterministic. `results.md` has its comparison rows again. Round 2 is
 finished; what remains is optional quality work (see `ROUND2_NOTES.md`, step 6) and the visualisation decisions.
 
+## Visualisation: claim concept map (2026-11-30, built)
+
+Harry asked for a fuller graph (claim concepts plus one or two generations of linked articles) shown like the
+wikiwalk explorer, for an assessor. Built in `fingerprint/wikiconcepts/`: `graph.py` (graph, structure, embeddings,
+clusters, areas), `explore.py` (layouts, claim placement, similarity, data export) and `explorer/` (the page; see
+its README). 21,408 articles: 1,408 named, 12,000 one step out, 8,000 two steps out. This settles the
+visualisation plan's decisions as: copy and adapt (decision 1), straight to the explorer (2), context nodes
+included (3), claim on the map, compare, text and similar views (4), local or Tailscale only (5). The static report,
+paths view and Phase E (do the graph measures add signal?) are not done.
+
+Served on ms over Tailscale: http://100.83.50.97:8767/ (tmux session `claimmap`).
+
 ## Data on ms
 
 Nothing heavy is in git. On ms the same paths are used as on the laptop:

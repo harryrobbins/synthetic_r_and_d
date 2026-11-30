@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claim concept map</title>
+<meta name="description" content="Where each R&D claim sits among the Wikipedia concepts it names, and which claims are like it.">
+<link rel="stylesheet" href="style.css">
+<script>try { const t = localStorage.getItem("ccm-theme"); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
+</head>
+<body>
+<div id="loading"><div><div class="spinner"></div>Loading the concept map…</div></div>
+
+<main id="stage">
+  <div id="graph"></div>
+  <div id="labels"></div>
+</main>
+<div id="tooltip" hidden></div>
+
+<aside id="rail" class="glass" aria-label="Claims">
+  <header>
+    <h1>Claim concept map <span>· Wikipedia</span></h1>
+    <p id="stats" class="muted"></p>
+  </header>
+  <div class="search">
+    <input id="q" type="search" placeholder="Find a claim, company, project or concept" autocomplete="off" aria-label="Search">
+    <ul id="results" role="listbox"></ul>
+  </div>
+  <div class="filters">
+    <select id="f-sector" class="plain" aria-label="Sector"></select>
+    <select id="f-sort" class="plain" aria-label="Sort claims">
+      <option value="id">Sort: claim id</option>
+      <option value="spread">Sort: widest spread</option>
+      <option value="outside">Sort: most outside S&amp;T</option>
+      <option value="concepts">Sort: most concepts</option>
+    </select>
+  </div>
+  <div id="claim-list" role="list"></div>
+</aside>
+
+<div id="top" class="glass">
+  <div class="seg" id="layout" title="How the map is laid out">
+    <button data-v="meaning" class="on" title="Nearby articles mean similar things (3-D UMAP of their embeddings)">Meaning</button>
+    <button data-v="links" title="Nearby articles link to each other (3-D UMAP of the link structure)">Links</button>
+  </div>
+  <div class="seg" id="gens" title="How far out from the claims' own concepts to show">
+    <button data-v="0" title="Only the 1,408 articles the claims name">Named</button>
+    <button data-v="1" title="Plus articles linked to them">+1 step</button>
+    <button data-v="2" class="on" title="Plus articles linked to those">+2 steps</button>
+  </div>
+  <select id="colour" class="plain" aria-label="Colour by">
+    <option value="area">Colour: technology area</option>
+    <option value="gen">Colour: steps from a claim</option>
+    <option value="df">Colour: claims naming it</option>
+  </select>
+  <span class="sep"></span>
+  <button class="ibtn" id="t-edges" aria-pressed="true" title="Show links between articles">⌇</button>
+  <button class="ibtn" id="t-claims" aria-pressed="true" title="Show every claim as a ring">◎</button>
+  <button class="ibtn" id="t-labels" aria-pressed="true" title="Show area and cluster names">Aa</button>
+  <button class="ibtn" id="t-spin" aria-pressed="false" title="Rotate slowly">↻</button>
+  <button class="ibtn" id="t-theme" title="Light or dark">◐</button>
+  <button class="ibtn" id="t-help" title="How to read this map">?</button>
+</div>
+
+<button class="ibtn mob glass" id="menu-btn" title="Claims" aria-label="Show claims">☰</button>
+<div id="legend" class="glass"></div>
+
+<div id="zoombar" class="glass">
+  <button class="ibtn" id="z-in" title="Zoom in" aria-label="Zoom in">+</button>
+  <button class="ibtn" id="z-out" title="Zoom out" aria-label="Zoom out">−</button>
+  <button class="ibtn" id="z-fit" title="Frame the selection (or everything)" aria-label="Frame">⤢</button>
+</div>
+
+<aside id="panel" class="glass" hidden aria-label="Details"></aside>
+
+<div id="intro" class="glass" hidden>
+  <h3>How to read this map</h3>
+  <ul>
+    <li><b>Each dot is a Wikipedia article.</b> The bright ones are named in at least one claim; the rest are linked to them, one or two steps out.</li>
+    <li><b>Colour is the technology area.</b> Grey dots are business, law or society: outside science and technology.</li>
+    <li><b>Position:</b> in <i>Meaning</i>, nearby dots mean similar things; in <i>Links</i>, they link to each other. Distances on the map are a guide only; every score shown is computed in the full space.</li>
+    <li><b>Rings are claims</b>, placed among the concepts they name. Pick one on the left to see where it sits, read its text with the concepts marked, and compare it with similar claims.</li>
+  </ul>
+  <div class="acts"><button class="btn" id="intro-ok">Got it</button></div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
