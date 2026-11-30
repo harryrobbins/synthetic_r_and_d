@@ -3,7 +3,7 @@
 **Synthetic test data.** Every company, person, product and figure is invented. Identifiers are deliberately
 invalid (`ZZ` company numbers, `99999…` UTRs) so they cannot match a real entity.
 
-111 claims at the level of the R&D Additional Information Form (AIF): short text fields per project plus company
+131 claims at the level of the R&D Additional Information Form (AIF): short text fields per project plus company
 and cost metadata. They can be merged with the colleague's GForm/AIF generator output (same text column names).
 
 | Part | Claims | What |
@@ -11,6 +11,7 @@ and cost metadata. They can be merged with the colleague's GForm/AIF generator o
 | cohort 1 | 11 | The long-form packs in `claims/`, converted to AIF rows (text extracted verbatim from section 3). |
 | cohort 2 originals | 50 | 25 Software & AI, 25 other sectors. Version 1. |
 | cohort 2 resubmissions | 50 | One per original, same UTR and period, `supersedes` the original. Usually a different agent. |
+| cohort 3 (long-form) | 20 | 10 original + resubmission pairs written as full claim packs (6,000–9,300 words each) in `claims/L0NN-*`, one per main resubmission type; 5 Software & AI, 5 other. AIF rows extracted from each pack's section 3. |
 
 ## Files
 
@@ -33,7 +34,11 @@ and cost metadata. They can be merged with the colleague's GForm/AIF generator o
 2. `generate.py` asks `deepseek/deepseek-v4-flash` (via the LiteLLM proxy) to write the six AIF text fields per
    project. Originals are written first. Each resubmission is then written from its original's text, the list of
    figure changes and a text instruction tied to each change. The new agent's house style is also applied.
-3. `extract_existing.py` converts the cohort-1 packs. Their figures come from `plans/costs/`; each text field is
+3. Cohort 3: `spec.py --longform --seed 20261204` → `spec_longform.json`; `longform_briefs.py` renders one brief per
+   pair in `plans/longform/` (exact cost schedules, plants, the resubmission's changes); ten Claude Sonnet agents
+   each wrote one pair as full packs following `plans/_writer-brief.md` and the `rd-claim-synthesis` skill;
+   `extract_longform.py` parses their AIF sections and checks each pack's total QE against the spec.
+4. `extract_existing.py` converts the cohort-1 packs. Their figures come from `plans/costs/`; each text field is
    checked to appear verbatim in the pack.
 
 ## Ground truth
@@ -42,6 +47,11 @@ Assumption: the core R&D story of each original is eligible as specified. The on
 claim are the engineered issues listed in `ground_truth.csv`. Every difference between claimed and correct figures
 is explained by an issue (asserted in `spec.py`). `narrative_quality` (strong/adequate/weak) is recorded
 separately: weak text is a presentation risk, not an engineered cost error.
+
+**Simplifications in the relief model** (applied identically to claimed and correct figures, so overclaim amounts
+are consistent): a profitable legacy-SME claim is valued at 25% of the 86% additional deduction even where the
+deduction exceeds profit (in reality the excess becomes a loss to surrender or carry forward); employer NIC uses a
+single rate per period; the PAYE/NIC cap and going-concern tests are not modelled.
 
 **Issues planted in originals:**
 
@@ -80,6 +90,8 @@ use mainstream agents, and some claims by aggressive agents are legitimate.
 python3 scripts/aif_cohort/extract_existing.py
 python3 scripts/aif_cohort/spec.py
 python3 scripts/aif_cohort/generate.py        # cached in raw/; reruns only call the LLM for missing/changed prompts
+python3 scripts/aif_cohort/spec.py --longform --seed 20261204 && python3 scripts/aif_cohort/longform_briefs.py  # cohort 3 briefs
+python3 scripts/aif_cohort/extract_longform.py && python3 scripts/aif_cohort/generate.py                       # fold packs in
 uv run scripts/aif_cohort/features.py
 ```
 

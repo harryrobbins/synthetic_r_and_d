@@ -204,7 +204,7 @@ def rows_for(c, text, agents, cohort):
             "total_qualifying_expenditure": c["total_qualifying_expenditure"],
             **{k: c["costs"].get(k, 0) for k in COST_COLUMNS},
             "project_number_within_submission": i,
-            "project_qualifying_expenditure": (c.get("project_spend") or [""] * 99)[i - 1],
+            "project_qualifying_expenditure": (c.get("project_spend") or [])[i - 1] if i <= len(c.get("project_spend") or []) and len(c.get("project_spend") or []) == len(text["projects"]) else "",
             **{k: p[k] for k in TEXT_COLUMNS},
         })
     return out
@@ -264,19 +264,23 @@ def main():
                       "claimed_scheme": e["scheme"], "correct_scheme": et["correct_scheme"],
                       "claimed_benefit": e["claimed_benefit"], "correct_benefit": et["correct_benefit"],
                       "benefit_overclaim": e["claimed_benefit"] - et["correct_benefit"]})
-    for c in originals + resubs:
-        t = otext.get(c["claim_id"]) or rtext[c["claim_id"]]
-        rows += rows_for(c, t, agents, "cohort2")
-        records.append({**c, "company_name": t["company_name"], "product_or_platform":
-                        (otext.get(c["claim_id"]) or otext[c["supersedes"]]).get("product_or_platform"),
-                        "projects": t["projects"]})
+    # cohort 3: long-form packs written by agents (scripts/aif_cohort/extract_longform.py)
+    longform = json.loads((OUT / "longform.json").read_text()) if (OUT / "longform.json").exists() and not args.limit else []
+    lf_text = {c["claim_id"]: c for c in longform}
+    items = [(c, otext.get(c["claim_id"]) or rtext[c["claim_id"]], "cohort2", otext) for c in originals + resubs]
+    items += [(c, c, "cohort3", lf_text) for c in longform]
+    for c, t, cohort, texts in items:
+        rows += rows_for(c, t, agents, cohort)
+        extra = {"product_or_platform": (otext.get(c["claim_id"]) or otext[c["supersedes"]]).get("product_or_platform")} \
+            if cohort == "cohort2" else {}
+        records.append({**c, "company_name": t["company_name"], **extra, "projects": t["projects"]})
         rv = c.get("revision") or {}
         tr = c["truth"]
         sim = ""
-        if c["version"] == 2:
-            sim = round(jaccard(text_of(otext[c["supersedes"]]["projects"]), text_of(t["projects"])), 3)
+        if c["version"] == 2 and c["supersedes"] in texts:
+            sim = round(jaccard(text_of(texts[c["supersedes"]]["projects"]), text_of(t["projects"])), 3)
         truth.append({
-            "claim_id": c["claim_id"], "cohort": "cohort2", "version": c["version"], "supersedes": c.get("supersedes") or "",
+            "claim_id": c["claim_id"], "cohort": cohort, "version": c["version"], "supersedes": c.get("supersedes") or "",
             "label": tr["label"], "engineered_illegitimate": tr["engineered_illegitimate"],
             "engineered_issues": json.dumps(tr["engineered_issues"]),
             "issue_types": "|".join(i["issue"] for i in tr["engineered_issues"]),
@@ -295,6 +299,7 @@ def main():
             "changes": json.dumps(rv.get("changes", [])),
             "unjustified_change": any(not ch["justified_by_text"] for ch in rv.get("changes", [])) if rv else "",
             "text_shingle_jaccard_vs_original": sim,
+            "source_pack": c.get("source_pack", ""),
         })
 
     suffix = f"_sample{args.limit}" if args.limit else ""
@@ -305,7 +310,7 @@ def main():
     # claims.jsonl is what a tool under test may see: strip every ground-truth / generation-control key.
     # The full records (with truth) go to claims_full.jsonl, organiser-only.
     hidden = {"truth", "plants", "revision", "base_quality", "true_total_relevant_expenditure",
-              "added_projects", "cost_lines", "source_pack"}
+              "added_projects", "cost_lines"}
     with open(OUT / f"claims{suffix}.jsonl", "w", encoding="utf-8") as f, \
             open(OUT / f"claims_full{suffix}.jsonl", "w", encoding="utf-8") as g:
         for r in records:
