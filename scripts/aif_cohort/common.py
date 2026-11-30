@@ -45,7 +45,7 @@ COST_COLUMNS = [
 
 # meta-commentary only; technical uses of words like "synthetic" (synthetic data/route) or "inflation" are fine
 BANNED = re.compile(
-    r"\b(fictional|fictitious|hackathon|synthetic test data|test data|overclaim\w*|red flag\w*|"
+    r"\b(fictional|fictitious|hackathon|synthetic test data|overclaim\w*|red flag\w*|"
     r"questionable|aggressive (claim|adviser|agent)\w*|not eligible for|ineligible for relief|as an ai)\b",
     re.I,
 )

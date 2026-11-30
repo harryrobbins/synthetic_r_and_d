@@ -254,6 +254,10 @@ def split(rng, total, n):
 
 
 # ---------------------------------------------------------------- originals
+ID_PREFIX = "N"
+COHORT = "cohort2"
+
+
 def make_original(rng, i, focus, base_quality, plant):
     if focus:
         sector = FOCUS["sector"]
@@ -292,7 +296,7 @@ def make_original(rng, i, focus, base_quality, plant):
 
     n_proj = min(4, max(1, int(rng.lognormvariate(.6, .6))))
     c = {
-        "claim_id": f"N{i:03d}", "cohort": "cohort2", "version": 1, "supersedes": None,
+        "claim_id": f"{ID_PREFIX}{i:03d}", "cohort": COHORT, "version": 1, "supersedes": None,
         "company_name": None,  # LLM invents a fictional name; spec gives identifiers
         "company_number": f"ZZ{rng.randint(100000, 999999)}",
         "utr": f"99999{rng.randint(10000, 99999)}",
@@ -350,7 +354,7 @@ def make_original(rng, i, focus, base_quality, plant):
 def make_resub(rng, orig, rtype, j):
     cls = REVISION_TYPES[rtype][0]
     r = copy.deepcopy(orig)
-    r.update(claim_id=f"N{j:03d}", version=2, supersedes=orig["claim_id"], plants=[])
+    r.update(claim_id=f"{ID_PREFIX}{j:03d}", version=2, supersedes=orig["claim_id"], plants=[])
     same_agent = rtype in ("arithmetic_correction", "scheme_correction") and rng.random() < .5 \
         or rng.random() < .08
     if same_agent:
@@ -585,28 +589,46 @@ def add_process_signals(originals, resubs, seed):
             "note": "correlated with, not determined by, the resubmission class"}
 
 
+# cohort 3: 10 long-form pairs written by agents as full claim packs, one of each main type
+LONGFORM_TYPES = ["missed_cost_added", "ineligible_removed", "scheme_correction", "rearticulation",
+                  "apportionment_uplift", "scope_creep", "category_stuffing", "eris_gaming",
+                  "boilerplate_rewrite", "fix_plus_padding"]
+
+
 def main():
+    global ID_PREFIX, COHORT
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=20261130)
+    ap.add_argument("--longform", action="store_true",
+                    help="cohort 3: 10 pairs for long-form packs (IDs L001-L020) -> data/aif_cohort/spec_longform.json")
     args = ap.parse_args()
     rng = random.Random(args.seed)
 
-    types = [t for t, (_, n) in REVISION_TYPES.items() for _ in range(n)]
-    rng.shuffle(types)
-    focus_flags = [True] * int(N_ORIGINALS * FOCUS_SHARE) + [False] * (N_ORIGINALS - int(N_ORIGINALS * FOCUS_SHARE))
+    if args.longform:
+        ID_PREFIX, COHORT = "L", "cohort3"
+        n = len(LONGFORM_TYPES)
+        types = LONGFORM_TYPES[:]
+        rng.shuffle(types)
+    else:
+        n = N_ORIGINALS
+        types = [t for t, (_, k) in REVISION_TYPES.items() for _ in range(k)]
+        rng.shuffle(types)
+    focus_flags = [True] * int(n * FOCUS_SHARE) + [False] * (n - int(n * FOCUS_SHARE))
     rng.shuffle(focus_flags)
 
     originals, resubs = [], []
-    for i in range(N_ORIGINALS):
+    for i in range(n):
         rtype = types[i]
         # base quality of the original: weaker originals invite legitimate fixes, stronger ones aggressive padding
         cls = REVISION_TYPES[rtype][0]
         bq = rng.choices(["strong", "adequate", "weak"],
                          [.3, .5, .2] if cls != "legitimate" else [.2, .5, .3])[0]
+        if args.longform and bq == "weak":
+            bq = "adequate"  # long-form packs are meant for detailed analysis: no throwaway originals
         o = make_original(rng, i + 1, focus_flags[i], bq, NEEDS_PLANT.get(rtype))
         originals.append(o)
     for i, o in enumerate(originals):
-        resubs.append(make_resub(rng, o, types[i], N_ORIGINALS + i + 1))
+        resubs.append(make_resub(rng, o, types[i], n + i + 1))
     for o, r in zip(originals, resubs):
         if r["revision"]["type"] == "arithmetic_correction":
             # the original's NIC/pension arithmetic was wrong; the resubmission's figure is correct
@@ -620,7 +642,7 @@ def main():
             "agents": [dict(zip(["agent_id", "name", "kind", "aggressive", "style"], a)) for a in AGENTS],
             "claims": originals + resubs}
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "spec.json").write_text(json.dumps(spec, indent=1, default=str))
+    (OUT / ("spec_longform.json" if args.longform else "spec.json")).write_text(json.dumps(spec, indent=1, default=str))
 
     # summary
     from collections import Counter
@@ -632,7 +654,7 @@ def main():
     qes = sorted(c["total_qualifying_expenditure"] for c in originals)
     print("labels:", Counter((c["version"], c["truth"]["label"]) for c in spec["claims"]))
     print("QE originals min/median/max:", qes[0], qes[len(qes) // 2], qes[-1])
-    for r in resubs[:50]:
+    for r in resubs:
         rv = r["revision"]
         print(f"  {r['supersedes']}->{r['claim_id']} {rv['type']:22s} {rv['class']:10s} "
               f"QE {rv['qe_change_pct']:+6.1f}%  benefit {rv['benefit_change_pct']:+7.1f}%  "

@@ -1,0 +1,65 @@
+{
+ "cache_id": "N045",
+ "model": "deepseek/deepseek-v4-flash",
+ "prompt_hash": "020055514e13f77c",
+ "created": "2026-11-30T13:41:42+0000",
+ "seconds": 15.5,
+ "attempt": 1,
+ "meta": {
+  "template": "ORIGINAL",
+  "claim_id": "N045",
+  "plants": [
+   {
+    "kind": "scheme_error",
+    "direction": "missed_eris",
+    "note": "R&D intensity denominator mis-stated in the original"
+   }
+  ],
+  "base_quality": "weak",
+  "agent_id": "AGT-10"
+ },
+ "request": {
+  "model": "deepseek/deepseek-v4-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You write the per-project free-text fields of a UK R&D tax relief Additional Information Form (AIF)\nfor a fictional company. The output is used as realistic test data for HMRC risk-assessment tools.\n\nRules:\n- Everything is fictional: invent company, product and project names; never use real companies, products or people.\n  Generic technologies (Python, Kubernetes, PEM electrolysis, HPLC, transformers) are fine; fictionalise vendor names.\n- UK English and conventions (£, \"programme\", \"organisation\", dates like 14 March 2024).\n- Write as the claimant and its adviser would: confident and persuasive. NEVER state, hint or admit that anything is\n  weak, overclaimed, routine, ineligible or questionable, and never comment on the claim. Weaknesses must show up only\n  in what is written (vague baselines, commercial uncertainties, broad scope), for a reviewer to find.\n- Never quote £ figures or percentages from the cost data in the text. Technical metrics are fine.\n- AIF field lengths: project_name 3-12 words; field_science_technology 5-25 words; knowledge_at_start,\n  advance_sought, uncertainties and work_to_overcome_uncertainties 80-220 words each.\n- Dates must fall within or just before the accounting period.\n\nQuality levels for the narrative (the spec tells you which to write):\n- strong: specific dated baseline naming published methods and their measured limits; advance stated as a measurable\n  capability gap; uncertainties a competent professional could not readily resolve, with the reason; hypotheses,\n  iterations and failures with dates; a clear end point where R&D stopped and routine work began.\n- adequate: sound but less specific; some metrics and dates; baseline partly generic; plausible uncertainties.\n- weak: describes the product and its benefits; buzzwords (innovative, cutting-edge, seamless, bespoke, AI-powered);\n  baseline is \"no solution on the market\"; uncertainties partly commercial (time, budget, user adoption) or about the\n  company's own inexperience; few dates or metrics; R&D appears to run for the whole period.\n\nReturn ONLY a JSON object."
+   },
+   {
+    "role": "user",
+    "content": "Write the AIF for this claim.\n\nCompany profile (figures for your context only; do not quote amounts):\n{\n \"sector\": \"Software & AI\",\n \"niche\": \"games\",\n \"typical topics\": \"procedural generation, netcode, real-time physics, rendering\",\n \"SIC\": \"58290\",\n \"size\": \"micro\",\n \"headcount\": 7,\n \"turnover\": 890000.0,\n \"accounting_period\": [\n  \"2025-01-01\",\n  \"2025-12-31\"\n ],\n \"rd_staff_by_role\": {\n  \"CTO\": \"1 people, R&D time 30%-30%\",\n  \"QA Engineer\": \"1 people, R&D time 90%-90%\"\n },\n \"cost_categories_claimed\": {\n  \"staffing_costs\": 92700,\n  \"externally_provided_workers\": 3700,\n  \"contracted_out_rd\": 8600,\n  \"consumables\": 300,\n  \"software\": 5600,\n  \"cloud_computing\": 3100\n },\n \"projects\": [\n  {\n   \"field\": \"Data science\",\n   \"spend\": 114000\n  }\n ]\n}\n\nNarrative quality: weak\nAgent writing the claim: Mereworth Accountancy (accountancy firm). House style: short, generic but honest, light on technical depth\n\n\nReturn JSON:\n{\n  \"company_name\": \"fictional UK company name ending Ltd/Limited\",\n  \"product_or_platform\": \"the company's main product, one phrase\",\n  \"projects\": [  // exactly 1 projects, in order; project i accounts for the i-th spend figure\n    {\"project_name\": \"...\", \"field_science_technology\": \"...\", \"knowledge_at_start\": \"...\",\n      \"advance_sought\": \"...\", \"uncertainties\": \"...\", \"work_to_overcome_uncertainties\": \"...\"}\n  ]\n}"
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "995f2bc6-3c02-4a0c-a644-f34f9454fb08",
+ "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+ "usage": {
+  "completion_tokens": 2033,
+  "prompt_tokens": 885,
+  "total_tokens": 2918,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1300
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 256
+  },
+  "prompt_cache_hit_tokens": 256,
+  "prompt_cache_miss_tokens": 629
+ },
+ "raw_content": "{\n  \"company_name\": \"Brackenmoor Interactive Ltd\",\n  \"product_or_platform\": \"an AI-powered procedural open-world games platform\",\n  \"projects\": [\n    {\n      \"project_name\": \"AI-Powered Procedural World Generation Engine\",\n      \"field_science_technology\": \"Data science and machine learning for real-time procedural generation of games content\",\n      \"knowledge_at_start\": \"At the outset we reviewed the procedural generation tools and middleware available to games studios and concluded that there was no solution on the market that could deliver the seamless, AI-powered experience we wanted for our players. Existing plugins generated repetitive content and needed extensive manual authoring from our small team, which was not sustainable. We had limited prior experience of machine learning in-house and no clear baseline for what a good result would look like. Our early research in January and February 2025 focused on understanding which approaches might work for our genre, looking at published techniques and experimenting with a few open-source libraries. We also spoke to other studios and reviewed conference material to understand the current state of the art. At that point it was not clear whether the technology could meet the quality bar our players expect.\",\n      \"advance_sought\": \"The advance we sought was a cutting-edge, AI-powered generation platform that could produce bespoke, seamless game worlds in real time, without the manual effort that traditional procedural generation demands. We wanted to move beyond the repetitive output of existing tools and create a system that adapts to player behaviour and generates content that feels hand-crafted. The aim was to improve player engagement and retention, and to reduce the authoring burden on our small team so we could compete with much larger studios. Success would mean players exploring thousands of unique, coherent worlds with no visible seams or repetition, and our designers being able to guide the system with high-level intent rather than detailed scripting. This would be a significant step beyond what is currently available to independent studios.\",\n      \"uncertainties\": \"There was significant uncertainty about whether the approach would work at all. We did not know whether current machine learning methods could generate content of the quality our players expect within the performance budget of a real-time game, or whether the results would be coherent enough to be enjoyable. There was also commercial uncertainty: would players actually embrace AI-generated worlds, or would they prefer hand-authored content? We were unsure how long the work would take and whether our small team had the skills to deliver it, given our limited experience of machine learning. Budget and resourcing were tight, and we could not be certain that the technology would be ready in time for our planned release. These uncertainties could not be resolved by reading published material or by applying standard techniques.\",\n      \"work_to_overcome_uncertainties\": \"Throughout 2025 the team worked iteratively to resolve these uncertainties. We built a series of prototypes, starting with simple generation of terrain and gradually adding more complex content such as settlements and quests. Each prototype was tested internally and with a small group of playtesters, and we used their feedback to refine the models. We experimented with a range of machine learning approaches, running many training cycles and adjusting the parameters to improve coherence and performance. When results were poor we went back and tried different architectures and data representations. By the autumn we had a working demonstrator that could generate worlds that our playtesters found engaging, and we continued to optimise performance through the end of the year. This work was uncertain and required many iterations, but it has given us a platform we believe can deliver the experience we set out to create.\"\n    }\n  ]\n}",
+ "result": {
+  "company_name": "Brackenmoor Interactive Ltd",
+  "product_or_platform": "an AI-powered procedural open-world games platform",
+  "projects": [
+   {
+    "project_name": "AI-Powered Procedural World Generation Engine",
+    "field_science_technology": "Data science and machine learning for real-time procedural generation of games content",
+    "knowledge_at_start": "At the outset we reviewed the procedural generation tools and middleware available to games studios and concluded that there was no solution on the market that could deliver the seamless, AI-powered experience we wanted for our players. Existing plugins generated repetitive content and needed extensive manual authoring from our small team, which was not sustainable. We had limited prior experience of machine learning in-house and no clear baseline for what a good result would look like. Our early research in January and February 2025 focused on understanding which approaches might work for our genre, looking at published techniques and experimenting with a few open-source libraries. We also spoke to other studios and reviewed conference material to understand the current state of the art. At that point it was not clear whether the technology could meet the quality bar our players expect.",
+    "advance_sought": "The advance we sought was a cutting-edge, AI-powered generation platform that could produce bespoke, seamless game worlds in real time, without the manual effort that traditional procedural generation demands. We wanted to move beyond the repetitive output of existing tools and create a system that adapts to player behaviour and generates content that feels hand-crafted. The aim was to improve player engagement and retention, and to reduce the authoring burden on our small team so we could compete with much larger studios. Success would mean players exploring thousands of unique, coherent worlds with no visible seams or repetition, and our designers being able to guide the system with high-level intent rather than detailed scripting. This would be a significant step beyond what is currently available to independent studios.",
+    "uncertainties": "There was significant uncertainty about whether the approach would work at all. We did not know whether current machine learning methods could generate content of the quality our players expect within the performance budget of a real-time game, or whether the results would be coherent enough to be enjoyable. There was also commercial uncertainty: would players actually embrace AI-generated worlds, or would they prefer hand-authored content? We were unsure how long the work would take and whether our small team had the skills to deliver it, given our limited experience of machine learning. Budget and resourcing were tight, and we could not be certain that the technology would be ready in time for our planned release. These uncertainties could not be resolved by reading published material or by applying standard techniques.",
+    "work_to_overcome_uncertainties": "Throughout 2025 the team worked iteratively to resolve these uncertainties. We built a series of prototypes, starting with simple generation of terrain and gradually adding more complex content such as settlements and quests. Each prototype was tested internally and with a small group of playtesters, and we used their feedback to refine the models. We experimented with a range of machine learning approaches, running many training cycles and adjusting the parameters to improve coherence and performance. When results were poor we went back and tried different architectures and data representations. By the autumn we had a working demonstrator that could generate worlds that our playtesters found engaging, and we continued to optimise performance through the end of the year. This work was uncertain and required many iterations, but it has given us a platform we believe can deliver the experience we set out to create."
+   }
+  ]
+ }
+}
