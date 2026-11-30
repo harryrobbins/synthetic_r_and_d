@@ -2,51 +2,46 @@
 
 **Organiser-only.** Written 2026-11-30 15:25. A handover note; update or delete it when the work lands.
 
-## Where things stand
+## Where things stand (updated 2026-11-30 16:10)
 
 | Item | State |
 |---|---|
 | Linking plan, `docs/plans/wikipedia-concept-linking.md` | Written, committed, pushed |
 | Embedding model finding, `docs/findings/embedding-model-choice.md` | Written, committed, pushed |
 | Visualisation plan, `docs/plans/wikipedia-concept-visualisation.md` | Written, committed, pushed; awaiting decisions, nothing built |
-| Linking pipeline, `fingerprint/wikiconcepts/` | **In progress**, being built by an Opus subagent; uncommitted |
+| Linking pipeline round 1, `fingerprint/wikiconcepts/` | Built, run, committed, pushed |
+| Blind labels for the first 200-mention sample, `labels/labels.jsonl` | Done by a separate agent |
+| Linking pipeline round 2 (quality fixes) | **In progress**, same Opus subagent; uncommitted |
 
-## The pipeline build, as of 15:23
+## Round 1 results
 
-- Scripts written but not yet reviewed: `build_aliases.py`, `link.py`, `run.py`.
-- `build_aliases.py` is running. It has verified the dump checksums and parsed `page`, `redirect` and
-  `page_props`; it is now writing `~/data/wikipedia/20261101/aliases.sqlite.tmp` (608 MB so far). Log:
-  `~/data/wikipedia/20261101/build.log`.
-- Counts so far from the `page` dump: 19,359,520 pages in the article namespace, of which 12,098,821 are
-  redirects, leaving about 7.26M articles.
-- Not yet run: mention scanning, disambiguation, scoring. No `concepts.jsonl`, `scores.csv`, `results.md`,
-  `manifest.json` or `label_sample.csv` yet. No embedding calls made yet, as far as the files show.
+- **Retrieval** of the original for the 50 resubmissions: recall@1 0.98, ROC-AUC 0.9996. That ties the shingle
+  baseline and is just behind whole-claim embeddings (1.00). The gain is separation: 2–3 of 50 true pairs score
+  below the strongest unrelated pair, against 7 for embeddings. Full tables are in
+  `fingerprint/wikiconcepts/results.md`.
+- **Disambiguation made no difference to retrieval.** The version using only unambiguous mentions, with no API
+  calls, scores the same.
+- **Linking accuracy missed its targets** on the blind labels: 68 of 100 unambiguous and 59 of 100 ambiguous
+  mentions were linked to the right article (targets 90 and 80). 38 of 200 should not have been linked at all,
+  and for 25 the right article was not among the candidates.
+- Measured: 7,260,699 articles, 17.3M aliases, 89.3% short-description coverage, 756,735 tokens embedded.
 
-## Decisions taken for the build
+## Round 2, under way
 
-- Phases 1–4 only. No DBpedia Spotlight baseline, no full-Wikipedia embed.
-- `openai/text-embedding-3-small` through the LiteLLM proxy, lazy: only candidates seen in the claims are embedded.
-  The subagent stops and reports if it would send more than about 5M tokens.
-- Dumps are read in place from `~/data/enwiki-20261101/` (dump date 20261101, shared with the
-  `excelcion/company-names` wikiwalk project; read-only). Built artefacts go to `~/data/wikipedia/20261101/`.
-- The subagent does not commit. Its work is to be reviewed, then `fingerprint/wikiconcepts/` committed on its own.
+Link quality now matters because the next use is showing concepts to people. The subagent is fixing junk links
+(fragments, everyday adjectives, invented names), missing senses (adding candidates from disambiguation pages),
+plain titles losing to odd qualified pages, and UK/US spelling variants. The first sample is now a tuning set.
+It will draw a fresh 200 (`label_sample_2.csv`) for the final accuracy figure, to be blind-labelled by a new
+agent that has not seen the pipeline's choices.
 
 ## If the subagent's session is lost
 
-The scripts are on disk, so nothing needs redesigning.
-
-1. Check whether `build_aliases.py` finished: `aliases.sqlite` exists without the `.tmp` suffix and `build.log`
-   ends cleanly. If not, rerun `uv run fingerprint/wikiconcepts/build_aliases.py` (about 20–30 minutes).
-2. Read the three scripts against the linking plan before trusting them; they have not been reviewed.
-3. Run `link.py`, then `run.py`. Look at the most frequent linked concepts for common-word leakage before
-   believing any score.
-4. Check that a second run makes no API calls and reproduces `scores.csv` exactly.
+Round 1 is in git. Round 2 changes are in the working tree under `fingerprint/wikiconcepts/`; diff them against
+the last commit, and rerun `link.py` then `run.py` (reruns make no API calls for cached texts).
 
 ## Waiting on Harry
 
-- Nothing on labelling: the 200-mention sample will be labelled by a separate agent that sees each mention, its
-  context and the candidate articles but not the pipeline's choice. Harry may spot-check about 20 of its labels.
-  Until that is done the page-length prior weight is untuned and linking accuracy is unmeasured.
+- Spot-check 20 labels in `fingerprint/wikiconcepts/labels/spot_check.csv` (optional, about five minutes).
 - The five decisions at the end of the visualisation plan.
 
 ## Other things noticed
