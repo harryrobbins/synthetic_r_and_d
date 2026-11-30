@@ -46,6 +46,7 @@ const S = {
   layout: "meaning", gens: 2, colour: "area", edges: true, claims: true, labels: true, spin: false, areaOff: new Set(),
   sector: "all", sort: "id",
   claim: null, project: null, field: null, cmp: null, concept: null, tab: "overview",
+  notes: false,
   hover: null, hot: null,          // hovered node; nodes lit from the text (mention hover)
 };
 const secKey = () => (S.claim === null ? null : S.project === null ? S.claim : S.field === null ? `${S.claim}/${S.project}` : `${S.claim}/${S.project}/${S.field}`);
@@ -64,7 +65,7 @@ function baseColour(i) {
   if (S.colour === "area") return areaColour(T.area[i]);
   if (S.colour === "gen") return P.dark ? [P.seq[4], P.seq[2], P.seq[0]][T.gen[i]] : [P.seq[4], P.seq[2], P.seq[1]][T.gen[i]];
   const d = T.df[i];   // claims naming it
-  const steps = P.dark ? P.seq : [...P.seq].reverse();
+  const steps = P.seq;
   return d === 0 ? P.faint : steps[d >= 20 ? 4 : d >= 8 ? 3 : d >= 3 ? 2 : d >= 2 ? 1 : 0];
 }
 
@@ -217,7 +218,7 @@ function paint(light = false) {
   }
   aCol.needsUpdate = aSize.needsUpdate = true;
   buildGlow();
-  if (!light) { buildLines(); paintClaims(); }
+  if (!light) { paintClaims(); buildLines(); }
   dirty = true;
 }
 
@@ -406,9 +407,9 @@ function drawLabels() {
     for (const a of centres[S.layout].area) {
       if (a.a < 0 || S.areaOff.has(a.a) || camD < 70) continue;
       const q = projectPoint(a.p); if (!q) continue;
-      L.push({ x: q[0], y: q[1], text: AREAS[a.a].name, cls: "area", pri: 100, style: `--c:${areaColour(a.a)}` });
+      L.push({ x: q[0], y: q[1], text: AREAS[a.a].name, cls: "area" + (S.colour === "area" ? "" : " nodot"), pri: 100, style: `--c:${areaColour(a.a)}` });
     }
-    for (const c of centres[S.layout].mc.slice(0, 70)) {
+    for (const c of centres[S.layout].mc.slice(0, 32)) {
       const q = projectPoint(c.p); if (!q || q[2] > 330) continue;
       L.push({ x: q[0], y: q[1], text: G.clusters.meaning[c.c]?.label ?? "", cls: "cluster", pri: 50 + c.n / 100 - q[2] / 20 });
     }
@@ -424,15 +425,19 @@ function drawLabels() {
     }
     if (S.concept !== null && SD[S.concept] > 0) L.push({ x: SX[S.concept], y: SY[S.concept], text: T.title[S.concept], cls: "focus", pri: 300 });
   }
+  // a resubmission sits on its original: one label for both rather than two on top of each other
+  const uA = S.claim !== null ? N + CL[S.claim].i : -1, uB = S.cmp ? N + CL[S.cmp].i : -1;
+  const together = uB >= 0 && SD[uA] > 0 && SD[uB] > 0 && Math.hypot(SX[uA] - SX[uB], SY[uA] - SY[uB]) < 40;
+  if (together) L.push({ x: SX[uA], y: SY[uA], text: `${S.claim} + ${S.cmp} · same spot`, cls: "claim both", pri: 1000 });
   if (S.claim !== null) {
-    const u = N + CL[S.claim].i;
-    if (SD[u] > 0) L.push({ x: SX[u], y: SY[u], text: S.claim + (S.cmp ? "" : " · " + (CL[S.claim].company ?? "")), cls: "claim" + (S.cmp ? " a" : ""), pri: 1000 });
+    const u = uA;
+    if (SD[u] > 0 && !together) L.push({ x: SX[u], y: SY[u], text: S.claim + (S.cmp ? "" : " · " + (CL[S.claim].company ?? "")), cls: "claim" + (S.cmp ? " a" : ""), pri: 1000 });
     if (S.project !== null && SD[N + NC] > 0 && cSize[NC] > 0) {
       const t = S.field === null ? CL[S.claim].projects[S.project].name : FIELDS[S.field];
       L.push({ x: SX[N + NC], y: SY[N + NC], text: t, cls: "claim", pri: 990 });
     }
   }
-  if (S.cmp) { const u = N + CL[S.cmp].i; if (SD[u] > 0) L.push({ x: SX[u], y: SY[u], text: S.cmp, cls: "claim b", pri: 999 }); }
+  if (S.cmp && !together) { const u = uB; if (SD[u] > 0) L.push({ x: SX[u], y: SY[u], text: S.cmp, cls: "claim b", pri: 999 }); }
   if (S.hover !== null && S.hover < N && SD[S.hover] > 0 && !L.some((l) => l.text === T.title[S.hover])) {
     L.push({ x: SX[S.hover], y: SY[S.hover], text: T.title[S.hover], cls: "focus", pri: 2000 });
   }
@@ -440,12 +445,19 @@ function drawLabels() {
   L.sort((a, b) => b.pri - a.pri);
   const placed = [];
   let k = 0;
+  // the part of the screen the rail and panel leave uncovered
+  const wide = innerWidth > 900, open = document.body.classList.contains("panel-open");
+  const xMin = wide ? 344 : 6, xMax = VW - (wide ? (open ? 440 : 6) : 64), yMax = !wide && open ? VH * 0.42 : VH - 6;
   for (const l of L) {
     if (l.x < -50 || l.y < -20 || l.x > VW + 50 || l.y > VH + 20) continue;
     const w = l.text.length * (l.cls === "area" ? 8.6 : 6.6) + 16, h = l.cls === "area" ? 18 : 15;
-    const x0 = l.cls === "focus" ? l.x + 10 : l.x - w / 2, y0 = l.cls === "claim" ? l.y - 34 : l.y - h / 2;
-    if (l.pri < 900 && placed.some((p) => x0 < p[0] + p[2] && x0 + w > p[0] && y0 < p[1] + p[3] && y0 + h > p[1])) continue;
-    placed.push([x0, y0, w, h]);
+    if (l.pri >= 900) {   // forced labels (the claims) stay readable: pull them into view
+      l.x = Math.min(Math.max(l.x, xMin + w / 2), xMax - w / 2);
+      l.y = Math.min(Math.max(l.y, wide ? 40 : 96), yMax);
+    } else if (l.cls === "focus" ? l.x + 10 + w > xMax || l.x < xMin : l.x + w / 2 > xMax || l.x - w / 2 < xMin) continue;
+    const x0 = l.cls === "focus" ? l.x + 10 : l.x - w / 2, y0 = l.cls.startsWith("claim") ? l.y - 36 : l.y - h / 2, hh = l.cls.startsWith("claim") ? 22 : h;
+    if (l.pri < 900 && placed.some((p) => x0 < p[0] + p[2] && x0 + w > p[0] && y0 < p[1] + p[3] && y0 + hh > p[1])) continue;
+    placed.push([x0, y0, w, hh]);
     let el = pool[k];
     if (!el) { el = document.createElement("div"); labelBox.appendChild(el); pool.push(el); }
     el.className = "lbl " + l.cls; el.textContent = l.text; el.style.cssText = `left:${l.x}px;top:${l.y}px;${l.style ?? ""}`;
@@ -632,21 +644,146 @@ function mixLegend(mix) {
 }
 function semPhrase(s) {
   const q = K.sem_pct;
-  if (s >= q.p999) return "near-identical: top 0.1% of claim pairs";
-  if (s >= q.p99) return "very close: top 1% of claim pairs";
-  if (s >= q.p95) return "close: top 5% of claim pairs";
-  if (s >= q.p90) return "related: top 10% of claim pairs";
-  return "loosely related";
+  if (s >= q.p99) return "almost the same text (top 1% of pairs)";
+  if (s >= q.p95) return "substantial shared wording (top 5%)";
+  if (s >= q.p90) return "related subject (top 10%)";
+  return "no more alike than usual";
+}
+const SCHEME = { "sme-profit": "SME scheme, profit-making", "sme-loss": "SME scheme, loss-making", "merged-profit": "Merged scheme, profit-making",
+  "merged-loss": "Merged scheme, loss-making", eris: "ERIS (R&D-intensive SME)", rdec: "RDEC", "sme-2023": "SME scheme (2023)" };
+const COST = { staffing_costs: "Staff", externally_provided_workers: "Externally provided workers", contracted_out_rd: "Contracted-out R&D",
+  consumables: "Consumables", software: "Software", cloud_computing: "Cloud computing", data_licences: "Data licences", other_costs: "Other" };
+const scheme = (c) => SCHEME[c.scheme] ?? (c.scheme ?? "").toUpperCase();
+const period = (c) => `${c.period?.[0] ?? "?"} to ${c.period?.[1] ?? "?"}`;
+const firstWord = (x) => (x ?? "").toLowerCase().split(/\s+/)[0];
+// how two claims' companies relate: same name, same first word (a group or a rebrand?), or unrelated
+function relation(a, b) {
+  if (a.company && a.company === b.company) return "same";
+  if (firstWord(a.company) && firstWord(a.company) === firstWord(b.company)) return "name";
+  return "other";
+}
+function relBadge(a, b, sem) {
+  const r = relation(a, b), hi = sem >= K.sem_pct.p95;
+  if (r === "same") return ["same", hi ? "Same company: likely an earlier or later version of this claim" : "Same company"];
+  if (r === "name") return ["name", "Similar company name: possibly a connected company"];
+  return hi ? ["other", "Different company: check for shared template wording"] : ["", "Different company"];
+}
+// the most similar claims, with versions that are the same company, projects and score shown once
+function similarMerged(c, n = 10) {
+  const out = [];
+  for (const x of c.similar) {
+    const o = CL[x.c], prev = out.find((y) => CL[y.c].company === o.company && Math.abs(y.sem - x.sem) <= 0.01 &&
+      CL[y.c].projects.map((p) => p.name).join("|") === o.projects.map((p) => p.name).join("|"));
+    if (prev) prev.ids.push(x.c); else out.push({ ...x, ids: [x.c] });
+  }
+  return out.slice(0, n);
+}
+// share of concept weight per area over several sections (as explore.py computes `mix` for one)
+function mixOf(keys) {
+  const m = new Array(AREAS.length + 1).fill(0);
+  for (const k of keys) for (const [u, w] of W(k)) m[T.area[u] >= 0 ? T.area[u] : AREAS.length] += w;
+  const t = m.reduce((a, b) => a + b, 0);
+  return t ? m.map((x) => x / t) : null;
+}
+const topArea = (mix) => (mix ? mix.slice(0, AREAS.length).reduce((b, x, a) => (x > mix[b] ? a : b), 0) : -1);
+const fieldKeys = (c, fields) => (S.project === null ? c.projects.map((_, i) => i) : [S.project]).flatMap((p) => fields.map((f) => `${c.id}/${p}/${f}`));
+const areaList = (mix) => (mix ? mix.slice(0, AREAS.length).map((x, a) => [a, x]).filter(([, x]) => x >= 0.05).sort((p, q) => q[1] - p[1]).map(([a, x]) => `${AREAS[a].name} ${pct(x)}`).join(", ") : "none linked");
+// does the stated field of S&T match the work described (knowledge, advance, uncertainties, work)? Only a
+// mismatch when the stated field's main area is a small part of the work: one mis-areaed concept shouldn't trip it
+function statedVerdict(fm, wm, html) {
+  if (!fm || !wm) return "Too few linked concepts to compare the stated field with the work.";
+  const b = (x) => (html ? `<b>${esc(x)}</b>` : x), fa = topArea(fm), wa = topArea(wm), share = wm[fa];
+  if (fa === wa) return `The stated field and the work described are both mainly ${b(AREAS[fa].name)}: consistent.`;
+  if (share >= 0.15) return `The stated field's main area, ${b(AREAS[fa].name)}, is also ${pct(share)} of the work described (whose main area is ${b(AREAS[wa].name)}): broadly consistent.`;
+  return `${html ? "⚠ " : ""}The stated field is mainly ${b(AREAS[fa].name)}, but that is only ${pct(share)} of the work described, which is mainly ${b(AREAS[wa].name)}. Check the field matches what was done.`;
+}
+function focusWord(spread) {
+  const r = SPREADS.filter((x) => x <= spread).length / SPREADS.length;
+  return r >= 0.95 ? "Very scattered" : r >= 0.75 ? "Scattered" : r >= 0.25 ? "Typical" : "Focused";
+}
+function snippets(c, u, max = 8, ctx = 110) {
+  const out = [];
+  c.projects.forEach((p) => p.m.forEach(([k, s, e, v]) => {
+    if (v !== u || out.length >= max) return;
+    const t = p.fields[k];
+    out.push({ where: (c.projects.length > 1 ? p.name + " · " : "") + FIELDS[k],
+      html: `…${esc(t.slice(Math.max(0, s - ctx), s))}<mark class="m" data-u="${u}" style="--c:${areaColour(T.area[u])}">${esc(t.slice(s, e))}</mark>${esc(t.slice(e, e + ctx))}…` });
+  }));
+  return out;
+}
+// sentences of A found (almost) word for word in B: Jaccard of word trigrams >= 0.5
+const normW = (x) => x.toLowerCase().replace(/[^a-z0-9£%]+/g, " ").trim().split(" ").filter(Boolean);
+const sentencesOf = (t) => (t || "").split(/(?<=[.!?;])\s+|\n+/).map((x) => x.trim()).filter((x) => normW(x).length >= 4);
+function grams(x) { const w = normW(x), g = new Set(); for (let i = 0; i + 2 < w.length; i++) g.add(w[i] + " " + w[i + 1] + " " + w[i + 2]); return g; }
+function sharedFlags(as, bs) {
+  const bg = bs.map(grams);
+  return as.map((a) => {
+    const g = grams(a); if (!g.size) return false;
+    return bg.some((h) => { let n = 0; for (const x of g) if (h.has(x)) n++; return n / (g.size + h.size - n) >= 0.5; });
+  });
+}
+function fieldTexts(c, k) { return c.projects.map((p) => p.fields[k]).filter(Boolean).join("\n"); }
+function textOverlap(a, b) {
+  return FIELDS.map((_, k) => {
+    const as = sentencesOf(fieldTexts(a, k)), bs = sentencesOf(fieldTexts(b, k));
+    return { as, bs, af: sharedFlags(as, bs), bf: sharedFlags(bs, as) };
+  });
+}
+const overlapShare = (ov) => { const n = ov.reduce((s, f) => s + f.as.length, 0), m = ov.reduce((s, f) => s + f.af.filter(Boolean).length, 0); return [m, n]; };
+function copyText(t) {
+  const done = () => toast("Copied");
+  if (navigator.clipboard && isSecureContext) return navigator.clipboard.writeText(t).then(done, () => fallback());
+  fallback();
+  function fallback() {   // plain http over Tailscale is not a secure context
+    const ta = document.createElement("textarea"); ta.value = t; ta.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(ta);
+    ta.select(); try { document.execCommand("copy"); done(); } catch { toast("Copy failed"); } ta.remove();
+  }
+}
+function toast(msg) {
+  let el = $("#toast"); if (!el) { el = document.createElement("div"); el.id = "toast"; document.body.appendChild(el); }
+  el.textContent = msg; el.classList.add("on"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("on"), 1600);
+}
+function caseNote(c) {
+  const key = secKey(), sec = SEC[key] ?? {}, w = W(key), L = [];
+  const where = S.project === null ? "whole claim" : `project "${c.projects[S.project].name}"` + (S.field === null ? "" : `, ${FIELDS[S.field]}`);
+  L.push(`Claim ${c.id}: ${c.company} (${where})`);
+  L.push(`${scheme(c)}, ${period(c)}, QE ${money(c.qe)}, benefit ${money(c.benefit)}${c.agent_firm ? `, agent ${c.agent_firm}` : ""}`);
+  L.push("");
+  L.push(`Technology areas (share of the concepts named): ${areaList(sec.mix)}`);
+  if (S.field === null) {
+    const core = mixOf(fieldKeys(c, [2, 3])), fm = mixOf(fieldKeys(c, [0])), wm = mixOf(fieldKeys(c, [1, 2, 3, 4]));
+    if (core) L.push(`Advance and uncertainties only: ${areaList(core)}`);
+    if (fm && wm) L.push(statedVerdict(fm, wm, false));
+    (S.project === null ? c.projects : [c.projects[S.project]]).forEach((p) => p.fields[0] && L.push(`Stated field of science or technology${c.projects.length > 1 ? ` (${p.name})` : ""}: "${p.fields[0].replace(/\s+/g, " ").trim()}"`));
+  }
+  L.push(`Main concepts named: ${w.slice(0, 8).map(([u]) => T.title[u]).join("; ") || "none"}`);
+  if (sec.spread !== undefined) L.push(`How focused: ${focusWord(sec.spread).toLowerCase()}`);
+  if (sec.far?.length) L.push(`Concepts that don't fit the rest (check for wrong links): ${sec.far.map((u) => T.title[u]).join("; ")}`);
+  L.push("", "Most similar claims by wording:");
+  for (const x of similarMerged(c, 3)) L.push(`- ${x.ids.join(", ")} ${CL[x.c].company}: ${x.sem.toFixed(2)}, ${semPhrase(x.sem)}. ${relBadge(c, CL[x.c], x.sem)[1]}.`);
+  if (S.cmp) { const [m, n] = overlapShare(textOverlap(c, CL[S.cmp])); L.push(`Compared with ${S.cmp}: ${m} of ${n} sentences of ${c.id} appear (almost) word for word in ${S.cmp}.`); }
+  const note = store.get("ccm-note-" + c.id);
+  if (note?.trim()) L.push("", "My notes:", note.trim());
+  L.push("", `Link: ${location.href}`, "Source: claim concept map. Concepts are linked to Wikipedia automatically (about 7 in 10 links are right): verify against the claim text.");
+  return L.join("\n");
 }
 function header(c) {
   const crumbs = [`<button class="crumb${S.project === null ? " on" : ""}" data-sec="">Whole claim</button>`];
   if (S.project !== null) crumbs.push(`<button class="crumb${S.field === null ? " on" : ""}" data-sec="${S.project}">${esc(c.projects[S.project].name)}</button>`);
   if (S.field !== null) crumbs.push(`<button class="crumb on" data-sec="${S.project}/${S.field}">${esc(FIELDS[S.field])}</button>`);
+  const costs = Object.entries(c.costs ?? {}).filter(([, v]) => v > 0);
+  const note = store.get("ccm-note-" + c.id) ?? "";
   return `<div class="ph"><button class="ibtn close" data-act="close" title="Close" aria-label="Close">✕</button>
     <div class="eyebrow">Claim ${esc(c.id)} · ${esc(c.sector)}</div>
     <h2>${esc(c.company)}</h2>
-    <div class="facts"><span><b>${esc((c.scheme ?? "").toUpperCase())}</b> scheme</span><span>${esc(c.period?.[0] ?? "")} to ${esc(c.period?.[1] ?? "")}</span>
-      <span>QE <b>${money(c.qe)}</b></span><span>Benefit <b>${money(c.benefit)}</b></span>${c.employees ? `<span><b>${esc(c.employees)}</b> staff</span>` : ""}</div>
+    <div class="facts"><span>${esc(scheme(c))}</span><span>${esc(period(c))}</span>
+      <span>QE <b>${money(c.qe)}</b></span><span>Benefit <b>${money(c.benefit)}</b></span>${c.employees ? `<span><b>${esc(c.employees)}</b> staff</span>` : ""}
+      ${c.turnover != null ? `<span>Turnover <b>${money(c.turnover)}</b></span>` : ""}<span>Agent: ${c.agent_firm ? `<b>${esc(c.agent_firm)}</b>` : "not stated"}</span></div>
+    ${costs.length ? `<details class="costs"><summary>Cost breakdown</summary><div class="legend">${costs.map(([k, v]) => `<div class="row"><span>${esc(COST[k] ?? k)}</span><span class="v">${money(v)}</span></div>`).join("")}</div></details>` : ""}
+    <div class="acts-row"><button class="btn primary" data-act="copynote" title="Copy a plain-text summary of what this page shows, for your case notes">Copy case note</button>
+      <button class="btn" data-act="copylink" title="Copy a link that opens this exact view">Copy link</button>
+      <button class="btn" data-act="notes" aria-pressed="${S.notes}">${note.trim() ? "My notes ✎" : "Add notes"}</button></div>
+    ${S.notes ? `<textarea id="notes" placeholder="Your notes on ${esc(c.id)}. Kept in this browser only, and added to the copied case note.">${esc(note)}</textarea>` : ""}
     <div class="crumbs">${crumbs.join("")}</div></div>`;
 }
 function renderPanel() {
@@ -656,7 +793,7 @@ function renderPanel() {
   panel.hidden = false;
   if (S.claim === null || S.concept !== null) return renderConcept();
   const c = CL[S.claim];
-  const tabs = [["overview", "Where it sits"], ["text", "Text"], ["similar", "Similar", c.similar.length]];
+  const tabs = [["overview", "Where it sits"], ["text", "Text"], ["similar", "Similar claims"]];
   if (S.cmp) tabs.push(["compare", "Compare"]);
   panel.innerHTML = header(c) +
     `<nav class="tabs">${tabs.map(([k, l, n]) => `<button data-tab="${k}" class="${S.tab === k ? "on" : ""}">${l}${n ? `<span class="n">${n}</span>` : ""}</button>`).join("")}</nav>` +
@@ -666,27 +803,49 @@ function renderPanel() {
 function overviewTab(c) {
   const key = secKey(), sec = SEC[key] ?? {}, pk = projKey(), ps = SEC[pk] ?? {};
   const w = W(key);
-  if (!w.length) return `<section><p class="muted">No linked concepts in this section. Its text may be short, or every term in it was too generic or ambiguous to link.</p></section>` + sectionsTree(c);
+  const fieldText = S.field !== null ? `<section><h3>${esc(FIELDS[S.field])} <span class="muted">what it says</span></h3>
+    <blockquote class="quote">${esc(c.projects[S.project].fields[S.field] || "(empty)").replace(/\n+/g, "<br>")}</blockquote></section>` : "";
+  if (!w.length) return fieldText + `<section><p class="muted">No linked concepts in this section. Its text may be short, or every term in it was too generic or ambiguous to link.</p></section>` + sectionsTree(c);
   const out = sec.mix ? sec.mix[OUTSIDE] : 0;
-  const rank = SPREADS.filter((x) => x <= (sec.spread ?? 0)).length / SPREADS.length;
+  const grey = w.filter(([u]) => T.area[u] === OUTSIDE);
   const showN = 24;
-  return `
-  <section><h3>Technology areas <span class="muted">share of concept weight</span></h3>
+  const core = S.field === null ? mixOf(fieldKeys(c, [2, 3])) : null;
+  let stated = "";
+  if (S.field === null) {
+    const fm = mixOf(fieldKeys(c, [0])), wm = mixOf(fieldKeys(c, [1, 2, 3, 4])), fa = topArea(fm), wa = topArea(wm);
+    const texts = (S.project === null ? c.projects : [c.projects[S.project]]).map((p) => p.fields[0]).filter(Boolean);
+    stated = `<section><h3>Stated field vs. the work described</h3>
+      ${texts.map((t) => `<blockquote class="quote">${esc(t.length > 320 ? t.slice(0, 320) + "…" : t)}</blockquote>`).join("")}
+      <div class="cmpmix wide"><span>Stated field</span>${mixBar(fm, true)}<span>Work described</span>${mixBar(wm, true)}</div>
+      <p class="explain" style="margin:8px 0 0">${statedVerdict(fm, wm, true)}</p></section>`;
+  }
+  const r = SPREADS.filter((x) => x <= (sec.spread ?? 0)).length;
+  const focusTxt = key !== S.claim ? "Compared with whole claims; a section usually has fewer, tighter concepts."
+    : r >= SPREADS.length ? `The most scattered of all ${SPREADS.length} claims.` : r <= 1 ? `The most focused of all ${SPREADS.length} claims.`
+    : `More scattered than ${r - 1} of ${SPREADS.length} claims.`;
+  return fieldText + `
+  <section><h3>Technology areas <span class="muted">share of the concepts it names</span></h3>
     ${mixBar(sec.mix, true)}${mixLegend(sec.mix)}
-    ${out >= 0.15 ? `<p class="explain" style="margin-top:8px">⚠ ${pct(out)} of the concept weight is business, law or society: outside science and technology.</p>` : ""}
+    ${core ? `<div class="cmpmix wide" style="margin-top:10px"><span title="Only the Advance sought and Uncertainties fields">Advance + uncertainties</span>${mixBar(core, true)}</div>` : ""}
+    ${out >= 0.15 ? `<p class="explain warnbox">⚠ ${pct(out)} of the concept weight is business, law, organisations or society vocabulary. This is often the setting the work is for (a hospital, a regulator) rather than the work itself. It is a concern when the advance and uncertainties are mostly grey too${core ? ` (here ${pct(core[OUTSIDE])})` : ""}. The grey concepts:</p>
+      <div class="chips">${grey.slice(0, 12).map(([u, x]) => chip(u, `<span class="w">${x.toFixed(1)}</span>`)).join("")}</div>` : ""}
   </section>
-  <section><h3>Closest articles to its text <span class="muted">by meaning</span></h3>
-    <p class="explain">What the text is about, compared with every article in the map; it need not name them.</p>
+  ${stated}
+  <section><h3>What the text is about <span class="muted">best-matching topics, named or not</span></h3>
+    <p class="explain">The Wikipedia articles closest in meaning to the text as a whole.</p>
     <div class="chips">${(sec.about ?? ps.about ?? []).map((u) => chip(u)).join("")}</div></section>
-  <section><h3>Concepts it names <span class="muted">${w.length} · by mentions × rarity</span></h3>
+  <section><h3>Concepts it names <span class="muted">${w.length} · most distinctive first</span></h3>
+    <p class="explain">Linked to Wikipedia automatically, and about 3 in 10 links are wrong: check one in the Text tab before relying on it. The number is how often it is mentioned, boosted when few other claims use it; dashed outline = generic vocabulary.</p>
     <div class="chips" id="named">${w.slice(0, showN).map(([u, x]) => chip(u, `<span class="w">${x.toFixed(1)}</span>`, T.generic[u] ? "warn" : "")).join("")}</div>
     ${w.length > showN ? `<button class="btn" style="margin-top:8px" data-act="more">Show all ${w.length}</button>` : ""}</section>
-  ${!S.cmp && ps.related?.length ? `<section><h3>Nearby concepts it doesn't name</h3><p class="explain">Reached by walking the links from its concepts, then kept if close in meaning. Useful context, or gaps in the narrative.</p>
+  ${sec.spread !== undefined ? `<section><h3>How focused <span class="muted">are its concepts about one thing?</span></h3>
+    <div class="spread"><span class="big" title="Spread ${sec.spread.toFixed(2)}: weighted mean distance in meaning of its concepts from their centre">${focusWord(sec.spread)}</span><div style="flex:1"><div class="gauge"><span class="q" style="left:${pct(SPREADS[Math.floor(SPREADS.length * .25)] / SPREADS.at(-1))};right:${pct(1 - SPREADS[Math.floor(SPREADS.length * .75)] / SPREADS.at(-1))}"></span><i style="left:${pct(Math.min(1, sec.spread / SPREADS.at(-1)))}"></i></div>
+    <div class="muted small" style="margin-top:6px">${focusTxt} Shaded: the middle half of claims. Scattered can mean several unrelated pieces of work, or wrong links.</div></div></div>
+    ${sec.far?.length ? `<h3 style="margin-top:14px">Concepts that don't fit the rest</h3><p class="explain">Often a mislinked word; otherwise work unlike the rest of the claim. Check the wording:</p>
+      ${sec.far.map((u) => { const sn = snippets(c, u, 1, 70)[0]; return `<div class="farrow">${chip(u, "", "warn")}${sn ? `<p class="snip">${sn.html}</p>` : ""}</div>`; }).join("")}` : ""}</section>` : ""}
+  ${!S.cmp && ps.related?.length ? `<section><h3>Related topics it doesn't mention${S.field !== null ? ' <span class="muted">for the whole project</span>' : ""}</h3>
+    <p class="explain">Linked to its concepts and close to them in meaning: context for what was already known in the field, useful when testing the claimed baseline.</p>
     <div class="chips">${ps.related.map((u) => chip(u)).join("")}</div></section>` : ""}
-  ${sec.spread !== undefined ? `<section><h3>Spread <span class="muted">how far its concepts sit from their centre</span></h3>
-    <div class="spread"><span class="big">${sec.spread.toFixed(2)}</span><div style="flex:1"><div class="gauge"><span class="q" style="left:${pct(SPREADS[Math.floor(SPREADS.length * .25)] / SPREADS.at(-1))};right:${pct(1 - SPREADS[Math.floor(SPREADS.length * .75)] / SPREADS.at(-1))}"></span><i style="left:${pct(Math.min(1, sec.spread / SPREADS.at(-1)))}"></i></div>
-    <div class="muted small" style="margin-top:6px">${key === S.claim ? `Wider than ${pct(rank)} of claims. The shaded band is the middle half.` : "Compared with whole claims; a section usually has fewer, tighter concepts."}</div></div></div>
-    ${sec.far?.length ? `<p class="explain" style="margin:10px 0 6px">Furthest from the centre: a possible wrong link, or work unlike the rest.</p><div class="chips">${sec.far.map((u) => chip(u, "", "warn")).join("")}</div>` : ""}</section>` : ""}
   ${sectionsTree(c)}`;
 }
 function sectionsTree(c) {
@@ -722,21 +881,27 @@ function textTab(c) {
     }).join("") + "</section>";
 }
 function simCard(s, isProj = false) {
-  const id = isProj ? s.p.split("/")[0] : s.c, c = CL[id];
+  const id = isProj ? s.p.split("/")[0] : s.c, c = CL[id], me = CL[S.claim];
+  const ids = s.ids ?? [id];
   const name = isProj ? c.projects[+s.p.split("/")[1]].name : c.projects.map((p) => p.name).join(" · ");
+  const [rk, rt] = relBadge(me, c, s.sem);
   return `<div class="sim${S.cmp === id ? " on" : ""}" data-open="${esc(isProj ? s.p : id)}">
-    <div class="top"><span class="id">${esc(id)}</span><span class="co">${esc(c.company)}</span><span class="score">${s.sem.toFixed(2)}</span></div>
+    <div class="top"><span class="id">${ids.map(esc).join(", ")}</span><span class="co">${esc(c.company)}</span><span class="score" title="How alike the wording is (1 = identical)">${s.sem.toFixed(2)}</span></div>
     <div class="bar"><i style="width:${pct(Math.max(0, s.sem))}"></i></div>
-    <div class="meta"><span>${esc(semPhrase(s.sem))}</span>${isProj ? "" : `<span>${s.n} shared concepts · overlap ${s.con.toFixed(2)}</span>`}</div>
-    <div class="muted small" style="margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c.sector)} · ${esc(name)}</div>
+    <div class="meta"><span>${esc(semPhrase(s.sem))}</span>${isProj ? "" : `<span>${s.n} concepts in common</span>`}</div>
+    <div class="rel ${rk}">${esc(rt)}</div>
+    <div class="muted small">${esc(scheme(c))} · ${esc(period(c))} · QE ${money(c.qe)}${c.agent_firm ? ` · ${esc(c.agent_firm)}` : ""}</div>
+    <div class="muted small" style="margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c.sector)} · ${esc(name)}</div>
     ${!isProj && s.shared.length ? `<div class="chips" style="margin-top:6px">${s.shared.slice(0, 5).map((u) => chip(u)).join("")}</div>` : ""}
-    <div class="acts"><button class="btn primary" data-cmp="${esc(id)}">Compare on map</button><button class="btn" data-goto="${esc(id)}">Open</button></div></div>`;
+    <div class="acts"><button class="btn primary" data-cmp="${esc(id)}">Compare side by side</button><button class="btn" data-goto="${esc(id)}">Open</button></div></div>`;
 }
 function similarTab(c) {
-  const pk = S.project !== null ? `${c.id}/${S.project}` : null;
-  return `<section><h3>Claims with similar text <span class="muted">semantic score</span></h3>
-    <p class="explain">Cosine similarity of the claims' text embeddings, with the corpus average and its main direction removed, so shared boilerplate counts for less. 1 is identical; half of all claim pairs score below ${K.sem_pct.p50.toFixed(2)}.</p>
-    ${c.similar.slice(0, 10).map((s) => simCard(s)).join("")}</section>` +
+  const pk = S.project !== null ? `${c.id}/${S.project}` : null, q = K.sem_pct, f = (x) => x.toFixed(2);
+  return `<section><h3>Claims with similar wording</h3>
+    <p class="explain">The score is how alike the wording is, ignoring phrasing that all claims share; 1 is identical.
+      ${f(q.p99)} or more: almost the same text (top 1% of pairs). ${f(q.p95)} to ${f(q.p99)}: substantial shared wording (top 5%). Below ${f(q.p90)}: no more alike than usual.
+      Very close and the same company usually means a resubmission; a different company suggests template wording or a connected company. Compare shows the texts side by side.</p>
+    ${similarMerged(c).map((s) => simCard(s)).join("")}</section>` +
     (pk ? `<section><h3>Projects like “${esc(c.projects[S.project].name)}” <span class="muted">in other claims</span></h3>${(SEC[pk].similar ?? []).map((s) => simCard(s, true)).join("")}</section>` : "");
 }
 function compareTab(c) {
@@ -744,14 +909,25 @@ function compareTab(c) {
   const both = [...A.keys()].filter((u) => B.has(u)).sort((x, y) => Math.min(B.get(y), A.get(y)) - Math.min(B.get(x), A.get(x)));
   const onlyA = [...A.keys()].filter((u) => !B.has(u)), onlyB = [...B.keys()].filter((u) => !A.has(u));
   const s = c.similar.find((x) => x.c === S.cmp)?.sem ?? (K.sem[c.i][b.i] / 100);
+  const ov = textOverlap(c, b), [m, n] = overlapShare(ov), [rk, rt] = relBadge(c, b, s);
+  const sideBySide = ov.map((f, k) => {
+    if (!f.as.length && !f.bs.length) return "";
+    const col = (ss, fl) => ss.map((x, i) => fl[i] ? `<span class="same">${esc(x)}</span>` : esc(x)).join(" ") || '<span class="muted">(empty)</span>';
+    return `<h4>${esc(FIELDS[k])} <span class="muted">${f.af.filter(Boolean).length} of ${f.as.length} shared</span></h4><div class="sbs"><div>${col(f.as, f.af)}</div><div>${col(f.bs, f.bf)}</div></div>`;
+  }).join("");
   return `<section><h3>${esc(c.id)} and ${esc(b.id)} <button class="btn" data-act="endcmp">End compare</button></h3>
-    <div class="muted small">${esc(b.company)} · ${esc(b.sector)}</div>
-    <div style="margin-top:10px"><span class="big">${s.toFixed(2)}</span> <span class="muted">semantic score: ${esc(semPhrase(s))}</span></div></section>
+    <div class="cmpfacts"><span style="--c:var(--a)">${esc(c.id)}</span><div>${esc(c.company)}<br><span class="muted">${esc(scheme(c))} · ${esc(period(c))} · QE ${money(c.qe)}${c.agent_firm ? " · " + esc(c.agent_firm) : ""}</span></div>
+      <span style="--c:var(--b)">${esc(b.id)}</span><div>${esc(b.company)}<br><span class="muted">${esc(scheme(b))} · ${esc(period(b))} · QE ${money(b.qe)}${b.agent_firm ? " · " + esc(b.agent_firm) : ""}</span></div></div>
+    <div class="rel ${rk}" style="margin-top:8px">${esc(rt)}</div>
+    <div class="kpis"><div><span class="big">${s.toFixed(2)}</span><span class="muted">wording: ${esc(semPhrase(s))}</span></div>
+      <div><span class="big">${n ? pct(m / n) : "—"}</span><span class="muted">of ${esc(c.id)}'s sentences appear (almost) word for word in ${esc(b.id)} (${m} of ${n})</span></div></div></section>
+  <section class="ftext"><h3>Text side by side <span class="muted">highlighted: in both</span></h3>
+    <div class="sbs head"><div>${esc(c.id)}</div><div>${esc(b.id)}</div></div>${sideBySide}</section>
   <section><h3>Concepts</h3><div class="venn">
     <div><span class="big">${onlyA.length}</span><span class="k" style="--c:var(--a)">only ${esc(c.id)}</span></div>
     <div><span class="big">${both.length}</span><span class="k" style="--c:var(--both)">both</span></div>
     <div><span class="big">${onlyB.length}</span><span class="k" style="--c:var(--b)">only ${esc(b.id)}</span></div></div>
-    <p class="explain" style="margin-top:6px">On the map: blue is only ${esc(c.id)}, orange only ${esc(b.id)}, green both. A reworded resubmission sits on top of its original; new work shows up as a separate island.</p></section>
+    <p class="explain" style="margin-top:6px">Concepts linked in each claim. On the map: blue is only ${esc(c.id)}, orange only ${esc(b.id)}, green both. A reworded resubmission sits on top of its original; new work shows up as a separate island.</p></section>
   <section><h3>Technology areas</h3><div class="cmpmix"><span>${esc(c.id)}</span>${mixBar(SEC[c.id].mix, true)}<span>${esc(b.id)}</span>${mixBar(SEC[b.id].mix, true)}</div></section>
   <section><h3>Shared <span class="muted">${both.length}</span></h3><div class="chips">${both.slice(0, 30).map((u) => chip(u)).join("") || '<span class="muted">None</span>'}</div></section>
   <section><h3>Only in ${esc(c.id)} <span class="muted">${onlyA.length}</span></h3><div class="chips">${onlyA.slice(0, 30).map((u) => chip(u)).join("") || '<span class="muted">None</span>'}</div></section>
@@ -764,12 +940,8 @@ function renderConcept() {
   const nb = ADJ[u].slice().sort((a, b) => T.gen[a] - T.gen[b] || T.pr[b] - T.pr[a]);
   let mentions = "";
   if (S.claim !== null) {
-    const c = CL[S.claim], snips = [];
-    c.projects.forEach((p, pi) => p.m.forEach(([k, s, e, v]) => {
-      if (v !== u) return;
-      const t = p.fields[k];
-      snips.push(`<p class="small" style="margin:0 0 8px;color:var(--text-2)"><span class="tag">${esc(c.projects.length > 1 ? p.name + " · " : "")}${esc(FIELDS[k])}</span><br>…${esc(t.slice(Math.max(0, s - 110), s))}<mark class="m" style="--c:${areaColour(T.area[u])}">${esc(t.slice(s, e))}</mark>${esc(t.slice(e, e + 110))}…</p>`);
-    }));
+    const c = CL[S.claim];
+    const snips = snippets(c, u, 99).map((x) => `<p class="small" style="margin:0 0 8px;color:var(--text-2)"><span class="tag">${esc(x.where)}</span><br>${x.html}</p>`);
     if (snips.length) mentions = `<section><h3>In ${esc(S.claim)} <span class="muted">${snips.length} mention${snips.length > 1 ? "s" : ""}</span></h3>${snips.slice(0, 8).join("")}</section>`;
   }
   const genTxt = named.length ? `Named in ${named.length} of ${NC} claims` : T.gen[u] === 1 ? "Not named by any claim: linked to concepts they name" : "Not named by any claim: two links out";
@@ -811,24 +983,42 @@ function wirePanel() {
   });
   const act = (a, fn) => { const b = $(`[data-act="${a}"]`, panel); if (b) b.onclick = fn; };
   act("close", clearAll);
-  act("close-concept", () => { S.concept = null; if (S.claim === null) clearAll(); else update(); });
-  act("back", () => { S.concept = null; update(); });
+  act("close-concept", () => { S.concept = null; if (S.claim === null) clearAll(); else { update(); frameFocus(); } });
+  act("back", () => { S.concept = null; update(); frameFocus(); });
   act("endcmp", () => { S.cmp = null; S.tab = "similar"; update(); frameFocus(); });
   act("swap", () => { const a = S.claim, b = S.cmp; selectClaim(b, { fly: false }); startCompare(a); });
+  act("copynote", () => copyText(caseNote(CL[S.claim])));
+  act("copylink", () => copyText(location.href));
+  act("notes", () => { S.notes = !S.notes; renderPanel(); $("#notes", panel)?.focus(); });
+  const ta = $("#notes", panel);
+  if (ta) ta.oninput = () => store.set("ccm-note-" + S.claim, ta.value);
   act("more", () => { const w = W(secKey()); $("#named", panel).innerHTML = w.map(([u, x]) => chip(u, `<span class="w">${x.toFixed(1)}</span>`, T.generic[u] ? "warn" : "")).join(""); wirePanel(); });
 }
 
 // ------------------------------------------------------------------ rail: claim list, search
+// the claim each claim is most like, and the most like it from another company
+const TOPSIM = CLAIMS.map((c) => c.similar[0] ?? null);
+const TOPOTHER = CLAIMS.map((c) => c.similar.find((x) => relation(c, CL[x.c]) !== "same") ?? null);
+function listBadge(c) {
+  const q = K.sem_pct, t = TOPSIM[c.i], o = TOPOTHER[c.i];
+  if (t && t.sem >= q.p95 && relation(c, CL[t.c]) === "same") return `<span class="badge same" title="${esc(`Wording ${t.sem.toFixed(2)} like ${t.c}, same company: likely another version`)}">≈ ${esc(t.c)}</span>`;
+  if (o && o.sem >= q.p95) return `<span class="badge other" title="${esc(`Wording ${o.sem.toFixed(2)} like ${o.c}, ${CL[o.c].company}`)}">≈ ${esc(o.c)} · other co.</span>`;
+  return "";
+}
 function renderList() {
   const box = $("#claim-list");
   let cs = CLAIMS.filter((c) => S.sector === "all" || c.sector === S.sector);
-  const key = { id: (c) => c.id, spread: (c) => -(SEC[c.id].spread ?? 0), outside: (c) => -(SEC[c.id].mix?.[OUTSIDE] ?? 0), concepts: (c) => -Object.keys(SEC[c.id].w).length }[S.sort];
+  const key = { id: (c) => c.id, spread: (c) => -(SEC[c.id].spread ?? 0), outside: (c) => -(SEC[c.id].mix?.[OUTSIDE] ?? 0),
+    concepts: (c) => -Object.keys(SEC[c.id].w).length, like: (c) => -(TOPSIM[c.i]?.sem ?? -1), likeother: (c) => -(TOPOTHER[c.i]?.sem ?? -1) }[S.sort];
+  const val = { id: () => "", spread: (c) => SEC[c.id].spread === undefined ? "" : focusWord(SEC[c.id].spread),
+    outside: (c) => `${pct(SEC[c.id].mix?.[OUTSIDE] ?? 0)} outside`, concepts: (c) => `${Object.keys(SEC[c.id].w).length} concepts`,
+    like: (c) => TOPSIM[c.i]?.sem.toFixed(2) ?? "", likeother: (c) => TOPOTHER[c.i] ? `${TOPOTHER[c.i].sem.toFixed(2)} ${TOPOTHER[c.i].c}` : "" }[S.sort];
   cs = cs.slice().sort((a, b) => { const x = key(a), y = key(b); return x < y ? -1 : x > y ? 1 : a.id.localeCompare(b.id); });
   const groups = S.sort === "id" && S.sector === "all" ? SECTORS.map((s) => [s, cs.filter((c) => c.sector === s)]) : [[null, cs]];
   box.innerHTML = groups.map(([s, list]) => (s ? `<div class="sector-h">${esc(s)} · ${list.length}</div>` : "") + list.map((c) => `
     <div class="citem${c.id === S.claim ? " on" : ""}${c.id === S.cmp ? " cmp" : ""}" data-id="${esc(c.id)}" role="listitem">
-      <span class="id">${esc(c.id)}</span><span class="co">${esc(c.company)}</span>
-      <span class="pj">${esc(c.projects.map((p) => p.name).join(" · "))}</span>${mixBar(SEC[c.id].mix)}</div>`).join("")).join("");
+      <span class="id">${esc(c.id)}</span><span class="co">${esc(c.company)}</span><span class="val">${esc(val(c))}</span>
+      <span class="pj">${esc(c.projects.map((p) => p.name).join(" · "))}</span>${listBadge(c) ? `<span class="bdg">${listBadge(c)}</span>` : ""}${mixBar(SEC[c.id].mix)}</div>`).join("")).join("");
   $$(".citem", box).forEach((el) => {
     el.onclick = (e) => (e.altKey || e.shiftKey) && S.claim ? startCompare(el.dataset.id) : selectClaim(el.dataset.id);
     el.onmouseenter = () => { const k = CL[el.dataset.id].i; cSize[k] = Math.max(cSize[k], 20); cAlpha[k] = 1; cGeo.attributes.size.needsUpdate = cGeo.attributes.alpha.needsUpdate = true; };
@@ -887,7 +1077,7 @@ function renderLegend() {
     const c = [0, 1, 2].map((g) => baseColour(T.gen.indexOf(g)));
     body = ["Named in a claim", "1 link out", "2 links out"].map((t, g) => `<div class="item"><span class="sw" style="background:${c[g]}"></span>${t}</div>`).join("");
   } else {
-    const steps = P.dark ? P.seq : [...P.seq].reverse();
+    const steps = P.seq;
     body = [["1 claim", 0], ["2", 1], ["3 to 7", 2], ["8 to 19", 3], ["20 or more", 4]].map(([t, k]) => `<div class="item"><span class="sw" style="background:${steps[k]}"></span>${t}</div>`).join("") +
       `<div class="item"><span class="sw" style="background:${P.faint}"></span>Named by none (context)</div>`;
   }
@@ -924,7 +1114,7 @@ function zoom(f) {
 }
 addEventListener("keydown", (e) => {
   if (e.target.matches("input, select, textarea")) return;
-  if (e.key === "Escape") { if (S.concept !== null && S.claim !== null) { S.concept = null; update(); } else if (S.cmp) { S.cmp = null; S.tab = "overview"; update(); } else clearAll(); }
+  if (e.key === "Escape") { if (S.concept !== null && S.claim !== null) { S.concept = null; update(); frameFocus(); } else if (S.cmp) { S.cmp = null; S.tab = "overview"; update(); frameFocus(); } else clearAll(); }
   else if (e.key === "/") { e.preventDefault(); q.focus(); }
   else if (e.key === "l") setLayout(S.layout === "meaning" ? "links" : "meaning");
   else if (e.key === "f") $("#z-fit").click();
@@ -956,10 +1146,15 @@ function readHash() {
 }
 
 // ------------------------------------------------------------------ start
-$("#stats").textContent = `${N.toLocaleString()} articles · ${T.gen.filter((g) => g === 0).length.toLocaleString()} named in ${NC} claims · ${G.n_links.toLocaleString()} links`;
+$("#stats").textContent = `${NC} claims · pick one, or search by company, claim id or topic`;
 readHash();
 resize(); camera.position.copy(HOME.pos).setLength(homeDist()); themeScene(); update();
 if (FOCUS) frameFocus();
 if (!store.get("ccm-intro") && S.claim === null) $("#intro").hidden = false;
+// a pasted link opened in the same tab: show what it points at
+addEventListener("hashchange", () => {
+  Object.assign(S, { claim: null, project: null, field: null, cmp: null, concept: null, tab: "overview", hot: null });
+  readHash(); update(); frameFocus();
+});
 requestAnimationFrame(frame);
 $("#loading").classList.add("done");

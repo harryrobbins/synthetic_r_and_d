@@ -62,9 +62,42 @@ journals are never added as context. 1,276,996 links among the 21,408 articles; 
 
 Scores are computed in the full embedding or graph space, never from distances on the map.
 
+## For the assessor (UX review, 2026-11-30)
+
+A review in the role of an HMRC R&D compliance caseworker led to these additions:
+
+- **Copy case note**: a plain-text summary of the current view: facts, area shares, the stated field against the
+  work described, the main and outlying concepts, the most similar claims and how their companies relate, the
+  assessor's own notes (kept in the browser's localStorage), a link back, and the linking-precision caveat.
+  **Copy link** copies the URL of the current view, and pasting a link into the same tab opens it.
+- **Similar claims**: plain-English bands from the corpus percentiles (p99, almost the same text; p95, substantial
+  shared wording). Each similar claim is labelled same company, similar company name, or different company.
+  Versions that are identical apart from the claim id are shown as one card. **Compare** shows the two texts side
+  by side, field by field. It highlights sentences that appear in both (word-trigram Jaccard ≥ 0.5) and reports
+  the share of claim A's sentences that are shared.
+- **Where it sits**:
+  - Area shares for the Advance sought and Uncertainties fields alone.
+  - The grey (outside S&T) concepts behind the warning.
+  - The stated field of S&T compared with the other four fields. It warns only when the stated field's main area
+    makes up under 15% of the work described, so one concept in the wrong area doesn't trigger it.
+  - "How focused" as a rank among the claims.
+  - The concepts that don't fit, each with the sentence it comes from.
+- **Claim list**: shows the active sort's value per claim, and badges (≈ id) for claims that are very close to
+  another claim. New sorts: *most like another claim* and *most like another company's claim*.
+- Fixed:
+  - The claim's lines are drawn from its ring. They used to start from the previous marker position.
+  - Labels for two compared claims at the same spot are merged into one.
+  - Forced labels are kept on screen.
+  - At laptop widths the toolbar wraps.
+  - In the light theme, the "claims naming it" colours now run from light to dark.
+
 ## Known limits
 
 - Linking errors show up as concepts (e.g. "capacitive" → Capacitor, "handover" → Handover of Hong Kong). Linking
   precision is about 0.70 on the held-out sample (`../ROUND2_NOTES.md`). The spread outliers and the text view,
   which shows every link in context, are the way to spot them.
 - No ground truth (labels, grades, `supersedes`) is in the page: it shows only what an assessor would have.
+- Some context articles are people. The context filter misses descriptions like "German computer scientist":
+  about 290 of the 20,000 context articles. A few concepts are in the wrong area because of their meaning
+  cluster; for example, Triage falls in "Reliability and maintenance" (Mechanical). Both would need a `graph.py`
+  rerun to fix.

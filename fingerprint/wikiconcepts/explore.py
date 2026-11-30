@@ -304,7 +304,7 @@ def cmd_build(a):
                 "m": [[x[0], x[1], x[2], x[3], x[4][0]] for x in sorted(ms)],
             })
         claims.append({
-            "id": c, "company": r.get("company_name"), "sector": r.get("sector") or "(cohort 1)",
+            "id": c, "company": r.get("company_name"), "sector": r.get("sector") or "Sector not given",
             "scheme": r.get("scheme"), "period": [r.get("accounting_period_start"), r.get("accounting_period_end")],
             "employees": r.get("employees"), "turnover": r.get("turnover"),
             "qe": r.get("total_qualifying_expenditure"), "benefit": r.get("claimed_benefit"), "costs": r.get("costs"),
