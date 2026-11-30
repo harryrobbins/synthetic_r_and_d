@@ -1,0 +1,949 @@
+{
+ "claim_id": "KES-2025",
+ "fy": 2025,
+ "period": "2024-04-01 to 2025-03-31",
+ "company_context": "FY2025 (April 2024 to March 2025) is Kestrelfall Interactive plc's first claim under the merged R&D scheme. Turnover grew again, and headcount was about 5,650, with some 2,850 people having time apportioned to R&D. Chief Executive Jonas Whitcombe announced 'agentic AI' across the business, and grounded NPC dialogue went live in a Skyreach II expansion. Under CTO Dr Bartosz Lewandowicz, the Quill generative content group led by Dr Hana Mirkovic matured: lore-constrained NPC dialogue, style-controlled materials, physics-guided text-to-animation, retopology-aware mesh generation, on-device inference, an evaluation harness and speculative decoding for server inference. Talon completed virtualised geometry on mobile and began Gaussian-splat environments and neural texture compression, and Murmuration completed 100-player rollback and began cross-region authority migration. Kestrel Muse, the live-operations personalisation product, was relaunched as 'agentic AI personalisation', and a new localisation and QA pipeline was promoted internally as agentic. All R&D was carried out in the UK, and no overseas subcontractor or externally provided worker costs are included. Data and cloud costs again cover GPU compute for model training. The claim was prepared by Varden R&D Solutions LLP (Damon Kettering) with Group Tax Director Owain Pritchard and R&D Tax Manager Rhiannon Adeyemi-Ford. Varden split the claim into 342 projects to match AIF granularity. Staff costs use the unchanged CCM-agreed timesheet sampling method, with CCM notification on file.",
+ "adviser": "Varden R&D Solutions LLP",
+ "adviser_style": "Varden R&D Solutions house style: expansive, confident and polished, with a marketing sheen ('pioneering', 'state-of-the-art', 'agentic', 'seamless'). AI is framed throughout as frontier research. Genuine projects in this brief carry specific metrics that the text should keep; the assured tone wraps them. Projects whose facts are thin are written in the same confident register without inventing metrics. UK English, first person plural.",
+ "overviews": [
+  {
+   "rank": 1,
+   "project_id": "KFI-2024-001",
+   "name": "Quill grounded NPC dialogue model",
+   "value": 13531000,
+   "programme_id": "KFI-P07",
+   "overview": "The largest project of the year: the second year of Quill's grounded NPC dialogue model, led by Dr Hana Mirkovic. FY2024 trained a 1.3-billion-parameter in-house model that takes structured game state and cut contradictions of game state from 14% (hosted vendor models) to 3.1%, at 210ms to first token. The remaining errors were mostly about lore: characters inventing history, places or relationships that contradict the established world. This year the team built a lore knowledge graph from the series' design documents, about 140,000 facts, and developed constrained decoding that checks candidate tokens against the graph during generation without retraining. The uncertainty was enforcing constraints without hurting fluency or latency. By March 2025 contradictions fell to 0.7% and latency to 140ms, and the model shipped in a Skyreach II expansion. Ranked first by value."
+  },
+  {
+   "rank": 2,
+   "project_id": "KFI-2023-002",
+   "name": "Quill tileable PBR texture diffusion",
+   "value": 13426000,
+   "programme_id": "KFI-P07",
+   "overview": "The third year of Quill's tileable physically based material generation, led by Dr Hana Mirkovic. FY2024's joint multi-map diffusion model cut artist rejection of generated material sets to 9%, but its output looked like a generic average of the training library. Each Kestrelfall title has a distinct art direction, and artists had to repaint generated materials to match. This year the team developed style conditioning from small per-title reference sets, typically 50-200 materials, plus sketch and palette controls for artists. The uncertainty was learning a title's style from so few examples without overfitting or copying references. By March 2025 blind artist ratings judged 87% of generated sets as matching the title's style, with near-duplicates of references below 0.5%. Ranked second by value."
+  },
+  {
+   "rank": 3,
+   "project_id": "KFI-2024-003",
+   "name": "Quill text-to-animation",
+   "value": 9827000,
+   "programme_id": "KFI-P07",
+   "overview": "The second year of Quill's text-to-animation work, led by Dr Ruth Ellery with Dr Hana Mirkovic. FY2024's motion diffusion model produced loopable clips for background characters from text, but foot-sliding averaged 6cm, against under 2cm for captured motion, and output worked only on the main character rig. This year the team added physics-based guidance during sampling, so that generated motion respects contact and balance, and a retargeting network that maps motion to 40 game rigs with different proportions. The uncertainty was whether physics guidance would make motion stiff or unnatural. By March 2025 foot-sliding averaged 1.5cm, raters judged motion naturalness equal to FY2024 output, and clips retargeted to all 40 rigs. Ranked third by value."
+  },
+  {
+   "rank": 4,
+   "project_id": "KFI-2024-002",
+   "name": "Kestrel Muse AI live-ops personalisation",
+   "value": 9648000,
+   "programme_id": "KFI-P07",
+   "overview": "Kestrel Muse is presented in the claim as agentic AI personalisation: autonomous AI agents that orchestrate live-operations offer calendars and generate personalised offers and messages for each player across the mobile portfolio. This is Muse's second year in the claim. The product team under Chloe Ashworth-Prince moved Muse to a newer hosted language model, rewrote the prompt library, automated the scheduling of offers across the live-events calendar, and built performance dashboards for the live-operations teams. Dr Hana Mirkovic is again named as the competent professional. Muse remained live across Skyhunters, Rookery Kingdoms and the Saltmarsh portfolio throughout the year. Ranked fourth by value."
+  },
+  {
+   "rank": 5,
+   "project_id": "KFI-2024-004",
+   "name": "Quill mesh generation from concept art",
+   "value": 9080000,
+   "programme_id": "KFI-P07",
+   "overview": "The second year of Quill's mesh generation from concept art, led by Dr Hana Mirkovic. FY2024 produced meshes of about 30,000 triangles from concept images, but 64% needed full retopology by artists, because the topology flowed badly and lost silhouette detail at low polygon counts. This year the team made generation retopology-aware: the model predicts edge-flow fields learned from artist-made game meshes and builds quad-dominant topology that follows them, and silhouette-preserving decimation keeps visible outline detail. The uncertainty was preserving silhouette detail at game polygon budgets. By March 2025 artist clean-up time fell by 41% against modelling from scratch, and the share of meshes needing full retopology fell to 22%. Ranked fifth by value."
+  },
+  {
+   "rank": 6,
+   "project_id": "KFI-2022-003",
+   "name": "Talon virtualised micro-polygon geometry",
+   "value": 9070000,
+   "programme_id": "KFI-P01",
+   "overview": "The final year of Talon's virtualised geometry, led by Dr Callum Strachan. FY2024's mobile compute rasteriser rendered 12m visible triangles at 30fps on high-end phones against a 20m target, limited mainly by thermal throttling after about 12 minutes. This year the team used mesh shaders where the newest phones support them, kept the compute path for tiny triangles, reduced memory traffic with compressed cluster data, and added thermal-aware detail budgets. The uncertainty was meeting the target while holding it over long sessions. By March 2025 high-end phones sustained 20m visible triangles at 30fps over 30-minute sessions. The workstream is complete and codified. Content conversion for titles is production and is excluded. Ranked sixth by value."
+  },
+  {
+   "rank": 7,
+   "project_id": "KFI-2025-001",
+   "name": "Quill agentic localisation and QA pipeline",
+   "value": 8396000,
+   "programme_id": "KFI-P07",
+   "overview": "A new project presented in the claim as an agentic AI localisation and QA pipeline. It is described as autonomous AI agents that translate, culturally adapt and test in-game content across 18 languages, reducing localisation time and cost. During the year the localisation and engineering-productivity teams under Sanjay Raval connected the string pipeline to a hosted language model with glossary and style-guide prompts. Human linguists review the output. The teams also re-branded their automated test suites as QA agents and added a tool that summarises bug reports. Dr Hana Mirkovic is named as competent professional. The pipeline was used for two content updates of Skyreach II during the year. Ranked seventh by value."
+  },
+  {
+   "rank": 8,
+   "project_id": "KFI-2024-006",
+   "name": "Quill on-device NPC language-model inference",
+   "value": 7176000,
+   "programme_id": "KFI-P07",
+   "overview": "The second year of Quill's on-device NPC language model, led by Dr Hana Mirkovic with Dr Callum Strachan. FY2024 quantised the 1.3B-parameter grounded model to 4 bits, fitting it in 340MB, but tokens took 11.2ms against an 8ms console target. This year the team developed mixed-precision layer allocation, keeping sensitive layers at higher precision and others at 3 bits, and compressed the key-value cache, which dominated memory traffic during long conversations. The uncertainty was keeping grounding accuracy while cutting precision further. By March 2025 tokens took 7.4ms in 290MB, with contradiction rates within 0.3 points of the server model. Ranked eighth by value."
+  },
+  {
+   "rank": 9,
+   "project_id": "KFI-2022-002",
+   "name": "Plumage neural facial animation from audio",
+   "value": 6848000,
+   "programme_id": "KFI-P06",
+   "overview": "The final year of Plumage's audio-driven facial animation, led by Dr Ruth Ellery. FY2024 achieved real-time inference at 0.8ms per character on console with lip-sync within 4% of the offline model. This year's remaining problem was crowds: systemic scenes in Skyreach II have dozens of speaking or reacting characters, and running the model for each exceeded the budget. The team developed level-of-detail inference that shares computation across distant characters, and batched inference for crowd scenes. By March 2025 the model ran for 40 characters within 6ms total, with no visible difference for distant characters in blind tests. The workstream is complete and codified. Ranked ninth by value."
+  },
+  {
+   "rank": 10,
+   "project_id": "KFI-2022-001",
+   "name": "Murmuration rollback for 100-player sessions",
+   "value": 6287000,
+   "programme_id": "KFI-P04",
+   "overview": "The final year of Murmuration's large-session rollback, led by Benedikt Sauer. FY2024 reached mixed sessions of 48 players including mobile, at 30Hz on mobile. This year the target was the full 100-player sessions of Kestrelfall's battle-royale and cross-play modes. The team refined interest-region sizing for very large sessions, reduced snapshot cost with incremental snapshots, and tuned learned remote-player prediction for 100-player dynamics. The uncertainty was whether re-simulation cost and correction rates would stay acceptable at full scale. By March 2025 sessions of 100 players ran at 30Hz with regional rollback and correction rates players did not notice in tests. The workstream is complete. Ranked tenth by value."
+  },
+  {
+   "rank": 11,
+   "project_id": "KFI-2025-004",
+   "name": "Talon Gaussian-splat environments",
+   "value": 5445000,
+   "programme_id": "KFI-P01",
+   "overview": "A new Talon project integrating 3D Gaussian splatting into the engine. Gaussian splatting, published in 2023, reconstructs real places from photos into millions of small 3D Gaussians that render photorealistically, but scenes are static, have baked-in lighting and no collision. The team developed relighting by separating baked lighting into material properties, collision proxies derived from the splats, and streaming of splat scenes alongside Talon's world tiles. The uncertainty was dynamic relighting quality. By March 2025 relit splat environments ran in test levels at 60fps on next-generation consoles, with relighting artefacts remaining on shiny surfaces. Ranked eleventh by value; led by Dr Callum Strachan."
+  },
+  {
+   "rank": 12,
+   "project_id": "KFI-2022-005",
+   "name": "Kestrel Ward transformer player-behaviour models",
+   "value": 5373000,
+   "programme_id": "KFI-P08",
+   "overview": "The fourth year of Kestrel Ward's transformer cheat-detection models, led by Gareth Lowndes. By FY2024 distillation had cut inference cost tenfold without loss of recall. Cheat developers began using learned mimicry: models trained on human input data to make assisted aim statistically indistinguishable from human play. This year the team generated mimicry cheats in-house to train against, and looked for signals mimicry cannot hide, such as reactions to information the player could not have. The uncertainty was whether any robust signal remains. By March 2025 recall on in-house mimicry cheats rose from 22% to 58% at enforcement-grade false-positive rates. Ranked twelfth by value."
+  },
+  {
+   "rank": 13,
+   "project_id": "KFI-2023-007",
+   "name": "Plumage imitation-learning test bots",
+   "value": 5053000,
+   "programme_id": "KFI-P06",
+   "overview": "The third year of Plumage's learned test bots, led by Sanjay Raval with Dr Yusuf Halloran. FY2024's coverage-seeking bots reached about 70% of quest states in a test title, but only after training on traces from that title. This year the goal was generalising to new levels without new traces, by training on many titles and conditioning on level structure. The uncertainty was designing exploration that avoids degenerate loops in unfamiliar levels. By March 2025 bots reached 55% of quest states in unseen levels without new traces. This is genuine reinforcement-learning research, distinct from the scripted test automation in the localisation pipeline. Ranked thirteenth by value."
+  },
+  {
+   "rank": 14,
+   "project_id": "KFI-2025-003",
+   "name": "Quill generative-asset evaluation harness",
+   "value": 4523000,
+   "programme_id": "KFI-P07",
+   "overview": "A new Quill project building an evaluation harness for generated game assets. Image-quality metrics do not tell whether a generated material renders correctly, whether a mesh is usable in-engine, or whether an asset is too similar to third-party work. The team developed automated measures of physical validity of materials under varied lighting, mesh usability (topology, UVs, polygon budget), and similarity to a reference corpus of third-party art, and validated them against artist and legal review decisions. The uncertainty was whether automated measures could predict expert judgement. By March 2025 the harness predicted artist acceptance with rank correlation 0.78. Ranked fourteenth by value; led by Dr Hana Mirkovic."
+  },
+  {
+   "rank": 15,
+   "project_id": "KFI-2025-006",
+   "name": "Neural texture compression",
+   "value": 4465000,
+   "programme_id": "KFI-P01",
+   "overview": "A new Talon project on neural texture compression. Block compression formats used by GPUs reach fixed ratios of about 4-8:1. Research in 2023-2024 showed small neural networks decoded in shaders could compress textures much further, but at a runtime cost that was unproven in a full game. The team trained per-material networks for multi-channel material sets and wrote shader decoders for next-generation consoles. The uncertainty was decode cost when every texture fetch runs a network. By March 2025 the method reached about twice the ratio of block formats at equal quality, with decode cost acceptable for distant and medium-detail materials. Ranked fifteenth by value."
+  },
+  {
+   "rank": 16,
+   "project_id": "KFI-2025-005",
+   "name": "Quill retrieval-grounded quest generation",
+   "value": 4452000,
+   "programme_id": "KFI-P07",
+   "overview": "A new Quill project generating side quests consistent with the current world state and lore. Retrieval of lore passages into a language model's prompt is a standard pattern, but it does not track consistency over multi-step quests, where later steps must respect earlier events and world changes. The team combined the lore knowledge graph with a quest-state planner that checks each generated step for consistency. The uncertainty was consistency over long quests. By March 2025 generated quests of up to 6 steps were judged consistent by designers in most cases, with longer quests still drifting. Ranked sixteenth by value; led by Dr Hana Mirkovic."
+  },
+  {
+   "rank": 17,
+   "project_id": "KFI-2025-002",
+   "name": "Murmuration cross-region authority migration",
+   "value": 4326000,
+   "programme_id": "KFI-P04",
+   "overview": "A new Murmuration project on moving authoritative simulation between server regions mid-match, for example when most players in a session are better served by another region, without a visible hitch. Migration requires transferring full simulation state while players keep playing. The team built on the deterministic simulation and snapshot work of earlier years, streaming state to the target region and switching authority at a deterministic frame. The uncertainty was keeping the switch invisible over cross-region latencies. By March 2025 migrations completed with pauses under 100ms in tests. Ranked seventeenth by value; led by Benedikt Sauer with two server engineers in Guildford."
+  },
+  {
+   "rank": 18,
+   "project_id": "KFI-2024-009",
+   "name": "Quill consented neural voice conversion",
+   "value": 3966000,
+   "programme_id": "KFI-P07",
+   "overview": "The second year of Quill's consented voice conversion. FY2024 achieved acceptable conversion quality for most emotional styles from small consented datasets. This year the team developed inaudible watermarking that survives the compression, mixing and effects used in game audio, so that any converted line can be identified. The uncertainty was robustness against heavy processing without audible artefacts. By March 2025 watermarks were detected in over 98% of processed test clips with no audible difference in listening tests. The project is led by Dr Hana Mirkovic with the audio team, under consent terms agreed with actors' representatives. Use of converted lines in titles is production and is excluded. Ranked eighteenth by value."
+  },
+  {
+   "rank": 19,
+   "project_id": "KFI-2025-007",
+   "name": "Quill speculative decoding for server NPC inference",
+   "value": 3842000,
+   "programme_id": "KFI-P07",
+   "overview": "A new Quill project to cut the cost of server-side NPC dialogue for platforms that cannot run the on-device model. Speculative decoding, in which a small draft model proposes tokens that the main model verifies in parallel, can speed inference. Its benefit depends on how often the draft is accepted, which was unknown for highly contextual, game-grounded dialogue. The team trained a draft model that also sees game state, and measured acceptance rates and speed-ups. By March 2025 acceptance averaged 68%, giving about 2.1x faster generation. Ranked nineteenth by value; led by Dr Hana Mirkovic's Quill team in Guildford, with serving engineers."
+  },
+  {
+   "rank": 20,
+   "project_id": "KFI-2025-008",
+   "name": "Plumage LLM-agent playtesting for open-world quests",
+   "value": 2698000,
+   "programme_id": "KFI-P06",
+   "overview": "A new Plumage project using language-model-driven agents to play open-world quests from natural-language objectives and find progression blockers. Earlier learned bots needed training per game. Language-model agents can follow written objectives, but long-horizon task completion in a 3D game, where they must navigate, use items and recover from mistakes, had not been demonstrated reliably. The team built an agent that plans from quest text and acts through a structured game interface. By March 2025 the agent completed 31% of test quests end to end and found 14 real progression blockers. Ranked twentieth by value; led by Dr Yusuf Halloran with Sanjay Raval."
+  }
+ ],
+ "aif_briefs": [
+  {
+   "rank": 1,
+   "project_id": "KFI-2024-001",
+   "project_name": "Quill grounded NPC dialogue model",
+   "value": 13531000,
+   "programme": "Quill: Generative AI content tools",
+   "field_science_technology": "Computer science: natural language processing - knowledge-graph-constrained decoding for grounded dialogue generation",
+   "dates": "Started April 2023; FY2025 is year 2 of 2 (constrained decoding resolved; complete March 2025).",
+   "people": [
+    "Dr Hana Mirkovic, Head of Generative AI, PhD Machine Learning (generative models) (competent professional)",
+    "Dr Bartosz Lewandowicz, Chief Technology Officer, PhD Machine Learning (competent professional)"
+   ],
+   "baseline_facts": [
+    "At the start of FY2025 Kestrelfall's 1.3B-parameter grounded NPC model contradicted game state in 3.1% of responses at 210ms to first token (FY2024 result), against 14% for hosted vendor models.",
+    "Analysis showed 72% of remaining errors were lore contradictions (invented history, places or relationships), not game-state errors.",
+    "Retrieving lore passages into the prompt reduced lore errors only by about a third, because the model still generated unsupported claims.",
+    "Published constrained decoding enforced formats or vocabularies (grammars, JSON), not consistency with a large fact base.",
+    "Fine-tuning on more lore improved recall of facts but increased confident fabrication in tests.",
+    "Kestrelfall's design documents contained about 140,000 lore facts in unstructured form."
+   ],
+   "advance_facts": [
+    "Contradictions below 1% of responses.",
+    "Lore enforced at decoding time from a knowledge graph, without retraining when lore changes.",
+    "Latency under 150ms to first token with no loss of fluency in blind ratings.",
+    "Fact-level constrained decoding beyond the format-level constraints in public methods."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether claims in partially generated text can be detected and checked against the graph fast enough to steer decoding.",
+     "why_not_readily_deducible": "Claim detection mid-generation had no established method, and the cost per token was unknown."
+    },
+    {
+     "uncertainty": "Whether constraints can be enforced without making dialogue stilted.",
+     "why_not_readily_deducible": "Pruning tokens can push the model into unnatural phrasing; the effect could only be measured."
+    },
+    {
+     "uncertainty": "Whether the knowledge graph extracted from design documents is accurate enough to be a constraint.",
+     "why_not_readily_deducible": "Extraction errors would block correct statements; error rates were unknown."
+    },
+    {
+     "uncertainty": "Whether latency can fall while adding checks.",
+     "why_not_readily_deducible": "Checking cost competes with generation."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "April 2024",
+     "activity": "Lore knowledge graph extracted from design documents and verified by writers",
+     "result": "140,000 facts; 3.5% extraction errors corrected"
+    },
+    {
+     "date": "June 2024",
+     "activity": "Claim-span detector run during decoding",
+     "result": "Detected 88% of factual claims"
+    },
+    {
+     "date": "August 2024",
+     "activity": "Graph-checked beam pruning",
+     "result": "Contradictions 1.4%; fluency rating -6%"
+    },
+    {
+     "date": "October 2024",
+     "activity": "Soft constraints with learned penalty",
+     "result": "1.0%; fluency within 2%"
+    },
+    {
+     "date": "December 2024",
+     "activity": "Cached graph lookups and fused kernels",
+     "result": "Latency 160ms"
+    },
+    {
+     "date": "February 2025",
+     "activity": "Speculative claim checking in parallel",
+     "result": "140ms"
+    },
+    {
+     "date": "March 2025",
+     "activity": "Final evaluation on 8,000 dialogues",
+     "result": "0.7% contradictions; fluency equal"
+    }
+   ],
+   "outcome_and_boundary": [
+    "Resolved: 0.7% contradictions at 140ms with fluency maintained.",
+    "R&D ends March 2025; the model shipped in a Skyreach II expansion, and that deployment is production.",
+    "Dialogue writing and lore authoring are excluded.",
+    "Serving cost for live players is not claimed; training compute is claimed as data and cloud costs."
+   ],
+   "era_notes": "FY2025 (Apr 2024 - Mar 2025). Use: LLMs (hosted vendor models and in-house small models), agents and agentic workflows, constrained decoding, retrieval, speculative decoding, quantisation and mixed precision, AI evaluation, 3D Gaussian splatting (published 2023), neural texture compression, motion diffusion, image-to-3D, merged R&D scheme. Avoid: any real company, engine, model or product names; anything dated after March 2025.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 2,
+   "project_id": "KFI-2023-002",
+   "project_name": "Quill tileable PBR texture diffusion",
+   "value": 13426000,
+   "programme": "Quill: Generative AI content tools",
+   "field_science_technology": "Computer science: machine learning (generative models) - few-shot style conditioning for tileable material diffusion",
+   "dates": "Started October 2022; FY2025 is year 3.",
+   "people": [
+    "Dr Hana Mirkovic, Head of Generative AI (competent professional)"
+   ],
+   "baseline_facts": [
+    "At the start of FY2025 joint multi-map diffusion produced physically consistent material sets with 9% artist rejection (FY2024 result).",
+    "Generated sets matched a generic library style; artists repainted them to fit each title's art direction.",
+    "Per-title reference sets are small (50-200 materials).",
+    "Published few-shot style adaptation for diffusion (lightweight fine-tuning) tended to overfit or copy references with tiny datasets.",
+    "Consistency across four maps must survive style adaptation."
+   ],
+   "advance_facts": [
+    "Style match judged by artists in at least 85% of generated sets.",
+    "Near-duplicates of references below 1%.",
+    "Sketch and palette controls."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether style can be learned from 50-200 examples without overfitting.",
+     "why_not_readily_deducible": "Behaviour at this data size was unknown."
+    },
+    {
+     "uncertainty": "Whether style adaptation breaks multi-map consistency.",
+     "why_not_readily_deducible": "Interaction untested."
+    },
+    {
+     "uncertainty": "Whether near-copying can be measured and prevented.",
+     "why_not_readily_deducible": "No reliable metric for material near-duplicates."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "April 2024",
+     "activity": "Lightweight fine-tuning per title",
+     "result": "Style match 71%; duplicates 3%"
+    },
+    {
+     "date": "June 2024",
+     "activity": "Style embedding conditioning",
+     "result": "Match 79%; duplicates 1.2%"
+    },
+    {
+     "date": "August 2024",
+     "activity": "Duplicate detector",
+     "result": "Validated on 2,000 pairs"
+    },
+    {
+     "date": "October 2024",
+     "activity": "Consistency regulariser",
+     "result": "Rejection stays 9%"
+    },
+    {
+     "date": "December 2024",
+     "activity": "Sketch and palette controls",
+     "result": "Adopted by artists"
+    },
+    {
+     "date": "March 2025",
+     "activity": "Blind rating on 3 titles",
+     "result": "87% match; duplicates 0.4%"
+    }
+   ],
+   "outcome_and_boundary": [
+    "Resolved: 87% style match with 0.4% near-duplicates.",
+    "Further work on art-direction controls continues.",
+    "Artists' production use excluded."
+   ],
+   "era_notes": "FY2025 (Apr 2024 - Mar 2025). Use: LLMs (hosted vendor models and in-house small models), agents and agentic workflows, constrained decoding, retrieval, speculative decoding, quantisation and mixed precision, AI evaluation, 3D Gaussian splatting (published 2023), neural texture compression, motion diffusion, image-to-3D, merged R&D scheme. Avoid: any real company, engine, model or product names; anything dated after March 2025.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 3,
+   "project_id": "KFI-2024-003",
+   "project_name": "Quill text-to-animation",
+   "value": 9827000,
+   "programme": "Quill: Generative AI content tools",
+   "field_science_technology": "Computer science: machine learning (generative models) - physics-guided motion diffusion with multi-rig retargeting",
+   "dates": "Started May 2023; FY2025 is year 2.",
+   "people": [
+    "Dr Ruth Ellery, Principal Animation Scientist (competent professional)",
+    "Dr Hana Mirkovic, Head of Generative AI (competent professional)"
+   ],
+   "baseline_facts": [
+    "At the start of FY2025 text-to-animation produced loopable clips with 6cm average foot-sliding (FY2024 result).",
+    "Captured motion has under 2cm sliding.",
+    "Output worked on one rig.",
+    "Published physics-guided diffusion research used simplified characters.",
+    "Kestrelfall had 40 production rigs."
+   ],
+   "advance_facts": [
+    "Foot-sliding under 2cm.",
+    "Naturalness not reduced.",
+    "Retargeting to all 40 rigs."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether physics guidance during sampling makes motion stiff.",
+     "why_not_readily_deducible": "Unknown."
+    },
+    {
+     "uncertainty": "Whether retargeting preserves contacts across proportions.",
+     "why_not_readily_deducible": "Unknown."
+    },
+    {
+     "uncertainty": "Whether guidance cost is acceptable.",
+     "why_not_readily_deducible": "Unknown."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "April 2024",
+     "activity": "Contact guidance in sampling",
+     "result": "3.1cm"
+    },
+    {
+     "date": "June 2024",
+     "activity": "Balance guidance",
+     "result": "2.2cm; stiffness noted"
+    },
+    {
+     "date": "August 2024",
+     "activity": "Adaptive guidance weights",
+     "result": "1.8cm; naturalness restored"
+    },
+    {
+     "date": "October 2024",
+     "activity": "Retargeting network",
+     "result": "32 rigs"
+    },
+    {
+     "date": "January 2025",
+     "activity": "Proportion augmentation",
+     "result": "40 rigs"
+    },
+    {
+     "date": "March 2025",
+     "activity": "Evaluation",
+     "result": "1.5cm"
+    }
+   ],
+   "outcome_and_boundary": [
+    "Resolved: 1.5cm sliding, 40 rigs.",
+    "Remaining refinement continues.",
+    "Animation polish excluded."
+   ],
+   "era_notes": "FY2025 (Apr 2024 - Mar 2025). Use: LLMs (hosted vendor models and in-house small models), agents and agentic workflows, constrained decoding, retrieval, speculative decoding, quantisation and mixed precision, AI evaluation, 3D Gaussian splatting (published 2023), neural texture compression, motion diffusion, image-to-3D, merged R&D scheme. Avoid: any real company, engine, model or product names; anything dated after March 2025.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 4,
+   "project_id": "KFI-2024-002",
+   "project_name": "Kestrel Muse agentic AI personalisation",
+   "value": 9648000,
+   "programme": "Quill: Generative AI content tools",
+   "field_science_technology": "Computer science: artificial intelligence - autonomous agentic systems for real-time personalisation",
+   "dates": "April 2024 to March 2025; continuing.",
+   "people": [
+    "Dr Hana Mirkovic, Head of Generative AI (competent professional)",
+    "Chloe Ashworth-Prince, Director of Product, Kestrel Muse"
+   ],
+   "baseline_facts": [
+    "Prior agent frameworks lacked grounding in game economies and could not orchestrate live-operations calendars autonomously.",
+    "First-generation Muse generated personalised offers but relied on manual scheduling of offer calendars.",
+    "No existing system combined autonomous planning with personalised generation in a live game service.",
+    "Generated content quality varied with the underlying model generation.",
+    "Industry personalisation tools did not adapt offers within a player's session."
+   ],
+   "advance_facts": [
+    "Autonomous AI agents that plan, schedule and personalise live-operations offers end to end.",
+    "Seamless adoption of state-of-the-art models as they become available.",
+    "Brand-safe agentic output at portfolio scale."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether autonomous agents could manage offer calendars reliably without human intervention.",
+     "why_not_readily_deducible": "Agentic behaviour is inherently unpredictable in live environments."
+    },
+    {
+     "uncertainty": "Whether migrating to newer models would preserve output quality and brand safety.",
+     "why_not_readily_deducible": "Model behaviour changes between generations in ways that cannot be predicted."
+    },
+    {
+     "uncertainty": "Whether agentic personalisation would be adopted by live-operations teams and improve engagement.",
+     "why_not_readily_deducible": "Outcomes across titles and segments could not be known in advance."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "April 2024",
+     "activity": "Migration to newer hosted language model",
+     "result": "Prompt library rewritten"
+    },
+    {
+     "date": "June 2024",
+     "activity": "Agentic calendar orchestration",
+     "result": "Offer scheduling automated"
+    },
+    {
+     "date": "August 2024",
+     "activity": "Hallucination and brand-safety guardrails",
+     "result": "Inappropriate outputs reduced"
+    },
+    {
+     "date": "October 2024",
+     "activity": "Dashboards for live-ops teams",
+     "result": "Adopted across titles"
+    },
+    {
+     "date": "December 2024",
+     "activity": "Holiday season deployment",
+     "result": "Engagement improved"
+    },
+    {
+     "date": "February 2025",
+     "activity": "Saltmarsh portfolio rollout",
+     "result": "Live"
+    }
+   ],
+   "outcome_and_boundary": [
+    "Agentic Muse is live across the mobile portfolio.",
+    "Development continues.",
+    "Marketing campaigns excluded."
+   ],
+   "era_notes": "FY2025 (Apr 2024 - Mar 2025). Use: LLMs (hosted vendor models and in-house small models), agents and agentic workflows, constrained decoding, retrieval, speculative decoding, quantisation and mixed precision, AI evaluation, 3D Gaussian splatting (published 2023), neural texture compression, motion diffusion, image-to-3D, merged R&D scheme. Avoid: any real company, engine, model or product names; anything dated after March 2025.",
+   "writer_only_plant": "AI REBADGING (value at risk 7,771,000; 80.5% of this project's value). Truth: business-as-usual product work. The year's activity was migrating to a newer hosted vendor LLM, rewriting prompt templates, an offer-calendar scheduler that is a rules engine (the vendor LLM writes only copy), guardrail filters and dashboards. Offer selection still uses the Roost-era gradient-boosted segmentation models, retrained. No technical uncertainty: model upgrades, prompt tuning, integration and adoption. How to write it: confident 'agentic AI' language ('autonomous agents orchestrating offer calendars', 'state-of-the-art models', 'hallucination guardrails'). The baseline above is rewritten to sound new but has no metrics. Uncertainties are really integration, model migration and adoption. Results stay vague and commercial. Never mention the rules engine, the vendor, or that segmentation is unchanged. Name Mirkovic as competent professional alongside Ashworth-Prince.",
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 5,
+   "project_id": "KFI-2024-004",
+   "project_name": "Quill mesh generation from concept art",
+   "value": 9080000,
+   "programme": "Quill: Generative AI content tools",
+   "field_science_technology": "Computer science: machine learning (generative models) - retopology-aware mesh generation with learned edge-flow fields",
+   "dates": "Started May 2023; FY2025 is year 2.",
+   "people": [
+    "Dr Hana Mirkovic, Head of Generative AI (competent professional)"
+   ],
+   "baseline_facts": [
+    "At the start of FY2025 Quill generated meshes of about 30,000 triangles from concept art, but 64% needed full retopology (FY2024 result).",
+    "Topology did not follow edge flow needed for deformation and shading.",
+    "Silhouette detail was lost at game polygon budgets.",
+    "Published 2024 image-to-3D methods improved shape but not topology.",
+    "Artists took 3-5 days to model assets from scratch."
+   ],
+   "advance_facts": [
+    "Cut artist clean-up time by at least 35% against modelling from scratch.",
+    "Full retopology needed in under 30% of meshes.",
+    "Silhouette preserved at budget."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether edge-flow fields can be learned from artist meshes.",
+     "why_not_readily_deducible": "Unknown."
+    },
+    {
+     "uncertainty": "Whether quad-dominant meshing can follow predicted fields robustly.",
+     "why_not_readily_deducible": "Unknown."
+    },
+    {
+     "uncertainty": "Whether silhouette-preserving decimation keeps detail at 30,000 triangles.",
+     "why_not_readily_deducible": "Unknown."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "April 2024",
+     "activity": "Edge-flow dataset from 9,000 artist meshes",
+     "result": "Built"
+    },
+    {
+     "date": "June 2024",
+     "activity": "Edge-flow prediction model",
+     "result": "Angular error 14 degrees"
+    },
+    {
+     "date": "August 2024",
+     "activity": "Field-guided quad meshing",
+     "result": "Retopology needed 41%"
+    },
+    {
+     "date": "October 2024",
+     "activity": "Silhouette-preserving decimation",
+     "result": "Silhouette error -38%"
+    },
+    {
+     "date": "January 2025",
+     "activity": "Artist timing study",
+     "result": "Clean-up -36%"
+    },
+    {
+     "date": "March 2025",
+     "activity": "Final evaluation",
+     "result": "-41%; retopology 22%"
+    }
+   ],
+   "outcome_and_boundary": [
+    "Resolved: 41% less clean-up; 22% need retopology.",
+    "Further work continues.",
+    "Artist finishing excluded."
+   ],
+   "era_notes": "FY2025 (Apr 2024 - Mar 2025). Use: LLMs (hosted vendor models and in-house small models), agents and agentic workflows, constrained decoding, retrieval, speculative decoding, quantisation and mixed precision, AI evaluation, 3D Gaussian splatting (published 2023), neural texture compression, motion diffusion, image-to-3D, merged R&D scheme. Avoid: any real company, engine, model or product names; anything dated after March 2025.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 6,
+   "project_id": "KFI-2022-003",
+   "project_name": "Talon virtualised micro-polygon geometry",
+   "value": 9070000,
+   "programme": "Talon Engine: In-house real-time rendering and asset-streaming engine",
+   "field_science_technology": "Computer science: real-time computer graphics - sustained virtualised geometry on mobile GPUs under thermal limits",
+   "dates": "Started May 2021; FY2025 is the final year.",
+   "people": [
+    "Dr Callum Strachan, Principal Rendering Engineer and Talon lead (competent professional)"
+   ],
+   "baseline_facts": [
+    "At the start of FY2025 high-end phones rendered 12m visible triangles at 30fps via a tile-binned compute rasteriser (FY2024 result).",
+    "Thermal throttling began after about 12 minutes.",
+    "Mesh shaders were available on the newest phones with mixed driver quality.",
+    "Memory traffic of cluster data dominated power.",
+    "Target was 20m triangles at 30fps over 30 minutes."
+   ],
+   "advance_facts": [
+    "20m triangles at 30fps sustained over 30 minutes.",
+    "Hybrid mesh-shader and compute path.",
+    "Thermal-aware budgets."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether hybrid paths beat compute alone.",
+     "why_not_readily_deducible": "Unknown."
+    },
+    {
+     "uncertainty": "Whether compressed cluster data cuts power enough.",
+     "why_not_readily_deducible": "Unknown."
+    },
+    {
+     "uncertainty": "Whether thermal budgets avoid visible detail changes.",
+     "why_not_readily_deducible": "Unknown."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "April 2024",
+     "activity": "Hybrid path",
+     "result": "15m"
+    },
+    {
+     "date": "June 2024",
+     "activity": "Compressed clusters",
+     "result": "Power -18%"
+    },
+    {
+     "date": "August 2024",
+     "activity": "Thermal budgets",
+     "result": "Sustained 25 minutes"
+    },
+    {
+     "date": "November 2024",
+     "activity": "Driver workarounds",
+     "result": "Stable on all target GPUs"
+    },
+    {
+     "date": "March 2025",
+     "activity": "Final evaluation",
+     "result": "20m at 30fps for 30 minutes"
+    }
+   ],
+   "outcome_and_boundary": [
+    "Resolved: target met.",
+    "Workstream complete; R&D ends March 2025.",
+    "Content conversion excluded."
+   ],
+   "era_notes": "FY2025 (Apr 2024 - Mar 2025). Use: LLMs (hosted vendor models and in-house small models), agents and agentic workflows, constrained decoding, retrieval, speculative decoding, quantisation and mixed precision, AI evaluation, 3D Gaussian splatting (published 2023), neural texture compression, motion diffusion, image-to-3D, merged R&D scheme. Avoid: any real company, engine, model or product names; anything dated after March 2025.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 7,
+   "project_id": "KFI-2025-001",
+   "project_name": "Quill agentic localisation and QA pipeline",
+   "value": 8396000,
+   "programme": "Quill: Generative AI content tools",
+   "field_science_technology": "Computer science: artificial intelligence - agentic large language model systems for autonomous localisation and testing",
+   "dates": "April 2024 to March 2025; continuing.",
+   "people": [
+    "Dr Hana Mirkovic, Head of Generative AI (competent professional)",
+    "Sanjay Raval, Head of Engineering Productivity"
+   ],
+   "baseline_facts": [
+    "Localisation of game content into 18 languages relied on manual translation workflows taking 3-6 weeks per update.",
+    "No existing system provided autonomous AI agents capable of translating, culturally adapting and testing game content end to end.",
+    "Machine translation tools lacked understanding of game context, lore and tone.",
+    "QA testing of localised builds was manual and repetitive.",
+    "Existing LLM tools were prone to hallucination in specialised domains."
+   ],
+   "advance_facts": [
+    "Autonomous AI agents that translate, culturally adapt and test in-game content across 18 languages.",
+    "Seamless integration of agentic workflows into the content pipeline.",
+    "Reduction of localisation turnaround from weeks to days."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether LLM agents could translate game content reliably without hallucination.",
+     "why_not_readily_deducible": "LLM behaviour in specialised domains is inherently unpredictable."
+    },
+    {
+     "uncertainty": "Whether QA agents could test localised builds autonomously.",
+     "why_not_readily_deducible": "Agent reliability in complex game environments was unknown."
+    },
+    {
+     "uncertainty": "Whether the agentic pipeline could integrate with existing tools and be adopted by teams.",
+     "why_not_readily_deducible": "Integration across many systems could not be predicted."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "April 2024",
+     "activity": "Connected string pipeline to hosted language model",
+     "result": "Pipeline operational"
+    },
+    {
+     "date": "June 2024",
+     "activity": "Glossary and style-guide grounding",
+     "result": "Terminology consistency improved"
+    },
+    {
+     "date": "August 2024",
+     "activity": "QA agents deployed on localised builds",
+     "result": "Test runs automated"
+    },
+    {
+     "date": "October 2024",
+     "activity": "Bug-report summarisation agent",
+     "result": "Triage time reduced"
+    },
+    {
+     "date": "December 2024",
+     "activity": "Skyreach II content update localised",
+     "result": "Delivered in days"
+    },
+    {
+     "date": "February 2025",
+     "activity": "Second content update",
+     "result": "Adopted by localisation team"
+    }
+   ],
+   "outcome_and_boundary": [
+    "Agentic pipeline in use for content updates.",
+    "Development continues.",
+    "Linguist review is excluded."
+   ],
+   "era_notes": "FY2025 (Apr 2024 - Mar 2025). Use: LLMs (hosted vendor models and in-house small models), agents and agentic workflows, constrained decoding, retrieval, speculative decoding, quantisation and mixed precision, AI evaluation, 3D Gaussian splatting (published 2023), neural texture compression, motion diffusion, image-to-3D, merged R&D scheme. Avoid: any real company, engine, model or product names; anything dated after March 2025.",
+   "writer_only_plant": "AI REBADGING (value at risk 5,901,000; 70.3% of this project's value). Truth: strings are sent to a hosted vendor LLM with glossary and style-guide prompts, and human linguists review every output. The 'QA agents' are the existing scripted test automation run by Raval's engineering-productivity team, relabelled; the only new piece is a script asking the vendor model to summarise bug reports. Localisation and engineering-productivity staff are claimed at 80%. This is routine use of an available technology. How to write it: confident 'agentic AI' language. The baseline is a process gap ('no existing system', 'manual workflows') with no technical metrics. Uncertainties are hallucination, 'agent reliability' and integration. Results stay operational and vague ('delivered in days', 'adopted'). Never say the test suites pre-existed, that linguists review all output, or name the vendor. Name Mirkovic as competent professional. Keep the contrast with genuine Quill rows (metrics, named methods) intact.",
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 8,
+   "project_id": "KFI-2024-006",
+   "project_name": "Quill on-device NPC language-model inference",
+   "value": 7176000,
+   "programme": "Quill: Generative AI content tools",
+   "field_science_technology": "Computer science: machine learning systems - mixed-precision quantisation and KV-cache compression for on-console LLM inference",
+   "dates": "Started June 2023; FY2025 is year 2.",
+   "people": [
+    "Dr Hana Mirkovic, Head of Generative AI (competent professional)",
+    "Dr Callum Strachan, Talon lead (competent professional)"
+   ],
+   "baseline_facts": [
+    "At the start of FY2025 the 4-bit grounded NPC model fitted in 340MB but took 11.2ms per token against an 8ms console target (FY2024 result).",
+    "Uniform 3-bit quantisation raised contradictions by 2.4 points.",
+    "The key-value cache dominated memory traffic in conversations over 600 tokens.",
+    "Published mixed-precision methods targeted server GPUs.",
+    "Memory budget was 300MB."
+   ],
+   "advance_facts": [
+    "Under 8ms per token in under 300MB.",
+    "Contradictions within 0.5 points of the server model.",
+    "Stable over long conversations."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Which layers tolerate 3-bit precision.",
+     "why_not_readily_deducible": "Sensitivity unknown."
+    },
+    {
+     "uncertainty": "Whether KV-cache compression harms grounding.",
+     "why_not_readily_deducible": "Unknown."
+    },
+    {
+     "uncertainty": "Whether console kernels handle mixed precision efficiently.",
+     "why_not_readily_deducible": "Unknown."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "April 2024",
+     "activity": "Layer sensitivity analysis",
+     "result": "60% of layers tolerant"
+    },
+    {
+     "date": "June 2024",
+     "activity": "Mixed 3/4-bit allocation",
+     "result": "300MB; 9.6ms"
+    },
+    {
+     "date": "September 2024",
+     "activity": "KV-cache compression",
+     "result": "8.3ms"
+    },
+    {
+     "date": "November 2024",
+     "activity": "Fused mixed-precision kernels",
+     "result": "7.6ms"
+    },
+    {
+     "date": "March 2025",
+     "activity": "Evaluation",
+     "result": "7.4ms; 290MB; +0.3 points"
+    }
+   ],
+   "outcome_and_boundary": [
+    "Resolved: 7.4ms per token in 290MB.",
+    "Integration into titles is production and excluded.",
+    "Further optimisation continues."
+   ],
+   "era_notes": "FY2025 (Apr 2024 - Mar 2025). Use: LLMs (hosted vendor models and in-house small models), agents and agentic workflows, constrained decoding, retrieval, speculative decoding, quantisation and mixed precision, AI evaluation, 3D Gaussian splatting (published 2023), neural texture compression, motion diffusion, image-to-3D, merged R&D scheme. Avoid: any real company, engine, model or product names; anything dated after March 2025.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 9,
+   "project_id": "KFI-2022-002",
+   "project_name": "Plumage neural facial animation from audio",
+   "value": 6848000,
+   "programme": "Plumage: Procedural content and animation technology",
+   "field_science_technology": "Computer science: machine learning - level-of-detail batched facial animation inference for crowds",
+   "dates": "Started April 2021; FY2025 is the final year.",
+   "people": [
+    "Dr Ruth Ellery, Principal Animation Scientist (competent professional)"
+   ],
+   "baseline_facts": [
+    "At the start of FY2025 real-time facial animation ran at 0.8ms per character on console (FY2024 result).",
+    "Crowd scenes need 40 or more characters.",
+    "40 characters would cost 32ms, far beyond budget.",
+    "Published crowd animation used canned facial loops.",
+    "Budget for facial animation was 6ms."
+   ],
+   "advance_facts": [
+    "40 characters within 6ms.",
+    "No visible difference for distant characters.",
+    "Codified system."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether shared computation across distant characters is visibly acceptable.",
+     "why_not_readily_deducible": "Unknown."
+    },
+    {
+     "uncertainty": "Whether batched inference meets latency.",
+     "why_not_readily_deducible": "Unknown."
+    },
+    {
+     "uncertainty": "How to choose LOD thresholds.",
+     "why_not_readily_deducible": "Unknown."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "April 2024",
+     "activity": "Batched inference",
+     "result": "40 characters 14ms"
+    },
+    {
+     "date": "June 2024",
+     "activity": "Shared features for distant characters",
+     "result": "9ms"
+    },
+    {
+     "date": "August 2024",
+     "activity": "LOD thresholds from user study",
+     "result": "Agreed"
+    },
+    {
+     "date": "October 2024",
+     "activity": "Kernel tuning",
+     "result": "6ms"
+    },
+    {
+     "date": "January 2025",
+     "activity": "Blind tests",
+     "result": "No visible difference"
+    }
+   ],
+   "outcome_and_boundary": [
+    "Resolved: 40 characters within 6ms.",
+    "Workstream complete.",
+    "Animation polish excluded."
+   ],
+   "era_notes": "FY2025 (Apr 2024 - Mar 2025). Use: LLMs (hosted vendor models and in-house small models), agents and agentic workflows, constrained decoding, retrieval, speculative decoding, quantisation and mixed precision, AI evaluation, 3D Gaussian splatting (published 2023), neural texture compression, motion diffusion, image-to-3D, merged R&D scheme. Avoid: any real company, engine, model or product names; anything dated after March 2025.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 10,
+   "project_id": "KFI-2022-001",
+   "project_name": "Murmuration rollback for 100-player sessions",
+   "value": 6287000,
+   "programme": "Murmuration: Netcode, multiplayer scaling and cross-play",
+   "field_science_technology": "Computer science: distributed systems - 100-player regional rollback netcode with mixed mobile clients",
+   "dates": "Started May 2021; FY2025 is the final year.",
+   "people": [
+    "Benedikt Sauer, Principal Network Engineer and Murmuration lead (competent professional)"
+   ],
+   "baseline_facts": [
+    "At the start of FY2025 mixed sessions of 48 players including mobile ran with regional rollback (FY2024 result).",
+    "Full modes need 100 players.",
+    "Snapshot cost grew with players.",
+    "Prediction was tuned for 48-player dynamics.",
+    "No published rollback at 100 players."
+   ],
+   "advance_facts": [
+    "100 players at 30Hz with regional rollback.",
+    "Corrections not noticed by players.",
+    "Mobile within budget."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether region sizing scales to 100.",
+     "why_not_readily_deducible": "Unknown."
+    },
+    {
+     "uncertainty": "Whether incremental snapshots keep cost down.",
+     "why_not_readily_deducible": "Unknown."
+    },
+    {
+     "uncertainty": "Whether prediction holds at 100-player dynamics.",
+     "why_not_readily_deducible": "Unknown."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "April 2024",
+     "activity": "Scaling test",
+     "result": "64 players on mobile"
+    },
+    {
+     "date": "June 2024",
+     "activity": "Incremental snapshots",
+     "result": "Cost -55%"
+    },
+    {
+     "date": "September 2024",
+     "activity": "Region sizing refinement",
+     "result": "84 players"
+    },
+    {
+     "date": "November 2024",
+     "activity": "Prediction retuning",
+     "result": "Mispredictions -18%"
+    },
+    {
+     "date": "March 2025",
+     "activity": "Final evaluation",
+     "result": "100 players at 30Hz"
+    }
+   ],
+   "outcome_and_boundary": [
+    "Resolved: 100-player rollback.",
+    "Workstream complete.",
+    "Mode design excluded."
+   ],
+   "era_notes": "FY2025 (Apr 2024 - Mar 2025). Use: LLMs (hosted vendor models and in-house small models), agents and agentic workflows, constrained decoding, retrieval, speculative decoding, quantisation and mixed precision, AI evaluation, 3D Gaussian splatting (published 2023), neural texture compression, motion diffusion, image-to-3D, merged R&D scheme. Avoid: any real company, engine, model or product names; anything dated after March 2025.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  }
+ ]
+}

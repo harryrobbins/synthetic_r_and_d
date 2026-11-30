@@ -1,0 +1,926 @@
+{
+ "claim_id": "LUM-2022",
+ "fy": 2022,
+ "period": "2021-07-01 to 2022-06-30",
+ "company_context": "FY2022 runs from 1 July 2021 to 30 June 2022. Lumarch Semiconductor Ltd, the Bristol fabless chip designer and UK subsidiary of the listed Lumarch Group plc, had its strongest year: edge AI demand and shortage-era pricing gave record profits, and the share price peaked in January 2022. Headcount reached about 4,720 (about 3,330 in R&D). In December 2021 the board approved CANTILEVER, a chiplet programme under Dr Chidi Anyanwu, whose die-to-die interface work started in January 2022 and was aligned with the UCIe 1.0 specification published in March 2022. From spring 2022 consumer demand softened. The CTO, Prof. Graham Ashdown, announced his retirement for December 2022. ORRERY-2, the mixed-precision edge NPU, was again the largest project; TARN-64 reached silicon; the first FOXGLOVE compiler and ORRERY sparsity work completed. A feasibility study found that ORRERY-2 could not run vision transformers efficiently, defining the next NPU generation. The claim is a large-company RDEC claim at 13%, prepared by the R&D Tax Manager, Imran Sadiq, under the Head of Tax, Gwen Harcourt, with Thornleigh Tax LLP writing the technical narrative. Staff costs are allocated from the engineering time-recording system as agreed with the Customer Compliance Manager; the method is unchanged. The claim lists more projects than last year because of growth in teams. R&D ends at gate G3 (silicon-proven), and product derivatives without new technological uncertainty are excluded.",
+ "adviser": "Thornleigh Tax LLP",
+ "adviser_style": "Thornleigh Tax LLP, an R&D specialist practice: technical and thorough. Write as a careful specialist adviser drafting on behalf of the claimant, with the programme lead as competent professional. Measured, specific UK English; dated baselines that cite published work by type (conference test chips, journal papers, standards, vendor datasheets) with numbers; uncertainties framed as technological, never commercial; hypotheses, experiments and failures given with measured results; an explicit R&D end point and a plain statement of what was excluded (product tape-out, qualification, production test, SDK and customer enablement). No marketing language ('cutting-edge', 'innovative', 'seamless'), and no money figures in the text.",
+ "overviews": [
+  {
+   "rank": 1,
+   "project_id": "LUM-2021-001",
+   "name": "ORRERY-2 mixed-precision (4/8-bit) NPU for edge vision",
+   "value": 20075000,
+   "programme_id": "LUM-P07",
+   "overview": "ORRERY-2 is Lumarch's mixed-precision edge NPU at 12nm, targeting 8 TOPS/W with per-layer 4/8-bit precision and under 1% mAP loss on object-detection networks. First silicon in FY2021 reached 5.9 TOPS/W, but accumulator overflow in 4-bit layers cut detection accuracy by up to 4% mAP, and clock-tree and control power were higher than projected. This year the team widened accumulators selectively to 22 bits only where channel counts demand it, introduced per-channel shift scaling with overflow-aware quantisation-aware training, and reduced control power by moving layer sequencing into a microcoded controller and rebalancing the clock tree. FPGA emulation with silicon-calibrated power models predicted 8.1 TOPS/W and 0.9% mAP loss. The revised chip was taped out in May 2022, with results due in FY2023. ORRERY-2 is the largest project in the FY2022 claim."
+  },
+  {
+   "rank": 2,
+   "project_id": "LUM-2020-001",
+   "name": "TARN-64 RV64 application core with vector extension",
+   "value": 13619000,
+   "programme_id": "LUM-P05",
+   "overview": "TARN-64 is Lumarch's 64-bit RISC-V application core with an eight-lane vector unit, aiming for twice the vector efficiency per mm2 of published open implementations. The FY2021 redesign with a four-bank register file predicted 2.1 times, and the first test chip was taped out in June 2021. Silicon arrived in September 2021, shortly before the RISC-V vector extension 1.0 was ratified in November 2021. Most kernels ran as predicted, but in December 2021 stress tests exposed a coherence fault: vector loads could read stale data from the L2 cache when a scalar store to the same line was still in flight. A software workaround cost 15% performance, giving 2.0 times efficiency. The team redesigned the load-store ordering and taped out a second chip in June 2022."
+  },
+  {
+   "rank": 3,
+   "project_id": "LUM-2021-002",
+   "name": "BASTION-PQ lattice-based post-quantum cryptography accelerator",
+   "value": 9940000,
+   "programme_id": "LUM-P04",
+   "overview": "BASTION-PQ develops side-channel-protected hardware for lattice-based post-quantum cryptography in a secure element. In FY2021 a shared number-theoretic transform unit met throughput on FPGA but leaked first-order after 50,000 traces through modular reduction and coefficient loading. This year the Edinburgh team implemented two-share arithmetic masking of the polynomial arithmetic and NTT and a masked coefficient loader, at 2.2 times the unprotected area. TVLA on FPGA showed the NTT leakage removed up to 5 million traces, but a new leak appeared at about 1 million traces in the conversion between arithmetic and Boolean masking used by the compression step. In July 2022 NIST announced its selections, fixing the algorithms. Work continues into FY2023."
+  },
+  {
+   "rank": 4,
+   "project_id": "LUM-2022-001",
+   "name": "CANTILEVER die-to-die PHY on organic substrate",
+   "value": 7832000,
+   "programme_id": "LUM-P09",
+   "overview": "CANTILEVER's first project develops a die-to-die physical interface (PHY) so that Lumarch can build processors from multiple chiplets in one package. It targets 16 GT/s per lane at under 0.5 pJ/bit on standard organic package substrate; published high-bandwidth die-to-die links of the time needed silicon interposers or bridges, and organic-substrate designs ran at lower speeds or higher energy. Work began in January 2022 on a parallel Bunch-of-Wires-style interface and was realigned in April 2022 to the UCIe 1.0 standard-package specification published in March 2022. The team modelled substrate channels, designed a clock-forwarded transmitter and receiver with per-lane deskew, and taped out a test chip in June 2022. Dr Pawel Grabowski leads the PHY design."
+  },
+  {
+   "rank": 5,
+   "project_id": "LUM-2020-002",
+   "name": "ORRERY sparsity-aware dataflow and weight compression",
+   "value": 7055000,
+   "programme_id": "LUM-P07",
+   "overview": "This ORRERY project exploited weight sparsity in the NPU. FY2020 unstructured sparsity gave only 1.4 times at 50%; in FY2021 a 2:4 structured pattern co-designed with training reached 1.9 times in simulation and was built into the ORRERY-2 test chip. This year the team characterised the sparse mode on ORRERY-2 silicon across twelve reference networks: speed-up was 1.85 times at 8-bit and 1.78 times at 4-bit, with average accuracy loss of 0.4% and 6% area overhead. R&D ended in October 2021 at gate G3. Customer training-flow tooling was excluded. The main remaining uncertainty at the start of the year was whether index fetches would stall the array on silicon; measurements showed no stalls at either precision."
+  },
+  {
+   "rank": 6,
+   "project_id": "LUM-2020-003",
+   "name": "FOXGLOVE graph compiler and scheduler for ORRERY",
+   "value": 6471000,
+   "programme_id": "LUM-P08",
+   "overview": "This FOXGLOVE project built the graph compiler that maps neural networks onto ORRERY's reconfigurable dataflow. FY2021 cost-model-guided search reached 68% average utilisation, beating expert hand schedules, but irregular layer shapes were mis-predicted by up to 20%. This year the Manchester team added a learned correction to the analytic cost model, trained on 4,000 measured layers from ORRERY-1 and ORRERY-2 silicon, which brought mis-prediction under 8%, and extended the search to mixed precision and sparsity. Average utilisation reached 74% across 40 reference networks with compile times under ten minutes. R&D ended in February 2022; SDK packaging was excluded. The learned correction is retrained automatically whenever new silicon data arrives."
+  },
+  {
+   "rank": 7,
+   "project_id": "LUM-2022-002",
+   "name": "FOXGLOVE quantisation-aware training toolkit for sub-8-bit",
+   "value": 6266000,
+   "programme_id": "LUM-P08",
+   "overview": "This FOXGLOVE project develops quantisation-aware training methods so that 4-bit layers in ORRERY-2 keep object-detection accuracy within 1% of int8. Published 4-bit methods in 2021 lost 2-4% mAP on compact detectors, particularly in the first and last layers and in feature-pyramid connections. This year the team implemented learned step-size quantisation with per-channel ranges, added overflow-aware constraints matching ORRERY-2's accumulators, and developed a sensitivity analysis that chooses which layers stay at 8 bits. On three detectors the average loss was 1.6% mAP with 70% of compute at 4 bits. Range calibration for feature pyramids remains the main problem for FY2023. The work is led by Dr Benedikt Aldous with Dr Ruth Abernethy."
+  },
+  {
+   "rank": 8,
+   "project_id": "LUM-2022-003",
+   "name": "Always-on vision at under 1 mW",
+   "value": 6220000,
+   "programme_id": "LUM-P07",
+   "overview": "This ORRERY project develops an always-on camera pipeline that detects people continuously at under 1 mW, so that battery cameras can wake only for relevant events. Published low-power person-detection systems ran at several milliwatts or used very low resolution with poor accuracy. Lumarch's approach combines a low-power sensor readout, a tiny first-stage network and the ORRERY NPU running only on candidate frames. This year the team built the pipeline on an ORRERY-1 derivative, measuring 1.4 mW at 2 frames per second with 91% detection, above the power target. Power in the sensor interface and memory wake-ups dominated. Work continues into FY2023."
+  },
+  {
+   "rank": 9,
+   "project_id": "LUM-2022-005",
+   "name": "Vision transformers on edge NPU (feasibility)",
+   "value": 5206000,
+   "programme_id": "LUM-P07",
+   "overview": "This feasibility study asked whether ORRERY-2 could run small vision transformers, a new class of image network published in 2020 that some customers wanted at the edge. Transformers rely on attention, softmax and layer normalisation, which need non-linear functions and wide dynamic range that integer NPUs were not designed for. The team mapped two small vision transformers onto ORRERY-2 with FOXGLOVE: matrix multiplications ran well, but softmax and layer normalisation fell back to the host CPU and took 70% of runtime, giving 9% NPU utilisation. Integer approximations from 2021 papers lost 2-3% accuracy. The study concluded in June 2022 that a new NPU generation was needed, defining ORRERY-3's uncertainties."
+  },
+  {
+   "rank": 10,
+   "project_id": "LUM-2021-003",
+   "name": "Smart-camera ISP and NPU co-design",
+   "value": 5174000,
+   "programme_id": "LUM-P07",
+   "overview": "This ORRERY project investigated whether a quantised neural denoiser on the NPU can replace image-signal-processor noise stages in low light at equal power. In FY2021 a spatial denoiser on ORRERY-1 improved SNR at 0.1 lux by 1.2 dB, short of the 2 dB target, with banding at 4 bits. This year the team added temporal denoising using a compressed previous-frame buffer and applied quantisation-aware training with a banding penalty. At 0.1 lux the result was a 2.0 dB SNR improvement at equal power with no visible banding in a blind test with 12 viewers. R&D ended in March 2022; camera product tuning was excluded."
+  },
+  {
+   "rank": 11,
+   "project_id": "LUM-2021-004",
+   "name": "Driver-monitoring NPU with functional safety",
+   "value": 4804000,
+   "programme_id": "LUM-P07",
+   "overview": "This ORRERY project developed an NPU variant for automotive driver-monitoring cameras meeting ISO 26262 ASIL-B through algorithm-based fault tolerance rather than duplication. In FY2021 checksum units reached 94% single-point fault coverage at 9% overhead, with escapes concentrated in activation and pooling units. This year range checks and duplicated activation units were implemented and a further 4 million faults injected, reaching 97% coverage at 11% overhead, against a typical 100% overhead for duplication. R&D ended in December 2021. The safety case and assessor work were excluded. The main uncertainty this year was protecting non-linear activation and pooling units, which checksums cannot cover, without duplicating the whole datapath. Range checks on outputs covered most cases cheaply."
+  },
+  {
+   "rank": 12,
+   "project_id": "LUM-2022-004",
+   "name": "Advanced-packaging signal and power integrity co-simulation",
+   "value": 4413000,
+   "programme_id": "LUM-P09",
+   "overview": "This CANTILEVER project develops co-simulation of die, package and board for multi-chiplet systems, so that signal and power integrity can be checked with acceptable run-times. Full-wave electromagnetic simulation of a multi-die package takes days per configuration, too slow for design iteration. This year the team built reduced-order models of package channels and power networks, calibrated them against full-wave results for the CANTILEVER PHY test package, and reached accuracy within 8% with run-times under an hour. Accuracy on power-delivery resonances needs improvement. The work continues into FY2023. The models are being used to plan the CANTILEVER PHY's package routing, and the remaining question is whether power-network resonances can be captured with the same reduced-order approach."
+  },
+  {
+   "rank": 13,
+   "project_id": "LUM-2021-009",
+   "name": "Wi-Fi 6 low-power IoT radio feasibility",
+   "value": 3471000,
+   "programme_id": null,
+   "overview": "This feasibility project asked whether Wi-Fi 6 IoT nodes could average under 1 mA using target wake time and a 20 MHz-only receiver. FY2021 prototypes reached 1.3 mA, with receiver wake-up energy dominating. This year the team developed a fast-wake receiver with stored calibration and a shortened synchronisation sequence, reaching 0.8 mA average on the prototype under the sensor traffic profile. The study closed in FY2022 with a decision to license the technique to a partner rather than build a Wi-Fi product. Only the feasibility research was claimed. The main uncertainty this year was whether the receiver could resynchronise within each wake slot after its calibration was stored rather than repeated."
+  },
+  {
+   "rank": 14,
+   "project_id": "LUM-2021-005",
+   "name": "Process-portable SRAM and standard-cell abstraction for second-source foundry",
+   "value": 3381000,
+   "programme_id": null,
+   "overview": "This project made the ORRERY datapath portable between two foundries' 12/16nm processes through an abstraction of SRAM and standard cells, so that one design closes timing on both without per-process redesign. FY2021 work reached a 9% timing penalty against native designs. This year the team refined the SRAM interface constraints and characterised both processes with a common statistical timing model, cutting the penalty to 6%. R&D ended in December 2021. The production port of ORRERY products to the second foundry was routine engineering and excluded. The main uncertainty this year was whether the common statistical timing model could represent both processes' SRAM timing accurately enough. Measurements on test structures from both foundries confirmed it."
+  },
+  {
+   "rank": 15,
+   "project_id": "LUM-2022-008",
+   "name": "PCIe Gen5 / CXL memory-expansion controller exploration",
+   "value": 3379000,
+   "programme_id": null,
+   "overview": "This exploratory project asks whether memory attached over CXL, an interconnect standard building on PCIe 5.0, could stream neural-network weights to accelerators within latency budgets, potentially relieving on-package memory capacity. Published CXL memory-expansion studies focused on databases and general servers, reporting latencies of 170-250 ns. This year the team built an FPGA prototype of a CXL memory-expansion controller with an accelerator traffic generator, measuring average latency within budget but tail latency spikes over 1 us under mixed traffic. Prefetch hints are being explored. The work continues into FY2023. The work runs ahead of the expected datacentre programme and is exploratory. Its findings will inform whether CXL memory has a role in inference systems."
+  },
+  {
+   "rank": 16,
+   "project_id": "LUM-2022-007",
+   "name": "Reinforcement-learning-assisted floorplanning",
+   "value": 2653000,
+   "programme_id": null,
+   "overview": "This project tested whether reinforcement-learning approaches to macro placement, published in 2021 for large processor floorplans, could improve floorplans of Lumarch's NPU and CPU blocks. The uncertainty was whether such methods transfer to smaller designs with tight analogue and SRAM constraints. The team reimplemented a published approach, trained it on 30 Lumarch floorplans and compared results with human experts on six blocks. RL placements were 4-11% worse in wirelength and timing than human floorplans. The study closed in FY2022 with a negative result, documented for future reference. The main uncertainty was whether training on a small set of Lumarch floorplans could generalise, which the results showed it could not at this scale."
+  },
+  {
+   "rank": 17,
+   "project_id": "LUM-2020-013",
+   "name": "60 GHz radar presence detection feasibility",
+   "value": 2625000,
+   "programme_id": null,
+   "overview": "This feasibility project asked whether a 60 GHz radar could detect stationary people by breathing at under 5 mW average. By FY2021 breathing detection reached 2 metres at 4.6 mW. This year the team improved the chirp schedule and the classifier's rejection of fans and curtains, extending breathing detection to 2.5 metres at 4.1 mW with 95% accuracy over 600 trials in five rooms. The feasibility study closed in FY2022, and the findings were passed to product planning, which was excluded from the claim. The main uncertainty this year was whether the classifier could reject moving fans and curtains while keeping breathing detection at the longer range, which the revised chirp schedule made possible. Accuracy was measured against camera-based ground truth."
+  },
+  {
+   "rank": 18,
+   "project_id": "LUM-2022-006",
+   "name": "Near-threshold 5nm standard-cell library characterisation",
+   "value": 2383000,
+   "programme_id": null,
+   "overview": "This project developed statistical timing models for near-threshold operation of a 5nm standard-cell library, which foundries characterised only at nominal voltages. Near threshold, cell delays vary greatly with local variation, so conventional corner-based timing is either unsafe or far too pessimistic. The team characterised 180 cells at four voltages with Monte Carlo simulation calibrated to foundry test-chip data, and built statistical models that reduced timing pessimism by 23% while remaining safe on silicon test structures. The project completed in FY2022. The main uncertainty was whether the statistical models would stay safe across process variation on silicon, which was checked against 40 test-structure dies. The models are now used in Lumarch's near-threshold timing sign-off for future 5nm designs."
+  },
+  {
+   "rank": 19,
+   "project_id": "LUM-2021-012",
+   "name": "Neural network model protection (weight encryption)",
+   "value": 2176000,
+   "programme_id": "LUM-P04",
+   "overview": "This BASTION project protected neural-network weights used by edge NPUs by streaming them through a lightweight cipher between flash and the NPU. In FY2021 simulation showed a 7% throughput penalty, against a 5% target. This year the team pipelined the cipher with weight decompression and added a small key-stream buffer, cutting the penalty to 3% on silicon test structures across the reference networks, with keys derived from the BASTION SRAM PUF. R&D ended in December 2021. Product integration was excluded. The main uncertainty this year was hiding the cipher's latency within the weight-fetch pipeline without adding buffering that would erase the area budget. Pipelining with decompression, which already buffers weights, solved this with under 2% extra area."
+  },
+  {
+   "rank": 20,
+   "project_id": "LUM-2022-009",
+   "name": "Low-power display pipeline for smart glasses",
+   "value": 1944000,
+   "programme_id": null,
+   "overview": "This project developed foveated compression for the display link in smart glasses, sending full detail only where the eye is looking, to cut link power. Published foveated rendering reduced GPU load but not link power in low-power glasses, where the link and display driver dominate. The team designed a compression scheme with eye-tracking input and tested it with 15 users, reducing link bandwidth by 62% without perceptible artefacts. The main uncertainty was latency between eye movement and region update. The project completed in FY2022. Eye-to-update latency was kept under 9 ms by predicting saccade end points from tracker data, which was the key step. Users did not notice the reduced periphery in reading and video tests."
+  }
+ ],
+ "aif_briefs": [
+  {
+   "rank": 1,
+   "project_id": "LUM-2021-001",
+   "project_name": "ORRERY-2 mixed-precision (4/8-bit) NPU for edge vision",
+   "value": 20075000,
+   "programme": "ORRERY (FY2019-FY2024): Lumarch's digital edge neural processing unit (NPU) line, Cambridge AI Centre",
+   "field_science_technology": "Computer science and electronic engineering: machine-learning hardware - mixed-precision (4/8-bit) neural processing unit for edge vision at 12nm",
+   "dates": "Started July 2020. FY2022 phase: accumulator and control redesign (July-December 2021), FPGA emulation with silicon-calibrated models (January-April 2022), second test chip taped out May 2022. Results expected in FY2023.",
+   "people": [
+    "Dr Priya Ramanathan, Head of the Cambridge AI Centre and ORRERY lead, PhD machine-learning hardware (competent professional)",
+    "Dr Joaquim Ferreira, Principal NPU Architect, PhD computer engineering (dataflow accelerators) (competent professional)",
+    "Dr Ruth Abernethy, Lead Numerics Architect, PhD numerical analysis (competent professional)"
+   ],
+   "baseline_facts": [
+    "Published mixed-precision accelerators showed 2-3x gains on selected layers and 1-5% mAP losses on detectors at 4 bits.",
+    "Lumarch's first ORRERY-2 silicon (FY2021) reached 5.9 TOPS/W against a projected 7.4 TOPS/W, because of clock-tree and control power.",
+    "FY2021 silicon showed accumulator overflow in 4-bit layers with large channel counts, causing up to 4% mAP loss on two of three detectors.",
+    "Accumulators were 20 bits throughout the array; widening all of them would cost about 9% area.",
+    "Structured sparsity on ORRERY-2 silicon gave 1.85x at 8-bit, and near-memory accumulation saved 42% of activation movement.",
+    "Lumarch's FOXGLOVE compiler reached 74% average utilisation on ORRERY targets by February 2022."
+   ],
+   "advance_facts": [
+    "8 TOPS/W on edge vision networks at 12nm.",
+    "Under 1% mAP loss on detectors with most compute at 4 bits.",
+    "Overflow-free 4-bit operation without widening every accumulator."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether selective accumulator widening plus per-channel shift scaling would eliminate overflow across real networks.",
+     "why_not_readily_deducible": "Overflow depends on network statistics after training; whether a static widening map would cover all networks was unknown."
+    },
+    {
+     "uncertainty": "Whether overflow-aware training could keep accuracy when scaling constraints are added.",
+     "why_not_readily_deducible": "Constraints reduce the representable range and may cost accuracy."
+    },
+    {
+     "uncertainty": "Whether a microcoded controller and rebalanced clock tree would recover the 1.5 TOPS/W lost to control and clock power.",
+     "why_not_readily_deducible": "Control power on silicon had exceeded models once already."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "August 2021",
+     "activity": "Profiled accumulator ranges over 40 networks using silicon saturation counters.",
+     "result": "Overflow risk confined to layers with more than 256 input channels."
+    },
+    {
+     "date": "October 2021",
+     "activity": "Designed selective 22-bit accumulators for channel-reduction paths plus per-channel shift scaling.",
+     "result": "Area overhead 2.5% versus 9% for full widening."
+    },
+    {
+     "date": "November 2021",
+     "activity": "Implemented overflow-aware quantisation-aware training with the FOXGLOVE team.",
+     "result": "Detector mAP loss 0.9% in simulation."
+    },
+    {
+     "date": "January 2022",
+     "activity": "Replaced hard-wired sequencing with a microcoded controller and rebalanced the clock tree.",
+     "result": "Post-layout control and clock power down 38%."
+    },
+    {
+     "date": "March 2022",
+     "activity": "FPGA emulation with silicon-calibrated power models across ten networks.",
+     "result": "Projected 8.1 TOPS/W."
+    },
+    {
+     "date": "May 2022",
+     "activity": "Second ORRERY-2 test chip taped out.",
+     "result": "Taped out."
+    }
+   ],
+   "outcome_and_boundary": [
+    "The overflow and power problems were understood and addressed in design; silicon proof is outstanding at year end.",
+    "Second-silicon results in FY2023 will decide whether the targets are met.",
+    "Orrery 2 product planning, customer sampling and production test development are excluded."
+   ],
+   "era_notes": "FY2022 (2021-22): use mixed-precision and 4-bit quantisation, quantisation-aware training, structured sparsity, vision transformers (published 2020) as an emerging edge workload, RVV 1.0 (ratified November 2021), UCIe 1.0 (March 2022) and Bunch-of-Wires die-to-die interfaces, CXL 2.0, NIST PQC (selection announced July 2022, at the very end of the period), chip shortage. Avoid: ChatGPT or LLM assistants (November 2022 onwards), generative AI products, MX/microscaling formats, FIPS 203/204, hybrid-bonded 3D stacking as product, 'agentic'.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 2,
+   "project_id": "LUM-2020-001",
+   "project_name": "TARN-64 RV64 application core with vector extension",
+   "value": 13619000,
+   "programme": "TARN (FY2018-FY2023): in-house RISC-V processor cores",
+   "field_science_technology": "Computer science and electronic engineering: processor microarchitecture - RISC-V RV64 application core with vector unit and coherent memory ordering",
+   "dates": "Started September 2019. FY2022 phase: first-silicon bring-up (September-November 2021), coherence fault diagnosis (December 2021 to February 2022), redesign and second tape-out (June 2022).",
+   "people": [
+    "Dr Rhodri Pennant, Chief CPU Architect and TARN lead, PhD computer architecture (competent professional)",
+    "Dr Mei-Lin Zhou, Principal Verification Architect, PhD formal verification (competent professional)"
+   ],
+   "baseline_facts": [
+    "The RISC-V vector extension 1.0 was ratified in November 2021.",
+    "Published open RISC-V vector implementations reached under 50% lane utilisation on DSP kernels.",
+    "Lumarch's FY2021 four-bank register-file design predicted 2.1x the reference efficiency; the first chip was taped out in June 2021.",
+    "Published RISC-V memory-model work focused on scalar cores; ordering between vector and scalar accesses was less explored in hardware.",
+    "Lumarch's formal framework had proven the scalar pipeline but not the memory system."
+   ],
+   "advance_facts": [
+    "2x vector throughput per mm2 of published open implementations on silicon.",
+    "Correct ordering between vector and scalar memory accesses without large performance loss.",
+    "RVV 1.0 compliance on silicon."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "What caused stale vector loads under stress, and whether it was a design or specification issue.",
+     "why_not_readily_deducible": "The interaction of vector load queues, store buffers and L2 is complex and the fault was intermittent."
+    },
+    {
+     "uncertainty": "Whether load-store ordering could be fixed without serialising vector and scalar accesses.",
+     "why_not_readily_deducible": "Serialisation would erase much of the performance gain."
+    },
+    {
+     "uncertainty": "Whether the fix could be verified formally before second tape-out.",
+     "why_not_readily_deducible": "Memory-system proofs were new to the framework."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "September 2021",
+     "activity": "Bring-up and benchmark runs.",
+     "result": "Kernels within 5% of model; 2.1x efficiency before stress testing."
+    },
+    {
+     "date": "December 2021",
+     "activity": "Memory-system stress tests.",
+     "result": "Stale vector loads in 1 of 10^7 operations when a scalar store to the same line was in flight."
+    },
+    {
+     "date": "January 2022",
+     "activity": "Root-cause analysis with on-chip trace.",
+     "result": "Vector load queue bypassed the store buffer's address check under one L2 replay condition."
+    },
+    {
+     "date": "February 2022",
+     "activity": "Software workaround with fences.",
+     "result": "15% performance loss; 2.0x efficiency."
+    },
+    {
+     "date": "April 2022",
+     "activity": "Redesigned ordering logic with targeted address checks and proved it with a bounded memory-model check.",
+     "result": "No ordering violations found; 1% performance cost in simulation."
+    },
+    {
+     "date": "June 2022",
+     "activity": "Second test chip taped out.",
+     "result": "Taped out."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Efficiency target met with a fault; coherent ordering fix not yet proven on silicon.",
+    "Second silicon in FY2023 will decide the outcome.",
+    "Product integration and software ecosystem work are excluded."
+   ],
+   "era_notes": "FY2022 (2021-22): use mixed-precision and 4-bit quantisation, quantisation-aware training, structured sparsity, vision transformers (published 2020) as an emerging edge workload, RVV 1.0 (ratified November 2021), UCIe 1.0 (March 2022) and Bunch-of-Wires die-to-die interfaces, CXL 2.0, NIST PQC (selection announced July 2022, at the very end of the period), chip shortage. Avoid: ChatGPT or LLM assistants (November 2022 onwards), generative AI products, MX/microscaling formats, FIPS 203/204, hybrid-bonded 3D stacking as product, 'agentic'.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 3,
+   "project_id": "LUM-2021-002",
+   "project_name": "BASTION-PQ lattice-based post-quantum cryptography accelerator",
+   "value": 9940000,
+   "programme": "BASTION (FY2017 onwards): hardware security programme run from the Edinburgh design centre",
+   "field_science_technology": "Computer science and electronic engineering: hardware security - masked (side-channel-protected) hardware for lattice-based post-quantum cryptography",
+   "dates": "Started September 2020. FY2022 phase: masking design (July-November 2021), FPGA implementation and TVLA (December 2021 to May 2022), analysis of conversion leakage (June 2022). Continues into FY2023.",
+   "people": [
+    "Dr Ailsa Mackintosh, Director of Hardware Security (Edinburgh) and BASTION lead, PhD applied cryptography and side-channel analysis (competent professional)",
+    "Dr Mei-Lin Zhou, Principal Verification Architect, PhD formal verification (competent professional)"
+   ],
+   "baseline_facts": [
+    "NIST's third-round lattice finalists (July 2020) were the leading candidates; final selections were announced in July 2022.",
+    "Published masked implementations of lattice schemes (2020-2021) were mainly software, with high overhead; masked hardware results were scarce.",
+    "Lumarch's FY2021 shared NTT unit met throughput (key encapsulation in 4.1 ms equivalent) but leaked first-order after 50,000 traces.",
+    "FY2021 analysis located leakage in modular reduction and coefficient loading and estimated two-share arithmetic masking at 2.2x area.",
+    "Conversion between arithmetic and Boolean masking, needed for compression and rounding steps, was known from 2020-2021 papers to be costly and leakage-prone."
+   ],
+   "advance_facts": [
+    "No first-order leakage at 10 million traces for the full key encapsulation.",
+    "Area under 2.5x the unprotected design.",
+    "Throughput still within 10 ms per key exchange."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether arithmetic masking of NTT and reduction would remove leakage in hardware.",
+     "why_not_readily_deducible": "Glitches can break masking in hardware even when it is correct in software."
+    },
+    {
+     "uncertainty": "How to perform arithmetic-to-Boolean conversion securely and cheaply.",
+     "why_not_readily_deducible": "Published conversions were either slow or had subtle leaks."
+    },
+    {
+     "uncertainty": "Whether algorithm changes from NIST's selection would affect the design.",
+     "why_not_readily_deducible": "Final parameters were not fixed until July 2022."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "September 2021",
+     "activity": "Designed two-share masked NTT and reduction with register barriers from BASTION-1.",
+     "result": "Area 2.2x."
+    },
+    {
+     "date": "November 2021",
+     "activity": "Masked coefficient loader.",
+     "result": "Simulated leakage removed."
+    },
+    {
+     "date": "February 2022",
+     "activity": "TVLA on FPGA (5 million traces).",
+     "result": "No NTT leakage; new leak at about 1 million traces in the compression step."
+    },
+    {
+     "date": "April 2022",
+     "activity": "Localised leak in arithmetic-to-Boolean conversion.",
+     "result": "Glitch in the carry chain."
+    },
+    {
+     "date": "June 2022",
+     "activity": "Evaluated table-based and bit-sliced conversion alternatives.",
+     "result": "Bit-sliced option chosen for FY2023."
+    }
+   ],
+   "outcome_and_boundary": [
+    "NTT leakage removed; conversion leakage open.",
+    "FY2023 work moves to a fixed algorithm set after NIST's selection.",
+    "No product work took place."
+   ],
+   "era_notes": "FY2022 (2021-22): use mixed-precision and 4-bit quantisation, quantisation-aware training, structured sparsity, vision transformers (published 2020) as an emerging edge workload, RVV 1.0 (ratified November 2021), UCIe 1.0 (March 2022) and Bunch-of-Wires die-to-die interfaces, CXL 2.0, NIST PQC (selection announced July 2022, at the very end of the period), chip shortage. Avoid: ChatGPT or LLM assistants (November 2022 onwards), generative AI products, MX/microscaling formats, FIPS 203/204, hybrid-bonded 3D stacking as product, 'agentic'.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 4,
+   "project_id": "LUM-2022-001",
+   "project_name": "CANTILEVER die-to-die PHY on organic substrate",
+   "value": 7832000,
+   "programme": "CANTILEVER (FY2022 onwards): chiplets, die-to-die links and 3D integration",
+   "field_science_technology": "Electronic engineering: high-speed interconnect - energy-efficient die-to-die physical interface for chiplets on organic package substrate",
+   "dates": "Started January 2022 (FY2022, first year). Channel modelling and architecture January-March 2022; realignment to UCIe 1.0 April 2022; circuit design and test-chip tape-out June 2022. Measurement in FY2023.",
+   "people": [
+    "Dr Chidi Anyanwu, VP Chiplet Architecture and CANTILEVER lead, PhD interconnect and memory-system architecture (competent professional)",
+    "Dr Pawel Grabowski, Director of RF and High-Speed Mixed-Signal, PhD RF CMOS design, SMIEEE (competent professional)",
+    "Dr Stefan Brandauer, Director of Physical Design and 3D Integration, PhD VLSI physical design (competent professional)"
+   ],
+   "baseline_facts": [
+    "Published high-bandwidth die-to-die links in 2021 used silicon interposers or embedded bridges to reach very dense wiring at 0.3-0.5 pJ/bit.",
+    "Parallel interfaces for standard organic substrates (the Bunch-of-Wires proposal and similar) were published at lower data rates, around 4-8 GT/s per lane.",
+    "UCIe 1.0 (March 2022) specified standard and advanced package options, with standard-package data rates up to 16 GT/s, but no published silicon yet.",
+    "Organic substrates have higher loss and crosstalk than silicon interposers; clock-forwarded receivers need per-lane deskew at high rates.",
+    "Lumarch's RF team had built low-power radios and fast synthesisers but no multi-gigabit links."
+   ],
+   "advance_facts": [
+    "16 GT/s per lane on standard organic substrate at under 0.5 pJ/bit, matching interposer-class energy without an interposer.",
+    "Bit error rate under 1e-15 without forward error correction.",
+    "Compliance with the UCIe 1.0 standard-package specification."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether crosstalk in dense organic-substrate routing would allow 16 GT/s without equalisation that breaks the energy budget.",
+     "why_not_readily_deducible": "Crosstalk depends on the specific substrate stack-up and routing, which had to be modelled and measured."
+    },
+    {
+     "uncertainty": "Whether clock-forwarding jitter could be kept low enough at 16 GT/s.",
+     "why_not_readily_deducible": "Forwarded-clock jitter tolerance at this rate on organic substrate was not published."
+    },
+    {
+     "uncertainty": "Whether per-lane deskew could be calibrated within the UCIe link-training sequence.",
+     "why_not_readily_deducible": "Calibration time budgets are tight."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2022",
+     "activity": "Modelled organic substrate channels with full-wave simulation.",
+     "result": "Crosstalk at -24 dB at 8 GHz between adjacent lanes."
+    },
+    {
+     "date": "February 2022",
+     "activity": "Bunch-of-Wires-style architecture study.",
+     "result": "12 GT/s feasible within energy budget."
+    },
+    {
+     "date": "April 2022",
+     "activity": "Realigned to UCIe 1.0 standard package.",
+     "result": "Lane mapping and link training adopted."
+    },
+    {
+     "date": "May 2022",
+     "activity": "Designed clock-forwarded transmitter, receiver and per-lane deskew.",
+     "result": "Simulated 16 GT/s at 0.48 pJ/bit with marginal eye at worst crosstalk."
+    },
+    {
+     "date": "June 2022",
+     "activity": "Test chip taped out.",
+     "result": "Taped out."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Design complete; the speed target is marginal in simulation.",
+    "Silicon measurement in FY2023 will show whether crosstalk and jitter allow 16 GT/s.",
+    "No product work took place."
+   ],
+   "era_notes": "FY2022 (2021-22): use mixed-precision and 4-bit quantisation, quantisation-aware training, structured sparsity, vision transformers (published 2020) as an emerging edge workload, RVV 1.0 (ratified November 2021), UCIe 1.0 (March 2022) and Bunch-of-Wires die-to-die interfaces, CXL 2.0, NIST PQC (selection announced July 2022, at the very end of the period), chip shortage. Avoid: ChatGPT or LLM assistants (November 2022 onwards), generative AI products, MX/microscaling formats, FIPS 203/204, hybrid-bonded 3D stacking as product, 'agentic'.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 5,
+   "project_id": "LUM-2020-002",
+   "project_name": "ORRERY sparsity-aware dataflow and weight compression",
+   "value": 7055000,
+   "programme": "ORRERY (FY2019-FY2024): Lumarch's digital edge neural processing unit (NPU) line, Cambridge AI Centre",
+   "field_science_technology": "Computer science and electronic engineering: machine-learning hardware - structured (2:4) weight sparsity co-designed with training for neural processing units",
+   "dates": "Started October 2019. FY2022 phase: silicon characterisation July-October 2021. R&D ended October 2021 at gate G3.",
+   "people": [
+    "Dr Joaquim Ferreira, Principal NPU Architect, PhD computer engineering (dataflow accelerators) (competent professional)",
+    "Dr Priya Ramanathan, Head of the Cambridge AI Centre and ORRERY lead, PhD machine-learning hardware (competent professional)"
+   ],
+   "baseline_facts": [
+    "Published sparse accelerators gained significantly only above about 70% unstructured sparsity.",
+    "Lumarch's FY2020 unstructured approach gave 1.4x at 50%.",
+    "FY2021 2:4 structured sparsity with fine-tuning reached 1.9x in simulation with 0.4% accuracy loss and 6% area.",
+    "The sparse datapath was built into the December 2020 ORRERY-2 test chip, and functional checks passed in June 2021.",
+    "Interaction with 4-bit mode had been simulated at 1.8x."
+   ],
+   "advance_facts": [
+    "At least 1.8x speed and energy gain at 2:4 sparsity on silicon.",
+    "Accuracy loss under 0.5%.",
+    "Area overhead under 10%."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether silicon would show the simulated speed-up with real memory timing.",
+     "why_not_readily_deducible": "Index fetches could stall on silicon."
+    },
+    {
+     "uncertainty": "Whether energy gains match speed gains.",
+     "why_not_readily_deducible": "Leakage and control power do not scale with sparsity."
+    },
+    {
+     "uncertainty": "Whether the 4-bit sparse mode works on all networks.",
+     "why_not_readily_deducible": "Corner cases in mixed modes."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "July 2021",
+     "activity": "Characterised sparse mode on 30 ORRERY-2 parts across twelve networks.",
+     "result": "1.85x speed at 8-bit."
+    },
+    {
+     "date": "August 2021",
+     "activity": "4-bit sparse mode.",
+     "result": "1.78x speed."
+    },
+    {
+     "date": "September 2021",
+     "activity": "Energy measurements.",
+     "result": "1.7x energy gain at 8-bit."
+    },
+    {
+     "date": "October 2021",
+     "activity": "Accuracy validation.",
+     "result": "0.4% average loss."
+    },
+    {
+     "date": "October 2021",
+     "activity": "Gate G3 review.",
+     "result": "R&D complete."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Resolved: 1.85x speed at 2:4 sparsity with 0.4% loss and 6% area on silicon.",
+    "R&D ended in October 2021.",
+    "Customer training tooling was excluded."
+   ],
+   "era_notes": "FY2022 (2021-22): use mixed-precision and 4-bit quantisation, quantisation-aware training, structured sparsity, vision transformers (published 2020) as an emerging edge workload, RVV 1.0 (ratified November 2021), UCIe 1.0 (March 2022) and Bunch-of-Wires die-to-die interfaces, CXL 2.0, NIST PQC (selection announced July 2022, at the very end of the period), chip shortage. Avoid: ChatGPT or LLM assistants (November 2022 onwards), generative AI products, MX/microscaling formats, FIPS 203/204, hybrid-bonded 3D stacking as product, 'agentic'.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 6,
+   "project_id": "LUM-2020-003",
+   "project_name": "FOXGLOVE graph compiler and scheduler for ORRERY",
+   "value": 6471000,
+   "programme": "FOXGLOVE (FY2020 onwards): machine-learning compiler and quantisation toolchain, Manchester",
+   "field_science_technology": "Computer science: compilers for machine-learning accelerators - hybrid analytic and learned cost models for NPU schedule search",
+   "dates": "Started September 2019. FY2022 phase: learned cost-model correction (July-November 2021), mixed-precision and sparsity search (December 2021 to January 2022). R&D ended February 2022.",
+   "people": [
+    "Dr Benedikt Aldous, Director of ML Compilers and FOXGLOVE lead, PhD compilers and programming languages (competent professional)",
+    "Dr Joaquim Ferreira, Principal NPU Architect, PhD computer engineering (dataflow accelerators) (competent professional)"
+   ],
+   "baseline_facts": [
+    "Published ML compilers used auto-tuning with hardware in the loop or analytic models for fixed dataflows.",
+    "Lumarch's FY2021 analytic-model-guided search reached 68% average utilisation on 40 networks, above expert hand schedules (64%).",
+    "The analytic model mis-predicted irregular layers by up to 20%.",
+    "ORRERY-1 and ORRERY-2 silicon provided thousands of measured layer timings for model training.",
+    "Learned cost models had been published for GPU compilers, not for small reconfigurable NPUs."
+   ],
+   "advance_facts": [
+    "Over 70% average utilisation automatically.",
+    "Cost model within 10% across layer types.",
+    "Support for mixed precision and sparsity in the search."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether a learned correction trained on limited silicon data would generalise to new layer shapes.",
+     "why_not_readily_deducible": "Few thousand samples may not cover the space."
+    },
+    {
+     "uncertainty": "Whether adding precision and sparsity choices would explode search time.",
+     "why_not_readily_deducible": "The space grows multiplicatively."
+    },
+    {
+     "uncertainty": "Whether the hybrid model would remain stable for ORRERY-2's microcoded controller.",
+     "why_not_readily_deducible": "Controller behaviour changed between generations."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "August 2021",
+     "activity": "Collected 4,000 measured layer timings from ORRERY-1 and ORRERY-2.",
+     "result": "Dataset complete."
+    },
+    {
+     "date": "October 2021",
+     "activity": "Trained a gradient-boosted correction to the analytic model.",
+     "result": "Mis-prediction under 8% on held-out shapes."
+    },
+    {
+     "date": "December 2021",
+     "activity": "Extended search to precision and sparsity choices with pruning.",
+     "result": "Compile time under 10 minutes."
+    },
+    {
+     "date": "January 2022",
+     "activity": "Evaluated on 40 networks.",
+     "result": "74% average utilisation."
+    },
+    {
+     "date": "February 2022",
+     "activity": "Final review.",
+     "result": "R&D complete."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Resolved: 74% average utilisation and under 8% model error.",
+    "R&D ended in February 2022.",
+    "SDK packaging was excluded."
+   ],
+   "era_notes": "FY2022 (2021-22): use mixed-precision and 4-bit quantisation, quantisation-aware training, structured sparsity, vision transformers (published 2020) as an emerging edge workload, RVV 1.0 (ratified November 2021), UCIe 1.0 (March 2022) and Bunch-of-Wires die-to-die interfaces, CXL 2.0, NIST PQC (selection announced July 2022, at the very end of the period), chip shortage. Avoid: ChatGPT or LLM assistants (November 2022 onwards), generative AI products, MX/microscaling formats, FIPS 203/204, hybrid-bonded 3D stacking as product, 'agentic'.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 7,
+   "project_id": "LUM-2022-002",
+   "project_name": "FOXGLOVE quantisation-aware training toolkit for sub-8-bit",
+   "value": 6266000,
+   "programme": "FOXGLOVE (FY2020 onwards): machine-learning compiler and quantisation toolchain, Manchester",
+   "field_science_technology": "Computer science: machine learning - quantisation-aware training for 4-bit object-detection networks on integer accelerators",
+   "dates": "Started September 2021 (FY2022, first year). Method development and evaluation through June 2022. Continues into FY2023.",
+   "people": [
+    "Dr Benedikt Aldous, Director of ML Compilers and FOXGLOVE lead, PhD compilers and programming languages (competent professional)",
+    "Dr Ruth Abernethy, Lead Numerics Architect, PhD numerical analysis (competent professional)"
+   ],
+   "baseline_facts": [
+    "Published 4-bit quantisation methods in 2020-2021 (learned step size and similar) achieved near-lossless classification but lost 2-4% mAP on compact object detectors.",
+    "Detectors are especially sensitive in the first and last layers and in feature-pyramid connections, where ranges vary widely.",
+    "Published methods assumed ideal accumulators, while ORRERY-2 has limited accumulator widths.",
+    "Lumarch's ORRERY-2 work had shown overflow-aware training reducing 4-bit losses to 0.9% mAP in simulation for one configuration.",
+    "Per-layer precision choice was typically manual in published work."
+   ],
+   "advance_facts": [
+    "Under 1% mAP loss on three detectors with most compute at 4 bits.",
+    "Automatic per-layer precision selection.",
+    "Training constraints matching hardware accumulators."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether learned step-size quantisation could be combined with hardware overflow constraints without loss.",
+     "why_not_readily_deducible": "Constraints may conflict with optimal step sizes."
+    },
+    {
+     "uncertainty": "How to calibrate ranges in feature-pyramid connections.",
+     "why_not_readily_deducible": "Multi-scale features have different ranges that a shared scale cannot fit."
+    },
+    {
+     "uncertainty": "Whether automatic layer selection could match expert choices.",
+     "why_not_readily_deducible": "Sensitivity metrics may not predict mAP impact."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "October 2021",
+     "activity": "Implemented learned step-size quantisation with per-channel ranges.",
+     "result": "2.8% mAP loss at full 4-bit."
+    },
+    {
+     "date": "December 2021",
+     "activity": "Added overflow-aware constraints.",
+     "result": "Loss unchanged; overflow removed."
+    },
+    {
+     "date": "February 2022",
+     "activity": "Developed sensitivity-based layer selection.",
+     "result": "Kept 30% of compute at 8 bits."
+    },
+    {
+     "date": "April 2022",
+     "activity": "Evaluated on three detectors.",
+     "result": "1.6% average mAP loss."
+    },
+    {
+     "date": "June 2022",
+     "activity": "Analysed residual loss.",
+     "result": "Feature-pyramid connections responsible for 60%."
+    }
+   ],
+   "outcome_and_boundary": [
+    "1.6% loss achieved; 1% target not yet met.",
+    "Feature-pyramid range calibration continues in FY2023.",
+    "Customer-facing tooling is excluded."
+   ],
+   "era_notes": "FY2022 (2021-22): use mixed-precision and 4-bit quantisation, quantisation-aware training, structured sparsity, vision transformers (published 2020) as an emerging edge workload, RVV 1.0 (ratified November 2021), UCIe 1.0 (March 2022) and Bunch-of-Wires die-to-die interfaces, CXL 2.0, NIST PQC (selection announced July 2022, at the very end of the period), chip shortage. Avoid: ChatGPT or LLM assistants (November 2022 onwards), generative AI products, MX/microscaling formats, FIPS 203/204, hybrid-bonded 3D stacking as product, 'agentic'.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 8,
+   "project_id": "LUM-2022-003",
+   "project_name": "Always-on vision at under 1 mW",
+   "value": 6220000,
+   "programme": "ORRERY (FY2019-FY2024): Lumarch's digital edge neural processing unit (NPU) line, Cambridge AI Centre",
+   "field_science_technology": "Electronic engineering and computer vision: always-on person detection pipeline under 1 mW combining sensor readout and NPU inference",
+   "dates": "Started August 2021 (FY2022, first year). Pipeline design and measurement through June 2022. Continues into FY2023.",
+   "people": [
+    "Dr Joaquim Ferreira, Principal NPU Architect, PhD computer engineering (dataflow accelerators) (competent professional)",
+    "Dr Saskia van Leeuwen, Principal Device Physicist, PhD semiconductor device physics (non-volatile memory) (competent professional)"
+   ],
+   "baseline_facts": [
+    "Published always-on vision systems in 2021 ran at several milliwatts, or under 1 mW only at very low resolution with poor accuracy.",
+    "Image sensor readout and memory wake-ups often dominate power in always-on cameras, more than inference.",
+    "Lumarch's FY2019 person-detection network reached 84% at 1.8 mW on an MCU; ORRERY-1 runs it far more efficiently.",
+    "Lumarch's FY2017 motion-detection work used sparse pixel sampling at 85 uW.",
+    "Cascaded detectors (cheap first stage, accurate second stage) were published, but not power-optimised end to end."
+   ],
+   "advance_facts": [
+    "Continuous person detection at under 1 mW total system power.",
+    "Detection accuracy at least 90%.",
+    "2 frames per second minimum."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether a tiny first-stage network could reject most frames cheaply without missing people.",
+     "why_not_readily_deducible": "The trade-off between first-stage size and miss rate was unknown."
+    },
+    {
+     "uncertainty": "Whether sensor readout power could be cut by windowed and binned readout without hurting accuracy.",
+     "why_not_readily_deducible": "Accuracy at reduced readout was not characterised."
+    },
+    {
+     "uncertainty": "Whether memory wake-up energy could be reduced enough.",
+     "why_not_readily_deducible": "SRAM wake-up costs were not well characterised at these duty cycles."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "September 2021",
+     "activity": "Built the pipeline on an ORRERY-1 derivative board.",
+     "result": "Functional."
+    },
+    {
+     "date": "November 2021",
+     "activity": "Trained a 6K-parameter first-stage network.",
+     "result": "Rejects 88% of empty frames with 1% misses."
+    },
+    {
+     "date": "February 2022",
+     "activity": "Measured system power.",
+     "result": "1.4 mW at 2 fps."
+    },
+    {
+     "date": "April 2022",
+     "activity": "Power breakdown.",
+     "result": "Sensor interface 42%, memory wake-ups 31%, inference 27%."
+    },
+    {
+     "date": "June 2022",
+     "activity": "Designed binned readout and retained-SRAM scheme.",
+     "result": "Predicted 0.9 mW."
+    }
+   ],
+   "outcome_and_boundary": [
+    "1.4 mW achieved at 91% detection; target not yet met.",
+    "Readout and memory changes will be tested in FY2023.",
+    "Camera product integration is excluded."
+   ],
+   "era_notes": "FY2022 (2021-22): use mixed-precision and 4-bit quantisation, quantisation-aware training, structured sparsity, vision transformers (published 2020) as an emerging edge workload, RVV 1.0 (ratified November 2021), UCIe 1.0 (March 2022) and Bunch-of-Wires die-to-die interfaces, CXL 2.0, NIST PQC (selection announced July 2022, at the very end of the period), chip shortage. Avoid: ChatGPT or LLM assistants (November 2022 onwards), generative AI products, MX/microscaling formats, FIPS 203/204, hybrid-bonded 3D stacking as product, 'agentic'.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 9,
+   "project_id": "LUM-2022-005",
+   "project_name": "Vision transformers on edge NPU (feasibility)",
+   "value": 5206000,
+   "programme": "ORRERY (FY2019-FY2024): Lumarch's digital edge neural processing unit (NPU) line, Cambridge AI Centre",
+   "field_science_technology": "Computer science and electronic engineering: machine-learning hardware - feasibility of vision transformers on an integer edge NPU",
+   "dates": "Started November 2021; completed June 2022, all within FY2022.",
+   "people": [
+    "Dr Joaquim Ferreira, Principal NPU Architect, PhD computer engineering (dataflow accelerators) (competent professional)",
+    "Dr Ruth Abernethy, Lead Numerics Architect, PhD numerical analysis (competent professional)",
+    "Dr Benedikt Aldous, Director of ML Compilers and FOXGLOVE lead, PhD compilers and programming languages (competent professional)"
+   ],
+   "baseline_facts": [
+    "Vision transformers, published in 2020, match or beat CNNs on many image tasks and smaller variants appeared in 2021.",
+    "Transformers need softmax and layer normalisation, which use exponentials, division and wide dynamic range.",
+    "Integer-only transformer methods published in 2021 approximated these functions but lost about 2-3% accuracy.",
+    "Edge NPUs, including Lumarch's ORRERY-2, were designed for convolutions and simple activation functions.",
+    "Lumarch had no data on how transformer workloads would map onto ORRERY."
+   ],
+   "advance_facts": [
+    "Establish whether small vision transformers can run efficiently on ORRERY-2, and if not, why.",
+    "Quantify accuracy of integer approximations on Lumarch's reference tasks.",
+    "Define the hardware changes needed for transformer support."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether softmax and layer normalisation could be mapped onto the ORRERY-2 array.",
+     "why_not_readily_deducible": "The array has no exponential or division units; workarounds were untested."
+    },
+    {
+     "uncertainty": "Whether integer approximations would preserve accuracy on edge tasks.",
+     "why_not_readily_deducible": "Published results were on larger models."
+    },
+    {
+     "uncertainty": "What utilisation attention would achieve on a convolution-oriented dataflow.",
+     "why_not_readily_deducible": "Attention's memory pattern is different."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "December 2021",
+     "activity": "Compiled two small vision transformers with FOXGLOVE.",
+     "result": "Matrix multiplies mapped at 72% utilisation."
+    },
+    {
+     "date": "February 2022",
+     "activity": "Profiled runtime.",
+     "result": "Softmax and layer normalisation on host CPU took 70% of runtime; overall NPU utilisation 9%."
+    },
+    {
+     "date": "April 2022",
+     "activity": "Implemented published integer approximations.",
+     "result": "2.4% accuracy loss."
+    },
+    {
+     "date": "May 2022",
+     "activity": "Analysed attention memory traffic.",
+     "result": "Activation traffic 3x that of comparable CNNs."
+    },
+    {
+     "date": "June 2022",
+     "activity": "Wrote requirements for a new NPU generation.",
+     "result": "ORRERY-3 uncertainties defined."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Conclusion: ORRERY-2 cannot run vision transformers efficiently; new hardware is required.",
+    "The study completed in June 2022 and defined ORRERY-3.",
+    "No product work took place."
+   ],
+   "era_notes": "FY2022 (2021-22): use mixed-precision and 4-bit quantisation, quantisation-aware training, structured sparsity, vision transformers (published 2020) as an emerging edge workload, RVV 1.0 (ratified November 2021), UCIe 1.0 (March 2022) and Bunch-of-Wires die-to-die interfaces, CXL 2.0, NIST PQC (selection announced July 2022, at the very end of the period), chip shortage. Avoid: ChatGPT or LLM assistants (November 2022 onwards), generative AI products, MX/microscaling formats, FIPS 203/204, hybrid-bonded 3D stacking as product, 'agentic'.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 10,
+   "project_id": "LUM-2021-003",
+   "project_name": "Smart-camera ISP and NPU co-design",
+   "value": 5174000,
+   "programme": "ORRERY (FY2019-FY2024): Lumarch's digital edge neural processing unit (NPU) line, Cambridge AI Centre",
+   "field_science_technology": "Computer science and electronic engineering: computational imaging - quantised spatio-temporal neural denoising on an edge NPU replacing ISP stages",
+   "dates": "Started September 2020. FY2022 phase: temporal denoising and quantisation-aware training (July 2021 to February 2022). R&D ended March 2022.",
+   "people": [
+    "Dr Joaquim Ferreira, Principal NPU Architect, PhD computer engineering (dataflow accelerators) (competent professional)",
+    "Dr Priya Ramanathan, Head of the Cambridge AI Centre and ORRERY lead, PhD machine-learning hardware (competent professional)"
+   ],
+   "baseline_facts": [
+    "Fixed-function ISPs degrade badly below 1 lux; published neural denoisers ran at hundreds of milliwatts.",
+    "Lumarch's FY2021 spatial denoiser on ORRERY-1 gave 1.2 dB SNR gain at 0.1 lux at equal power.",
+    "FY2021 4-bit quantisation caused banding artefacts.",
+    "Temporal denoising needs a previous frame, which costs memory bandwidth.",
+    "Lumarch's raw dataset had 12,000 image pairs from three sensors."
+   ],
+   "advance_facts": [
+    "2 dB SNR improvement at 0.1 lux at equal power.",
+    "No visible banding at mixed 4/8-bit.",
+    "Real-time 1080p at 30 fps."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether a compressed previous-frame buffer would retain enough detail for temporal denoising.",
+     "why_not_readily_deducible": "Compression artefacts could be amplified."
+    },
+    {
+     "uncertainty": "Whether a banding penalty in training would remove 4-bit artefacts.",
+     "why_not_readily_deducible": "Untested approach."
+    },
+    {
+     "uncertainty": "Whether power would stay equal to the ISP stages.",
+     "why_not_readily_deducible": "Temporal processing adds bandwidth."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "August 2021",
+     "activity": "Added temporal denoising with a 4:1 compressed frame buffer.",
+     "result": "Floating-point gain 3.1 dB."
+    },
+    {
+     "date": "October 2021",
+     "activity": "Quantisation-aware training with banding penalty.",
+     "result": "No banding at mixed precision."
+    },
+    {
+     "date": "December 2021",
+     "activity": "Measured on ORRERY test system.",
+     "result": "2.0 dB at 0.1 lux at equal power."
+    },
+    {
+     "date": "February 2022",
+     "activity": "Blind visual test with 12 viewers.",
+     "result": "No visible banding reported."
+    },
+    {
+     "date": "March 2022",
+     "activity": "Final review.",
+     "result": "R&D complete."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Resolved: 2.0 dB gain at equal power without banding.",
+    "R&D ended in March 2022.",
+    "Camera product tuning was excluded."
+   ],
+   "era_notes": "FY2022 (2021-22): use mixed-precision and 4-bit quantisation, quantisation-aware training, structured sparsity, vision transformers (published 2020) as an emerging edge workload, RVV 1.0 (ratified November 2021), UCIe 1.0 (March 2022) and Bunch-of-Wires die-to-die interfaces, CXL 2.0, NIST PQC (selection announced July 2022, at the very end of the period), chip shortage. Avoid: ChatGPT or LLM assistants (November 2022 onwards), generative AI products, MX/microscaling formats, FIPS 203/204, hybrid-bonded 3D stacking as product, 'agentic'.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  }
+ ]
+}

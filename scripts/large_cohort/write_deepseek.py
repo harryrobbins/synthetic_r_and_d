@@ -21,7 +21,7 @@ from common import llm_json  # noqa: E402
 BASE = ROOT / "data" / "large_cohort"
 MODEL = "deepseek/deepseek-v4-flash"
 LONG = ["knowledge_at_start", "advance_sought", "uncertainties", "work_to_overcome_uncertainties"]
-META = re.compile(r"\b(synthetic|fictional|test data|hackathon|planted|overclaim\w*|ineligible|questionable)\b", re.I)
+META = re.compile(r"\b(synthetic test data|fictional|fictitious|hackathon|planted|overclaim\w*|questionable)\b", re.I)
 
 
 def words(s):

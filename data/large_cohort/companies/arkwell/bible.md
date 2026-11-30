@@ -64,7 +64,7 @@ reviews the R&D portfolio twice a year.
 | CTO | Dr Eleanor Whitcombe | Whitcombe to Aug 2021; **Prof. Daniel Oosterhuis** from Sept 2021 | Oosterhuis |
 | Finance | Martin Kershaw (Group FD) | Kershaw | Kershaw to Mar 2022; **Olivia Brandreth** (CFO) from Apr 2022 |
 | Group Head of Tax | James Thornycroft | Thornycroft | Thornycroft |
-| R&D Tax Manager | Rachel Dunstable | Ingham to mid-2020; **Nadia Farouk** from Jul 2020 | Farouk |
+| R&D Tax Manager | Rachel Dunstable | Dunstable to mid-2020; **Nadia Farouk** from Jul 2020 | Farouk |
 
 ### Culture of the R&D function
 

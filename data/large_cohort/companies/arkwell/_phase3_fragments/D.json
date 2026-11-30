@@ -1,0 +1,1633 @@
+{
+ "ARK-2018-001|2018": {
+  "overview": "This new project, the first in Arkwell's digital twin programme, aims to predict the fatigue life of each individual aircraft in the transport and trainer fleets that the group's Defence Support division maintains. Today fatigue life is managed with fleet-average usage spectra and conservative scatter factors of 3 to 5, so many aircraft are inspected or retired early while a few hard-used aircraft carry more risk than assumed. In 2018 the team, led by Dr Fiona Laidlaw with Dr Luca Ferrante, built statistical models that estimate strain at fatigue-critical locations from routinely recorded flight parameters. Six instrumented aircraft provided strain data for training and checking. Estimates came within about 15% of measured strain at the main hot spots, a useful start but too uncertain for life decisions.",
+  "aif": {
+   "programme": "Digital twins and model-based engineering (ARK-P03): per-aircraft prediction of fatigue life, flight loads and material ageing with quantified uncertainty for the transport and trainer fleets the group supports",
+   "field_science_technology": "Engineering and technology: computational mechanics and structural integrity - estimation of fatigue loads at critical locations from flight parameters for individual aircraft tracking",
+   "dates": "New project started January 2018; 2018 phase January-December 2018 (strain estimation models).",
+   "people": [
+    "Dr Fiona Laidlaw, Digital Twin and Model-Based Engineering Programme Lead; PhD Computational Mechanics, CEng MIMechE (competent professional)",
+    "Dr Luca Ferrante, Principal Structures Engineer (fatigue and damage tolerance); PhD Fatigue of Aerospace Structures, CEng MRAeS (competent professional)",
+    "Dr Eleanor Whitcombe, Chief Technology Officer and technical reviewer; PhD Aeronautical Engineering, CEng FREng FRAeS (competent professional)"
+   ],
+   "baseline_facts": [
+    "The transport and trainer fleets supported by Arkwell manage fatigue with fleet-average usage spectra derived from periodic operational loads measurement programmes.",
+    "Life is set by dividing test-demonstrated life by scatter factors of 3 to 5, which cover variation in usage, material and manufacture; this is conservative for most aircraft and possibly unconservative for the most heavily used.",
+    "Individual aircraft tracking in service typically used normal-acceleration exceedance counts, which miss lateral, torsional and gust-driven loads at many fatigue-critical locations.",
+    "Published parametric approaches (regression or early neural networks mapping flight parameters to strain) reported errors of 10-25% at well-instrumented wing locations, with poorer results at fuselage and empennage joints.",
+    "Only 6 aircraft in the supported fleets carried strain gauges; the rest recorded only standard flight parameters (about 60 channels at 8-16 Hz).",
+    "No method existed in the public domain for producing life predictions with credible uncertainty bounds for each individual aircraft."
+   ],
+   "advance_facts": [
+    "Estimate strain at 40 fatigue-critical locations from flight parameters with error below 15% as a first step, and below 10% by the end of 2019.",
+    "A path to per-aircraft fatigue life predictions with uncertainty bounds tight enough to support a validated scatter factor of 2.0.",
+    "Methods that work for aircraft without strain gauges, which form over 90% of the fleets.",
+    "Reducing scatter factors from 3-5 to a validated 2.0 would be an advance on published individual aircraft tracking practice."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether flight parameters alone carry enough information to estimate strain at locations driven by lateral and torsional loads.",
+     "why_not_readily_deducible": "Load paths at fuselage and empennage joints depend on combinations of manoeuvre, gust and mass state that may not be observable from standard parameters; this could only be found by testing against measured strain."
+    },
+    {
+     "uncertainty": "Which model form (physics-based load equations, regression or neural networks) generalises from 6 instrumented aircraft to the rest of the fleet.",
+     "why_not_readily_deducible": "Models trained on few aircraft risk learning aircraft-specific behaviour; published studies did not test generalisation across airframes."
+    },
+    {
+     "uncertainty": "Whether estimation errors are random or biased by flight regime.",
+     "why_not_readily_deducible": "Bias in particular regimes would accumulate into large life errors, and its size was unknown."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2018",
+     "activity": "Assembled 3,400 flight hours of synchronised strain and flight-parameter data from 6 instrumented aircraft.",
+     "result": "Data covered 40 hot spots; 7% of records rejected for gauge faults."
+    },
+    {
+     "date": "March 2018",
+     "activity": "Fitted physics-based load equations (mass, normal acceleration, roll rate) at each hot spot.",
+     "result": "Mean error 22%; worst at fin root (34%)."
+    },
+    {
+     "date": "May 2018",
+     "activity": "Trained regression and shallow neural-network models per hot spot.",
+     "result": "Neural networks 16% mean error, regression 19%."
+    },
+    {
+     "date": "July 2018",
+     "activity": "Tested leave-one-aircraft-out generalisation.",
+     "result": "Error rose from 16% to 21% on unseen aircraft, showing airframe-specific learning."
+    },
+    {
+     "date": "September 2018",
+     "activity": "Added derived parameters (estimated gust velocity, fuel mass distribution).",
+     "result": "Mean error on unseen aircraft 15%; fin root 24%."
+    },
+    {
+     "date": "November 2018",
+     "activity": "Analysed bias by flight regime.",
+     "result": "Low-level turbulent flight underestimated by 11% on average."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Strain estimation reached about 15% mean error on unseen aircraft, with clear weaknesses at the fin root and in low-level turbulence.",
+    "Open for 2019: reconstructing loads at all 40 hot spots using a small number of strain gauges plus flight parameters to reach below 10%.",
+    "R&D boundary: model development only; no changes were made to fleet maintenance programmes on the basis of this work.",
+    "Datasets and model comparisons documented for the 2019 work."
+   ],
+   "era_notes": "2018: use 'individual aircraft tracking', 'scatter factor', 'operational loads measurement', 'regression', 'shallow neural network'. 'Digital twin' is acceptable as an emerging term. Avoid 'deep learning at scale', 'transformer', 'cloud-native' and 'MLOps'.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  }
+ },
+ "ARK-2018-001|2019": {
+  "overview": "In 2019 the structural fatigue twin became the group's second-largest R&D project. The 2018 work estimated strain from flight parameters with about 15% error on aircraft not used in training, too uncertain for life decisions. The team developed load reconstruction: combining a small number of strain gauges fitted to each aircraft with flight parameters and a structural model, to infer loads at all 40 fatigue hot spots. Fast reduced-order structural models from ARK-2018-006 made this practical. Mean error fell to 8% across hot spots, but two locations near the wing-root fittings stayed at about 12% because load paths through those joints are nonlinear. The next step, planned for 2020, was turning loads into crack-growth predictions with uncertainty.",
+  "aif": {
+   "programme": "Digital twins and model-based engineering (ARK-P03): per-aircraft prediction of fatigue life, flight loads and material ageing with quantified uncertainty for the transport and trainer fleets the group supports",
+   "field_science_technology": "Engineering and technology: computational mechanics and structural integrity - inverse load reconstruction at fatigue-critical locations from sparse strain sensing and flight parameters",
+   "dates": "Continuing project; 2019 phase January-December 2019 (load reconstruction).",
+   "people": [
+    "Dr Fiona Laidlaw, Digital Twin and Model-Based Engineering Programme Lead; PhD Computational Mechanics, CEng MIMechE (competent professional)",
+    "Dr Luca Ferrante, Principal Structures Engineer (fatigue and damage tolerance); PhD Fatigue of Aerospace Structures, CEng MRAeS (competent professional)",
+    "Dr Nikhil Desai, Head of Data Science and Machine Learning; PhD Machine Learning (probabilistic models) (competent professional)",
+    "Dr Eleanor Whitcombe, Chief Technology Officer and technical reviewer; PhD Aeronautical Engineering, CEng FREng FRAeS (competent professional)"
+   ],
+   "baseline_facts": [
+    "At the end of 2018 Arkwell's models estimated strain at 40 fatigue hot spots from flight parameters with 15% mean error on unseen aircraft.",
+    "Errors were worst at the fin root (24%) and biased low by 11% in low-level turbulent flight.",
+    "Fleet-average spectra with scatter factors of 3-5 remained the basis of fatigue management.",
+    "Published load reconstruction methods (inverse methods using influence coefficients or modal superposition) were mostly demonstrated on laboratory structures or single test aircraft, not across fleets with low-cost sparse sensing.",
+    "Full finite-element models of the airframes were too slow to run for every flight; Arkwell's surrogate models (ARK-2018-006) were becoming available.",
+    "Fitting a few gauges to each aircraft was judged affordable, but their optimal number and placement were unknown."
+   ],
+   "advance_facts": [
+    "Mean load-reconstruction error below 10% at the 40 hot spots, using no more than 8 strain gauges per aircraft.",
+    "Error at the fin root below 15%.",
+    "Removal of regime-dependent bias in low-level turbulence.",
+    "Fleet-scale inverse load reconstruction with sparse gauges at this accuracy would go beyond published demonstrations."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "How few gauges, and in which positions, are needed to reconstruct loads at 40 locations.",
+     "why_not_readily_deducible": "Sensor placement for inverse problems depends on the structure's load paths; optimal placement could not be deduced and had to be tested."
+    },
+    {
+     "uncertainty": "Whether reduced-order structural models are accurate enough inside the inverse method.",
+     "why_not_readily_deducible": "Surrogate errors propagate into the reconstruction in ways that were not quantified."
+    },
+    {
+     "uncertainty": "Whether reconstruction can handle nonlinear load paths at bolted wing-root fittings.",
+     "why_not_readily_deducible": "Linear inverse methods assume superposition, which may fail at joints with contact and preload."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "February 2019",
+     "activity": "Optimal sensor placement study using information-based criteria on the structural model.",
+     "result": "8-gauge layout predicted to observe 95% of load variance at hot spots."
+    },
+    {
+     "date": "April 2019",
+     "activity": "Implemented a regularised inverse method with flight-parameter priors and surrogate structural models.",
+     "result": "Mean error 11% on 2 instrumented aircraft."
+    },
+    {
+     "date": "June 2019",
+     "activity": "Added a Kalman-filter formulation to use time history.",
+     "result": "Mean error 9%; fin root 14%."
+    },
+    {
+     "date": "August 2019",
+     "activity": "Tested in low-level turbulent flight segments.",
+     "result": "Regime bias reduced from 11% to 2%."
+    },
+    {
+     "date": "October 2019",
+     "activity": "Leave-one-aircraft-out validation on all 6 instrumented aircraft.",
+     "result": "Mean error 8%; wing-root fittings 12%."
+    },
+    {
+     "date": "December 2019",
+     "activity": "Investigated wing-root residuals with detailed finite-element contact models.",
+     "result": "Nonlinear fitting preload effects confirmed as the cause."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Load reconstruction reached 8% mean error at 40 hot spots with 8 gauges, removing the turbulence bias.",
+    "Wing-root fittings remained at 12% because of nonlinear load paths; handled as a model-form uncertainty in later years.",
+    "Open for 2020: coupling reconstructed loads with crack-growth models and inspection findings to give life predictions with uncertainty.",
+    "R&D boundary: development only; no maintenance decisions were changed."
+   ],
+   "era_notes": "2019: use 'load reconstruction', 'inverse problem', 'Kalman filter', 'sensor placement', 'reduced-order model'. Avoid 'transformer', 'foundation model', 'MLOps' and 'COVID'.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  }
+ },
+ "ARK-2018-001|2020": {
+  "overview": "The structural fatigue twin was Arkwell's largest R&D project in 2020. With loads reconstructed at 40 hot spots to about 8% error in 2019, the team turned loads into crack-growth predictions. Standard fracture-mechanics crack-growth models were coupled with Bayesian updating, so each finding from routine non-destructive inspection, including inspections that found no crack, updates the model's parameters for that aircraft and for similar ones. Tested on 18 historical inspection findings, predicted crack sizes fell within a factor of 1.6 of measured sizes, against a factor of about 3 for the fleet-average method. COVID-19 slowed access to fleet data and inspection records for several months. Multi-site damage at fastener rows, where several small cracks interact, remained poorly predicted and was carried into 2021.",
+  "aif": {
+   "programme": "Digital twins and model-based engineering (ARK-P03): per-aircraft prediction of fatigue life, flight loads and material ageing with quantified uncertainty for the transport and trainer fleets the group supports",
+   "field_science_technology": "Engineering and technology: structural integrity and probabilistic mechanics - Bayesian updating of fracture-mechanics crack-growth models from inspection findings for individual aircraft",
+   "dates": "Continuing project; 2020 phase January-December 2020 (crack-growth coupling and Bayesian updating).",
+   "people": [
+    "Dr Fiona Laidlaw, Digital Twin and Model-Based Engineering Programme Lead; PhD Computational Mechanics, CEng MIMechE (competent professional)",
+    "Dr Luca Ferrante, Principal Structures Engineer (fatigue and damage tolerance); PhD Fatigue of Aerospace Structures, CEng MRAeS (competent professional)",
+    "Dr Nikhil Desai, Head of Data Science and Machine Learning; PhD Machine Learning (probabilistic models) (competent professional)",
+    "Dr Eleanor Whitcombe, Chief Technology Officer and technical reviewer; PhD Aeronautical Engineering, CEng FREng FRAeS (competent professional)"
+   ],
+   "baseline_facts": [
+    "By December 2019 Arkwell reconstructed loads at 40 fatigue hot spots with 8% mean error (12% at wing-root fittings) using 8 gauges and flight parameters.",
+    "Fleet fatigue life was still managed with fleet-average spectra and scatter factors of 3-5.",
+    "Crack-growth prediction used deterministic linear-elastic fracture mechanics with fleet-average loads; predictions differed from inspection findings by up to a factor of 3.",
+    "Bayesian updating of crack-growth parameters had been published for single structures and laboratory specimens, but not across a fleet with sparse, uncertain inspection data including 'no crack found' results.",
+    "Non-destructive inspection has a probability of detection that depends on crack size; ignoring missed cracks biases any update.",
+    "Uncertainty in material crack-growth rate typically spans a factor of 2 to 3 between specimens."
+   ],
+   "advance_facts": [
+    "Per-aircraft crack-size predictions within a factor of 2 of inspection findings (target 1.6).",
+    "Correct use of 'no crack found' results through probability-of-detection models.",
+    "A fleet-level model that shares information between similar aircraft.",
+    "This would advance published probabilistic damage-tolerance methods from single structures to fleets."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether sparse inspection findings can update crack-growth parameters without biasing predictions for other hot spots.",
+     "why_not_readily_deducible": "Parameters are shared across locations, so one finding can wrongly shift others; the size of this effect was unknown."
+    },
+    {
+     "uncertainty": "How to include inspection findings of 'no crack' given imperfect probability of detection.",
+     "why_not_readily_deducible": "Combining detection curves with the growth model in a hierarchical structure had not been demonstrated at fleet scale."
+    },
+    {
+     "uncertainty": "Whether the computation is fast enough to update after each inspection.",
+     "why_not_readily_deducible": "Markov chain Monte Carlo over many aircraft and hot spots is expensive; surrogate acceleration was untested."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2020",
+     "activity": "Coupled reconstructed load histories with a fracture-mechanics crack-growth model per hot spot.",
+     "result": "Deterministic predictions within a factor of 2.4 of 18 historical findings."
+    },
+    {
+     "date": "March 2020",
+     "activity": "Built a hierarchical Bayesian model sharing parameters between aircraft.",
+     "result": "Model running on 6 instrumented aircraft."
+    },
+    {
+     "date": "April-June 2020",
+     "activity": "COVID-19 restrictions limited access to inspection records.",
+     "result": "Work continued on archived data; 3-month delay to fleet data transfer."
+    },
+    {
+     "date": "July 2020",
+     "activity": "Added probability-of-detection models for 'no crack found' results.",
+     "result": "Bias in predicted crack size fell from +35% to +8%."
+    },
+    {
+     "date": "September 2020",
+     "activity": "Replaced direct sampling with surrogate-accelerated sampling.",
+     "result": "Update time per inspection from 30 h to 40 min."
+    },
+    {
+     "date": "November 2020",
+     "activity": "Validated against 18 historical findings.",
+     "result": "Predictions within a factor of 1.6; 3 of 4 fastener-row cases outside."
+    },
+    {
+     "date": "December 2020",
+     "activity": "Analysed fastener-row failures.",
+     "result": "Interaction between neighbouring cracks (multi-site damage) not captured."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Bayesian updating brought crack-size predictions within a factor of 1.6 of findings for single cracks.",
+    "Multi-site damage at fastener rows was not captured; this model-form uncertainty is the 2021 work.",
+    "R&D boundary: development and validation on historical data only; fleet maintenance programmes were not changed.",
+    "Methods and validation documented."
+   ],
+   "era_notes": "2020: use 'Bayesian updating', 'probability of detection', 'hierarchical model', 'digital twin', 'MCMC'. COVID-19 delays may be mentioned. Avoid 'transformer', 'foundation model' and 'GenAI'.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  }
+ },
+ "ARK-2018-001|2021": {
+  "overview": "The structural fatigue twin remained Arkwell's largest R&D project in 2021. The 2020 Bayesian crack-growth framework predicted single cracks within a factor of 1.6 of inspection findings, but missed multi-site damage, where several small cracks along a fastener row interact and link up. The team tested competing crack-interaction models against 24 specially made multi-site damage panels tested at Brackenford, and combined them using Bayesian model averaging so that uncertainty about which model is right is carried into life predictions. Multi-site damage predictions improved markedly, and the twin's overall uncertainty bounds implied a scatter factor of about 2.3, against the target of 2.0. Validation against a full-scale fatigue test was planned for 2022 to confirm and tighten the bounds.",
+  "aif": {
+   "programme": "Digital twins and model-based engineering (ARK-P03): per-aircraft prediction of fatigue life, flight loads and material ageing with quantified uncertainty for the transport and trainer fleets the group supports",
+   "field_science_technology": "Engineering and technology: structural integrity - model-form uncertainty in multi-site fatigue damage prediction for individual aircraft life management",
+   "dates": "Continuing project; 2021 phase January-December 2021 (multi-site damage and model-form uncertainty).",
+   "people": [
+    "Dr Fiona Laidlaw, Digital Twin and Model-Based Engineering Programme Lead; PhD Computational Mechanics, CEng MIMechE (competent professional)",
+    "Dr Luca Ferrante, Principal Structures Engineer (fatigue and damage tolerance); PhD Fatigue of Aerospace Structures, CEng MRAeS (competent professional)",
+    "Dr Nikhil Desai, Head of Data Science and Machine Learning; PhD Machine Learning (probabilistic models) (competent professional)",
+    "Dr Eleanor Whitcombe, Chief Technology Officer and technical reviewer; PhD Aeronautical Engineering, CEng FREng FRAeS (competent professional)",
+    "Prof. Daniel Oosterhuis, Chief Technology Officer and technical reviewer; PhD Aerothermodynamics, CEng FRAeS (competent professional)"
+   ],
+   "baseline_facts": [
+    "By December 2020 the twin predicted single-crack sizes within a factor of 1.6 of 18 historical inspection findings using Bayesian updating.",
+    "3 of 4 fastener-row cases fell outside this band because multi-site damage (interacting cracks at adjacent fastener holes) was not modelled.",
+    "Load reconstruction error stood at 8% (12% at wing-root fittings); update time per inspection was 40 min.",
+    "Published multi-site damage models (crack-interaction factors, link-up criteria) give results differing by up to a factor of 3 in life for the same configuration.",
+    "Model-form uncertainty, unlike parameter uncertainty, is rarely quantified in fatigue life predictions; published Bayesian model averaging work in structures was limited to simple cases.",
+    "A validated scatter factor requires bounds that include both parameter and model-form uncertainty."
+   ],
+   "advance_facts": [
+    "Fastener-row crack predictions within a factor of 2 of measured sizes.",
+    "Quantified model-form uncertainty carried into each aircraft's life prediction.",
+    "Overall uncertainty bounds equivalent to a scatter factor of 2.0 or close to it.",
+    "Quantifying model-form uncertainty in fleet-scale multi-site damage prediction would advance published methods."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Which crack-interaction and link-up model best represents the fleets' fastener rows.",
+     "why_not_readily_deducible": "Published models disagree widely and had not been compared on this joint configuration and load spectrum."
+    },
+    {
+     "uncertainty": "Whether Bayesian model averaging produces bounds that are both credible and tight enough to be useful.",
+     "why_not_readily_deducible": "Averaging can widen bounds too much; the outcome for this problem was unknown."
+    },
+    {
+     "uncertainty": "Whether panel test results transfer to aircraft structure with different boundary conditions.",
+     "why_not_readily_deducible": "Panels lack the load redistribution of real fuselage structure."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "February 2021",
+     "activity": "Designed 24 multi-site damage panels with representative fastener rows and pre-cracks.",
+     "result": "Panels manufactured by April."
+    },
+    {
+     "date": "May 2021",
+     "activity": "Constant- and variable-amplitude fatigue tests on 12 panels.",
+     "result": "Link-up occurred 20-60% earlier than single-crack predictions."
+    },
+    {
+     "date": "July 2021",
+     "activity": "Compared four crack-interaction models against panel results.",
+     "result": "Best single model within a factor of 1.9; worst within a factor of 3.4."
+    },
+    {
+     "date": "September 2021",
+     "activity": "Implemented Bayesian model averaging in the twin.",
+     "result": "Fastener-row predictions within a factor of 1.8 on remaining 12 panels."
+    },
+    {
+     "date": "October 2021",
+     "activity": "Re-ran historical fleet validation.",
+     "result": "4 of 4 fastener-row cases within a factor of 2."
+    },
+    {
+     "date": "December 2021",
+     "activity": "Computed equivalent scatter factor from total uncertainty bounds.",
+     "result": "Scatter factor 2.3 against target 2.0."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Multi-site damage prediction improved to within a factor of 1.8-2 and model-form uncertainty is now included.",
+    "Bounds equate to a scatter factor of 2.3, not yet 2.0; validation against a full-scale fatigue test is the 2022 step.",
+    "R&D boundary: development and validation only; no fleet maintenance changes.",
+    "Panel data and averaging method documented."
+   ],
+   "era_notes": "2021: use 'multi-site damage', 'model-form uncertainty', 'Bayesian model averaging', 'digital twin'. Avoid 'transformer', 'foundation model', 'GenAI' and 'LLM'.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  }
+ },
+ "ARK-2018-001|2022": {
+  "overview": "In 2022 the structural fatigue twin was validated against a full-scale fatigue test of a trainer airframe, run at the group's structures test facility. The 2021 twin included multi-site damage and model-form uncertainty, and its bounds implied a scatter factor of 2.3. The team made blind predictions of crack locations and sizes before the test article was torn down and inspected. Predictions for instrumented locations fell within bounds equivalent to a scatter factor of 2.1. The harder question was extrapolation to aircraft with no strain gauges, which make up most of the fleet: there, uncertainty widened to the equivalent of 2.4. Improving predictions for un-instrumented aircraft became the final stage of work in 2023.",
+  "aif": {
+   "programme": "Digital twins and model-based engineering (ARK-P03): per-aircraft prediction of fatigue life, flight loads and material ageing with quantified uncertainty for the transport and trainer fleets the group supports",
+   "field_science_technology": "Engineering and technology: structural integrity - validation of probabilistic individual-aircraft fatigue predictions against full-scale fatigue test and extrapolation to un-instrumented aircraft",
+   "dates": "Continuing project; 2022 phase January-December 2022 (full-scale test validation).",
+   "people": [
+    "Dr Fiona Laidlaw, Digital Twin and Model-Based Engineering Programme Lead; PhD Computational Mechanics, CEng MIMechE (competent professional)",
+    "Dr Luca Ferrante, Principal Structures Engineer (fatigue and damage tolerance); PhD Fatigue of Aerospace Structures, CEng MRAeS (competent professional)",
+    "Dr Nikhil Desai, Head of Data Science and Machine Learning; PhD Machine Learning (probabilistic models) (competent professional)",
+    "Prof. Daniel Oosterhuis, Chief Technology Officer and technical reviewer; PhD Aerothermodynamics, CEng FRAeS (competent professional)"
+   ],
+   "baseline_facts": [
+    "By December 2021 the twin combined load reconstruction (8% error), Bayesian crack-growth updating and model-averaged multi-site damage prediction (within a factor of 1.8-2 on panels).",
+    "Total uncertainty bounds equated to a scatter factor of 2.3 against the 2.0 target.",
+    "Validation so far used panels and historical inspection findings, not a complete airframe.",
+    "Only about 10% of the fleet carries strain gauges; the rest have flight parameters only, where 2018 estimates had 15% error.",
+    "Published probabilistic life methods had not been validated blind against a full-scale fatigue test with teardown.",
+    "Regulators require evidence that any reduction in scatter factor is supported by full-scale validation."
+   ],
+   "advance_facts": [
+    "Blind predictions on the full-scale test article within bounds equivalent to a scatter factor of 2.0 at instrumented locations.",
+    "Credible bounds for un-instrumented aircraft, with a target equivalent scatter factor of 2.2.",
+    "Validation evidence suitable for discussion with the airworthiness authority.",
+    "Full-scale blind validation of fleet probabilistic predictions would advance published practice."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether predictions validated on panels hold for a complete airframe with load redistribution.",
+     "why_not_readily_deducible": "Real structure redistributes load as cracks grow, which panels do not capture."
+    },
+    {
+     "uncertainty": "How much uncertainty grows when extrapolating to aircraft without strain gauges.",
+     "why_not_readily_deducible": "The error of flight-parameter-only estimates feeds into life predictions in a way that had not been quantified."
+    },
+    {
+     "uncertainty": "Whether teardown findings would reveal crack locations the twin does not model.",
+     "why_not_readily_deducible": "Unexpected cracking sites would reveal gaps in model coverage."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2022",
+     "activity": "Ran the twin blind on the full-scale test article's recorded load history.",
+     "result": "Predictions lodged before teardown."
+    },
+    {
+     "date": "April 2022",
+     "activity": "Teardown inspection of the test article.",
+     "result": "31 cracks found; 29 at modelled hot spots."
+    },
+    {
+     "date": "June 2022",
+     "activity": "Compared predictions with teardown.",
+     "result": "Instrumented locations within bounds equivalent to scatter factor 2.1."
+    },
+    {
+     "date": "August 2022",
+     "activity": "Analysed 2 unmodelled cracking sites.",
+     "result": "Both at a fairing attachment; added as hot spots 41 and 42."
+    },
+    {
+     "date": "October 2022",
+     "activity": "Simulated un-instrumented aircraft by withholding gauge data.",
+     "result": "Equivalent scatter factor 2.4."
+    },
+    {
+     "date": "December 2022",
+     "activity": "Tested a hierarchical fleet model to borrow strength from instrumented aircraft.",
+     "result": "Early results suggest 2.2 reachable."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Full-scale blind validation achieved bounds equivalent to a scatter factor of 2.1 at instrumented locations.",
+    "Un-instrumented aircraft remained at 2.4; the hierarchical fleet model is the 2023 work.",
+    "R&D boundary: validation work only; fleet roll-out not started.",
+    "Two new hot spots added to the model."
+   ],
+   "era_notes": "2022: use 'full-scale fatigue test', 'teardown', 'blind prediction', 'hierarchical Bayesian model'. Avoid 'GenAI', 'LLM' and 'agentic'.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  }
+ },
+ "ARK-2018-001|2023": {
+  "overview": "2023 was the final year of the structural fatigue twin project. Full-scale fatigue test validation in 2022 had shown bounds equivalent to a scatter factor of 2.1 for instrumented locations, but 2.4 for aircraft without strain gauges. In 2023 the team refined a hierarchical fleet model that shares information from instrumented aircraft with similar un-instrumented ones, matched by role, base and usage pattern. Final checks against the full-scale test reached the equivalent of 2.0 at instrumented locations and 2.15 for un-instrumented aircraft, within the agreed acceptance limit of 2.2. R&D ended in August 2023. Roll-out of the twin across the fleet, its hosting and routine operation are excluded from the claim; only R&D compute used before August is included.",
+  "aif": {
+   "programme": "Digital twins and model-based engineering (ARK-P03): per-aircraft prediction of fatigue life, flight loads and material ageing with quantified uncertainty for the transport and trainer fleets the group supports",
+   "field_science_technology": "Engineering and technology: structural integrity and probabilistic modelling - hierarchical fleet models for life prediction of un-instrumented aircraft",
+   "dates": "Continuing project; final phase January-August 2023. R&D ended August 2023.",
+   "people": [
+    "Dr Fiona Laidlaw, Digital Twin and Model-Based Engineering Programme Lead; PhD Computational Mechanics, CEng MIMechE (competent professional)",
+    "Dr Luca Ferrante, Principal Structures Engineer (fatigue and damage tolerance); PhD Fatigue of Aerospace Structures, CEng MRAeS (competent professional)",
+    "Dr Nikhil Desai, Head of Data Science and Machine Learning; PhD Machine Learning (probabilistic models) (competent professional)",
+    "Prof. Daniel Oosterhuis, Chief Technology Officer and technical reviewer; PhD Aerothermodynamics, CEng FRAeS (competent professional)"
+   ],
+   "baseline_facts": [
+    "By December 2022 blind full-scale validation gave bounds equivalent to a scatter factor of 2.1 at instrumented locations.",
+    "For aircraft without strain gauges the equivalent was 2.4, against a target of 2.2.",
+    "Early tests of a hierarchical fleet model suggested 2.2 was reachable.",
+    "Two new hot spots at a fairing attachment had been added after teardown.",
+    "Published fleet-level hierarchical models for fatigue were rare and not validated against full-scale tests.",
+    "Similarity between aircraft depends on usage, which must be inferred from flight-parameter data."
+   ],
+   "advance_facts": [
+    "Bounds equivalent to a scatter factor of 2.0 at instrumented locations.",
+    "At or below 2.2 for un-instrumented aircraft.",
+    "Model coverage of all 42 hot spots.",
+    "Completing this establishes validated individual-aircraft life prediction beyond published capability."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "How to group aircraft so that information is shared appropriately.",
+     "why_not_readily_deducible": "Wrong grouping would understate uncertainty; suitable similarity measures were unknown."
+    },
+    {
+     "uncertainty": "Whether the hierarchical model remains well calibrated on the full-scale test.",
+     "why_not_readily_deducible": "Calibration of the fleet model had to be checked against withheld data."
+    },
+    {
+     "uncertainty": "Whether the new fairing hot spots behave consistently with existing models.",
+     "why_not_readily_deducible": "No service data existed yet for them."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2023",
+     "activity": "Defined usage-based similarity measures from flight-parameter data.",
+     "result": "Aircraft clustered into 7 usage groups."
+    },
+    {
+     "date": "March 2023",
+     "activity": "Fitted the hierarchical model across groups.",
+     "result": "Un-instrumented equivalent scatter factor 2.25."
+    },
+    {
+     "date": "April 2023",
+     "activity": "From April, R&D compute for model calibration run on cloud HPC (data and cloud costs now qualifying).",
+     "result": "Calibration time cut from 3 days to 9 h."
+    },
+    {
+     "date": "May 2023",
+     "activity": "Added within-group usage severity as a covariate.",
+     "result": "Un-instrumented 2.15."
+    },
+    {
+     "date": "June 2023",
+     "activity": "Final validation against the full-scale test.",
+     "result": "Instrumented 2.0; all 42 hot spots within bounds."
+    },
+    {
+     "date": "August 2023",
+     "activity": "Technical-close gate review.",
+     "result": "Targets met; R&D boundary closed."
+    }
+   ],
+   "outcome_and_boundary": [
+    "All targets met: 2.0 for instrumented and 2.15 for un-instrumented aircraft.",
+    "R&D ended in August 2023 at the technical-close gate.",
+    "Fleet roll-out, hosting of the operational twin and routine use are excluded; data and cloud costs claimed only for R&D compute from April to August 2023.",
+    "No open uncertainties remain."
+   ],
+   "era_notes": "2023: use 'hierarchical Bayesian model', 'technical close', 'cloud HPC'. Avoid 'GenAI', 'LLM' and 'agentic'.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  }
+ },
+ "ARK-2018-002|2018": {
+  "overview": "This project seeks automatic proof that architecture models of flight-control and avionics systems, written in the SysML modelling language, satisfy their safety interlock requirements. Today such models are reviewed manually, which is slow and can miss subtle errors in how components interact. Model checkers can prove properties automatically, but they struggle with the very large number of system states in real architectures. In 2018 the team built a translator from SysML models into the input language of an open-source model checker and tested it on three small subsystem models. It found one previously unknown interlock error. But on a realistic subsystem the checker stalled at about 10 million states, far short of real system sizes. Scaling was the 2019 problem.",
+  "aif": null
+ },
+ "ARK-2018-002|2019": {
+  "overview": "In 2019 the architecture model verification project tackled scale. The 2018 translator from SysML models to a model checker worked on small models but stalled at about 10 million states. The team developed compositional assume-guarantee reasoning, in which each component is checked separately under stated assumptions about its neighbours, and the results are combined. This avoids exploring every combination of states at once. Synthetic test models of about one billion states were verified in around 40 minutes. The difficulty shifted to writing the assumptions: each component's assumptions had to be written by hand, taking engineers about two days per component, and published methods for generating them automatically scaled poorly. Automating assumptions and validating on a real architecture were planned for 2020.",
+  "aif": null
+ },
+ "ARK-2018-002|2020": {
+  "overview": "2020 was the final year of the automated verification of avionics architecture models project. In 2019 compositional reasoning verified models of about a billion states, but engineers had to write each component's assumptions by hand. In 2020 the team implemented automatic assumption learning and made it scale by restricting learning to interface signal types defined in the SysML models and abstracting repeated components such as pumps and valves. The method handled 42 components and verified a full fuel-management system architecture of about 10^11 states in 14 hours. It found two latent interlock errors in valve sequencing logic that manual review had missed. R&D ended in October 2020. Routine use of the tool on later programmes is excluded from the claim.",
+  "aif": {
+   "programme": "Digital twins and model-based engineering (ARK-P03): per-aircraft prediction of fatigue life, flight loads and material ageing with quantified uncertainty for the transport and trainer fleets the group supports",
+   "field_science_technology": "Computer science: formal methods - automated assumption generation for compositional model checking of avionics system architecture models",
+   "dates": "Continuing project; final phase January-October 2020. R&D ended October 2020.",
+   "people": [
+    "Dr Fiona Laidlaw, Digital Twin and Model-Based Engineering Programme Lead; PhD Computational Mechanics, CEng MIMechE (competent professional)",
+    "Dr Annika Solberg, Head of Avionics and Secure Data Links; PhD Computer Science (dependable distributed systems) (competent professional)",
+    "Dr Eleanor Whitcombe, Chief Technology Officer and technical reviewer; PhD Aeronautical Engineering, CEng FREng FRAeS (competent professional)"
+   ],
+   "baseline_facts": [
+    "In 2018 Arkwell translated SysML architecture models into a model checker, which stalled at about 10^7 states on realistic subsystems.",
+    "In 2019 compositional assume-guarantee reasoning verified synthetic models of about 10^9 states in about 40 minutes.",
+    "Assumptions for each component were written by hand, about 2 engineer-days per component; a realistic architecture has 30-60 components.",
+    "Published automatic assumption learning (based on automata learning) had been shown on small examples but scaled poorly beyond a few components.",
+    "No published work had applied compositional verification to a full SysML avionics architecture of this size.",
+    "Manual review of interlocks remained the industry norm for these architecture models."
+   ],
+   "advance_facts": [
+    "Automatic generation of component assumptions for a real architecture of at least 40 components.",
+    "Verification of a full fuel-management system architecture (about 10^11 states) within 24 hours.",
+    "Detection of interlock errors that manual review missed, if any exist.",
+    "Automated compositional verification at this scale would advance published formal-methods capability for system architectures."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether assumption learning can be made to scale to 40+ components.",
+     "why_not_readily_deducible": "Published learning algorithms grow rapidly with component interfaces; whether domain structure could limit this was unknown."
+    },
+    {
+     "uncertainty": "Whether automatically generated assumptions are strong enough to prove properties but weak enough to hold.",
+     "why_not_readily_deducible": "Too-weak assumptions fail proofs; too-strong ones are false; the balance had to be found experimentally."
+    },
+    {
+     "uncertainty": "Whether the method finds real errors in a mature architecture.",
+     "why_not_readily_deducible": "Errors may be absent or outside the modelled behaviour."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2020",
+     "activity": "Implemented automata-learning assumption generation.",
+     "result": "Worked for 6 components; timed out at 12."
+    },
+    {
+     "date": "March 2020",
+     "activity": "Restricted learning alphabets using interface signal types from SysML.",
+     "result": "Scaled to 25 components in 6 hours."
+    },
+    {
+     "date": "May 2020",
+     "activity": "Added interface abstraction for repeated components (pumps, valves).",
+     "result": "42 components in 9 hours."
+    },
+    {
+     "date": "July 2020",
+     "activity": "Applied to the fuel-management system architecture (about 10^11 states).",
+     "result": "Full verification in 14 hours."
+    },
+    {
+     "date": "September 2020",
+     "activity": "Reviewed counterexamples with system engineers.",
+     "result": "Two latent interlock errors confirmed in valve sequencing logic."
+    },
+    {
+     "date": "October 2020",
+     "activity": "Technical-close gate review.",
+     "result": "Targets met; R&D boundary closed."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Automated assumption generation scaled to 42 components and verified a 10^11-state architecture in 14 hours.",
+    "Two latent interlock errors missed by manual review were found and confirmed.",
+    "R&D ended in October 2020; routine use of the tool on later programmes is excluded.",
+    "Method documented for the model-based engineering standard."
+   ],
+   "era_notes": "2020: use 'model checking', 'assume-guarantee', 'automata learning', 'SysML'. Avoid 'GenAI', 'LLM' and 'transformer'.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  }
+ },
+ "ARK-2018-003|2018": {
+  "overview": "This new project, the start of Arkwell's power and thermal management programme, seeks a 1 MW-class starter-generator embedded inside an engine spool for hybrid-electric and more-electric aircraft. Today's aircraft generators deliver about 3 kW per kilogram and are mounted on an external gearbox. Future aircraft that use far more electrical power need roughly three times that power density in a machine that fits inside the engine. In 2018 the team led by Dr Gareth Llewellyn compared machine topologies: permanent-magnet, switched-reluctance and induction machines. A surface permanent-magnet machine with a high-strength retaining sleeve showed predicted power densities of 9.5 to 11 kW/kg. But rotor losses, magnet temperature and sleeve containment at 20,000 rpm were unresolved and became the 2019 work.",
+  "aif": {
+   "programme": "Power and thermal management for more-electric aircraft (ARK-P09): MW-class embedded generation, high-voltage DC distribution and two-phase cooling for hybrid-electric and more-electric aircraft",
+   "field_science_technology": "Electrical and electronic engineering: electrical machines - high-power-density embedded permanent-magnet starter-generators for aircraft engines",
+   "dates": "New project started January 2018; 2018 phase January-December 2018 (topology studies and electromagnetic design).",
+   "people": [
+    "Dr Gareth Llewellyn, Power and Thermal Management Programme Lead; PhD Electrical Machines and Power Electronics, CEng MIET (competent professional)",
+    "Dr Eleanor Whitcombe, Chief Technology Officer and technical reviewer; PhD Aeronautical Engineering, CEng FREng FRAeS (competent professional)"
+   ],
+   "baseline_facts": [
+    "Aircraft generators in service in 2018 delivered up to about 250 kVA per channel at about 3 kW/kg, driven through an accessory gearbox.",
+    "More-electric and hybrid-electric aircraft studies called for MW-class generation, which at 3 kW/kg would add an unacceptable mass.",
+    "Published research machines had shown 8-10 kW/kg at tens to hundreds of kW, but not at 1 MW embedded in an engine spool with its temperature and space limits.",
+    "Embedding in the spool removes the gearbox but exposes the machine to high ambient temperatures (up to about 150 °C) and constrains diameter.",
+    "Permanent-magnet machines offer high power density but face eddy-current heating in magnets and the risk of demagnetisation at high temperature.",
+    "Arkwell's own generator products were wound-field machines of about 2.5-3 kW/kg."
+   ],
+   "advance_facts": [
+    "A 1 MW-class embedded starter-generator design with active power density above 10 kW/kg.",
+    "Operation at 20,000 rpm in a 150 °C environment.",
+    "Selection of a machine topology with a credible path through rotor loss, containment and fault-tolerance problems.",
+    "Above 10 kW/kg at MW scale in an embedded installation would exceed published machine capability."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Which topology can exceed 10 kW/kg within the spool's diameter and temperature limits.",
+     "why_not_readily_deducible": "Topology trade-offs at this combination of power, speed and temperature were not established in the literature."
+    },
+    {
+     "uncertainty": "Whether rotor losses in permanent magnets at 20,000 rpm can be kept low enough to avoid demagnetisation.",
+     "why_not_readily_deducible": "Eddy-current losses from inverter harmonics are hard to predict and are very sensitive to design details."
+    },
+    {
+     "uncertainty": "Whether a magnet retaining sleeve can survive the rotor speed without excessive heating.",
+     "why_not_readily_deducible": "Carbon-fibre sleeves insulate magnets thermally, while metallic sleeves add eddy losses; the balance was unknown."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "February 2018",
+     "activity": "Defined requirements with engine and airframe integration studies.",
+     "result": "1 MW at 20,000 rpm; diameter limit 380 mm; 150 °C ambient."
+    },
+    {
+     "date": "April 2018",
+     "activity": "Electromagnetic designs of three topologies.",
+     "result": "Permanent-magnet 9.5-11 kW/kg; switched-reluctance 7.8; induction 6.5."
+    },
+    {
+     "date": "June 2018",
+     "activity": "Rotor loss modelling for permanent-magnet designs.",
+     "result": "Predicted magnet losses 2-6 kW depending on segmentation; high uncertainty."
+    },
+    {
+     "date": "August 2018",
+     "activity": "Thermal modelling of rotor and stator cooling.",
+     "result": "Magnet temperature 150-190 °C predicted; limit 140 °C."
+    },
+    {
+     "date": "October 2018",
+     "activity": "Sleeve concept study (carbon and nickel alloy).",
+     "result": "Carbon lower loss but traps heat; nickel alloy adds 1.8 kW losses."
+    },
+    {
+     "date": "December 2018",
+     "activity": "Topology decision review.",
+     "result": "Surface permanent-magnet selected; rotor containment and cooling identified as key 2019 work."
+    }
+   ],
+   "outcome_and_boundary": [
+    "A surface permanent-magnet topology was selected with predicted 9.5-11 kW/kg.",
+    "Rotor losses, magnet temperature and sleeve containment at 20,000 rpm remain unresolved for 2019.",
+    "R&D boundary: design and analysis only.",
+    "Design studies documented."
+   ],
+   "era_notes": "2018: use 'permanent-magnet machine', 'power density', 'more-electric aircraft', 'embedded generator'. Avoid 'net zero' slogans, 'hydrogen' and 'AI'.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  }
+ },
+ "ARK-2018-003|2019": {
+  "overview": "In 2019 the MW-class generator project focused on the rotor, the hardest part of a permanent-magnet machine spinning at 20,000 rpm. The 2018 design studies selected a surface permanent-magnet machine with predicted power density of 9.5 to 11 kW/kg, but magnet temperatures were forecast above the 140 °C limit. The team compared carbon-fibre and nickel-alloy retaining sleeves and oil-spray cooling on spin rigs at Brackenford. A carbon sleeve met the burst margin of 1.4 times operating speed but ran hot, with magnets reaching 165 °C because carbon traps heat. Finer magnet segmentation and a cooling path under the magnets were designed to bring temperatures down. A sub-scale machine to test these choices was planned for 2020.",
+  "aif": {
+   "programme": "Power and thermal management for more-electric aircraft (ARK-P09): MW-class embedded generation, high-voltage DC distribution and two-phase cooling for hybrid-electric and more-electric aircraft",
+   "field_science_technology": "Electrical and mechanical engineering: electrical machines - rotor containment and thermal management of high-speed permanent-magnet generators",
+   "dates": "Continuing project; 2019 phase January-December 2019 (rotor containment and cooling).",
+   "people": [
+    "Dr Gareth Llewellyn, Power and Thermal Management Programme Lead; PhD Electrical Machines and Power Electronics, CEng MIET (competent professional)",
+    "Dr Luca Ferrante, Principal Structures Engineer (fatigue and damage tolerance); PhD Fatigue of Aerospace Structures, CEng MRAeS (competent professional)",
+    "Dr Eleanor Whitcombe, Chief Technology Officer and technical reviewer; PhD Aeronautical Engineering, CEng FREng FRAeS (competent professional)"
+   ],
+   "baseline_facts": [
+    "At the end of 2018 a surface permanent-magnet topology was selected with predicted active power density of 9.5-11 kW/kg at 1 MW and 20,000 rpm.",
+    "Predicted magnet temperatures were 150-190 °C against a 140 °C limit; magnet eddy losses were uncertain (2-6 kW).",
+    "Carbon-fibre sleeves had lower loss but trapped heat; nickel-alloy sleeves added about 1.8 kW of losses.",
+    "Published high-speed permanent-magnet machines at similar tip speeds were mostly in industrial compressors and flywheels with active cooling and no 150 °C ambient.",
+    "Spin-rig data on combined sleeve containment and rotor cooling under aircraft-like conditions were not available publicly."
+   ],
+   "advance_facts": [
+    "Burst margin at least 1.4 times operating speed for the retained rotor.",
+    "Magnet temperature at or below 140 °C at full power and 150 °C ambient.",
+    "Rotor losses below 3 kW.",
+    "Meeting these together at this speed and ambient would advance published high-speed machine capability."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether a sleeve can meet burst margin without trapping too much heat.",
+     "why_not_readily_deducible": "Mechanical and thermal requirements conflict and depend on detailed fibre lay-up and interference fit."
+    },
+    {
+     "uncertainty": "Whether oil-spray cooling can reach the magnets through or around the sleeve.",
+     "why_not_readily_deducible": "Oil behaviour on a fast-spinning rotor (windage, film thickness) was not predictable reliably."
+    },
+    {
+     "uncertainty": "How much magnet segmentation is needed to cut eddy losses.",
+     "why_not_readily_deducible": "Loss reduction with segmentation varies with harmonic content."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "February 2019",
+     "activity": "Built spin-rig rotors with carbon and nickel-alloy sleeves.",
+     "result": "Both reached 28,000 rpm (1.4x) without burst."
+    },
+    {
+     "date": "April 2019",
+     "activity": "Heated spin tests with simulated losses.",
+     "result": "Carbon sleeve: magnets 165 °C; nickel alloy: 152 °C but +1.8 kW losses."
+    },
+    {
+     "date": "June 2019",
+     "activity": "Tested oil-spray cooling on the sleeve surface.",
+     "result": "Magnets reduced by 8 °C; windage loss increased 0.9 kW."
+    },
+    {
+     "date": "August 2019",
+     "activity": "Designed an internal cooling path beneath the magnets.",
+     "result": "Predicted magnet temperature 135 °C."
+    },
+    {
+     "date": "October 2019",
+     "activity": "Loss tests with 4 and 12 magnet segments per pole.",
+     "result": "Magnet losses 3.9 kW and 2.1 kW."
+    },
+    {
+     "date": "December 2019",
+     "activity": "Selected carbon sleeve, 12 segments and internal cooling for the sub-scale build.",
+     "result": "Design frozen for 2020."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Burst margin met; magnet losses reduced to 2.1 kW with 12 segments.",
+    "Magnet temperature with internal cooling (predicted 135 °C) still needs proof in a running machine, the 2020 sub-scale build.",
+    "R&D boundary: test rotors only.",
+    "Spin-rig data documented."
+   ],
+   "era_notes": "2019: use 'spin rig', 'burst margin', 'magnet segmentation', 'windage'. Avoid 'net zero', 'hydrogen' and 'COVID'.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  }
+ },
+ "ARK-2018-003|2020": {
+  "overview": "In 2020 the MW-class generator project built and tested a 250 kW sub-scale machine using the 2019 design choices: a carbon-fibre sleeve, finely segmented magnets and an internal cooling path. The first build exceeded rotor temperature limits, with magnets reaching 152 °C, because cooling oil did not distribute evenly along the rotor. The team revised the cooling path with additional feed holes and segmented the magnets further at the rotor ends. The rebuilt machine ran at 20,000 rpm and full sub-scale power with magnets at 132 °C, and active power density scaled to 10.8 kW/kg. COVID-19 restrictions delayed testing by about two months. A full-scale demonstrator, with fault-tolerant power electronics, was the plan for 2021.",
+  "aif": {
+   "programme": "Power and thermal management for more-electric aircraft (ARK-P09): MW-class embedded generation, high-voltage DC distribution and two-phase cooling for hybrid-electric and more-electric aircraft",
+   "field_science_technology": "Electrical and electronic engineering: electrical machines - sub-scale validation of rotor loss and demagnetisation behaviour in high-speed permanent-magnet generators",
+   "dates": "Continuing project; 2020 phase January-December 2020 (250 kW sub-scale machine).",
+   "people": [
+    "Dr Gareth Llewellyn, Power and Thermal Management Programme Lead; PhD Electrical Machines and Power Electronics, CEng MIET (competent professional)",
+    "Dr Luca Ferrante, Principal Structures Engineer (fatigue and damage tolerance); PhD Fatigue of Aerospace Structures, CEng MRAeS (competent professional)",
+    "Dr Eleanor Whitcombe, Chief Technology Officer and technical reviewer; PhD Aeronautical Engineering, CEng FREng FRAeS (competent professional)"
+   ],
+   "baseline_facts": [
+    "At the end of 2019 spin tests confirmed burst margin of 1.4x for a carbon-fibre sleeve at 20,000 rpm.",
+    "Magnet eddy losses were 2.1 kW with 12 segments per pole; internal cooling beneath the magnets was predicted to hold magnets at 135 °C.",
+    "No running machine had yet confirmed these predictions under electrical loading with inverter harmonics.",
+    "Published high-speed permanent-magnet generators above 200 kW rarely reported measured magnet temperatures under load.",
+    "Demagnetisation risk rises sharply above about 140 °C for the magnet grade selected."
+   ],
+   "advance_facts": [
+    "Sub-scale machine at 250 kW and 20,000 rpm with magnet temperature at or below 140 °C.",
+    "Measured active power density scaling to above 10 kW/kg at 1 MW.",
+    "No measurable demagnetisation after thermal cycling.",
+    "Confirming these on running hardware would advance published high-speed generator data."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether rotor losses under real inverter loading match predictions.",
+     "why_not_readily_deducible": "Harmonic content from the converter adds losses that models capture poorly."
+    },
+    {
+     "uncertainty": "Whether internal cooling distributes evenly along the rotor.",
+     "why_not_readily_deducible": "Oil flow in rotating passages is hard to predict."
+    },
+    {
+     "uncertainty": "Whether magnets survive thermal cycling without demagnetisation.",
+     "why_not_readily_deducible": "Cumulative demagnetisation at temperature peaks is uncertain."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2020",
+     "activity": "Built the 250 kW sub-scale machine.",
+     "result": "Assembly complete."
+    },
+    {
+     "date": "March 2020",
+     "activity": "First load tests to 200 kW.",
+     "result": "Magnets 152 °C at rotor ends; limit exceeded."
+    },
+    {
+     "date": "April-May 2020",
+     "activity": "COVID-19 restrictions paused testing.",
+     "result": "Thermal analysis of oil distribution continued remotely."
+    },
+    {
+     "date": "June 2020",
+     "activity": "Revised cooling path with extra feed holes and end-region magnet segmentation.",
+     "result": "Predicted end temperature 134 °C."
+    },
+    {
+     "date": "September 2020",
+     "activity": "Rebuilt machine to full sub-scale power.",
+     "result": "250 kW at 20,000 rpm; magnets 132 °C."
+    },
+    {
+     "date": "November 2020",
+     "activity": "200 thermal cycles and back-EMF measurement.",
+     "result": "No measurable demagnetisation (back-EMF change below 0.3%)."
+    },
+    {
+     "date": "December 2020",
+     "activity": "Scaled results to 1 MW design.",
+     "result": "Active power density 10.8 kW/kg."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Sub-scale machine met thermal and demagnetisation targets; scaled power density 10.8 kW/kg.",
+    "Open for 2021: full-scale 1 MW-class demonstrator and fault-tolerant power electronics.",
+    "R&D boundary: test hardware only.",
+    "Design and test data documented."
+   ],
+   "era_notes": "2020: use 'sub-scale machine', 'back-EMF', 'demagnetisation', 'inverter harmonics'. COVID-19 delays may be mentioned. Avoid 'hydrogen' and 'AI'.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  }
+ },
+ "ARK-2018-003|2021": {
+  "overview": "In 2021 the MW-class generator project built and tested a full-scale 1 MW-class demonstrator. This 12-month phase, January to December 2021, was co-funded by a UK government aerospace technology grant, with two universities as partners working on power electronics and insulation. Building on the 2020 sub-scale machine (10.8 kW/kg scaled), the full machine delivered 1.05 MW at 19,500 rpm with an active power density of 10.4 kW/kg. The main new problem was fault tolerance: a permanent-magnet machine keeps generating when faulted, so the team designed a dual three-phase machine with silicon-carbide converters. With one phase open, it continued at 62% power, and short-circuit current was held to rated level. Integration with high-voltage DC distribution followed in 2022.",
+  "aif": {
+   "programme": "Power and thermal management for more-electric aircraft (ARK-P09): MW-class embedded generation, high-voltage DC distribution and two-phase cooling for hybrid-electric and more-electric aircraft",
+   "field_science_technology": "Electrical and electronic engineering: electrical machines and power electronics - fault-tolerant MW-class permanent-magnet starter-generator with silicon-carbide converters",
+   "dates": "Continuing project; 2021 phase January-December 2021 (full-scale 1 MW-class demonstrator, co-funded grant phase).",
+   "people": [
+    "Dr Gareth Llewellyn, Power and Thermal Management Programme Lead; PhD Electrical Machines and Power Electronics, CEng MIET (competent professional)",
+    "Dr Luca Ferrante, Principal Structures Engineer (fatigue and damage tolerance); PhD Fatigue of Aerospace Structures, CEng MRAeS (competent professional)",
+    "Prof. Daniel Oosterhuis, Chief Technology Officer and technical reviewer; PhD Aerothermodynamics, CEng FRAeS (competent professional)",
+    "Dr Eleanor Whitcombe, Chief Technology Officer and technical reviewer; PhD Aeronautical Engineering, CEng FREng FRAeS (competent professional)"
+   ],
+   "baseline_facts": [
+    "By December 2020 a 250 kW sub-scale machine ran at 20,000 rpm with magnets at 132 °C and no measurable demagnetisation; scaled active power density was 10.8 kW/kg.",
+    "No full-scale machine had been built; scale-up could change rotor dynamics, losses and cooling.",
+    "Permanent-magnet machines cannot be de-excited, so a winding or converter fault continues to drive current; published fault-tolerant designs were mostly below 250 kW.",
+    "Silicon-carbide (SiC) power modules offered higher switching frequency and temperature tolerance, but MW-class aircraft converters with SiC had not been demonstrated publicly.",
+    "Short-circuit current in a conventional design could reach 3-4 times rated current, overheating the machine.",
+    "Aircraft certification requires continued safe operation after single faults."
+   ],
+   "advance_facts": [
+    "A 1 MW-class full-scale demonstrator with active power density above 10 kW/kg.",
+    "Continued operation at above 50% power after a single phase open-circuit fault.",
+    "Short-circuit current limited to about rated current by machine design.",
+    "Fault-tolerant MW-class permanent-magnet generation with SiC converters would advance published capability."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether the sub-scale thermal and loss results scale to 1 MW.",
+     "why_not_readily_deducible": "Rotor length and diameter changes alter cooling and loss distribution."
+    },
+    {
+     "uncertainty": "Whether a dual three-phase design can limit short-circuit current without losing power density.",
+     "why_not_readily_deducible": "Raising winding inductance to limit fault current reduces performance; the trade-off at this scale was unknown."
+    },
+    {
+     "uncertainty": "Whether SiC converters can switch fast enough without causing insulation stress in the machine.",
+     "why_not_readily_deducible": "Fast voltage edges stress winding insulation; the effect at these voltages and frequencies was uncertain."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2021",
+     "activity": "Grant phase started; full-scale machine and converters in build.",
+     "result": "University partners began insulation and converter control studies."
+    },
+    {
+     "date": "March 2021",
+     "activity": "Machine assembly and spin balancing.",
+     "result": "Vibration within limits to 21,000 rpm."
+    },
+    {
+     "date": "May 2021",
+     "activity": "Load tests with SiC converters.",
+     "result": "1.05 MW at 19,500 rpm; magnets 138 °C."
+    },
+    {
+     "date": "July 2021",
+     "activity": "Open-circuit phase fault tests.",
+     "result": "Continued operation at 62% power."
+    },
+    {
+     "date": "September 2021",
+     "activity": "Short-circuit fault tests.",
+     "result": "Fault current limited to 1.0 per-unit."
+    },
+    {
+     "date": "November 2021",
+     "activity": "Insulation stress measurement under SiC switching.",
+     "result": "Peak voltage overshoot 1.6x; filter added, reduced to 1.2x."
+    },
+    {
+     "date": "December 2021",
+     "activity": "Grant phase closed; results reported to grant body.",
+     "result": "Active power density 10.4 kW/kg confirmed."
+    }
+   ],
+   "outcome_and_boundary": [
+    "The full-scale demonstrator met power density (10.4 kW/kg) and fault-tolerance targets.",
+    "Open for 2022: integration with high-voltage DC distribution and fault behaviour at altitude.",
+    "R&D boundary: demonstrator hardware only; no production work.",
+    "The claim covers Arkwell's own qualifying costs of this phase; the university partners' own costs are excluded."
+   ],
+   "era_notes": "2021: use 'silicon carbide', 'fault tolerance', 'dual three-phase', 'more-electric aircraft'. 'Net zero' context is acceptable briefly. Avoid 'GenAI' and 'transformer'.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": "Hard negative: grant_funded_rdec (legitimate). State openly and plainly in the text that the January-December 2021 phase was co-funded by a UK government aerospace technology grant, with two university partners. The claim includes Arkwell's own qualifying expenditure on the project; this is correct because Arkwell is a large company claiming RDEC, and RDEC does not exclude subsidised or grant-funded expenditure. The university partners' own costs, which Arkwell did not bear, are not claimed. Write this matter-of-factly, without defensiveness or legal argument, and do not hide or play down the grant."
+  }
+ },
+ "ARK-2018-003|2022": {
+  "overview": "In 2022 the MW-class generator project integrated the 1 MW-class machine with a high-voltage DC distribution system. The 2021 grant-funded demonstrator had met power density (10.4 kW/kg) and fault-tolerance targets. Higher distribution voltages save cable mass, but faults in DC systems are hard to interrupt because there is no natural current zero, and at altitude low air pressure makes electrical arcs and partial discharge more likely. The team tested solid-state circuit breakers, which interrupted fault current within 8 microseconds. In altitude-chamber tests at pressures equivalent to 45,000 ft, partial discharge began below the operating voltage, so insulation in connectors and busbars was redesigned. Final demonstrator testing and handover were planned for the first half of 2023.",
+  "aif": {
+   "programme": "Power and thermal management for more-electric aircraft (ARK-P09): MW-class embedded generation, high-voltage DC distribution and two-phase cooling for hybrid-electric and more-electric aircraft",
+   "field_science_technology": "Electrical and electronic engineering: power systems - fault interruption and partial discharge in high-voltage DC distribution for more-electric aircraft at altitude",
+   "dates": "Continuing project; 2022 phase January-December 2022 (HVDC integration).",
+   "people": [
+    "Dr Gareth Llewellyn, Power and Thermal Management Programme Lead; PhD Electrical Machines and Power Electronics, CEng MIET (competent professional)",
+    "Prof. Daniel Oosterhuis, Chief Technology Officer and technical reviewer; PhD Aerothermodynamics, CEng FRAeS (competent professional)"
+   ],
+   "baseline_facts": [
+    "By December 2021 the 1 MW-class demonstrator delivered 1.05 MW at 10.4 kW/kg, ran at 62% power with a phase open, and limited short-circuit current to 1.0 per-unit.",
+    "The machine had been tested with its own converters but not connected to a DC distribution network.",
+    "Aircraft DC systems in service used 270 V; MW-class systems need higher voltage (Arkwell selected 1 kV) to save cable mass.",
+    "DC fault currents have no natural zero crossing; mechanical breakers are slow and arc; published solid-state breakers for aircraft were limited to lower power.",
+    "At low pressure (Paschen effect) partial discharge and arcing start at lower voltages; published aircraft insulation guidance did not cover 1 kV DC with fast-switching converters.",
+    "Fault behaviour of a permanent-magnet generator feeding a DC network had not been characterised."
+   ],
+   "advance_facts": [
+    "Fault interruption within 10 microseconds without damaging converters.",
+    "No partial discharge at operating voltage at pressures equivalent to 45,000 ft.",
+    "Stable operation of generator and DC network through faults and load steps.",
+    "Showing this at MW scale would advance published more-electric aircraft power-system capability."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether solid-state breakers can interrupt MW-level DC faults fast enough.",
+     "why_not_readily_deducible": "Fault current rise rates with this machine and converter were unknown."
+    },
+    {
+     "uncertainty": "Whether insulation will be free of partial discharge at altitude pressures.",
+     "why_not_readily_deducible": "Partial-discharge inception depends on geometry and pressure and must be measured."
+    },
+    {
+     "uncertainty": "Whether the generator-converter-network system remains stable after fault clearance.",
+     "why_not_readily_deducible": "Interactions between converter controls and the network could cause oscillations."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "February 2022",
+     "activity": "Built a 1 kV DC test network with solid-state breakers.",
+     "result": "Network commissioned."
+    },
+    {
+     "date": "April 2022",
+     "activity": "Fault tests at full power.",
+     "result": "Interruption within 8 microseconds; no converter damage."
+    },
+    {
+     "date": "June 2022",
+     "activity": "Altitude chamber tests of connectors and busbars.",
+     "result": "Partial discharge began at 780 V at 45,000 ft equivalent."
+    },
+    {
+     "date": "August 2022",
+     "activity": "Redesigned insulation (larger creepage, field grading).",
+     "result": "Inception raised to 1.4 kV."
+    },
+    {
+     "date": "October 2022",
+     "activity": "Post-fault stability tests.",
+     "result": "Oscillation at 120 Hz after clearance; damping control added."
+    },
+    {
+     "date": "December 2022",
+     "activity": "Repeated fault and load-step tests.",
+     "result": "Stable recovery within 50 ms."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Fast DC fault interruption (8 microseconds) and partial-discharge-free insulation at altitude were achieved.",
+    "Remaining for 2023: final demonstrator test campaign and documentation.",
+    "R&D boundary: demonstrator only.",
+    "Insulation design data documented."
+   ],
+   "era_notes": "2022: use 'high-voltage DC', 'solid-state circuit breaker', 'partial discharge', 'Paschen'. Avoid 'GenAI', 'LLM' and 'agentic'.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  }
+ },
+ "ARK-2018-003|2023": {
+  "overview": "2023 was the final year of the MW-class embedded generator project. In 2022 the 1 MW-class machine was integrated with a 1 kV DC distribution network, with fault interruption in 8 microseconds and insulation free of partial discharge at altitude pressures. The final test campaign in the first half of 2023 ran combined endurance, fault and altitude tests on the complete demonstrator. The system ran 150 hours at varying loads with stable behaviour, and repeated fault clearances caused no damage. R&D ended in June 2023 when the demonstrator test campaign was complete. The knowledge was handed to a national more-electric aircraft technology programme, and Arkwell's further work on that programme is outside this project.",
+  "aif": null
+ },
+ "ARK-2018-005|2018": {
+  "overview": "This new project seeks pumped two-phase cooling for power electronics and avionics on more-electric aircraft. Silicon-carbide converters and dense avionics produce heat fluxes far above what single-phase liquid cooling can handle, about 150 W/cm2. Boiling a coolant in small channels absorbs much more heat, but flow boiling can dry out, leaving a hot spot, and can become unstable. In 2018 the team at Brackenford built a flow-boiling test loop and measured heat transfer in candidate channel geometries with a low-pressure refrigerant. The best geometry reached 320 W/cm2 before dry-out, a large improvement on single-phase cooling but short of the 500 W/cm2 target. Behaviour under aircraft manoeuvre accelerations had not been tested and was planned for 2019.",
+  "aif": null
+ },
+ "ARK-2018-005|2019": {
+  "overview": "In 2019 the two-phase thermal management project tested flow boiling under the accelerations an aircraft experiences in manoeuvres. The 2018 tests had reached 320 W/cm2 before dry-out in level conditions. On a centrifuge rig, flow became unstable at 3 g, with pressure oscillations that triggered dry-out at only 210 W/cm2. The team mapped stability against acceleration, flow rate and heat flux, then added inlet flow restrictors to each channel, a known technique in ground systems but untested under acceleration. With restrictors the loop stayed stable to 5 g and reached 380 W/cm2 before dry-out. The next step, for 2020, was a microchannel evaporator designed for the generator's silicon-carbide power converters, where flow distribution between many parallel channels would be the key question.",
+  "aif": null
+ },
+ "ARK-2018-005|2020": {
+  "overview": "In 2020 the two-phase thermal management project designed a microchannel evaporator to cool the silicon-carbide power converters of the MW-class generator. With inlet restrictors, the 2019 loop was stable to 5 g with dry-out at 380 W/cm2. The new evaporator had 120 parallel channels. The first version reached 410 W/cm2, but under uneven chip heating, coolant flowed preferentially through cooler channels, leaving others starved. Testing paused during COVID-19 restrictions, during which the manifold was redesigned with restrictors sized to each channel's heating. The final evaporator achieved 510 W/cm2 critical heat flux, above the 500 W/cm2 target, with module temperatures within 8 °C, including tests at 5 g on the centrifuge. Fast transient heat loads were the 2021 focus.",
+  "aif": {
+   "programme": "Power and thermal management for more-electric aircraft (ARK-P09): MW-class embedded generation, high-voltage DC distribution and two-phase cooling for hybrid-electric and more-electric aircraft",
+   "field_science_technology": "Mechanical engineering: heat transfer - flow distribution and critical heat flux in microchannel flow-boiling evaporators for aircraft power electronics",
+   "dates": "Continuing project; 2020 phase January-December 2020 (microchannel evaporator).",
+   "people": [
+    "Dr Gareth Llewellyn, Power and Thermal Management Programme Lead; PhD Electrical Machines and Power Electronics, CEng MIET (competent professional)",
+    "Dr Eleanor Whitcombe, Chief Technology Officer and technical reviewer; PhD Aeronautical Engineering, CEng FREng FRAeS (competent professional)"
+   ],
+   "baseline_facts": [
+    "In 2018 Arkwell's flow-boiling loop reached 320 W/cm2 before dry-out in level conditions.",
+    "In 2019 centrifuge tests showed instability at 3 g; inlet restrictors restored stability to 5 g and raised dry-out to 380 W/cm2.",
+    "The target for SiC converter modules is 500 W/cm2 local heat flux with module temperature variation below 10 °C.",
+    "Published microchannel evaporators showed high heat flux in laboratory set-ups but suffered flow maldistribution between parallel channels, causing early local dry-out.",
+    "Maldistribution worsens when heating is uneven, as it is under power modules with several chips.",
+    "No published design addressed maldistribution under both uneven heating and aircraft accelerations."
+   ],
+   "advance_facts": [
+    "Critical heat flux (dry-out limit) above 500 W/cm2 in a multi-channel evaporator.",
+    "Module temperature variation below 10 °C under uneven chip heating.",
+    "Stability maintained to 5 g.",
+    "This would extend published microchannel flow-boiling performance to aircraft conditions."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether flow can be distributed evenly across 120 parallel channels under uneven heating.",
+     "why_not_readily_deducible": "Two-phase flow in parallel channels tends to concentrate in the least-heated channels; whether manifold design can prevent this was unknown."
+    },
+    {
+     "uncertainty": "Whether restrictors that stabilise flow also reduce critical heat flux.",
+     "why_not_readily_deducible": "Restrictors increase pressure drop and change flow regime."
+    },
+    {
+     "uncertainty": "Whether manufacturing variation between channels is tolerable.",
+     "why_not_readily_deducible": "Small channel-size differences change flow split."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2020",
+     "activity": "Designed a 120-channel evaporator with tapered inlet manifold.",
+     "result": "CFD predicted flow variation below 8%."
+    },
+    {
+     "date": "March 2020",
+     "activity": "Built and tested first evaporator.",
+     "result": "Critical heat flux 410 W/cm2; flow variation 22% under uneven heating."
+    },
+    {
+     "date": "April-May 2020",
+     "activity": "COVID-19 restrictions paused rig work.",
+     "result": "Manifold redesign continued by analysis."
+    },
+    {
+     "date": "July 2020",
+     "activity": "Tested a manifold with individual channel restrictors sized to heating pattern.",
+     "result": "Flow variation 9%; critical heat flux 480 W/cm2."
+    },
+    {
+     "date": "September 2020",
+     "activity": "Measured channel-size variation in manufactured parts.",
+     "result": "±4% hydraulic diameter; acceptable effect."
+    },
+    {
+     "date": "November 2020",
+     "activity": "Combined tests with uneven heating and 5 g on centrifuge.",
+     "result": "Critical heat flux 510 W/cm2; module temperature variation 8 °C."
+    }
+   ],
+   "outcome_and_boundary": [
+    "The evaporator met critical heat flux (510 W/cm2) and temperature uniformity (8 °C) targets.",
+    "Open for 2021: loop behaviour under fast transient heat loads on the power-system demonstrator.",
+    "R&D boundary: test evaporators only.",
+    "Manifold design method documented."
+   ],
+   "era_notes": "2020: use 'flow boiling', 'critical heat flux', 'maldistribution', 'microchannel'. COVID-19 delays may be mentioned. Avoid 'AI' and 'GenAI'.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  }
+ },
+ "ARK-2018-005|2021": {
+  "overview": "In 2021 the two-phase thermal management project integrated its evaporator loop with the power converters of the 1 MW-class generator demonstrator. The 2020 evaporator achieved 510 W/cm2 critical heat flux with temperatures within 8 °C in steady conditions. On the demonstrator, fast load steps caused converter heat to jump in milliseconds, and evaporator temperature overshot by 14 °C as the loop's pressure lagged. The team tested larger accumulators and feed-forward control using converter power signals, and then a predictive accumulator control that adjusts loop pressure ahead of expected heat changes. Overshoot fell to 6 °C, against a target of 3 °C. This project was self-funded and coded separately from the grant-funded generator phase. Final control refinement was planned for 2022.",
+  "aif": {
+   "programme": "Power and thermal management for more-electric aircraft (ARK-P09): MW-class embedded generation, high-voltage DC distribution and two-phase cooling for hybrid-electric and more-electric aircraft",
+   "field_science_technology": "Mechanical engineering: heat transfer and control - transient response of pumped two-phase cooling loops for aircraft power electronics",
+   "dates": "Continuing project; 2021 phase January-December 2021 (integration and transient control).",
+   "people": [
+    "Dr Gareth Llewellyn, Power and Thermal Management Programme Lead; PhD Electrical Machines and Power Electronics, CEng MIET (competent professional)",
+    "Prof. Daniel Oosterhuis, Chief Technology Officer and technical reviewer; PhD Aerothermodynamics, CEng FRAeS (competent professional)",
+    "Dr Eleanor Whitcombe, Chief Technology Officer and technical reviewer; PhD Aeronautical Engineering, CEng FREng FRAeS (competent professional)"
+   ],
+   "baseline_facts": [
+    "By December 2020 Arkwell's 120-channel evaporator achieved 510 W/cm2 critical heat flux and 8 °C module temperature variation in steady state, stable to 5 g.",
+    "Steady-state performance did not address fast changes in heat load as converter power steps.",
+    "In converter load steps, heat output rises in milliseconds, while two-phase loop pressure and saturation temperature respond over seconds.",
+    "Published pumped two-phase loop research (mostly spacecraft and data centres) used accumulators sized for slow changes; control for fast transients was little studied.",
+    "Converter reliability requires junction temperature excursions within a few degrees to limit thermal cycling fatigue."
+   ],
+   "advance_facts": [
+    "Evaporator temperature overshoot at or below 3 °C during 0-100% converter load steps.",
+    "No dry-out during transients.",
+    "A control method usable with aircraft power-system signals.",
+    "Fast transient control of two-phase loops at this heat flux would advance published capability."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether accumulator size alone can limit temperature overshoot.",
+     "why_not_readily_deducible": "Larger accumulators add mass and may still respond too slowly."
+    },
+    {
+     "uncertainty": "Whether feed-forward control from converter power signals can anticipate heat changes.",
+     "why_not_readily_deducible": "Delays and nonlinear boiling response make the right control law unknown."
+    },
+    {
+     "uncertainty": "Whether fast pressure changes destabilise flow boiling.",
+     "why_not_readily_deducible": "Pressure transients could trigger the instabilities controlled earlier."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2021",
+     "activity": "Integrated loop with demonstrator converters.",
+     "result": "Steady performance confirmed."
+    },
+    {
+     "date": "March 2021",
+     "activity": "Load-step tests.",
+     "result": "Temperature overshoot 14 °C; no dry-out."
+    },
+    {
+     "date": "May 2021",
+     "activity": "Doubled accumulator volume.",
+     "result": "Overshoot 11 °C; mass increase 2.4 kg."
+    },
+    {
+     "date": "July 2021",
+     "activity": "Added feed-forward control from converter power.",
+     "result": "Overshoot 8 °C."
+    },
+    {
+     "date": "September 2021",
+     "activity": "Developed predictive accumulator control using a loop model.",
+     "result": "Overshoot 6 °C; flow stable."
+    },
+    {
+     "date": "December 2021",
+     "activity": "Reviewed remaining overshoot.",
+     "result": "Model lag in subcooled inlet region identified."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Predictive control reduced overshoot from 14 °C to 6 °C without dry-out.",
+    "Target of 3 °C not yet met; carried into 2022.",
+    "R&D boundary: test loop only. This project was self-funded and separately coded from the grant-funded generator phase.",
+    "Control design documented."
+   ],
+   "era_notes": "2021: use 'pumped two-phase loop', 'accumulator', 'feed-forward control', 'predictive control'. Avoid 'GenAI' and 'transformer'.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  }
+ },
+ "ARK-2018-005|2022": {
+  "overview": "2022 was the final year of the two-phase thermal management project. In 2021 a predictive accumulator control reduced evaporator temperature overshoot during converter load steps from 14 °C to 6 °C, short of the 3 °C target, with the remaining error traced to lag in the subcooled inlet region of the loop model. In 2022 the team improved the loop model's inlet representation and tuned the controller on the demonstrator. Overshoot fell to 2.8 °C across load steps without dry-out or instability. R&D ended in September 2022 when transient targets were met. The control design was documented and transferred to the power-system demonstrator team. Further application in products is excluded from the claim.",
+  "aif": null
+ },
+ "ARK-2018-006|2019": {
+  "overview": "This project builds reduced-order models (ROMs): fast approximations of detailed aerodynamic (CFD) and structural (finite-element) simulations that run about 1,000 times faster, so that digital twins can use them for every flight. In 2018 the team built ROMs using proper orthogonal decomposition, a standard technique that captures the main patterns of a simulation. They worked well in smooth flow but failed in transonic regions where shock waves move, with errors up to 20%. In 2019 the team tested local and adaptive bases, in which different sets of patterns are used in different flow regimes and updated as conditions change. Errors in shock regions fell to about 9%. A full validated library was planned for 2020.",
+  "aif": null
+ },
+ "ARK-2018-006|2020": {
+  "overview": "In 2020 the reduced-order modelling project developed its 2019 local-basis approach into a validated library of fast models for the structural and flight-loads twins. Local bases had cut errors in transonic shock regions from 20% to about 9%. The team added error estimators, so each surrogate reports its own likely error, which the twins can carry into their uncertainty. They also refined bases near shock positions. Mean error across the library reached about 6%, within the 5-10% range needed by the twins, at about 1,000 times the speed of full simulations. The library supported load reconstruction in ARK-2018-001 and uncertainty propagation in ARK-2019-002. Validation against flight data was planned for 2021.",
+  "aif": null
+ },
+ "ARK-2018-006|2021": {
+  "overview": "2021 was the final year of the reduced-order modelling project. In 2020 the team had built a library of fast surrogate models with about 6% mean error and built-in error estimates. In 2021 the library was validated against flight-measured pressures and strains from two aircraft types in the supported fleets. Agreement was within the predicted error bounds for 94% of test points, with larger errors only at extreme manoeuvres outside the training range; these were documented as limits of use. R&D ended in July 2021 when validation was complete. The library continues in use within the digital twins, but routine maintenance and use of the models after July 2021 are excluded from the claim.",
+  "aif": null
+ },
+ "ARK-2019-002|2019": {
+  "overview": "This new project seeks a flight-loads digital twin validated well enough to replace some flight-test points when certifying modifications to aircraft the group supports. Certification today relies on flight tests to measure loads, because loads models do not quantify their own uncertainty and authorities do not accept them as evidence. In 2019 the team built a deterministic flight-loads model of a trainer aircraft combining aerodynamic and structural models with mass data. Compared with past flight-test strain measurements, the model predicted loads within about 9% for symmetric manoeuvres, but errors were larger in rolling and gust cases. Quantifying the model's uncertainty, the key step towards certification use, was planned for 2020 using the reduced-order models from ARK-2018-006.",
+  "aif": null
+ },
+ "ARK-2019-002|2020": {
+  "overview": "In 2020 the flight-loads twin project added uncertainty quantification. The 2019 deterministic model predicted loads within about 9% for symmetric manoeuvres. The team identified 14 uncertain inputs, including aerodynamic coefficients and mass distribution, and propagated their uncertainty using the fast reduced-order models from ARK-2018-006. Direct sampling needed about 100,000 runs per load case, so the team used importance sampling to focus on rare high loads, cutting the computation 40-fold and giving rare-event loads with ±6% confidence. However, at high dynamic pressure, flight-test loads fell 14% outside the predicted bounds. The cause was wing bending and twist under load, which the rigid aerodynamic model did not include. Coupling aerodynamics and structure was the 2021 work.",
+  "aif": {
+   "programme": "Digital twins and model-based engineering (ARK-P03): per-aircraft prediction of fatigue life, flight loads and material ageing with quantified uncertainty for the transport and trainer fleets the group supports",
+   "field_science_technology": "Engineering and technology: aeroelasticity and uncertainty quantification - probabilistic flight-loads prediction for certification by analysis",
+   "dates": "Continuing project; 2020 phase January-December 2020 (uncertainty propagation).",
+   "people": [
+    "Dr Fiona Laidlaw, Digital Twin and Model-Based Engineering Programme Lead; PhD Computational Mechanics, CEng MIMechE (competent professional)",
+    "Dr Luca Ferrante, Principal Structures Engineer (fatigue and damage tolerance); PhD Fatigue of Aerospace Structures, CEng MRAeS (competent professional)",
+    "Dr Nikhil Desai, Head of Data Science and Machine Learning; PhD Machine Learning (probabilistic models) (competent professional)",
+    "Dr Eleanor Whitcombe, Chief Technology Officer and technical reviewer; PhD Aeronautical Engineering, CEng FREng FRAeS (competent professional)"
+   ],
+   "baseline_facts": [
+    "In 2019 Arkwell built a deterministic flight-loads model of a trainer aircraft, predicting loads within about 9% of flight-test strain for symmetric manoeuvres and up to 18% in rolling and gust cases.",
+    "Certification of modifications (for example new fairings and antennas) relied on flight-test points to measure loads; models without uncertainty bounds were not accepted as evidence.",
+    "Published uncertainty quantification for flight loads used Monte Carlo sampling of full models, needing thousands of runs and not practical for design loads at rare exceedance levels.",
+    "Arkwell's reduced-order models (ARK-2018-006) ran about 1,000 times faster with about 6% error.",
+    "Design loads are set at rare exceedance probabilities (for example once in 10^3 to 10^5 flight hours), so tail estimation is needed."
+   ],
+   "advance_facts": [
+    "Propagation of aerodynamic, mass and structural uncertainty to give loads with 95% confidence bounds.",
+    "Estimation of rare (10^-3 per hour) load levels within ±10% with practical computation.",
+    "Identification of the main sources of uncertainty.",
+    "Practical probabilistic flight loads at rare exceedance levels would advance published certification-by-analysis methods."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether rare-event loads can be estimated with affordable computation.",
+     "why_not_readily_deducible": "Direct Monte Carlo needs about 10^5 samples; whether variance-reduction methods would work with surrogate models was unknown."
+    },
+    {
+     "uncertainty": "Whether surrogate model errors would bias tail estimates.",
+     "why_not_readily_deducible": "Small surrogate errors can grow in the tails of distributions."
+    },
+    {
+     "uncertainty": "Whether input uncertainties (aerodynamic coefficients, mass) can be characterised credibly from available data.",
+     "why_not_readily_deducible": "Data for uncertainty characterisation were sparse."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2020",
+     "activity": "Characterised input uncertainties from wind-tunnel and flight data.",
+     "result": "14 uncertain parameters identified."
+    },
+    {
+     "date": "March 2020",
+     "activity": "Direct Monte Carlo with surrogate models.",
+     "result": "10^5 samples needed; 30 hours per load case."
+    },
+    {
+     "date": "May 2020",
+     "activity": "Implemented importance sampling.",
+     "result": "Samples reduced 40-fold; 99.9th percentile loads within ±6% confidence."
+    },
+    {
+     "date": "July 2020",
+     "activity": "Checked surrogate error effect on tails.",
+     "result": "Tail bias below 2%."
+    },
+    {
+     "date": "September 2020",
+     "activity": "Compared with flight-test data at high dynamic pressure.",
+     "result": "Discrepancy 14% outside predicted bounds."
+    },
+    {
+     "date": "December 2020",
+     "activity": "Diagnosed discrepancy.",
+     "result": "Aeroelastic deformation of wing not represented in rigid aerodynamic surrogate."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Probabilistic loads with ±6% confidence at rare levels were achieved with practical computation.",
+    "Aeroelastic effects at high dynamic pressure caused a 14% discrepancy; coupling structural surrogates is the 2021 work.",
+    "R&D boundary: model development only.",
+    "Methods documented."
+   ],
+   "era_notes": "2020: use 'uncertainty quantification', 'importance sampling', 'certification by analysis', 'reduced-order model'. COVID-19 may be mentioned briefly. Avoid 'transformer' and 'GenAI'.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  }
+ },
+ "ARK-2019-002|2021": {
+  "overview": "In 2021 the flight-loads twin project coupled its aerodynamic and structural reduced-order models to capture aeroelastic effects: the wing bends and twists under load, changing the aerodynamic forces. In 2020 this missing effect had caused a 14% discrepancy at high dynamic pressure. The team built a coupled aeroelastic surrogate and checked it against high-fidelity coupled simulations and flight data. Errors at high dynamic pressure fell from 14% to about 5%, and flight-test loads then fell within the predicted bounds. The coupling increased computation, so the team developed a reduced coupling scheme that kept run times close to the uncoupled models. Validation against new flight tests, and prediction of extreme gust loads, were planned for 2022.",
+  "aif": {
+   "programme": "Digital twins and model-based engineering (ARK-P03): per-aircraft prediction of fatigue life, flight loads and material ageing with quantified uncertainty for the transport and trainer fleets the group supports",
+   "field_science_technology": "Engineering and technology: aeroelasticity - coupled aeroelastic reduced-order models for probabilistic flight-loads prediction",
+   "dates": "Continuing project; 2021 phase January-December 2021 (aeroelastic coupling).",
+   "people": [
+    "Dr Fiona Laidlaw, Digital Twin and Model-Based Engineering Programme Lead; PhD Computational Mechanics, CEng MIMechE (competent professional)",
+    "Dr Luca Ferrante, Principal Structures Engineer (fatigue and damage tolerance); PhD Fatigue of Aerospace Structures, CEng MRAeS (competent professional)",
+    "Dr Nikhil Desai, Head of Data Science and Machine Learning; PhD Machine Learning (probabilistic models) (competent professional)",
+    "Prof. Daniel Oosterhuis, Chief Technology Officer and technical reviewer; PhD Aerothermodynamics, CEng FRAeS (competent professional)"
+   ],
+   "baseline_facts": [
+    "By December 2020 the probabilistic flight-loads model gave rare-event loads with ±6% confidence using importance sampling.",
+    "At high dynamic pressure, flight-test loads fell 14% outside predicted bounds because wing deformation was not represented.",
+    "Aerodynamic and structural surrogates existed separately (ARK-2018-006), each with about 6% error.",
+    "Published coupled aeroelastic reduced-order models were demonstrated on simple wings, not on full-aircraft loads with uncertainty propagation.",
+    "Coupling typically multiplies computation, undermining rare-event sampling."
+   ],
+   "advance_facts": [
+    "Loads at high dynamic pressure within ±6% of flight test.",
+    "Coupled computation no more than twice the uncoupled time.",
+    "Flight-test loads within predicted confidence bounds.",
+    "Coupled aeroelastic surrogates inside probabilistic loads prediction would advance published methods."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether coupled surrogates stay accurate across the flight envelope.",
+     "why_not_readily_deducible": "Coupling errors may grow near flutter-sensitive conditions."
+    },
+    {
+     "uncertainty": "Whether coupling can be made cheap enough for rare-event sampling.",
+     "why_not_readily_deducible": "Iterative coupling is expensive; reduced schemes may lose accuracy."
+    },
+    {
+     "uncertainty": "Whether coupling changes the dominant uncertainty sources.",
+     "why_not_readily_deducible": "Stiffness uncertainty may become more important."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "February 2021",
+     "activity": "Built coupled aeroelastic surrogate with iterative coupling.",
+     "result": "Error vs high-fidelity 4%; computation 6x uncoupled."
+    },
+    {
+     "date": "April 2021",
+     "activity": "Developed a single-step reduced coupling scheme.",
+     "result": "Computation 1.7x; error 5%."
+    },
+    {
+     "date": "June 2021",
+     "activity": "Compared with flight data at high dynamic pressure.",
+     "result": "Discrepancy 5%, within bounds."
+    },
+    {
+     "date": "August 2021",
+     "activity": "Re-ran uncertainty analysis with stiffness uncertainty.",
+     "result": "Stiffness now third-largest contributor."
+    },
+    {
+     "date": "October 2021",
+     "activity": "Checked near the edge of the flight envelope.",
+     "result": "Error rose to 8% near maximum speed; documented as limit."
+    },
+    {
+     "date": "December 2021",
+     "activity": "Planned 2022 flight-test validation and gust study.",
+     "result": "Test points agreed with flight-test team."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Aeroelastic coupling brought high-dynamic-pressure error from 14% to 5% at 1.7x computation.",
+    "Open for 2022: validation against new flight tests and extreme gust loads.",
+    "R&D boundary: model development only.",
+    "Coupling method documented."
+   ],
+   "era_notes": "2021: use 'aeroelastic', 'coupled reduced-order model', 'uncertainty quantification'. Avoid 'transformer', 'GenAI' and 'LLM'.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  }
+ },
+ "ARK-2019-002|2022": {
+  "overview": "In 2022 the flight-loads twin project validated its coupled aeroelastic model against new flight tests on a modified trainer aircraft and tackled extreme gust loads. The 2021 model brought errors at high dynamic pressure to about 5%. Flight tests in 2022 confirmed predictions within bounds for 37 of 40 test points. The open question was predicting very rare gust loads, which design rules set at once in about 100,000 flight hours, with credible confidence. The team used subset simulation, a rare-event sampling method, with the coupled model. Predicted extreme gust loads came within 4% of values derived from flight-test turbulence data. Acceptance of the twin for certification evidence was the final step, planned for 2023.",
+  "aif": {
+   "programme": "Digital twins and model-based engineering (ARK-P03): per-aircraft prediction of fatigue life, flight loads and material ageing with quantified uncertainty for the transport and trainer fleets the group supports",
+   "field_science_technology": "Engineering and technology: aeroelasticity and reliability analysis - rare-event estimation of extreme gust loads with coupled aeroelastic surrogates",
+   "dates": "Continuing project; 2022 phase January-December 2022 (flight-test validation and gust loads).",
+   "people": [
+    "Dr Fiona Laidlaw, Digital Twin and Model-Based Engineering Programme Lead; PhD Computational Mechanics, CEng MIMechE (competent professional)",
+    "Dr Luca Ferrante, Principal Structures Engineer (fatigue and damage tolerance); PhD Fatigue of Aerospace Structures, CEng MRAeS (competent professional)",
+    "Dr Nikhil Desai, Head of Data Science and Machine Learning; PhD Machine Learning (probabilistic models) (competent professional)",
+    "Prof. Daniel Oosterhuis, Chief Technology Officer and technical reviewer; PhD Aerothermodynamics, CEng FRAeS (competent professional)"
+   ],
+   "baseline_facts": [
+    "By December 2021 coupled aeroelastic surrogates predicted loads at high dynamic pressure within 5%, at 1.7 times uncoupled computation.",
+    "Error rose to 8% near maximum speed, documented as a limit of use.",
+    "Rare-event loads at the 10^-3 per hour level had ±6% confidence; gust design loads require estimates near 10^-5 per hour.",
+    "Published gust-load methods use deterministic discrete gusts or spectral methods without model uncertainty; rare-event sampling with uncertain coupled models was not published for aircraft loads.",
+    "Importance sampling became inefficient at 10^-5 because the important region was hard to locate."
+   ],
+   "advance_facts": [
+    "Flight-test loads within predicted bounds for at least 90% of test points.",
+    "Extreme gust loads at 10^-5 per hour estimated within ±5%.",
+    "Evidence package suitable for discussion with the airworthiness authority.",
+    "Credible rare-event gust loads from uncertain coupled models would advance published methods."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether subset simulation converges reliably with coupled surrogates.",
+     "why_not_readily_deducible": "Convergence depends on the problem's structure, which was unknown."
+    },
+    {
+     "uncertainty": "Whether surrogate errors bias the far tail.",
+     "why_not_readily_deducible": "Errors at 10^-5 may exceed those checked at 10^-3."
+    },
+    {
+     "uncertainty": "Whether flight-test turbulence data are sufficient to check rare gust predictions.",
+     "why_not_readily_deducible": "Measured turbulence covers limited hours."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2022",
+     "activity": "Flight tests on the modified trainer aircraft.",
+     "result": "40 test points recorded."
+    },
+    {
+     "date": "March 2022",
+     "activity": "Compared predictions with flight-test loads.",
+     "result": "37 of 40 within bounds; 3 near maximum speed outside."
+    },
+    {
+     "date": "May 2022",
+     "activity": "Implemented subset simulation.",
+     "result": "Converged at 10^-5 with 2,400 samples."
+    },
+    {
+     "date": "July 2022",
+     "activity": "Checked tail bias with high-fidelity runs at selected samples.",
+     "result": "Bias below 3%."
+    },
+    {
+     "date": "September 2022",
+     "activity": "Compared extreme gust loads with turbulence-derived values.",
+     "result": "Within 4%."
+    },
+    {
+     "date": "December 2022",
+     "activity": "Drafted evidence package with certification specialists.",
+     "result": "Gaps identified in documentation of surrogate validation."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Validation met targets: 37 of 40 points in bounds and extreme gust loads within 4%.",
+    "Open for 2023: acceptance of the twin's predictions in place of planned flight-test points.",
+    "R&D boundary: development and validation only.",
+    "Subset simulation method documented."
+   ],
+   "era_notes": "2022: use 'subset simulation', 'rare-event', 'gust loads', 'certification by analysis'. Avoid 'GenAI', 'LLM' and 'agentic'.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  }
+ },
+ "ARK-2019-002|2023": {
+  "overview": "2023 was the final year of the flight-loads digital twin project. In 2022 flight tests confirmed predictions within bounds for 37 of 40 test points, and extreme gust loads came within 4% of turbulence-derived values. In 2023 the team strengthened the evidence package, documenting surrogate validation and its limits near maximum speed, and refined predictions at the three out-of-bound points by adding a correction for compressibility effects. The airworthiness authority accepted the twin's predictions in place of 14 planned flight-test points for a modification of the trainer aircraft. R&D ended in November 2023 at this acceptance. Routine use of the twin on later modifications is excluded from the claim, as is production hosting.",
+  "aif": {
+   "programme": "Digital twins and model-based engineering (ARK-P03): per-aircraft prediction of fatigue life, flight loads and material ageing with quantified uncertainty for the transport and trainer fleets the group supports",
+   "field_science_technology": "Engineering and technology: aeroelasticity and verification - evidence for certification-by-analysis using a probabilistic flight-loads twin",
+   "dates": "Continuing project; final phase January-November 2023. R&D ended November 2023.",
+   "people": [
+    "Dr Fiona Laidlaw, Digital Twin and Model-Based Engineering Programme Lead; PhD Computational Mechanics, CEng MIMechE (competent professional)",
+    "Dr Luca Ferrante, Principal Structures Engineer (fatigue and damage tolerance); PhD Fatigue of Aerospace Structures, CEng MRAeS (competent professional)",
+    "Dr Nikhil Desai, Head of Data Science and Machine Learning; PhD Machine Learning (probabilistic models) (competent professional)",
+    "Prof. Daniel Oosterhuis, Chief Technology Officer and technical reviewer; PhD Aerothermodynamics, CEng FRAeS (competent professional)"
+   ],
+   "baseline_facts": [
+    "By December 2022 the coupled probabilistic loads twin matched 37 of 40 flight-test points within bounds and predicted extreme gust loads within 4%.",
+    "The 3 out-of-bound points were near maximum speed, where surrogate error rose to 8%.",
+    "An initial evidence package had gaps in documenting surrogate validation.",
+    "No published case existed of a probabilistic loads twin being accepted in place of flight-test points for an aircraft modification in the UK.",
+    "Authorities require credible uncertainty and validated limits of use."
+   ],
+   "advance_facts": [
+    "Predictions within bounds at all 40 validation points, or documented limits excluding them.",
+    "Acceptance of predictions in place of at least 10 planned flight-test points.",
+    "A documented, repeatable validation process.",
+    "Acceptance would establish certification by analysis beyond published practice."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether compressibility corrections can bring the near-maximum-speed points within bounds.",
+     "why_not_readily_deducible": "The correction form was not established for this coupled surrogate."
+    },
+    {
+     "uncertainty": "Whether the evidence meets authority expectations for model credibility.",
+     "why_not_readily_deducible": "Criteria for accepting probabilistic models were not fully defined."
+    },
+    {
+     "uncertainty": "Whether validation can be made repeatable for other modifications.",
+     "why_not_readily_deducible": "Process sensitivity to modification type was unknown."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2023",
+     "activity": "Added compressibility correction near maximum speed.",
+     "result": "Error 8% to 4.5%."
+    },
+    {
+     "date": "March 2023",
+     "activity": "Re-ran validation.",
+     "result": "40 of 40 points within bounds."
+    },
+    {
+     "date": "April 2023",
+     "activity": "From April, ran R&D validation computation on cloud HPC (data and cloud costs now qualifying).",
+     "result": "Validation runs cut from 5 days to 1 day."
+    },
+    {
+     "date": "June 2023",
+     "activity": "Submitted evidence package to the airworthiness authority.",
+     "result": "Two rounds of technical questions."
+    },
+    {
+     "date": "September 2023",
+     "activity": "Answered questions with additional sensitivity studies.",
+     "result": "Sensitivity to stiffness and mass confirmed within bounds."
+    },
+    {
+     "date": "November 2023",
+     "activity": "Authority accepted predictions in place of 14 planned test points; technical-close gate.",
+     "result": "R&D boundary closed."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Predictions accepted in place of 14 flight-test points; all 40 validation points within bounds.",
+    "R&D ended in November 2023 at the technical-close gate.",
+    "Routine use on later modifications and production hosting are excluded; data and cloud costs claimed only for R&D validation compute from April 2023.",
+    "No open uncertainties remain."
+   ],
+   "era_notes": "2023: use 'certification by analysis', 'technical close', 'cloud HPC'. Avoid 'GenAI', 'LLM' and 'agentic'.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  }
+ },
+ "ARK-2020-003|2021": {
+  "overview": "This project develops a data architecture that streams flight data from the fleets into Arkwell's digital twins while preserving provable lineage: a record of every transformation applied, with the uncertainty each step adds. Standard cloud services are used for storage and processing; only the method of tagging and propagating uncertainty through the pipeline is claimed as R&D. In 2020 the team built a prototype that tracked lineage across about 20 processing stages. In 2021 they addressed how sensor-calibration uncertainty spreads through pipeline transforms such as resampling, filtering and unit conversion into twin predictions. Monte Carlo propagation was accurate but costly at fleet data rates; an analytical first-order method was 50 times faster and agreed within 5% for most transforms, but not for nonlinear filters.",
+  "aif": null
+ },
+ "ARK-2020-003|2022": {
+  "overview": "2022 was the final year of the cloud-native digital twin data architecture project. In 2021 the team had shown that analytical propagation of sensor-calibration uncertainty through pipeline transforms was 50 times faster than Monte Carlo and accurate for most transforms, but not for nonlinear filters. In early 2022 they added a hybrid method that uses sampling only for nonlinear stages, keeping overall cost low while matching Monte Carlo results within 3% across the pipeline. R&D ended in March 2022 with the uncertainty-tagging method codified for use across the twins. Build-out of the production data platform, its hosting and its operation are excluded from the claim; data and cloud costs were not a qualifying category in this period.",
+  "aif": null
+ },
+ "ARK-2023-003|2023": {
+  "overview": "This new project seeks per-aircraft prediction of how composite structures age through moisture absorption and temperature cycling. Composite parts are currently designed and managed with conservative fleet-wide 'hot/wet' knock-down factors, which assume the worst environment for every aircraft. Aircraft based in humid or hot climates may age faster than assumed, and others much slower. In 2023 the team, under Dr Fiona Laidlaw with Dr Luca Ferrante, ran ageing tests on carbon-epoxy coupons at four temperatures and three humidities for up to 3,000 hours. Moisture uptake followed standard diffusion behaviour at first, but after about 2,000 hours at 70 °C and 85% humidity it deviated, with extra uptake linked to microcracking. Residual strength loss reached 12%. Coupling real aircraft environment histories to a damage model was the 2024 work.",
+  "aif": null
+ },
+ "ARK-2023-003|2024": {
+  "overview": "In 2024 the composite structure ageing twin project linked real aircraft environment histories to a model of moisture uptake and damage. The 2023 coupon tests showed standard diffusion behaviour at first but extra uptake after about 2,000 hours in hot, humid conditions, linked to microcracking, with strength loss up to 12%. Using temperature and humidity histories from 40 aircraft, the team found standard models had errors of 22-31% under realistic cyclic conditions. Adding a microcrack-density variable driven by thermal cycling cut moisture prediction error to 13% and strength-loss error to 2.5 percentage points. Predictions showed six aircraft likely to age faster than the fleet assumption within ten years. R&D compute for calibration is claimed; production hosting is excluded.",
+  "aif": {
+   "programme": "Digital twins and model-based engineering (ARK-P03): per-aircraft prediction of fatigue life, flight loads and material ageing with quantified uncertainty for the transport and trainer fleets the group supports",
+   "field_science_technology": "Materials science and engineering: polymer composites - coupled hygrothermal ageing and damage models for per-aircraft prediction of composite structure strength",
+   "dates": "Continuing project; 2024 phase January-December 2024 (environment-history coupling).",
+   "people": [
+    "Dr Fiona Laidlaw, Digital Twin and Model-Based Engineering Programme Lead; PhD Computational Mechanics, CEng MIMechE (competent professional)",
+    "Dr Luca Ferrante, Principal Structures Engineer (fatigue and damage tolerance); PhD Fatigue of Aerospace Structures, CEng MRAeS (competent professional)",
+    "Dr Nikhil Desai, Head of Data Science and Machine Learning; PhD Machine Learning (probabilistic models) (competent professional)",
+    "Prof. Daniel Oosterhuis, Chief Technology Officer and technical reviewer; PhD Aerothermodynamics, CEng FRAeS (competent professional)"
+   ],
+   "baseline_facts": [
+    "Composite structures in the supported fleets are managed with fleet-wide hot/wet knock-down factors (typically 0.8 on strength), regardless of each aircraft's actual environment.",
+    "Arkwell's 2023 coupon tests (four temperatures, three humidities, up to 3,000 h) showed standard Fickian moisture diffusion at first, then extra uptake after about 2,000 h at 70 °C and 85% humidity.",
+    "The deviation was linked to microcracking; residual compression strength loss reached 12% in the worst condition.",
+    "Published hygrothermal ageing models are mostly Fickian or two-phase (Langmuir-type) and are calibrated on constant laboratory conditions, not variable real histories.",
+    "The interaction of thermal-cycling microcracking with moisture uptake under variable conditions was not captured by published models.",
+    "Recorded temperature and humidity histories from 40 aircraft were available from environmental sensors fitted in 2022."
+   ],
+   "advance_facts": [
+    "Predict moisture content in composite parts from real aircraft temperature and humidity histories within 15%.",
+    "Predict residual strength loss within 3 percentage points against test coupons.",
+    "Identify which aircraft are ageing faster or slower than the fleet knock-down assumes.",
+    "Per-aircraft hygrothermal damage prediction from real histories would advance published composite ageing models."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether models calibrated under constant conditions predict uptake under variable, cyclic real histories.",
+     "why_not_readily_deducible": "Cyclic drying and wetting with thermal cycling may cause behaviour not seen at constant conditions."
+    },
+    {
+     "uncertainty": "How microcracking from thermal cycling couples with moisture uptake.",
+     "why_not_readily_deducible": "The mechanism and rate of coupling were not quantified in published work."
+    },
+    {
+     "uncertainty": "Whether limited coupon data can support predictions for each aircraft with credible uncertainty.",
+     "why_not_readily_deducible": "Uncertainty in model parameters could be too large for useful per-aircraft distinctions."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2024",
+     "activity": "Processed environment histories from 40 aircraft.",
+     "result": "Annual mean moisture exposure varied 2.6-fold across the fleet."
+    },
+    {
+     "date": "March 2024",
+     "activity": "Tested Fickian and two-phase models under cyclic laboratory profiles replaying real histories.",
+     "result": "Fickian error 31%; two-phase 22%."
+    },
+    {
+     "date": "May 2024",
+     "activity": "Added a microcrack-density variable driven by thermal cycles.",
+     "result": "Moisture prediction error 13%."
+    },
+    {
+     "date": "July 2024",
+     "activity": "Calibrated strength-loss model on 2023 and new cyclic coupons.",
+     "result": "Residual strength error 2.5 points."
+    },
+    {
+     "date": "September 2024",
+     "activity": "Bayesian calibration using R&D cloud compute (claimed as data and cloud costs; production hosting excluded).",
+     "result": "Posterior uncertainty per aircraft ±4 points strength loss."
+    },
+    {
+     "date": "November 2024",
+     "activity": "Ran predictions for all 40 aircraft.",
+     "result": "6 aircraft predicted to exceed fleet knock-down assumption within 10 years; 22 well within."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Coupled model met moisture (13%) and strength (2.5 points) targets against coupons.",
+    "Open for 2025: validation against coupons cut from retired aircraft with known histories.",
+    "R&D boundary: model development only; hosting of any in-service twin is excluded. Data and cloud costs include only R&D compute for calibration, not production hosting.",
+    "Methods documented."
+   ],
+   "era_notes": "2024: use 'hygrothermal ageing', 'Fickian diffusion', 'microcracking', 'Bayesian calibration', 'digital twin'. Do not describe this as 'agentic' or 'GenAI'.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  }
+ },
+ "ARK-2023-003|2025": {
+  "overview": "In 2025 the composite structure ageing twin project validated its model against coupons cut from retired aircraft with known environment histories. The 2024 model predicted moisture within 13% and residual strength within 2.5 percentage points against laboratory coupons, and identified aircraft ageing faster than the fleet assumption. Coupons from four retired aircraft were tested for moisture content and residual strength and compared with blind predictions. Moisture predictions were within 15% for three aircraft, but one aircraft stored for several years in a hangar showed lower moisture than predicted, exposing a gap in modelling long dry periods. Strength predictions were within 3 points for all four. Hosting of the in-service twin is excluded. Work continues into 2026 on drying behaviour.",
+  "aif": null
+ }
+}

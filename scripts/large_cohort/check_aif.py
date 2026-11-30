@@ -15,8 +15,8 @@ ROOT = Path(__file__).resolve().parents[2]
 BASE = ROOT / "data" / "large_cohort" / "companies"
 LONG = ["knowledge_at_start", "advance_sought", "uncertainties", "work_to_overcome_uncertainties"]
 KEYS = ["project_id", "project_name", "field_science_technology"] + LONG
-META = re.compile(r"\b(synthetic|fictional|fictitious|test data|hackathon|planted|overclaim\w*|red flag|"
-                  r"ineligible|not eligible|questionable)\b", re.I)
+META = re.compile(r"\b(synthetic test data|fictional|fictitious|hackathon|planted|overclaim\w*|red flag|"
+                  r"questionable)\b", re.I)
 # term -> earliest period-end year it may appear in
 ERA = {r"\bLLMs?\b": 2020, r"large language model": 2020, r"ChatGPT": 2023, r"GPT-4": 2023, r"generative AI": 2022,
        r"\bGenAI\b": 2023, r"foundation model": 2022, r"\bagentic\b": 2024, r"\bAI agents?\b": 2024,

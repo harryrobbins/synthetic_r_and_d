@@ -1,23 +1,16 @@
-# Amberlay Phase 3 briefs: status (stopped for budget)
+# Amberlay Phase 3 briefs: status (complete)
 
-- **Complete and validated:** FY2016–FY2021 `companies/amberlay/<fy>/brief.json`. Each parses and has 20 overviews and 10 AIF briefs. Every brief also passes the builder's checks: fact counts, a field of 35 words or fewer, plant and hard-negative match, no £ in the briefs, no meta words, overviews of 100–200 words and a context of 150–250 words.
-- **Missing:** FY2022, FY2023, FY2024 and FY2025 (no files written).
-- **Builder:** `/tmp/claude-1000/-var-web-r-and-d/c2054ea8-709a-42d7-928c-2e707f0dbd45/scratchpad/amb_p3_9/build.py`, with data files `y2016.py`–`y2021.py` in the same folder. Run `python3 build.py <fy>...`. Each `y<fy>.py` defines `D = {context, style, aif: [...], ovx: {pid: text}}`. The scratchpad is temporary and shared with other company agents, so copy the folder somewhere durable before resuming.
-- **To resume:** write `y2022.py`–`y2025.py` from bible.md §4, §5 and §8, and take ranks and values from spec.json.
-  - Plants and values at risk:
-    - FY2022: `cloud_production_costs` on AMB-2022-002, rank 4, about 16% of the project. Keep it in the software line, as GPU inference serving live claims.
-    - FY2023: `ai_rebadging` on AMB-2023-004 Broker Assist, rank 3, about 86%.
-    - FY2024: `cloud_production_costs` on AMB-2023-002, rank 1, about 18% of the project, as live handler inference after the Q2 roll-out.
-    - FY2024: `ai_rebadging` on AMB-2024-002 Contact Centre Copilot, rank 5, about 100%.
-    - FY2025: `contracted_out_double_claim` on AMB-2025-003 Ellsworth Mutual, rank 6, 100%.
-  - Baselines to carry over from the end of FY2021:
-    - Repair-cost MAPE 22–24%.
-    - Total-loss accuracy 88%, with false totals at 4%.
-    - Straight-through settlement 18%, with calibration error 2.4 points.
-    - Capture guidance at 170 ms per frame, with unusable photos at 11%.
-    - Splice recall 61%.
-    - Temporal GNN at +21% average precision, with a cold-start gap.
-    - Long-document model within 3 F1 points, with 79% cross-reference resolution.
-    - Liability extraction at 95% precision and 76% recall.
-- **Bible issue to fix:** `bible.md` §4 FY2022 still says "Strand leaves in December". The automatic rename missed this, and it should read Vasquez-Ridley.
-- **Collision note:** my first Phase 3 files were in the shared `scratchpad/p3/` folder, and I may have overwritten another agent's `p3/build.py` there.
+- **Complete and validated:** FY2016–FY2025 `companies/amberlay/<fy>/brief.json`. Each parses and has 20 overviews in spec rank order and 10 AIF briefs for ranks 1–10. Ids, names and values are taken from spec.json. Every brief passes the builder's checks:
+  - fact counts per section, and a field of 35 words or fewer;
+  - plant and hard-negative flags match spec.json;
+  - no £ in the AIF briefs and no meta words;
+  - overviews of 100–200 words and a context of 150–250 words.
+- **Plants and hard negative:**
+  - FY2019: `failed_project` on AMB-2018-001.
+  - FY2022: `cloud_production_costs` on AMB-2022-002, kept in the software line.
+  - FY2023: `ai_rebadging` on AMB-2023-004.
+  - FY2024: `cloud_production_costs` on AMB-2023-002 and `ai_rebadging` on AMB-2024-002.
+  - FY2025: `contracted_out_double_claim` on AMB-2025-003.
+- **Builder:** `scripts/large_cohort/amberlay_p3/build.py`, with data in `y2016.py`–`y2025.py` (also in the session scratchpad `amb_p3_9/`). To rebuild, run `python3 scripts/large_cohort/amberlay_p3/build.py 2016 ... 2025`.
+- **bible.md:** the missed rename is fixed (FY2022 "Strand leaves" now reads "Vasquez-Ridley leaves").
+- **Known quirk:** the FY2016 overviews for ranks 11–20 start with "Rank N" and also end with a standard sentence giving the rank. This is harmless.

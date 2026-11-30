@@ -244,7 +244,7 @@ the 2021 projects are genuine.
 **Business.** Turnover £3.41bn, but PBT collapses to £96m. Claims inflation (used-car values, parts and labour)
 combines with the loss of renewal margin under the pricing-practices rules. The heatwave in July and August brings a
 surge of subsidence claims. A hiring freeze cuts R&D headcount to 1,160. Philippa Grange retires and Nikhil
-Bhattacharya becomes CFO. Strand leaves in December. PRISMATIC repair-cost and total-loss estimation reach their end
+Bhattacharya becomes CFO. Vasquez-Ridley leaves in December. PRISMATIC repair-cost and total-loss estimation reach their end
 points. TRIPLOCK, VERITAS and TERRA's climate line close. PRISMATIC now runs on every motor claim, hosted on a
 hyperscale cloud provider's GPU instances.
 
