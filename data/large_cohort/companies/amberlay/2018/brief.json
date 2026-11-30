@@ -1,0 +1,959 @@
+{
+ "claim_id": "AMB-2018",
+ "fy": 2018,
+ "period": "2018-01-01 to 2018-12-31",
+ "company_context": "In FY2018 Amberlay Insurance Group plc recovers from the 2017 reserve shock. Rate increases and the SOLSTICE pricing work restore margins. Group headcount is 6,700, with about 960 in R&D-related roles. In April the Sandpiper Quay Data Science Hub opens in Port Elsmere and takes in the SOLSTICE, TRIPLOCK and new document-intelligence teams. GDPR comes into force in May, which starts the ATLAS privacy-engineering programme. Dr Elspeth Quayle joins to lead NLP and starts VERITAS. SOLSTICE is now the largest programme, with its core engine, a streaming feature store and interpretable constrained boosting. TERRA refines flood and subsidence models. TRIPLOCK scales entity resolution and ring detection. In TRAX, the driver-identification and risk-score workstreams reach their end points in the first half of the year. TRAX then makes one last bet, CrashSense: crash detection and severity from the phone alone, which would let Amberlay drop fitted boxes. The LEDGER consortium pilot meets its targets in Q3, but the partner insurers decline to fund production, so LEDGER closes. Simon Haverleigh and Dominic Rees-Hartley run the claim, and Varden R&D Solutions LLP (Jonathan Askew) prepares it. The method is unchanged (booked hours on R&D-coded epics), with feature-level projects as in 2017, giving 134 projects.",
+ "adviser": "Varden R&D Solutions LLP",
+ "adviser_style": "Varden R&D Solutions LLP is a volume-minded specialist with a confident, expansive tone ('pioneering', 'industry-leading', 'first in the UK insurance market'). The technical substance comes from Amberlay's experiment logs and model governance packs, so it is specific and quantified. Long paragraphs in the first person plural.",
+ "overviews": [
+  {
+   "rank": 1,
+   "project_id": "AMB-2017-001",
+   "name": "SOLSTICE real-time pricing engine core",
+   "value": 5309000,
+   "programme_id": "AMB-P03",
+   "overview": "2017 achieved 50 ms p99 for 1,200-factor ensembles but latency rose non-linearly with tree depth. 2018 explores compiled tree traversal, factor pre-aggregation and cache-aware layouts to reach 3,000 factors and 2,000 quotes/s. This year: Resolved: 50 ms (99th percentile) for 3,000-factor, depth-10 ensembles, with linear scaling in depth through the hot-path layout. Open: throughput above 1,400 quotes/s. Excluded: pricing analysts' model refreshes, aggregator connections and release management. July 2018: Depth-10 latency 61 ms, with exact parity preserved by verifying at the boundaries. September 2018: 50 ms at 3,000 factors. November 2018: Latency held only to 1,400 quotes/s; above that, memory bandwidth saturated. December 2018: Sharding and pre-scoring planned for 2019."
+  },
+  {
+   "rank": 2,
+   "project_id": "AMB-2018-002",
+   "name": "SOLSTICE streaming feature store",
+   "value": 4274000,
+   "programme_id": "AMB-P03",
+   "overview": "A streaming feature store computing quote-time features (e.g. recent quote velocity, external data lookups) with point-in-time correctness for training. Existing approaches caused training/serving skew that degraded model accuracy by 2-3 Gini points. This year: Achieved: point-in-time reconstruction and a single feature DSL that cut skew from 2-3 Gini to 0.3 Gini for batch features. Open: sub-second freshness for streaming features. Excluded: routine onboarding of new features by analysts. August 2018: Identical values for 99.2% of feature instances; differences traced to window boundaries. October 2018: Identical for 99.97%; measured skew 0.3 Gini. December 2018: Not yet achieved: p95 freshness of 4 s. Carried to 2019."
+  },
+  {
+   "rank": 3,
+   "project_id": "AMB-2017-002",
+   "name": "TERRA subsidence prediction from InSAR",
+   "value": 3531000,
+   "programme_id": "AMB-P04",
+   "overview": "2017 linked InSAR motion to subsidence claims but signal was lost under vegetation. 2018 explores persistent-scatterer densification and tree-proximity interaction terms. This year: Achieved: vegetated coverage raised from 38% to 70%, and Gini raised from 0.44 to 0.51. Open: forecasting surges from dry-season motion before claims arrive. Excluded: changes to claims handling and surveyor deployment. January 2018: Points per km2 increased 2.8-fold. March 2018: Coverage for vegetated properties rose from 38% to 61%. June 2018: Coverage 70%, with interpolation error of 1.9 mm/yr. August 2018: Gini 0.51. November 2018: Top-decile properties held 38% of surge claims. December 2018: Forward prediction of surges planned for 2019."
+  },
+  {
+   "rank": 4,
+   "project_id": "AMB-2016-006",
+   "name": "TERRA property-level flood depth model",
+   "value": 3386000,
+   "programme_id": "AMB-P04",
+   "overview": "2017 brought pluvial flood depth error to 0.4 m. 2018 tackles defended areas where the surrogate overestimated depth because flood defences are missing from terrain data, and quantifies uncertainty per property. This year: Achieved: false flooding behind defences cut to 6.4%, 90% intervals with 88% coverage, and breach scenarios added. Open for 2019: validation against a real flood event and codification. Excluded: underwriting referral rules and pricing loads. January 2018: 430,000 defended property depths. April 2018: False flooding fell from 23% to 9%. June 2018: False flooding 6.4%. August 2018: 90% intervals covered 81%: under-dispersed. October 2018: Coverage 88%. December 2018: Breach depths within 0.5 m; documented."
+  },
+  {
+   "rank": 5,
+   "project_id": "AMB-2018-003",
+   "name": "SOLSTICE monotone-constrained interpretable boosting",
+   "value": 3377000,
+   "programme_id": "AMB-P03",
+   "overview": "Gradient boosting with monotonicity and interaction constraints so that pricing models can be explained factor by factor to the regulator and to customers, without losing most of the accuracy gain over GLMs. Published constrained-boosting methods lost ~60% of the gain on insurance data. This year: Achieved: 70% of the gain kept with full monotonicity, and main effects extractable as tables. Open: extracting interactions as tables. Excluded: pricing committee approval and filing. March 2018: Kept 41% of the gain. May 2018: Interaction-aware split selection designed. July 2018: Kept 64%. September 2018: Kept 70%. November 2018: Tables reproduced predictions within 1.5% for 93% of quotes. December 2018: Interaction extraction planned for 2019."
+  },
+  {
+   "rank": 6,
+   "project_id": "AMB-2016-003",
+   "name": "TRAX claims-linked driver risk score",
+   "value": 3350000,
+   "programme_id": "AMB-P01",
+   "overview": "2017 device normalisation made the score stable across handsets. 2018 tests the remaining question of whether the score remains predictive for new customers with fewer than 20 trips; R&D ends Q2 2018 once credibility weighting is validated, with deployment excluded. This year: Resolved in June 2018: early-score rank correlation of 0.77 with full-model Gini maintained, and the method codified. R&D ended in June 2018. Deployment into Roadmark pricing and its monitoring are excluded. No further R&D on the risk score is claimed after 2018. March 2018: First-week trips are 12% gentler; a correction factor was added. April 2018: Rank correlation 0.77, with Gini unchanged. June 2018: Model specification completed and R&D ended."
+  },
+  {
+   "rank": 7,
+   "project_id": "AMB-2016-001",
+   "name": "TRAX trip segmentation and driver identification",
+   "value": 3237000,
+   "programme_id": "AMB-P01",
+   "overview": "2017 reached 93% driver identification on iOS. 2018 addresses multi-driver households with similar driving styles; R&D closes in Q3 when per-household accuracy is characterised and the method documented. This year: Resolved in September 2018: 83% in two-driver households and 71% in households with three or more drivers, characterised and documented. Integration into Roadmark and any routine retraining are excluded. This is the final year of the workstream. January 2018: Two-driver accuracy 79%. March 2018: Signature similarity fell by 18%; rolling re-enrolment added. May 2018: 83% in two-driver households. July 2018: 71%, with confusion concentrated between same-age siblings. September 2018: Method codified; R&D ended."
+  },
+  {
+   "rank": 8,
+   "project_id": "AMB-2017-004",
+   "name": "TRIPLOCK fraud-ring detection in dynamic claim graphs",
+   "value": 3171000,
+   "programme_id": "AMB-P05",
+   "overview": "2017 temporal motif features cut false ring alerts by 40% but missed slow-forming rings. 2018 explores incremental graph updates and multi-scale time windows on the 45m-node graph. This year: Achieved: slow-ring miss rate cut from 45% to 17%, and daily incremental updates in 3.6 hours at the current graph size. Open: super-linear growth of update cost in dense regions. Excluded: investigator tooling and referral operations. March 2018: False alerts back to 2017 level; miss rate 22%. June 2018: Daily update in 3.6 hours on the 52m-node graph. September 2018: Update time grew super-linearly to 7.2 hours in dense regions. November 2018: Slow-ring miss rate 17%. December 2018: Scalability to daily refresh in 2 hours planned for 2019."
+  },
+  {
+   "rank": 9,
+   "project_id": "AMB-2017-003",
+   "name": "TRIPLOCK entity resolution at scale",
+   "value": 2905000,
+   "programme_id": "AMB-P05",
+   "overview": "2017 learned blocking reduced comparisons 1,000-fold but recall dropped on transliterated names. 2018 explores character-level similarity models and adversarial variation by fraudsters. This year: Achieved: recall 95.5% and precision 97.6%, with transliterated names handled. Open: scale testing at 60m records and closure of the workstream (2019). Excluded: case-management integration. January 2018: Training set built. March 2018: Recall on transliterated names rose from 61% to 86%. June 2018: Overall recall 94%, precision 97.1%. August 2018: Precision recovered to 97.6%. October 2018: Recall 95.5%. December 2018: 7.1 hours. Programme: TRIPLOCK: network analytics for organised claims and application fraud (2017-2022)."
+  },
+  {
+   "rank": 10,
+   "project_id": "AMB-2018-001",
+   "name": "TRAX CrashSense smartphone crash-severity estimation",
+   "value": 2842000,
+   "programme_id": "AMB-P01",
+   "overview": "CrashSense: estimate crash severity from phone sensors alone (no black box), to trigger emergency response and fast-track injury claims. Phone sensors saturate at 8-16 g and sample irregularly in background mode; whether severity can be inferred reliably is unknown. This year: Achieved: a first quantified severity estimate from phones (58% on sled tests, 52% on real crashes), well short of target. Open: fusing other sensors to compensate for saturation and sampling gaps. Excluded: any customer-facing emergency feature, which was not built. July 2018: The pulse was missed altogether in 22% of tests on one OS. September 2018: 52% three-class accuracy. November 2018: Phones in bags and footwells account for most errors. December 2018: Hypotheses documented."
+  },
+  {
+   "rank": 11,
+   "project_id": "AMB-2018-004",
+   "name": "VERITAS medical-report information extraction",
+   "value": 2782000,
+   "programme_id": "AMB-P06",
+   "overview": "Extracts injury types, prognosis periods and causation statements from medical reports in whiplash claims using BiLSTM-CRF sequence labelling. Public clinical NLP models were trained on US hospital notes and performed poorly on UK medico-legal reports. Rank 11, the first VERITAS workstream. The team labelled 3,400 UK medico-legal reports and trained a BiLSTM-CRF sequence labeller with domain word embeddings. Injury-entity F1 reached 0.78, against 0.52 for a public clinical model trained on US hospital notes. Prognosis-period extraction was the weakest element. The work continues in 2019 with newly published contextual language models. Programme: VERITAS: document intelligence for claims and underwriting documents (2018-2022). This is the project's first year in the claim. By qualifying expenditure it ranks 11 of the top 20 in FY2018, so it is summarised here and not described in detail in the AIF."
+  },
+  {
+   "rank": 12,
+   "project_id": "AMB-2017-005",
+   "name": "SOLSTICE distributed gradient-boosting training",
+   "value": 2473000,
+   "programme_id": "AMB-P03",
+   "overview": "2017 distributed boosting trained on 200m rows but results differed across runs. 2018 targets bit-reproducible training for model governance. Rank 12, part of SOLSTICE. In 2017 distributed training ran on all 200m rows in 4.8 hours, within 0.15 Gini of exact training, but 0.4% of splits differed between runs. In 2018 a deterministic tree-reduction scheme with fixed partition ordering gave bit-identical results on a fixed cluster size. Reproducibility on elastic clusters remains open for 2019. Programme: SOLSTICE: real-time big-data pricing engine programme (2017-2021). The project continues into the following year. By qualifying expenditure it ranks 12 of the top 20 in FY2018, so it is summarised here and not described in detail in the AIF."
+  },
+  {
+   "rank": 13,
+   "project_id": "AMB-2018-005",
+   "name": "ATLAS utility-preserving pseudonymisation for pricing data",
+   "value": 2419000,
+   "programme_id": "AMB-P07",
+   "overview": "Pseudonymisation and differential-privacy techniques for pricing data shared with reinsurers and data scientists under GDPR, while keeping model accuracy. Standard k-anonymity destroyed fine-grained geography used in pricing. Rank 13, the first ATLAS workstream, started when GDPR came into force. The team found that standard k-anonymity generalisation destroyed the postcode-sector geography that pricing models need, costing 2.1 Gini points. Keyed pseudonymisation combined with a spatial noise mechanism kept pricing accuracy within 0.3 Gini while meeting the re-identification risk target. Differential privacy for reinsurer data sharing follows in 2019. Programme: ATLAS: privacy-preserving data engineering (2018-2021). This is the project's first year in the claim. By qualifying expenditure it ranks 13 of the top 20 in FY2018, so it is summarised here and not described in detail in the AIF."
+  },
+  {
+   "rank": 14,
+   "project_id": "AMB-2016-004",
+   "name": "LEDGER inter-insurer subrogation settlement ledger",
+   "value": 2212000,
+   "programme_id": "AMB-P02",
+   "overview": "2017 reached 420 tps. 2018 consortium pilot with four insurers meets 500 tps with selective disclosure; R&D closes Q3 2018 when the consortium decides not to move to production. Rank 14, final year of the LEDGER ledger workstream. In 2017 the design reached 420 tps across sites, with selective disclosure. In a four-insurer pilot in Q3 2018, with replayed market traffic, it reached 500 tps and resolved 37 test disputes through arbiter disclosure. The technical targets were met. The consortium then declined to fund production, and R&D closed in September 2018. Programme: LEDGER: permissioned distributed-ledger research for inter-insurer settlement and parametric cover (2016-2018). This is the project's final year in the claim, and later work is excluded. By qualifying expenditure it ranks 14 of the top 20 in FY2018, so it is summarised here and not described in detail in the AIF."
+  },
+  {
+   "rank": 15,
+   "project_id": "AMB-2018-009",
+   "name": "TERRA roof type and building footprint from aerial imagery",
+   "value": 1856000,
+   "programme_id": "AMB-P04",
+   "overview": "Infers roof type and building footprint from aerial imagery with CNNs, to fill gaps in home underwriting data. Explores transfer learning with limited UK labels. Rank 15, part of TERRA. CNNs pretrained on general imagery were fine-tuned on 22,000 UK aerial tiles labelled with roof type and footprint, to fill gaps in home underwriting data. Accuracy reached 87% for roof type in 2018, with flat-roof extensions the main source of error. The work finishes in 2019. Programme: TERRA: property-level geospatial peril modelling (flood, subsidence, climate) (2016-2022). This is the project's first year in the claim. By qualifying expenditure it ranks 15 of the top 20 in FY2018, so it is summarised here and not described in detail in the AIF."
+  },
+  {
+   "rank": 16,
+   "project_id": "AMB-2018-013",
+   "name": "Vehicle make and model recognition from photos",
+   "value": 1645000,
+   "programme_id": null,
+   "overview": "Recognises vehicle make and model from customer photos with CNNs as a first step towards image-based claims; precursor to PRISMATIC. Rank 16, a precursor to computer-vision claims work. The team trained a CNN classifier on 180,000 customer and listing photos to recognise vehicle make and model from damage photos. It reached 91% top-1 accuracy on undamaged views but 68% on damaged views. The findings fed the PRISMATIC feasibility study in 2019. The project ended in December 2018. Programme: Stand-alone project outside the long-running programmes. This is the project's first year in the claim. By qualifying expenditure it ranks 16 of the top 20 in FY2018, so it is summarised here and not described in detail in the AIF."
+  },
+  {
+   "rank": 17,
+   "project_id": "AMB-2018-011",
+   "name": "ATLAS right-to-erasure propagation across analytical stores",
+   "value": 1374000,
+   "programme_id": "AMB-P07",
+   "overview": "Propagates GDPR erasure requests through data lakes, model training snapshots and backups. Explores how to prove erasure without destroying lineage for model governance. Rank 17, part of ATLAS. GDPR erasure requests had to reach data lakes, training snapshots and backups. The team designed per-subject encryption keys (crypto-shredding) with a lineage register, so that erasure could be proved without breaking the reproducibility of models. A prototype covered 60% of data stores in 2018. The work completes in 2019. Programme: ATLAS: privacy-preserving data engineering (2018-2021). This is the project's first year in the claim. By qualifying expenditure it ranks 17 of the top 20 in FY2018, so it is summarised here and not described in detail in the AIF."
+  },
+  {
+   "rank": 18,
+   "project_id": "AMB-2018-006",
+   "name": "Vehicle valuation from open listings data",
+   "value": 1283000,
+   "programme_id": null,
+   "overview": "Estimates vehicle market values from scraped open listings with noisy mileage and trim data, for total-loss settlement. Rank 18. The team estimated market values of vehicles for total-loss settlement from 3.2m scraped open listings with noisy mileage, trim and condition descriptions. A hedonic gradient-boosting model with listing de-duplication reached 6.8% median error against engineer valuations. It was a stand-alone project and closed in December 2018. Programme: Stand-alone project outside the long-running programmes. This is the project's first year in the claim. By qualifying expenditure it ranks 18 of the top 20 in FY2018, so it is summarised here and not described in detail in the AIF."
+  },
+  {
+   "rank": 19,
+   "project_id": "AMB-2018-012",
+   "name": "Claim-level reserving with gradient boosting",
+   "value": 1267000,
+   "programme_id": null,
+   "overview": "Claim-level reserving with gradient boosting on open claims, replacing aggregate triangles for attritional motor claims. Explores censoring and development-pattern drift. Rank 19. Actuarial modellers tested claim-level reserving with gradient boosting on open attritional motor claims as an alternative to aggregate triangles. They dealt with right-censoring and drift in development patterns after the 2017 discount-rate change. The prediction error of the reserve fell by 14% in back-testing. It was a stand-alone project and closed in 2018. Programme: Stand-alone project outside the long-running programmes. This is the project's first year in the claim. By qualifying expenditure it ranks 19 of the top 20 in FY2018, so it is summarised here and not described in detail in the AIF."
+  },
+  {
+   "rank": 20,
+   "project_id": "AMB-2018-010",
+   "name": "Edge dashcam incident detection feasibility",
+   "value": 1165000,
+   "programme_id": null,
+   "overview": "Feasibility of incident detection on low-power dashcam processors. Tests whether compact CNNs can run at usable frame rates on 2018 edge hardware. Rank 20. A feasibility study tested whether compact CNNs could detect incidents on 2018 low-power dashcam processors at a usable frame rate. A pruned network reached 9 frames per second with 81% incident recall, below the 15 fps target. The study closed in November 2018 and was not taken forward. Programme: Stand-alone project outside the long-running programmes. This is the project's first year in the claim. By qualifying expenditure it ranks 20 of the top 20 in FY2018, so it is summarised here and not described in detail in the AIF."
+  }
+ ],
+ "aif_briefs": [
+  {
+   "rank": 1,
+   "project_id": "AMB-2017-001",
+   "project_name": "SOLSTICE real-time pricing engine core",
+   "value": 5309000,
+   "programme": "SOLSTICE: real-time big-data pricing engine programme (2017-2021)",
+   "field_science_technology": "Computer science: low-latency machine learning systems - compiled tree-ensemble scoring for 3,000-factor pricing models under concurrent load",
+   "dates": "January 2018 - December 2018 (second year; planned to close 2020)",
+   "people": [
+    "Dr Rhiannon Talbot, Head of Pricing Science, PhD Statistical Learning, FIA (competent professional)",
+    "Kwame Adebayo-Ross, Distributed Systems Lead, MSc Distributed Computing (competent professional)",
+    "Dr Tobias Rennick, Chief Technology Officer, PhD Distributed Systems, CEng (competent professional)"
+   ],
+   "baseline_facts": [
+    "At the end of 2017 the SOLSTICE engine scored 1,200-factor ensembles at 50 ms (99th percentile) at 1,000 quotes/s, using branch-free compiled trees, frequency-ordered node arrays and factor pre-aggregation.",
+    "At 3,000 factors and depth 10, latency rose non-linearly to 180 ms. The cause was cache misses across thousands of deep trees.",
+    "Exact parity with the training library had been achieved after fixing the routing of missing values (0.3% of quotes in 2017).",
+    "Published work on tree inference (2017-2018) addressed shallow web-ranking trees. Its quoted speed-ups came from SIMD evaluation of trees of depth 6 or less.",
+    "Aggregator peak demand reached 1,900 quotes/s in 2018, and the target remains 2,000 quotes/s.",
+    "No published system reported sub-100 ms 99th-percentile scoring for deep ensembles over thousands of sparse features."
+   ],
+   "advance_facts": [
+    "3,000-factor ensembles of depth 10 scored at 50 ms (99th percentile).",
+    "2,000 quotes/s throughput on the production-equivalent cluster.",
+    "Latency that scales linearly, not super-linearly, with tree depth, through a new memory layout.",
+    "An extension of compiled tree inference to the deep, sparse regime of insurance pricing."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether a cache-aware layout (grouping hot paths of many trees together) could remove the non-linear growth with depth.",
+     "why_not_readily_deducible": "Which paths are hot depends on the quote distribution, and whether a static layout would hold under changing traffic was unknown."
+    },
+    {
+     "uncertainty": "Whether SIMD evaluation, published for shallow trees, could be adapted to deep trees with heavy missingness.",
+     "why_not_readily_deducible": "The branch divergence caused by missing values was expected to defeat vectorisation, but by how much was unknown."
+    },
+    {
+     "uncertainty": "Whether throughput could reach 2,000 quotes/s without breaking the latency target.",
+     "why_not_readily_deducible": "Contention for memory bandwidth at high concurrency had not been characterised."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2018",
+     "activity": "Profiled 3,000-factor scoring with hardware counters.",
+     "result": "64% of time was spent in last-level cache misses."
+    },
+    {
+     "date": "March 2018",
+     "activity": "Hot-path layout: nodes reordered by visit probability estimated from 30 days of quotes.",
+     "result": "Depth-10 latency fell from 180 ms to 95 ms."
+    },
+    {
+     "date": "May 2018",
+     "activity": "Adapted SIMD evaluation, scoring 8 trees in lock-step with a missing-value mask.",
+     "result": "Gain of only 9%, because of divergence. Kept for shallow sub-ensembles only."
+    },
+    {
+     "date": "July 2018",
+     "activity": "Quantised thresholds (16-bit) to shrink node size.",
+     "result": "Depth-10 latency 61 ms, with exact parity preserved by verifying at the boundaries."
+    },
+    {
+     "date": "September 2018",
+     "activity": "Factor-group caching across the quote variants requested in one session.",
+     "result": "50 ms at 3,000 factors."
+    },
+    {
+     "date": "November 2018",
+     "activity": "Load test at 2,000 quotes/s.",
+     "result": "Latency held only to 1,400 quotes/s; above that, memory bandwidth saturated."
+    },
+    {
+     "date": "December 2018",
+     "activity": "Documented the layout method and the throughput limit.",
+     "result": "Sharding and pre-scoring planned for 2019."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Resolved: 50 ms (99th percentile) for 3,000-factor, depth-10 ensembles, with linear scaling in depth through the hot-path layout.",
+    "Open: throughput above 1,400 quotes/s.",
+    "Excluded: pricing analysts' model refreshes, aggregator connections and release management."
+   ],
+   "era_notes": "Use: GDPR (in force from 25 May 2018), CNNs, LSTMs, BiLSTM-CRF, edge computing, streaming (Kafka-style) platforms, gradient boosting. Avoid: BERT and transformers (not yet used in practice here), LLM, generative AI, COVID, foundation models.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 2,
+   "project_id": "AMB-2018-002",
+   "project_name": "SOLSTICE streaming feature store",
+   "value": 4274000,
+   "programme": "SOLSTICE: real-time big-data pricing engine programme (2017-2021)",
+   "field_science_technology": "Computer science: data systems - point-in-time-correct feature computation for real-time machine learning, eliminating training/serving skew",
+   "dates": "February 2018 - December 2018 (first year; planned to 2020)",
+   "people": [
+    "Callum Strachan, Senior Data Engineer, MSc Computer Science (competent professional)",
+    "Dr Rhiannon Talbot, Head of Pricing Science, PhD Statistical Learning, FIA (competent professional)",
+    "Kwame Adebayo-Ross, Distributed Systems Lead, MSc Distributed Computing (competent professional)"
+   ],
+   "baseline_facts": [
+    "SOLSTICE models use quote-time features such as recent quote velocity for the same vehicle, external data look-ups and prior-claims checks.",
+    "Training features were computed in batch from the data warehouse, and serving features by separate live code. The two diverged: in 2017 Amberlay measured a 2-3 Gini point loss in live performance compared with offline estimates.",
+    "Point-in-time correctness (using only data available at the moment of the quote) was hard in batch training, because warehouse tables were overwritten.",
+    "Published feature-store designs from large technology firms (2017) described the concept, but not the point-in-time joins needed for insurance data with late corrections.",
+    "Amberlay's quote store holds 2.1 billion historical quotes."
+   ],
+   "advance_facts": [
+    "One feature definition used for both training and serving, with measured skew below 0.2 Gini points.",
+    "Point-in-time-correct reconstruction of features for any historical quote.",
+    "Feature freshness under 1 second for streaming features at 2,000 quotes/s."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether point-in-time joins over 2.1bn quotes with late-arriving corrections can be computed efficiently.",
+     "why_not_readily_deducible": "Naive as-of joins scale poorly, and the cost at this volume was unknown."
+    },
+    {
+     "uncertainty": "Whether one feature definition can compile to both batch and streaming execution with identical results.",
+     "why_not_readily_deducible": "The two engines differ in windowing semantics and late-data handling."
+    },
+    {
+     "uncertainty": "Whether the live store can meet sub-second freshness without breaking the scoring latency budget.",
+     "why_not_readily_deducible": "The latency of writing and reading the online store under load was unknown."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "February 2018",
+     "activity": "Quantified skew per feature for 140 features.",
+     "result": "23 features accounted for 90% of the skew."
+    },
+    {
+     "date": "April 2018",
+     "activity": "Event-sourced history: all source changes stored as time-stamped events.",
+     "result": "Point-in-time reconstruction possible; storage of 38 TB."
+    },
+    {
+     "date": "June 2018",
+     "activity": "As-of join algorithm using sorted partitions and interval indexes.",
+     "result": "Full rebuild of training features in 7 hours, against an estimated 9 days for naive joins."
+    },
+    {
+     "date": "August 2018",
+     "activity": "Single feature DSL compiled to batch and streaming jobs.",
+     "result": "Identical values for 99.2% of feature instances; differences traced to window boundaries."
+    },
+    {
+     "date": "October 2018",
+     "activity": "Aligned window semantics.",
+     "result": "Identical for 99.97%; measured skew 0.3 Gini."
+    },
+    {
+     "date": "December 2018",
+     "activity": "Streaming features with sub-second freshness.",
+     "result": "Not yet achieved: p95 freshness of 4 s. Carried to 2019."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Achieved: point-in-time reconstruction and a single feature DSL that cut skew from 2-3 Gini to 0.3 Gini for batch features.",
+    "Open: sub-second freshness for streaming features.",
+    "Excluded: routine onboarding of new features by analysts."
+   ],
+   "era_notes": "Use: GDPR (in force from 25 May 2018), CNNs, LSTMs, BiLSTM-CRF, edge computing, streaming (Kafka-style) platforms, gradient boosting. Avoid: BERT and transformers (not yet used in practice here), LLM, generative AI, COVID, foundation models.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 3,
+   "project_id": "AMB-2017-002",
+   "project_name": "TERRA subsidence prediction from InSAR",
+   "value": 3531000,
+   "programme": "TERRA: property-level geospatial peril modelling (flood, subsidence, climate) (2016-2022)",
+   "field_science_technology": "Earth sciences: remote sensing - densifying InSAR coverage under vegetation for property-level subsidence prediction",
+   "dates": "January 2018 - December 2018 (second year; planned to 2020)",
+   "people": [
+    "Dr Sebastian Moorcroft, Head of Catastrophe & Geospatial Modelling, PhD Hydrology (competent professional)"
+   ],
+   "baseline_facts": [
+    "In 2017 TERRA's InSAR subsidence model reached Gini 0.44 for property-level subsidence claims, double the 1 km susceptibility grid (0.22).",
+    "Persistent-scatterer coverage was available for 72% of properties overall, but only 38% of properties with large trees within 10 m, the highest-risk group.",
+    "Distributed-scatterer InSAR methods published in 2015-2017 can add points over fields and gardens, but they had not been tested on UK suburban gardens with mixed cover.",
+    "Tree data from aerial imagery added only 0.03 Gini in 2017.",
+    "The 2018 summer was hot and dry, a natural experiment with a surge of subsidence claims expected in autumn."
+   ],
+   "advance_facts": [
+    "Restore usable InSAR signal for at least 70% of vegetated properties.",
+    "Gini of at least 0.5 for property-level subsidence claims.",
+    "Interaction terms between tree proximity, soil and measured motion, which were not modelled in published work."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether distributed-scatterer processing gives usable motion estimates in small, mixed-cover suburban gardens.",
+     "why_not_readily_deducible": "Coherence in gardens is low and seasonal, and whether estimates would be usable was unknown."
+    },
+    {
+     "uncertainty": "Whether motion measured on neighbouring hard surfaces can be transferred to vegetated plots.",
+     "why_not_readily_deducible": "The spatial correlation of shrink-swell motion at 10-30 m had not been measured."
+    },
+    {
+     "uncertainty": "Whether the model would anticipate the 2018 dry-summer surge.",
+     "why_not_readily_deducible": "No dry summer had occurred within the InSAR record."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2018",
+     "activity": "Distributed-scatterer processing on three clay areas.",
+     "result": "Points per km2 increased 2.8-fold."
+    },
+    {
+     "date": "March 2018",
+     "activity": "Coherence filtering tuned for gardens.",
+     "result": "Coverage for vegetated properties rose from 38% to 61%."
+    },
+    {
+     "date": "June 2018",
+     "activity": "Spatial interpolation of motion from neighbouring surfaces with kriging.",
+     "result": "Coverage 70%, with interpolation error of 1.9 mm/yr."
+    },
+    {
+     "date": "August 2018",
+     "activity": "Tree-soil-motion interaction terms.",
+     "result": "Gini 0.51."
+    },
+    {
+     "date": "November 2018",
+     "activity": "Compared the predicted autumn surge with actual claims notified to the end of November.",
+     "result": "Top-decile properties held 38% of surge claims."
+    },
+    {
+     "date": "December 2018",
+     "activity": "Documented results.",
+     "result": "Forward prediction of surges planned for 2019."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Achieved: vegetated coverage raised from 38% to 70%, and Gini raised from 0.44 to 0.51.",
+    "Open: forecasting surges from dry-season motion before claims arrive.",
+    "Excluded: changes to claims handling and surveyor deployment."
+   ],
+   "era_notes": "Use: GDPR (in force from 25 May 2018), CNNs, LSTMs, BiLSTM-CRF, edge computing, streaming (Kafka-style) platforms, gradient boosting. Avoid: BERT and transformers (not yet used in practice here), LLM, generative AI, COVID, foundation models.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 4,
+   "project_id": "AMB-2016-006",
+   "project_name": "TERRA property-level flood depth model",
+   "value": 3386000,
+   "programme": "TERRA: property-level geospatial peril modelling (flood, subsidence, climate) (2016-2022)",
+   "field_science_technology": "Earth sciences: computational hydrology - representing flood defences and quantifying per-property uncertainty in a surrogate flood depth model",
+   "dates": "January 2018 - December 2018 (third year; planned to close 2019)",
+   "people": [
+    "Dr Sebastian Moorcroft, Head of Catastrophe & Geospatial Modelling, PhD Hydrology (competent professional)"
+   ],
+   "baseline_facts": [
+    "At the end of 2017 TERRA's surrogate gave fluvial depth within 0.29 m and pluvial depth within 0.41 m of full 2D hydraulic models, using drainage-capacity proxies and kerb and wall barriers from LiDAR.",
+    "Behind flood defences the surrogate over-predicted. 23% of defended properties were modelled as flooding at the 1-in-100 return period, against about 5% expected.",
+    "Defence data were available nationally as line features with standards of protection, but with gaps and uncertain crest heights.",
+    "The model gave point estimates only. Underwriters needed an uncertainty range per property.",
+    "Published flood emulators gave no property-level uncertainty."
+   ],
+   "advance_facts": [
+    "Correct representation of defences, cutting false flooding behind defences from 23% to under 6% at 1-in-100.",
+    "Calibrated per-property uncertainty: 90% intervals that contain the full-model depth 90% of the time.",
+    "Breach and overtopping scenarios represented in the surrogate."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "How to encode line-feature defences, with uncertain crest heights, in a surrogate trained on terrain features.",
+     "why_not_readily_deducible": "Defences change flow paths non-locally, which a per-property surrogate does not naturally represent."
+    },
+    {
+     "uncertainty": "Whether quantile regression or ensemble methods could give calibrated intervals given errors that are correlated in space.",
+     "why_not_readily_deducible": "Calibration under spatial correlation was unknown for this model class."
+    },
+    {
+     "uncertainty": "Whether breach scenarios could be learnt from a limited number of full-model breach runs.",
+     "why_not_readily_deducible": "Each breach run is expensive, and the number needed was unknown."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2018",
+     "activity": "Ran full hydraulic models with defences for 22 defended catchments.",
+     "result": "430,000 defended property depths."
+    },
+    {
+     "date": "April 2018",
+     "activity": "Defence-aware features: protected-area masks and distance along the flow path to the defence.",
+     "result": "False flooding fell from 23% to 9%."
+    },
+    {
+     "date": "June 2018",
+     "activity": "Crest-height uncertainty sampled in training.",
+     "result": "False flooding 6.4%."
+    },
+    {
+     "date": "August 2018",
+     "activity": "Quantile gradient boosting for intervals.",
+     "result": "90% intervals covered 81%: under-dispersed."
+    },
+    {
+     "date": "October 2018",
+     "activity": "Spatial block bootstrap ensemble.",
+     "result": "Coverage 88%."
+    },
+    {
+     "date": "December 2018",
+     "activity": "Breach scenarios from 40 breach runs.",
+     "result": "Breach depths within 0.5 m; documented."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Achieved: false flooding behind defences cut to 6.4%, 90% intervals with 88% coverage, and breach scenarios added.",
+    "Open for 2019: validation against a real flood event and codification.",
+    "Excluded: underwriting referral rules and pricing loads."
+   ],
+   "era_notes": "Use: GDPR (in force from 25 May 2018), CNNs, LSTMs, BiLSTM-CRF, edge computing, streaming (Kafka-style) platforms, gradient boosting. Avoid: BERT and transformers (not yet used in practice here), LLM, generative AI, COVID, foundation models.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 5,
+   "project_id": "AMB-2018-003",
+   "project_name": "SOLSTICE monotone-constrained interpretable boosting",
+   "value": 3377000,
+   "programme": "SOLSTICE: real-time big-data pricing engine programme (2017-2021)",
+   "field_science_technology": "Computer science: statistical machine learning - gradient boosting with monotonicity and interaction constraints for interpretable insurance pricing",
+   "dates": "March 2018 - December 2018 (first year; planned to 2021)",
+   "people": [
+    "Dr Rhiannon Talbot, Head of Pricing Science, PhD Statistical Learning, FIA (competent professional)"
+   ],
+   "baseline_facts": [
+    "Amberlay's gradient-boosted pricing models improved Gini by about 4 points over the GLM rating structure, but individual factor effects could not be explained to customers or reviewers.",
+    "Published monotone-constrained boosting (available in open-source libraries from 2017) enforces monotonic effects. On Amberlay's data it lost about 60% of the accuracy gain over GLMs.",
+    "Partial-dependence and Shapley-value explanations (2017) explain individual predictions, but do not give a fixed rating table per factor.",
+    "Model governance and the regulator expected pricing factors to be explainable and, for some factors (such as no-claims years), monotonic.",
+    "No published method produced boosted models whose effects could be read as factor tables without large accuracy loss."
+   ],
+   "advance_facts": [
+    "Keep at least 70% of the boosting accuracy gain while enforcing monotonicity on 40 designated factors.",
+    "A model whose main effects can be extracted as tables.",
+    "A method that advances constrained boosting for tabular insurance data."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Why monotone constraints lose so much accuracy, and whether constraining only main effects would preserve it.",
+     "why_not_readily_deducible": "Interactions between constrained and unconstrained factors are the suspected cause, but this was not established."
+    },
+    {
+     "uncertainty": "Whether limiting the order of interactions keeps accuracy.",
+     "why_not_readily_deducible": "The accuracy cost of restricting interaction order was unknown."
+    },
+    {
+     "uncertainty": "Whether extracted tables reproduce the model's predictions closely enough.",
+     "why_not_readily_deducible": "The approximation error depends on residual interactions."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "March 2018",
+     "activity": "Benchmarked library monotone constraints on 40 factors.",
+     "result": "Kept 41% of the gain."
+    },
+    {
+     "date": "May 2018",
+     "activity": "Diagnosed: constraints suppressed splits involving interactions.",
+     "result": "Interaction-aware split selection designed."
+    },
+    {
+     "date": "July 2018",
+     "activity": "Constraints applied to main effects only, with interactions limited to depth 2.",
+     "result": "Kept 64%."
+    },
+    {
+     "date": "September 2018",
+     "activity": "Staged training: main-effect trees first, then interaction trees.",
+     "result": "Kept 70%."
+    },
+    {
+     "date": "November 2018",
+     "activity": "Extracted main-effect tables.",
+     "result": "Tables reproduced predictions within 1.5% for 93% of quotes."
+    },
+    {
+     "date": "December 2018",
+     "activity": "Documented the method.",
+     "result": "Interaction extraction planned for 2019."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Achieved: 70% of the gain kept with full monotonicity, and main effects extractable as tables.",
+    "Open: extracting interactions as tables.",
+    "Excluded: pricing committee approval and filing."
+   ],
+   "era_notes": "Use: GDPR (in force from 25 May 2018), CNNs, LSTMs, BiLSTM-CRF, edge computing, streaming (Kafka-style) platforms, gradient boosting. Avoid: BERT and transformers (not yet used in practice here), LLM, generative AI, COVID, foundation models.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 6,
+   "project_id": "AMB-2016-003",
+   "project_name": "TRAX claims-linked driver risk score",
+   "value": 3350000,
+   "programme": "TRAX: Amberlay's telematics sensing and driver-risk inference programme (2016-2019) for the Roadmark young-driver product",
+   "field_science_technology": "Computer science: statistical machine learning - credibility-weighted telematics risk scoring for new customers with few observed trips",
+   "dates": "January 2018 - June 2018 (final year; R&D ended June 2018)",
+   "people": [
+    "Dr Owen Prendergast, Head of Telematics Science, PhD Signal Processing (competent professional)",
+    "Dr Helena Vasquez-Ridley, Chief Data & Analytics Officer, PhD Statistics (competent professional)"
+   ],
+   "baseline_facts": [
+    "In 2017 the device-normalised hierarchical model gave +5.4 Gini over the non-telematics rating model on unseen handsets, and a 3.8% median score change when customers switched handset.",
+    "For customers with fewer than 20 trips, scores were unstable. The rank correlation between the score after 10 trips and after 100 trips was only 0.48.",
+    "About 30% of new Roadmark customers have fewer than 20 trips in their first month, when the first premium adjustment is made.",
+    "Actuarial credibility theory (Bühlmann-type) was well established for claim counts but had not been applied to behaviour features with device effects.",
+    "No published telematics method gave a calibrated score for very short histories."
+   ],
+   "advance_facts": [
+    "Rank correlation of at least 0.75 between the early (10-trip) and mature scores.",
+    "A credibility-weighted score that keeps the Gini of the full model.",
+    "Validated behaviour for new customers, completing the model for codification."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether credibility weighting toward a prior based on rating factors could stabilise early scores without washing out the signal.",
+     "why_not_readily_deducible": "The balance depends on the variance of behaviour between and within drivers, which had not been estimated for phone data."
+    },
+    {
+     "uncertainty": "Whether early trips are representative of later driving.",
+     "why_not_readily_deducible": "New drivers may behave differently in their first weeks."
+    },
+    {
+     "uncertainty": "How device normalisation interacts with credibility weighting.",
+     "why_not_readily_deducible": "Both shrink estimates, and the combined effect was untested."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2018",
+     "activity": "Estimated within-driver and between-driver variance of behaviour features.",
+     "result": "The within-driver share was 71% for 10-trip windows."
+    },
+    {
+     "date": "February 2018",
+     "activity": "Bühlmann-type credibility weighting toward a prior based on rating factors.",
+     "result": "Rank correlation rose from 0.48 to 0.69."
+    },
+    {
+     "date": "March 2018",
+     "activity": "Test of representativeness for first-week driving.",
+     "result": "First-week trips are 12% gentler; a correction factor was added."
+    },
+    {
+     "date": "April 2018",
+     "activity": "Joint shrinkage with device effects.",
+     "result": "Rank correlation 0.77, with Gini unchanged."
+    },
+    {
+     "date": "June 2018",
+     "activity": "Final validation and codification.",
+     "result": "Model specification completed and R&D ended."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Resolved in June 2018: early-score rank correlation of 0.77 with full-model Gini maintained, and the method codified.",
+    "R&D ended in June 2018. Deployment into Roadmark pricing and its monitoring are excluded.",
+    "No further R&D on the risk score is claimed after 2018."
+   ],
+   "era_notes": "Use: GDPR (in force from 25 May 2018), CNNs, LSTMs, BiLSTM-CRF, edge computing, streaming (Kafka-style) platforms, gradient boosting. Avoid: BERT and transformers (not yet used in practice here), LLM, generative AI, COVID, foundation models.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 7,
+   "project_id": "AMB-2016-001",
+   "project_name": "TRAX trip segmentation and driver identification",
+   "value": 3237000,
+   "programme": "TRAX: Amberlay's telematics sensing and driver-risk inference programme (2016-2019) for the Roadmark young-driver product",
+   "field_science_technology": "Computer science: machine learning - identifying individual drivers within a household from smartphone driving signatures",
+   "dates": "January 2018 - September 2018 (final year; R&D ended September 2018)",
+   "people": [
+    "Dr Owen Prendergast, Head of Telematics Science, PhD Signal Processing (competent professional)",
+    "Dr Lucia Fenwright, Principal Data Scientist, PhD inertial sensing, MSc Machine Learning (competent professional)"
+   ],
+   "baseline_facts": [
+    "In 2017 TRAX separated driver from passenger trips with 93% accuracy on iOS and 94% on Android, from a single gap-tolerant feature specification with an LSTM sequence model.",
+    "Identification of individual drivers in two-driver households reached 74% against an 80% target. Errors were concentrated where the drivers had similar styles.",
+    "Published driver fingerprinting used CAN-bus data at high rates. There were no phone-based results.",
+    "Labelled data: 410 two-driver households and 90 households with three or more drivers.",
+    "Household identification matters because Roadmark prices named young drivers separately from parents."
+   ],
+   "advance_facts": [
+    "At least 80% household driver identification in two-driver households.",
+    "Characterised accuracy in households with three or more drivers.",
+    "Codified driver-signature features usable in pricing and claims."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether adding routine features (time of day, typical routes) to driving-style features could separate similar drivers.",
+     "why_not_readily_deducible": "Routine features may be shared by family members, and their discriminating power was unknown."
+    },
+    {
+     "uncertainty": "Whether signatures stay stable over months as young drivers gain experience.",
+     "why_not_readily_deducible": "Driving style changes with experience, which could make signatures drift."
+    },
+    {
+     "uncertainty": "How accuracy degrades with more drivers in the household.",
+     "why_not_readily_deducible": "There were very few labelled households with three or more drivers."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2018",
+     "activity": "Added routine features to the metric-learning model.",
+     "result": "Two-driver accuracy 79%."
+    },
+    {
+     "date": "March 2018",
+     "activity": "Drift study on young drivers over 6 months.",
+     "result": "Signature similarity fell by 18%; rolling re-enrolment added."
+    },
+    {
+     "date": "May 2018",
+     "activity": "Combined style and routine embeddings with rolling enrolment.",
+     "result": "83% in two-driver households."
+    },
+    {
+     "date": "July 2018",
+     "activity": "Evaluation in households with three or more drivers.",
+     "result": "71%, with confusion concentrated between same-age siblings."
+    },
+    {
+     "date": "September 2018",
+     "activity": "Final characterisation and documentation.",
+     "result": "Method codified; R&D ended."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Resolved in September 2018: 83% in two-driver households and 71% in households with three or more drivers, characterised and documented.",
+    "Integration into Roadmark and any routine retraining are excluded.",
+    "This is the final year of the workstream."
+   ],
+   "era_notes": "Use: GDPR (in force from 25 May 2018), CNNs, LSTMs, BiLSTM-CRF, edge computing, streaming (Kafka-style) platforms, gradient boosting. Avoid: BERT and transformers (not yet used in practice here), LLM, generative AI, COVID, foundation models.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 8,
+   "project_id": "AMB-2017-004",
+   "project_name": "TRIPLOCK fraud-ring detection in dynamic claim graphs",
+   "value": 3171000,
+   "programme": "TRIPLOCK: network analytics for organised claims and application fraud (2017-2022)",
+   "field_science_technology": "Computer science: graph algorithms - incremental temporal motif detection for slow-forming fraud rings in a 45m-node claims graph",
+   "dates": "January 2018 - December 2018 (second year; planned to 2020)",
+   "people": [
+    "Dr Mei-Lin Hartigan, Head of Counter-Fraud Analytics, PhD Graph Algorithms (competent professional)",
+    "Dr Ingrid Solvang, Principal Research Scientist, graph and fraud ML, PhD Machine Learning (competent professional)"
+   ],
+   "baseline_facts": [
+    "In 2017 temporal motif features cut false ring alerts by 40% at equal recall, compared with static community detection, and detected fast-forming rings a median 2.4 months before investigator confirmation.",
+    "Rings forming over more than 6 months were missed in 45% of cases, because motif windows were fixed at 30-90 days.",
+    "Full recomputation of motifs took 31 hours, too slow for daily use.",
+    "Published incremental motif-counting algorithms (2016-2017) were tested on graphs under 1m nodes with simple motifs.",
+    "The graph grew to 52m nodes in 2018."
+   ],
+   "advance_facts": [
+    "Cut the miss rate for slow-forming rings from 45% to under 20%.",
+    "Daily incremental updates in under 4 hours.",
+    "Multi-scale temporal windows on graphs of this size, beyond published incremental methods."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether multi-scale windows (30 days to 12 months) can capture slow formation without exploding false alerts.",
+     "why_not_readily_deducible": "Longer windows include more legitimate co-occurrence, and the trade-off was unknown."
+    },
+    {
+     "uncertainty": "Whether incremental updates can stay exact as edges age out of windows.",
+     "why_not_readily_deducible": "Removing expired edges from motif counts is harder than adding new ones, and the cost was unknown."
+    },
+    {
+     "uncertainty": "How computation scales as the graph grows.",
+     "why_not_readily_deducible": "Motif-count updates can cascade in dense regions."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2018",
+     "activity": "Multi-scale motif windows (30, 90, 180, 365 days).",
+     "result": "Slow-ring miss rate 24%, with false alerts up 15%."
+    },
+    {
+     "date": "March 2018",
+     "activity": "Window-specific classifiers with growth-rate features.",
+     "result": "False alerts back to 2017 level; miss rate 22%."
+    },
+    {
+     "date": "June 2018",
+     "activity": "Incremental algorithm with expiry handling.",
+     "result": "Daily update in 3.6 hours on the 52m-node graph."
+    },
+    {
+     "date": "September 2018",
+     "activity": "Growth test on projected 60m-node graph.",
+     "result": "Update time grew super-linearly to 7.2 hours in dense regions."
+    },
+    {
+     "date": "November 2018",
+     "activity": "Validated on confirmed 2017-2018 rings.",
+     "result": "Slow-ring miss rate 17%."
+    },
+    {
+     "date": "December 2018",
+     "activity": "Documented results.",
+     "result": "Scalability to daily refresh in 2 hours planned for 2019."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Achieved: slow-ring miss rate cut from 45% to 17%, and daily incremental updates in 3.6 hours at the current graph size.",
+    "Open: super-linear growth of update cost in dense regions.",
+    "Excluded: investigator tooling and referral operations."
+   ],
+   "era_notes": "Use: GDPR (in force from 25 May 2018), CNNs, LSTMs, BiLSTM-CRF, edge computing, streaming (Kafka-style) platforms, gradient boosting. Avoid: BERT and transformers (not yet used in practice here), LLM, generative AI, COVID, foundation models.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 9,
+   "project_id": "AMB-2017-003",
+   "project_name": "TRIPLOCK entity resolution at scale",
+   "value": 2905000,
+   "programme": "TRIPLOCK: network analytics for organised claims and application fraud (2017-2022)",
+   "field_science_technology": "Computer science: machine learning - character-level similarity models for adversarial and transliterated identity matching",
+   "dates": "January 2018 - December 2018 (second year; planned to close 2019)",
+   "people": [
+    "Dr Mei-Lin Hartigan, Head of Counter-Fraud Analytics, PhD Graph Algorithms (competent professional)",
+    "Dr Ingrid Solvang, Principal Research Scientist, graph and fraud ML, PhD Machine Learning (competent professional)",
+    "Callum Strachan, Senior Data Engineer, MSc Computer Science (competent professional)"
+   ],
+   "baseline_facts": [
+    "In 2017 TRIPLOCK entity resolution achieved a 1,200-fold reduction in comparisons through learned blocking, with 97.4% precision and 90% recall, in a 6.5-hour full run on 45m records.",
+    "Transliterated names (from Arabic, South Asian and Eastern European scripts) caused 40% of missed links.",
+    "Phonetic algorithms in common use (Soundex-type) were designed for English names and fail on transliteration variants.",
+    "Character-level neural models for string similarity had been published for record linkage on clean data, but not for adversarial variation.",
+    "Fraudsters deliberately vary dates of birth and address formats as well as names."
+   ],
+   "advance_facts": [
+    "Recall of at least 95% on confirmed ring links, with precision above 97%.",
+    "Robust matching of transliteration variants without hand-built rules for each language.",
+    "Similarity learning for adversarial variation."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether a character-level model trained mostly on English-script names generalises to transliteration variants.",
+     "why_not_readily_deducible": "Few labelled transliterated pairs existed, and transfer was unknown."
+    },
+    {
+     "uncertainty": "Whether learned similarity increases false matches between genuinely different people with common names.",
+     "why_not_readily_deducible": "Common names in some communities are highly concentrated."
+    },
+    {
+     "uncertainty": "How to combine name, date and address evidence when each may be deliberately altered.",
+     "why_not_readily_deducible": "The joint pattern of deliberate variation was not documented."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2018",
+     "activity": "Collected 12,000 transliteration variant pairs from public name lists and confirmed cases.",
+     "result": "Training set built."
+    },
+    {
+     "date": "March 2018",
+     "activity": "Character-level CNN similarity model.",
+     "result": "Recall on transliterated names rose from 61% to 86%."
+    },
+    {
+     "date": "June 2018",
+     "activity": "Adversarial augmentation simulating digit transposition and address variants.",
+     "result": "Overall recall 94%, precision 97.1%."
+    },
+    {
+     "date": "August 2018",
+     "activity": "Name-frequency-aware calibration.",
+     "result": "Precision recovered to 97.6%."
+    },
+    {
+     "date": "October 2018",
+     "activity": "Joint evidence model.",
+     "result": "Recall 95.5%."
+    },
+    {
+     "date": "December 2018",
+     "activity": "Full run on 50m records.",
+     "result": "7.1 hours."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Achieved: recall 95.5% and precision 97.6%, with transliterated names handled.",
+    "Open: scale testing at 60m records and closure of the workstream (2019).",
+    "Excluded: case-management integration."
+   ],
+   "era_notes": "Use: GDPR (in force from 25 May 2018), CNNs, LSTMs, BiLSTM-CRF, edge computing, streaming (Kafka-style) platforms, gradient boosting. Avoid: BERT and transformers (not yet used in practice here), LLM, generative AI, COVID, foundation models.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 10,
+   "project_id": "AMB-2018-001",
+   "project_name": "TRAX CrashSense smartphone crash-severity estimation",
+   "value": 2842000,
+   "programme": "TRAX: Amberlay's telematics sensing and driver-risk inference programme (2016-2019) for the Roadmark young-driver product",
+   "field_science_technology": "Computer science: signal processing and machine learning - estimating vehicle crash severity from smartphone inertial sensors alone",
+   "dates": "March 2018 - December 2018 (first year; continued into 2019)",
+   "people": [
+    "Dr Lucia Fenwright, Principal Data Scientist, PhD inertial sensing, MSc Machine Learning (competent professional)",
+    "Dr Owen Prendergast, Head of Telematics Science, PhD Signal Processing (competent professional)"
+   ],
+   "baseline_facts": [
+    "TRAX's black-box reconstruction (closed 2017) estimated impact direction with 87% accuracy and delta-v within 4.6 km/h, using fitted boxes sampling at 100 Hz.",
+    "Phone accelerometers saturate at 8-16 g, while crash pulses peak at 20-60 g. Background sampling on phones has gaps of up to 2 seconds.",
+    "Published smartphone crash-detection research (2011-2017) detected that a crash had happened, with high false-positive rates, but did not estimate severity.",
+    "Severity estimation would allow emergency response and fast-tracking of injury claims without fitted boxes, which cost Amberlay about 1.5 times more to support than phone-only policies.",
+    "No sled or crash-test dataset with paired phone and reference sensors existed publicly."
+   ],
+   "advance_facts": [
+    "Classify crash severity into three classes (minor, moderate, severe) with at least 85% accuracy from phone data alone.",
+    "Detect crashes with fewer than 1 false alert per 10,000 trips.",
+    "Severity estimation from saturated, irregularly sampled phone signals, which had not been shown before."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether severity can be inferred from saturated accelerometer pulses, using pulse duration and post-saturation behaviour.",
+     "why_not_readily_deducible": "Saturation removes peak information, and whether the remaining features carry enough signal was unknown."
+    },
+    {
+     "uncertainty": "Whether background sampling gaps would miss the crash pulse altogether.",
+     "why_not_readily_deducible": "OS scheduling during sudden events had not been measured."
+    },
+    {
+     "uncertainty": "Whether phone motion inside the cabin (phones thrown around) corrupts the signal beyond use.",
+     "why_not_readily_deducible": "Cabin dynamics of unsecured phones in crashes were unknown."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "March 2018",
+     "activity": "Partnered with a crash-test facility; phones placed in pockets, cradles and bags during 46 sled tests.",
+     "result": "Paired phone and reference data for 46 tests."
+    },
+    {
+     "date": "May 2018",
+     "activity": "Saturation-aware features (time above saturation, rebound shape).",
+     "result": "Severity accuracy 58% on sled tests."
+    },
+    {
+     "date": "July 2018",
+     "activity": "Measured background sampling during sudden events.",
+     "result": "The pulse was missed altogether in 22% of tests on one OS."
+    },
+    {
+     "date": "September 2018",
+     "activity": "Classifier on 140 real crashes from phone-only customers, with claim severity labels.",
+     "result": "52% three-class accuracy."
+    },
+    {
+     "date": "November 2018",
+     "activity": "Error analysis.",
+     "result": "Phones in bags and footwells account for most errors."
+    },
+    {
+     "date": "December 2018",
+     "activity": "Planned audio and GNSS fusion for 2019.",
+     "result": "Hypotheses documented."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Achieved: a first quantified severity estimate from phones (58% on sled tests, 52% on real crashes), well short of target.",
+    "Open: fusing other sensors to compensate for saturation and sampling gaps.",
+    "Excluded: any customer-facing emergency feature, which was not built."
+   ],
+   "era_notes": "Use: GDPR (in force from 25 May 2018), CNNs, LSTMs, BiLSTM-CRF, edge computing, streaming (Kafka-style) platforms, gradient boosting. Avoid: BERT and transformers (not yet used in practice here), LLM, generative AI, COVID, foundation models.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  }
+ ]
+}

@@ -1,0 +1,1028 @@
+{
+ "claim_id": "KES-2017",
+ "fy": 2017,
+ "period": "2016-04-01 to 2017-03-31",
+ "company_context": "Kestrelfall Interactive plc, the Guildford-based, London-listed games publisher, had another growth year in FY2017 (April 2016 to March 2017). Staff rose to about 4,300, with some 1,790 engineers and technical staff apportioned to R&D. Mobile free-to-play live operations of Skyhunters and Rookery Kingdoms still produced most revenue. Enthusiasm for virtual reality peaked: the Brighton Hover studio under Dr Marcus Odunsi grew to about 160 people and began developing Hover: Night Glide, after Hover: Thermals launched with the first consumer headsets in March 2016. Hover research moved to positional reprojection, locomotion comfort and inside-out tracking for phone-based headsets. After the summer 2016 craze for location-based augmented reality, a small team prototyped an AR creature game, and another group studied a distributed ledger for tradable in-game items and concluded it was unworkable. Benedikt Sauer joined from a German studio in June 2016 to found the Murmuration netcode programme and bring real-time PvP to mobile. The Eyrie live-ops research was completed during the year, after which live ops became business as usual. The claim is the second prepared by Varden R&D Solutions LLP (engagement partner Damon Kettering) with Head of Tax Fenella Marsh. Staff costs use the unchanged, CCM-agreed quarterly timesheet sample. The claim covers 469 projects, and the CCM's annual meeting raised no concerns.",
+ "adviser": "Varden R&D Solutions LLP",
+ "adviser_style": "Varden R&D Solutions house style: expansive, confident and polished, with a marketing sheen ('pioneering', 'industry-leading', 'world-class engineering team'). Long flowing paragraphs, every project framed as pushing the frontier of real-time interactive technology, with VR work presented as defining a new medium. The underlying technical facts in this brief are genuine and specific; Varden wraps them in assured prose rather than hedged, methodology-led language. Continuing projects open by recalling last year's achievement as the starting point. Use UK English and the first person plural ('we', 'Kestrelfall's Technology Group').",
+ "overviews": [
+  {
+   "rank": 1,
+   "project_id": "KFI-2016-006",
+   "name": "Hover low-latency stereo reprojection",
+   "value": 5107000,
+   "programme_id": "KFI-P03",
+   "overview": "The largest project of FY2017 and the second year of Hover's reprojection work, led by Dr Marcus Odunsi. In FY2016 the team cut motion-to-photon latency from 34ms to 18ms with late-latching and asynchronous rotational reprojection. Rotational re-warping cannot correct head translation, though, and players leaning or walking in room-scale play still saw judder whenever frames were missed. This year the team developed positional, depth-aware reprojection inside Talon: it re-projects the last frame using its depth buffer and the newest head position. Disocclusion, where previously hidden surfaces become visible and have no pixel data, was the central difficulty. By March 2017 translation judder was eliminated. Disocclusion artefacts remained visible in 7% of frames at 90Hz on mid-range PC GPUs, so filling those holes is carried into FY2018. The project was ranked first by value; about 45 Brighton and Guildford engineers worked on it."
+  },
+  {
+   "rank": 2,
+   "project_id": "KFI-2016-001",
+   "name": "Talon mobile tile-based deferred renderer",
+   "value": 4879000,
+   "programme_id": "KFI-P01",
+   "overview": "The second year of Talon's mobile tile-based deferred renderer, led by Dr Callum Strachan. In FY2016 the on-chip G-buffer reached 200 dynamic lights at 30fps on GPU families A and B, but family C, which lacks framebuffer fetch, managed only 11fps. In FY2017 the team designed a packed 64-bit G-buffer that fits family C's constraints, encoding normals octahedrally and HDR lighting in LogLuv form. They then measured whether the loss of precision was visible. By March 2017 family C reached 26fps with 200 lights and normal error below 0.6 degrees, and 180 dynamic lights ran at 30fps on all three families. The remaining work is a bandwidth reduction from reusing light lists across frames, carried into FY2018. Ranked second by value, the workstream involved about 50 rendering and platform engineers in Guildford."
+  },
+  {
+   "rank": 3,
+   "project_id": "KFI-2016-007",
+   "name": "Roost real-time telemetry pipeline",
+   "value": 3952000,
+   "programme_id": "KFI-P10",
+   "overview": "The second year of the Roost telemetry platform under Rajiv Menon. FY2016 delivered exactly-once streaming at 1.1bn events a day with 45-second p95 latency, but 3.8% of sessions were mis-split because mobile clients upload events hours late after offline play. A fixed lateness buffer could not solve this without unbounded state. In FY2017 the team developed per-device watermarking: each device's upload stream carries its own progress marker, so sessions can close independently of wall-clock time while state stays bounded. Late events up to 72 hours old are now merged correctly, and mis-split sessions fell to 0.4%, inside the 0.5% target. Event volume grew towards 1.4bn a day during the year. Cost-bounded approximate counting for very large cohorts is the FY2018 continuation. Ranked third by value."
+  },
+  {
+   "rank": 4,
+   "project_id": "KFI-2017-003",
+   "name": "Murmuration deterministic lockstep for mobile PvP",
+   "value": 3768000,
+   "programme_id": "KFI-P04",
+   "overview": "The founding workstream of the Murmuration netcode programme, led by Benedikt Sauer, who joined in June 2016. Kestrelfall wanted real-time 1v1 PvP on mobile. Lockstep networking sends only player inputs, so it needs every device to compute bit-identical simulation results, but floating-point behaviour differs across ARM SoCs and compilers. Kestrelfall measured about one desync per 200 matches. This year the team audited every non-deterministic operation in the gameplay simulation, pinned compiler settings, replaced transcendental functions with deterministic implementations and built a desync detector that bisects divergent states. By March 2017 desyncs were down to 4 per 10,000 matches. Physics remained the main source, which motivates a fixed-point physics subset in FY2018. Ranked fourth by value."
+  },
+  {
+   "rank": 5,
+   "project_id": "KFI-2017-001",
+   "name": "Hover locomotion comfort",
+   "value": 3630000,
+   "programme_id": "KFI-P03",
+   "overview": "A new Hover VR workstream on locomotion comfort, led by Dr Marcus Odunsi. Moving players by joystick in VR creates vection, a sense of self-motion without vestibular input, and this is a major cause of simulator sickness. Published studies of mitigations such as field-of-view restriction were small and gave mixed results. In FY2017 the team ran controlled user studies with 180 participants in the Brighton lab, measuring Simulator Sickness Questionnaire (SSQ) scores across conditions: dynamic field-of-view restriction, static rest frames and combinations of the two. Dynamic restriction cut total SSQ scores by 22%, but 64% of participants noticed it and rated it intrusive. The FY2018 work aims at an adaptive technique that reduces sickness further while being far less noticeable. Ranked fifth by value."
+  },
+  {
+   "rank": 6,
+   "project_id": "KFI-2016-002",
+   "name": "Talon dynamic asset streaming (DAS)",
+   "value": 3600000,
+   "programme_id": "KFI-P01",
+   "overview": "The second year of Talon's dynamic asset streaming (DAS) for open-world titles. FY2016's heuristic velocity look-ahead halved visible pop-in to 23 events per 10 minutes, but residency could not fall below 70% because heuristics could not anticipate turns and route changes. In FY2017 the team trained gradient-boosted tree models on 2.4 million player trajectories from telemetry to predict which world cells a player will need. The scheduler then requests those cells in advance. Pop-in fell to 9 events per 10 minutes at 62% residency. On hard-disk consoles with seek times above 100ms, however, requests must be issued about 1.4 seconds ahead, and the predictor was only reliable to about 0.9 seconds. Closing that gap is the FY2018 goal. Ranked sixth by value."
+  },
+  {
+   "rank": 7,
+   "project_id": "KFI-2017-002",
+   "name": "Hover inside-out positional tracking",
+   "value": 3365000,
+   "programme_id": "KFI-P03",
+   "overview": "A new Hover workstream: 6DoF inside-out positional tracking for phone-based VR headsets, which at the time tracked only rotation. The goal was visual-inertial tracking using the phone's own camera and IMU, with jitter below 5mm so that users could lean and move naturally. Published visual-inertial odometry came from robotics and drones, where the processing budgets and motion patterns are very different. During FY2017 the team built a feature-tracking front end and a filter fusing IMU and camera data, tuned to fit within the phone's thermal budget while the game is rendering. By March 2017 the prototype achieved 15mm jitter and 2cm per minute of drift, short of the target. Improving robustness and accuracy continues into FY2018. Ranked seventh by value."
+  },
+  {
+   "rank": 8,
+   "project_id": "KFI-2016-003",
+   "name": "Eyrie live-event delta patching",
+   "value": 3039000,
+   "programme_id": "KFI-P02",
+   "overview": "The final year of Eyrie's live-event delta patching, led by Ines Carvalho-Reid. FY2016's asset-level diffing brought patches down to 9% of bundle size, but block-compressed textures accounted for about 70% of the remaining patch bytes. In FY2017 the team developed block-aware diffing that compares compressed texture blocks directly and re-encodes only the blocks that changed, preserving byte-identical reconstruction on the device. Average patch size fell to 3.1% of bundle size, beating the 5% target, and texture-heavy updates fell from 22% to 6%. The method was handed to live ops in January 2017 and is now routine operations; later deployment is excluded. Ranked eighth by value."
+  },
+  {
+   "rank": 9,
+   "project_id": "KFI-2017-012",
+   "name": "Talon Vulkan mobile backend",
+   "value": 2586000,
+   "programme_id": "KFI-P01",
+   "overview": "A new Talon workstream to build a Vulkan rendering backend for mobile. Vulkan 1.0 was released in February 2016, and the first Android drivers followed through 2016. It promised multithreaded command-buffer generation and much lower CPU overhead than OpenGL ES, but early mobile drivers diverged widely in their handling of barriers, pipeline caches and memory. The team built a multithreaded backend and a synchronisation strategy designed to be correct across drivers, testing on Kestrelfall's device lab. By March 2017 CPU render-thread time fell by 22% against the GLES path, but 14 of 300 device models suffered GPU hangs. Making the backend robust across all 300 models is the FY2018 focus. Ranked ninth by value."
+  },
+  {
+   "rank": 10,
+   "project_id": "KFI-2016-004",
+   "name": "Eyrie bandit experimentation engine",
+   "value": 2487000,
+   "programme_id": "KFI-P02",
+   "overview": "The final year of Eyrie's bandit experimentation engine. In FY2016 the delayed-reward bandit with survival-model imputation lifted 7-day retention by 2.1 points over fixed splits across six tests, but interference between concurrent experiments on shared social features (guilds, gifting) biased two of them. In FY2017 the team developed a correction that models spillover between treated and untreated players connected through social graphs, using cluster-level allocation for social features. Estimated bias fell from 1.4 to 0.3 retention points across 11 concurrent tests. The engine was codified and adopted by live ops, and later use is business as usual. Ranked tenth by value."
+  },
+  {
+   "rank": 11,
+   "project_id": "KFI-2016-005",
+   "name": "Asynchronous PvP state reconciliation",
+   "value": 2006000,
+   "programme_id": "KFI-P02",
+   "overview": "The final year of Eyrie's asynchronous PvP reconciliation for Skyhunters. FY2016's protocol cut disputed battles from 6% to 0.8%, but cross-device divergence appeared in 0.3% of replays. In FY2017 the team added deterministic replay verification: the server re-runs a sample of signed action logs and compares state hashes at checkpoints, which isolates divergent steps to particular operations on particular SoCs. Fixing those operations removed the detected divergences, and manipulation detection improved. The project is complete, and lessons on cross-device determinism informed the new Murmuration lockstep work. The work was done by a small Eyrie server team in Guildford. Ranked eleventh by value; not in the detailed AIF."
+  },
+  {
+   "rank": 12,
+   "project_id": "KFI-2016-018",
+   "name": "Hover motion-controller interaction physics",
+   "value": 1764000,
+   "programme_id": "KFI-P03",
+   "overview": "The final year of Hover's motion-controller interaction physics. In FY2016 the team stabilised single-handed objects across the mismatch between 90Hz controller tracking and 60Hz physics, but two-handed manipulation of one object (a bow, a rifle, a large crate) was unstable: the two hand constraints fought each other and objects penetrated geometry. In FY2017 the team developed a combined two-hand constraint solved as a single target pose, with penetration recovery against static geometry. Automated stress tests and user sessions showed penetration-free handling in the tested scenarios, and the system was used in Hover: Night Glide. The project is complete. Ranked twelfth by value."
+  },
+  {
+   "rank": 13,
+   "project_id": "KFI-2017-007",
+   "name": "Hover full-body avatar IK from three tracked points",
+   "value": 1670000,
+   "programme_id": "KFI-P03",
+   "overview": "A one-year Hover project on full-body avatars. VR headsets track only the head and two hands, but multiplayer and mirror scenes need a plausible full-body pose. Standard inverse kinematics from three points produced unnatural elbows, knees and pelvis motion. The team combined learned priors from motion-capture data with constraint-based IK to infer torso, arm and leg poses, evaluating plausibility with observer ratings and comparison against full-body mocap ground truth. Elbow and pelvis errors fell substantially compared with standard IK, though leg poses during fast turns remained weak. The results were used for social features in Night Glide. Ranked thirteenth by value."
+  },
+  {
+   "rank": 14,
+   "project_id": "KFI-2016-016",
+   "name": "Thermal-aware mobile frame pacing",
+   "value": 1670000,
+   "programme_id": "KFI-P01",
+   "overview": "The final year of Talon's thermal-aware mobile frame pacing. FY2016's predictor held 30fps for 40-minute sessions on 70% of tested device models; the rest throttled unpredictably because of enclosure differences. In FY2017 the team built per-device-family thermal models, clustering devices by SoC and enclosure behaviour and learning model parameters from field telemetry, so devices never tested in the lab still received a calibrated model. Coverage of stable 30fps over 40 minutes rose substantially across the fleet. The work is complete, and later calibration of new devices is routine. The work involved Talon platform engineers and the device compatibility lab. Ranked fourteenth by value."
+  },
+  {
+   "rank": 15,
+   "project_id": "KFI-2017-006",
+   "name": "Roost deep-learning lifetime-value prediction",
+   "value": 1622000,
+   "programme_id": "KFI-P10",
+   "overview": "A new Roost project predicting player lifetime value. FY2016's gradient-boosted churn models plateaued because tree models could not use the ordering of early-session events. In FY2017 the team trained LSTM sequence models on early-session telemetry to predict 180-day player value, comparing them with gradient-boosted baselines on held-out cohorts. Heavy-tailed spending, where a small fraction of players drives most revenue, destabilised training and made predictions poorly calibrated at the top end, and this becomes the FY2018 focus. Accuracy for typical players improved over the baseline, with mean absolute error down by about a fifth on held-out cohorts from both titles. Three data scientists in the Roost team worked on the project. Ranked fifteenth by value."
+  },
+  {
+   "rank": 16,
+   "project_id": "KFI-2016-008",
+   "name": "Talon mobile shader variant compiler",
+   "value": 1620000,
+   "programme_id": "KFI-P01",
+   "overview": "The final year of Talon's driver-bug-aware shader compiler. FY2016 cut shader variants from 40,000 to 6,000 and shader faults to 0.4% of device models, using a catalogue of 37 fault signatures. New Android driver releases kept introducing faults. In FY2017 the team automated detection of new driver-fault signatures from crash telemetry, clustering shader crash reports by driver version and shader construct and reproducing candidates automatically on the device rig. New faults were identified within days instead of weeks. The work is complete; maintaining the catalogue afterwards is routine. Two Talon compiler engineers ran the work alongside the device lab. Ranked sixteenth by value."
+  },
+  {
+   "rank": 17,
+   "project_id": "KFI-2016-013",
+   "name": "Hover spatial audio HRTF",
+   "value": 1489000,
+   "programme_id": "KFI-P03",
+   "overview": "The final year of Hover's spatial audio work. FY2016 delivered a reduced-order HRTF approximation that spatialised 32 sources within 0.3ms per frame, but localisation accuracy with a generic HRTF was poor for some listeners, especially for front-back confusion. In FY2017 the team investigated personalising the HRTF from a simple measurement, head width taken from headset fit, and selecting from a small family of HRTFs. Listening tests showed reduced front-back confusion for most participants. The project is complete, and the personalised selection shipped in Hover: Night Glide. Listening tests used 48 participants in the Brighton lab, comparing localisation errors across generic and personalised HRTFs at several source positions. Ranked seventeenth by value."
+  },
+  {
+   "rank": 18,
+   "project_id": "KFI-2017-009",
+   "name": "Mobile client anti-tamper",
+   "value": 1205000,
+   "programme_id": null,
+   "overview": "A one-year project on client anti-tamper for mobile. Modified clients on rooted Android devices were altering game memory to gain advantages in PvP and events, and platform anti-tamper support was limited. The team developed in-process integrity checks that detect memory tampering through redundant encoded values and periodic consistency checks, designed to resist straightforward patching and to keep false positives very low on legitimate devices. Field trials detected the majority of known tampering tools. The work later informed server-side approaches. The project ran for the full year in a small security engineering group within the Technology Group, with checks tested against a library of publicly circulated tampering tools on rooted test devices. Ranked eighteenth by value."
+  },
+  {
+   "rank": 19,
+   "project_id": "KFI-2017-008",
+   "name": "Content build cache for live-ops",
+   "value": 1076000,
+   "programme_id": null,
+   "overview": "A one-year project on build times for live-ops content. Weekly live-event bundles took several hours to build because every asset was reprocessed on each build. The team designed a content-addressed build cache that hashes asset inputs and processing parameters so unchanged assets are reused, distributed across build machines. The main difficulty was guaranteeing correctness when processing tools themselves changed. Typical event builds dropped from hours to minutes. The team built a verification mode that compared cached outputs against full rebuilds on a sample of assets to detect stale cache entries, and found and fixed several tool-versioning gaps this way. The work involved build engineers from Eyrie and Talon. Ranked nineteenth by value."
+  },
+  {
+   "rank": 20,
+   "project_id": "KFI-2017-005",
+   "name": "Distributed ledger for tradable in-game items",
+   "value": 686000,
+   "programme_id": null,
+   "overview": "A one-year feasibility study of a permissioned distributed ledger to record player-tradable in-game items, at the height of industry interest in blockchain. The question was whether a ledger could support Skyhunters' trading volumes, up to several thousand transactions per second at event peaks, with acceptable latency and cost on mobile. The team benchmarked consensus approaches and storage growth under simulated trading loads. The study concluded that throughput, confirmation latency and operating cost were unworkable for the use case, and the idea was dropped. The study ran for about four months with a small team and is a legitimate negative result. Ranked twentieth by value."
+  }
+ ],
+ "aif_briefs": [
+  {
+   "rank": 1,
+   "project_id": "KFI-2016-006",
+   "project_name": "Hover low-latency stereo reprojection",
+   "value": 5107000,
+   "programme": "Hover: Virtual reality",
+   "field_science_technology": "Computer science: real-time computer graphics - depth-aware positional reprojection for head-mounted displays",
+   "dates": "Started May 2015; FY2017 is year 2 of three (continues to FY2018).",
+   "people": [
+    "Dr Marcus Odunsi, Head of VR Research, PhD Visual Perception and Psychophysics (competent professional)",
+    "Dr Callum Strachan, Principal Rendering Engineer (competent professional)"
+   ],
+   "baseline_facts": [
+    "At the start of FY2017, Kestrelfall's own FY2016 result was 18ms motion-to-photon with late-latching and asynchronous rotational reprojection, and 0.6 judder events per minute for rotational head movement.",
+    "Rotational reprojection corrects only head orientation; when the head translates (leaning, room-scale walking) and a frame is missed, near objects visibly judder.",
+    "In room-scale playtests of Hover: Thermals, translation-related judder accounted for 71% of comfort complaints.",
+    "Headset makers had described rotational time-warp publicly; positional variants were discussed in talks but no consumer SDK offered depth-aware positional reprojection to third-party engines.",
+    "Reprojecting with depth reveals previously hidden surfaces (disocclusion) for which no pixel data exists; published image-based rendering methods filled these holes with offline-quality techniques far too slow for an 11.1ms frame.",
+    "Mid-range consumer PC GPUs had about 2ms per frame of spare capacity at 90Hz for any reprojection pass."
+   ],
+   "advance_facts": [
+    "Depth-aware positional reprojection inside a shipping game engine that corrects head translation within a 2ms GPU budget at 90Hz.",
+    "Target: elimination of translation judder, with disocclusion artefacts visible in fewer than 1% of frames on mid-range GPUs.",
+    "A disocclusion-handling method fast enough for real-time VR, beyond what published image-based rendering offered at this budget.",
+    "Measured comfort improvement in room-scale play compared with rotational-only reprojection."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether positional reprojection can run within 2ms per frame on mid-range GPUs at 90Hz alongside game rendering.",
+     "why_not_readily_deducible": "The cost of per-pixel depth-based warping with hole detection on these GPUs had not been characterised; scheduling behaviour from FY2016 did not predict it."
+    },
+    {
+     "uncertainty": "How to fill disocclusion holes plausibly in real time without data for the hidden surfaces.",
+     "why_not_readily_deducible": "Published hole-filling methods were offline or assumed multiple input views; whether a single-view real-time method could be acceptable to users was unknown."
+    },
+    {
+     "uncertainty": "Whether depth buffers from Talon's renderer are accurate enough at object edges to avoid tearing artefacts.",
+     "why_not_readily_deducible": "Depth precision and anti-aliasing interactions at edges had to be tested; their visual effect after warping could not be deduced."
+    },
+    {
+     "uncertainty": "Whether residual artefacts are perceptible at 90Hz during real play.",
+     "why_not_readily_deducible": "Perceptibility depends on human vision at short exposure times and had to be measured with participants."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "April 2016",
+     "activity": "Analysis of room-scale playtest recordings for judder sources",
+     "result": "71% of comfort complaints linked to translation during missed frames"
+    },
+    {
+     "date": "June 2016",
+     "activity": "First depth-based forward-warping prototype",
+     "result": "Translation judder corrected; 3.6ms per frame, holes in 19% of frames"
+    },
+    {
+     "date": "August 2016",
+     "activity": "Backward-warping with depth search to cut cost",
+     "result": "2.1ms per frame; tearing at depth edges on thin geometry"
+    },
+    {
+     "date": "October 2016",
+     "activity": "Edge-aware depth dilation before warping",
+     "result": "Edge tearing reduced by 80%"
+    },
+    {
+     "date": "December 2016",
+     "activity": "Simple background-extension hole filling",
+     "result": "Holes still visible in 9% of frames during fast lateral movement"
+    },
+    {
+     "date": "February 2017",
+     "activity": "User study (n=36) on visibility of residual artefacts",
+     "result": "Artefacts noticed in 7% of frames; translation judder no longer reported"
+    },
+    {
+     "date": "March 2017",
+     "activity": "Design review of layered-depth approach for hole filling",
+     "result": "Layered depth selected as FY2018 hypothesis"
+    }
+   ],
+   "outcome_and_boundary": [
+    "Resolved: translation judder eliminated, with positional reprojection at 1.9ms per frame on mid-range GPUs.",
+    "Unresolved: disocclusion artefacts visible in 7% of frames at 90Hz; a layered-depth fill is the FY2018 hypothesis.",
+    "Integration into Hover: Night Glide production builds, platform certification and content tuning are excluded from the R&D.",
+    "Results recorded in internal technical reports and Talon VR documentation."
+   ],
+   "era_notes": "FY2017 (Apr 2016 - Mar 2017). Use: consumer PC VR headsets (launched spring 2016), phone-based VR headsets (rotation-only tracking), 90Hz displays, Vulkan 1.0 (released Feb 2016) with early Android drivers, OpenGL ES 3.1/3.2, tile-based mobile GPUs, hard-disk consoles, stream processing, gradient-boosted trees, LSTMs, early deep learning, blockchain feasibility. Avoid: hardware ray tracing, SSD consoles, transformers, LLMs, cloud gaming, cross-play, battle royale, platform AR frameworks (not until mid-2017), any real company or product names.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 2,
+   "project_id": "KFI-2016-001",
+   "project_name": "Talon mobile tile-based deferred renderer",
+   "value": 4879000,
+   "programme": "Talon Engine: In-house real-time rendering and asset-streaming engine",
+   "field_science_technology": "Computer science: real-time computer graphics - compact G-buffer encodings for on-chip deferred lighting on mobile GPUs",
+   "dates": "Started April 2015; FY2017 is year 2 of three (completes FY2018).",
+   "people": [
+    "Dr Callum Strachan, Principal Rendering Engineer and Talon lead, PhD Real-time Rendering (competent professional)",
+    "Dr Elspeth Corrigan, Chief Technology Officer, PhD Computer Graphics (competent professional)"
+   ],
+   "baseline_facts": [
+    "At the end of FY2016, Talon's on-chip deferred renderer achieved 200 dynamic lights at 30fps with no G-buffer DRAM traffic on GPU families A and B, which support framebuffer fetch.",
+    "On GPU family C, which lacks framebuffer fetch, the multi-pass fallback flushed tile memory to DRAM and ran at only 11fps with 200 lights.",
+    "Family C devices made up about 35% of Kestrelfall's active Android players.",
+    "The FY2016 G-buffer used 128 bits per pixel; family C's usable on-chip storage in a single pass was 64 bits per pixel.",
+    "Published compact G-buffer encodings (octahedral normals, LogLuv colour) had been evaluated for desktop quality, not at 64 bits total with HDR accumulation on mobile half-precision hardware.",
+    "Total frame bandwidth on families A and B was 1.3GB/s, within the thermal budget."
+   ],
+   "advance_facts": [
+    "A 64-bit-per-pixel G-buffer encoding that supports physically based lighting with HDR accumulation on GPUs without framebuffer fetch.",
+    "Target: at least 25fps with 200 lights on family C, and at least 180 lights at 30fps on all three families.",
+    "Target: normal reconstruction error below 1 degree and no visible HDR banding in blind comparisons.",
+    "A single renderer architecture covering all major mobile GPU families, which no published mobile renderer achieved."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether normals, albedo, roughness and HDR lighting can be encoded in 64 bits per pixel without visible quality loss.",
+     "why_not_readily_deducible": "Precision interactions between octahedral normals, LogLuv HDR and mobile half-precision arithmetic were not characterised in published work at this bit budget."
+    },
+    {
+     "uncertainty": "Whether decode and encode costs in the shader outweigh the bandwidth saved on family C.",
+     "why_not_readily_deducible": "ALU versus bandwidth trade-offs on family C's shader cores were undocumented and had to be measured."
+    },
+    {
+     "uncertainty": "Whether the packed format remains on-chip under all driver versions of family C.",
+     "why_not_readily_deducible": "Driver spill behaviour for packed formats was unknown and could only be found experimentally."
+    },
+    {
+     "uncertainty": "Whether lighting accumulation in packed form avoids banding in dark scenes.",
+     "why_not_readily_deducible": "Banding visibility depends on content and display and had to be assessed with observers."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "April 2016",
+     "activity": "Precision analysis of five candidate 64-bit layouts in an offline reference renderer",
+     "result": "Two layouts kept normal error under 1 degree"
+    },
+    {
+     "date": "June 2016",
+     "activity": "Octahedral normals plus LogLuv HDR prototype on family C",
+     "result": "Remained on-chip on 9 of 12 driver builds; 21fps with 200 lights"
+    },
+    {
+     "date": "August 2016",
+     "activity": "Dithered quantisation to suppress banding",
+     "result": "Banding eliminated in blind tests (n=24)"
+    },
+    {
+     "date": "October 2016",
+     "activity": "Restructured shaders to cut decode ALU cost",
+     "result": "24fps on family C"
+    },
+    {
+     "date": "December 2016",
+     "activity": "Workarounds for the 3 spilling driver builds",
+     "result": "On-chip on 12 of 12 builds"
+    },
+    {
+     "date": "February 2017",
+     "activity": "Unified renderer across all three families",
+     "result": "180 lights at 30fps on A, B and C; family C 26fps at 200 lights"
+    },
+    {
+     "date": "March 2017",
+     "activity": "Bandwidth profiling for next phase",
+     "result": "Per-tile light-list construction identified as 35% of remaining bandwidth"
+    }
+   ],
+   "outcome_and_boundary": [
+    "Resolved: packed 64-bit G-buffer with normal error below 0.6 degrees; family C at 26fps with 200 lights; 180 lights at 30fps on all three families.",
+    "Open for FY2018: temporal reuse of per-tile light lists to cut remaining bandwidth by about 30%.",
+    "Rollout to titles, lighting setup by artists and level art are production work and are excluded.",
+    "Encoding design and precision results documented in Talon design records."
+   ],
+   "era_notes": "FY2017 (Apr 2016 - Mar 2017). Use: consumer PC VR headsets (launched spring 2016), phone-based VR headsets (rotation-only tracking), 90Hz displays, Vulkan 1.0 (released Feb 2016) with early Android drivers, OpenGL ES 3.1/3.2, tile-based mobile GPUs, hard-disk consoles, stream processing, gradient-boosted trees, LSTMs, early deep learning, blockchain feasibility. Avoid: hardware ray tracing, SSD consoles, transformers, LLMs, cloud gaming, cross-play, battle royale, platform AR frameworks (not until mid-2017), any real company or product names.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 3,
+   "project_id": "KFI-2016-007",
+   "project_name": "Roost real-time telemetry pipeline",
+   "value": 3952000,
+   "programme": "Roost: Real-time telemetry and player analytics platform",
+   "field_science_technology": "Computer science: distributed data processing - watermark-based sessionisation of late and out-of-order mobile event streams",
+   "dates": "Started April 2015; FY2017 is year 2 of three (completes FY2018).",
+   "people": [
+    "Rajiv Menon, Head of Data Platform, MSc Data Science (competent professional)"
+   ],
+   "baseline_facts": [
+    "At the end of FY2016 Roost processed 1.1bn events a day with exactly-once output and 45-second p95 latency.",
+    "3.8% of sessions were mis-split because mobile clients upload events in batches hours after offline play; a 30-minute lateness buffer had already quadrupled state size.",
+    "Stream-processing frameworks of the period offered global event-time watermarks, which assume a single notion of progress across all sources.",
+    "A global watermark must wait for the slowest device; with millions of intermittently connected phones this either holds state indefinitely or drops late data.",
+    "Kestrelfall measured that 9% of devices upload events more than 6 hours late and 0.6% more than 48 hours late.",
+    "Event volume was forecast to reach 1.4bn a day during FY2017."
+   ],
+   "advance_facts": [
+    "Per-device progress tracking (watermarks) so sessions close based on each device's own event progress, with bounded state.",
+    "Target: mis-split sessions below 0.5%, correctly incorporating events up to 72 hours late.",
+    "Target: state size no more than 1.5x the FY2016 design at 1.4bn events a day, and p95 latency still under 60 seconds.",
+    "A sessionisation method for intermittently connected clients not covered by published global-watermark designs."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether per-device watermarks can be maintained for tens of millions of devices without exhausting state.",
+     "why_not_readily_deducible": "State cost of per-key progress tracking at this cardinality had not been reported; it depends on device behaviour distributions."
+    },
+    {
+     "uncertainty": "How to amend already-emitted session results when very late events arrive, while keeping exactly-once guarantees downstream.",
+     "why_not_readily_deducible": "Retraction semantics combined with idempotent sinks were not supported natively and their correctness had to be proven by testing."
+    },
+    {
+     "uncertainty": "Whether clock skew on devices corrupts per-device event ordering.",
+     "why_not_readily_deducible": "Device clock behaviour after offline periods was uncharacterised."
+    },
+    {
+     "uncertainty": "Whether latency targets hold at 1.4bn events a day with the new state model.",
+     "why_not_readily_deducible": "Performance under the new access pattern could only be determined by load testing."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "April 2016",
+     "activity": "Characterised upload lateness across 30m devices",
+     "result": "9% upload more than 6 hours late; 0.6% more than 48 hours late"
+    },
+    {
+     "date": "June 2016",
+     "activity": "Per-device watermark prototype keyed in the stream state store",
+     "result": "Mis-split 1.2%; state 2.4x FY2016 design"
+    },
+    {
+     "date": "August 2016",
+     "activity": "Compact watermark encoding and idle-device eviction",
+     "result": "State reduced to 1.3x"
+    },
+    {
+     "date": "October 2016",
+     "activity": "Session amendment with versioned idempotent writes",
+     "result": "Exactly-once preserved in failure tests"
+    },
+    {
+     "date": "December 2016",
+     "activity": "Device clock-skew correction using server receipt times",
+     "result": "Ordering errors fell 85%"
+    },
+    {
+     "date": "February 2017",
+     "activity": "Load test at 1.4bn events a day during a Skyhunters event",
+     "result": "p95 latency 52 seconds"
+    },
+    {
+     "date": "March 2017",
+     "activity": "Reconciliation against batch for 72-hour-late events",
+     "result": "Mis-split sessions 0.4%"
+    }
+   ],
+   "outcome_and_boundary": [
+    "Resolved: per-device watermarking with mis-split sessions at 0.4% and events up to 72 hours late merged correctly.",
+    "Open for FY2018: cost-bounded approximate distinct counting for large cohort queries.",
+    "Dashboards, analyst queries and routine pipeline operations are excluded.",
+    "Design and test results recorded in the Roost architecture record."
+   ],
+   "era_notes": "FY2017 (Apr 2016 - Mar 2017). Use: consumer PC VR headsets (launched spring 2016), phone-based VR headsets (rotation-only tracking), 90Hz displays, Vulkan 1.0 (released Feb 2016) with early Android drivers, OpenGL ES 3.1/3.2, tile-based mobile GPUs, hard-disk consoles, stream processing, gradient-boosted trees, LSTMs, early deep learning, blockchain feasibility. Avoid: hardware ray tracing, SSD consoles, transformers, LLMs, cloud gaming, cross-play, battle royale, platform AR frameworks (not until mid-2017), any real company or product names.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 4,
+   "project_id": "KFI-2017-003",
+   "project_name": "Murmuration deterministic lockstep for mobile PvP",
+   "value": 3768000,
+   "programme": "Murmuration: Netcode, multiplayer scaling and cross-play",
+   "field_science_technology": "Computer science: distributed systems - cross-device deterministic simulation for lockstep multiplayer on mobile",
+   "dates": "Started June 2016; FY2017 is year 1 of three (continues to FY2019).",
+   "people": [
+    "Benedikt Sauer, Principal Network Engineer and Murmuration lead, MSc Distributed Systems, 12 years multiplayer netcode (competent professional)",
+    "Dr Elspeth Corrigan, Chief Technology Officer (competent professional)"
+   ],
+   "baseline_facts": [
+    "Real-time PvP on mobile was rare because mobile networks have 100-200ms round trips and frequent loss.",
+    "Lockstep networking, used on PC for strategy games, sends only inputs and requires bit-identical simulation on every device.",
+    "Floating-point results differ across ARM SoCs, compilers and math libraries; Kestrelfall's test of its gameplay simulation across 20 SoCs showed about 1 desync per 200 matches.",
+    "Published guidance on determinism came from PC and console, with a few homogeneous compiler and CPU targets.",
+    "Server-authoritative alternatives would require dedicated simulation servers for every match, which was uneconomic at Kestrelfall's mobile scale.",
+    "No tool existed to locate the first divergent operation in a desynced mobile match."
+   ],
+   "advance_facts": [
+    "Bit-identical gameplay simulation across all supported ARM SoCs and compilers, enabling lockstep 1v1 PvP on mobile.",
+    "Target: zero desyncs per 10,000 matches, with an interim target of fewer than 5.",
+    "An automated method to localise the first divergent operation in a desynced match.",
+    "Lockstep on heterogeneous mobile hardware at this reliability, which had not been publicly demonstrated."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Which operations in the simulation are non-deterministic across SoCs and compilers.",
+     "why_not_readily_deducible": "Non-determinism arises from compiler optimisation choices, fused multiply-add and library implementations that are undocumented per device."
+    },
+    {
+     "uncertainty": "Whether deterministic replacements for transcendental functions can be fast enough for a 30Hz simulation on low-end phones.",
+     "why_not_readily_deducible": "Performance of software implementations on mobile CPUs was unknown for this workload."
+    },
+    {
+     "uncertainty": "Whether physics can be made deterministic without rewriting it.",
+     "why_not_readily_deducible": "Third-party-style physics code relies on floating-point behaviour whose cross-device determinism could only be tested."
+    },
+    {
+     "uncertainty": "How to localise divergence efficiently from compact state hashes.",
+     "why_not_readily_deducible": "No published method addressed bisection of divergent lockstep states on mobile."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "June 2016",
+     "activity": "Cross-device determinism test harness across 20 SoCs",
+     "result": "Baseline 1 desync per 200 matches"
+    },
+    {
+     "date": "August 2016",
+     "activity": "Pinned compiler flags, disabled fused multiply-add",
+     "result": "1 desync per 900 matches"
+    },
+    {
+     "date": "October 2016",
+     "activity": "Deterministic software implementations of trigonometric and exponential functions",
+     "result": "1 desync per 2,100 matches; 6% simulation cost"
+    },
+    {
+     "date": "December 2016",
+     "activity": "State-hash bisection tool to localise divergence",
+     "result": "Divergences localised automatically in 93% of cases"
+    },
+    {
+     "date": "February 2017",
+     "activity": "Bisection-led fixes in gameplay code",
+     "result": "4 desyncs per 10,000 matches"
+    },
+    {
+     "date": "March 2017",
+     "activity": "Analysis of residual divergences",
+     "result": "88% of remaining desyncs originated in physics"
+    }
+   ],
+   "outcome_and_boundary": [
+    "Partially resolved: desyncs reduced from about 1 per 200 to 4 per 10,000 matches; divergence localisation tool working.",
+    "Open for FY2018: a fixed-point physics subset to remove the remaining physics-originated desyncs, and handling of 150ms round trips.",
+    "Matchmaking, game design and server operations are excluded.",
+    "Determinism rules codified in Murmuration coding standards."
+   ],
+   "era_notes": "FY2017 (Apr 2016 - Mar 2017). Use: consumer PC VR headsets (launched spring 2016), phone-based VR headsets (rotation-only tracking), 90Hz displays, Vulkan 1.0 (released Feb 2016) with early Android drivers, OpenGL ES 3.1/3.2, tile-based mobile GPUs, hard-disk consoles, stream processing, gradient-boosted trees, LSTMs, early deep learning, blockchain feasibility. Avoid: hardware ray tracing, SSD consoles, transformers, LLMs, cloud gaming, cross-play, battle royale, platform AR frameworks (not until mid-2017), any real company or product names.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 5,
+   "project_id": "KFI-2017-001",
+   "project_name": "Hover locomotion comfort",
+   "value": 3630000,
+   "programme": "Hover: Virtual reality",
+   "field_science_technology": "Visual perception and computer graphics: mitigation of vection-induced simulator sickness in virtual reality locomotion",
+   "dates": "Started April 2016; FY2017 is year 1 of two (completes FY2018).",
+   "people": [
+    "Dr Marcus Odunsi, Head of VR Research, PhD Visual Perception and Psychophysics, postdoctoral work on vection (competent professional)"
+   ],
+   "baseline_facts": [
+    "Artificial locomotion in VR (moving by joystick while physically stationary) creates vection without matching vestibular input and is a leading cause of simulator sickness.",
+    "Published studies of mitigations such as field-of-view restriction and rest frames typically used fewer than 30 participants and reported mixed, small effects.",
+    "Most VR titles of 2016 avoided the problem by using teleport locomotion, which breaks immersion and was unsuitable for Hover's gliding gameplay.",
+    "In internal Hover: Thermals playtests, 31% of participants reported moderate or severe discomfort within 15 minutes of joystick locomotion.",
+    "The Simulator Sickness Questionnaire (SSQ) was the accepted measure, but no published dataset linked rendering parameters to SSQ at scale."
+   ],
+   "advance_facts": [
+    "A quantified, large-sample understanding of which rendering interventions reduce vection-induced sickness during continuous locomotion.",
+    "Target: at least a 30% reduction in total SSQ scores against unmitigated locomotion, with the intervention noticed by fewer than 30% of users.",
+    "A real-time rendering technique implementing the best intervention in Talon.",
+    "Results of a scale (n=180) beyond the published literature."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Which interventions (field-of-view restriction, rest frames, combinations) reduce SSQ most for continuous gliding locomotion.",
+     "why_not_readily_deducible": "Published effects were small, inconsistent and from different locomotion types; outcomes could not be deduced."
+    },
+    {
+     "uncertainty": "Whether effective interventions can be made unobtrusive.",
+     "why_not_readily_deducible": "The trade-off between effectiveness and noticeability had not been measured."
+    },
+    {
+     "uncertainty": "Whether individual differences swamp intervention effects.",
+     "why_not_readily_deducible": "Population variance in sickness susceptibility was large and the needed sample size was uncertain."
+    },
+    {
+     "uncertainty": "How to drive interventions in real time from rendering signals.",
+     "why_not_readily_deducible": "Which signals best predict onset of vection had not been established."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "April 2016",
+     "activity": "Study design and ethics review; standardised 12-minute gliding course",
+     "result": "Protocol approved; pilot n=20"
+    },
+    {
+     "date": "June 2016",
+     "activity": "Pilot study",
+     "result": "Unmitigated SSQ baseline established; variance required n of at least 150"
+    },
+    {
+     "date": "August-November 2016",
+     "activity": "Main study, n=180, six conditions",
+     "result": "Data collected; 4% dropout"
+    },
+    {
+     "date": "December 2016",
+     "activity": "Analysis",
+     "result": "Dynamic FOV restriction reduced total SSQ by 22%; rest frames 9%; combination 24%"
+    },
+    {
+     "date": "January 2017",
+     "activity": "Noticeability survey",
+     "result": "64% noticed dynamic FOV restriction and rated it intrusive"
+    },
+    {
+     "date": "March 2017",
+     "activity": "Correlation of SSQ with optic-flow measures in recordings",
+     "result": "Peripheral optic-flow magnitude predicted discomfort better than speed"
+    }
+   ],
+   "outcome_and_boundary": [
+    "Partially resolved: dynamic FOV restriction cuts SSQ by 22% but is noticed by 64%; target not met.",
+    "Open for FY2018: adaptive vignetting driven by measured optic flow, to reduce sickness more while being less noticeable.",
+    "Game design of locomotion modes and options menus is excluded.",
+    "Dataset and analysis recorded internally; publication planned."
+   ],
+   "era_notes": "FY2017 (Apr 2016 - Mar 2017). Use: consumer PC VR headsets (launched spring 2016), phone-based VR headsets (rotation-only tracking), 90Hz displays, Vulkan 1.0 (released Feb 2016) with early Android drivers, OpenGL ES 3.1/3.2, tile-based mobile GPUs, hard-disk consoles, stream processing, gradient-boosted trees, LSTMs, early deep learning, blockchain feasibility. Avoid: hardware ray tracing, SSD consoles, transformers, LLMs, cloud gaming, cross-play, battle royale, platform AR frameworks (not until mid-2017), any real company or product names.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 6,
+   "project_id": "KFI-2016-002",
+   "project_name": "Talon dynamic asset streaming (DAS)",
+   "value": 3600000,
+   "programme": "Talon Engine: In-house real-time rendering and asset-streaming engine",
+   "field_science_technology": "Computer science: storage and I/O systems - learned trajectory prediction for asset streaming in open-world rendering",
+   "dates": "Started June 2015; FY2017 is year 2 (continues to FY2018).",
+   "people": [
+    "Dr Callum Strachan, Principal Rendering Engineer and Talon lead (competent professional)",
+    "Rajiv Menon, Head of Data Platform (competent professional)"
+   ],
+   "baseline_facts": [
+    "Industry-standard streaming uses distance-based mip and LOD requests; Talon measured 46 visible pop-in events per 10 minutes of vehicle traversal at 70% resident memory.",
+    "Kestrelfall's FY2016 heuristic velocity look-ahead halved pop-in to 23 events per 10 minutes but could not lower resident memory below 70%; at 60% residency pop-in rose to 52.",
+    "Turns and route changes caused 78% of residual pop-in events, which kinematic look-ahead cannot anticipate.",
+    "Current-generation consoles stream from hard disks with 80-120ms seek times.",
+    "Published streaming talks addressed prioritisation and disc layout, not learned prediction of player movement.",
+    "Roost telemetry made millions of real player trajectories available for the first time."
+   ],
+   "advance_facts": [
+    "A learned model of player trajectories that predicts which world cells will be needed, driving streaming requests ahead of need.",
+    "Target: resident memory at or below 60% with fewer than 3 pop-in events per 10 minutes.",
+    "Prediction reliable at the lead time needed by hard-disk seek behaviour (about 1.4 seconds).",
+    "Learned prediction applied to streaming, beyond the reactive state of practice."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether player trajectories are predictable enough from telemetry to anticipate turns.",
+     "why_not_readily_deducible": "Predictability of player behaviour in open worlds had not been characterised; it depends on design and player intent."
+    },
+    {
+     "uncertainty": "Whether inference can run within a 0.3ms CPU budget per frame on console.",
+     "why_not_readily_deducible": "Cost of the model at needed accuracy was unknown."
+    },
+    {
+     "uncertainty": "What lead time the predictor can sustain reliably.",
+     "why_not_readily_deducible": "Error growth with horizon had to be measured; no published data existed."
+    },
+    {
+     "uncertainty": "Whether predictive requests disrupt urgent requests on hard disks.",
+     "why_not_readily_deducible": "Seek scheduling interactions could only be tested on hardware."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "April 2016",
+     "activity": "Extracted 2.4 million trajectories from Roost telemetry",
+     "result": "Training set covering two titles"
+    },
+    {
+     "date": "June 2016",
+     "activity": "Gradient-boosted tree predictor of next world cells",
+     "result": "Cell prediction accuracy 84% at 0.5s horizon"
+    },
+    {
+     "date": "August 2016",
+     "activity": "Integrated predictor with streaming scheduler",
+     "result": "14 pop-ins per 10 minutes at 65% residency"
+    },
+    {
+     "date": "October 2016",
+     "activity": "Feature engineering (road graph, mission markers)",
+     "result": "Accuracy 91% at 0.5s, 79% at 0.9s"
+    },
+    {
+     "date": "December 2016",
+     "activity": "Residency reduced to 62%",
+     "result": "9 pop-ins per 10 minutes"
+    },
+    {
+     "date": "February 2017",
+     "activity": "Tests with seek times above 100ms",
+     "result": "Lead time of 1.4s needed but predictor reliable only to 0.9s; pop-in rose to 17"
+    },
+    {
+     "date": "March 2017",
+     "activity": "Horizon error analysis",
+     "result": "Error doubled between 0.9 and 1.4s horizons"
+    }
+   ],
+   "outcome_and_boundary": [
+    "Partial: 9 pop-ins per 10 minutes at 62% residency with the learned predictor.",
+    "Unresolved: reliable prediction beyond 0.9 seconds for slow-seek storage, and the 60% residency target.",
+    "Open for FY2018: multi-horizon prediction coupled to seek-aware request scheduling.",
+    "World streaming setup by designers and routine engine maintenance are excluded."
+   ],
+   "era_notes": "FY2017 (Apr 2016 - Mar 2017). Use: consumer PC VR headsets (launched spring 2016), phone-based VR headsets (rotation-only tracking), 90Hz displays, Vulkan 1.0 (released Feb 2016) with early Android drivers, OpenGL ES 3.1/3.2, tile-based mobile GPUs, hard-disk consoles, stream processing, gradient-boosted trees, LSTMs, early deep learning, blockchain feasibility. Avoid: hardware ray tracing, SSD consoles, transformers, LLMs, cloud gaming, cross-play, battle royale, platform AR frameworks (not until mid-2017), any real company or product names.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 7,
+   "project_id": "KFI-2017-002",
+   "project_name": "Hover inside-out positional tracking",
+   "value": 3365000,
+   "programme": "Hover: Virtual reality",
+   "field_science_technology": "Computer vision: visual-inertial odometry for 6DoF head tracking on smartphone-based VR headsets",
+   "dates": "Started May 2016; FY2017 is year 1 of two (completes FY2018).",
+   "people": [
+    "Dr Marcus Odunsi, Head of VR Research (competent professional)",
+    "Dr Callum Strachan, Principal Rendering Engineer (competent professional)"
+   ],
+   "baseline_facts": [
+    "Phone-based VR headsets in 2016 tracked only rotation (3DoF) using the IMU; users could not lean or move.",
+    "PC VR headsets achieved 6DoF with external sensors, unavailable for phone-based headsets.",
+    "Published visual-inertial odometry (VIO) came from robotics and drones, running on dedicated processors with predictable motion.",
+    "A phone running a VR game has no spare CPU budget and throttles thermally; the camera has a rolling shutter and auto-exposure.",
+    "Head motion in VR includes fast rotations up to 300 degrees per second, which blur camera images.",
+    "No consumer phone platform offered 6DoF tracking to applications."
+   ],
+   "advance_facts": [
+    "6DoF inside-out tracking on a phone-based headset using only the phone's camera and IMU, while rendering a VR game.",
+    "Target: positional jitter below 5mm and drift below 1cm per minute.",
+    "CPU cost under 15% of one core within the phone's thermal budget.",
+    "A VIO solution for this platform beyond published robotics results."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether VIO can be accurate enough with rolling-shutter phone cameras during fast head motion.",
+     "why_not_readily_deducible": "Motion blur and rolling-shutter distortion effects at VR head speeds had not been characterised for VIO."
+    },
+    {
+     "uncertainty": "Whether the CPU budget suffices while the game renders.",
+     "why_not_readily_deducible": "Compute available under thermal throttling was unpredictable."
+    },
+    {
+     "uncertainty": "How to fuse IMU and camera data at different rates with unknown time offsets.",
+     "why_not_readily_deducible": "Camera-IMU synchronisation on phones was undocumented."
+    },
+    {
+     "uncertainty": "Whether tracking remains stable in typical home lighting and textureless rooms.",
+     "why_not_readily_deducible": "Robustness depends on environments and had to be tested."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "May 2016",
+     "activity": "Recorded camera-IMU datasets with motion-capture ground truth",
+     "result": "40 sequences across 6 rooms"
+    },
+    {
+     "date": "July 2016",
+     "activity": "Feature-based VIO front end on phone",
+     "result": "28mm jitter; 22% of one core"
+    },
+    {
+     "date": "September 2016",
+     "activity": "Camera-IMU time-offset estimation",
+     "result": "Jitter 21mm"
+    },
+    {
+     "date": "November 2016",
+     "activity": "Rolling-shutter-aware feature model",
+     "result": "Jitter 17mm"
+    },
+    {
+     "date": "January 2017",
+     "activity": "Reduced feature count and fixed-point filter",
+     "result": "CPU 14% of one core"
+    },
+    {
+     "date": "March 2017",
+     "activity": "Evaluation across rooms",
+     "result": "15mm jitter, 2cm per minute drift; failures in dim rooms"
+    }
+   ],
+   "outcome_and_boundary": [
+    "Partial: 15mm jitter and 2cm per minute drift, short of the 5mm target; CPU budget met.",
+    "Open for FY2018: robustness and accuracy improvements, especially in low light.",
+    "Headset accessory design and user interface work are excluded."
+   ],
+   "era_notes": "FY2017 (Apr 2016 - Mar 2017). Use: consumer PC VR headsets (launched spring 2016), phone-based VR headsets (rotation-only tracking), 90Hz displays, Vulkan 1.0 (released Feb 2016) with early Android drivers, OpenGL ES 3.1/3.2, tile-based mobile GPUs, hard-disk consoles, stream processing, gradient-boosted trees, LSTMs, early deep learning, blockchain feasibility. Avoid: hardware ray tracing, SSD consoles, transformers, LLMs, cloud gaming, cross-play, battle royale, platform AR frameworks (not until mid-2017), any real company or product names.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 8,
+   "project_id": "KFI-2016-003",
+   "project_name": "Eyrie live-event delta patching",
+   "value": 3039000,
+   "programme": "Eyrie: Mobile free-to-play live-ops platform",
+   "field_science_technology": "Computer science: data compression - block-level differencing of GPU-compressed textures for mobile content patching",
+   "dates": "Started April 2015; FY2017 is year 2 of two; completed January 2017.",
+   "people": [
+    "Ines Carvalho-Reid, Head of Live Ops Technology, MEng Computer Systems Engineering (competent professional)"
+   ],
+   "baseline_facts": [
+    "At the end of FY2016 Eyrie's asset-level diffing achieved an average patch size of 9% of bundle size, with resumable transfer and byte-identical reconstruction across 9 CPU types.",
+    "Texture-heavy updates still produced patches of up to 22%, and block-compressed textures accounted for about 70% of remaining patch bytes.",
+    "A small edit to a source texture changes many compressed blocks because block encoders make global endpoint choices.",
+    "Generic binary diff tools could not exploit block structure.",
+    "Published texture compression research focused on quality and speed, not on stability of encoded output under small edits."
+   ],
+   "advance_facts": [
+    "Diffing at the level of compressed texture blocks, re-encoding only changed blocks while keeping unchanged blocks byte-identical.",
+    "Target: average patch size below 5% of bundle size, and texture-heavy updates below 10%.",
+    "Preservation of byte-identical device reconstruction.",
+    "Stable block encoding under edits, not addressed in published methods."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether re-encoding only changed blocks introduces visible seams with unchanged neighbours.",
+     "why_not_readily_deducible": "Visual continuity across independently encoded blocks had to be evaluated."
+    },
+    {
+     "uncertainty": "Whether changed regions can be detected reliably in source assets after artist edits and re-export.",
+     "why_not_readily_deducible": "Export tools introduced small numerical noise across whole images."
+    },
+    {
+     "uncertainty": "Whether the approach preserves deterministic reconstruction on all device CPUs.",
+     "why_not_readily_deducible": "Determinism had to be re-proven for the new pipeline."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "April 2016",
+     "activity": "Analysis of texture changes in 50 live events",
+     "result": "Median edit touched 6% of pixels but 61% of compressed blocks"
+    },
+    {
+     "date": "June 2016",
+     "activity": "Change detection tolerant to export noise",
+     "result": "Changed region detection 97% accurate"
+    },
+    {
+     "date": "August 2016",
+     "activity": "Block-local re-encoding with neighbour-constrained endpoints",
+     "result": "Seams visible in 4% of edits"
+    },
+    {
+     "date": "October 2016",
+     "activity": "Neighbour-aware endpoint smoothing",
+     "result": "Seams eliminated in blind review"
+    },
+    {
+     "date": "December 2016",
+     "activity": "Field trial in two markets",
+     "result": "Average patch 3.4%; texture-heavy 6%"
+    },
+    {
+     "date": "January 2017",
+     "activity": "Final validation and handover to live ops",
+     "result": "Average 3.1%; byte-identical on all CPU types"
+    }
+   ],
+   "outcome_and_boundary": [
+    "Resolved: average patch size 3.1% (target 5%); texture-heavy updates 6%.",
+    "Project complete; handed to live ops in January 2017. Subsequent use is routine and excluded.",
+    "Content authoring and event deployment operations are excluded.",
+    "Method documented in Eyrie design records."
+   ],
+   "era_notes": "FY2017 (Apr 2016 - Mar 2017). Use: consumer PC VR headsets (launched spring 2016), phone-based VR headsets (rotation-only tracking), 90Hz displays, Vulkan 1.0 (released Feb 2016) with early Android drivers, OpenGL ES 3.1/3.2, tile-based mobile GPUs, hard-disk consoles, stream processing, gradient-boosted trees, LSTMs, early deep learning, blockchain feasibility. Avoid: hardware ray tracing, SSD consoles, transformers, LLMs, cloud gaming, cross-play, battle royale, platform AR frameworks (not until mid-2017), any real company or product names.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 9,
+   "project_id": "KFI-2017-012",
+   "project_name": "Talon Vulkan mobile backend",
+   "value": 2586000,
+   "programme": "Talon Engine: In-house real-time rendering and asset-streaming engine",
+   "field_science_technology": "Computer science: graphics systems - multithreaded Vulkan command generation and synchronisation for heterogeneous mobile drivers",
+   "dates": "Started June 2016; FY2017 is year 1 of two (completes FY2018).",
+   "people": [
+    "Dr Callum Strachan, Principal Rendering Engineer and Talon lead (competent professional)"
+   ],
+   "baseline_facts": [
+    "Talon's mobile renderer used OpenGL ES, where driver overhead consumed up to 40% of the render thread on mid-range phones.",
+    "Vulkan 1.0 was released in February 2016; the first Android drivers shipped through 2016 and differed in barrier handling, pipeline-cache behaviour and memory types.",
+    "Public Vulkan samples showed lower overhead on desktop, but no published guidance on a synchronisation strategy correct and efficient across mobile drivers.",
+    "Early Vulkan titles on mobile reported GPU hangs and visual corruption on some devices.",
+    "Kestrelfall's FY2016 renderer depends on on-chip tile memory, which must be preserved under Vulkan render-pass semantics."
+   ],
+   "advance_facts": [
+    "A multithreaded Vulkan backend for Talon that cuts render-thread CPU cost by at least 30% versus GLES.",
+    "A barrier and pipeline-cache strategy correct across the 300 device models in Kestrelfall's support matrix.",
+    "Preservation of the on-chip G-buffer through Vulkan subpasses.",
+    "Robust Vulkan on fragmented mobile drivers at this coverage, beyond published practice in 2016."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether a single barrier strategy can be both correct and fast across drivers with different interpretations.",
+     "why_not_readily_deducible": "Driver behaviour diverged from the specification in undocumented ways."
+    },
+    {
+     "uncertainty": "Whether pipeline-cache data remains valid across driver updates.",
+     "why_not_readily_deducible": "Cache invalidation behaviour was unspecified."
+    },
+    {
+     "uncertainty": "Whether subpasses keep data on-chip on all GPU families.",
+     "why_not_readily_deducible": "Implementations varied and could only be tested."
+    },
+    {
+     "uncertainty": "Whether multithreaded recording scales on mobile CPUs with big.LITTLE cores.",
+     "why_not_readily_deducible": "Scheduling effects were unpredictable."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "June 2016",
+     "activity": "Vulkan backend skeleton and conformance tests on 30 devices",
+     "result": "Basic rendering on 27 of 30"
+    },
+    {
+     "date": "August 2016",
+     "activity": "Multithreaded command-buffer recording",
+     "result": "Render-thread CPU -18%"
+    },
+    {
+     "date": "October 2016",
+     "activity": "Subpass-based on-chip G-buffer",
+     "result": "On-chip on families A and B; family C variable"
+    },
+    {
+     "date": "December 2016",
+     "activity": "Conservative barrier strategy",
+     "result": "Correct on 30 devices; CPU saving fell to 12%"
+    },
+    {
+     "date": "February 2017",
+     "activity": "Fine-grained barriers and expansion to 300 device models",
+     "result": "CPU -22%; GPU hangs on 14 of 300 models"
+    },
+    {
+     "date": "March 2017",
+     "activity": "Hang triage",
+     "result": "Hangs traced to pipeline-cache reuse and two barrier patterns"
+    }
+   ],
+   "outcome_and_boundary": [
+    "Partial: 22% render-thread CPU saving; backend functional on 286 of 300 device models.",
+    "Unresolved: GPU hangs on 14 models; pipeline-cache and barrier strategy to be made robust in FY2018.",
+    "Integration into title builds and store releases are excluded."
+   ],
+   "era_notes": "FY2017 (Apr 2016 - Mar 2017). Use: consumer PC VR headsets (launched spring 2016), phone-based VR headsets (rotation-only tracking), 90Hz displays, Vulkan 1.0 (released Feb 2016) with early Android drivers, OpenGL ES 3.1/3.2, tile-based mobile GPUs, hard-disk consoles, stream processing, gradient-boosted trees, LSTMs, early deep learning, blockchain feasibility. Avoid: hardware ray tracing, SSD consoles, transformers, LLMs, cloud gaming, cross-play, battle royale, platform AR frameworks (not until mid-2017), any real company or product names.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 10,
+   "project_id": "KFI-2016-004",
+   "project_name": "Eyrie bandit experimentation engine",
+   "value": 2487000,
+   "programme": "Eyrie: Mobile free-to-play live-ops platform",
+   "field_science_technology": "Computer science: statistical machine learning - bandit experimentation under network interference in social games",
+   "dates": "Started May 2015; FY2017 is year 2 of two (complete).",
+   "people": [
+    "Ines Carvalho-Reid, Head of Live Ops Technology (competent professional)",
+    "Rajiv Menon, Head of Data Platform (competent professional)"
+   ],
+   "baseline_facts": [
+    "At the end of FY2016 Eyrie's delayed-reward bandit lifted D7 retention by 2.1 points over fixed splits and converged 48% faster across six live tests.",
+    "Interference between concurrent experiments on shared social features (guilds, gifting) biased two of those tests.",
+    "Standard bandit and A/B methods assume each player's outcome depends only on their own treatment (no interference).",
+    "Published work on network interference was mostly theoretical and offline, not combined with adaptive allocation.",
+    "Kestrelfall ran up to 12 concurrent experiments, and 60% of active players were in guilds."
+   ],
+   "advance_facts": [
+    "A bandit allocation method robust to spillover between connected players.",
+    "Target: bias in retention estimates below 0.5 points with up to 12 concurrent experiments.",
+    "Cluster-level allocation for social features without losing the bandit's convergence advantage.",
+    "Combining interference correction with adaptive allocation, not available in published methods."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "How to estimate spillover from social-graph structure during a live test.",
+     "why_not_readily_deducible": "Spillover magnitude depends on graph and feature and could not be deduced."
+    },
+    {
+     "uncertainty": "Whether cluster-level allocation retains statistical power.",
+     "why_not_readily_deducible": "Fewer units means less power; the trade-off had to be measured."
+    },
+    {
+     "uncertainty": "Whether interactions between concurrent experiments can be separated.",
+     "why_not_readily_deducible": "Interaction effects were unknown in advance."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "April 2016",
+     "activity": "Quantified interference in historical tests",
+     "result": "Bias up to 1.4 retention points"
+    },
+    {
+     "date": "June 2016",
+     "activity": "Graph clustering of guilds for allocation",
+     "result": "Clusters captured 89% of social interactions"
+    },
+    {
+     "date": "September 2016",
+     "activity": "Cluster-level bandit simulation",
+     "result": "Power loss 18%"
+    },
+    {
+     "date": "November 2016",
+     "activity": "Hybrid allocation (cluster for social features, player-level otherwise)",
+     "result": "Power loss 7%"
+    },
+    {
+     "date": "January-March 2017",
+     "activity": "11 concurrent live tests",
+     "result": "Bias 0.3 points; convergence 44% faster than fixed splits"
+    }
+   ],
+   "outcome_and_boundary": [
+    "Resolved: bias reduced from 1.4 to 0.3 retention points with hybrid allocation.",
+    "Project complete and codified; subsequent use by live ops is business as usual and excluded.",
+    "Choice of event designs to test is excluded."
+   ],
+   "era_notes": "FY2017 (Apr 2016 - Mar 2017). Use: consumer PC VR headsets (launched spring 2016), phone-based VR headsets (rotation-only tracking), 90Hz displays, Vulkan 1.0 (released Feb 2016) with early Android drivers, OpenGL ES 3.1/3.2, tile-based mobile GPUs, hard-disk consoles, stream processing, gradient-boosted trees, LSTMs, early deep learning, blockchain feasibility. Avoid: hardware ray tracing, SSD consoles, transformers, LLMs, cloud gaming, cross-play, battle royale, platform AR frameworks (not until mid-2017), any real company or product names.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  }
+ ]
+}

@@ -1,0 +1,967 @@
+{
+ "claim_id": "AMB-2017",
+ "fy": 2017,
+ "period": "2017-01-01 to 2017-12-31",
+ "company_context": "FY2017 is a difficult year for Amberlay Insurance Group plc. In February 2017 the personal injury discount rate was cut sharply, and Amberlay, like the rest of the UK motor market, had to strengthen its bodily-injury reserves heavily. Profit before tax roughly halved. Group headcount is 6,550, of whom about 940 work in R&D-related data science, engineering and actuarial roles. A cost-reduction programme cut marketing but protected pricing science, because the board's view was that pricing accuracy is the fastest route back to margin. Two new programmes start. SOLSTICE builds a real-time big-data pricing engine, led by Dr Rhiannon Talbot, who joined as Head of Pricing Science. TRIPLOCK builds network analytics for organised fraud, led by Dr Mei-Lin Hartigan, who joined to set up counter-fraud analytics. TRAX moves from data plumbing to modelling and closes several workstreams. TERRA adds subsidence modelling from satellite InSAR. LEDGER continues its consortium ledger work, and its parametric line closes. Simon Haverleigh and Dominic Rees-Hartley run the claim, and Varden R&D Solutions LLP (Jonathan Askew) prepares it. The apportionment method is unchanged: booked hours on R&D-coded epics. This year Varden consolidated epics into feature-level projects, which gives 162 projects.",
+ "adviser": "Varden R&D Solutions LLP",
+ "adviser_style": "Varden R&D Solutions LLP is a volume-minded specialist with a confident, expansive tone ('pioneering', 'industry-leading', 'first in the UK insurance market'). Under Jonathan Askew the technical detail is still drawn from Amberlay's experiment logs, so the claims are backed by named methods and measured results. Long paragraphs in the first person plural.",
+ "overviews": [
+  {
+   "rank": 1,
+   "project_id": "AMB-2016-001",
+   "name": "TRAX trip segmentation and driver identification",
+   "value": 4319000,
+   "programme_id": "AMB-P01",
+   "overview": "2016 work achieved 91% driver/passenger separation on Android but only 78% on iOS because of background-sensor restrictions. 2017 pursues orientation-invariant features and phone-placement inference to close the iOS gap and to extend from passenger detection to identifying which of several household drivers is driving. This year: Resolved: 93% driver/passenger separation on iOS (94% on Android) from a single gap-tolerant feature specification. Partially resolved: household driver identification at 74% against an 80% target, carried into 2018. Excluded: app releases and customer-facing trip-confirmation features. October 2017: 74% accuracy on the household holdout, below the 80% target. Errors were concentrated in households whose drivers had similar styles. December 2017: Household identification carried into 2018."
+  },
+  {
+   "rank": 2,
+   "project_id": "AMB-2016-003",
+   "name": "TRAX claims-linked driver risk score",
+   "value": 3229000,
+   "programme_id": "AMB-P01",
+   "overview": "The 2016 model improved claim-frequency Gini by 6 points over the non-telematics rating but was unstable across phone models. 2017 work tests device-normalisation of features and hierarchical models to make the score transferable to new handsets. This year: Resolved: device-normalised hierarchical model giving +5.4 Gini on unseen handsets and a 3.8% median change on handset switch. Open for 2018: score credibility for new customers with fewer than 20 trips. Excluded: rating implementation and pricing committee decisions. August 2017: Median score change of 3.8% when changing handset, against 14% before normalisation. October 2017: Scores were unstable below about 20 trips. Credibility weighting planned for 2018. December 2017: Model and method specification signed off by the model governance committee."
+  },
+  {
+   "rank": 3,
+   "project_id": "AMB-2017-001",
+   "name": "SOLSTICE real-time pricing engine core",
+   "value": 2998000,
+   "programme_id": "AMB-P03",
+   "overview": "SOLSTICE starts: a real-time engine to score gradient-boosted and GLM ensembles over ~3,000 rating factors within a 50 ms 99th-percentile budget at aggregator peak (2,000 quotes/s). The 2016 in-memory prototype met 100 ms for 600-factor GLMs but not for tree ensembles of this size. This year: Achieved: 50 ms at the 99th percentile for 1,200-factor ensembles, with exact parity with training. Open: 3,000 factors at depth 10 (180 ms), and the 2,000 quotes/s target. Excluded: rating-rule configuration by pricing analysts, and price-comparison integration. November 2017: Mismatches in 0.3% of quotes traced to missing-value routing; fixed. December 2017: Depth scaling and throughput carried into 2018."
+  },
+  {
+   "rank": 4,
+   "project_id": "AMB-2016-004",
+   "name": "LEDGER inter-insurer subrogation settlement ledger",
+   "value": 2995000,
+   "programme_id": "AMB-P02",
+   "overview": "The 2016 prototype reached 60 tps with channel-based confidentiality. 2017 work redesigns endorsement and ordering to reach the 500 tps target with five insurer nodes and tests selective disclosure for disputes. This year: Achieved: 420 tps across sites, selective disclosure and fault tolerance within target. Open: 500 tps under the pilot's real traffic, carried into 2018. Excluded: consortium legal and governance work, and commercial discussions. June 2017: Arbiter could verify a single disputed claim in 1.2 s without access to others. August 2017: Throughput fell to 240 tps because of inter-site latency. October 2017: 420 tps across sites, with 14% degradation on node loss. December 2017: Ready for a four-insurer pilot."
+  },
+  {
+   "rank": 5,
+   "project_id": "AMB-2016-006",
+   "name": "TERRA property-level flood depth model",
+   "value": 2987000,
+   "programme_id": "AMB-P04",
+   "overview": "The 2016 surrogate reproduced hydraulic-model depths within 0.3 m for fluvial flooding but performed poorly for surface-water flooding in urban areas. 2017 extends the surrogate to pluvial mechanisms and drainage-capacity proxies, validated against claims from the 2016 winter storms. This year: Achieved: pluvial error reduced from 0.86 m to 0.41 m, close to the 0.4 m target, with a combined fluvial and pluvial formulation. Open: over-prediction behind flood defences, and per-property uncertainty. Excluded: underwriting rule changes and data feeds to the quote engine. September 2017: 0.41 m pluvial, with fluvial unchanged at 0.29 m. November 2017: Correlation 0.66. Defended areas over-predicted. December 2017: Defended-area errors carried into 2018."
+  },
+  {
+   "rank": 6,
+   "project_id": "AMB-2017-003",
+   "name": "TRIPLOCK entity resolution at scale",
+   "value": 2923000,
+   "programme_id": "AMB-P05",
+   "overview": "Resolves people, vehicles, addresses and phone numbers across 45m policy, claim and third-party records with inconsistent spellings and deliberate variation by fraudsters. Pairwise matching does not scale; the work explores blocking and learned similarity at this volume. This year: Achieved: 1,200-fold comparison reduction, 97.4% precision and 90% recall, and a full run in 6.5 hours. Open for 2018: recall on transliterated names. Excluded: investigator case-management tooling. June 2017: Precision 97.4%, recall 90%. August 2017: Largest false cluster reduced from 12,000 to 140 records. October 2017: Transliterated names (for example from Arabic and South Asian scripts) caused 40% of misses. December 2017: 6.5 hours; recall 90%."
+  },
+  {
+   "rank": 7,
+   "project_id": "AMB-2017-002",
+   "name": "TERRA subsidence prediction from InSAR",
+   "value": 2744000,
+   "programme_id": "AMB-P04",
+   "overview": "Predicts clay shrink-swell subsidence at property level by combining satellite InSAR ground-motion time series with soil and tree-proximity data. Existing models used 1 km soil susceptibility grids that could not separate neighbouring properties. This year: Achieved: property-level subsidence model with Gini 0.44, double the 1 km grid. Open: loss of InSAR signal under vegetation. Excluded: claims-handling process changes. May 2017: Amplitude available for 72% of properties. July 2017: Gini 0.41 against 0.22 for the 1 km grid. September 2017: Coverage fell to 38% for properties with large trees within 10 m. November 2017: Gini 0.44, with weak performance where coverage was missing. December 2017: Densification under vegetation planned for 2018."
+  },
+  {
+   "rank": 8,
+   "project_id": "AMB-2017-004",
+   "name": "TRIPLOCK fraud-ring detection in dynamic claim graphs",
+   "value": 2744000,
+   "programme_id": "AMB-P05",
+   "overview": "Detects organised fraud rings as dense, fast-growing subgraphs in the claim network formed by shared entities. Static community detection flagged too many legitimate clusters (e.g. shared repairers); the work explores temporal motif features. This year: Achieved: 40% fewer false alerts at equal recall, and 2.4 months' earlier detection for fast-forming rings. Open: slow-forming rings, and the 31-hour computation time. Excluded: investigator workflow and referral processes. July 2017: False alerts reduced by 40% at equal recall of confirmed rings. September 2017: Median detection 2.4 months before confirmation for fast-forming rings. November 2017: Rings forming over more than 6 months missed in 45% of cases. December 2017: Incremental updates and multi-scale windows planned for 2018."
+  },
+  {
+   "rank": 9,
+   "project_id": "AMB-2016-002",
+   "name": "TRAX black-box event reconstruction",
+   "value": 2206000,
+   "programme_id": "AMB-P01",
+   "overview": "2016 established impact-direction estimation with 82% accuracy on test-track data. 2017 validates delta-v estimates against 1,100 real crashes with engineer reports and closes the remaining question of separating dropped-box events; R&D ends Q3 2017 when the classifier meets the agreed false-positive rate. This year: Resolved in September 2017: direction 87%, delta-v error 4.6 km/h and false alerts at 13% on real crashes. R&D ended there. Firmware rollout and claims-notification integration after September are excluded. No further work on this workstream is claimed after 2017. July 2017: Delta-v error 4.6 km/h; direction 87%. August 2017: False alerts fell from 29% to 13%. September 2017: All targets met; method documented."
+  },
+  {
+   "rank": 10,
+   "project_id": "AMB-2017-005",
+   "name": "SOLSTICE distributed gradient-boosting training",
+   "value": 1759000,
+   "programme_id": "AMB-P03",
+   "overview": "Distributed training of gradient-boosted pricing models on 200m quote rows on the Spark cluster, where single-node libraries ran out of memory. Explores histogram-based split finding across partitions with reproducible results. This year: Achieved: full-data training in 4.8 hours, within 0.15 Gini of exact. Open: bit-for-bit reproducibility. Excluded: routine model refits by pricing analysts. April 2017: Gini 0.6-0.8 points below exact; results varied between runs. June 2017: Gini gap 0.15. August 2017: 4.8 hours on 40 nodes. October 2017: Results differed in 0.4% of tree splits between runs. December 2017: Deterministic reduction designed for 2018."
+  },
+  {
+   "rank": 11,
+   "project_id": "AMB-2016-007",
+   "name": "TRAX high-frequency sensor ingestion pipeline",
+   "value": 1626000,
+   "programme_id": "AMB-P01",
+   "overview": "The 2016 pipeline achieved exactly-once trip assembly in testing but lost 0.4% of trips under real connectivity gaps. 2017 adds late-arrival windows and idempotent writes; R&D ends mid-2017 when loss falls below 0.01%. Rank 11. In 2016 streaming assembly cut trip loss from about 3% to 0.4%, but duplicates appeared after node failures. In 2017 the team added late-arrival windows of up to 48 hours and idempotent, versioned writes, and tested them with failure injection at peak load. Trip loss fell below 0.01% and duplicates were eliminated. The R&D ended in June 2017, and routine operation since then is excluded. Programme: TRAX: Amberlay's telematics sensing and driver-risk inference programme (2016-2019) for the Roadmark young-driver product. This is the project's final year in the claim, and later work is excluded. By qualifying expenditure it ranks 11 of the top 20 in FY2017, so it is summarised here and not described in detail in the AIF."
+  },
+  {
+   "rank": 12,
+   "project_id": "AMB-2016-008",
+   "name": "TRAX low-power trip detection on smartphones",
+   "value": 1534000,
+   "programme_id": "AMB-P01",
+   "overview": "2016 achieved 3% battery use on Android. 2017 addresses iOS significant-location-change limits to catch trip starts; ends when trip-start latency is under 30 seconds on both platforms. Rank 12. The 2016 work met the 3% battery target on Android, but on iOS 38% of trips started more than two minutes late. In 2017 the team combined significant-location-change events with geofences around each customer's home and regular parking spots to wake recording earlier. Median iOS start latency fell to 27 seconds. The R&D closed in May 2017 when both platforms met the 30-second target. Programme: TRAX: Amberlay's telematics sensing and driver-risk inference programme (2016-2019) for the Roadmark young-driver product. This is the project's final year in the claim, and later work is excluded. By qualifying expenditure it ranks 12 of the top 20 in FY2017, so it is summarised here and not described in detail in the AIF."
+  },
+  {
+   "rank": 13,
+   "project_id": "AMB-2016-005",
+   "name": "LEDGER parametric weather micro-cover smart contracts",
+   "value": 1231000,
+   "programme_id": "AMB-P02",
+   "overview": "2016 smart contracts paid out correctly in simulation but diverged when weather feeds were revised. 2017 tests a multi-oracle commit-reveal scheme; R&D closes when deterministic settlement is shown across revised feeds. Rank 13. In 2016, snapshot-at-trigger settlement removed divergence between nodes, but disagreement between oracles stalled 2% of settlements. In 2017 a commit-reveal scheme across three independent weather sources was implemented and tested on replayed 2013-2016 events. Settlement was deterministic in every case, with no stalls. R&D closed in April 2017. No product was launched. Programme: LEDGER: permissioned distributed-ledger research for inter-insurer settlement and parametric cover (2016-2018). This is the project's final year in the claim, and later work is excluded. By qualifying expenditure it ranks 13 of the top 20 in FY2017, so it is summarised here and not described in detail in the AIF."
+  },
+  {
+   "rank": 14,
+   "project_id": "AMB-2017-011",
+   "name": "TRAX adaptation to HGV fleet telematics",
+   "value": 1204000,
+   "programme_id": "AMB-P01",
+   "overview": "Tests whether TRAX behaviour models transfer to HGV fleets with CAN-bus data and very different dynamics. Explores retraining with limited fleet claim labels. Rank 14. The team tested whether TRAX behaviour models built on cars transfer to heavy goods vehicles, using fleet CAN-bus data from 2,300 vehicles. Direct transfer gave poor risk discrimination. Retraining with fleet-specific features such as gear changes and load-adjusted braking recovered most of the signal, despite only 410 fleet claims. The project ended in December 2017. Programme: TRAX: Amberlay's telematics sensing and driver-risk inference programme (2016-2019) for the Roadmark young-driver product. This is the project's first year in the claim. By qualifying expenditure it ranks 14 of the top 20 in FY2017, so it is summarised here and not described in detail in the AIF."
+  },
+  {
+   "rank": 15,
+   "project_id": "AMB-2017-007",
+   "name": "Early large-loss bodily injury severity prediction",
+   "value": 1036000,
+   "programme_id": null,
+   "overview": "Predicts large bodily injury claims from first-week claim data, prompted by the 2017 personal injury discount rate change that sharply increased lump-sum costs. Explores survival models with censored development data. Rank 15. After the February 2017 discount-rate change increased lump-sum costs, the team built survival models on first-week claim data to flag future large bodily-injury claims. Censoring and slow development made validation hard. The model identified 62% of large losses within 10 days, at a 9% referral rate, and the work closed in Q4. Programme: Stand-alone project outside the long-running programmes. This is the project's first year in the claim. By qualifying expenditure it ranks 15 of the top 20 in FY2017, so it is summarised here and not described in detail in the AIF."
+  },
+  {
+   "rank": 16,
+   "project_id": "AMB-2017-010",
+   "name": "Contact-centre call-reason classification from speech",
+   "value": 851000,
+   "programme_id": null,
+   "overview": "Classifies call reasons from contact-centre recordings using speech-to-text output with high word-error rates. Explores robustness of classifiers to ASR errors. Rank 16. Contact-centre recordings were transcribed with the commercial speech-to-text of the time, at a word-error rate of about 32%. The team tested whether call-reason classifiers could tolerate this noise. Character n-gram features and confidence-weighted words reached 81% accuracy over 14 call reasons. The project continued as a small strand into 2018. The main learning was that classifiers trained on clean manual transcripts collapse on automatic transcripts, so the models were trained on the ASR output directly. Programme: Stand-alone project outside the long-running programmes. This is the project's first year in the claim. By qualifying expenditure it ranks 16 of the top 20 in FY2017, so it is summarised here and not described in detail in the AIF."
+  },
+  {
+   "rank": 17,
+   "project_id": "AMB-2016-015",
+   "name": "TRAX GNSS urban-canyon correction",
+   "value": 807000,
+   "programme_id": "AMB-P01",
+   "overview": "2016 map-matching cut urban speed errors by half. 2017 adds inertial dead reckoning through tunnels and multi-storey car parks and closes the work. Rank 17. The 2016 fusion filter halved urban speed error, but tunnels and multi-storey car parks with no GNSS remained a problem. In 2017 inertial dead reckoning constrained by road geometry bridged signal gaps of up to 90 seconds with a median position error of 35 m. The workstream closed in March 2017. Programme: TRAX: Amberlay's telematics sensing and driver-risk inference programme (2016-2019) for the Roadmark young-driver product. This is the project's final year in the claim, and later work is excluded. By qualifying expenditure it ranks 17 of the top 20 in FY2017, so it is summarised here and not described in detail in the AIF."
+  },
+  {
+   "rank": 18,
+   "project_id": "AMB-2017-012",
+   "name": "Cyber risk scoring from external scan data",
+   "value": 691000,
+   "programme_id": null,
+   "overview": "Scores SME cyber risk from externally observable internet scan data (open ports, certificate hygiene). Explores linking noisy scan data to the few available cyber loss records. Rank 18. The team scored SME cyber risk from externally observable data (open ports, certificate hygiene and patch signals) for 210,000 commercial customers. Linking this to Amberlay's few cyber losses was the central difficulty. A transfer approach that used industry breach data gave weak but usable discrimination. The feasibility study closed in December 2017. Results were documented for the commercial lines team. Programme: Stand-alone project outside the long-running programmes. This is the project's first year in the claim. By qualifying expenditure it ranks 18 of the top 20 in FY2017, so it is summarised here and not described in detail in the AIF."
+  },
+  {
+   "rank": 19,
+   "project_id": "AMB-2016-018",
+   "name": "LEDGER shared identity attestations",
+   "value": 690000,
+   "programme_id": "AMB-P02",
+   "overview": "Completes identity attestations on the ledger using hash commitments; ends when attestations can be verified without disclosure across three nodes. Rank 19. In 2017 the hash-commitment attestations were extended to three nodes, with revocation, so that one insurer can rely on another's identity check without seeing the personal data. Verification took under 2 seconds. The work closed in March 2017, ahead of the wider LEDGER pilot. Attestation revocation was the main open question at the start of the year. Programme: LEDGER: permissioned distributed-ledger research for inter-insurer settlement and parametric cover (2016-2018). This is the project's final year in the claim, and later work is excluded. By qualifying expenditure it ranks 19 of the top 20 in FY2017, so it is summarised here and not described in detail in the AIF."
+  },
+  {
+   "rank": 20,
+   "project_id": "AMB-2016-013",
+   "name": "TERRA rural address geocoding accuracy",
+   "value": 615000,
+   "programme_id": "AMB-P04",
+   "overview": "Building-footprint matching reduced rural geocoding error from a median of 180 m to 25 m; final validation in 2017. Rank 20. Building-footprint matching for rural and multi-occupancy addresses was completed in 2017. Median rural geocoding error fell from 180 m to 25 m, and flats were assigned to floors where height data allowed. The workstream closed in February 2017, and the corrected locations feed the TERRA flood surrogate. Terraced and semi-detached houses were the hardest cases. Programme: TERRA: property-level geospatial peril modelling (flood, subsidence, climate) (2016-2022). This is the project's final year in the claim, and later work is excluded. By qualifying expenditure it ranks 20 of the top 20 in FY2017, so it is summarised here and not described in detail in the AIF."
+  }
+ ],
+ "aif_briefs": [
+  {
+   "rank": 1,
+   "project_id": "AMB-2016-001",
+   "project_name": "TRAX trip segmentation and driver identification",
+   "value": 4319000,
+   "programme": "TRAX: Amberlay's telematics sensing and driver-risk inference programme (2016-2019) for the Roadmark young-driver product",
+   "field_science_technology": "Computer science: machine learning and signal processing - orientation-invariant driver identification from smartphone sensors under restricted background sampling",
+   "dates": "January 2017 - December 2017 (second year; workstream planned to close in 2018)",
+   "people": [
+    "Dr Owen Prendergast, Head of Telematics Science, PhD Signal Processing (competent professional)",
+    "Dr Lucia Fenwright, Principal Data Scientist, PhD inertial sensing, MSc Machine Learning (competent professional)"
+   ],
+   "baseline_facts": [
+    "At the end of 2016, Amberlay's TRAX models separated driver from passenger trips with 91% accuracy on Android, using continuous orientation re-estimation (median error 9 degrees) and phone-handling features.",
+    "On iOS, separation was only 78%, because background sampling gaps of more than 4 s removed the entry and exit signatures that the model relies on.",
+    "Published activity-recognition work still assumed continuous sampling. No method for classifying driver versus passenger from sparse, gapped phone data had been published by early 2017.",
+    "No published method identified which of several household drivers was at the wheel from unmounted phones. Amberlay's 2016 work had not attempted it.",
+    "The labelled set stood at 14,800 trips across 71 phone models, of which only 3,900 were iOS trips."
+   ],
+   "advance_facts": [
+    "Close the iOS gap: at least 92% driver/passenger separation on iOS despite sampling gaps.",
+    "A first method for identifying which household driver is driving from behavioural signatures, with at least 80% accuracy in two-driver households.",
+    "Models that work across both platforms from a single feature specification."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether features that tolerate gaps (aggregated over windows rather than tied to particular events) could replace the entry and exit signatures that iOS gaps destroy.",
+     "why_not_readily_deducible": "It was unknown whether enough discriminating information survives aggregation, and the literature gave no guidance for sparse vehicle data."
+    },
+    {
+     "uncertainty": "Whether individual drivers have driving signatures stable enough across trips and vehicles to be identified from phone data.",
+     "why_not_readily_deducible": "Driver fingerprinting had been shown only with CAN-bus data at high sampling rates. Whether it would survive phone noise was unknown."
+    },
+    {
+     "uncertainty": "Whether phone placement (pocket, cradle, bag) could be inferred and used as a context feature without labels.",
+     "why_not_readily_deducible": "Placement changes the signal more than driving style does, and unsupervised placement inference for vehicles had no established method."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "February 2017",
+     "activity": "Extended labelled collection to 2,400 iOS trips, with beacons and volunteer households.",
+     "result": "6,300 iOS trips by May, including 410 two-driver households."
+    },
+    {
+     "date": "April 2017",
+     "activity": "Gap-tolerant features: braking and cornering distributions aggregated over 30-second windows.",
+     "result": "iOS separation rose from 78% to 86%."
+    },
+    {
+     "date": "June 2017",
+     "activity": "Unsupervised placement inference by clustering vibration spectra.",
+     "result": "Four placement clusters found, matching labelled placement for 88% of trips. Adding placement as context lifted iOS to 90%."
+    },
+    {
+     "date": "August 2017",
+     "activity": "Sequence model (LSTM) over window features to capture trip-level context.",
+     "result": "iOS separation 93%, Android 94%."
+    },
+    {
+     "date": "October 2017",
+     "activity": "Driver-signature experiment in two-driver households: metric learning on braking and acceleration profiles.",
+     "result": "74% accuracy on the household holdout, below the 80% target. Errors were concentrated in households whose drivers had similar styles."
+    },
+    {
+     "date": "December 2017",
+     "activity": "Documented the cross-platform model and the household identification results.",
+     "result": "Household identification carried into 2018."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Resolved: 93% driver/passenger separation on iOS (94% on Android) from a single gap-tolerant feature specification.",
+    "Partially resolved: household driver identification at 74% against an 80% target, carried into 2018.",
+    "Excluded: app releases and customer-facing trip-confirmation features."
+   ],
+   "era_notes": "Use: big data, Spark, gradient boosting, deep learning (CNNs, LSTMs), IoT, distributed ledgers, InSAR. GDPR applies from May 2018 (forthcoming). Avoid: transformers, BERT, LLM, generative AI, MLOps, COVID, foundation models.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 2,
+   "project_id": "AMB-2016-003",
+   "project_name": "TRAX claims-linked driver risk score",
+   "value": 3229000,
+   "programme": "TRAX: Amberlay's telematics sensing and driver-risk inference programme (2016-2019) for the Roadmark young-driver product",
+   "field_science_technology": "Computer science: statistical machine learning - device-normalised hierarchical models linking telematics behaviour to motor claim frequency",
+   "dates": "January 2017 - December 2017 (second year; workstream planned to close in 2018)",
+   "people": [
+    "Dr Owen Prendergast, Head of Telematics Science, PhD Signal Processing (competent professional)",
+    "Dr Helena Vasquez-Ridley, Chief Data & Analytics Officer, PhD Statistics (competent professional)",
+    "Dr Lucia Fenwright, Principal Data Scientist, PhD inertial sensing, MSc Machine Learning (competent professional)"
+   ],
+   "baseline_facts": [
+    "In 2016 Amberlay's gradient-boosted behaviour model added +6.1 Gini points over the non-telematics rating model on known handsets. This was the first quantified claims-linked telematics signal on its portfolio.",
+    "On handsets not seen in training, the gain fell to +2.4 Gini. Per-model quantile mapping raised it only to +3.9, and it stayed unstable for low-volume phone models.",
+    "Amberlay's 40-handset route study showed harsh-braking counts varying 2.3-fold between devices driven over the same route.",
+    "Published telematics risk research used fixed devices. No method addressed confounding between device and driver on consumer phones.",
+    "New phone models enter the portfolio at about 15 a quarter, so the score must generalise to unseen devices."
+   ],
+   "advance_facts": [
+    "At least +5 Gini points on handsets not seen in training (against +3.9 at the end of 2016).",
+    "A device normalisation that separates device effects from driver behaviour, published internally as a reusable method.",
+    "Scores that move by less than 5% when the same driver changes handset."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether device effects could be estimated from sensor characteristics (noise floor, sampling jitter) rather than from the phone model label.",
+     "why_not_readily_deducible": "Linking low-level sensor characteristics to feature distortion had not been studied, and the mapping was unknown."
+    },
+    {
+     "uncertainty": "Whether hierarchical models with partial pooling across devices would remove the device bias without also removing genuine driver differences.",
+     "why_not_readily_deducible": "Because drivers choose their devices, pooling could absorb real risk signal, and the size of that effect could not be predicted."
+    },
+    {
+     "uncertainty": "Whether stable scores across a handset change could be validated with the available data.",
+     "why_not_readily_deducible": "Only 1,900 customers changed handset in the data, which made validation statistically marginal."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2017",
+     "activity": "Measured sensor characteristics (noise floor, sampling jitter, saturation) for 112 phone models from stationary and route data.",
+     "result": "Six characteristics explained 81% of between-device variance in harsh-braking counts."
+    },
+    {
+     "date": "March 2017",
+     "activity": "Normalisation using the sensor characteristics as covariates.",
+     "result": "Gain on unseen handsets +4.6 Gini."
+    },
+    {
+     "date": "June 2017",
+     "activity": "Hierarchical model with partial pooling by device family.",
+     "result": "Gain on unseen handsets +5.4 Gini, with known-handset performance unchanged at +6.0."
+    },
+    {
+     "date": "August 2017",
+     "activity": "Handset-switch study on 1,900 customers.",
+     "result": "Median score change of 3.8% when changing handset, against 14% before normalisation."
+    },
+    {
+     "date": "October 2017",
+     "activity": "Credibility analysis for new customers with few trips.",
+     "result": "Scores were unstable below about 20 trips. Credibility weighting planned for 2018."
+    },
+    {
+     "date": "December 2017",
+     "activity": "Documented the device-normalised model.",
+     "result": "Model and method specification signed off by the model governance committee."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Resolved: device-normalised hierarchical model giving +5.4 Gini on unseen handsets and a 3.8% median change on handset switch.",
+    "Open for 2018: score credibility for new customers with fewer than 20 trips.",
+    "Excluded: rating implementation and pricing committee decisions."
+   ],
+   "era_notes": "Use: big data, Spark, gradient boosting, deep learning (CNNs, LSTMs), IoT, distributed ledgers, InSAR. GDPR applies from May 2018 (forthcoming). Avoid: transformers, BERT, LLM, generative AI, MLOps, COVID, foundation models.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 3,
+   "project_id": "AMB-2017-001",
+   "project_name": "SOLSTICE real-time pricing engine core",
+   "value": 2998000,
+   "programme": "SOLSTICE: real-time big-data pricing engine programme (2017-2021)",
+   "field_science_technology": "Computer science: low-latency machine learning systems - real-time scoring of large tree-ensemble pricing models at price-comparison quote volumes",
+   "dates": "January 2017 - December 2017 (first year of the SOLSTICE core engine, planned to 2020)",
+   "people": [
+    "Dr Rhiannon Talbot, Head of Pricing Science, PhD Statistical Learning, FIA (competent professional)",
+    "Kwame Adebayo-Ross, Distributed Systems Lead, MSc Distributed Computing (competent professional)",
+    "Dr Tobias Rennick, Chief Technology Officer, PhD Distributed Systems, CEng (competent professional)"
+   ],
+   "baseline_facts": [
+    "Amberlay's 2016 in-memory prototype scored the 600-factor GLM rating structure at 92 ms (99th percentile) at 1,200 quotes/s by compiling rating tables into in-memory arrays.",
+    "The same approach took more than 1 s for 500-tree gradient-boosted ensembles, which the pricing team needs in order to use 3,000 candidate rating factors.",
+    "Published low-latency tree inference (2014-2016) was aimed at web ranking, with shallow trees and few features. Insurance pricing ensembles use deep trees and thousands of features with heavy missingness.",
+    "Price-comparison websites cut off responses after about 1-2 s, and aggregator peak demand was rising to 2,000 quotes/s.",
+    "No published system had reported 99th-percentile latency under 100 ms for ensembles of this size at these request rates."
+   ],
+   "advance_facts": [
+    "Score gradient-boosted and GLM ensembles over about 3,000 rating factors within 50 ms at the 99th percentile, at 2,000 quotes/s.",
+    "Exact reproducibility between the training environment and the live scoring engine.",
+    "An engine architecture that pushes low-latency tree inference beyond the web-ranking regime published so far."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether tree traversal for deep ensembles can be laid out in memory to avoid cache misses that dominate latency.",
+     "why_not_readily_deducible": "Cache behaviour for thousands of deep trees under concurrent requests could not be predicted from published results."
+    },
+    {
+     "uncertainty": "How latency scales with the number of factors and tree depth, and whether it is linear.",
+     "why_not_readily_deducible": "Only measurement on the real models could establish the scaling."
+    },
+    {
+     "uncertainty": "Whether missing-value handling in the training library can be replicated exactly in compiled code.",
+     "why_not_readily_deducible": "The library's default split directions for missing values are an implementation detail that had to be reverse-engineered and verified."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2017",
+     "activity": "Profiled tree-ensemble scoring with 1,200 and 3,000 factor models.",
+     "result": "1,040 ms at the 99th percentile for 500 trees of depth 8."
+    },
+    {
+     "date": "March 2017",
+     "activity": "Code generation: each tree compiled to branch-free code.",
+     "result": "99th percentile of 310 ms; compile time 40 minutes."
+    },
+    {
+     "date": "May 2017",
+     "activity": "Flattened node arrays ordered by visit frequency to improve cache locality.",
+     "result": "99th percentile of 120 ms at 1,200 factors."
+    },
+    {
+     "date": "July 2017",
+     "activity": "Factor pre-aggregation: shared sub-computations across trees.",
+     "result": "50 ms at the 99th percentile at 1,200 factors and 1,000 quotes/s."
+    },
+    {
+     "date": "September 2017",
+     "activity": "Scaled to 3,000 factors.",
+     "result": "Latency rose non-linearly with tree depth, to 180 ms at depth 10."
+    },
+    {
+     "date": "November 2017",
+     "activity": "Exactness verification against the training library on 10m quotes.",
+     "result": "Mismatches in 0.3% of quotes traced to missing-value routing; fixed."
+    },
+    {
+     "date": "December 2017",
+     "activity": "Documented the engine design and the depth-scaling problem.",
+     "result": "Depth scaling and throughput carried into 2018."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Achieved: 50 ms at the 99th percentile for 1,200-factor ensembles, with exact parity with training.",
+    "Open: 3,000 factors at depth 10 (180 ms), and the 2,000 quotes/s target.",
+    "Excluded: rating-rule configuration by pricing analysts, and price-comparison integration."
+   ],
+   "era_notes": "Use: big data, Spark, gradient boosting, deep learning (CNNs, LSTMs), IoT, distributed ledgers, InSAR. GDPR applies from May 2018 (forthcoming). Avoid: transformers, BERT, LLM, generative AI, MLOps, COVID, foundation models.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 4,
+   "project_id": "AMB-2016-004",
+   "project_name": "LEDGER inter-insurer subrogation settlement ledger",
+   "value": 2995000,
+   "programme": "LEDGER: permissioned distributed-ledger research for inter-insurer settlement and parametric cover (2016-2018)",
+   "field_science_technology": "Computer science: distributed systems and applied cryptography - high-throughput ordering with selective disclosure on a multi-insurer permissioned ledger",
+   "dates": "January 2017 - December 2017 (second year; workstream planned to close in 2018)",
+   "people": [
+    "Kwame Adebayo-Ross, Distributed Systems Lead, MSc Distributed Computing (competent professional)",
+    "Dr Tobias Rennick, Chief Technology Officer, PhD Distributed Systems, CEng (competent professional)"
+   ],
+   "baseline_facts": [
+    "At the end of 2016 the LEDGER prototype netted subrogation recoveries confidentially at 60 tps, using channels per counterparty and hash commitments.",
+    "Throughput fell to 41 tps under node failure, and the ordering service was the measured bottleneck.",
+    "Public benchmarks of permissioned frameworks in early 2017 still reported under 100 tps with confidentiality features enabled.",
+    "There was no mechanism for disclosing a single disputed claim to an arbiter without exposing it more widely.",
+    "The target remained 500 tps across five insurer nodes."
+   ],
+   "advance_facts": [
+    "Reach at least 400 tps in 2017 (on the way to 500 tps) with per-party confidentiality across five nodes.",
+    "Selective disclosure of single disputed claims to an arbiter node.",
+    "Fault tolerance: throughput degrading by no more than 20% when a node is lost."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether redesigning ordering (batching and parallel validation) could lift throughput by an order of magnitude without breaking confidentiality.",
+     "why_not_readily_deducible": "The interaction between ordering batches and channel isolation had not been studied."
+    },
+    {
+     "uncertainty": "Whether selective disclosure could be built from the existing commitment scheme.",
+     "why_not_readily_deducible": "Opening a single commitment without revealing others depended on cryptographic details of the scheme."
+    },
+    {
+     "uncertainty": "How the system would behave under a real multi-organisation network rather than a single data centre.",
+     "why_not_readily_deducible": "Network latency between organisations could dominate, and it had not been measured."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "February 2017",
+     "activity": "Redesigned ordering with block-size tuning and parallel validation.",
+     "result": "180 tps."
+    },
+    {
+     "date": "April 2017",
+     "activity": "Moved endorsement to a dedicated cluster per insurer.",
+     "result": "290 tps."
+    },
+    {
+     "date": "June 2017",
+     "activity": "Selective disclosure using per-claim salted commitments.",
+     "result": "Arbiter could verify a single disputed claim in 1.2 s without access to others."
+    },
+    {
+     "date": "August 2017",
+     "activity": "Five-node network across three data centres and two partner insurers.",
+     "result": "Throughput fell to 240 tps because of inter-site latency."
+    },
+    {
+     "date": "October 2017",
+     "activity": "Pipelined ordering and asynchronous commit.",
+     "result": "420 tps across sites, with 14% degradation on node loss."
+    },
+    {
+     "date": "December 2017",
+     "activity": "Documented the design and planned the 2018 consortium pilot.",
+     "result": "Ready for a four-insurer pilot."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Achieved: 420 tps across sites, selective disclosure and fault tolerance within target.",
+    "Open: 500 tps under the pilot's real traffic, carried into 2018.",
+    "Excluded: consortium legal and governance work, and commercial discussions."
+   ],
+   "era_notes": "Use: big data, Spark, gradient boosting, deep learning (CNNs, LSTMs), IoT, distributed ledgers, InSAR. GDPR applies from May 2018 (forthcoming). Avoid: transformers, BERT, LLM, generative AI, MLOps, COVID, foundation models.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 5,
+   "project_id": "AMB-2016-006",
+   "project_name": "TERRA property-level flood depth model",
+   "value": 2987000,
+   "programme": "TERRA: property-level geospatial peril modelling (flood, subsidence, climate) (2016-2022)",
+   "field_science_technology": "Earth sciences: computational hydrology - extending hydraulic surrogate models to pluvial (surface-water) flooding at property level",
+   "dates": "January 2017 - December 2017 (second year; workstream planned to 2019)",
+   "people": [
+    "Dr Sebastian Moorcroft, Head of Catastrophe & Geospatial Modelling, PhD Hydrology (competent professional)"
+   ],
+   "baseline_facts": [
+    "In 2016 TERRA's surrogate reproduced fluvial flood depths within 0.29 m of full 2D hydraulic model output on held-out catchments.",
+    "Against 9,400 winter 2015-16 claims, depth correlated at 0.71 with observed depth. Pluvial (surface-water) flooding was the main source of error, with mean absolute error of about 0.9 m in urban areas.",
+    "Pluvial flooding depends on drainage capacity, kerbs and small-scale features that LiDAR at 1-2 m resolves only partly. National surface-water maps were published at coarse resolution only.",
+    "Published urban flood emulators (2015-2017) covered single cities with detailed drainage network models, which are not available nationally.",
+    "Amberlay had about 6,000 surface-water claims from the 2016 summer storms for validation."
+   ],
+   "advance_facts": [
+    "Pluvial depth within 0.4 m of full hydraulic output in urban areas.",
+    "Drainage-capacity proxies derived from national data, replacing detailed network models.",
+    "Combined fluvial and pluvial depth for every property, validated against observed claims."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether drainage capacity can be approximated from proxies (urban density, road gradient, sewer age) without network models.",
+     "why_not_readily_deducible": "The relationship between proxies and capacity had not been established, and drainage behaviour is highly local."
+    },
+    {
+     "uncertainty": "Whether 1-2 m terrain resolves enough micro-topography (kerbs, walls) for pluvial routing.",
+     "why_not_readily_deducible": "The effect of sub-metre features on depth at property level was unknown."
+    },
+    {
+     "uncertainty": "How to combine fluvial and pluvial mechanisms without double counting.",
+     "why_not_readily_deducible": "The mechanisms interact where rivers back up drains, and no surrogate formulation covered both."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2017",
+     "activity": "Ran full 2D pluvial models for 18 urban areas with detailed drainage.",
+     "result": "740,000 modelled property depths."
+    },
+    {
+     "date": "March 2017",
+     "activity": "Surrogate with terrain predictors only.",
+     "result": "Pluvial error of 0.86 m."
+    },
+    {
+     "date": "May 2017",
+     "activity": "Added drainage-capacity proxies.",
+     "result": "0.58 m."
+    },
+    {
+     "date": "July 2017",
+     "activity": "Kerb and wall detection from LiDAR break-lines added as flow barriers.",
+     "result": "0.47 m."
+    },
+    {
+     "date": "September 2017",
+     "activity": "Joint fluvial-pluvial formulation with an interaction term.",
+     "result": "0.41 m pluvial, with fluvial unchanged at 0.29 m."
+    },
+    {
+     "date": "November 2017",
+     "activity": "Validation against the 6,000 summer 2016 claims.",
+     "result": "Correlation 0.66. Defended areas over-predicted."
+    },
+    {
+     "date": "December 2017",
+     "activity": "Documented the model.",
+     "result": "Defended-area errors carried into 2018."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Achieved: pluvial error reduced from 0.86 m to 0.41 m, close to the 0.4 m target, with a combined fluvial and pluvial formulation.",
+    "Open: over-prediction behind flood defences, and per-property uncertainty.",
+    "Excluded: underwriting rule changes and data feeds to the quote engine."
+   ],
+   "era_notes": "Use: big data, Spark, gradient boosting, deep learning (CNNs, LSTMs), IoT, distributed ledgers, InSAR. GDPR applies from May 2018 (forthcoming). Avoid: transformers, BERT, LLM, generative AI, MLOps, COVID, foundation models.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 6,
+   "project_id": "AMB-2017-003",
+   "project_name": "TRIPLOCK entity resolution at scale",
+   "value": 2923000,
+   "programme": "TRIPLOCK: network analytics for organised claims and application fraud (2017-2022)",
+   "field_science_technology": "Computer science: data engineering and machine learning - scalable entity resolution robust to deliberate variation in identity data",
+   "dates": "February 2017 - December 2017 (first year; workstream planned to 2019)",
+   "people": [
+    "Dr Mei-Lin Hartigan, Head of Counter-Fraud Analytics, PhD Graph Algorithms (competent professional)",
+    "Callum Strachan, Senior Data Engineer, MSc Computer Science (competent professional)"
+   ],
+   "baseline_facts": [
+    "Amberlay holds about 45m policy, claim and third-party records with names, addresses, vehicles and phone numbers entered inconsistently.",
+    "Pairwise record matching scales quadratically: comparing 45m records pairwise is about 10^15 comparisons.",
+    "Standard blocking (exact keys such as postcode or surname) misses fraudsters who vary details deliberately. An internal sample showed 31% of known fraud-ring links were split across blocks.",
+    "Published entity-resolution research (2010-2016) evaluated on clean benchmark data and assumed honest variation, not adversarial variation.",
+    "The existing fraud scorecard used exact-match rules only."
+   ],
+   "advance_facts": [
+    "Resolve entities across 45m records in under 8 hours on the cluster.",
+    "Recall of at least 95% on known fraud-ring links, with precision of at least 97%.",
+    "Robustness to deliberate variation (transposed digits, alternative spellings, address variants), which published methods did not target."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether learned blocking functions can cut comparisons by at least 1,000 times while keeping links that deliberate variation splits.",
+     "why_not_readily_deducible": "The trade-off between blocking efficiency and adversarial recall had not been studied."
+    },
+    {
+     "uncertainty": "Which similarity features capture deliberate variation without matching unrelated people.",
+     "why_not_readily_deducible": "Adversarial variation patterns are not documented and had to be learnt from a small set of confirmed cases."
+    },
+    {
+     "uncertainty": "Whether transitive closure of matches would produce giant false clusters.",
+     "why_not_readily_deducible": "Error propagation in closure at this scale was unknown."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "February 2017",
+     "activity": "Built a labelled set from 3,200 investigator-confirmed ring links and 40,000 random pairs.",
+     "result": "Baseline exact blocking recall 69%."
+    },
+    {
+     "date": "April 2017",
+     "activity": "Learned blocking with multiple hash-based keys.",
+     "result": "Comparisons reduced 1,200-fold with 91% recall."
+    },
+    {
+     "date": "June 2017",
+     "activity": "Gradient-boosted pairwise classifier on 46 similarity features.",
+     "result": "Precision 97.4%, recall 90%."
+    },
+    {
+     "date": "August 2017",
+     "activity": "Closure with constraints to prevent giant clusters.",
+     "result": "Largest false cluster reduced from 12,000 to 140 records."
+    },
+    {
+     "date": "October 2017",
+     "activity": "Error analysis.",
+     "result": "Transliterated names (for example from Arabic and South Asian scripts) caused 40% of misses."
+    },
+    {
+     "date": "December 2017",
+     "activity": "Full run on 45m records.",
+     "result": "6.5 hours; recall 90%."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Achieved: 1,200-fold comparison reduction, 97.4% precision and 90% recall, and a full run in 6.5 hours.",
+    "Open for 2018: recall on transliterated names.",
+    "Excluded: investigator case-management tooling."
+   ],
+   "era_notes": "Use: big data, Spark, gradient boosting, deep learning (CNNs, LSTMs), IoT, distributed ledgers, InSAR. GDPR applies from May 2018 (forthcoming). Avoid: transformers, BERT, LLM, generative AI, MLOps, COVID, foundation models.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 7,
+   "project_id": "AMB-2017-002",
+   "project_name": "TERRA subsidence prediction from InSAR",
+   "value": 2744000,
+   "programme": "TERRA: property-level geospatial peril modelling (flood, subsidence, climate) (2016-2022)",
+   "field_science_technology": "Earth sciences: remote sensing - predicting clay shrink-swell subsidence at property level from satellite InSAR ground motion",
+   "dates": "March 2017 - December 2017 (first year; workstream planned to 2020)",
+   "people": [
+    "Dr Sebastian Moorcroft, Head of Catastrophe & Geospatial Modelling, PhD Hydrology (competent professional)"
+   ],
+   "baseline_facts": [
+    "UK subsidence risk in 2017 was rated from geological shrink-swell susceptibility on 1 km grids, which cannot separate neighbouring properties.",
+    "Satellite radar interferometry (InSAR) from a new European radar constellation (data free since 2014-2016) gives millimetre ground motion every 6-12 days. Its use for insurance had not been published.",
+    "Persistent-scatterer InSAR gives dense points on buildings and roads, but sparse or no points in gardens and under trees, where subsidence from tree roots occurs.",
+    "Amberlay pays about 3,500 subsidence claims a year, concentrated in dry summers.",
+    "There was no published model linking InSAR motion to subsidence claims at property level."
+   ],
+   "advance_facts": [
+    "Predict property-level subsidence claim probability with at least twice the discrimination (Gini) of the 1 km susceptibility grid.",
+    "Use InSAR seasonal motion as a direct measure of shrink-swell behaviour.",
+    "Characterise where InSAR coverage fails and how to compensate."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether seasonal InSAR motion at property level is predictive of subsidence claims.",
+     "why_not_readily_deducible": "The signal of a few millimetres is close to InSAR noise, and its link to damage was unknown."
+    },
+    {
+     "uncertainty": "How to handle properties with no persistent scatterers nearby.",
+     "why_not_readily_deducible": "Coverage gaps coincide with high-risk vegetated plots, so missingness is informative and not random."
+    },
+    {
+     "uncertainty": "How tree proximity interacts with soil and motion.",
+     "why_not_readily_deducible": "Tree data were incomplete and the interaction had not been modelled at this scale."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "March 2017",
+     "activity": "Processed 18 months of InSAR over London clay and two other clay areas.",
+     "result": "41m measurement points."
+    },
+    {
+     "date": "May 2017",
+     "activity": "Seasonal amplitude features per property from points within 30 m.",
+     "result": "Amplitude available for 72% of properties."
+    },
+    {
+     "date": "July 2017",
+     "activity": "Claim model combining amplitude, soil and building age.",
+     "result": "Gini 0.41 against 0.22 for the 1 km grid."
+    },
+    {
+     "date": "September 2017",
+     "activity": "Analysis of properties without coverage.",
+     "result": "Coverage fell to 38% for properties with large trees within 10 m."
+    },
+    {
+     "date": "November 2017",
+     "activity": "Tree proximity from aerial imagery added.",
+     "result": "Gini 0.44, with weak performance where coverage was missing."
+    },
+    {
+     "date": "December 2017",
+     "activity": "Documented results.",
+     "result": "Densification under vegetation planned for 2018."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Achieved: property-level subsidence model with Gini 0.44, double the 1 km grid.",
+    "Open: loss of InSAR signal under vegetation.",
+    "Excluded: claims-handling process changes."
+   ],
+   "era_notes": "Use: big data, Spark, gradient boosting, deep learning (CNNs, LSTMs), IoT, distributed ledgers, InSAR. GDPR applies from May 2018 (forthcoming). Avoid: transformers, BERT, LLM, generative AI, MLOps, COVID, foundation models.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 8,
+   "project_id": "AMB-2017-004",
+   "project_name": "TRIPLOCK fraud-ring detection in dynamic claim graphs",
+   "value": 2744000,
+   "programme": "TRIPLOCK: network analytics for organised claims and application fraud (2017-2022)",
+   "field_science_technology": "Computer science: graph algorithms - detecting organised fraud rings as dense, fast-growing subgraphs in temporal claim networks",
+   "dates": "March 2017 - December 2017 (first year; workstream planned to 2020)",
+   "people": [
+    "Dr Mei-Lin Hartigan, Head of Counter-Fraud Analytics, PhD Graph Algorithms (competent professional)"
+   ],
+   "baseline_facts": [
+    "Amberlay's fraud detection relied on a rules scorecard and manual investigation. Investigators confirm about 120 organised rings a year.",
+    "Static community detection (modularity-based algorithms) on the claims graph, applied in a 2016 pilot, flagged 2,300 clusters, of which 94% were legitimate (shared repairers, fleet vehicles, large employers).",
+    "Published fraud-graph research used static snapshots. Temporal motif analysis existed in the network-science literature but had not been applied to insurance claims.",
+    "The graph has about 45m nodes and 120m edges once entities are resolved.",
+    "Rings typically form over 3-9 months, which gives a window for early detection."
+   ],
+   "advance_facts": [
+    "Cut false ring alerts by at least 40% compared with static community detection, without losing confirmed rings.",
+    "Detect rings while they are still forming, at least 2 months before investigator confirmation.",
+    "Temporal motif features for claim networks, a new application of temporal graph analysis."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether temporal growth patterns distinguish fraud rings from legitimate dense clusters.",
+     "why_not_readily_deducible": "Legitimate clusters also grow, and whether the patterns differ was unknown."
+    },
+    {
+     "uncertainty": "Whether temporal motif counting is computationally feasible on a 45m-node graph.",
+     "why_not_readily_deducible": "Motif counting is expensive, and published methods were tested on far smaller graphs."
+    },
+    {
+     "uncertainty": "How entity-resolution errors propagate into ring detection.",
+     "why_not_readily_deducible": "False merges create spurious density, and the effect had not been measured."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "March 2017",
+     "activity": "Built the time-stamped claims graph.",
+     "result": "45m nodes, 118m edges."
+    },
+    {
+     "date": "May 2017",
+     "activity": "Counted temporal motifs (for example new claimant to shared address to shared repairer within 30 days).",
+     "result": "Computation took 31 hours for the full graph."
+    },
+    {
+     "date": "July 2017",
+     "activity": "Classifier on motif and growth features.",
+     "result": "False alerts reduced by 40% at equal recall of confirmed rings."
+    },
+    {
+     "date": "September 2017",
+     "activity": "Early-detection test on 2015-2016 rings.",
+     "result": "Median detection 2.4 months before confirmation for fast-forming rings."
+    },
+    {
+     "date": "November 2017",
+     "activity": "Slow-forming ring analysis.",
+     "result": "Rings forming over more than 6 months missed in 45% of cases."
+    },
+    {
+     "date": "December 2017",
+     "activity": "Documented the method.",
+     "result": "Incremental updates and multi-scale windows planned for 2018."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Achieved: 40% fewer false alerts at equal recall, and 2.4 months' earlier detection for fast-forming rings.",
+    "Open: slow-forming rings, and the 31-hour computation time.",
+    "Excluded: investigator workflow and referral processes."
+   ],
+   "era_notes": "Use: big data, Spark, gradient boosting, deep learning (CNNs, LSTMs), IoT, distributed ledgers, InSAR. GDPR applies from May 2018 (forthcoming). Avoid: transformers, BERT, LLM, generative AI, MLOps, COVID, foundation models.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 9,
+   "project_id": "AMB-2016-002",
+   "project_name": "TRAX black-box event reconstruction",
+   "value": 2206000,
+   "programme": "TRAX: Amberlay's telematics sensing and driver-risk inference programme (2016-2019) for the Roadmark young-driver product",
+   "field_science_technology": "Computer science: signal processing - validating impact direction and delta-v reconstruction from black-box data against real crashes",
+   "dates": "January 2017 - September 2017 (final year; R&D ended September 2017)",
+   "people": [
+    "Dr Owen Prendergast, Head of Telematics Science, PhD Signal Processing (competent professional)",
+    "Dr Lucia Fenwright, Principal Data Scientist, PhD inertial sensing, MSc Machine Learning (competent professional)",
+    "Callum Strachan, Senior Data Engineer, MSc Computer Science (competent professional)"
+   ],
+   "baseline_facts": [
+    "In 2016 the TRAX reconstruction method estimated impact direction with 82% accuracy and delta-v with 7.8 km/h error on test-track data, against a 5 km/h target.",
+    "False-positive impact alerts had been cut from 71% to 29% on 2015 data.",
+    "Validation on real crashes had not been done. Test-track impacts were low speed and sled-assisted.",
+    "Dropped or loosened boxes remained a significant source of false alerts.",
+    "Amberlay held 1,100 real crashes from 2013-2015 with box data and engineer reports."
+   ],
+   "advance_facts": [
+    "Impact direction at least 85% accurate on real crashes.",
+    "Delta-v within 5 km/h on real crashes.",
+    "False alerts under 15%, including dropped-box events."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether test-track performance would hold on real crashes with unknown mounting state.",
+     "why_not_readily_deducible": "Real crashes include loosened boxes and complex multi-impact events not seen in testing."
+    },
+    {
+     "uncertainty": "Whether delta-v bias correction learnt on the test track transfers to real crashes.",
+     "why_not_readily_deducible": "The correction was learnt on low-speed sled impacts only."
+    },
+    {
+     "uncertainty": "Whether dropped-box events can be identified from pre-event context.",
+     "why_not_readily_deducible": "Drops occur during installation and servicing, with signals that overlap impacts."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2017",
+     "activity": "Aligned 1,100 real crashes with engineer reports for direction and estimated delta-v.",
+     "result": "960 usable cases."
+    },
+    {
+     "date": "March 2017",
+     "activity": "Applied the 2016 model.",
+     "result": "Direction 79%, delta-v error 9.2 km/h: worse than on the test track."
+    },
+    {
+     "date": "May 2017",
+     "activity": "Re-estimated the mounting state from pre-crash driving.",
+     "result": "Direction 85%, delta-v error 6.1 km/h."
+    },
+    {
+     "date": "July 2017",
+     "activity": "Multi-impact segmentation and a bias correction refitted on real crashes with cross-validation.",
+     "result": "Delta-v error 4.6 km/h; direction 87%."
+    },
+    {
+     "date": "August 2017",
+     "activity": "Dropped-box detector using stationary context and vehicle ignition state.",
+     "result": "False alerts fell from 29% to 13%."
+    },
+    {
+     "date": "September 2017",
+     "activity": "Final validation and codification.",
+     "result": "All targets met; method documented."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Resolved in September 2017: direction 87%, delta-v error 4.6 km/h and false alerts at 13% on real crashes. R&D ended there.",
+    "Firmware rollout and claims-notification integration after September are excluded.",
+    "No further work on this workstream is claimed after 2017."
+   ],
+   "era_notes": "Use: big data, Spark, gradient boosting, deep learning (CNNs, LSTMs), IoT, distributed ledgers, InSAR. GDPR applies from May 2018 (forthcoming). Avoid: transformers, BERT, LLM, generative AI, MLOps, COVID, foundation models.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 10,
+   "project_id": "AMB-2017-005",
+   "project_name": "SOLSTICE distributed gradient-boosting training",
+   "value": 1759000,
+   "programme": "SOLSTICE: real-time big-data pricing engine programme (2017-2021)",
+   "field_science_technology": "Computer science: distributed computing - reproducible distributed gradient-boosting training on hundreds of millions of quote records",
+   "dates": "April 2017 - December 2017 (first year; workstream planned to 2019)",
+   "people": [
+    "Dr Rhiannon Talbot, Head of Pricing Science, PhD Statistical Learning, FIA (competent professional)",
+    "Kwame Adebayo-Ross, Distributed Systems Lead, MSc Distributed Computing (competent professional)"
+   ],
+   "baseline_facts": [
+    "Gradient-boosting libraries available in early 2017 trained in memory on a single node. Amberlay's 200m-row quote dataset with 3,000 factors needed about 1.4 TB and did not fit.",
+    "Distributed boosting implementations were emerging, but their split-finding was approximate and their results differed between runs.",
+    "Insurance model governance requires that a model can be rebuilt identically for audit.",
+    "Sub-sampling to fit on a single node lost 1.8 Gini points in Amberlay's tests.",
+    "No published distributed method guaranteed bit-identical results."
+   ],
+   "advance_facts": [
+    "Train on all 200m rows on the Spark cluster in under 6 hours.",
+    "Accuracy within 0.2 Gini of exact (single-node, if it could fit) training.",
+    "Bit-for-bit reproducible results across runs."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether histogram-based split finding across partitions could match exact split accuracy.",
+     "why_not_readily_deducible": "Approximation error depends on the data distribution, and the effect on these data was unknown."
+    },
+    {
+     "uncertainty": "Whether non-determinism from partition ordering and floating-point summation can be eliminated.",
+     "why_not_readily_deducible": "Floating-point sums depend on order, and the sources of non-determinism in the framework were not documented."
+    },
+    {
+     "uncertainty": "How performance scales with cluster size.",
+     "why_not_readily_deducible": "Communication overhead could dominate, and only measurement could tell."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "April 2017",
+     "activity": "Benchmarked two distributed implementations on a 50m-row sample.",
+     "result": "Gini 0.6-0.8 points below exact; results varied between runs."
+    },
+    {
+     "date": "June 2017",
+     "activity": "Custom histogram aggregation with fixed bin boundaries computed once.",
+     "result": "Gini gap 0.15."
+    },
+    {
+     "date": "August 2017",
+     "activity": "Full 200m-row training.",
+     "result": "4.8 hours on 40 nodes."
+    },
+    {
+     "date": "October 2017",
+     "activity": "Reproducibility tests.",
+     "result": "Results differed in 0.4% of tree splits between runs."
+    },
+    {
+     "date": "December 2017",
+     "activity": "Traced non-determinism to summation order.",
+     "result": "Deterministic reduction designed for 2018."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Achieved: full-data training in 4.8 hours, within 0.15 Gini of exact.",
+    "Open: bit-for-bit reproducibility.",
+    "Excluded: routine model refits by pricing analysts."
+   ],
+   "era_notes": "Use: big data, Spark, gradient boosting, deep learning (CNNs, LSTMs), IoT, distributed ledgers, InSAR. GDPR applies from May 2018 (forthcoming). Avoid: transformers, BERT, LLM, generative AI, MLOps, COVID, foundation models.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  }
+ ]
+}

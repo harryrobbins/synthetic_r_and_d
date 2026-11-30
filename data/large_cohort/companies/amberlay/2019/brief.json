@@ -1,0 +1,973 @@
+{
+ "claim_id": "AMB-2019",
+ "fy": 2019,
+ "period": "2019-01-01 to 2019-12-31",
+ "company_context": "FY2019 is a year of transition for Amberlay Insurance Group plc. Group headcount is 6,900, and about 1,010 work in R&D-related roles. Profits are healthy. The market is moving away from pure telematics: competitor Northwold Telematics Insurance was folded into Corvane, and smartphone operating systems are tightening background sensor access. Amberlay abandons its last telematics research bet, CrashSense, in Q3 2019. Dr Owen Prendergast, Head of Telematics Science, leaves in December, and the TRAX programme ends. Dr Ravi Kalsi joins from academia in March to start PRISMATIC, a computer-vision programme to assess vehicle damage from customer photographs, and a computer-vision lab opens at Sandpiper Quay. SOLSTICE is at full stretch: engine throughput, streaming features and interpretable models. TRIPLOCK adds ghost-broking detection. VERITAS adopts the newly published contextual language models. The TERRA flood model is validated against the November 2019 floods and codified. Simon Haverleigh and Dominic Rees-Hartley run the claim, and Varden R&D Solutions LLP (Jonathan Askew) prepares it. The apportionment method is unchanged. Epics were split finely for the PRISMATIC set-up, which gives 286 projects. CrashSense is claimed as a failed project: failure is a legitimate R&D outcome under the guidelines.",
+ "adviser": "Varden R&D Solutions LLP",
+ "adviser_style": "Varden R&D Solutions LLP is a volume-minded specialist with a confident, expansive tone ('pioneering', 'industry-leading', 'first in the UK insurance market'). The technical facts are drawn from Amberlay's experiment logs and are specific. Varden presents failures confidently, as evidence of genuine uncertainty. Long paragraphs in the first person plural.",
+ "overviews": [
+  {
+   "rank": 1,
+   "project_id": "AMB-2017-001",
+   "name": "SOLSTICE real-time pricing engine core",
+   "value": 4084000,
+   "programme_id": "AMB-P03",
+   "overview": "2018 reached 3,000 factors at 50 ms p99 but only at 1,400 quotes/s. 2019 explores horizontal sharding of model ensembles and speculative pre-scoring of likely quote variants to reach 2,000 quotes/s without breaking point-in-time consistency. This year: Achieved: 2,000 quotes/s at 49 ms (99th percentile) through sharding and speculative pre-scoring. Open: guaranteed consistency during model hot-swap. Excluded: aggregator onboarding, release management and capacity procurement. September 2019: 2,000 quotes/s at 49 ms (99th percentile). November 2019: 0.04% of pre-scored prices served after a model change. Fix designed: invalidation on version change. December 2019: Consistent scoring during model hot-swap carried to 2020."
+  },
+  {
+   "rank": 2,
+   "project_id": "AMB-2019-004",
+   "name": "PRISMATIC vehicle damage segmentation",
+   "value": 4038000,
+   "programme_id": "AMB-P08",
+   "overview": "PRISMATIC starts: segments vehicle damage (dents, scratches, cracks, deformation) by panel from customer smartphone photos. Published instance-segmentation models trained on general imagery did not detect subtle damage on reflective car paint; feasibility on 30,000 labelled claim photos. This year: Achieved: feasibility, with 0.61 mean IoU (against inter-annotator agreement of 0.71). Open for 2020: multi-task learning (panel, type, severity) and robustness to lighting and dirt. Excluded: the claims journey design and app changes. May 2019: Mean IoU 0.42; reflections caused 35% of false positives. July 2019: Mean IoU 0.53. September 2019: 0.58. November 2019: Gain still rising, at 0.03 IoU per 10k images. December 2019: Mean IoU 0.61: feasibility demonstrated, not yet decision-grade."
+  },
+  {
+   "rank": 3,
+   "project_id": "AMB-2018-002",
+   "name": "SOLSTICE streaming feature store",
+   "value": 3475000,
+   "programme_id": "AMB-P03",
+   "overview": "2018 eliminated most training/serving skew for batch features. 2019 extends point-in-time correctness to streaming features with sub-second freshness. This year: Achieved: sub-second streaming freshness (p95 0.8 s at 2,000 quotes/s) with streaming skew of 0.18 Gini. Open: backfill and replay when new streaming features are introduced. Excluded: analyst onboarding of features and operational monitoring. January 2019: 62% of latency in checkpoint barriers. March 2019: p95 freshness 1.6 s. May 2019: Rejected: provisional values introduced 0.5 Gini of skew. July 2019: p95 freshness 0.7 s. September 2019: 0.18 Gini. November 2019: p95 0.8 s held. December 2019: Backfill and replay for new features left for 2020."
+  },
+  {
+   "rank": 4,
+   "project_id": "AMB-2018-001",
+   "name": "TRAX CrashSense smartphone crash-severity estimation",
+   "value": 3307000,
+   "programme_id": "AMB-P01",
+   "overview": "CrashSense 2018 trials on crash-test sleds showed phone accelerometers saturating and background sampling gaps of up to 2 s. 2019 tests sensor fusion with audio and GNSS deceleration; results stay below the required severity accuracy, OS changes reduce background access further, and the project is abandoned in Q3 2019 with findings documented. This year: The project did not achieve its aim. The best result was 64% three-class severity accuracy, against an 85% target. Key knowledge gained: phone audio adds about 8 points of accuracy. GNSS at 1 Hz cannot bound delta-v usefully. OS background restrictions, not modelling, are the binding constraint. Abandoned in September 2019. The team moved to PRISMATIC. No work after September 2019 is included."
+  },
+  {
+   "rank": 5,
+   "project_id": "AMB-2017-004",
+   "name": "TRIPLOCK fraud-ring detection in dynamic claim graphs",
+   "value": 2917000,
+   "programme_id": "AMB-P05",
+   "overview": "2018 incremental updates caught slow-forming rings but compute grew super-linearly. 2019 targets daily refresh of the full graph within a 2-hour window. This year: Achieved: daily refresh of 60m nodes in 1.8 hours with exact counts, and a slow-ring miss rate of 16%. Open: the final evaluation on newly confirmed rings. Excluded: investigator case-management tools and referral processes. March 2019: Update time 2.4 hours; the slow-ring miss rate worsened to 21%. May 2019: Miss rate 17%; 2.6 hours. July 2019: 2.1 hours on 60m nodes. September 2019: Exact counts verified against full recomputation. November 2019: 1.8 hours with miss rate 16%. December 2019: Final evaluation on investigator-confirmed rings planned for 2020."
+  },
+  {
+   "rank": 6,
+   "project_id": "AMB-2018-003",
+   "name": "SOLSTICE monotone-constrained interpretable boosting",
+   "value": 2565000,
+   "programme_id": "AMB-P03",
+   "overview": "2018 constrained boosting kept 70% of the accuracy gain with full monotonicity. 2019 tests interaction constraints and shape-function extraction so that each factor's effect can be published as a table. This year: Achieved: whitelisted-interaction training keeping 68% of the gain, and shape functions within 1% for 97% of quotes with bounded error. Open: publishing pairwise interactions as tables without accuracy loss. Excluded: pricing committee filing and implementation in the rating engine. June 2019: Extraction within 1% for 95% of quotes. August 2019: Bounds conservative by a factor of 3. October 2019: Within 1% for 97% of quotes, with bounds within 1.4 times the actual error. December 2019: Method accepted; interaction tables to follow in 2020."
+  },
+  {
+   "rank": 7,
+   "project_id": "AMB-2018-004",
+   "name": "VERITAS medical-report information extraction",
+   "value": 2364000,
+   "programme_id": "AMB-P06",
+   "overview": "2018 BiLSTM-CRF reached 0.78 F1 on injury entities. 2019 evaluates newly published contextual language models and domain adaptation to improve prognosis-period extraction. This year: Achieved: entity F1 0.86 and prognosis F1 0.79 through domain pretraining and windowed inference. Open: final validation and closure in 2020. Excluded: integration into claims handling screens. February 2019: Entity F1 0.82; prognosis 0.70. April 2019: Entity F1 0.85; prognosis 0.74. June 2019: Prognosis 0.77. August 2019: Prognosis 0.79; entity 0.86. October 2019: 12% of errors from scanned tables, out of scope for this workstream. December 2019: Final validation planned for early 2020."
+  },
+  {
+   "rank": 8,
+   "project_id": "AMB-2019-001",
+   "name": "TRIPLOCK ghost-broking application fraud detection",
+   "value": 2286000,
+   "programme_id": "AMB-P05",
+   "overview": "Detects ghost broking (fraudulent intermediaries buying policies with false details) at quote time from device, payment and application-pattern signals. Fraudsters adapt quickly; the work explores drift-robust features. This year: Achieved: 60% detection at quote on live data, with decay after 3 months reduced to 9 points. Open: automated triggers for retraining under adaptation. Excluded: investigator processes and policy cancellation operations. April 2019: Detection 64% at a 0.5% referral rate on the 2018 hold-out. June 2019: Fell to 41% after 3 months: fraudsters rotated devices. August 2019: Decay after 3 months reduced from 23 points to 9. October 2019: Detection 60% on live data at 0.5% referrals. December 2019: Lockdown-era adaptation and retraining triggers to follow in 2020."
+  },
+  {
+   "rank": 9,
+   "project_id": "AMB-2017-002",
+   "name": "TERRA subsidence prediction from InSAR",
+   "value": 2142000,
+   "programme_id": "AMB-P04",
+   "overview": "2018 densification restored signal for 70% of vegetated properties. 2019 tests forward prediction of subsidence claim surges from preceding dry-season motion. This year: Achieved: a hindcast top-decile capture of 46%, a 3-week processing chain and a first live forecast. Open: confirming the 2019 live forecast as claims mature, and finalisation. Excluded: surveyor scheduling and claims operations. January 2019: Hindcast data set. March 2019: Top decile captured 43% of claims. May 2019: 46%. July 2019: Same-season results available by late August. September 2019: 2019 was a milder season: 2,100 notifications by year end. Top decile captured 44% to date. December 2019: Finalisation planned for 2020."
+  },
+  {
+   "rank": 10,
+   "project_id": "AMB-2016-006",
+   "name": "TERRA property-level flood depth model",
+   "value": 2067000,
+   "programme_id": "AMB-P04",
+   "overview": "2018 added defence modelling and per-property uncertainty. 2019 validates against the 2019 autumn floods and codifies the model; R&D ends Q4 2019. This year: Resolved: correlation of 0.78 on a new event and 86% interval coverage. The model was codified in December 2019, and the R&D ended. Subsequent use in underwriting and annual data refreshes are routine and excluded. TERRA continues with subsidence and, from 2020, climate scenarios. April 2019: Saturation proxy added as a scenario input. July 2019: Rebuilt in 4 days on the cluster. November 2019: Correlation 0.78 with 3,900 adjuster depths. December 2019: 86% coverage; method and data codified; R&D ended."
+  },
+  {
+   "rank": 11,
+   "project_id": "AMB-2017-003",
+   "name": "TRIPLOCK entity resolution at scale",
+   "value": 1859000,
+   "programme_id": "AMB-P05",
+   "overview": "2018 character-level models recovered recall on transliterated names. 2019 completes scale testing on 60m records and closes the work. In 2018 character-level similarity models raised recall to 95.5% with 97.6% precision, including transliterated names. In 2019 the team ran the method at 60m records, tested stability over monthly refreshes, and documented it for model governance. The full run took 7.6 hours, and recall held at 95.3%. The R&D ended in May 2019. Routine monthly runs since then are excluded. Programme: TRIPLOCK: network analytics for organised claims and application fraud (2017-2022). This is the project's final year in the claim, and later work is excluded. By qualifying expenditure it ranks 11 of the top 20 in FY2019, so it is summarised here and not described in detail in the AIF."
+  },
+  {
+   "rank": 12,
+   "project_id": "AMB-2017-005",
+   "name": "SOLSTICE distributed gradient-boosting training",
+   "value": 1809000,
+   "programme_id": "AMB-P03",
+   "overview": "2018 achieved reproducibility on fixed cluster sizes. 2019 extends to elastic clusters and closes. In 2018 deterministic reduction made distributed boosting bit-identical on a fixed cluster size. In 2019 the team removed the dependence on cluster size by using a fixed logical partitioning that is independent of the physical nodes. Training on 220m rows was reproducible across 20 to 60 nodes. The R&D closed in April 2019. Programme: SOLSTICE: real-time big-data pricing engine programme (2017-2021). This is the project's final year in the claim, and later work is excluded. By qualifying expenditure it ranks 12 of the top 20 in FY2019, so it is summarised here and not described in detail in the AIF."
+  },
+  {
+   "rank": 13,
+   "project_id": "AMB-2019-002",
+   "name": "VERITAS scanned and handwritten claim form understanding",
+   "value": 1712000,
+   "programme_id": "AMB-P06",
+   "overview": "Understands scanned and handwritten claim forms, combining layout analysis with handwriting recognition. Open-source OCR handled print but not mixed handwriting in boxed forms. This is a new VERITAS workstream. Printed claim forms were handled by open-source OCR, but mixed handwriting in boxed fields was not. The team combined layout analysis that detects form boxes with a handwriting recogniser trained on 48,000 field crops. Field accuracy reached 79% on printed-plus-handwritten forms by year end, against a 90% target. The work continues in 2020. Programme: VERITAS: document intelligence for claims and underwriting documents (2018-2022). This is the project's first year in the claim. By qualifying expenditure it ranks 13 of the top 20 in FY2019, so it is summarised here and not described in detail in the AIF."
+  },
+  {
+   "rank": 14,
+   "project_id": "AMB-2019-003",
+   "name": "ATLAS GAN-based synthetic policy and claims data",
+   "value": 1583000,
+   "programme_id": "AMB-P07",
+   "overview": "Generates synthetic policy and claims tables with GANs so data scientists can work without personal data. Explores preserving rare-event correlations. This is an ATLAS workstream. The aim is to generate artificial policy and claims tables that data scientists can use without personal data. Generative adversarial networks reproduced the marginal distributions well, but lost rare-event correlations such as young drivers with high-performance cars. Correlation error for rare segments was 3 times higher than for common ones. Conditional architectures follow in 2020. Programme: ATLAS: privacy-preserving data engineering (2018-2021). This is the project's first year in the claim. By qualifying expenditure it ranks 14 of the top 20 in FY2019, so it is summarised here and not described in detail in the AIF."
+  },
+  {
+   "rank": 15,
+   "project_id": "AMB-2018-005",
+   "name": "ATLAS utility-preserving pseudonymisation for pricing data",
+   "value": 1573000,
+   "programme_id": "AMB-P07",
+   "overview": "2018 pseudonymisation preserved geography for pricing. 2019 tests differential privacy budgets for sharing aggregated loss data with reinsurers. In 2018 keyed pseudonymisation with spatial noise kept pricing accuracy within 0.3 Gini. In 2019 the team tested differential privacy budgets for sharing aggregated loss data with reinsurers. At a budget of epsilon 1.0, aggregate loss curves stayed within 2% for segments with more than 500 policies. Small segments needed hierarchical aggregation, which is to be finished in 2020. Programme: ATLAS: privacy-preserving data engineering (2018-2021). The project continues into the following year. By qualifying expenditure it ranks 15 of the top 20 in FY2019, so it is summarised here and not described in detail in the AIF."
+  },
+  {
+   "rank": 16,
+   "project_id": "AMB-2019-010",
+   "name": "Speech-to-text for FNOL calls across regional accents",
+   "value": 1206000,
+   "programme_id": null,
+   "overview": "Improves speech-to-text on FNOL calls across UK regional accents and noisy roadside conditions, where off-the-shelf ASR had 35% word-error rate. Off-the-shelf speech-to-text gave a 35% word-error rate on first-notification-of-loss calls with regional UK accents and roadside noise. The team adapted acoustic models with 600 hours of transcribed Amberlay calls and added noise-robust front-end processing. Word-error rate fell to 21%. It is a stand-alone project, and some findings fed the 2020 home-working speech work. Programme: Stand-alone project outside the long-running programmes. This is the project's first year in the claim. By qualifying expenditure it ranks 16 of the top 20 in FY2019, so it is summarised here and not described in detail in the AIF."
+  },
+  {
+   "rank": 17,
+   "project_id": "AMB-2018-009",
+   "name": "TERRA roof type and building footprint from aerial imagery",
+   "value": 1108000,
+   "programme_id": "AMB-P04",
+   "overview": "Completes roof-type classification; validation shows 92% agreement with surveyor data; R&D ends. In 2018 CNN roof-type classification reached 87%, with flat-roof extensions the main source of error. In 2019 a multi-scale model with height cues from LiDAR raised agreement with surveyor data to 92%. The R&D ended in June 2019, and data production since then is routine and excluded. Programme: TERRA: property-level geospatial peril modelling (flood, subsidence, climate) (2016-2022). This is the project's final year in the claim, and later work is excluded. By qualifying expenditure it ranks 17 of the top 20 in FY2019, so it is summarised here and not described in detail in the AIF."
+  },
+  {
+   "rank": 18,
+   "project_id": "AMB-2019-006",
+   "name": "EV repair-cost risk factors",
+   "value": 1076000,
+   "programme_id": null,
+   "overview": "Identifies repair-cost drivers for early electric vehicles, where repair data were scarce. Early electric vehicles had scarce repair data, and batteries were often written off after minor impacts as a precaution. The team modelled repair-cost drivers from 1,900 EV claims and manufacturer repair data. It found that impact location relative to the battery pack explained most of the cost variance. It was a stand-alone study, closed in December 2019. Programme: Stand-alone project outside the long-running programmes. This is the project's first year in the claim. By qualifying expenditure it ranks 18 of the top 20 in FY2019, so it is summarised here and not described in detail in the AIF."
+  },
+  {
+   "rank": 19,
+   "project_id": "AMB-2018-011",
+   "name": "ATLAS right-to-erasure propagation across analytical stores",
+   "value": 957000,
+   "programme_id": "AMB-P07",
+   "overview": "Completes erasure propagation design with verifiable deletion logs and closes. In 2018 crypto-shredding with a lineage register covered 60% of data stores. In 2019 coverage was extended to backups and model training snapshots, with verifiable deletion logs, so that erasure could be proved without breaking reproducibility for model governance. Coverage reached 98% of stores. The R&D ended in March 2019, and routine erasure handling is excluded. Programme: ATLAS: privacy-preserving data engineering (2018-2021). This is the project's final year in the claim, and later work is excluded. By qualifying expenditure it ranks 19 of the top 20 in FY2019, so it is summarised here and not described in detail in the AIF."
+  },
+  {
+   "rank": 20,
+   "project_id": "AMB-2019-005",
+   "name": "Complaint root-cause classification with transfer learning",
+   "value": 905000,
+   "programme_id": null,
+   "overview": "Classifies complaint root causes using transfer learning from pretrained language models, with few labelled examples per category. Complaint categories had only 40-200 labelled examples each. The team tested whether the newly published pretrained contextual language models could classify complaint root causes from few examples. Fine-tuning reached 78% accuracy over 22 categories, against 61% for the previous bag-of-words model. It was a stand-alone project and closed in December 2019. Programme: Stand-alone project outside the long-running programmes. This is the project's first year in the claim. By qualifying expenditure it ranks 20 of the top 20 in FY2019, so it is summarised here and not described in detail in the AIF."
+  }
+ ],
+ "aif_briefs": [
+  {
+   "rank": 1,
+   "project_id": "AMB-2017-001",
+   "project_name": "SOLSTICE real-time pricing engine core",
+   "value": 4084000,
+   "programme": "SOLSTICE: real-time big-data pricing engine programme (2017-2021)",
+   "field_science_technology": "Computer science: low-latency distributed systems - sharded, speculative scoring of large pricing ensembles at 2,000 requests per second",
+   "dates": "January 2019 - December 2019 (third year; planned to close 2020)",
+   "people": [
+    "Dr Rhiannon Talbot, Head of Pricing Science, PhD Statistical Learning, FIA (competent professional)",
+    "Kwame Adebayo-Ross, Distributed Systems Lead, MSc Distributed Computing (competent professional)",
+    "Dr Tobias Rennick, Chief Technology Officer, PhD Distributed Systems, CEng (competent professional)"
+   ],
+   "baseline_facts": [
+    "At the end of 2018 the SOLSTICE engine scored 3,000-factor, depth-10 ensembles at 50 ms (99th percentile), using a hot-path memory layout, 16-bit quantised thresholds and factor-group caching.",
+    "Latency held only up to 1,400 quotes/s. Above that, memory bandwidth on each scoring node saturated.",
+    "Aggregator peaks reached 2,100 quotes/s in early 2019, so Amberlay lost quotes to timeouts at peak.",
+    "Horizontal scaling by replicating full ensembles on more nodes multiplied memory cost and still saturated bandwidth on each node.",
+    "Published model-serving systems (2017-2019) sharded by request, not by model. Sharding ensembles across nodes adds network hops that, in published benchmarks, cost 5-15 ms each.",
+    "Each customer session asks for 4-12 quote variants (excess, add-ons), which are scored independently."
+   ],
+   "advance_facts": [
+    "2,000 quotes/s at 50 ms (99th percentile) for 3,000-factor ensembles.",
+    "Ensemble sharding across nodes with total network overhead under 8 ms.",
+    "Speculative pre-scoring of likely quote variants with point-in-time consistency, so that pre-scored prices match on-demand scores exactly."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether splitting an ensemble's trees across nodes, with partial sums combined over the network, could stay within the latency budget.",
+     "why_not_readily_deducible": "Network tail latency is additive across shards, and whether the 99th percentile would hold was unknown."
+    },
+    {
+     "uncertainty": "Whether variants a customer is likely to request can be predicted well enough for speculative scoring to save capacity rather than waste it.",
+     "why_not_readily_deducible": "Variant request patterns had not been modelled."
+    },
+    {
+     "uncertainty": "Whether pre-scored results could be kept consistent when models or features change between pre-scoring and the request.",
+     "why_not_readily_deducible": "This needed a versioning protocol across the engine and the feature store that did not yet exist."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2019",
+     "activity": "Load profiling across 12 nodes.",
+     "result": "Bandwidth saturation at 1,400 quotes/s confirmed; each node held all 3,000 factors."
+    },
+    {
+     "date": "March 2019",
+     "activity": "Tree-sharding by factor group, combining partial sums over the network.",
+     "result": "Per-node bandwidth halved. Network overhead 11 ms at the 99th percentile."
+    },
+    {
+     "date": "May 2019",
+     "activity": "Co-located shards with a low-latency messaging layer and request hedging.",
+     "result": "Network overhead 6 ms; 1,800 quotes/s at 50 ms."
+    },
+    {
+     "date": "July 2019",
+     "activity": "Variant prediction model: which variants a session will request.",
+     "result": "Predicted 71% of requested variants, with 18% wasted pre-scoring."
+    },
+    {
+     "date": "September 2019",
+     "activity": "Speculative pre-scoring with version stamps tied to model and feature versions.",
+     "result": "2,000 quotes/s at 49 ms (99th percentile)."
+    },
+    {
+     "date": "November 2019",
+     "activity": "Consistency tests during model change.",
+     "result": "0.04% of pre-scored prices served after a model change. Fix designed: invalidation on version change."
+    },
+    {
+     "date": "December 2019",
+     "activity": "Documented the design.",
+     "result": "Consistent scoring during model hot-swap carried to 2020."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Achieved: 2,000 quotes/s at 49 ms (99th percentile) through sharding and speculative pre-scoring.",
+    "Open: guaranteed consistency during model hot-swap.",
+    "Excluded: aggregator onboarding, release management and capacity procurement."
+   ],
+   "era_notes": "Use: CNNs, instance segmentation (Mask R-CNN-style), contextual language models such as BERT (published late 2018), MLOps, GANs, edge computing, GDPR. Avoid: LLM, GPT-3, generative AI, foundation models, COVID (first case reports came only at the very end of 2019).",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 2,
+   "project_id": "AMB-2019-004",
+   "project_name": "PRISMATIC vehicle damage segmentation",
+   "value": 4038000,
+   "programme": "PRISMATIC: computer-vision claims automation from customer photographs (2019-2024)",
+   "field_science_technology": "Computer science: computer vision - instance segmentation of subtle vehicle body damage in uncontrolled customer smartphone photographs",
+   "dates": "March 2019 - December 2019 (feasibility year; workstream planned to 2021)",
+   "people": [
+    "Dr Ravi Kalsi, Head of Computer Vision, PhD Computer Vision (competent professional)",
+    "Dr Lucia Fenwright, Principal Data Scientist, PhD inertial sensing, MSc Machine Learning (competent professional)"
+   ],
+   "baseline_facts": [
+    "In 2019, motor claims were assessed by engineers from photos or in person. Photo review took about 22 minutes per claim.",
+    "Instance segmentation (region-based CNNs, published 2017) achieved about 0.37 mask AP on general-object benchmarks. These models detect cars, not damage on cars.",
+    "Published damage-detection research (2017-2018) used a few thousand curated images and classified damage per image, not per panel, with accuracy around 70-80%.",
+    "Subtle dents and scratches on reflective paint are low-contrast and are confused with reflections, dirt and shadows.",
+    "Amberlay's 2018 make-and-model recogniser reached 91% on undamaged views but 68% on damaged views, which shows the difficulty of damaged imagery.",
+    "No public dataset of labelled vehicle damage at panel level existed."
+   ],
+   "advance_facts": [
+    "Segment damage by panel and damage type (dent, scratch, crack, deformation) from uncontrolled customer photos with mean IoU of at least 0.6 at feasibility stage.",
+    "Show whether customer smartphone photos contain enough information for automated damage assessment.",
+    "A panel-level damage segmentation method for reflective surfaces, which the literature had not addressed."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether networks pretrained on general imagery transfer to low-contrast damage on reflective paint.",
+     "why_not_readily_deducible": "Reflections can mimic dents, and the transfer gap was unknown."
+    },
+    {
+     "uncertainty": "How many labelled images are needed for useful accuracy.",
+     "why_not_readily_deducible": "There was no public benchmark for this task to estimate the learning curve from."
+    },
+    {
+     "uncertainty": "Whether labels from engineers are consistent enough to train on.",
+     "why_not_readily_deducible": "Inter-annotator agreement for damage boundaries had not been measured."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "March 2019",
+     "activity": "Labelled 30,000 claim photos with panel and damage polygons, with engineer review.",
+     "result": "Inter-annotator IoU of 0.71 between engineers."
+    },
+    {
+     "date": "May 2019",
+     "activity": "Baseline: region-based instance segmentation fine-tuned from general imagery.",
+     "result": "Mean IoU 0.42; reflections caused 35% of false positives."
+    },
+    {
+     "date": "July 2019",
+     "activity": "Panel-first architecture: segment panels, then damage within each panel.",
+     "result": "Mean IoU 0.53."
+    },
+    {
+     "date": "September 2019",
+     "activity": "Augmentation simulating specular reflections, and multi-scale inference.",
+     "result": "0.58."
+    },
+    {
+     "date": "November 2019",
+     "activity": "Learning-curve study at 10k, 20k and 30k images.",
+     "result": "Gain still rising, at 0.03 IoU per 10k images."
+    },
+    {
+     "date": "December 2019",
+     "activity": "Feasibility result documented.",
+     "result": "Mean IoU 0.61: feasibility demonstrated, not yet decision-grade."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Achieved: feasibility, with 0.61 mean IoU (against inter-annotator agreement of 0.71).",
+    "Open for 2020: multi-task learning (panel, type, severity) and robustness to lighting and dirt.",
+    "Excluded: the claims journey design and app changes."
+   ],
+   "era_notes": "Use: CNNs, instance segmentation (Mask R-CNN-style), contextual language models such as BERT (published late 2018), MLOps, GANs, edge computing, GDPR. Avoid: LLM, GPT-3, generative AI, foundation models, COVID (first case reports came only at the very end of 2019).",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 3,
+   "project_id": "AMB-2018-002",
+   "project_name": "SOLSTICE streaming feature store",
+   "value": 3475000,
+   "programme": "SOLSTICE: real-time big-data pricing engine programme (2017-2021)",
+   "field_science_technology": "Computer science: data systems - sub-second streaming feature computation with point-in-time correctness for real-time pricing models",
+   "dates": "January 2019 - December 2019 (second year; planned to close 2020)",
+   "people": [
+    "Callum Strachan, Senior Data Engineer, MSc Computer Science (competent professional)",
+    "Kwame Adebayo-Ross, Distributed Systems Lead, MSc Distributed Computing (competent professional)",
+    "Dr Rhiannon Talbot, Head of Pricing Science, PhD Statistical Learning, FIA (competent professional)"
+   ],
+   "baseline_facts": [
+    "At the end of 2018 the SOLSTICE feature store gave point-in-time-correct reconstruction from an event-sourced history (38 TB), with a single feature DSL compiled to batch and streaming jobs.",
+    "Training/serving skew was cut from 2-3 Gini points to 0.3 Gini for batch features.",
+    "Streaming features had p95 freshness of 4 s, against a sub-second target. Velocity features (quotes for the same vehicle in the last minutes) lost value at this lag.",
+    "Published stream-processing frameworks (2018-2019) offered exactly-once processing, but their latency at high state sizes was in seconds.",
+    "Quote velocity features detect application fraud and aggregator 'scraping', both of which happen over seconds."
+   ],
+   "advance_facts": [
+    "p95 freshness under 1 s for streaming features at 2,000 quotes/s.",
+    "Skew under 0.2 Gini for streaming features too.",
+    "Point-in-time correctness for streaming features, matching the batch guarantees."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether state access patterns could be redesigned to cut streaming latency by more than four times.",
+     "why_not_readily_deducible": "The latency was dominated by state checkpointing, and the cost of reducing it was unknown."
+    },
+    {
+     "uncertainty": "Whether exactly-once guarantees can be kept with sub-second freshness.",
+     "why_not_readily_deducible": "The two goals trade off in the frameworks of the time."
+    },
+    {
+     "uncertainty": "Whether online and offline values remain identical when events arrive out of order within the second.",
+     "why_not_readily_deducible": "Ordering within a second is not guaranteed by the transport."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2019",
+     "activity": "Latency breakdown of streaming jobs.",
+     "result": "62% of latency in checkpoint barriers."
+    },
+    {
+     "date": "March 2019",
+     "activity": "Incremental checkpointing and state co-located with scoring shards.",
+     "result": "p95 freshness 1.6 s."
+    },
+    {
+     "date": "May 2019",
+     "activity": "Approximate-then-correct pattern: provisional value served, corrected within 2 s.",
+     "result": "Rejected: provisional values introduced 0.5 Gini of skew."
+    },
+    {
+     "date": "July 2019",
+     "activity": "Event-time micro-windows with bounded reordering buffer of 200 ms.",
+     "result": "p95 freshness 0.7 s."
+    },
+    {
+     "date": "September 2019",
+     "activity": "Skew measurement on streaming features.",
+     "result": "0.18 Gini."
+    },
+    {
+     "date": "November 2019",
+     "activity": "Load test at 2,000 quotes/s.",
+     "result": "p95 0.8 s held."
+    },
+    {
+     "date": "December 2019",
+     "activity": "Documented the design.",
+     "result": "Backfill and replay for new features left for 2020."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Achieved: sub-second streaming freshness (p95 0.8 s at 2,000 quotes/s) with streaming skew of 0.18 Gini.",
+    "Open: backfill and replay when new streaming features are introduced.",
+    "Excluded: analyst onboarding of features and operational monitoring."
+   ],
+   "era_notes": "Use: CNNs, instance segmentation (Mask R-CNN-style), contextual language models such as BERT (published late 2018), MLOps, GANs, edge computing, GDPR. Avoid: LLM, GPT-3, generative AI, foundation models, COVID (first case reports came only at the very end of 2019).",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 4,
+   "project_id": "AMB-2018-001",
+   "project_name": "TRAX CrashSense smartphone crash-severity estimation",
+   "value": 3307000,
+   "programme": "TRAX: Amberlay's telematics sensing and driver-risk inference programme (2016-2019) for the Roadmark young-driver product",
+   "field_science_technology": "Computer science: signal processing and machine learning - multi-sensor fusion for crash severity estimation from smartphones",
+   "dates": "January 2019 - September 2019 (final year; project abandoned September 2019)",
+   "people": [
+    "Dr Lucia Fenwright, Principal Data Scientist, PhD inertial sensing, MSc Machine Learning (competent professional)",
+    "Dr Owen Prendergast, Head of Telematics Science, PhD Signal Processing (competent professional)"
+   ],
+   "baseline_facts": [
+    "In 2018 CrashSense achieved 58% three-class severity accuracy on 46 sled tests and 52% on 140 real crashes from phone accelerometer data alone, against an 85% target.",
+    "Phone accelerometers saturate at 8-16 g, while crash pulses reach 20-60 g. On one operating system, background sampling missed the pulse entirely in 22% of sled tests.",
+    "Phones in bags and footwells accounted for most errors in 2018.",
+    "Published smartphone crash detection (to 2018) detected crashes but did not estimate severity. Some studies used microphone data to detect airbag deployment.",
+    "Amberlay's black-box reconstruction (closed 2017) showed what 100 Hz unsaturated data could achieve: 87% direction accuracy and delta-v within 4.6 km/h."
+   ],
+   "advance_facts": [
+    "Three-class severity accuracy of at least 85% from phones alone, by fusing accelerometer, microphone and GNSS deceleration.",
+    "Robustness to sampling gaps, through the redundancy of several sensors.",
+    "Evidence on whether phone-only severity estimation is achievable at all, which no published work had established."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether audio transients (impact sound, airbag deployment) carry severity information independent of acceleration.",
+     "why_not_readily_deducible": "Cabin acoustics vary widely and microphone gain control clips loud sounds. Whether severity can be read from audio was unknown."
+    },
+    {
+     "uncertainty": "Whether GNSS speed before and after the crash, at 1 Hz, can bound delta-v when the accelerometer saturates.",
+     "why_not_readily_deducible": "At 1 Hz the crash itself falls between samples, and the error was unknown."
+    },
+    {
+     "uncertainty": "Whether operating-system changes would leave enough background sensor access for any fusion approach.",
+     "why_not_readily_deducible": "Platform vendors were tightening background access in 2019, and future access was not knowable."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2019",
+     "activity": "Recorded audio in 30 further sled tests, with phones in different placements.",
+     "result": "Audio captured in 28 of 30 tests."
+    },
+    {
+     "date": "March 2019",
+     "activity": "Audio features (impulse energy, spectral shape) plus saturation features.",
+     "result": "Sled accuracy rose from 58% to 66%."
+    },
+    {
+     "date": "May 2019",
+     "activity": "GNSS speed differencing to bound delta-v.",
+     "result": "Bounded delta-v within 12 km/h only, too coarse to separate moderate from severe."
+    },
+    {
+     "date": "June 2019",
+     "activity": "Fused model evaluated on 140 real crashes plus 60 new ones.",
+     "result": "64% three-class accuracy, against the 85% target."
+    },
+    {
+     "date": "August 2019",
+     "activity": "Re-tested on the latest OS beta with new background restrictions.",
+     "result": "Pulse missed in 41% of simulated events. Microphone access in the background was blocked."
+    },
+    {
+     "date": "September 2019",
+     "activity": "Review with the CTO and the Head of Telematics Science.",
+     "result": "Concluded the 85% target is not achievable with available phone sensor access. Project abandoned and findings documented."
+    }
+   ],
+   "outcome_and_boundary": [
+    "The project did not achieve its aim. The best result was 64% three-class severity accuracy, against an 85% target.",
+    "Key knowledge gained: phone audio adds about 8 points of accuracy. GNSS at 1 Hz cannot bound delta-v usefully. OS background restrictions, not modelling, are the binding constraint.",
+    "Abandoned in September 2019. The team moved to PRISMATIC. No work after September 2019 is included.",
+    "No product or customer feature was built."
+   ],
+   "era_notes": "Use: CNNs, instance segmentation (Mask R-CNN-style), contextual language models such as BERT (published late 2018), MLOps, GANs, edge computing, GDPR. Avoid: LLM, GPT-3, generative AI, foundation models, COVID (first case reports came only at the very end of 2019).",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": "Legitimate failed project. Write it honestly and confidently as a genuine R&D attempt that failed: state the hypotheses (audio fusion, GNSS bounding), the quantified results (66% on sled tests, 64% on real crashes against 85%), the September 2019 decision to abandon, and what was learnt. Do not soften or hide the failure, and do not present it as a success. The period is January to September 2019 only."
+  },
+  {
+   "rank": 5,
+   "project_id": "AMB-2017-004",
+   "project_name": "TRIPLOCK fraud-ring detection in dynamic claim graphs",
+   "value": 2917000,
+   "programme": "TRIPLOCK: network analytics for organised claims and application fraud (2017-2022)",
+   "field_science_technology": "Computer science: graph algorithms - partitioned incremental temporal motif computation for daily fraud-ring detection at 60m-node scale",
+   "dates": "January 2019 - December 2019 (third year; planned to close 2020)",
+   "people": [
+    "Dr Mei-Lin Hartigan, Head of Counter-Fraud Analytics, PhD Graph Algorithms (competent professional)",
+    "Dr Ingrid Solvang, Principal Research Scientist, graph and fraud ML, PhD Machine Learning (competent professional)"
+   ],
+   "baseline_facts": [
+    "At the end of 2018 TRIPLOCK's multi-scale temporal motifs cut the miss rate for slow-forming rings from 45% to 17%, with daily incremental updates in 3.6 hours on a 52m-node graph.",
+    "Update cost grew super-linearly in dense regions such as large repairers and fleet operators. It was projected at 7.2 hours at 60m nodes.",
+    "Investigators need the refreshed graph by 08:00 each day, which allows a 2-hour window after overnight loads.",
+    "Published distributed graph frameworks (2018-2019) partition graphs by edge-cut or vertex-cut, but are not designed for incremental temporal motifs.",
+    "Dense hubs (a few thousand nodes with over 10,000 edges each) caused most of the cost."
+   ],
+   "advance_facts": [
+    "Daily refresh of the full 60m-node graph within 2 hours.",
+    "No loss of detection performance (slow-ring miss rate of 17% or better).",
+    "A partitioning scheme for incremental temporal motifs that handles dense hubs, which published frameworks did not address."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether hubs can be treated separately (for example by summarising their neighbourhoods) without losing ring signals that pass through them.",
+     "why_not_readily_deducible": "Rings often use legitimate hubs such as repairers, so summarising them could hide rings."
+    },
+    {
+     "uncertainty": "Whether a partitioning that balances motif work, not just edges, can be computed fast enough to run daily.",
+     "why_not_readily_deducible": "Motif work depends on local topology and is hard to estimate in advance."
+    },
+    {
+     "uncertainty": "Whether results remain exact under partitioned computation with motifs crossing partitions.",
+     "why_not_readily_deducible": "Boundary motifs needed a protocol for counting across partitions without double counting."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2019",
+     "activity": "Profiled update cost by node degree.",
+     "result": "0.01% of nodes (hubs) caused 58% of update cost."
+    },
+    {
+     "date": "March 2019",
+     "activity": "Hub summarisation with typed neighbour sketches.",
+     "result": "Update time 2.4 hours; the slow-ring miss rate worsened to 21%."
+    },
+    {
+     "date": "May 2019",
+     "activity": "Hub-aware motifs that keep exact counts only for edges created in the last 30 days.",
+     "result": "Miss rate 17%; 2.6 hours."
+    },
+    {
+     "date": "July 2019",
+     "activity": "Work-balanced partitioning, estimating motif work from degree sequences.",
+     "result": "2.1 hours on 60m nodes."
+    },
+    {
+     "date": "September 2019",
+     "activity": "Boundary-motif protocol for exact cross-partition counts.",
+     "result": "Exact counts verified against full recomputation."
+    },
+    {
+     "date": "November 2019",
+     "activity": "Production-scale test.",
+     "result": "1.8 hours with miss rate 16%."
+    },
+    {
+     "date": "December 2019",
+     "activity": "Documented the method.",
+     "result": "Final evaluation on investigator-confirmed rings planned for 2020."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Achieved: daily refresh of 60m nodes in 1.8 hours with exact counts, and a slow-ring miss rate of 16%.",
+    "Open: the final evaluation on newly confirmed rings.",
+    "Excluded: investigator case-management tools and referral processes."
+   ],
+   "era_notes": "Use: CNNs, instance segmentation (Mask R-CNN-style), contextual language models such as BERT (published late 2018), MLOps, GANs, edge computing, GDPR. Avoid: LLM, GPT-3, generative AI, foundation models, COVID (first case reports came only at the very end of 2019).",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 6,
+   "project_id": "AMB-2018-003",
+   "project_name": "SOLSTICE monotone-constrained interpretable boosting",
+   "value": 2565000,
+   "programme": "SOLSTICE: real-time big-data pricing engine programme (2017-2021)",
+   "field_science_technology": "Computer science: statistical machine learning - extracting factor-level shape functions and interaction constraints from boosted pricing models",
+   "dates": "January 2019 - December 2019 (second year; planned to 2021)",
+   "people": [
+    "Dr Rhiannon Talbot, Head of Pricing Science, PhD Statistical Learning, FIA (competent professional)"
+   ],
+   "baseline_facts": [
+    "At the end of 2018 SOLSTICE staged constrained boosting kept 70% of the boosting accuracy gain while enforcing monotonicity on 40 designated factors.",
+    "Main-effect tables extracted from the model reproduced its predictions within 1.5% for 93% of quotes. The remaining 7% were driven by interactions.",
+    "Generalised additive models with pairwise interactions (published 2013-2017) were interpretable, but in Amberlay's 2018 tests they lost more accuracy than constrained boosting.",
+    "The model governance committee asked for every factor's effect to be shown as a table or curve, including the main interactions.",
+    "No published method gave a guaranteed bound on the error between a boosted model and its extracted tables."
+   ],
+   "advance_facts": [
+    "Extracted shape functions reproducing model predictions within 1% for at least 97% of quotes.",
+    "Interaction constraints limiting the model to a governed list of pairwise interactions, with at most 5 points of the kept gain lost.",
+    "A bounded-error extraction method for boosted models, which had not been published."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether restricting interactions to a whitelist of about 30 pairs keeps accuracy.",
+     "why_not_readily_deducible": "The accuracy contributed by interactions outside the list was unknown."
+    },
+    {
+     "uncertainty": "Whether residual non-additive effects can be pushed into the whitelist during training (interaction purification).",
+     "why_not_readily_deducible": "There was no published training scheme for this."
+    },
+    {
+     "uncertainty": "Whether extraction error can be bounded analytically rather than only measured.",
+     "why_not_readily_deducible": "Bounds depend on the tree structure, and how tight they would be was unknown."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "February 2019",
+     "activity": "Measured the contribution of each pairwise interaction by Friedman H-statistics.",
+     "result": "28 pairs explained 91% of interaction effects."
+    },
+    {
+     "date": "April 2019",
+     "activity": "Training restricted to whitelisted interactions.",
+     "result": "Kept gain 68%, only 2 points below unconstrained."
+    },
+    {
+     "date": "June 2019",
+     "activity": "Purification step that moves residual effects into main effects and whitelisted pairs.",
+     "result": "Extraction within 1% for 95% of quotes."
+    },
+    {
+     "date": "August 2019",
+     "activity": "Analytic error bound from leaf-value ranges.",
+     "result": "Bounds conservative by a factor of 3."
+    },
+    {
+     "date": "October 2019",
+     "activity": "Tightened bound using per-region leaf statistics.",
+     "result": "Within 1% for 97% of quotes, with bounds within 1.4 times the actual error."
+    },
+    {
+     "date": "December 2019",
+     "activity": "Documented and presented to model governance.",
+     "result": "Method accepted; interaction tables to follow in 2020."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Achieved: whitelisted-interaction training keeping 68% of the gain, and shape functions within 1% for 97% of quotes with bounded error.",
+    "Open: publishing pairwise interactions as tables without accuracy loss.",
+    "Excluded: pricing committee filing and implementation in the rating engine."
+   ],
+   "era_notes": "Use: CNNs, instance segmentation (Mask R-CNN-style), contextual language models such as BERT (published late 2018), MLOps, GANs, edge computing, GDPR. Avoid: LLM, GPT-3, generative AI, foundation models, COVID (first case reports came only at the very end of 2019).",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 7,
+   "project_id": "AMB-2018-004",
+   "project_name": "VERITAS medical-report information extraction",
+   "value": 2364000,
+   "programme": "VERITAS: document intelligence for claims and underwriting documents (2018-2022)",
+   "field_science_technology": "Computer science: natural language processing - domain adaptation of contextual language models for information extraction from UK medico-legal reports",
+   "dates": "January 2019 - December 2019 (second year; planned to close 2020)",
+   "people": [
+    "Dr Elspeth Quayle, NLP Lead, PhD Computational Linguistics (competent professional)"
+   ],
+   "baseline_facts": [
+    "In 2018 VERITAS's BiLSTM-CRF with domain word embeddings reached F1 0.78 for injury entities in UK medico-legal reports, against 0.52 for a public clinical model trained on US hospital notes.",
+    "Prognosis-period extraction (for example 'symptoms expected to resolve within 9 months') reached only F1 0.64, because the statements are long, hedged and often split across sentences.",
+    "Contextual language models (published October 2018) set new benchmarks on general NLP tasks. Clinical variants appeared in 2019, but were trained on US clinical notes.",
+    "Amberlay had 3,400 labelled reports and 410,000 unlabelled reports.",
+    "No published work had adapted contextual models to UK medico-legal language."
+   ],
+   "advance_facts": [
+    "Injury-entity F1 of at least 0.85.",
+    "Prognosis extraction F1 of at least 0.78.",
+    "A domain-adaptation method for contextual models on UK medico-legal text using unlabelled in-house reports."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether continued pretraining on 410,000 unlabelled reports improves extraction over general-domain models.",
+     "why_not_readily_deducible": "The effect of domain pretraining at this corpus size on a specialised genre was unknown."
+    },
+    {
+     "uncertainty": "Whether the 512-token limit of contextual models loses information when prognosis statements span paragraphs.",
+     "why_not_readily_deducible": "Prognosis statements average 140 tokens but span sections; the effect of truncation was unknown."
+    },
+    {
+     "uncertainty": "Whether available GPUs can fine-tune these models within practical time.",
+     "why_not_readily_deducible": "Memory limits on 2019 GPUs constrained batch sizes and sequence lengths."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "February 2019",
+     "activity": "Fine-tuned a general contextual model on the labelled set.",
+     "result": "Entity F1 0.82; prognosis 0.70."
+    },
+    {
+     "date": "April 2019",
+     "activity": "Continued pretraining on 410,000 unlabelled reports (3 weeks on 8 GPUs).",
+     "result": "Entity F1 0.85; prognosis 0.74."
+    },
+    {
+     "date": "June 2019",
+     "activity": "Sliding-window inference with cross-window span merging for long statements.",
+     "result": "Prognosis 0.77."
+    },
+    {
+     "date": "August 2019",
+     "activity": "Hedging and negation tags as auxiliary tasks.",
+     "result": "Prognosis 0.79; entity 0.86."
+    },
+    {
+     "date": "October 2019",
+     "activity": "Error analysis on handwritten addenda and tables.",
+     "result": "12% of errors from scanned tables, out of scope for this workstream."
+    },
+    {
+     "date": "December 2019",
+     "activity": "Documented results.",
+     "result": "Final validation planned for early 2020."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Achieved: entity F1 0.86 and prognosis F1 0.79 through domain pretraining and windowed inference.",
+    "Open: final validation and closure in 2020.",
+    "Excluded: integration into claims handling screens."
+   ],
+   "era_notes": "Use: CNNs, instance segmentation (Mask R-CNN-style), contextual language models such as BERT (published late 2018), MLOps, GANs, edge computing, GDPR. Avoid: LLM, GPT-3, generative AI, foundation models, COVID (first case reports came only at the very end of 2019).",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 8,
+   "project_id": "AMB-2019-001",
+   "project_name": "TRIPLOCK ghost-broking application fraud detection",
+   "value": 2286000,
+   "programme": "TRIPLOCK: network analytics for organised claims and application fraud (2017-2022)",
+   "field_science_technology": "Computer science: machine learning - drift-robust detection of fraudulent insurance intermediaries (ghost broking) at quote time",
+   "dates": "February 2019 - December 2019 (first year; planned to 2021)",
+   "people": [
+    "Dr Mei-Lin Hartigan, Head of Counter-Fraud Analytics, PhD Graph Algorithms (competent professional)",
+    "Dr Ingrid Solvang, Principal Research Scientist, graph and fraud ML, PhD Machine Learning (competent professional)"
+   ],
+   "baseline_facts": [
+    "Ghost brokers sell fake or fraudulently obtained policies, typically to young drivers on social media. They buy cover from insurers with false details and then cancel or alter it.",
+    "Amberlay detected ghost-broked policies mostly after the event, through cancellations and claims, with a median detection 74 days after inception.",
+    "Rules on known indicators (payment card reuse, address mismatches) caught about 35% of cases at quote, and fraudsters adapted to new rules within 4-6 weeks.",
+    "Published application-fraud models (credit and banking, 2015-2018) used static features and degraded under adversarial drift.",
+    "Device and session signals (device fingerprint, typing cadence, form-completion times) were captured from 2018, but not yet used."
+   ],
+   "advance_facts": [
+    "Detect at least 60% of ghost-broked policies at the quote stage, with a false referral rate under 0.5%.",
+    "Detection that degrades by no more than 10 points within 3 months of a fraudster change in tactics.",
+    "Drift-robust adversarial detection for insurance applications."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether device and session signals separate ghost brokers from genuine customers.",
+     "why_not_readily_deducible": "Brokers quote many policies in sessions that may look like those of genuine comparison shoppers."
+    },
+    {
+     "uncertainty": "Which features remain stable as fraudsters adapt.",
+     "why_not_readily_deducible": "This can only be learnt by observing adaptation over time."
+    },
+    {
+     "uncertainty": "How to train with few and delayed labels.",
+     "why_not_readily_deducible": "Labels arrive months after inception."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "February 2019",
+     "activity": "Assembled 4,100 confirmed ghost-broked policies (2017-2018).",
+     "result": "Labelled set built."
+    },
+    {
+     "date": "April 2019",
+     "activity": "Model on application, device and session features.",
+     "result": "Detection 64% at a 0.5% referral rate on the 2018 hold-out."
+    },
+    {
+     "date": "June 2019",
+     "activity": "Adaptation analysis: performance by month after training.",
+     "result": "Fell to 41% after 3 months: fraudsters rotated devices."
+    },
+    {
+     "date": "August 2019",
+     "activity": "Drift-robust features (behavioural cadence and session graph features rather than device identifiers).",
+     "result": "Decay after 3 months reduced from 23 points to 9."
+    },
+    {
+     "date": "October 2019",
+     "activity": "Positive-unlabelled learning for delayed labels.",
+     "result": "Detection 60% on live data at 0.5% referrals."
+    },
+    {
+     "date": "December 2019",
+     "activity": "Documented results.",
+     "result": "Lockdown-era adaptation and retraining triggers to follow in 2020."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Achieved: 60% detection at quote on live data, with decay after 3 months reduced to 9 points.",
+    "Open: automated triggers for retraining under adaptation.",
+    "Excluded: investigator processes and policy cancellation operations."
+   ],
+   "era_notes": "Use: CNNs, instance segmentation (Mask R-CNN-style), contextual language models such as BERT (published late 2018), MLOps, GANs, edge computing, GDPR. Avoid: LLM, GPT-3, generative AI, foundation models, COVID (first case reports came only at the very end of 2019).",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 9,
+   "project_id": "AMB-2017-002",
+   "project_name": "TERRA subsidence prediction from InSAR",
+   "value": 2142000,
+   "programme": "TERRA: property-level geospatial peril modelling (flood, subsidence, climate) (2016-2022)",
+   "field_science_technology": "Earth sciences: remote sensing - forecasting subsidence claim surges from dry-season InSAR ground motion",
+   "dates": "January 2019 - December 2019 (third year; planned to close 2020)",
+   "people": [
+    "Dr Sebastian Moorcroft, Head of Catastrophe & Geospatial Modelling, PhD Hydrology (competent professional)"
+   ],
+   "baseline_facts": [
+    "At the end of 2018 TERRA's subsidence model reached Gini 0.51, with InSAR coverage restored for 70% of vegetated properties through distributed-scatterer processing and spatial interpolation (error 1.9 mm/yr).",
+    "In the 2018 dry-summer surge, the top-decile properties held 38% of surge claims, but this was measured after claims arrived.",
+    "Insurers had no published method to forecast subsidence surges before notification. Industry practice relied on soil-moisture deficit indices at 40 km resolution.",
+    "InSAR revisit every 6 days gives a current-season motion signal by July or August.",
+    "The 2018 surge gave Amberlay 5,800 subsidence notifications, the largest validation set in a decade."
+   ],
+   "advance_facts": [
+    "Forecast property-level surge risk by mid-August from same-season motion, with the top decile capturing at least 45% of later claims.",
+    "Combine soil-moisture deficit and InSAR motion in a single forecast model.",
+    "A forward-looking subsidence forecast at property level, beyond after-the-event scoring."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether early-season motion (to August) predicts claims that are notified through to the following spring.",
+     "why_not_readily_deducible": "The lag between movement and visible damage was unknown."
+    },
+    {
+     "uncertainty": "Whether InSAR processing could deliver same-season results in time.",
+     "why_not_readily_deducible": "The processing chain took 10 weeks in 2018."
+    },
+    {
+     "uncertainty": "Whether combining coarse moisture indices with property motion adds information.",
+     "why_not_readily_deducible": "The two signals are correlated, and the gain was unknown."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2019",
+     "activity": "Reconstructed what was knowable by August 2018 (motion to August 2018).",
+     "result": "Hindcast data set."
+    },
+    {
+     "date": "March 2019",
+     "activity": "Hindcast model of 2018 claims from August motion.",
+     "result": "Top decile captured 43% of claims."
+    },
+    {
+     "date": "May 2019",
+     "activity": "Added soil-moisture deficit and its interaction with motion.",
+     "result": "46%."
+    },
+    {
+     "date": "July 2019",
+     "activity": "Rebuilt the processing chain for 3-week latency.",
+     "result": "Same-season results available by late August."
+    },
+    {
+     "date": "September 2019",
+     "activity": "Live forecast issued for the 2019 season.",
+     "result": "2019 was a milder season: 2,100 notifications by year end. Top decile captured 44% to date."
+    },
+    {
+     "date": "December 2019",
+     "activity": "Documented results.",
+     "result": "Finalisation planned for 2020."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Achieved: a hindcast top-decile capture of 46%, a 3-week processing chain and a first live forecast.",
+    "Open: confirming the 2019 live forecast as claims mature, and finalisation.",
+    "Excluded: surveyor scheduling and claims operations."
+   ],
+   "era_notes": "Use: CNNs, instance segmentation (Mask R-CNN-style), contextual language models such as BERT (published late 2018), MLOps, GANs, edge computing, GDPR. Avoid: LLM, GPT-3, generative AI, foundation models, COVID (first case reports came only at the very end of 2019).",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 10,
+   "project_id": "AMB-2016-006",
+   "project_name": "TERRA property-level flood depth model",
+   "value": 2067000,
+   "programme": "TERRA: property-level geospatial peril modelling (flood, subsidence, climate) (2016-2022)",
+   "field_science_technology": "Earth sciences: computational hydrology - validating a property-level flood depth surrogate against an observed flood event",
+   "dates": "January 2019 - December 2019 (final year; R&D ended December 2019)",
+   "people": [
+    "Dr Sebastian Moorcroft, Head of Catastrophe & Geospatial Modelling, PhD Hydrology (competent professional)"
+   ],
+   "baseline_facts": [
+    "At the end of 2018 TERRA's surrogate gave fluvial depth within 0.29 m and pluvial depth within 0.41 m, cut false flooding behind defences to 6.4%, provided 90% intervals with 88% coverage, and handled breach scenarios within 0.5 m.",
+    "Validation so far was against hydraulic model output and 2015-16 claims with adjuster depths (correlation 0.71 before the defence and pluvial improvements).",
+    "No national property-level flood model had been validated on a new event after it was built.",
+    "The November 2019 floods in northern England produced 3,900 Amberlay claims with adjuster depth estimates, an out-of-sample test.",
+    "Defence data for some catchments had been updated by the environment agency during 2019."
+   ],
+   "advance_facts": [
+    "Correlation of at least 0.75 between predicted and observed depth for the November 2019 event.",
+    "Confirmation that the 90% intervals hold on a real event.",
+    "Codification of the model as a documented, reproducible national dataset."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether the surrogate would generalise to a new event outside the training conditions (prolonged rainfall on saturated ground).",
+     "why_not_readily_deducible": "Antecedent conditions were not explicit inputs to the surrogate."
+    },
+    {
+     "uncertainty": "Whether updated defence data change predictions enough to need retraining.",
+     "why_not_readily_deducible": "Sensitivity to defence updates had not been tested."
+    },
+    {
+     "uncertainty": "Whether interval coverage holds on observed (rather than modelled) depths.",
+     "why_not_readily_deducible": "Adjuster depth estimates have their own errors."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2019",
+     "activity": "Retrained with updated defence data.",
+     "result": "Depth changes over 0.2 m for 1.1% of properties."
+    },
+    {
+     "date": "April 2019",
+     "activity": "Sensitivity study for antecedent conditions.",
+     "result": "Saturation proxy added as a scenario input."
+    },
+    {
+     "date": "July 2019",
+     "activity": "Reproducibility build of the national dataset.",
+     "result": "Rebuilt in 4 days on the cluster."
+    },
+    {
+     "date": "November 2019",
+     "activity": "Applied the model to the November 2019 event footprint.",
+     "result": "Correlation 0.78 with 3,900 adjuster depths."
+    },
+    {
+     "date": "December 2019",
+     "activity": "Interval coverage on observed depths.",
+     "result": "86% coverage; method and data codified; R&D ended."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Resolved: correlation of 0.78 on a new event and 86% interval coverage. The model was codified in December 2019, and the R&D ended.",
+    "Subsequent use in underwriting and annual data refreshes are routine and excluded.",
+    "TERRA continues with subsidence and, from 2020, climate scenarios."
+   ],
+   "era_notes": "Use: CNNs, instance segmentation (Mask R-CNN-style), contextual language models such as BERT (published late 2018), MLOps, GANs, edge computing, GDPR. Avoid: LLM, GPT-3, generative AI, foundation models, COVID (first case reports came only at the very end of 2019).",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  }
+ ]
+}

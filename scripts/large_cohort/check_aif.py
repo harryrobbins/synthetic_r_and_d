@@ -73,7 +73,7 @@ def check(path):
 
 
 def main():
-    paths = [Path(p) for p in sys.argv[1:]] or sorted(BASE.glob("*/*/aif.json"))
+    paths = [Path(p).resolve() for p in sys.argv[1:]] or sorted(BASE.glob("*/*/aif.json"))
     bad = 0
     for p in paths:
         hard, warn = check(p)

@@ -1,0 +1,978 @@
+{
+ "claim_id": "VOL-2016",
+ "fy": 2016,
+ "period": "2016-01-01 to 2016-12-31",
+ "company_context": "FY2016 (calendar year 2016) is a boom year for Voltaine Energy Storage Ltd, a UK grid-battery systems company headquartered at Caldmere Park, Caldmere (ZZ58 4JU), with its container assembly plant at Tollbridge and its controls and software team at Plover Quay, Merrowby. Turnover is about £612m and the group employs about 2,150 people, around 690 of them in engineering R&D. GB Enhanced Frequency Response (EFR) awards and the first capacity-market storage contracts drive record orders: Voltaine delivers about 180 MWh of VB-2 systems and wins five EFR sites. Founder Alasdair Penhallow is CEO; Dr Callum Rennison is CTO and signs off the technical narrative. The R&D strategy is to double container energy density (VB-3), replace bought-in inverters with an in-house 1500 V power conversion system, achieve sub-second fleet frequency response, and build grid-duty ageing models; a second-life EV battery strand is sponsored by the Nordic shareholder Nordhavn Energi. The claim is a large-company RDEC claim prepared by Group Head of Tax Joanne Kettering with Kingsmere Partners LLP (partner Robert Hanley). Staff costs are apportioned by cost centre using percentages agreed in structured interviews with engineering managers; projects above the review threshold are reviewed in full and the tail by stratified sample. The HMRC Customer Compliance Manager is briefed at an annual pre-filing meeting.",
+ "adviser": "Kingsmere Partners LLP",
+ "adviser_style": "Kingsmere Partners LLP, a large accountancy firm: conservative and methodology-led. Text is measured, specific and technical, written from Voltaine's engineers' 'technical question' documents and signed off by the CTO. Each baseline cites the published or industry state of the art with numbers; uncertainties are technological, never commercial; results are quantified, including failures; R&D boundaries (start, end, exclusions such as capital, certification and production) are stated explicitly. UK English, no marketing language, no £ amounts.",
+ "overviews": [
+  {
+   "rank": 1,
+   "project_id": "VES-2016-001",
+   "name": "VoltaBlock containerised system architecture",
+   "value": 4029000,
+   "programme_id": "VES-P01",
+   "overview": "Rank 1, GRIDCORE programme (VES-P01). Continuing work stream that develops each generation of the VoltaBlock containerised battery system. In 2016 the team began the VB-3 generation: doubling the energy in a 40-ft container from the 1.2 MWh, 1000 V, air-cooled VB-2 to 2.4 MWh at 1500 V DC. The central technical question was whether forced-air cooling could keep cell-to-cell temperature spread within 5 C under 1C frequency-response cycling at twice the packing density. CFD models and a full-scale thermal mock-up with heater cells were built, followed by a 2.4 MWh prototype with live NMC cells. The prototype held only 7 C spread at 1C, against the 5 C target, because recirculation zones formed behind the rear racks. Airflow redesign continues in 2017. Led by Dr Owain Pritchard."
+  },
+  {
+   "rank": 2,
+   "project_id": "VES-2016-003",
+   "name": "Conductor state-of-charge and state-of-health estimation",
+   "value": 3793000,
+   "programme_id": "VES-P02",
+   "overview": "Rank 2, CONDUCTOR programme (VES-P02). Continuing stream improving state-of-charge (SoC) and state-of-health (SoH) estimation in the Conductor battery management software. Frequency-response duty keeps batteries in partial cycles for weeks, so coulomb counting drifts and NMC open-circuit-voltage relaxation is too slow to re-anchor the estimate. The 2016 baseline was an extended Kalman filter with 5% SoC error after 30 days without a full recharge. During 2016 the team developed a dual extended Kalman filter with online capacity estimation, validated on 1,200 strings of fleet data and a 48-cell laboratory rig. Thirty-day SoC error fell to 3%, but SoH estimates remained noisy at about plus or minus 6%. In 2017 the team will test incremental-capacity features from routine top-of-charge events. Led by Dr Lena Varga."
+  },
+  {
+   "rank": 3,
+   "project_id": "VES-2016-004",
+   "name": "Sub-second frequency response control",
+   "value": 3667000,
+   "programme_id": "VES-P02",
+   "overview": "Rank 3, CONDUCTOR programme (VES-P02). New project to meet the GB Enhanced Frequency Response service, which requires full active-power response within 1 second of a frequency deviation. Voltaine's existing controllers responded in about 2 seconds because of measurement filtering and the latency of central dispatch over site communications. The aim was a 500 ms aggregate response across geographically dispersed sites. During 2016 the team developed a fast phase-locked frequency measurement with a rate-limited noise filter and moved the response decision to each site as autonomous droop control, with the central system only adjusting settings. Hardware-in-the-loop tests and field trials at three sites reached 380 ms aggregate response. Whether many sites responding together to the same event remain stable is tested in 2017. Led by Dr Lena Varga."
+  },
+  {
+   "rank": 4,
+   "project_id": "VES-2016-005",
+   "name": "1500 V DC power conversion system",
+   "value": 3401000,
+   "programme_id": "VES-P03",
+   "overview": "Rank 4, STATOR programme (VES-P03). New project to develop Voltaine's own 1500 V DC-input central power conversion system (PCS) to match VB-3, replacing bought-in 1000 V inverters. 1500 V inverters existed for solar plants, which run in one direction and change power slowly, but not for bidirectional storage duty with frequent and rapid power reversals. In 2016 the team designed a 1.25 MW two-level IGBT converter, built two prototypes and ran them on a 1500 V test bay through frequency-response duty profiles. Tests showed IGBT junction temperature swings of up to 48 K at each charge/discharge reversal. That level of swing would cut power-module life to well below the 20-year target. Modulation and cooling changes to bound the swings continue in 2017. Led by Tadeusz Bielawski."
+  },
+  {
+   "rank": 5,
+   "project_id": "VES-2016-006",
+   "name": "Grid duty-cycle ageing models for LFP and NMC",
+   "value": 2792000,
+   "programme_id": "VES-P04",
+   "overview": "Rank 5, LONGLIFE programme (VES-P04). Continuing stream building ageing models for lithium-ion cells under grid duty: shallow partial cycles around mid state of charge, interspersed with high-SoC holds. Supplier datasheets reflect full-cycle laboratory tests, and semi-empirical models from the automotive literature misestimate fade under frequency response by 30-50%. In 2016 the team ran a 240-cell test matrix covering NMC and LFP at three temperatures, five depth-of-discharge bands and four SoC set-points. After 9 months of testing, the matrix showed strong path dependence: the same total throughput aged cells differently depending on the order of cycling and rest. The existing additive cycle-plus-calendar models do not capture this. In 2017 the team will fit a rainflow-plus-calendar model and test it against fleet data. Led by Dr Harriet Coyle."
+  },
+  {
+   "rank": 6,
+   "project_id": "VES-2016-002",
+   "name": "Liquid thermal management for high-density enclosures",
+   "value": 2651000,
+   "programme_id": "VES-P01",
+   "overview": "Rank 6, GRIDCORE programme (VES-P01). New project investigating whether liquid cold plates under battery modules can replace forced air for future higher-density enclosures. No rack-level liquid cooling for stationary modules was commercially available. Automotive cold-plate designs assume a 10-15-year life, tight pack tolerances and controlled assembly, so they do not transfer to 20-year stationary service with field-assembled racks. In 2016 the team built three bench rigs with aluminium cold plates under production modules and measured thermal contact resistance across 60 module samples. Contact resistance varied by a factor of three with module base flatness and tolerance stack-up, giving unacceptable hot spots. In 2017 the team will test gap-filler materials and compliant plates through thermal-cycling ageing. Led by Dr Owain Pritchard."
+  },
+  {
+   "rank": 7,
+   "project_id": "VES-2016-007",
+   "name": "Second-life EV pack repurposing",
+   "value": 2066000,
+   "programme_id": "VES-P04",
+   "overview": "Rank 7, LONGLIFE programme (VES-P04). New project assessing whether used EV battery packs can be graded and reused in grid systems at lower cost per kWh than new cells. Sponsored by the Nordic shareholder. The baseline problem was grading: a full capacity test takes over 10 hours per module and needs one test channel per module, which makes grading thousands of modules impractical. In 2016 the team developed a rapid grading method based on pulse impedance at three frequencies and a 20-minute partial discharge. They compared it with full capacity tests on 410 modules from two EV models. The rapid method agreed with the full test grade in 85% of modules; misgrades clustered in modules with lithium plating history. In 2017 the team will build a 500 kWh demonstrator from graded modules. Led by Dr Ben Ashdown."
+  },
+  {
+   "rank": 8,
+   "project_id": "VES-2016-009",
+   "name": "Fleet telemetry data platform",
+   "value": 1672000,
+   "programme_id": "VES-P02",
+   "overview": "Rank 8, CONDUCTOR programme (VES-P02). New project to ingest cell-level telemetry at 1 Hz from the growing fleet for analytics. Site SCADA historians stored 1-minute averages, which hide the transient behaviour needed for ageing and fault analysis. The 2016 fleet produced about 40 million points per day, rising quickly. During 2016 the team built a Hadoop/Spark cluster at Plover Quay and a site-side buffer agent. They tested ingestion through intermittent cellular and satellite site links. The platform sustained 1 Hz ingestion for 22 sites. Two problems remained open: storage growth of about 1.1 TB per month without compression, and out-of-order and duplicated data after link outages, which corrupted derived features. Both are addressed in 2017. Led by Dr Lena Varga."
+  },
+  {
+   "rank": 9,
+   "project_id": "VES-2016-010",
+   "name": "DC-coupled storage-plus-solar controller",
+   "value": 1609000,
+   "programme_id": "VES-P03",
+   "overview": "Rank 9, STATOR programme (VES-P03). New project to control a DC-coupled battery connected to a solar plant's DC bus. The aim was to capture PV energy that would otherwise be clipped by the inverter rating without disturbing the PV inverter's maximum power point tracking (MPPT). Commercial DC-coupled products used slow, rule-based charging that missed short clipping events. In 2016 the team developed a fast DC/DC charging controller and tested it on a 5 MW pilot plant. In the trial the battery DC/DC and the PV inverter's MPPT interacted: their control loops chased each other ('hunting'), causing 1-3% oscillations in DC bus voltage and lost PV yield. A feed-forward scheme to decouple the loops is being developed for 2017. Led by Tadeusz Bielawski."
+  },
+  {
+   "rank": 10,
+   "project_id": "VES-2016-013",
+   "name": "Low-temperature operation for Nordic sites",
+   "value": 1515000,
+   "programme_id": "VES-P01",
+   "overview": "Rank 10, GRIDCORE programme (VES-P01). New project to operate VoltaBlock systems at -30 C ambient at Nordic shareholder sites without lithium plating, balancing the energy spent on self-heating against availability. Supplier guidance prohibited charging below 0 C cell temperature, and enclosure heaters took over 4 hours to warm cells. In 2016 the team characterised plating onset on NMC cells at -20 to 0 C using three-electrode cells and post-mortem analysis. They also tested AC pulse self-heating driven by the PCS on a single climatic-chamber rack. Pulse heating warmed cells from -25 C to 5 C in 38 minutes, but the heating was uneven across the rack (up to 9 C difference). Plating onset maps for charge rate against temperature were completed for one cell type. The work completes in 2017. Led by Dr Owain Pritchard."
+  },
+  {
+   "rank": 11,
+   "project_id": "VES-2016-011",
+   "name": "Arc-fault detection in 1500 V DC strings",
+   "value": 1220000,
+   "programme_id": "VES-P03",
+   "overview": "Rank 11, STATOR programme (VES-P03). One-off 2016 project to detect series arc faults in 1500 V battery strings. Arc-fault detection methods from photovoltaics look for broadband noise in string current, but in battery systems the PCS switching noise and the fast current changes during frequency response produced false trips. The team recorded arc signatures on a test bay with controlled arcs and built a detection algorithm combining band-limited spectral energy with a check against expected current changes from the controller. Field-recorded noise from three sites was replayed to test false-trip rates. The detector found 96% of test arcs within 200 ms with no false trips in 1,800 hours of replayed site data. The design was adopted for VB-3 and the project closed in December 2016."
+  },
+  {
+   "rank": 12,
+   "project_id": "VES-2016-014",
+   "name": "Harmonic emissions mitigation at 33 kV connection",
+   "value": 1109000,
+   "programme_id": "VES-P03",
+   "overview": "Rank 12, STATOR programme (VES-P03). One-off 2016 project triggered by harmonic limit breaches at two sites connected through long 33 kV cables. The PCS output filters and the capacitance of the cables formed resonances that amplified certain harmonics beyond grid-code limits. Passive filter retuning would have needed site-specific hardware. The team modelled the network impedance across frequency, measured it at both sites with an injection test, and developed active damping in the PCS current controller that adapts to the measured resonance. Active damping brought the 23rd and 25th harmonics within limits at both sites. It was then built into the standard PCS software. The project closed when site compliance was confirmed in October 2016."
+  },
+  {
+   "rank": 13,
+   "project_id": "VES-2016-008",
+   "name": "Module-level passive balancing redesign",
+   "value": 1094000,
+   "programme_id": "VES-P01",
+   "overview": "Rank 13, GRIDCORE programme (VES-P01). One-off 2016 project redesigning passive cell balancing for the longer 1500 V strings of VB-3. Longer strings mean more cells per balancing circuit and greater imbalance. Simply raising the balancing current overheated module electronics in sealed enclosures. The team modelled imbalance growth from measured cell self-discharge spread and designed a duty-cycled balancing scheme with thermal feedback from the module board. They tested it on 16 modules in a climatic chamber at 40 C ambient. Board temperature stayed below 85 C while maintaining string balance within 20 mV over 60 days of simulated duty. The design was released into the VB-3 module and the project closed."
+  },
+  {
+   "rank": 14,
+   "project_id": "VES-2016-012",
+   "name": "Cell supplier qualification test protocols",
+   "value": 1059000,
+   "programme_id": "VES-P04",
+   "overview": "Rank 14, LONGLIFE programme (VES-P04). One-off 2016 project to design accelerated test protocols that predict field ageing of a new supplier's cells within 6 months rather than 18 months. Standard accelerated tests used high temperature and full cycles, which over-weight failure mechanisms that are rare in grid duty. The team designed a mixed protocol using elevated-temperature partial cycling plus SoC-hold steps. They calibrated it against 24-month field data for two existing cell types. At 6 months the protocol ranked cells in the same order as 18-month tests and predicted 18-month capacity within 1.5 percentage points for the calibrated types. It became the standard qualification protocol, and the project closed in December 2016."
+  },
+  {
+   "rank": 15,
+   "project_id": "VES-2016-015",
+   "name": "Behind-the-meter peak shaving forecasting",
+   "value": 1008000,
+   "programme_id": "VES-P02",
+   "overview": "Rank 15, CONDUCTOR programme (VES-P02). One-off 2016 project to forecast the monthly peak demand at industrial customer sites so a behind-the-meter battery can minimise demand charges. Missing a single peak loses most of the month's value, so the problem is forecasting rare extremes rather than average load. The team compared seasonal baseline profiles with gradient-boosted regression models using weather, production schedules and calendar features on 14 months of data from four sites. They also developed a risk-weighted dispatch rule. Gradient boosting caught 78% of monthly peaks against 52% for seasonal baselines. The forecasting and dispatch logic was released into Conductor at year end and the project closed."
+  },
+  {
+   "rank": 16,
+   "project_id": "VES-2016-018",
+   "name": "Container fire suppression agent trials",
+   "value": 962000,
+   "programme_id": "VES-P01",
+   "overview": "Rank 16, GRIDCORE programme (VES-P01). One-off 2016 project testing fire suppression agents on module-scale lithium-ion fires in containers. The industry assumption was that gaseous or aerosol suppression would control a battery fire, as in data centres. The team ran 12 instrumented module-scale tests with aerosol, inert gas and water-mist agents at an external test facility. Aerosol and inert gas put out visible flames, but cells continued to heat and re-ignited in 9 of 10 cases. Water mist cooled cells but did not stop propagation once it had started. The project concluded that suppression without sustained cooling cannot stop a lithium-ion fire. This finding fed directly into the FIREBREAK safety programme started in 2017."
+  },
+  {
+   "rank": 17,
+   "project_id": "VES-2016-017",
+   "name": "Reduced-cobalt NMC evaluation for stationary use",
+   "value": 836000,
+   "programme_id": "VES-P04",
+   "overview": "Rank 17, LONGLIFE programme (VES-P04). One-off 2016 project comparing NMC532 and NMC622 cells for stationary use against the NMC111 baseline under grid duty. Reduced-cobalt chemistries offered higher energy density, but little was known about their ageing under shallow cycling and high-SoC holds. The team tested 72 cells from two suppliers across grid-duty profiles for 10 months. NMC532 showed ageing comparable to NMC111. NMC622 lost capacity 1.6 times faster under high-SoC holds at 35 C. NMC532 was qualified for VB-3, NMC622 was rejected for stationary use, and the project closed. Results were shared with the GRIDCORE team for VB-3 cell selection."
+  },
+  {
+   "rank": 18,
+   "project_id": "VES-2016-019",
+   "name": "Auxiliary power consumption reduction",
+   "value": 751000,
+   "programme_id": "VES-P01",
+   "overview": "Rank 18, GRIDCORE programme (VES-P01). One-off 2016 project to reduce auxiliary power consumption: the energy used by HVAC and electronics while a system waits in standby. At frequency-response sites this auxiliary load used up to 4% of throughput. Rule-based thermostat control cooled enclosures regardless of forecast duty. The team developed a model-predictive HVAC controller that uses a thermal model of the enclosure and the expected dispatch to pre-cool only when needed. Trials at two sites over summer cut auxiliary consumption by 27% without exceeding cell temperature limits. The controller was released and the project closed."
+  },
+  {
+   "rank": 19,
+   "project_id": "VES-2016-016",
+   "name": "Black-start capability study",
+   "value": 705000,
+   "programme_id": "VES-P03",
+   "overview": "Rank 19, STATOR programme (VES-P03). One-off 2016 study of whether a 1500 V battery system could black-start: energise a transformer and local network without any external grid voltage. Grid-connected inverters normally synchronise to an existing voltage and cannot handle transformer inrush currents of several times rated current. The team modelled inrush for typical 33 kV transformers and tested soft-energisation by ramping voltage from the PCS on a test-bay transformer. A voltage ramp over 2 seconds kept inrush within 1.3 times PCS rating. Sustained islanded operation was not attempted. The study closed with a design note for future work."
+  },
+  {
+   "rank": 20,
+   "project_id": "VES-2016-020",
+   "name": "Remote firmware update architecture for BMS",
+   "value": 685000,
+   "programme_id": "VES-P02",
+   "overview": "Rank 20, CONDUCTOR programme (VES-P02). One-off 2016 project to update firmware safely on thousands of module controllers over constrained site links without taking strings offline. A failed update on a module controller could disable a whole string, and links at remote sites dropped frequently. The team designed a staged update scheme: dual memory banks, signed images, per-string canary updates, and automatic rollback if a module failed its health checks. They tested it on a 600-module test rack with simulated link drops. Across 40 test campaigns no string was left disabled, and update time for a 2,000-module site fell from 3 days to 9 hours. The scheme went live and the project closed."
+  }
+ ],
+ "aif_briefs": [
+  {
+   "rank": 1,
+   "project_id": "VES-2016-001",
+   "project_name": "VoltaBlock containerised system architecture",
+   "value": 4029000,
+   "programme": "GRIDCORE (VES-P01): Voltaine's programme developing successive generations of the VoltaBlock containerised grid battery system.",
+   "field_science_technology": "Engineering and technology: mechanical engineering - forced-convection heat transfer and thermal uniformity in high-density stationary lithium-ion battery enclosures.",
+   "dates": "Work stream running since 2015; this FY covers 1 January to 31 December 2016 (VB-3 concept, CFD, mock-up and first 2.4 MWh prototype). Continues in 2017.",
+   "people": [
+    "Dr Owain Pritchard, Head of Systems Engineering (competent professional)",
+    "Dr Callum Rennison, CTO (competent professional)",
+    "Thermal analysis team of 9 engineers at Caldmere Park"
+   ],
+   "baseline_facts": [
+    "Voltaine's VB-2 (2015) stored 1.2 MWh in a 40-ft container at 1000 V DC with forced-air cooling; measured cell-to-cell temperature spread was about 10 C under 1C frequency-response duty.",
+    "Published and supplier guidance for NMC cells in stationary service links each 5 C of sustained temperature difference to roughly 10-15% faster capacity fade in the hotter cells, so string life is set by the hottest cells.",
+    "Commercial containerised systems in 2015-16 were typically 1.0-1.5 MWh per 40-ft at 1000 V; no published 1500 V air-cooled design held below 5 C spread at 1C continuous cycling.",
+    "Doubling energy in the same container roughly halves the free air volume per kWh and doubles heat to be removed at the same C-rate, while rack-to-rack flow paths become longer and less uniform.",
+    "Standard HVAC sizing methods for enclosures assume well-mixed air and do not predict recirculation zones behind dense rack rows.",
+    "1500 V strings need larger creepage and clearance distances, which take up space otherwise available for airflow channels."
+   ],
+   "advance_facts": [
+    "A 40-ft enclosure storing 2.4 MWh at 1500 V DC, twice VB-2, using forced-air cooling only.",
+    "Cell-to-cell temperature spread at or below 5 C under continuous 1C frequency-response cycling at 35 C ambient.",
+    "A validated CFD-to-test method for predicting rack-level airflow in dense battery enclosures, where existing well-mixed models fail.",
+    "Insulation coordination for 1500 V strings within the reduced space between racks, without derating."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether forced air can hold 5 C spread at twice VB-2 density, or whether the airflow cannot be distributed evenly enough within the fixed enclosure volume.",
+     "why_not_readily_deducible": "Heat transfer in dense, staggered battery racks depends on recirculation and bypass flows that existing enclosure HVAC methods do not model; no published data existed at this density."
+    },
+    {
+     "uncertainty": "Whether CFD models could predict rack-level temperatures accurately enough to guide design, given uncertain cell heat generation under partial cycling.",
+     "why_not_readily_deducible": "Cell heat generation under frequency-response duty includes entropic heat that varies with SoC, and module-level flow resistance was not characterised."
+    },
+    {
+     "uncertainty": "How to route 1500 V string cabling and maintain creepage and clearance without blocking critical airflow paths.",
+     "why_not_readily_deducible": "The electrical and thermal requirements compete for the same space; the trade-off could only be found by iterative design and test."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2016",
+     "activity": "Technical question approved; heat generation of the NMC532 cell measured by calorimetry across SoC under frequency-response profiles.",
+     "result": "Average heat 14 W per module at 1C, with entropic peaks of 22 W near 30% SoC."
+    },
+    {
+     "date": "March 2016",
+     "activity": "CFD model of the 2.4 MWh layout with 12 racks and ceiling supply ducts.",
+     "result": "Predicted spread 4.2 C; identified a risk zone behind the rear rack row."
+    },
+    {
+     "date": "May 2016",
+     "activity": "Full-scale thermal mock-up using 1,440 heater cells in a production container.",
+     "result": "Measured spread 6.8 C; CFD under-predicted the rear-row temperatures by 2.6 C because module bypass flow was not modelled."
+    },
+    {
+     "date": "July 2016",
+     "activity": "CFD recalibrated with measured module flow resistance; three baffle layouts simulated.",
+     "result": "Best layout predicted 5.3 C; none reached 5 C without moving racks."
+    },
+    {
+     "date": "September 2016",
+     "activity": "First live 2.4 MWh prototype built at Tollbridge with 1500 V strings; insulation coordination tested to 1500 V DC plus overvoltage.",
+     "result": "Insulation passed; layout constrained two airflow channels to 40 mm."
+    },
+    {
+     "date": "November 2016",
+     "activity": "Prototype run on 1C frequency-response cycling at 35 C ambient for 6 weeks.",
+     "result": "Spread 7 C, outside the 5 C target; recirculation zones behind the rear racks confirmed by smoke tests."
+    },
+    {
+     "date": "December 2016",
+     "activity": "Review of results and concept selection for 2017.",
+     "result": "Ducted hybrid airflow and module re-layout chosen for 2017 testing."
+    }
+   ],
+   "outcome_and_boundary": [
+    "At year end the forced-air VB-3 prototype held only 7 C spread at 1C against a 5 C target: the uncertainty was not resolved.",
+    "CFD method improved: with measured module flow resistance, prediction error fell from 2.6 C to under 1 C.",
+    "1500 V insulation coordination was resolved within the VB-3 layout.",
+    "Work continues in 2017 on ducted hybrid airflow and module re-layout; VB-3 type testing is planned for 2018.",
+    "Excluded: production container builds, site installation and certification. The prototype container shell is a standard purchased item."
+   ],
+   "era_notes": "Use 2016 vocabulary: lithium-ion NMC and LFP, 1500 V DC, Enhanced Frequency Response (EFR), capacity market, SCADA, Hadoop/Spark, IGBT, Kalman filter. Avoid anachronisms: no 'machine learning platform', 'AI', 'digital twin', 'cloud-native', 'Kubernetes', 'Dynamic Containment', 'grid-forming', 'sodium-ion', 'LLM' or 'net zero'.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 2,
+   "project_id": "VES-2016-003",
+   "project_name": "Conductor state-of-charge and state-of-health estimation",
+   "value": 3793000,
+   "programme": "CONDUCTOR (VES-P02): Voltaine's battery management and energy management software, deployed across the operating fleet.",
+   "field_science_technology": "Engineering and technology: control engineering - state estimation for lithium-ion batteries under partial-cycling grid duty.",
+   "dates": "Work stream running since 2015; this FY covers 1 January to 31 December 2016. Continues in 2017.",
+   "people": [
+    "Dr Lena Varga, Head of Controls and Software (competent professional)",
+    "Dr Harriet Coyle, Head of Cell Ageing, adviser on cell behaviour (competent professional)",
+    "Estimation team of 6 control engineers at Plover Quay"
+   ],
+   "baseline_facts": [
+    "Voltaine's Conductor used a single extended Kalman filter (EKF) with an equivalent-circuit cell model; fleet SoC error reached 5% after 30 days without a full recharge.",
+    "Published battery-state estimation methods (EKF, unscented KF and sliding-mode observers) were mostly validated on electric-vehicle drive cycles with regular full charges, not on weeks of shallow cycling.",
+    "Coulomb counting drifts about 0.1-0.2% of capacity per day because of current-sensor offset and coulombic inefficiency; NMC open-circuit voltage takes 2-4 hours to relax, longer than gaps in frequency-response duty.",
+    "Capacity fade changes the true SoC-to-OCV relation; with a fixed capacity, estimators lose accuracy as the battery ages.",
+    "SoH estimation in industry relied on scheduled full capacity tests, which take strings out of service for about 6 hours.",
+    "Frequency-response contracts penalise unavailability, so out-of-service calibration must be minimised."
+   ],
+   "advance_facts": [
+    "SoC error at or below 3% after 30 days of partial cycling without a full recharge, across the fleet.",
+    "Online SoH estimation within plus or minus 3% of a full capacity test, without taking strings out of service.",
+    "Estimation methods that remain accurate as cells age, validated on field data rather than only laboratory profiles.",
+    "These targets go beyond published estimators, which assume regular full charges or long rests."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether capacity can be estimated online jointly with SoC without the two estimates becoming unstable or biased in shallow cycling.",
+     "why_not_readily_deducible": "Joint estimation is weakly observable when SoC varies only within a narrow band; published results did not cover this regime."
+    },
+    {
+     "uncertainty": "Whether short rests in frequency-response duty contain enough information to correct SoC drift.",
+     "why_not_readily_deducible": "OCV relaxation in NMC takes hours, and the usable information in a 5-15 minute rest was unknown."
+    },
+    {
+     "uncertainty": "Which signals give a reliable SoH estimate without full cycles.",
+     "why_not_readily_deducible": "Candidate features (resistance growth, partial-charge curves) are confounded by temperature and SoC; their accuracy in the field had not been established."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "February 2016",
+     "activity": "Fleet data from 1,200 strings analysed to quantify drift and its sources.",
+     "result": "Average SoC drift 0.17% per day, mainly current-sensor offset; drift worst in winter."
+    },
+    {
+     "date": "April 2016",
+     "activity": "Dual EKF designed: one filter for SoC, one for capacity and resistance, updated at different time scales.",
+     "result": "Simulation SoC error 2.1% at 30 days; capacity estimate converged in about 9 days."
+    },
+    {
+     "date": "June 2016",
+     "activity": "Relaxation-tail model to extract OCV from 10-minute rests, tested on a 48-cell lab rig.",
+     "result": "Correction reduced SoC error by 40% compared with no rest correction."
+    },
+    {
+     "date": "August 2016",
+     "activity": "Shadow deployment on 4 sites running alongside the production estimator.",
+     "result": "30-day SoC error 3.0% against reference full charges; two divergence events traced to temperature sensor faults."
+    },
+    {
+     "date": "October 2016",
+     "activity": "Fault-tolerant temperature input and bounds added; SoH estimation attempted from resistance and capacity states.",
+     "result": "SoC robust; SoH estimates noisy at plus or minus 6% against full tests."
+    },
+    {
+     "date": "December 2016",
+     "activity": "Review and plan for 2017.",
+     "result": "Incremental-capacity features from top-of-charge events selected as the next SoH approach."
+    }
+   ],
+   "outcome_and_boundary": [
+    "SoC uncertainty resolved for NMC partial cycling: the dual EKF with online capacity estimation reduced 30-day SoC error from 5% to 3%.",
+    "SoH remained unresolved: estimates noisy at plus or minus 6% against the plus or minus 3% target.",
+    "2017 will test incremental-capacity analysis from routine top-of-charge events.",
+    "Excluded: routine deployment of the new estimator to production sites after validation, and general Conductor maintenance."
+   ],
+   "era_notes": "Use 2016 vocabulary: lithium-ion NMC and LFP, 1500 V DC, Enhanced Frequency Response (EFR), capacity market, SCADA, Hadoop/Spark, IGBT, Kalman filter. Avoid anachronisms: no 'machine learning platform', 'AI', 'digital twin', 'cloud-native', 'Kubernetes', 'Dynamic Containment', 'grid-forming', 'sodium-ion', 'LLM' or 'net zero'.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 3,
+   "project_id": "VES-2016-004",
+   "project_name": "Sub-second frequency response control",
+   "value": 3667000,
+   "programme": "CONDUCTOR (VES-P02): Voltaine's battery management and energy management software, here applied to fast frequency response.",
+   "field_science_technology": "Engineering and technology: control engineering - low-latency distributed frequency response control for grid-connected battery fleets.",
+   "dates": "Started January 2016; this FY covers January to December 2016. Final stability work runs in 2017.",
+   "people": [
+    "Dr Lena Varga, Head of Controls and Software (competent professional)",
+    "Tadeusz Bielawski, Head of Power Conversion (competent professional)",
+    "Fast controls team of 5 engineers"
+   ],
+   "baseline_facts": [
+    "The GB Enhanced Frequency Response (EFR) service, tendered in 2016, requires full active-power response within 1 second of a frequency deviation, with tight accuracy limits.",
+    "Existing frequency services (firm and dynamic frequency response) allowed 2-10 seconds and were designed around thermal plant.",
+    "Voltaine's Conductor responded in about 2 seconds: 600-800 ms of frequency measurement filtering, plus central dispatch over site links with 300-900 ms latency.",
+    "Standard grid frequency measurement uses multi-cycle windows to reject noise; shorter windows give noisy, fast-changing readings that can cause unnecessary power swings.",
+    "Published fast-response work focused on a single inverter in the laboratory, not a fleet of dispersed sites responding to the same event."
+   ],
+   "advance_facts": [
+    "Aggregate fleet response within 500 ms of a frequency deviation, half the EFR limit, across geographically dispersed sites.",
+    "Frequency measurement fast enough for sub-second response while rejecting noise and phase jumps without false power swings.",
+    "Moving the response decision from central dispatch to autonomous site control, without losing fleet-level coordination of state of charge."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether frequency could be measured within about 100 ms with acceptable noise and robustness to phase jumps during faults.",
+     "why_not_readily_deducible": "There is a basic trade-off between measurement speed and noise rejection; the achievable balance at 1500 V sites with PCS switching noise was unknown."
+    },
+    {
+     "uncertainty": "Whether autonomous local droop at each site could meet accuracy targets while central control only adjusts settings.",
+     "why_not_readily_deducible": "Local control loses fleet-level information; the effect on accuracy and state-of-charge management had not been tested."
+    },
+    {
+     "uncertainty": "Whether the PCS current loop could follow a step command within the remaining time budget without overshoot.",
+     "why_not_readily_deducible": "The existing PCS loop was tuned for slow dispatch; faster tuning risked instability with grid impedance variations."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2016",
+     "activity": "Latency budget measured end to end on two sites.",
+     "result": "Measurement filtering 720 ms, communications 300-900 ms, PCS 150 ms; total about 2 s."
+    },
+    {
+     "date": "March 2016",
+     "activity": "Phase-locked loop frequency estimator with rate-limited filter developed; tested with recorded grid events and synthetic phase jumps.",
+     "result": "Measurement time 80 ms; false power swings on 3 of 40 phase-jump cases."
+    },
+    {
+     "date": "May 2016",
+     "activity": "Phase-jump detection added; autonomous site droop with centrally set parameters implemented.",
+     "result": "False swings eliminated in replay tests; HIL response 310 ms for a single site."
+    },
+    {
+     "date": "July 2016",
+     "activity": "PCS current loop retuned and checked against a range of grid impedances.",
+     "result": "Stable for short-circuit ratios from 3 to 20; step response 90 ms."
+    },
+    {
+     "date": "September 2016",
+     "activity": "Field trials at three sites with deliberate set-point tests and live frequency events.",
+     "result": "Aggregate response 380 ms; accuracy within EFR limits on 97% of events."
+    },
+    {
+     "date": "December 2016",
+     "activity": "Analysis of fleet-wide interaction risks.",
+     "result": "Concern identified that many sites responding together could interact through the grid; stability study planned for 2017."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Single-site and three-site response resolved: 380 ms aggregate response, against a 500 ms target and a 2 s baseline.",
+    "Open for 2017: whether many sites responding together to the same event remain stable.",
+    "Excluded: EFR tender preparation, contractual compliance reporting and routine site commissioning."
+   ],
+   "era_notes": "Use 2016 vocabulary: lithium-ion NMC and LFP, 1500 V DC, Enhanced Frequency Response (EFR), capacity market, SCADA, Hadoop/Spark, IGBT, Kalman filter. Avoid anachronisms: no 'machine learning platform', 'AI', 'digital twin', 'cloud-native', 'Kubernetes', 'Dynamic Containment', 'grid-forming', 'sodium-ion', 'LLM' or 'net zero'.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 4,
+   "project_id": "VES-2016-005",
+   "project_name": "1500 V DC power conversion system",
+   "value": 3401000,
+   "programme": "STATOR (VES-P03): Voltaine's in-house power conversion programme.",
+   "field_science_technology": "Engineering and technology: power electronics - 1500 V bidirectional IGBT power conversion for battery storage under rapid power reversal.",
+   "dates": "Started February 2016; this FY covers February to December 2016. Continues in 2017.",
+   "people": [
+    "Tadeusz Bielawski, Head of Power Conversion (competent professional)",
+    "Dr Callum Rennison, CTO (competent professional)",
+    "Power electronics team of 8 engineers"
+   ],
+   "baseline_facts": [
+    "Voltaine bought in 1000 V central inverters for storage. In 2016, 1500 V inverters existed only for solar plants, where power flows one way and changes over minutes.",
+    "Frequency-response duty reverses power flow up to several hundred times a day, at rates up to full power within 1 second.",
+    "IGBT module lifetime depends strongly on junction temperature swing: manufacturer power-cycling curves show life falling roughly tenfold as swing rises from 20 K to 50 K.",
+    "At 1500 V, IGBT switching losses are higher than at 1000 V, which increases heating at each operating point.",
+    "Published converter designs for storage focused on efficiency at steady power, not thermal cycling under reversal."
+   ],
+   "advance_facts": [
+    "A 1.25 MW, 1500 V DC-input bidirectional PCS capable of 20-year life under frequency-response duty.",
+    "Junction temperature swing bounded below 25 K at each full-power reversal.",
+    "Peak efficiency at or above 98.0% at 1500 V.",
+    "A thermal life model linking frequency-response duty to IGBT junction cycling, validated on hardware."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether junction temperature swings during rapid reversals could be held below 25 K at 1500 V switching losses.",
+     "why_not_readily_deducible": "Junction swing depends on loss distribution between IGBT and diode, which shifts at each reversal; the effect at 1500 V had not been measured."
+    },
+    {
+     "uncertainty": "Whether a modulation scheme could cut switching losses at reversal without breaching grid harmonic limits.",
+     "why_not_readily_deducible": "Discontinuous modulation reduces losses but changes harmonic spectra; the combined effect on a storage PCS was unknown."
+    },
+    {
+     "uncertainty": "How to measure or estimate junction temperature in operation to validate the life model.",
+     "why_not_readily_deducible": "Junction temperature cannot be measured directly in a sealed module; indirect methods needed development."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "February 2016",
+     "activity": "Technical question approved; 1500 V two-level topology selected; electro-thermal model built.",
+     "result": "Model predicted swings of 35-45 K at full-power reversal."
+    },
+    {
+     "date": "April 2016",
+     "activity": "Test bay upgraded to 1500 V; first 1.25 MW prototype built.",
+     "result": "Prototype commissioned; peak efficiency 98.1%."
+    },
+    {
+     "date": "June 2016",
+     "activity": "Junction temperature estimation by on-state voltage method calibrated on an opened module.",
+     "result": "Estimation accuracy plus or minus 3 K."
+    },
+    {
+     "date": "August 2016",
+     "activity": "Frequency-response duty profiles run on prototype 1.",
+     "result": "Swings up to 48 K at reversal, mainly in the diodes; projected life under 8 years."
+    },
+    {
+     "date": "October 2016",
+     "activity": "Second prototype with larger heatsink and improved thermal interface.",
+     "result": "Swings fell only to 44 K; cooling alone insufficient."
+    },
+    {
+     "date": "December 2016",
+     "activity": "Modulation options reviewed for 2017.",
+     "result": "Discontinuous PWM and reversal-rate shaping selected for testing."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Efficiency target met (98.1%), but the life target was not: junction swings reached 48 K, and 44 K with improved cooling, against a 25 K target.",
+    "Junction temperature estimation method established (plus or minus 3 K) for use in 2017.",
+    "Continues in 2017 with modulation and reversal-rate changes.",
+    "Excluded: test-bay capital upgrade and purchased standard components beyond the prototypes."
+   ],
+   "era_notes": "Use 2016 vocabulary: lithium-ion NMC and LFP, 1500 V DC, Enhanced Frequency Response (EFR), capacity market, SCADA, Hadoop/Spark, IGBT, Kalman filter. Avoid anachronisms: no 'machine learning platform', 'AI', 'digital twin', 'cloud-native', 'Kubernetes', 'Dynamic Containment', 'grid-forming', 'sodium-ion', 'LLM' or 'net zero'.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 5,
+   "project_id": "VES-2016-006",
+   "project_name": "Grid duty-cycle ageing models for LFP and NMC",
+   "value": 2792000,
+   "programme": "LONGLIFE (VES-P04): Voltaine's programme on lithium-ion cell ageing under grid duty.",
+   "field_science_technology": "Natural sciences: electrochemistry - lithium-ion cell degradation under partial-cycle and high state-of-charge grid duty.",
+   "dates": "Work stream running since 2015; this FY covers January to December 2016. Continues in 2017.",
+   "people": [
+    "Dr Harriet Coyle, Head of Cell Ageing (competent professional)",
+    "Cell test laboratory team of 7 scientists and technicians at Caldmere Park"
+   ],
+   "baseline_facts": [
+    "Supplier datasheets give cycle life from full 100% depth-of-discharge cycles at 25 C, which bears little relation to grid duty.",
+    "Semi-empirical ageing models from automotive literature (cycle ageing plus calendar ageing added together) misestimated fade under frequency response by 30-50% when Voltaine compared them with its 2015 fleet data.",
+    "Grid duty combines very shallow cycles (1-10% depth) around mid SoC with long high-SoC holds for capacity contracts; published test campaigns rarely covered such combinations.",
+    "Voltaine had about 2 years of fleet data on NMC111 and NMC532 but almost none on LFP.",
+    "Academic studies suggested ageing may depend on the order of cycling and rest, but the evidence was limited to small cells."
+   ],
+   "advance_facts": [
+    "An ageing model that predicts capacity fade under real grid duty within 2 percentage points at 18 months, compared with 30-50% error from existing models.",
+    "Evidence on whether path dependence exists in large-format cells under grid duty, and its size.",
+    "Coverage of both NMC and LFP chemistries in a single modelling framework."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether cycle and calendar ageing interact (path dependence) in large-format cells under grid duty, and whether that interaction can be modelled.",
+     "why_not_readily_deducible": "Additive models assume independence; interaction effects in large cells had not been measured."
+    },
+    {
+     "uncertainty": "Which stress factors dominate under shallow cycling: depth, mean SoC, temperature or rest periods.",
+     "why_not_readily_deducible": "The relative effects at very shallow depths were not established in the literature."
+    },
+    {
+     "uncertainty": "Whether accelerated laboratory tests can be mapped onto multi-year field behaviour.",
+     "why_not_readily_deducible": "Acceleration factors from temperature may activate different mechanisms than occur in the field."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2016",
+     "activity": "Design of a 240-cell test matrix: NMC and LFP, 3 temperatures, 5 depth-of-discharge bands, 4 SoC set-points.",
+     "result": "Matrix approved; 180 new test channels installed (capital excluded)."
+    },
+    {
+     "date": "March 2016",
+     "activity": "Matrix started, with reference performance tests every 6 weeks.",
+     "result": "All 240 cells running by mid-March."
+    },
+    {
+     "date": "June 2016",
+     "activity": "First comparison of the matrix with additive model predictions.",
+     "result": "Additive model under-predicted fade at mid SoC with rests by 35%."
+    },
+    {
+     "date": "September 2016",
+     "activity": "Sequence-swap experiments: same throughput, different order of cycling and rest, on 32 cells.",
+     "result": "Fade differed by up to 28% between sequences: path dependence confirmed."
+    },
+    {
+     "date": "November 2016",
+     "activity": "Post-mortem analysis of 8 cells.",
+     "result": "Evidence that SEI growth during high-SoC rests is accelerated after cycling."
+    },
+    {
+     "date": "December 2016",
+     "activity": "Model concept review.",
+     "result": "Rainflow cycle counting combined with a state-dependent calendar term selected for 2017."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Resolved: path dependence exists in large-format cells under grid duty and is significant (up to 28% difference in fade).",
+    "Not resolved: a predictive model. Existing additive models are shown to be inadequate.",
+    "2017 will fit a rainflow-plus-calendar model and validate it against fleet data.",
+    "Excluded: capital cost of test channels; routine incoming inspection of production cells."
+   ],
+   "era_notes": "Use 2016 vocabulary: lithium-ion NMC and LFP, 1500 V DC, Enhanced Frequency Response (EFR), capacity market, SCADA, Hadoop/Spark, IGBT, Kalman filter. Avoid anachronisms: no 'machine learning platform', 'AI', 'digital twin', 'cloud-native', 'Kubernetes', 'Dynamic Containment', 'grid-forming', 'sodium-ion', 'LLM' or 'net zero'.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 6,
+   "project_id": "VES-2016-002",
+   "project_name": "Liquid thermal management for high-density enclosures",
+   "value": 2651000,
+   "programme": "GRIDCORE (VES-P01): VoltaBlock system architecture; this stream prepares liquid cooling for future generations.",
+   "field_science_technology": "Engineering and technology: mechanical engineering - conductive heat transfer and thermal interface design for liquid-cooled stationary battery modules.",
+   "dates": "Started March 2016; this FY covers March to December 2016. Continues in 2017.",
+   "people": [
+    "Dr Owain Pritchard, Head of Systems Engineering (competent professional)",
+    "Thermal and mechanical team of 5 engineers"
+   ],
+   "baseline_facts": [
+    "In 2016 no rack-level liquid cooling for stationary battery modules was commercially available; stationary systems used forced air.",
+    "Automotive cold-plate designs are built for 10-15-year life with tight pack tolerances and factory assembly.",
+    "Stationary modules are built to wider tolerances (base flatness up to 0.8 mm) and assembled into racks on site.",
+    "Thermal contact resistance between module and cold plate depends strongly on flatness and contact pressure; published values span a factor of five.",
+    "Voltaine's VB-3 work showed forced air approaching its limit at 2.4 MWh per 40-ft container."
+   ],
+   "advance_facts": [
+    "A cold-plate interface for stationary modules with consistent contact resistance (within 20% across modules) despite stationary tolerances.",
+    "Stable interface performance over 20 years of thermal cycling, demonstrated by accelerated tests.",
+    "A design basis for liquid-cooled enclosures at higher density than VB-3."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether contact resistance can be made consistent across modules with stationary-grade tolerances.",
+     "why_not_readily_deducible": "The interaction of flatness, pressure and interface material at these tolerances had not been characterised."
+    },
+    {
+     "uncertainty": "Whether interface materials keep their performance after thousands of thermal cycles over 20 years.",
+     "why_not_readily_deducible": "Published ageing data for gap fillers cover automotive life, not 20-year stationary duty."
+    },
+    {
+     "uncertainty": "What coolant flow arrangement keeps module temperatures even across a rack.",
+     "why_not_readily_deducible": "Flow distribution in long parallel cold-plate circuits depends on manifold design and was unknown."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "March 2016",
+     "activity": "Technical question approved; three bench rigs built with aluminium cold plates under production modules.",
+     "result": "Rigs commissioned with heat-flux sensors."
+    },
+    {
+     "date": "May 2016",
+     "activity": "Contact resistance measured across 60 module samples.",
+     "result": "Contact resistance varied by a factor of 3 with base flatness and tolerance stack-up."
+    },
+    {
+     "date": "July 2016",
+     "activity": "Tests with higher clamping pressure.",
+     "result": "Variation reduced to 2.2 times, but clamping stress exceeded the module housing limit."
+    },
+    {
+     "date": "September 2016",
+     "activity": "Screening of 6 gap-filler and pad materials.",
+     "result": "Two silicone gap fillers reduced variation to 1.6 times in short tests."
+    },
+    {
+     "date": "November 2016",
+     "activity": "First manifold flow tests on a 6-plate rig.",
+     "result": "Flow imbalance 18% between first and last plate."
+    },
+    {
+     "date": "December 2016",
+     "activity": "Plan for 2017.",
+     "result": "Compliant plates plus gap fillers selected for thermal-cycling ageing tests."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Not resolved: contact resistance varied by a factor of 3 with tolerances; gap fillers show promise but need ageing tests.",
+    "Manifold imbalance of 18% identified as a second issue.",
+    "2017 will test gap fillers and compliant plates through thermal-cycling ageing.",
+    "Excluded: purchase of standard modules and rig capital."
+   ],
+   "era_notes": "Use 2016 vocabulary: lithium-ion NMC and LFP, 1500 V DC, Enhanced Frequency Response (EFR), capacity market, SCADA, Hadoop/Spark, IGBT, Kalman filter. Avoid anachronisms: no 'machine learning platform', 'AI', 'digital twin', 'cloud-native', 'Kubernetes', 'Dynamic Containment', 'grid-forming', 'sodium-ion', 'LLM' or 'net zero'.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 7,
+   "project_id": "VES-2016-007",
+   "project_name": "Second-life EV pack repurposing",
+   "value": 2066000,
+   "programme": "LONGLIFE (VES-P04): cell ageing programme; this stream tests second-life reuse of EV batteries.",
+   "field_science_technology": "Engineering and technology: electrical engineering - rapid state-of-health grading of used lithium-ion EV battery modules.",
+   "dates": "Started January 2016; this FY covers January to December 2016. Continues in 2017.",
+   "people": [
+    "Dr Ben Ashdown, Second-life Systems Lead (competent professional)",
+    "Dr Harriet Coyle, Head of Cell Ageing (competent professional)",
+    "Second-life team of 4 engineers"
+   ],
+   "baseline_facts": [
+    "In 2016 the first generation of EV packs was reaching end of automotive life with typically 70-85% capacity remaining.",
+    "Grading module health required full capacity tests of 10-12 hours per module, needing one test channel per module.",
+    "Published rapid-grading research used impedance spectroscopy on small cells in the laboratory, not production EV modules of mixed history.",
+    "Second-life modules have unknown histories, including possible lithium plating and cell-to-cell variation within modules.",
+    "No commercial grading service existed in the UK."
+   ],
+   "advance_facts": [
+    "A rapid grading method taking 30 minutes or less per module that agrees with full capacity tests in at least 85% of cases.",
+    "Detection of modules with hidden damage (such as lithium plating) that should be excluded.",
+    "A tested basis for building second-life grid systems from graded modules."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether short impedance and partial-discharge tests carry enough information to predict remaining capacity of modules with unknown histories.",
+     "why_not_readily_deducible": "Impedance relates to capacity differently depending on ageing mechanism; the relation for mixed-history modules was unknown."
+    },
+    {
+     "uncertainty": "Whether hidden damage such as lithium plating can be detected without disassembly.",
+     "why_not_readily_deducible": "Plating signatures in impedance are subtle and had not been established for large modules."
+    },
+    {
+     "uncertainty": "Whether graded modules with different health can be combined in strings without accelerated divergence.",
+     "why_not_readily_deducible": "Behaviour of mixed-health strings under grid duty had not been studied."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2016",
+     "activity": "410 used modules from two EV models obtained; full capacity tests run as reference.",
+     "result": "Capacity ranged from 68% to 91% of nominal."
+    },
+    {
+     "date": "April 2016",
+     "activity": "Pulse impedance at three frequencies measured on all modules.",
+     "result": "Impedance alone predicted grade correctly in 71% of cases."
+    },
+    {
+     "date": "June 2016",
+     "activity": "20-minute partial discharge added; combined model fitted.",
+     "result": "Agreement rose to 82%."
+    },
+    {
+     "date": "September 2016",
+     "activity": "Model refined with temperature compensation; blind test on 120 modules.",
+     "result": "Agreement with full test grade 85%."
+    },
+    {
+     "date": "November 2016",
+     "activity": "Teardown of 12 misgraded modules.",
+     "result": "Misgrades clustered in modules with lithium plating history."
+    },
+    {
+     "date": "December 2016",
+     "activity": "Demonstrator design.",
+     "result": "500 kWh demonstrator from graded modules planned for 2017."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Rapid grading achieved 85% agreement with full tests in about 30 minutes per module: the grading uncertainty was partly resolved.",
+    "Plating-affected modules remain the main source of misgrades.",
+    "2017 will test mixed-health string behaviour in a 500 kWh demonstrator.",
+    "Excluded: purchase of used modules beyond test quantities, and commercial assessment of second-life economics."
+   ],
+   "era_notes": "Use 2016 vocabulary: lithium-ion NMC and LFP, 1500 V DC, Enhanced Frequency Response (EFR), capacity market, SCADA, Hadoop/Spark, IGBT, Kalman filter. Avoid anachronisms: no 'machine learning platform', 'AI', 'digital twin', 'cloud-native', 'Kubernetes', 'Dynamic Containment', 'grid-forming', 'sodium-ion', 'LLM' or 'net zero'.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 8,
+   "project_id": "VES-2016-009",
+   "project_name": "Fleet telemetry data platform",
+   "value": 1672000,
+   "programme": "CONDUCTOR (VES-P02): software programme; this stream builds the fleet telemetry data platform.",
+   "field_science_technology": "Computer science: distributed data systems - high-rate time-series ingestion from intermittently connected battery sites.",
+   "dates": "Started February 2016; this FY covers February to December 2016. Continues in 2017.",
+   "people": [
+    "Dr Lena Varga, Head of Controls and Software (competent professional)",
+    "Data engineering team of 5 at Plover Quay"
+   ],
+   "baseline_facts": [
+    "Site SCADA historians stored 1-minute averages, losing the transient behaviour needed for ageing and fault analysis.",
+    "Voltaine's fleet produced about 40 million cell-level data points per day at 1 Hz in early 2016.",
+    "Hadoop/Spark were established for batch analytics but not tuned for continuous ingestion of time-series data from sites with intermittent links.",
+    "Many sites connected over cellular or satellite links with outages of minutes to days.",
+    "Commercial industrial historians did not support cell-level data at this scale."
+   ],
+   "advance_facts": [
+    "Lossless 1 Hz ingestion of cell-level telemetry from the whole fleet.",
+    "Correct ordering and de-duplication of data after link outages.",
+    "A storage approach scalable to the expected fleet growth."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether site buffer agents could recover all data after long outages without duplication or loss.",
+     "why_not_readily_deducible": "Combining resumable uploads with limited site storage under unreliable links had no ready design."
+    },
+    {
+     "uncertainty": "How to keep storage growth manageable at 1 Hz cell-level resolution.",
+     "why_not_readily_deducible": "General-purpose compression performs poorly on interleaved numeric telemetry."
+    },
+    {
+     "uncertainty": "Whether the cluster could sustain ingestion while running analytics.",
+     "why_not_readily_deducible": "Contention between streaming ingestion and batch jobs on the same cluster was unpredictable."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "February 2016",
+     "activity": "Data volumes and link reliability measured across the fleet.",
+     "result": "40 million points per day; median link outage 14 minutes, maximum 3 days."
+    },
+    {
+     "date": "April 2016",
+     "activity": "Hadoop/Spark cluster built; site buffer agent written.",
+     "result": "Ingestion working for 6 sites."
+    },
+    {
+     "date": "July 2016",
+     "activity": "Scaled to 22 sites.",
+     "result": "Sustained 1 Hz ingestion; storage growth about 1.1 TB per month."
+    },
+    {
+     "date": "September 2016",
+     "activity": "Outage recovery tests.",
+     "result": "Out-of-order and duplicated data corrupted 3% of derived features."
+    },
+    {
+     "date": "December 2016",
+     "activity": "Plan for 2017.",
+     "result": "Compression and ordering approaches selected."
+    }
+   ],
+   "outcome_and_boundary": [
+    "1 Hz ingestion achieved for 22 sites.",
+    "Not resolved: storage growth and ordering after outages.",
+    "2017 will address lossless compression and out-of-order data.",
+    "Excluded: cluster hardware (capital) and routine operation of the platform."
+   ],
+   "era_notes": "Use 2016 vocabulary: lithium-ion NMC and LFP, 1500 V DC, Enhanced Frequency Response (EFR), capacity market, SCADA, Hadoop/Spark, IGBT, Kalman filter. Avoid anachronisms: no 'machine learning platform', 'AI', 'digital twin', 'cloud-native', 'Kubernetes', 'Dynamic Containment', 'grid-forming', 'sodium-ion', 'LLM' or 'net zero'.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 9,
+   "project_id": "VES-2016-010",
+   "project_name": "DC-coupled storage-plus-solar controller",
+   "value": 1609000,
+   "programme": "STATOR (VES-P03): power conversion programme; this stream addresses DC-coupled storage on solar plants.",
+   "field_science_technology": "Engineering and technology: power electronics and control - coordination of a DC/DC battery converter with photovoltaic maximum power point tracking on a shared DC bus.",
+   "dates": "Started March 2016; this FY covers March to December 2016. Completes in 2017.",
+   "people": [
+    "Tadeusz Bielawski, Head of Power Conversion (competent professional)",
+    "Dr Lena Varga, Head of Controls and Software (competent professional)",
+    "Controls team of 3 engineers"
+   ],
+   "baseline_facts": [
+    "On solar plants with high DC-to-AC ratios, the inverter clips 2-5% of annual PV energy at midday.",
+    "Commercial DC-coupled storage products in 2016 charged on slow, rule-based schedules and missed short clipping events.",
+    "A battery DC/DC converter on the PV DC bus changes the bus voltage the PV inverter uses for maximum power point tracking (MPPT).",
+    "Published studies of DC-coupled systems were mostly simulations; field interaction between independent converter loops was little documented.",
+    "Voltaine had no prior DC-coupled product."
+   ],
+   "advance_facts": [
+    "Capture of at least 90% of clipped PV energy.",
+    "No measurable loss of PV yield from interference with MPPT.",
+    "A control scheme that coordinates two independently controlled converters without communication."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "Whether the battery DC/DC and the PV inverter's MPPT would interact unstably on the shared bus.",
+     "why_not_readily_deducible": "The PV inverter's MPPT algorithm is proprietary and its dynamic response could only be found by testing."
+    },
+    {
+     "uncertainty": "What control structure could decouple the two loops without a communication link.",
+     "why_not_readily_deducible": "Decoupling would require knowledge of the PV inverter's behaviour, which had to be inferred."
+    },
+    {
+     "uncertainty": "Whether the battery could react to clipping events within seconds.",
+     "why_not_readily_deducible": "Clipping onset varies with fast cloud transients."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "March 2016",
+     "activity": "Fast charging controller designed in simulation.",
+     "result": "Simulation captured 94% of clipped energy."
+    },
+    {
+     "date": "June 2016",
+     "activity": "Installation of a pilot on a 5 MW plant.",
+     "result": "Pilot commissioned."
+    },
+    {
+     "date": "July 2016",
+     "activity": "First field trial.",
+     "result": "Hunting between the loops: 1-3% DC bus oscillation and 0.8% lost PV yield."
+    },
+    {
+     "date": "September 2016",
+     "activity": "System identification of the PV inverter's MPPT from field data.",
+     "result": "MPPT perturbation period of 2 s identified."
+    },
+    {
+     "date": "November 2016",
+     "activity": "Bandwidth separation tested.",
+     "result": "Oscillation reduced but clipped-energy capture fell to 71%."
+    },
+    {
+     "date": "December 2016",
+     "activity": "Feed-forward concept developed for 2017.",
+     "result": "Simulation shows decoupling without capture loss."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Not resolved: loop interaction identified and characterised; bandwidth separation alone is inadequate (71% capture).",
+    "Feed-forward scheme to be tested in 2017.",
+    "Excluded: pilot plant construction and grid-connection works."
+   ],
+   "era_notes": "Use 2016 vocabulary: lithium-ion NMC and LFP, 1500 V DC, Enhanced Frequency Response (EFR), capacity market, SCADA, Hadoop/Spark, IGBT, Kalman filter. Avoid anachronisms: no 'machine learning platform', 'AI', 'digital twin', 'cloud-native', 'Kubernetes', 'Dynamic Containment', 'grid-forming', 'sodium-ion', 'LLM' or 'net zero'.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  },
+  {
+   "rank": 10,
+   "project_id": "VES-2016-013",
+   "project_name": "Low-temperature operation for Nordic sites",
+   "value": 1515000,
+   "programme": "GRIDCORE (VES-P01): VoltaBlock system design; this stream enables cold-climate operation for Nordic sites.",
+   "field_science_technology": "Natural sciences: electrochemistry and heat transfer - lithium plating onset and internal self-heating of lithium-ion cells at sub-zero temperatures.",
+   "dates": "Started January 2016; this FY covers January to December 2016. Completes in 2017.",
+   "people": [
+    "Dr Owain Pritchard, Head of Systems Engineering (competent professional)",
+    "Dr Harriet Coyle, Head of Cell Ageing (competent professional)",
+    "Tadeusz Bielawski, Head of Power Conversion (competent professional)"
+   ],
+   "baseline_facts": [
+    "Cell suppliers prohibited charging below 0 C cell temperature because of lithium plating risk.",
+    "Nordic sites see -30 C ambient for weeks; enclosure heaters took over 4 hours to warm cells and used significant energy.",
+    "Published plating-onset data covered small cells and a few charge rates, not large-format NMC cells.",
+    "AC pulse self-heating had been shown for small automotive cells in the laboratory but not driven by a grid PCS on a full rack.",
+    "Voltaine's VB-2 systems at Nordic sites were unavailable for 6-8 hours on cold mornings."
+   ],
+   "advance_facts": [
+    "Safe charging at low temperature using a measured plating-onset map for large-format NMC cells.",
+    "Warming a rack from -25 C to above 0 C in under 45 minutes using the PCS.",
+    "Even heating across a rack (under 5 C difference)."
+   ],
+   "uncertainties": [
+    {
+     "uncertainty": "At what combinations of temperature and charge rate plating begins in large-format NMC cells.",
+     "why_not_readily_deducible": "Plating onset depends on cell design; it had not been measured for these cells."
+    },
+    {
+     "uncertainty": "Whether the PCS can drive AC pulse heating at rack scale without damaging cells or the PCS.",
+     "why_not_readily_deducible": "Pulse heating at rack scale had not been demonstrated."
+    },
+    {
+     "uncertainty": "Whether heating can be made even across a rack.",
+     "why_not_readily_deducible": "Cell-to-cell differences in impedance cause uneven heating."
+    }
+   ],
+   "work_chronology": [
+    {
+     "date": "January 2016",
+     "activity": "Three-electrode cells built to detect plating.",
+     "result": "Test method established."
+    },
+    {
+     "date": "April 2016",
+     "activity": "Plating onset mapped from -20 C to 0 C at 5 charge rates.",
+     "result": "Onset map completed for one cell type."
+    },
+    {
+     "date": "July 2016",
+     "activity": "Post-mortem confirmation.",
+     "result": "Plating confirmed in 7 of 8 predicted cells."
+    },
+    {
+     "date": "September 2016",
+     "activity": "AC pulse self-heating via PCS on a climatic-chamber rack.",
+     "result": "Warming from -25 C to 5 C in 38 minutes."
+    },
+    {
+     "date": "November 2016",
+     "activity": "Heating uniformity measured.",
+     "result": "Up to 9 C difference across the rack."
+    }
+   ],
+   "outcome_and_boundary": [
+    "Plating onset map completed for one NMC cell type.",
+    "Pulse heating feasible (38 minutes), but uneven (9 C across a rack).",
+    "2017 will improve uniformity and map a second cell type.",
+    "Excluded: enclosure insulation upgrades using standard methods."
+   ],
+   "era_notes": "Use 2016 vocabulary: lithium-ion NMC and LFP, 1500 V DC, Enhanced Frequency Response (EFR), capacity market, SCADA, Hadoop/Spark, IGBT, Kalman filter. Avoid anachronisms: no 'machine learning platform', 'AI', 'digital twin', 'cloud-native', 'Kubernetes', 'Dynamic Containment', 'grid-forming', 'sodium-ion', 'LLM' or 'net zero'.",
+   "writer_only_plant": null,
+   "writer_only_hard_negative": null
+  }
+ ]
+}

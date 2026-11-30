@@ -40,7 +40,7 @@ Engineering Centre.
 | Harrowfield plant | Castings, machining; e-axle assembly from FY2022 | Former boosting and aftertreatment lines retooled 2019-21 |
 | Kelstone Proving Ground | Test track, climatic chambers, crash sled, abuse-test bunker | Abuse-test bunker added FY2019 for battery work |
 | Sallowmere plant | Battery pack assembly (from FY2020); Cell Innovation Centre (from FY2024) | Greenfield site on a former airfield, opened October 2019 |
-| HELIX cell laboratory | Leased building on Voltaine's campus, assigned to Ostmark from 1 January 2022 | HELIX relocated to Sallowmere Cell Innovation Centre in autumn 2023 |
+| HELIX cell laboratory | Voltaine's Ashbury Cell Centre (ZZ58 9RT): run under a TSA from 1 October 2021, Ostmark-occupied from 1 January 2022 | HELIX relocated to Sallowmere Cell Innovation Centre in autumn 2023 |
 | Wroclaw Engineering Centre, Poland | ADAS perception and SDV software | Opened June 2024 (FY2025); run by the Polish subsidiary |
 | Bramford Lane, Wexley Cross | ICE engine test cells | Closed March 2020 |
 
@@ -126,8 +126,9 @@ Notes on people:
   to SWIFTCURRENT thermal interface work, then left in FY2020 for academia.
 - **McAlister** leaves in early 2023 (FY2023) to found a battery start-up; Subramaniam, whose lightweight-structures
   background suits cell-to-pack and cell-to-chassis, takes over STRATA from FY2024 (acting lead from January 2023).
-- **Haltby, Okonjo and Brekke** transfer from Voltaine on completion, 1 October 2021, with the rest of the HELIX
-  scientific team (about 70 staff in total, see the FY2022 chronicle).
+- **Haltby, Okonjo and Brekke** come with the HELIX division. Ostmark directs their work from completion on
+  1 October 2021, but they and about 430 HELIX staff stay on Voltaine's payroll under a transitional services
+  agreement until 31 December 2021 and join Ostmark's payroll on 1 January 2022 (see the FY2022 chronicle).
 - **Nowicka** joins the UK SENTINEL team in FY2023 from a Polish university spin-out, and in FY2025 relocates to
   Wroclaw to run the new centre while remaining SENTINEL deputy.
 - **Underhay** owns the claim workbook throughout; he is the continuity in the claim process.
@@ -325,13 +326,15 @@ achievement is the next year's starting point. There is **no evergreen project**
 - **Lead:** Dr Imogen Haltby; anode and electrolyte Dr Rafael Okonjo; cell prototyping Sunniva Brekke.
 - **Origin:** run by Voltaine Energy Storage as `VES-HELIX` until completion on 1 October 2021; Ostmark runs it as
   `OAS-HELIX` from that date.
-- **Baseline at transfer (autumn 2021):** commercial high-nickel cells used polycrystalline NMC811. Single-crystal
-  Ni≥90% cathodes were promising but suffered surface reconstruction and oxygen release, giving short life at 45 C.
-  Si-C anodes above about 10% Si lost too much first-cycle lithium.
+- **State at completion (1 October 2021, from Voltaine):** single-crystal Ni90 cathode at 214 mAh/g; 15% SiOx
+  anodes; 60 Ah pouch B-samples targeting 300 Wh/kg; a 4.3 V electrolyte. Commercial high-nickel cells still used
+  polycrystalline NMC811. The open problems were Ni90 surface reconstruction and oxygen release (short life at
+  45 C), and the first-cycle lithium loss and swelling of 15% SiOx anodes.
 - **Year by year:**
-  - FY2022 (Ostmark's first HELIX year, 1 October 2021 to 31 March 2022): dual Al/Zr doping and lithium borate
-    coating (`OAS-HELIX-2022-001`); 15% Si-C with pre-lithiation (`OAS-HELIX-2022-002`); 46 mm tabless cylindrical
-    prototyping (`OAS-HELIX-2022-003`).
+  - FY2022 (Ostmark-directed from 1 October 2021 to 31 March 2022; run under the TSA at Ashbury until
+    31 December): dual Al/Zr doping and lithium borate coating on the Ni90 cathode (`OAS-HELIX-2022-001`);
+    pre-lithiation of the 15% SiOx anode and a move to a SiOx/Si-C blend (`OAS-HELIX-2022-002`); translation from
+    60 Ah pouch to 46 mm tabless cylindrical prototypes (`OAS-HELIX-2022-003`).
   - FY2023: 80% capacity at 1,000 cycles at 25 C, but 45 C failing at 650 cycles; 88% first-cycle efficiency;
     tab folding solved; dry-electrode work starts (`OAS-2023-003`).
   - FY2024: gradient doping gives 900 cycles at 45 C; pouch gassing; electrolyte additive fixes calendar loss;
@@ -437,18 +440,20 @@ talks with Voltaine Energy Storage about its cell-R&D division in early 2021. Cl
 
 Recovery and expansion. The Arclight e-axle reaches SOP at Harrowfield in March 2022. On **1 October 2021** Ostmark
 completes the acquisition of Voltaine Energy Storage's cell-R&D division in a share and asset deal: the HELIX
-programme, its IP, its equipment, and about 70 staff including Dr Imogen Haltby, Dr Rafael Okonjo and Sunniva
-Brekke, who transfer at completion. Voltaine keeps its grid storage business.
+programme, its IP, its equipment, and about 430 HELIX staff including Dr Imogen Haltby, Dr Rafael Okonjo and
+Sunniva Brekke. Voltaine keeps grid storage and moves on to sodium-ion and long-duration storage.
 
-Deal mechanics (Ostmark side):
-- The HELIX scientists and engineers transfer to Ostmark's payroll at completion.
-- The HELIX cell laboratory and pilot coating line stay in a building on Voltaine's campus. Until the lease is
-  assigned on 1 January 2022, they are run under a **transitional services agreement (TSA)** from 1 October to
-  31 December 2021. Voltaine technicians (23 people, who TUPE-transfer to Ostmark on 1 January 2022) operate the
-  line, and Voltaine buys materials. Voltaine recharges Ostmark monthly at cost plus 5%.
+Deal mechanics (canonical, reconciled with the Voltaine bible):
+- Ostmark directs the HELIX work from completion on 1 October 2021.
+- From 1 October to 31 December 2021 the roughly 430 HELIX staff stay on Voltaine's payroll at Voltaine's Ashbury
+  Cell Centre (ZZ58 9RT) under a **transitional services agreement (TSA)**. Voltaine also buys the materials and
+  recharges staff and materials to Ostmark monthly at cost plus 5%.
+- The staff join Ostmark's payroll on 1 January 2022, and Ostmark occupies the Ashbury lab from that date. The lab
+  moves to Sallowmere later (autumn 2023).
 
 QE jumps to £300m: HELIX contributes six months, and Vehicle Intelligence grows. Catherine Ellery retires at year
-end. The HELIX team used Voltaine's own time records until January 2022; Underhay maps them into Ostmark's codes.
+end. The HELIX team used Voltaine's own time records until January 2022; Underhay maps them into Ostmark's codes,
+including the October-December TSA period (which is where the planted issue enters).
 Planted issue: `acquisition_double_count` (section 6).
 
 ### FY2023 (April 2022 - March 2023)
@@ -510,7 +515,8 @@ Skeleton schedule: FY2019 hard negative `failed_project`; FY2022 issue `acquisit
 ### FY2022 issue: `acquisition_double_count` on `OAS-HELIX-2022-001` (weight 9.5, largest) and `OAS-HELIX-2022-002` (weight 8.3, 2nd)
 
 - **Shared fact:** Ostmark acquired Voltaine's cell-R&D division on 1 October 2021. Voltaine's id is `VES-HELIX`;
-  Ostmark uses `OAS-HELIX`. Haltby, Okonjo and Brekke transfer. Voltaine's FY2021 claim (calendar 2021) and
+  Ostmark uses `OAS-HELIX`. Haltby, Okonjo, Brekke and about 430 staff stay on Voltaine's payroll under the TSA
+  until 31 December 2021, then join Ostmark. Voltaine's FY2021 claim (calendar 2021) and
   Ostmark's FY2022 claim (April 2021-March 2022) **both include HELIX work for October-December 2021**.
 - **What Ostmark's text says:** "Following completion of the acquisition on 1 October 2021, Ostmark assumed
   responsibility for the HELIX programme (formerly VES-HELIX)…" The baseline is stated "as at October 2021" and
@@ -521,25 +527,22 @@ Skeleton schedule: FY2019 hard negative `failed_project`; FY2022 issue `acquisit
 - **What is true:**
   1. The HELIX work for October-December 2021 is also in Voltaine's final FY2021 claim (Voltaine bible), so the
      same R&D is relieved twice across the two claimants.
-  2. On Ostmark's side, the October-December TSA recharges (Voltaine technicians' time and materials bought by
+  2. On Ostmark's side, the October-December TSA recharges (the HELIX staff's time and the materials bought by
      Voltaine, invoiced at cost plus 5%) were posted to the HELIX cost centres and included in the claim as staff
-     costs and consumables. They are not Ostmark staff costs: the technicians were Voltaine employees until
-     1 January 2022. Under RDEC before April 2024, payments to an unconnected company for R&D services are
+     costs and consumables. They are not Ostmark staff costs: the whole HELIX team, including the three named
+     leads, were Voltaine employees until 1 January 2022. Under RDEC before April 2024, payments to an unconnected company for R&D services are
      subcontracted R&D and not claimable by Ostmark. The best alternative argument (EPW at 65%) also fails,
      because Voltaine is not a staff provider supplying workers under Ostmark's control. So the TSA recharge
      element is an overclaim on Ostmark's side whatever Voltaine claimed.
-  3. The transferred scientists' own salaries from 1 October 2021 are genuinely Ostmark's. If Voltaine's bible
-     also counts them for October-December, that is Voltaine's error; reconcile with the Voltaine bible.
-- **Sizing guidance for `spec.py`:** HELIX contributes six months of FY2022. October-December is about half of the
-  two projects' FY2022 value, and the TSA recharges are about 40% of October-December HELIX cost. So the
-  Ostmark-side overclaim is about 20% of the FY2022 value of `OAS-HELIX-2022-001` and `-002`, and the
-  cross-claim overlap is about 50%. Smaller cost also sits in `OAS-HELIX-2022-003` (weight 6.5), which is not
+  3. Voltaine's mirror overclaim is that it also presents October-December as its own work, although Ostmark
+     directed it and paid for it. From 1 January 2022 the costs are genuinely Ostmark's.
+- **Value at risk (fixed in spec.json):** 20% of each project's FY2022 value. That is £5,083,000 on
+  `OAS-HELIX-2022-001` and £4,045,000 on `-002`, £9,128,000 in total. Smaller cost also sits in `OAS-HELIX-2022-003` (weight 6.5), which is not
   flagged.
 - **Text signals:** "following completion on 1 October 2021"; "formerly VES-HELIX"; baseline dated October 2021;
-  a six-month programme described seamlessly; Voltaine's campus named as the lab location; consumables high
+  a six-month programme described seamlessly; the Ashbury Cell Centre named as the lab location; consumables high
   relative to a six-month cell lab; no mention of the TSA. **Figure signals:** QE jumps from £183.5m to £300m;
-  R&D headcount rises by about 610 year on year, of which HELIX is about 70 people plus the 23 technicians from
-  January.
+  R&D headcount rises by about 610 year on year, of which HELIX is about 430 people from 1 January 2022.
 
 ### FY2025 issue: `overseas_costs_post_2024` on `OAS-2023-001` (weight 9.4, largest) and `OAS-2023-007` (weight 6.9, 7th)
 
