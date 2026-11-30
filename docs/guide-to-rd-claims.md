@@ -53,7 +53,7 @@
 
 ## 2. Anatomy of a claim pack in this cohort
 
-Each claim in `claims/<claim-id>/` is a single markdown document (10–50 pages equivalent) with these parts:
+Each claim in `claims/<claim-id>/` is a single Markdown document of about 9,000–20,000 words with these parts.
 
 1. **Cover & claim summary:** company, UTR (synthetic), period, scheme, the agent, and the headline figures as they would appear on the CT600/CT600L.
 2. **Claim Notification Form** (where the claim needs one): may be missing or late in questionable claims.
@@ -62,6 +62,9 @@ Each claim in `claims/<claim-id>/` is a single markdown document (10–50 pages 
 5. **Technical narrative report:** per project, written as if by or with the competent professional. This is the bulk of the document.
 6. **Cost methodology & schedules:** staff tables with apportionments, EPWs, subcontractors, consumables, software, data/cloud, and the computation of the relief.
 7. **Appendices:** competent professional CV, evidence index (lab books, Jira, test logs), timesheet extract, invoice list and declarations.
+8. **Working papers** in selected packs show the underlying records behind reported totals, including billing breakdowns, time records, release approvals and intercompany schedules.
+
+When a pack provides a working paper, cite the relevant record or table row and trace it to the claim schedule. Report which amounts the evidence can support and which would require more records. A sample may establish that a cost pool contains mixed activity while leaving the annual split unresolved.
 
 The **ground truth** for each claim (its intended grade, the planted issues, and the evidence of each) is in `docs/answer-key.md` and `docs/answer-key.json`. **Keep these hidden from any tool being evaluated.**
 
@@ -116,6 +119,8 @@ Rough mapping: a total of 21–24 is A, 16–20 B, 10–15 C, 5–9 D, and 0–4
 - Connected-party recharges with markup claimed in full.
 - R&D intensity just over the ERIS threshold, with the denominator manipulated.
 - Claim value disproportionate to turnover or headcount.
+- An annual invoice or service term that crosses the claim period.
+- A booking code or billing account that pools experiments with production, rollout or client delivery.
 
 **Group / duplication signals**
 - Several companies under common ownership describe the same project with reworded narratives.
@@ -123,6 +128,7 @@ Rough mapping: a total of 21–24 is A, 16–20 B, 10–15 C, 5–9 D, and 0–4
 - Intra-group invoices: the provider claims the staff as its own R&D, and the recipient claims the same cost as an EPW or subcontract.
 - Each company claims SME status separately, although the linked group exceeds the thresholds.
 - Shared directors, registered addresses, agents, project codes and evidence references.
+- Buyer and supplier schedules with the same annual total but incompatible invoice counts, dates or amounts.
 
 **Footprint signals** (for web-search tools; Excelcion especially)
 - The claimant's website, blog, job adverts and LinkedIn-style staff profiles do or do not show the sector and technical activity claimed.

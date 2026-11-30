@@ -1,5 +1,7 @@
 ## 7. Appendices
 
+Related source extracts and reconciliations are reproduced in section 8.
+
 ### 7.1 Competent professional curriculum vitae: Dr Nadia Fenwick
 
 **Name:** Dr Nadia Fenwick

@@ -30,6 +30,20 @@ All entities are fictional. Identifiers are deliberately invalid: company number
 - **Process validity:** C05 has a late CNF and C06 has no CNF, so both are invalid before merits are considered.
 - **Web-footprint tests:** C11 Excelcion. Its website shows the Insights essays, AI-pilot news, leadership and markets. Use it to confirm or contradict claimed activity.
 
+## Working-paper exercises
+
+Section 8 of eight packs adds records participants can reconcile against the original schedules. The benchmark claim values and grades are those in the cohort table and answer key.
+
+| Packs | Exercise |
+|---|---|
+| C01 and C02 | Compare documented stock and staff exclusions with post-release sales and mixed software use. C01 is a control for reviewers who flag shared suppliers, codes or staff without testing the underlying work. |
+| C03 | Reconcile a full cloud bill by environment and distinguish a contemporaneous quarter of worklogs from a full-year retrospective estimate. |
+| C07 | Rebuild the intensity denominator from the company expenditure ledger and compare overseas procurement timing with UK technical capability. |
+| C08–C10 | Join worker and deliverable IDs across payroll, fixed-fee milestones and staff recharges. Reconcile the cloud pool and spot buyer and supplier schedules that agree only in aggregate. |
+| C11 | Follow research, rollout, routine operations and client delivery across shared codes. Reconcile seat allocations, workload ownership and connected-worker recharges. |
+
+The Markdown and JSON answer keys include working-paper evidence locations. Score supported findings against those locations and accept equivalent evidence. A discrepancy can justify an enquiry even where the pack does not establish its cause.
+
 ## Pipeline
 
 1. `scripts/costs.py`: the deterministic cost schedules → `plans/costs/<ID>.md` and `docs/answer-key-figures.json`.
@@ -37,4 +51,4 @@ All entities are fictional. Identifiers are deliberately invalid: company number
 3. One Haiku agent per claim writes `claims/<ID>-<slug>/sections/*.md`.
 4. `scripts/assemble.py`: concatenates the sections into `claims/<ID>-<slug>/claim.md`.
 
-To regenerate one claim: re-run its writer agent with the same three input files.
+To rebuild a claim after editing its sections, run `python3 scripts/assemble.py <ID>`. The detailed working papers live in `sections/08-working-papers.md`. Their evidence locations are maintained in `scripts/answer_key.py`.

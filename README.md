@@ -1,8 +1,9 @@
 # Synthetic R&D tax claims (HMRC hackathon dataset)
 
-There are 11 fictional UK R&D tax relief claim packs (about 10–17k words each, roughly 20–40 pages). They range from exemplary to fraudulent, and include a group of three companies claiming the same project.
+There are 11 fictional UK R&D tax relief claim packs of about 9,000–20,000 words each. They range from exemplary to fraudulent, and include a group of three companies claiming the same project.
 
 - `claims/<ID>-<slug>/claim.md` holds the claim packs. **These are the only files to give to tools under test.**
+- Eight packs include working papers with source extracts such as cloud usage, project approvals, staff records and intercompany ledgers. The organiser key gives evidence locations and the expected reconciliations.
 - `docs/guide-to-rd-claims.md` is the participant briefing: the scheme, the anatomy of a claim, the grading rubric and the red-flag catalogue.
 - `docs/cohort-plan.md` and `docs/answer-key.{md,json}` are **organiser-only** ground truth.
 - `plans/` holds the per-claim writing plans and cost schedules used to generate the packs.

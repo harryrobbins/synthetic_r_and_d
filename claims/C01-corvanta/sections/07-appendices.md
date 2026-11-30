@@ -1,5 +1,7 @@
 ## 7. Appendices
 
+Related source extracts and reconciliations are reproduced in section 8.
+
 ### Appendix A: Competent professional curriculum vitae
 
 **Dr Imogen Saltash**
@@ -130,7 +132,7 @@ The company's LabTrack timesheets record weekly time for each employee against p
 | Marcus Venn | 5% | 5% | 0% | 90% | 10% | Yes |
 | Priya Odedra | 20% | 20% | 0% | 60% | 40% | Yes |
 
-Time recorded in the ADMIN code for Marcus Venn and Priya Odedra is not claimed, except for the technical steering meeting attendance and the R&D equipment maintenance described in section 6.7. Time recorded against FEAS and ADMIN for other employees is excluded in full.
+Technical steering and R&D equipment maintenance are booked to CVB-P1 or CVB-P2 as described in section 6.7. All time recorded against FEAS and ADMIN is excluded.
 
 ### Appendix E: Invoices and supplier list
 

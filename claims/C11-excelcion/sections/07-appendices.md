@@ -1,5 +1,7 @@
 ## 7. Appendices
 
+Related source extracts and reconciliations are reproduced in section 8.
+
 ### Appendix A: Competent professional CVs
 
 #### A.1 Dermot McGregor, Chief Digital and Information Officer (P1 and P4)
