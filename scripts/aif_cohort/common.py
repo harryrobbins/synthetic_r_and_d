@@ -15,6 +15,7 @@ import hashlib
 import json
 import os
 import pathlib
+from pathlib import Path
 import re
 import time
 import urllib.error
@@ -93,15 +94,16 @@ def parse_json(text):
         return json.loads(m.group(0))
 
 
-def llm_json(cache_id, system, user, model=None, max_tokens=16000, attempts=4, check=None, meta=None):
+def llm_json(cache_id, system, user, model=None, max_tokens=16000, attempts=4, check=None, meta=None, raw_dir=None):
     """Call the model, parse a JSON object and cache it. `check(obj)` may raise to force a retry.
 
     The cache file is the provenance record: it stores the full request (model, parameters,
     system and user prompts), the raw response text, usage, timestamps and any `meta`
     (e.g. the spec claim id and prompt template name)."""
     model = model or default_model()
-    RAW.mkdir(parents=True, exist_ok=True)
-    path = RAW / f"{cache_id}.json"
+    raw = Path(raw_dir) if raw_dir else RAW
+    raw.mkdir(parents=True, exist_ok=True)
+    path = raw / f"{cache_id}.json"
     payload = {"model": model,
                "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
                "max_tokens": max_tokens}
