@@ -2,6 +2,26 @@
 
 Stopped mid-way on 2026-11-30 at the coordinator's request. Nothing is committed. Round 1 is commit cf66e94.
 
+## Progress on ms (2026-11-30, from 16:45)
+
+- Data check: `aliases.sqlite` copied whole (`quick_check` ok; 18,525,911 alias rows = manifest's 17,324,979 + 1,200,932
+  disambiguation links). `cache/embeddings.sqlite` copied whole (`quick_check` ok). Dumps page, redirect, page_props
+  and linktarget match `sha1sums.txt`; pagelinks was still downloading. `enwiki.duckdb` was **not** copied, so it must
+  be rebuilt on ms before a full `build_aliases.py` run.
+- Steps 1–4 done. `link.py` made one API call: 2 new texts, 14 tokens (cache now 1,340,758 tokens), not 0 as
+  expected; the GaN fix brought in new texts to embed. GaN is back: dev set right 120 → 122, removed correct
+  10 → 8, precision of kept links 0.75 → 0.76 (0.78 without low-confidence labels; unamb. 0.80, amb. 0.71).
+  Retrieval as before: `whole` 0.98 / 0.987 / 0.9997, `unambiguous_only` 0.98 / 0.987 / 0.9998, long form 0.90.
+- `label_sample_2.csv` drawn after the GaN fix (an earlier draw was discarded because it came before the fix).
+  It has 200 rows (100 unambiguous, 100 ambiguous), 147 distinct surfaces and no overlap with the first sample's
+  surfaces. No tuning after the draw.
+- `labels/make_blind_sample_2.py` writes `labels/blind_sample_2.jsonl` (same format as `blind_sample.jsonl`; candidates
+  sorted by title so the choice is not signalled). A fresh agent is labelling it into `labels/labels_2.jsonl`.
+- **The sibling prototypes `fingerprint/embeddings` and `fingerprint/hardfacts` are not on ms** (untracked, laptop
+  only). `run.py` now skips the comparison bullets when their score files are missing, and the `results.md`
+  committed from ms therefore has **no "other prototype" or "combined" rows**. Copy those two folders' `scores*.csv`
+  (or the folders) to ms and rerun `run.py` to restore them.
+
 ## State of files on disk
 
 | file | matches the scripts on disk? |

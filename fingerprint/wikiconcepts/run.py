@@ -537,14 +537,20 @@ def main():
     ec, eu, ee = allev["whole"], allev["unambiguous_only"], allev.get(ek)
     en, ecomb = allev.get(nk), allev.get("concepts + embeddings")
     w("## Interpretation\n")
-    w(f"- **Alone, concepts are about as good as the other text-only fingerprints, not better.** `whole` gets "
-      f"R@1 {ec['r1']:.2f}, MRR {ec['mrr']:.3f}, AUC {ec['auc']:.4f}; embeddings `whole/pc1` R@1 {ee['r1']:.2f}, AUC "
-      f"{ee['auc']:.4f}; hardfacts narrative R@1 {en['r1']:.2f}, AUC {en['auc']:.4f}. The one miss is the same "
-      "weak-to-strong rearticulation (N059 -> N009) that defeats the shingle baseline; embeddings alone get it.")
-    w(f"- **Separability is the gain.** Concepts leave {eu['below']}/50 true pairs below the strongest unrelated pair "
-      f"(embeddings: {ee['below']}/50). Unrelated claims mostly share no concept (half score exactly 0), so a global "
-      f"threshold works better than with embeddings. Adding concepts to embeddings keeps AUC at {ecomb['auc']:.4f} and "
-      f"{ecomb['below']}/50 below, but costs embeddings their rank-1 on N059 (R@1 {ecomb['r1']:.2f}).")
+    if ee is None or en is None or ecomb is None:
+        missing = [k for k, p in others.items() if not p.exists()]
+        w(f"- **Comparison with the other prototypes is left out**: their score files are missing "
+          f"({'; '.join(missing)}). `whole` gets R@1 {ec['r1']:.2f}, MRR {ec['mrr']:.3f}, AUC {ec['auc']:.4f}; "
+          f"`unambiguous_only` leaves {eu['below']}/50 true pairs below the strongest unrelated pair.")
+    else:
+        w(f"- **Alone, concepts are about as good as the other text-only fingerprints, not better.** `whole` gets "
+          f"R@1 {ec['r1']:.2f}, MRR {ec['mrr']:.3f}, AUC {ec['auc']:.4f}; embeddings `whole/pc1` R@1 {ee['r1']:.2f}, AUC "
+          f"{ee['auc']:.4f}; hardfacts narrative R@1 {en['r1']:.2f}, AUC {en['auc']:.4f}. The one miss is the same "
+          "weak-to-strong rearticulation (N059 -> N009) that defeats the shingle baseline; embeddings alone get it.")
+        w(f"- **Separability is the gain.** Concepts leave {eu['below']}/50 true pairs below the strongest unrelated pair "
+          f"(embeddings: {ee['below']}/50). Unrelated claims mostly share no concept (half score exactly 0), so a global "
+          f"threshold works better than with embeddings. Adding concepts to embeddings keeps AUC at {ecomb['auc']:.4f} and "
+          f"{ecomb['below']}/50 below, but costs embeddings their rank-1 on N059 (R@1 {ecomb['r1']:.2f}).")
     w("- **Disambiguation does not matter for retrieval here.** `unambiguous_only` (no API) is as good as `whole`, "
       "and the parameter sweep barely moves retrieval. A wrong-but-consistent link in both versions of a claim still "
       "matches. Linking quality matters for showing concepts to people, which is what round 2 worked on.")

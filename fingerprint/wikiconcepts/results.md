@@ -28,9 +28,9 @@ Disambiguation links (read-only from `~/data/enwiki-20261101/enwiki.duckdb (read
 
 ## Phases 2-3: mentions in the 111 claims' AIF text
 
-7,043 mentions found: unambiguous 4,318 (61%), embedding 1,342 (19%), unresolved 268 (4%), nil 790 (11%), generic 325 (5%). `unambiguous` = one candidate, kept; `embedding` = chosen among several; `unresolved` = top two within the margin; `nil` = no candidate close enough to the paragraph; `generic` = concept linked in claims of 5+ sectors (everyday R&D vocabulary), not used.
-Match-time filter counts (AIF / packs): {"aif": {"drop_calendar_abbreviation": 88, "drop_case": 369, "drop_code_like": 246, "drop_common_phrase_redirect_only": 3103, "drop_common_word": 97744, "drop_function_word_edge": 8652, "drop_nonconcept_candidates": 4266, "drop_nonconcept_mention": 277, "drop_number_edge": 2309, "drop_part_of_name": 111, "drop_single_qualifier_only": 405, "drop_slash_compound": 223, "drop_type_qualifier_candidates": 567, "generic_concepts": 39, "generic_mentions": 5649, "truncated_candidate_lists": 7, "variant_spelling_lookups_hit": 709}, "pack": {"drop_calendar_abbreviation": 1918, "drop_case": 2053, "drop_code_like": 4321, "drop_common_phrase_redirect_only": 11636, "drop_common_word": 324963, "drop_function_word_edge": 32640, "drop_nonconcept_candidates": 32333, "drop_nonconcept_mention": 2928, "drop_number_edge": 17699, "drop_part_of_name": 3432, "drop_single_qualifier_only": 2103, "drop_slash_compound": 1126, "drop_type_qualifier_candidates": 3633, "truncated_candidate_lists": 122, "variant_spelling_lookups_hit": 1972}}.
-Embeddings: 17,727 texts, 1,340,744 tokens in total (all AIF and pack contexts plus candidate descriptions, as reported by the API; cached, so reruns cost nothing).
+7,052 mentions found: unambiguous 4,323 (61%), embedding 1,346 (19%), unresolved 268 (4%), nil 790 (11%), generic 325 (5%). `unambiguous` = one candidate, kept; `embedding` = chosen among several; `unresolved` = top two within the margin; `nil` = no candidate close enough to the paragraph; `generic` = concept linked in claims of 5+ sectors (everyday R&D vocabulary), not used.
+Match-time filter counts (AIF / packs): {"aif": {"drop_calendar_abbreviation": 88, "drop_case": 369, "drop_code_like": 246, "drop_common_phrase_redirect_only": 3103, "drop_common_word": 97744, "drop_function_word_edge": 8652, "drop_nonconcept_candidates": 4280, "drop_nonconcept_mention": 279, "drop_number_edge": 2309, "drop_part_of_name": 86, "drop_single_qualifier_only": 407, "drop_slash_compound": 223, "drop_type_qualifier_candidates": 567, "generic_concepts": 39, "generic_mentions": 5649, "truncated_candidate_lists": 7, "variant_spelling_lookups_hit": 709}, "pack": {"drop_calendar_abbreviation": 1918, "drop_case": 2053, "drop_code_like": 4321, "drop_common_phrase_redirect_only": 11636, "drop_common_word": 324963, "drop_function_word_edge": 32640, "drop_nonconcept_candidates": 32381, "drop_nonconcept_mention": 2928, "drop_number_edge": 17699, "drop_part_of_name": 3373, "drop_single_qualifier_only": 2103, "drop_slash_compound": 1126, "drop_type_qualifier_candidates": 3633, "truncated_candidate_lists": 122, "variant_spelling_lookups_hit": 1972}}.
+Embeddings: 17,729 texts, 1,340,758 tokens in total (all AIF and pack contexts plus candidate descriptions, as reported by the API; cached, so reruns cost nothing).
 
 
 ### Linking accuracy on the 200-mention dev set (`labels/`, blind labels of the first sample)
@@ -50,16 +50,16 @@ The parameters and filters were tuned on this set, so these numbers are optimist
 | sample | right | wrong | removed | kept_junk | removed_junk | still_wrong | new_unverified | removed_wrong | linked | precision of kept links |
 |---|---|---|---|---|---|---|---|---|---|---|
 | unambiguous | 67 | 1 | 0 | 11 | 15 | 4 | 1 | 1 | 84 | 0.80 |
-| ambiguous | 53 | 6 | 10 | 4 | 8 | 2 | 10 | 7 | 75 | 0.71 |
-| all | 120 | 7 | 10 | 15 | 23 | 6 | 11 | 8 | 159 | 0.75 |
+| ambiguous | 55 | 6 | 8 | 4 | 8 | 2 | 10 | 7 | 77 | 0.71 |
+| all | 122 | 7 | 8 | 15 | 23 | 6 | 11 | 8 | 161 | 0.76 |
 
 **After, the 14 low-confidence labels left out**
 
 | sample | right | wrong | removed | kept_junk | removed_junk | still_wrong | new_unverified | removed_wrong | linked | precision of kept links |
 |---|---|---|---|---|---|---|---|---|---|---|
 | unambiguous | 65 | 1 | 0 | 9 | 14 | 4 | 1 | 1 | 80 | 0.81 |
-| ambiguous | 51 | 4 | 8 | 4 | 7 | 0 | 10 | 7 | 69 | 0.74 |
-| all | 116 | 5 | 8 | 13 | 21 | 4 | 11 | 8 | 149 | 0.78 |
+| ambiguous | 53 | 4 | 6 | 4 | 7 | 0 | 10 | 7 | 71 | 0.75 |
+| all | 118 | 5 | 6 | 13 | 21 | 4 | 11 | 8 | 151 | 0.78 |
 
 ### Top 30 concepts by document frequency (claims, of 111; display output, generic concepts left out)
 
@@ -120,15 +120,6 @@ Same table as `fingerprint/embeddings/results.md`. ROC-AUC: 50 true pairs vs the
 | `whole` | 0.98 | 1.00 | 0.987 | 0.9997 | 0.015 | 0.015 | 0.02 | 3/50 | 0.50 | 2,1; 1,2; 1,2 |
 | `proj_max` | 0.98 | 1.00 | 0.984 | 0.9992 | 0.021 | 0.021 | -0.00 | 3/50 | 0.50 | 2,1; 1,2; 1,2 |
 | `unambiguous_only` **(best, scores.csv)** | 0.98 | 1.00 | 0.987 | 0.9998 | 0.016 | 0.016 | 0.00 | 2/50 | 0.50 | 2,1; 1,2; 1,2 |
-| `embeddings whole/pc1 (embeddings/scores.csv)` (other prototype) | 1.00 | 1.00 | 1.000 | 0.9987 | 0.497 | 0.491 | 0.09 | 7/50 | 0.53 | 2,1; 1,2; 1,2 |
-| `hardfacts content (hardfacts/scores.csv)` (other prototype) | 1.00 | 1.00 | 1.000 | 1.0000 | 0.016 | 0.015 | 0.07 | 0/50 | 0.53 | 1,2; 1,2; 1,3 |
-| `hardfacts narrative (hardfacts/scores_narrative.csv)` (other prototype) | 0.96 | 0.98 | 0.965 | 0.9819 | 0.022 | 0.020 | 0.06 | 9/50 | 0.53 | 23,1; 23,1; 2,1 |
-| `concepts + embeddings` (combined) | 0.98 | 1.00 | 0.987 | 0.9998 | -0.031 | -0.068 | 0.07 | 2/50 | 0.53 | 2,1; 1,2; 1,2 |
-| `concepts + hardfacts narrative` (combined) | 0.96 | 0.98 | 0.973 | 0.9994 | -0.071 | -0.083 | 0.04 | 5/50 | 0.51 | 2,1; 2,1; 1,2 |
-| `embeddings + hardfacts narrative (no concepts, reference)` (combined) | 0.96 | 1.00 | 0.977 | 0.9994 | -0.019 | -0.068 | 0.09 | 6/50 | 0.54 | 2,1; 2,1; 1,2 |
-| `concepts + embeddings + hardfacts narrative` (combined) | 0.98 | 1.00 | 0.987 | 0.9997 | -0.040 | -0.073 | 0.08 | 3/50 | 0.53 | 2,1; 2,1; 1,2 |
-| `concepts + embeddings + hardfacts content` (combined) | 1.00 | 1.00 | 1.000 | 1.0000 | -0.045 | -0.075 | 0.08 | 0/50 | 0.53 | 2,1; 1,2; 1,2 |
-| `concepts + hardfacts content` (combined) | 1.00 | 1.00 | 1.000 | 1.0000 | -0.078 | -0.086 | 0.03 | 0/50 | 0.52 | 2,1; 1,2; 1,2 |
 
 Variants: `whole` = one concept set per claim; `proj_max` = per-project sets (claim-level IDF), max over project pairs; `unambiguous_only` = whole, using only mentions with a single candidate (no API at all).
 
@@ -173,7 +164,7 @@ Variants: `whole` = one concept set per claim; `proj_max` = per-project sets (cl
 - N070-N088 0.221 (Automotive & transport / Automotive & transport; different agent): Tire uniformity, Battery pack, Computational fluid dynamics, Liquid cooling, Pressure drop, Torsion (mechanics)
 - N083-N098 0.220 (Software & AI / Software & AI; different agent): Heating, ventilation, and air conditioning, Internet of things, Loop optimization, MQTT, Modbus, Budget set
 
-Unrelated pairs: mean 0.016, p99 0.156, max 0.286; share scoring exactly 0: 50%. Lowest true pair: 0.162; unrelated pairs at or above it: 55.
+Unrelated pairs: mean 0.016, p99 0.154, max 0.286; share scoring exactly 0: 50%. Lowest true pair: 0.162; unrelated pairs at or above it: 53.
 
 ## Choice-parameter sweep (λ, margin, β, τ)
 
@@ -181,19 +172,19 @@ Defaults (tuned on the dev set): λ = 0.01, margin = 0.02, β = 0.1, τ = 0.3. E
 
 | parameter | value | resolved ambiguous | unresolved or nil | changed vs default | whole R@1 | whole MRR | whole AUC | proj_max MRR | proj_max AUC |
 |---|---|---|---|---|---|---|---|---|---|
-| default |  | 1,469 | 826 | 0 | 0.98 | 0.987 | 0.9997 | 0.984 | 0.9992 |
-| λ | 0.0 | 1,450 | 845 | 115 | 0.98 | 0.987 | 0.9997 | 0.984 | 0.9992 |
-| λ | 0.005 | 1,453 | 842 | 56 | 0.98 | 0.987 | 0.9997 | 0.984 | 0.9992 |
-| λ | 0.02 | 1,479 | 816 | 126 | 0.98 | 0.987 | 0.9996 | 0.984 | 0.9992 |
-| λ | 0.05 | 1,473 | 822 | 362 | 0.98 | 0.987 | 0.9997 | 0.984 | 0.9993 |
-| margin | 0.0 | 1,737 | 558 | 268 | 0.98 | 0.987 | 0.9996 | 0.984 | 0.9992 |
-| margin | 0.01 | 1,603 | 692 | 134 | 0.98 | 0.987 | 0.9997 | 0.984 | 0.9992 |
-| margin | 0.03 | 1,345 | 950 | 124 | 0.98 | 0.987 | 0.9996 | 0.984 | 0.9991 |
-| β | 0.0 | 1,298 | 997 | 526 | 0.98 | 0.987 | 0.9997 | 0.974 | 0.9994 |
-| β | 0.05 | 1,398 | 897 | 298 | 0.98 | 0.987 | 0.9997 | 0.984 | 0.9991 |
-| β | 0.2 | 1,578 | 717 | 282 | 0.98 | 0.987 | 0.9997 | 0.984 | 0.9993 |
-| τ | 0.0 | 1,824 | 471 | 355 | 0.98 | 0.987 | 0.9995 | 0.984 | 0.9991 |
-| τ | 0.25 | 1,619 | 676 | 150 | 0.98 | 0.987 | 0.9996 | 0.984 | 0.9991 |
+| default |  | 1,473 | 826 | 0 | 0.98 | 0.987 | 0.9997 | 0.984 | 0.9992 |
+| λ | 0.0 | 1,454 | 845 | 115 | 0.98 | 0.987 | 0.9997 | 0.984 | 0.9992 |
+| λ | 0.005 | 1,457 | 842 | 56 | 0.98 | 0.987 | 0.9997 | 0.984 | 0.9992 |
+| λ | 0.02 | 1,483 | 816 | 126 | 0.98 | 0.987 | 0.9996 | 0.984 | 0.9992 |
+| λ | 0.05 | 1,477 | 822 | 362 | 0.98 | 0.987 | 0.9997 | 0.984 | 0.9993 |
+| margin | 0.0 | 1,741 | 558 | 268 | 0.98 | 0.987 | 0.9996 | 0.984 | 0.9992 |
+| margin | 0.01 | 1,607 | 692 | 134 | 0.98 | 0.987 | 0.9997 | 0.984 | 0.9992 |
+| margin | 0.03 | 1,349 | 950 | 124 | 0.98 | 0.987 | 0.9996 | 0.984 | 0.9991 |
+| β | 0.0 | 1,302 | 997 | 526 | 0.98 | 0.987 | 0.9997 | 0.974 | 0.9994 |
+| β | 0.05 | 1,402 | 897 | 298 | 0.98 | 0.987 | 0.9997 | 0.984 | 0.9991 |
+| β | 0.2 | 1,582 | 717 | 282 | 0.98 | 0.987 | 0.9997 | 0.984 | 0.9993 |
+| τ | 0.0 | 1,828 | 471 | 355 | 0.98 | 0.987 | 0.9995 | 0.984 | 0.9991 |
+| τ | 0.25 | 1,623 | 676 | 150 | 0.98 | 0.987 | 0.9996 | 0.984 | 0.9991 |
 
 ## Long-form packs (cohort 3) and the Haiku rewrites
 
@@ -217,7 +208,7 @@ B2: each L resubmission in each wording (30) vs the original in each wording (3)
 |---|---|---|---|---|---|---|---|---|
 | AIF section only | B1 rewrite -> source | concepts `whole` | 40 | 1.00 | 1.00 | 1.000 | 1.0000 | 1.00 |
 | AIF section only | B1 rewrite -> source | shingle-3 Jaccard | 40 | 1.00 | 1.00 | 1.000 | 1.0000 | 1.00 |
-| AIF section only | B2 resub -> original, any wordings | concepts `whole` | 90 | 0.90 | 1.00 | 0.925 | 0.9921 | 1.30 |
+| AIF section only | B2 resub -> original, any wordings | concepts `whole` | 90 | 0.90 | 1.00 | 0.925 | 0.9922 | 1.30 |
 | AIF section only | B2 resub -> original, any wordings | shingle-3 Jaccard | 90 | 0.86 | 0.97 | 0.893 | 0.9877 | 1.54 |
 | full packs (L and C), AIF for N | B1 rewrite -> source | concepts `whole` | 40 | 1.00 | 1.00 | 1.000 | 1.0000 | 1.00 |
 | full packs (L and C), AIF for N | B1 rewrite -> source | shingle-3 Jaccard | 40 | 1.00 | 1.00 | 1.000 | 1.0000 | 1.00 |
@@ -228,8 +219,7 @@ Full packs, rewrite vs source concept-set Jaccard: v2 mean 0.93, v3 mean 0.93; c
 
 ## Interpretation
 
-- **Alone, concepts are about as good as the other text-only fingerprints, not better.** `whole` gets R@1 0.98, MRR 0.987, AUC 0.9997; embeddings `whole/pc1` R@1 1.00, AUC 0.9987; hardfacts narrative R@1 0.96, AUC 0.9819. The one miss is the same weak-to-strong rearticulation (N059 -> N009) that defeats the shingle baseline; embeddings alone get it.
-- **Separability is the gain.** Concepts leave 2/50 true pairs below the strongest unrelated pair (embeddings: 7/50). Unrelated claims mostly share no concept (half score exactly 0), so a global threshold works better than with embeddings. Adding concepts to embeddings keeps AUC at 0.9998 and 2/50 below, but costs embeddings their rank-1 on N059 (R@1 0.98).
+- **Comparison with the other prototypes is left out**: their score files are missing (embeddings whole/pc1 (embeddings/scores.csv); hardfacts content (hardfacts/scores.csv); hardfacts narrative (hardfacts/scores_narrative.csv)). `whole` gets R@1 0.98, MRR 0.987, AUC 0.9997; `unambiguous_only` leaves 2/50 true pairs below the strongest unrelated pair.
 - **Disambiguation does not matter for retrieval here.** `unambiguous_only` (no API) is as good as `whole`, and the parameter sweep barely moves retrieval. A wrong-but-consistent link in both versions of a claim still matches. Linking quality matters for showing concepts to people, which is what round 2 worked on.
 - **Round 2 (linking quality, tuned on the dev set).** Changes: candidates from disambiguation-page links (source 4), UK->US spelling variants, a primary-topic bonus β for exact-title/redirect candidates, a title-type filter (journals, data pages, games, companies), nil decisions (τ for candidate sets without a primary topic, a floor for single candidates), fragment filters (slash-glued units, one word of a longer capitalised name), and a display filter for generic vocabulary (concepts linked in claims of 5+ sectors). On the dev set the precision of kept links rose from 0.64 to the figure in the table above and junk links fell by about two-thirds. Retrieval is unchanged from round 1 because the generic filter applies to the display output, not the fingerprint.
 - **No house style.** Same-agent AUC is about 0.5 for every concept variant.
