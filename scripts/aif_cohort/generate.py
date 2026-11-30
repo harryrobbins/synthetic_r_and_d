@@ -263,7 +263,8 @@ def main():
                       "claimed_qe": e["total_qualifying_expenditure"], "correct_qe": et["correct_qe"],
                       "claimed_scheme": e["scheme"], "correct_scheme": et["correct_scheme"],
                       "claimed_benefit": e["claimed_benefit"], "correct_benefit": et["correct_benefit"],
-                      "benefit_overclaim": e["claimed_benefit"] - et["correct_benefit"]})
+                      "benefit_overclaim": e["claimed_benefit"] - et["correct_benefit"],
+                      "variant_of": e["claim_id"], "variant": 1})
     # cohort 3: long-form packs written by agents (scripts/aif_cohort/extract_longform.py)
     longform = json.loads((OUT / "longform.json").read_text()) if (OUT / "longform.json").exists() and not args.limit else []
     lf_text = {c["claim_id"]: c for c in longform}
@@ -300,6 +301,7 @@ def main():
             "unjustified_change": any(not ch["justified_by_text"] for ch in rv.get("changes", [])) if rv else "",
             "text_shingle_jaccard_vs_original": sim,
             "source_pack": c.get("source_pack", ""),
+            "variant_of": c.get("variant_of", c["claim_id"]), "variant": c.get("variant", 1),
         })
 
     suffix = f"_sample{args.limit}" if args.limit else ""

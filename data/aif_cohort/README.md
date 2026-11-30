@@ -3,7 +3,7 @@
 **Synthetic test data.** Every company, person, product and figure is invented. Identifiers are deliberately
 invalid (`ZZ` company numbers, `99999…` UTRs) so they cannot match a real entity.
 
-131 claims at the level of the R&D Additional Information Form (AIF): short text fields per project plus company
+171 claims at the level of the R&D Additional Information Form (AIF): short text fields per project plus company
 and cost metadata. They can be merged with the colleague's GForm/AIF generator output (same text column names).
 
 | Part | Claims | What |
@@ -11,6 +11,7 @@ and cost metadata. They can be merged with the colleague's GForm/AIF generator o
 | cohort 1 | 11 | The long-form packs in `claims/`, converted to AIF rows (text extracted verbatim from section 3). |
 | cohort 2 originals | 50 | 25 Software & AI, 25 other sectors. Version 1. |
 | cohort 2 resubmissions | 50 | One per original, same UTR and period, `supersedes` the original. Usually a different agent. |
+| cohort 3 wording variants | 40 | Two rewrites of every long-form pack by Claude Haiku agents (`claims/L0NNv2-*` close paraphrase, `claims/L0NNv3-*` free rewrite; `plans/longform/_rewrite-brief.md`). Same facts, figures, tables, identifiers and ground truth as the source; `variant_of` links them. Checked by `verify_variants.py`. |
 | cohort 3 (long-form) | 20 | 10 original + resubmission pairs written as full claim packs (6,000–9,300 words each) in `claims/L0NN-*`, one per main resubmission type; 5 Software & AI, 5 other. AIF rows extracted from each pack's section 3. |
 
 ## Files
@@ -40,6 +41,10 @@ and cost metadata. They can be merged with the colleague's GForm/AIF generator o
    `extract_longform.py` parses their AIF sections and checks each pack's total QE against the spec.
 4. `extract_existing.py` converts the cohort-1 packs. Their figures come from `plans/costs/`; each text field is
    checked to appear verbatim in the pack.
+
+**Using the variants:** group by `variant_of` when splitting train/test (all three wordings of a claim belong in the
+same fold), or use them deliberately to test robustness to wording. Cross-claim similarity features already exclude a
+claim's own family (its original/resubmission and their variants).
 
 ## Ground truth
 

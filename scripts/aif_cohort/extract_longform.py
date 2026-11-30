@@ -73,10 +73,26 @@ def main():
         rec = {k: v for k, v in c.items()}
         rec.update(company_name=name, projects=projects, agent_name=agents[c["agent_id"]],
                    source_pack=str((dirs[0] / "claim.md").relative_to(ROOT)),
-                   pack_words=len(pack.split()))
+                   pack_words=len(pack.split()), variant=1, variant_of=c["claim_id"])
         recs.append(rec)
+        # wording variants written by rewrite agents (plans/longform/_rewrite-brief.md): same claim, same truth
+        for n in (2, 3):
+            vd = sorted((ROOT / "claims").glob(f"{c['claim_id']}v{n}-*"))
+            if not vd or not (vd[0] / "claim.md").exists():
+                continue
+            vname, vprojects = parse_aif((vd[0] / "sections" / "03-aif.md").read_text())
+            vpack = (vd[0] / "claim.md").read_text()
+            if qe not in vpack:
+                problems.append(f"{c['claim_id']}v{n}: total QE {qe} not found in claim.md")
+            if [p["project_name"] for p in vprojects] != [p["project_name"] for p in projects]:
+                problems.append(f"{c['claim_id']}v{n}: project names differ from the source")
+            vrec = dict(rec)
+            vrec.update(claim_id=f"{c['claim_id']}v{n}", company_name=vname, projects=vprojects,
+                        source_pack=str((vd[0] / "claim.md").relative_to(ROOT)), pack_words=len(vpack.split()),
+                        variant=n, variant_of=c["claim_id"])
+            recs.append(vrec)
     (OUT / "longform.json").write_text(json.dumps(recs, indent=1, ensure_ascii=False, default=str))
-    print(f"wrote {len(recs)} long-form records, {sum(len(r['projects']) for r in recs)} projects")
+    print(f"wrote {len(recs)} long-form records ({sum(r['variant'] > 1 for r in recs)} wording variants), {sum(len(r['projects']) for r in recs)} projects")
     for p in problems:
         print("WARN", p)
 

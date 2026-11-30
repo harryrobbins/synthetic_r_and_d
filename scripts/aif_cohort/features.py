@@ -116,12 +116,15 @@ def main():
     X = tfidf.fit_transform(texts)
     S = cosine_similarity(X)
     np.fill_diagonal(S, 0)
-    # exclude a claim's own version-pair partner from "cross-claim" similarity
-    partner = {}
+    # exclude a claim's own family (its original/resubmission and their wording variants) from
+    # "cross-claim" similarity: those are the same claim, not a suspicious match with another claimant
+    base = {r["claim_id"]: r.get("variant_of") or r["claim_id"] for r in recs}
+    fam_key = {}
     for r in recs:
-        if r.get("supersedes"):
-            partner[r["claim_id"]] = r["supersedes"]
-            partner[r["supersedes"]] = r["claim_id"]
+        root = base.get(r.get("supersedes") or "", None) or base[r["claim_id"]]
+        fam_key[r["claim_id"]] = root
+    fam = {c: {d for d in ids if fam_key[d] == fam_key[c]} - {c} for c in ids}
+    partner = {c: next(iter(fam[c]), None) for c in ids}
     idx = {c: i for i, c in enumerate(ids)}
     agent_of = {r["claim_id"]: (r.get("agent_id") or r.get("agent_firm") or "") for r in recs}
 
@@ -131,10 +134,10 @@ def main():
         costs = {k: float(r["costs"].get(k, 0) or 0) for k in COST_COLUMNS}
         qe = sum(costs.values()) or 1
         sims = S[i].copy()
-        if cid in partner:
-            sims[idx[partner[cid]]] = 0
-        same_agent = [idx[c] for c in ids if c != cid and c != partner.get(cid) and agent_of[c] == agent_of[cid] and agent_of[cid]]
-        other_agent = [j for j in range(len(ids)) if ids[j] != cid and j not in same_agent and ids[j] != partner.get(cid)]
+        for d in fam[cid]:
+            sims[idx[d]] = 0
+        same_agent = [idx[c] for c in ids if c != cid and c not in fam[cid] and agent_of[c] == agent_of[cid] and agent_of[cid]]
+        other_agent = [j for j in range(len(ids)) if ids[j] != cid and j not in same_agent and ids[j] not in fam[cid]]
         # within-claim boilerplate: similarity between the claim's own projects
         P = [claim_text([p], LONG) for p in r["projects"]]
         intra = 0.0
@@ -145,6 +148,7 @@ def main():
         pcts = [s["rd_pct"] for s in staff]
         rows.append({
             "claim_id": cid, "cohort": r.get("cohort"), "version": r.get("version", 1),
+            "variant_of": r.get("variant_of") or cid, "variant": r.get("variant", 1),
             "is_resubmission": int(bool(r.get("supersedes"))),
             "agent_id": agent_of[cid], "sector": r.get("sector", ""), "focus_sector": int(bool(r.get("focus_sector"))),
             "size": r.get("size", ""), "headcount": r.get("headcount"), "turnover": r.get("turnover"),
