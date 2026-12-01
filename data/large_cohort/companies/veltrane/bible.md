@@ -31,21 +31,23 @@ covered here: a company that pivots hard, three times, because it cannot afford 
 | Brackenholt (ZZ47 3HL) | Biologics research and drug-substance development; from 2018 the TAMARISK home | Built 1999 as a biologics pilot plant; expanded 2018–19 and again 2021 |
 | Dunmarrow (ZZ63 7AT) | API chemical development and small-scale manufacture; analytical sciences | The oldest site; the continuous-processing and flow-chemistry work lives here |
 | Ilsthorpe (ZZ58 2RD) | Inhalation device engineering and respiratory drug product | Device metrology, tooling and aerosol test laboratories |
-| Westhallow (ZZ51 9PN) | Sterile fill-finish, lyophilisation, drug product | Scaled in 2020–21 for the vaccine; retained after 2023 |
-| Harbury Lea (ZZ49 4BG) | Vaccine drug substance | Commissioned 2020 under the pandemic programme; **closed 2023** |
+| Westhallow (ZZ51 9PN) | Sterile fill-finish, lyophilisation, drug product | Scaled in 2020–21 for the BULWARK-IM launch; retained after 2023 |
+| Harbury Lea (ZZ49 4BG) | Biologics drug substance | Commissioned 2020 for the accelerated BULWARK-IM launch; **closed 2023** |
 | Overseas | A translational medicine office near Boston and a regulatory office near Basel, both small | Fewer than 90 people combined; no R&D decision-making authority |
 
 ### 1.3 Products, customers and competitors
 
 The commercial base in 2016 was the inhaled franchise: a long-acting bronchodilator (off patent in most markets, still
 profitable in the UK and parts of Asia), a fixed-dose combination inhaler, and a topical dermatology tail. ARDENT-1,
-the FGFR-selective oncology medicine, was approved in 2021 and became the growth story. The BULWARK-19 vaccine
-generated very large revenue in 2021 and 2022 and essentially none after that.
+the FGFR-selective oncology medicine, was approved in 2021 and became the growth story. BULWARK-IM, the
+immunomodulatory biologic for autoimmune inflammatory disease, was approved and launched in 2021, generated very
+large revenue in 2021 and 2022, and lost share quickly from mid-2022 when a competitor's oral agent entered the
+indication.
 
-Customers are national health systems and wholesalers, plus government purchasers for the vaccine in 2020–22.
-Competitors, all fictional: Ashgrove Pharmaceuticals plc (respiratory, much larger), Lindhall Oncology NV (direct
-oncology competitor), Kesterne Bio AG (biologics and bispecifics) and Vyrnwy Pharma Ltd (generics pressure on the
-inhaled franchise).
+Customers are national health systems and wholesalers throughout, including for the 2021–22 BULWARK-IM launch.
+Competitors, all fictional: Ashgrove Pharmaceuticals plc (respiratory, much larger, and from 2022 the oral
+immunology agent that took BULWARK-IM's share), Lindhall Oncology NV (direct oncology competitor), Kesterne Bio AG
+(biologics and bispecifics) and Vyrnwy Pharma Ltd (generics pressure on the inhaled franchise).
 
 ### 1.4 Ownership and leadership
 
@@ -55,9 +57,9 @@ with R&D staff employed by it and by Veltrane Research Services Ltd, a wholly ow
 recharged at cost (relevant to the staffing-cost methodology below).
 
 - **Aled Pengelly** was Group Chief Executive from 2011 to 2022 — a commercial, respiratory-franchise figure who
-  nonetheless signed off the biologics pivot and then the pandemic programme.
-- **Dr Marianne Dufresne**, who ran Vaccines through the pandemic, succeeded him in January 2023 and led the
-  restructuring that closed Harbury Lea.
+  nonetheless signed off the biologics pivot and then the accelerated BULWARK-IM programme.
+- **Dr Marianne Dufresne**, who ran Biologics through the BULWARK-IM launch, succeeded him in January 2023 and led
+  the restructuring that closed Harbury Lea.
 - **Dr Marguerite Okwuosa** was Chief Scientific Officer from 2014 to the end of 2022 and the architect of the move
   from small molecules to biologics. She stepped down in December 2022, stayed as a non-executive scientific adviser
   through 2023, and was succeeded as CSO by **Dr Anselm Varga** in January 2023.
@@ -127,39 +129,47 @@ was documented, agreed in advance, and had a broadly neutral effect on claimed s
 because this company's one planted issue is *not* methodology drift and the FY2019 change should read as the
 well-run counter-example.
 
-### FY2020 — the pandemic programme (QE £686.9m, 785 projects, 12%/13% split)
+### FY2020 — the accelerated immunology launch (QE £686.9m, 785 projects, 12%/13% split)
 
 Turnover £4.91bn, PBT £1,186m, headcount up to 13,200. In March 2020 the board redirected the company. BULWARK,
-until then a small adjuvant-chemistry research effort under **Dr Yewande Akinbode**, became BULWARK-19: an
-adjuvanted protein-subunit vaccine candidate, with immunogen design, clinical development and a drug-substance
-process developed in parallel rather than in sequence. Harbury Lea was commissioned in nine months. A government
-pandemic research programme part-funded the immunogen and process work under a cost-share agreement signed in
-May 2020. ORIFLAMME, an oral antiviral discovery programme, started in June under **Dr Hamish Treloar**.
+until then a small adjuvant and co-formulation chemistry research effort under **Dr Yewande Akinbode**, became
+BULWARK-IM: an immunology programme in autoimmune and inflammatory disease, built around an engineered
+immunomodulatory fusion protein, with molecule design, clinical development and a drug-substance process developed
+in parallel rather than in sequence under an accelerated development and launch plan. Harbury Lea, a new biologics
+drug-substance site, was commissioned in nine months to serve it. A United Kingdom government advanced-therapies
+and medicines-manufacturing grant part-funded the molecule design and the process work under a cost-share agreement
+signed in May 2020. ORIFLAMME, an oral small-molecule anti-fibrotic discovery programme, started in June under
+**Dr Hamish Treloar**. COVID-19 appears in this year only as business context: remote working, reduced site
+occupancy and intermittent supply disruption.
 
 The grant is FY2020's hard negative: Veltrane is a large company, so the expenditure goes into RDEC regardless of the
 subsidy, and the claim discloses the funding and the cost-share basis. There is nothing wrong with it; it is here to
 test models that treat "grant plus big claim" as a risk signal.
 
-The project count of 785 reflects the pandemic work being split very finely — each immunogen construct, each process
+The project count of 785 reflects the BULWARK-IM work being split very finely — each construct, each process
 unit operation, each clinical sub-study booked separately so that the cost-share reporting could be reconciled.
+The 46% rise in qualifying expenditure is explained by two events: the accelerated launch programme and the
+commissioning of the new biologics manufacturing site.
 
 ### FY2021 — the peak (QE £801.3m, 628 projects, 13%)
 
-Turnover £6.18bn, PBT £1,742m, headcount 14,600 — the high-water mark. BULWARK-19 was authorised and supplied at
-scale; ARDENT-1 was approved for its first indication. The drug-substance process reached its locked, validated
-configuration in November 2021: the final process achieved target yield and the full quality profile at commercial
-scale, and the design space was signed off. **That date is the technological end point of VEL-2020-003 and the hinge
-of the FY2022 planted issue.** COPPICE, the antibody-drug-conjugate programme, started in April under **Dr Olumide
-Sankofa**, built on the TAMARISK antibody platform. Variant-adapted immunogen design began in the second half.
+Turnover £6.18bn, PBT £1,742m, headcount 14,600 — the high-water mark. BULWARK-IM was approved and launched at
+scale from Harbury Lea; ARDENT-1 was approved for its first indication. The drug-substance process reached its
+locked, validated configuration in November 2021: the final process achieved target yield and the full quality
+profile at commercial scale, and the design space was signed off. **That date is the technological end point of
+VEL-2020-003 and the hinge of the FY2022 planted issue.** COPPICE, the antibody-drug-conjugate programme, started in
+April under **Dr Olumide Sankofa**, built on the TAMARISK antibody platform. Work on a half-life-extended
+second-generation BULWARK-IM molecule, aimed at eight-weekly rather than two-weekly dosing, began in March.
 
 ### FY2022 — the top of the curve, and one bad boundary (QE £776.2m, 411 projects, 13%)
 
-Turnover £5.74bn, PBT £1,395m. Vaccine revenue was still large but falling, and the 2023 problem was already visible.
+Turnover £5.74bn, PBT £1,395m. BULWARK-IM revenue was still large but falling after a competitor's oral agent
+entered the indication in the spring, and the 2023 problem was already visible.
 Dr Okwuosa stepped down as CSO in December. TAMARISK's bispecific platform and VLT-301 were now the largest
-non-vaccine R&D lines, and the respiratory franchise opened a propellant-transition workstream that would run for
+oncology R&D lines, and the respiratory franchise opened a propellant-transition workstream that would run for
 three years.
 
-The FY2022 claim carries the company's single planted issue. VEL-2020-003, "BULWARK-19: drug substance process
+The FY2022 claim carries the company's single planted issue. VEL-2020-003, "BULWARK-IM: drug substance process
 development and scale-up", is claimed as a top-10 project for a third year, with its FY2022 narrative describing
 continued resolution of scale-dependent uncertainty. In fact the uncertainty closed in November 2021; the FY2022 work
 was transfer to a second filling site, validation batches, continued process verification and yield improvement
@@ -168,16 +178,17 @@ inside the agreed design space. Section 5 sets out exactly what is true.
 ### FY2023 — contraction (QE £621.9m, 253 projects, 13%/20% split)
 
 Turnover £4.26bn, PBT £318m after a £290m restructuring and impairment charge. Dr Dufresne became CEO in January.
-In May the board announced the closure of Harbury Lea, the end of the BULWARK programme, and a reduction of about
+In May the board announced the closure of Harbury Lea, whose capacity had been built for launch forecasts the
+competitor entry had overtaken, together with the end of the BULWARK research programme and a reduction of about
 1,600 roles across the group; R&D headcount fell from 4,410 to 3,740. Dr Akinbode moved to an advisory role and left
 in 2024. ORIFLAMME's lead candidate resolved its last technological uncertainty in June 2023 and the programme's R&D
 boundary was closed there — the year's hard negative, and deliberately the mirror image of what went wrong in FY2022
-with the vaccine process. TAMARISK's next-generation engager format started, and a large comparability programme
-supported the transfer of processes out of Harbury Lea.
+with the BULWARK-IM drug-substance process. TAMARISK's next-generation engager format started, and a large
+comparability programme supported the transfer of processes out of Harbury Lea.
 
 Claim process: this is the first year in the AIF era for this company's filing pattern. Thornleigh took the detailed
 information form seriously, interviewed eleven technical owners, and the claim's project boundaries are tighter than
-before — except on the vaccine process, which by then was in the previous year's claim.
+before — except on the BULWARK-IM drug-substance process, which by then was in the previous year's claim.
 
 ### FY2024 — the computational pivot (QE £762.7m, 672 projects, 20%)
 
@@ -284,34 +295,46 @@ bispecific and conjugate formats where self-association behaves differently.
 
 Key people: Dr Ferrier, Dr Nikhil Barrantes, Dr Saoirse Kinvara (analytical).
 
-### VEL-P05 BULWARK — vaccines (2016–2023). Lead: Dr Yewande Akinbode
+### VEL-P05 BULWARK — immunology (2016–2023). Lead: Dr Yewande Akinbode
 
 *Field:* immunology and protein biochemistry. *Baseline (2016–2019, research scale):* adjuvant systems that give
-strong responses with subunit immunogens are colloidally unstable when co-formulated, so most are presented in two
+strong responses with protein antigens are colloidally unstable when co-formulated, so most are presented in two
 vials and mixed at the point of care. *Advance sought (research phase):* a single-vial co-formulation with 24-month
 stability.
 
-From 2020 the programme's object changed entirely: a stabilised subunit immunogen for a novel respiratory pathogen,
-with no established correlate of protection and no reference assay.
+From 2020 the programme's object changed entirely, but it kept the group's two transferable assets: its
+innate-immune signalling biology and the colloidal science of holding a difficult protein stable in one presentation.
+BULWARK-IM is an engineered two-domain immunomodulatory fusion protein for autoimmune inflammatory disease. It blocks
+a pro-inflammatory cytokine receptor complex while sparing the regulatory complex that shares a receptor subunit with
+it, which published antibodies and receptor traps cannot do (reported selectivity 3–12 fold). The selectivity depends
+on holding the two domains in a defined relative orientation, so the proportion of molecules in that active
+interdomain geometry is the programme's central measurable attribute.
 
-- **2016–2019:** adjuvant chemistry; single-vial stability reached 9 months by 2019.
-- **2020:** immunogen design and characterisation; the live uncertainties were whether a stabilised construct would
-  retain the conformation that elicits functional antibodies, and how to compare serological readouts without a
-  common reference. Part-funded by government (hard negative).
-- **2021:** variant-adapted design; the uncertainty became predicting cross-reactive response from limited data.
-- **2022:** cross-reactivity prediction methodology closed out; immunogen design work ended in the autumn.
-- **2023:** residual variant work stopped in May with the programme; the knowledge was codified and the group
+- **2016–2019:** adjuvant and co-formulation chemistry; single-vial stability reached 9 months by 2019.
+- **2020:** molecule design and characterisation; the live uncertainties were whether the active geometry could be
+  held above 90% without losing the binding surface that gives the selectivity, how to measure that geometry without
+  conformation-sensitive antibody probes, and how to compare receptor-occupancy readouts without a common reference.
+  Best design: 94% active geometry against 38% unconstrained, at 140-fold selectivity. Part-funded by a UK
+  government advanced-therapies and medicines-manufacturing grant (hard negative).
+- **2021:** approval and launch; the uncertainty became predicting occupancy in inflamed tissue from plasma
+  measurement (R² 0.73 against 0.38 for plasma pharmacokinetics alone), with the geometry design transferring to
+  2 of 3 alternative binding domains without redesign.
+- **2022:** the tissue-occupancy method was completed with a stated ±2.1-fold interval and its limits; molecule
+  design work ended at the October closure.
+- **2023:** the second-generation work stopped in May with the programme; the knowledge was codified and the group
   dispersed.
 
 Key people: Dr Akinbode, Dr Tobias Lindqvist (process), Dr Carys Vellacott (regulatory science), Dr Marianne
 Dufresne (programme sponsor to 2022).
 
-### VEL-P06 ORIFLAMME — direct-acting oral antivirals (2020–2023). Lead: Dr Hamish Treloar
+### VEL-P06 ORIFLAMME — oral small-molecule anti-fibrotics (2020–2023). Lead: Dr Hamish Treloar
 
-*Field:* virology and medicinal chemistry. *Baseline (2020):* published inhibitors of the target protease class were
-potent in biochemical assay and had essentially no oral exposure, because the features that give potency also give
-first-pass metabolism; no published analogue achieved both. *Advance sought:* oral exposure sufficient to hold
-plasma concentration above the antiviral threshold for 12 hours, at a dose that can be presented in two tablets.
+*Field:* fibrosis pharmacology and medicinal chemistry. *Baseline (2020):* published inhibitors of the target
+secreted amine oxidase class, the enzyme that drives pathological collagen cross-linking, were potent in biochemical
+assay and had essentially no oral exposure, because the features that give potency also give first-pass metabolism;
+no published analogue achieved both. *Advance sought:* oral exposure sufficient to hold plasma concentration above
+the anti-fibrotic threshold — the free concentration giving 80% tissue enzyme inhibition — for 12 hours, at a dose
+that can be presented in two tablets.
 
 - **2020:** target engagement reproduced; oral bioavailability under 4%.
 - **2021:** a conformationally constrained series reached 19% bioavailability; solubility then limited the dose.
@@ -338,11 +361,11 @@ Moving baselines, strand by strand:
   three weeks at pilot scale; 2021 achieved 60 days at pilot; 2022–23 at commercial scale, where the controller
   behaved differently; closed 2023 when the control strategy was codified.
 - **Sterile fill-finish and lyophilisation (2016–2025):** 2016 baseline, cycle performance did not transfer between
-  dryers of different geometry; 2020–21 vaccine demand forced a predictive model; 2021 the model worked within 8%;
+  dryers of different geometry; 2020–21 BULWARK-IM launch demand forced a predictive model; 2021 the model worked within 8%;
   2024–25 the strand moved to subvisible-particle attribution, where orthogonal methods disagree.
 - **Continuous API chemistry (2016–2018, 2023, 2025):** continuous crystallisation 2016–18 (achieved on one step);
   a flow route for an exothermic step in 2023; continuous downstream integration in 2025.
-- **Vaccine drug substance (2020–2022):** see §5. The uncertainty was resolved in November 2021.
+- **BULWARK-IM drug substance (2020–2022):** see §5. The uncertainty was resolved in November 2021.
 
 Key people: Dr Lindqvist, Dr Freya Lindstrand, Dr Stefan Ruddock (sterile, to 2023), Dr Saoirse Kinvara.
 
@@ -415,7 +438,7 @@ the correlated interim decisions Veltrane needed. *Advance sought:* a simulation
 type-I error control within stated bounds for those designs, with an auditable interim-decision record.
 
 - **2019:** methodology framed; interim correlation handled only for two arms.
-- **2020:** decentralised conduct methodology added under pandemic pressure — the uncertainty was whether endpoints
+- **2020:** decentralised conduct methodology added under the pressure of restricted site access — the uncertainty was whether endpoints
   collected outside clinic visits are equivalent, which required measurement-science work on signal quality.
 - **2021:** digital endpoint derivation from continuous wearable signals; dose-optimisation methodology.
 - **2022:** model-informed paediatric extrapolation where no paediatric exposure data existed.
@@ -444,8 +467,8 @@ the same list with ids, qualifications and years.
 | P04 | Dr Callum Ferrier | Head of Formulation & Drug Delivery (THISTLEDOWN) | 2016–2025 |
 | P05 | Dr Esme Ravensworth | Head of Biologics Discovery (TAMARISK); SVP Biologics from 2022 | 2018–2025 |
 | P06 | Dr Tobias Lindqvist | Head of Bioprocess Sciences (OSPREYLINE) | 2016–2025 |
-| P07 | Dr Yewande Akinbode | Head of Vaccine Sciences (BULWARK) | 2016–2024 |
-| P08 | Dr Hamish Treloar | Head of Antiviral Research (ORIFLAMME) | 2019–2024 |
+| P07 | Dr Yewande Akinbode | Head of Immunology Sciences (BULWARK) | 2016–2024 |
+| P08 | Dr Hamish Treloar | Head of Fibrosis Research (ORIFLAMME) | 2019–2024 |
 | P09 | Dr Lucia Marchetti | Head of Translational Biomarkers (CANDLEWICK) | 2018–2025 |
 | P10 | Dr Gwilym Astbury | Head of Clinical Pharmacology and PK/PD modelling | 2016–2025 |
 | P11 | Dr Saoirse Kinvara | Head of Analytical Sciences | 2016–2025 |
@@ -458,7 +481,7 @@ the same list with ids, qualifications and years.
 | P18 | Dr Stefan Ruddock | Head of Sterile Manufacturing Science | 2016–2023 |
 | P19 | Dr Wren Halloway | Principal Scientist, machine learning for molecular design | 2022–2025 |
 | P20 | Aled Pengelly | Group Chief Executive | 2016–2022 |
-| P21 | Dr Marianne Dufresne | President, Vaccines 2019–2022; Group Chief Executive 2023–2025 | 2019–2025 |
+| P21 | Dr Marianne Dufresne | President, Biologics 2019–2022; Group Chief Executive 2023–2025 | 2019–2025 |
 | P22 | Rhiannon Teague | Group Finance Director | 2016–2025 |
 | P23 | Devesh Ramanathan | Head of Group Tax | 2016–2025 |
 | P24 | Orla Finnerty | R&D Tax and Incentives Manager | 2017–2025 |
@@ -468,7 +491,7 @@ the same list with ids, qualifications and years.
 Competent-professional sign-off convention: ARDENT and ORIFLAMME chemistry, Dr Varga or Dr Treloar; respiratory,
 Dr Nandakumar; biologics, Dr Ravensworth; conjugates, Dr Sankofa; all process and manufacturing science, Dr Lindqvist
 (sterile strands to 2023, Dr Ruddock); formulation and device, Dr Ferrier with Dr Barrantes on device mechanics;
-vaccines, Dr Akinbode; biomarkers and imaging, Dr Marchetti; computational and ML, Dr Deshmukh; clinical methodology,
+immunology biologics, Dr Akinbode; biomarkers and imaging, Dr Marchetti; computational and ML, Dr Deshmukh; clinical methodology,
 Dr Calderon-Brett. Dr Astbury signs PK/PD across programmes. Veltrane never has a commercial or finance person as the
 technical owner — this is a well-governed company with one bad boundary call.
 
@@ -477,13 +500,13 @@ technical owner — this is a well-governed company with one bad boundary call.
 ## 5. Planted issues and hard negatives (organiser-only)
 
 Veltrane is an `occasional` company: **one planted issue in ten years**, in FY2022, plus three hard negatives. The
-intended lesson is that a very large, grant-receiving, pandemic-boosted pharmaceutical claimant can be almost
+intended lesson is that a very large, grant-receiving, launch-boosted pharmaceutical claimant can be almost
 entirely clean, and that the one real problem is a boundary date buried in a process-development project rather than
 anything visible in the headline figures.
 
 ### 5.1 FY2022 — `post_resolution_production` on VEL-2020-003
 
-**Project:** VEL-2020-003, "BULWARK-19: drug substance process development and scale-up" (programme VEL-P07 OSPREYLINE;
+**Project:** VEL-2020-003, "BULWARK-IM: drug substance process development and scale-up" (programme VEL-P07 OSPREYLINE;
 technical owner Dr Tobias Lindqvist). Weight 7.0 in FY2022, so it sits in the top 10 and reaches the detailed AIF.
 Claimed in FY2020, FY2021 and FY2022.
 
@@ -517,7 +540,7 @@ project**, with the correct position being a small qualifying residue in the sec
 `spec.py` owns the money; the narrative facts are: resolution date November 2021, report 3 December 2021, the
 FY2022 activities listed above, and the one legitimate raw-material sub-activity.
 
-**Why it happened (for the ground-truth note).** No one lied. The vaccine process group never closed the cost
+**Why it happened (for the ground-truth note).** No one lied. The BULWARK-IM process group never closed the cost
 collector because, in their culture, a programme is live until routine commercial supply is stable; the FY2022 claim
 was prepared in the first months of 2023 during the restructuring, when Dr Akinbode's group was dispersing and
 Dr Ruddock was leaving; and the technical owner who signed the rationale was describing work he genuinely regarded as
@@ -545,20 +568,21 @@ treat "failed and still claimed" or a sharp project termination as a risk signal
 
 ### 5.3 FY2020 — hard negative `grant_funded_rdec` on VEL-2020-001
 
-**Project:** VEL-2020-001, "BULWARK-19: adjuvanted subunit immunogen design and characterisation" (VEL-P05; owner
+**Project:** VEL-2020-001, "BULWARK-IM: immunomodulatory biologic design and characterisation" (VEL-P05; owner
 Dr Yewande Akinbode), weight 10.0 in FY2020 — the largest project in the claim.
 
-A government pandemic research programme part-funded the immunogen and process work under a cost-share agreement
-signed in May 2020. Veltrane is a large company claiming under RDEC, so the subsidy does not displace the
+A United Kingdom government advanced-therapies and medicines-manufacturing grant part-funded the molecule design and
+the drug-substance process work under a cost-share agreement signed in May 2020. Veltrane is a large company claiming under RDEC, so the subsidy does not displace the
 expenditure: RDEC is the correct scheme whether or not the work is subsidised, and the grant income is disclosed in
 the accounts and in the claim's supporting narrative, with the grant-funded and company-funded elements separately
 identified in the cost build-up. Ground truth: **legitimate**, correctly claimed, no adjustment. It is here to test
 models that treat notified funding plus a very large claim as a risk signal, and to make sure the FY2020 spike —
-QE up 46% on FY2019 — is explained by an event and not by anything improper.
+QE up 46% on FY2019 — is explained by two events, the accelerated BULWARK-IM launch programme and the
+commissioning of the Harbury Lea biologics manufacturing site, and not by anything improper.
 
 ### 5.4 FY2023 — hard negative `properly_stopped` on VEL-2020-004
 
-**Project:** VEL-2020-004, "ORIFLAMME: oral antiviral discovery and development" (VEL-P06; owner Dr Hamish Treloar),
+**Project:** VEL-2020-004, "ORIFLAMME: oral anti-fibrotic discovery and development" (VEL-P06; owner Dr Hamish Treloar),
 weight 6.5 in FY2023, in the top 10, marked `final`.
 
 The last technological uncertainty — whether a formulation change could remove a food effect that would otherwise
