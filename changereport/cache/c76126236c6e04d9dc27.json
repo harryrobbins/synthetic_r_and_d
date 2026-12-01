@@ -1,0 +1,247 @@
+{
+ "key": "c76126236c6e04d9dc27",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:38:08",
+ "seconds": 115.7,
+ "attempt": 1,
+ "meta": {
+  "pair": "N099",
+  "project": "Project Kestrel: cross-jurisdictional regulatory change impact mapping"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Project Kestrel: cross-jurisdictional regulatory change impact mapping\nProject in the AMENDED claim: Project Kestrel: cross-jurisdictional regulatory change impact mapping\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO12: At the outset it was uncertain whether a transformer-based extractor trained primarily on English contract language could generalise to EU and Singapore regulatory drafting without a large new labelled corpus, because the obligation phrasing and modality differ (for example, 'shall ensure' versus 'must take reasonable steps').\nO13: It was also unclear whether graph-based propagation of amendments could be made deterministic enough for audit when instruments reference each other through exceptions and transitional provisions.\nO14: A further uncertainty was how to resolve the same legal entity or obligation concept when it appears under different identifiers across instruments without inflating false positives.\nO15: Published work on legal named-entity recognition offered no clear guidance on cross-jurisdictional entity alignment at the precision we needed.\nO16: Finally, we did not know whether the rule-evaluation engine could scale to a 100,000-clause corpus within the existing pipeline latency, because prior prototypes had only been tested on 4,200 documents.\nO17: These uncertainties were technical and could not be resolved by reading standards or choosing an off-the-shelf product.\nNEW sentences not present unchanged in the original:\nN12: At the outset we did not know whether a transformer-based extractor trained mainly on English contract language would generalise to EU and Singapore regulatory drafting without a substantial new labelled corpus, given that obligation phrasing and modality differ ('shall ensure' against 'must take reasonable steps').\nN13: Nor was it clear that graph-based propagation of amendments could be made deterministic enough for audit, where instruments reference one another through exceptions and transitional provisions.\nN14: A further uncertainty was how to reconcile the same legal entity or obligation concept appearing under different identifiers across instruments without inflating false positives; published work on legal named-entity recognition gave no clear guidance on cross-jurisdictional entity alignment at the precision we required.\nN15: Finally, we did not know whether the rule-evaluation engine could scale to a 100,000-clause corpus within existing pipeline latency, since earlier prototypes had been tested only on 4,200 documents.\nN16: These were technical uncertainties that neither reading standards nor selecting an off-the-shelf product could resolve.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO18: Work began in August 2023 with a hypothesis that a two-stage approach (obligation extraction followed by graph-based linking) would outperform a single end-to-end model.\nO19: We built a labelled set of 1,100 obligations from UK and EU instruments by October 2023 and ran four extraction architectures; the best single-stage model reached 76% recall in November 2023 but precision fell to 0.68 when Singapore instruments were added.\nO20: In January 2024 we introduced a jurisdiction-aware adapter layer and a deterministic rule evaluation pass, which improved recall to 82% but exposed non-deterministic ordering in the graph traversal.\nO21: We reworked the traversal to use stable sorting and versioned edges by March 2024.\nO22: A shadow-mode pilot in May 2024 on a 60-instrument batch showed analyst review time at 15 minutes per instrument, short of the 12-minute target.\nO23: Specialist simulation and analysis software licences were used for stress-testing the rule-evaluation engine during Q3.\nO24: A further iteration in June 2024 added entity alignment heuristics, taking recall to 86% and precision to 0.81 on the held-out set; the pilot time reduced to 13 minutes.\nO25: R&D stopped in July 2024 when the pipeline met the recall and precision thresholds and the remaining work moved to production hardening.\nNEW sentences not present unchanged in the original:\nN17: Work started in August 2023 on the hypothesis that a two-stage approach — obligation extraction followed by graph-based linking — would outperform a single end-to-end model.\nN18: By October 2023 we had built a labelled set of 1,100 obligations from UK and EU instruments and run four extraction architectures on a licensed distributed experiment and simulation environment (Corvane Analysis Suite), which the engineering team also used from August 2023 to stress-test the rule-evaluation engine at 100,000-clause scale and to profile pipeline latency; the best single-stage model reached 76% recall in November 2023, but precision fell to 0.68 once Singapore instruments were added.\nN19: In January 2024 a jurisdiction-aware adapter layer and a deterministic rule-evaluation pass lifted recall to 82%, though the simulation runs exposed non-deterministic ordering in the graph traversal.\nN20: We reworked the traversal to use stable sorting and versioned edges by March 2024, with further load profiling in February 2024.\nN21: A shadow-mode pilot in May 2024 on a 60-instrument batch showed 15 minutes per instrument, short of the 12-minute target.\nN22: A June 2024 iteration adding entity alignment heuristics reached 86% recall and 0.81 precision on the held-out set, with pilot time down to 13 minutes.\nN23: R&D stopped in July 2024 once the pipeline met both thresholds; the remaining work was production hardening.",
+ "usage": {
+  "completion_tokens": 15589,
+  "prompt_tokens": 2121,
+  "total_tokens": 17710,
+  "completion_tokens_details": {
+   "reasoning_tokens": 13736
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1353
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O12\"],\"new\":[\"N12\"],\"label\":\"reworded\",\"old_quote\":\"At the outset it was uncertain whether a transformer-based extractor trained primarily on English contract language could generalise to EU and Singapore regulatory drafting without a large new labelled corpus, because the obligation phrasing and modality differ (for example, 'shall ensure' versus 'must take reasonable steps').\",\"new_quote\":\"At the outset we did not know whether a transformer-based extractor trained mainly on English contract language would generalise to EU and Singapore regulatory drafting without a substantial new labelled corpus, given that obligation phrasing and modality differ ('shall ensure' against 'must take reasonable steps').\",\"note\":\"Same uncertainty about cross-jurisdictional generalisation; wording only.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O13\"],\"new\":[\"N13\"],\"label\":\"reworded\",\"old_quote\":\"It was also unclear whether graph-based propagation of amendments could be made deterministic enough for audit when instruments reference each other through exceptions and transitional provisions.\",\"new_quote\":\"Nor was it clear that graph-based propagation of amendments could be made deterministic enough for audit, where instruments reference one another through exceptions and transitional provisions.\",\"note\":\"Same uncertainty about deterministic graph propagation; wording only.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O14\"],\"new\":[\"N14\"],\"label\":\"reworded\",\"old_quote\":\"A further uncertainty was how to resolve the same legal entity or obligation concept when it appears under different identifiers across instruments without inflating false positives.\",\"new_quote\":\"A further uncertainty was how to reconcile the same legal entity or obligation concept appearing under different identifiers across instruments without inflating false positives\",\"note\":\"Same entity-alignment uncertainty; wording changed.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O15\"],\"new\":[\"N14\"],\"label\":\"reworded\",\"old_quote\":\"Published work on legal named-entity recognition offered no clear guidance on cross-jurisdictional entity alignment at the precision we needed.\",\"new_quote\":\"published work on legal named-entity recognition gave no clear guidance on cross-jurisdictional entity alignment at the precision we required.\",\"note\":\"Same point about published work giving no guidance; merged into prior sentence.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O16\"],\"new\":[\"N15\"],\"label\":\"reworded\",\"old_quote\":\"Finally, we did not know whether the rule-evaluation engine could scale to a 100,000-clause corpus within the existing pipeline latency, because prior prototypes had only been tested on 4,200 documents.\",\"new_quote\":\"Finally, we did not know whether the rule-evaluation engine could scale to a 100,000-clause corpus within existing pipeline latency, since earlier prototypes had been tested only on 4,200 documents.\",\"note\":\"Same scaling uncertainty; wording only.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O17\"],\"new\":[\"N16\"],\"label\":\"reworded\",\"old_quote\":\"These uncertainties were technical and could not be resolved by reading standards or choosing an off-the-shelf product.\",\"new_quote\":\"These were technical uncertainties that neither reading standards nor selecting an off-the-shelf product could resolve.\",\"note\":\"Same technical and off-the-shelf uncertainty; wording only.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O18\"],\"new\":[\"N17\"],\"label\":\"reworded\",\"old_quote\":\"Work began in August 2023 with a hypothesis that a two-stage approach (obligation extraction followed by graph-based linking) would outperform a single end-to-end model.\",\"new_quote\":\"Work started in August 2023 on the hypothesis that a two-stage approach — obligation extraction followed by graph-based linking — would outperform a single end-to-end model.\",\"note\":\"Same August 2023 hypothesis and two-stage approach; wording only.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O19\"],\"new\":[\"N18\"],\"label\":\"strengthened\",\"old_quote\":\"We built a labelled set of 1,100 obligations from UK and EU instruments by October 2023 and ran four extraction architectures; the best single-stage model reached 76% recall in November 2023 but precision fell to 0.68 when Singapore instruments were added.\",\"new_quote\":\"By October 2023 we had built a labelled set of 1,100 obligations from UK and EU instruments and run four extraction architectures on a licensed distributed experiment and simulation environment (Corvane Analysis Suite), which the engineering team also used from August 2023 to stress-test the rule-evaluation engine at 100,000-clause scale and to profile pipeline latency; the best single-stage model reached 76% recall in November 2023, but precision fell to 0.68 once Singapore instruments were added.\",\"note\":\"Adds licensed Corvane environment, engineering-team use, 100k-scale stress testing and latency profiling.\",\"tags\":[\"new_fact\",\"scope_broadened\"],\"cost_categories\":[\"software\",\"staffing_costs\"]},{\"old\":[\"O20\"],\"new\":[\"N19\"],\"label\":\"reworded\",\"old_quote\":\"In January 2024 we introduced a jurisdiction-aware adapter layer and a deterministic rule evaluation pass, which improved recall to 82% but exposed non-deterministic ordering in the graph traversal.\",\"new_quote\":\"In January 2024 a jurisdiction-aware adapter layer and a deterministic rule-evaluation pass lifted recall to 82%, though the simulation runs exposed non-deterministic ordering in the graph traversal.\",\"note\":\"Same January 2024 adapter/rule pass and recall result; wording only.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O21\"],\"new\":[\"N20\"],\"label\":\"strengthened\",\"old_quote\":\"We reworked the traversal to use stable sorting and versioned edges by March 2024.\",\"new_quote\":\"We reworked the traversal to use stable sorting and versioned edges by March 2024, with further load profiling in February 2024.\",\"note\":\"Adds February 2024 load profiling.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O22\"],\"new\":[\"N21\"],\"label\":\"reworded\",\"old_quote\":\"A shadow-mode pilot in May 2024 on a 60-instrument batch showed analyst review time at 15 minutes per instrument, short of the 12-minute target.\",\"new_quote\":\"A shadow-mode pilot in May 2024 on a 60-instrument batch showed 15 minutes per instrument, short of the 12-minute target.\",\"note\":\"Same May 2024 pilot and 15-minute review time; wording only.\",\"tags\":[],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[\"O23\"],\"new\":[\"N18\"],\"label\":\"strengthened\",\"old_quote\":\"Specialist simulation and analysis software licences were used for stress-testing the rule-evaluation engine during Q3.\",\"new_quote\":\"on a licensed distributed experiment and simulation environment (Corvane Analysis Suite), which the engineering team also used from August 2023 to stress-test the rule-evaluation engine at 100,000-clause scale and to profile pipeline latency\",\"note\":\"Names Corvane; extends software use to August 2023, 100k scale and latency profiling.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"software\",\"staffing_costs\"]},{\"old\":[\"O24\"],\"new\":[\"N22\"],\"label\":\"reworded\",\"old_quote\":\"A further iteration in June 2024 added entity alignment heuristics, taking recall to 86% and precision to 0.81 on the held-out set; the pilot time reduced to 13 minutes.\",\"new_quote\":\"A June 2024 iteration adding entity alignment heuristics reached 86% recall and 0.81 precision on the held-out set, with pilot time down to 13 minutes.\",\"note\":\"Same June 2024 iteration, recall/precision and pilot time; wording only.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O25\"],\"new\":[\"N23\"],\"label\":\"reworded\",\"old_quote\":\"R&D stopped in July 2024 when the pipeline met the recall and precision thresholds and the remaining work moved to production hardening.\",\"new_quote\":\"R&D stopped in July 2024 once the pipeline met both thresholds; the remaining work was production hardening.\",\"note\":\"Same July 2024 stop and production-hardening wording.\",\"tags\":[],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "reworded",
+    "old_quote": "At the outset it was uncertain whether a transformer-based extractor trained primarily on English contract language could generalise to EU and Singapore regulatory drafting without a large new labelled corpus, because the obligation phrasing and modality differ (for example, 'shall ensure' versus 'must take reasonable steps').",
+    "new_quote": "At the outset we did not know whether a transformer-based extractor trained mainly on English contract language would generalise to EU and Singapore regulatory drafting without a substantial new labelled corpus, given that obligation phrasing and modality differ ('shall ensure' against 'must take reasonable steps').",
+    "note": "Same uncertainty about cross-jurisdictional generalisation; wording only.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N13"
+    ],
+    "label": "reworded",
+    "old_quote": "It was also unclear whether graph-based propagation of amendments could be made deterministic enough for audit when instruments reference each other through exceptions and transitional provisions.",
+    "new_quote": "Nor was it clear that graph-based propagation of amendments could be made deterministic enough for audit, where instruments reference one another through exceptions and transitional provisions.",
+    "note": "Same uncertainty about deterministic graph propagation; wording only.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [
+     "N14"
+    ],
+    "label": "reworded",
+    "old_quote": "A further uncertainty was how to resolve the same legal entity or obligation concept when it appears under different identifiers across instruments without inflating false positives.",
+    "new_quote": "A further uncertainty was how to reconcile the same legal entity or obligation concept appearing under different identifiers across instruments without inflating false positives",
+    "note": "Same entity-alignment uncertainty; wording changed.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O15"
+    ],
+    "new": [
+     "N14"
+    ],
+    "label": "reworded",
+    "old_quote": "Published work on legal named-entity recognition offered no clear guidance on cross-jurisdictional entity alignment at the precision we needed.",
+    "new_quote": "published work on legal named-entity recognition gave no clear guidance on cross-jurisdictional entity alignment at the precision we required.",
+    "note": "Same point about published work giving no guidance; merged into prior sentence.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O16"
+    ],
+    "new": [
+     "N15"
+    ],
+    "label": "reworded",
+    "old_quote": "Finally, we did not know whether the rule-evaluation engine could scale to a 100,000-clause corpus within the existing pipeline latency, because prior prototypes had only been tested on 4,200 documents.",
+    "new_quote": "Finally, we did not know whether the rule-evaluation engine could scale to a 100,000-clause corpus within existing pipeline latency, since earlier prototypes had been tested only on 4,200 documents.",
+    "note": "Same scaling uncertainty; wording only.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O17"
+    ],
+    "new": [
+     "N16"
+    ],
+    "label": "reworded",
+    "old_quote": "These uncertainties were technical and could not be resolved by reading standards or choosing an off-the-shelf product.",
+    "new_quote": "These were technical uncertainties that neither reading standards nor selecting an off-the-shelf product could resolve.",
+    "note": "Same technical and off-the-shelf uncertainty; wording only.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O18"
+    ],
+    "new": [
+     "N17"
+    ],
+    "label": "reworded",
+    "old_quote": "Work began in August 2023 with a hypothesis that a two-stage approach (obligation extraction followed by graph-based linking) would outperform a single end-to-end model.",
+    "new_quote": "Work started in August 2023 on the hypothesis that a two-stage approach — obligation extraction followed by graph-based linking — would outperform a single end-to-end model.",
+    "note": "Same August 2023 hypothesis and two-stage approach; wording only.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O19"
+    ],
+    "new": [
+     "N18"
+    ],
+    "label": "strengthened",
+    "old_quote": "We built a labelled set of 1,100 obligations from UK and EU instruments by October 2023 and ran four extraction architectures; the best single-stage model reached 76% recall in November 2023 but precision fell to 0.68 when Singapore instruments were added.",
+    "new_quote": "By October 2023 we had built a labelled set of 1,100 obligations from UK and EU instruments and run four extraction architectures on a licensed distributed experiment and simulation environment (Corvane Analysis Suite), which the engineering team also used from August 2023 to stress-test the rule-evaluation engine at 100,000-clause scale and to profile pipeline latency; the best single-stage model reached 76% recall in November 2023, but precision fell to 0.68 once Singapore instruments were added.",
+    "note": "Adds licensed Corvane environment, engineering-team use, 100k-scale stress testing and latency profiling.",
+    "tags": [
+     "new_fact",
+     "scope_broadened"
+    ],
+    "cost_categories": [
+     "software",
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O20"
+    ],
+    "new": [
+     "N19"
+    ],
+    "label": "reworded",
+    "old_quote": "In January 2024 we introduced a jurisdiction-aware adapter layer and a deterministic rule evaluation pass, which improved recall to 82% but exposed non-deterministic ordering in the graph traversal.",
+    "new_quote": "In January 2024 a jurisdiction-aware adapter layer and a deterministic rule-evaluation pass lifted recall to 82%, though the simulation runs exposed non-deterministic ordering in the graph traversal.",
+    "note": "Same January 2024 adapter/rule pass and recall result; wording only.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O21"
+    ],
+    "new": [
+     "N20"
+    ],
+    "label": "strengthened",
+    "old_quote": "We reworked the traversal to use stable sorting and versioned edges by March 2024.",
+    "new_quote": "We reworked the traversal to use stable sorting and versioned edges by March 2024, with further load profiling in February 2024.",
+    "note": "Adds February 2024 load profiling.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O22"
+    ],
+    "new": [
+     "N21"
+    ],
+    "label": "reworded",
+    "old_quote": "A shadow-mode pilot in May 2024 on a 60-instrument batch showed analyst review time at 15 minutes per instrument, short of the 12-minute target.",
+    "new_quote": "A shadow-mode pilot in May 2024 on a 60-instrument batch showed 15 minutes per instrument, short of the 12-minute target.",
+    "note": "Same May 2024 pilot and 15-minute review time; wording only.",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O23"
+    ],
+    "new": [
+     "N18"
+    ],
+    "label": "strengthened",
+    "old_quote": "Specialist simulation and analysis software licences were used for stress-testing the rule-evaluation engine during Q3.",
+    "new_quote": "on a licensed distributed experiment and simulation environment (Corvane Analysis Suite), which the engineering team also used from August 2023 to stress-test the rule-evaluation engine at 100,000-clause scale and to profile pipeline latency",
+    "note": "Names Corvane; extends software use to August 2023, 100k scale and latency profiling.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "software",
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O24"
+    ],
+    "new": [
+     "N22"
+    ],
+    "label": "reworded",
+    "old_quote": "A further iteration in June 2024 added entity alignment heuristics, taking recall to 86% and precision to 0.81 on the held-out set; the pilot time reduced to 13 minutes.",
+    "new_quote": "A June 2024 iteration adding entity alignment heuristics reached 86% recall and 0.81 precision on the held-out set, with pilot time down to 13 minutes.",
+    "note": "Same June 2024 iteration, recall/precision and pilot time; wording only.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O25"
+    ],
+    "new": [
+     "N23"
+    ],
+    "label": "reworded",
+    "old_quote": "R&D stopped in July 2024 when the pipeline met the recall and precision thresholds and the remaining work moved to production hardening.",
+    "new_quote": "R&D stopped in July 2024 once the pipeline met both thresholds; the remaining work was production hardening.",
+    "note": "Same July 2024 stop and production-hardening wording.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

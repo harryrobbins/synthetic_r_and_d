@@ -1,0 +1,216 @@
+{
+ "key": "c49462aa5bea266d63cc",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:31:44",
+ "seconds": 12.6,
+ "attempt": 1,
+ "meta": {
+  "pair": "N074",
+  "project": "Adaptive Spoken Language Assessment Engine"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Adaptive Spoken Language Assessment Engine\nProject in the AMENDED claim: Adaptive Spoken Language Assessment Engine\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO12: The team did not know whether self-supervised pretraining on unlabelled classroom audio would improve accuracy enough to justify the compute, or whether fine-tuning an existing open model would be sufficient.\nO13: The relationship between acoustic features and examiner judgements of fluency was not well understood: it was unclear which prosodic measures would remain stable across age groups and accents, and how to calibrate a continuous score to the examiner scale without overfitting to the small number of human-rated samples.\nO14: It was also uncertain whether the latency target could be met with a larger acoustic model while keeping inference within the platform's existing cloud environment.\nO15: These questions could not be resolved by reference to published benchmarks, which are dominated by adult read speech.\nNEW sentences not present unchanged in the original:\nN13: Points of genuine technical uncertainty.\nN14: Nor was it known whether self-supervised pretraining on unlabelled classroom audio would improve accuracy enough to justify the compute, or whether fine-tuning an existing open model would suffice.\nN15: The relationship between acoustic features and examiner judgements of fluency was poorly understood: which prosodic measures would remain stable across age groups and accents was unclear, as was how to calibrate a continuous score to the examiner scale without overfitting to the small number of human-rated samples.\nN16: Whether the latency target could be met with a larger acoustic model, while keeping inference within the platform's existing cloud environment, was a further open question.\nN17: Published benchmarks, dominated by adult read speech, offered no route to resolving any of this.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO16: June to August 2023: assembled and annotated a corpus of 6,400 pupil responses from partner schools, with double marking by two examiners on a 2,000-response subset to establish inter-rater reliability.\nO17: September to October 2023: fine-tuned an open acoustic model; first evaluation in October gave a 16% word error rate, short of target, with errors concentrated on connected speech and non-standard pronunciations.\nO18: November 2023 to January 2024: introduced speed and noise perturbation and accent-stratified sampling; word error rate fell to 12.4% by January.\nO19: A trial of self-supervised pretraining on 90 hours of unlabelled audio did not improve results and was discontinued.\nO20: February to March 2024: replaced fixed prosody thresholds with a calibrated regression layer trained against examiner scores; correlation reached 0.83 on held-out data in March.\nO21: April 2024: optimised inference, reducing median scoring latency to 1.6 seconds.\nO22: The experimental programme closed on 30 April 2024; integration and monitoring were then routine engineering.\nNEW sentences not present unchanged in the original:\nN18: Programme of work.\nN19: June to August 2023: assembled and annotated a corpus of 6,400 pupil responses drawn from partner schools, with double marking by two examiners on a 2,000-response subset to establish inter-rater reliability.\nN20: September to October 2023: fine-tuned an open acoustic model; the first evaluation in October returned a 16% word error rate, short of target, with errors concentrated on connected speech and non-standard pronunciations.\nN21: November 2023 to January 2024: introduced speed and noise perturbation alongside accent-stratified sampling, bringing word error rate to 12.4% by January.\nN22: A trial of self-supervised pretraining on 90 hours of unlabelled audio produced no improvement and was discontinued.\nN23: February to March 2024: replaced fixed prosody thresholds with a calibrated regression layer trained against examiner scores, reaching a correlation of 0.83 on held-out data in March.\nN24: April 2024: optimised inference, cutting median scoring latency to 1.6 seconds.\nN25: The experimental programme closed on 30 April 2024; integration and monitoring thereafter were routine engineering.",
+ "usage": {
+  "completion_tokens": 2795,
+  "prompt_tokens": 1869,
+  "total_tokens": 4664,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1338
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1101
+ },
+ "raw_content": "{\"items\":[{\"old\":[],\"new\":[\"N13\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"Points of genuine technical uncertainty.\",\"note\":\"Adds a heading framing the section as genuine technical uncertainty.\",\"tags\":[\"eligibility_vocabulary\"],\"cost_categories\":[]},{\"old\":[\"O12\"],\"new\":[\"N14\"],\"label\":\"reworded\",\"old_quote\":\"The team did not know whether self-supervised pretraining on unlabelled classroom audio would improve accuracy enough to justify the compute, or whether fine-tuning an existing open model would be sufficient.\",\"new_quote\":\"Nor was it known whether self-supervised pretraining on unlabelled classroom audio would improve accuracy enough to justify the compute, or whether fine-tuning an existing open model would suffice.\",\"note\":\"Same uncertainty rephrased with passive wording and 'suffice'.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O13\"],\"new\":[\"N15\"],\"label\":\"reworded\",\"old_quote\":\"The relationship between acoustic features and examiner judgements of fluency was not well understood: it was unclear which prosodic measures would remain stable across age groups and accents, and how to calibrate a continuous score to the examiner scale without overfitting to the small number of human-rated samples.\",\"new_quote\":\"The relationship between acoustic features and examiner judgements of fluency was poorly understood: which prosodic measures would remain stable across age groups and accents was unclear, as was how to calibrate a continuous score to the examiner scale without overfitting to the small number of human-rated samples.\",\"note\":\"Same technical uncertainty reordered and reworded.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O14\"],\"new\":[\"N16\"],\"label\":\"reworded\",\"old_quote\":\"It was also uncertain whether the latency target could be met with a larger acoustic model while keeping inference within the platform's existing cloud environment.\",\"new_quote\":\"Whether the latency target could be met with a larger acoustic model, while keeping inference within the platform's existing cloud environment, was a further open question.\",\"note\":\"Same latency uncertainty rephrased as a further open question.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O15\"],\"new\":[\"N17\"],\"label\":\"reworded\",\"old_quote\":\"These questions could not be resolved by reference to published benchmarks, which are dominated by adult read speech.\",\"new_quote\":\"Published benchmarks, dominated by adult read speech, offered no route to resolving any of this.\",\"note\":\"Same point about published benchmarks reworded.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N18\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"Programme of work.\",\"note\":\"Adds a section heading for the programme of work.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O16\"],\"new\":[\"N19\"],\"label\":\"reworded\",\"old_quote\":\"June to August 2023: assembled and annotated a corpus of 6,400 pupil responses from partner schools, with double marking by two examiners on a 2,000-response subset to establish inter-rater reliability.\",\"new_quote\":\"June to August 2023: assembled and annotated a corpus of 6,400 pupil responses drawn from partner schools, with double marking by two examiners on a 2,000-response subset to establish inter-rater reliability.\",\"note\":\"Same corpus work reworded with 'drawn from partner schools'.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O17\"],\"new\":[\"N20\"],\"label\":\"reworded\",\"old_quote\":\"September to October 2023: fine-tuned an open acoustic model; first evaluation in October gave a 16% word error rate, short of target, with errors concentrated on connected speech and non-standard pronunciations.\",\"new_quote\":\"September to October 2023: fine-tuned an open acoustic model; the first evaluation in October returned a 16% word error rate, short of target, with errors concentrated on connected speech and non-standard pronunciations.\",\"note\":\"Same evaluation result reworded, with 'returned' instead of 'gave'.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O18\"],\"new\":[\"N21\"],\"label\":\"reworded\",\"old_quote\":\"November 2023 to January 2024: introduced speed and noise perturbation and accent-stratified sampling; word error rate fell to 12.4% by January.\",\"new_quote\":\"November 2023 to January 2024: introduced speed and noise perturbation alongside accent-stratified sampling, bringing word error rate to 12.4% by January.\",\"note\":\"Same experiment and result reworded.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O19\"],\"new\":[\"N22\"],\"label\":\"reworded\",\"old_quote\":\"A trial of self-supervised pretraining on 90 hours of unlabelled audio did not improve results and was discontinued.\",\"new_quote\":\"A trial of self-supervised pretraining on 90 hours of unlabelled audio produced no improvement and was discontinued.\",\"note\":\"Same unsuccessful pretraining trial reworded.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O20\"],\"new\":[\"N23\"],\"label\":\"reworded\",\"old_quote\":\"February to March 2024: replaced fixed prosody thresholds with a calibrated regression layer trained against examiner scores; correlation reached 0.83 on held-out data in March.\",\"new_quote\":\"February to March 2024: replaced fixed prosody thresholds with a calibrated regression layer trained against examiner scores, reaching a correlation of 0.83 on held-out data in March.\",\"note\":\"Same regression work and correlation result reworded.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O21\"],\"new\":[\"N24\"],\"label\":\"reworded\",\"old_quote\":\"April 2024: optimised inference, reducing median scoring latency to 1.6 seconds.\",\"new_quote\":\"April 2024: optimised inference, cutting median scoring latency to 1.6 seconds.\",\"note\":\"Same latency optimisation reworded, with 'cutting' instead of 'reducing'.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O22\"],\"new\":[\"N25\"],\"label\":\"reworded\",\"old_quote\":\"The experimental programme closed on 30 April 2024; integration and monitoring were then routine engineering.\",\"new_quote\":\"The experimental programme closed on 30 April 2024; integration and monitoring thereafter were routine engineering.\",\"note\":\"Same programme closure and routine-engineering statement reworded.\",\"tags\":[],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [],
+    "new": [
+     "N13"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Points of genuine technical uncertainty.",
+    "note": "Adds a heading framing the section as genuine technical uncertainty.",
+    "tags": [
+     "eligibility_vocabulary"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N14"
+    ],
+    "label": "reworded",
+    "old_quote": "The team did not know whether self-supervised pretraining on unlabelled classroom audio would improve accuracy enough to justify the compute, or whether fine-tuning an existing open model would be sufficient.",
+    "new_quote": "Nor was it known whether self-supervised pretraining on unlabelled classroom audio would improve accuracy enough to justify the compute, or whether fine-tuning an existing open model would suffice.",
+    "note": "Same uncertainty rephrased with passive wording and 'suffice'.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N15"
+    ],
+    "label": "reworded",
+    "old_quote": "The relationship between acoustic features and examiner judgements of fluency was not well understood: it was unclear which prosodic measures would remain stable across age groups and accents, and how to calibrate a continuous score to the examiner scale without overfitting to the small number of human-rated samples.",
+    "new_quote": "The relationship between acoustic features and examiner judgements of fluency was poorly understood: which prosodic measures would remain stable across age groups and accents was unclear, as was how to calibrate a continuous score to the examiner scale without overfitting to the small number of human-rated samples.",
+    "note": "Same technical uncertainty reordered and reworded.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [
+     "N16"
+    ],
+    "label": "reworded",
+    "old_quote": "It was also uncertain whether the latency target could be met with a larger acoustic model while keeping inference within the platform's existing cloud environment.",
+    "new_quote": "Whether the latency target could be met with a larger acoustic model, while keeping inference within the platform's existing cloud environment, was a further open question.",
+    "note": "Same latency uncertainty rephrased as a further open question.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O15"
+    ],
+    "new": [
+     "N17"
+    ],
+    "label": "reworded",
+    "old_quote": "These questions could not be resolved by reference to published benchmarks, which are dominated by adult read speech.",
+    "new_quote": "Published benchmarks, dominated by adult read speech, offered no route to resolving any of this.",
+    "note": "Same point about published benchmarks reworded.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N18"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Programme of work.",
+    "note": "Adds a section heading for the programme of work.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O16"
+    ],
+    "new": [
+     "N19"
+    ],
+    "label": "reworded",
+    "old_quote": "June to August 2023: assembled and annotated a corpus of 6,400 pupil responses from partner schools, with double marking by two examiners on a 2,000-response subset to establish inter-rater reliability.",
+    "new_quote": "June to August 2023: assembled and annotated a corpus of 6,400 pupil responses drawn from partner schools, with double marking by two examiners on a 2,000-response subset to establish inter-rater reliability.",
+    "note": "Same corpus work reworded with 'drawn from partner schools'.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O17"
+    ],
+    "new": [
+     "N20"
+    ],
+    "label": "reworded",
+    "old_quote": "September to October 2023: fine-tuned an open acoustic model; first evaluation in October gave a 16% word error rate, short of target, with errors concentrated on connected speech and non-standard pronunciations.",
+    "new_quote": "September to October 2023: fine-tuned an open acoustic model; the first evaluation in October returned a 16% word error rate, short of target, with errors concentrated on connected speech and non-standard pronunciations.",
+    "note": "Same evaluation result reworded, with 'returned' instead of 'gave'.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O18"
+    ],
+    "new": [
+     "N21"
+    ],
+    "label": "reworded",
+    "old_quote": "November 2023 to January 2024: introduced speed and noise perturbation and accent-stratified sampling; word error rate fell to 12.4% by January.",
+    "new_quote": "November 2023 to January 2024: introduced speed and noise perturbation alongside accent-stratified sampling, bringing word error rate to 12.4% by January.",
+    "note": "Same experiment and result reworded.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O19"
+    ],
+    "new": [
+     "N22"
+    ],
+    "label": "reworded",
+    "old_quote": "A trial of self-supervised pretraining on 90 hours of unlabelled audio did not improve results and was discontinued.",
+    "new_quote": "A trial of self-supervised pretraining on 90 hours of unlabelled audio produced no improvement and was discontinued.",
+    "note": "Same unsuccessful pretraining trial reworded.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O20"
+    ],
+    "new": [
+     "N23"
+    ],
+    "label": "reworded",
+    "old_quote": "February to March 2024: replaced fixed prosody thresholds with a calibrated regression layer trained against examiner scores; correlation reached 0.83 on held-out data in March.",
+    "new_quote": "February to March 2024: replaced fixed prosody thresholds with a calibrated regression layer trained against examiner scores, reaching a correlation of 0.83 on held-out data in March.",
+    "note": "Same regression work and correlation result reworded.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O21"
+    ],
+    "new": [
+     "N24"
+    ],
+    "label": "reworded",
+    "old_quote": "April 2024: optimised inference, reducing median scoring latency to 1.6 seconds.",
+    "new_quote": "April 2024: optimised inference, cutting median scoring latency to 1.6 seconds.",
+    "note": "Same latency optimisation reworded, with 'cutting' instead of 'reducing'.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O22"
+    ],
+    "new": [
+     "N25"
+    ],
+    "label": "reworded",
+    "old_quote": "The experimental programme closed on 30 April 2024; integration and monitoring were then routine engineering.",
+    "new_quote": "The experimental programme closed on 30 April 2024; integration and monitoring thereafter were routine engineering.",
+    "note": "Same programme closure and routine-engineering statement reworded.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

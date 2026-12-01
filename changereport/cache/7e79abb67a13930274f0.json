@@ -1,0 +1,137 @@
+{
+ "key": "7e79abb67a13930274f0",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:31:25",
+ "seconds": 33.5,
+ "attempt": 1,
+ "meta": {
+  "pair": "N072",
+  "project": "Retrofit sorption thermal battery for domestic heat pumps"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Retrofit sorption thermal battery for domestic heat pumps\nProject in the AMENDED claim: Retrofit sorption thermal battery for domestic heat pumps\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO1: At the outset in April 2023, domestic thermal storage was dominated by sensible water cylinders and a small number of phase-change units.\nO2: Published manufacturer data for phase-change stores indicated usable volumetric densities of around 45 to 55 kWh/m³, with discharge temperatures falling below 45°C after roughly 20 minutes at a 3 kW draw.\nO3: We understood that sorption storage could raise density, but we had no reliable data for retrofit-sized units operating on a domestic heat-pump circuit.\nO4: The baseline was therefore a measured 38 kWh/m³ and a discharge profile that would not meet a typical UK heating season without a significant buffer.\nNEW sentences not present unchanged in the original:\nN1: At the outset, in April 2023, domestic thermal storage was dominated by sensible water cylinders and a limited number of phase-change units.\nN2: Published manufacturer data for phase-change stores indicated usable volumetric densities of approximately 45 to 55 kWh/m³, with discharge temperatures falling below 45°C after some 20 minutes at a 3 kW draw.\nN3: While we understood that sorption storage might raise density, we had no reliable data for retrofit-sized units operating on a domestic heat-pump circuit.\nN4: The baseline was therefore a measured 38 kWh/m³ together with a discharge profile that, without a significant buffer, would not meet a typical UK heating season.\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO5: The principal technical uncertainty lay in how the selected sorption pair would behave under part-load operation and the humidity range found in UK dwellings.\nO6: We did not know whether heat and mass transfer through a 150 mm diameter bed could be maintained without pressure drops that exceeded the fan budget.\nNEW sentences not present unchanged in the original:\nN5: The principal technical uncertainty concerned how the selected sorption pair would behave under part-load operation and across the humidity range found in UK dwellings.\nN6: We did not know whether heat and mass transfer through a 150 mm diameter bed could be maintained without pressure drops exceeding the fan budget.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO7: The design was frozen in March 2024, after which routine validation and preparation for field trials began.\nNEW sentences not present unchanged in the original:\nN7: The design was frozen in March 2024, at which point the R&D phase ended; routine validation and preparation for field trials began thereafter.",
+ "usage": {
+  "completion_tokens": 4121,
+  "prompt_tokens": 1558,
+  "total_tokens": 5679,
+  "completion_tokens_details": {
+   "reasoning_tokens": 3304
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 790
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\"],\"new\":[\"N1\"],\"label\":\"reworded\",\"old_quote\":\"At the outset in April 2023, domestic thermal storage was dominated by sensible water cylinders and a small number of phase-change units.\",\"new_quote\":\"At the outset, in April 2023, domestic thermal storage was dominated by sensible water cylinders and a limited number of phase-change units.\",\"note\":\"Wording only: a small number becomes a limited number.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N2\"],\"label\":\"reworded\",\"old_quote\":\"Published manufacturer data for phase-change stores indicated usable volumetric densities of around 45 to 55 kWh/m³, with discharge temperatures falling below 45°C after roughly 20 minutes at a 3 kW draw.\",\"new_quote\":\"Published manufacturer data for phase-change stores indicated usable volumetric densities of approximately 45 to 55 kWh/m³, with discharge temperatures falling below 45°C after some 20 minutes at a 3 kW draw.\",\"note\":\"Synonyms only: around to approximately and roughly to some.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N3\"],\"label\":\"reworded\",\"old_quote\":\"We understood that sorption storage could raise density, but we had no reliable data for retrofit-sized units operating on a domestic heat-pump circuit.\",\"new_quote\":\"While we understood that sorption storage might raise density, we had no reliable data for retrofit-sized units operating on a domestic heat-pump circuit.\",\"note\":\"Minor wording and hedging change; same technical point.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N4\"],\"label\":\"reworded\",\"old_quote\":\"The baseline was therefore a measured 38 kWh/m³ and a discharge profile that would not meet a typical UK heating season without a significant buffer.\",\"new_quote\":\"The baseline was therefore a measured 38 kWh/m³ together with a discharge profile that, without a significant buffer, would not meet a typical UK heating season.\",\"note\":\"Clause reordered; same baseline and discharge-profile claim.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N5\"],\"label\":\"reworded\",\"old_quote\":\"The principal technical uncertainty lay in how the selected sorption pair would behave under part-load operation and the humidity range found in UK dwellings.\",\"new_quote\":\"The principal technical uncertainty concerned how the selected sorption pair would behave under part-load operation and across the humidity range found in UK dwellings.\",\"note\":\"Wording only; same technical uncertainty.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[\"N6\"],\"label\":\"reworded\",\"old_quote\":\"We did not know whether heat and mass transfer through a 150 mm diameter bed could be maintained without pressure drops that exceeded the fan budget.\",\"new_quote\":\"We did not know whether heat and mass transfer through a 150 mm diameter bed could be maintained without pressure drops exceeding the fan budget.\",\"note\":\"Wording only; same pressure-drop uncertainty.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N7\"],\"label\":\"weakened\",\"old_quote\":\"The design was frozen in March 2024, after which routine validation and preparation for field trials began.\",\"new_quote\":\"The design was frozen in March 2024, at which point the R&D phase ended; routine validation and preparation for field trials began thereafter.\",\"note\":\"Adds R&D phase ended at design freeze; later validation and field-trial prep routine.\",\"tags\":[\"boundary_tightened\",\"routine_work\"],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "At the outset in April 2023, domestic thermal storage was dominated by sensible water cylinders and a small number of phase-change units.",
+    "new_quote": "At the outset, in April 2023, domestic thermal storage was dominated by sensible water cylinders and a limited number of phase-change units.",
+    "note": "Wording only: a small number becomes a limited number.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "Published manufacturer data for phase-change stores indicated usable volumetric densities of around 45 to 55 kWh/m³, with discharge temperatures falling below 45°C after roughly 20 minutes at a 3 kW draw.",
+    "new_quote": "Published manufacturer data for phase-change stores indicated usable volumetric densities of approximately 45 to 55 kWh/m³, with discharge temperatures falling below 45°C after some 20 minutes at a 3 kW draw.",
+    "note": "Synonyms only: around to approximately and roughly to some.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "We understood that sorption storage could raise density, but we had no reliable data for retrofit-sized units operating on a domestic heat-pump circuit.",
+    "new_quote": "While we understood that sorption storage might raise density, we had no reliable data for retrofit-sized units operating on a domestic heat-pump circuit.",
+    "note": "Minor wording and hedging change; same technical point.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "The baseline was therefore a measured 38 kWh/m³ and a discharge profile that would not meet a typical UK heating season without a significant buffer.",
+    "new_quote": "The baseline was therefore a measured 38 kWh/m³ together with a discharge profile that, without a significant buffer, would not meet a typical UK heating season.",
+    "note": "Clause reordered; same baseline and discharge-profile claim.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "The principal technical uncertainty lay in how the selected sorption pair would behave under part-load operation and the humidity range found in UK dwellings.",
+    "new_quote": "The principal technical uncertainty concerned how the selected sorption pair would behave under part-load operation and across the humidity range found in UK dwellings.",
+    "note": "Wording only; same technical uncertainty.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "reworded",
+    "old_quote": "We did not know whether heat and mass transfer through a 150 mm diameter bed could be maintained without pressure drops that exceeded the fan budget.",
+    "new_quote": "We did not know whether heat and mass transfer through a 150 mm diameter bed could be maintained without pressure drops exceeding the fan budget.",
+    "note": "Wording only; same pressure-drop uncertainty.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "weakened",
+    "old_quote": "The design was frozen in March 2024, after which routine validation and preparation for field trials began.",
+    "new_quote": "The design was frozen in March 2024, at which point the R&D phase ended; routine validation and preparation for field trials began thereafter.",
+    "note": "Adds R&D phase ended at design freeze; later validation and field-trial prep routine.",
+    "tags": [
+     "boundary_tightened",
+     "routine_work"
+    ],
+    "cost_categories": []
+   }
+  ]
+ }
+}

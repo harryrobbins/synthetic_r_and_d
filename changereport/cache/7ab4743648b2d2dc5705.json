@@ -1,0 +1,277 @@
+{
+ "key": "7ab4743648b2d2dc5705",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:36:50",
+ "seconds": 53.2,
+ "attempt": 2,
+ "meta": {
+  "pair": "N090",
+  "project": "Next-generation 48 V pack cold-plate bonding programme"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 24000,
+  "reasoning_effort": "low"
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: 48 V pack cold-plate bond-line reliability\nProject in the AMENDED claim: Next-generation 48 V pack cold-plate bonding programme\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO12: We could not determine from first principles whether a thin sprayed bond layer would remain intact when the aluminium plate and prismatic cells moved differentially under thermal cycling.\nO13: The through-thickness CTE mismatch was roughly 21 µm/mK between the plate and cell can, giving sub-millimetre shear strain over the 2.2 m plate length, but the peel and shear strength of the candidate dielectric at 60 °C and after coolant exposure was unknown.\nO14: It was also unclear whether the required 0.25 K/W could be reached without a metallic shim, because the candidate coating's bulk conductivity was only 0.9 W/mK and its practical bond thickness under 0.2 MPa clamp load had not been measured.\nO15: A further uncertainty was whether the cooling circuit's 45 °C coolant and 4C pulse profile would cause local dry-out or coating degradation that accelerated void growth.\nO16: These could not be resolved by literature review or supplier data sheets; they required instrumented builds and cyclic testing.\nNEW sentences not present unchanged in the original:\nN13: We could not determine from the outset whether a bespoke thin bonded cold-plate architecture could be achieved within the programme time and budget while meeting the demanding thermal and durability goals for the modular 48 V pack.\nN14: It was uncertain whether the proprietary bonding materials and plate treatments would deliver the seamless thermal path required without compromising mechanical integrity under repeated thermal excursions, and whether the resulting construction could be manufactured at scale with consistent quality.\nN15: We also faced uncertainty over whether our organisation could integrate the new bonding process with existing pack assembly and controls quickly enough to support the wider product roadmap.\nN16: The behaviour of candidate materials under combined thermal cycling, vibration and coolant exposure was not established in supplier data or published practice, and no solution existed in the industry that could be adopted directly.\nN17: These questions could only be resolved through a structured programme of design, build and test, and the outcome remained uncertain until full-size pack validation was complete.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO17: Work began on 14 March 2024 with a design-of-experiments matrix covering plate flatness (0.1–0.3 mm), bond thickness (0.08–0.25 mm) and clamp pressure (0.1–0.3 MPa).\nO18: The first sprayed build, tested on 22 April 2024, showed 9% voiding at the plate centre and a 5.2 K continuous delta-T; sectioning showed the coating had sagged before cure.\nO19: A second iteration in June used a laser-cut shim and a higher-viscosity coating, but the shim edges initiated peel after 300 cycles at −20 °C to 60 °C. In August we abandoned the shim route and moved to a plasma-etched plate with a two-pass spray, which reduced voiding to 4% but still exceeded the 2% target after 800 cycles.\nO20: The breakthrough came in October 2024 when we changed to a phosphate surface pretreatment and a 0.15 mm bond line with a controlled 0.18 MPa clamp.\nO21: The January 2025 build achieved 2.8 K continuous delta-T, 3.6 K at 4C pulses, 0.22 K/W and 1.5% voiding after 1,200 cycles.\nO22: R&D stopped on 31 January 2025; the remaining activity was routine validation and tooling release.\nNEW sentences not present unchanged in the original:\nN18: The programme ran from early 2024 through the accounting period, bringing together thermal engineering, materials development, manufacturing engineering and test specialists in a structured, multi-disciplinary effort.\nN19: We began by mapping the target duty profile and translating it into a bespoke cold-plate architecture, then progressed through iterative design, simulation and full-size pack builds.\nN20: Each build was subjected to climatic cycling, high-rate pulse testing and thermal-imaging assessment, with results fed back into plate geometry, bond-layer formulation and compression strategy.\nN21: Several candidate bonding routes and surface treatments were evaluated; early builds highlighted the need for improved bond uniformity and a more robust interface, which led to revised application processes and a proprietary two-stage bonding approach.\nN22: Later iterations focused on proving durability through extended thermal cycling and on integrating the cold-plate with our modular pack enclosure and thermal-management controls.\nN23: By the end of the period we had demonstrated a cutting-edge bonded construction with substantially improved thermal uniformity and durability, and had established a scalable route to manufacture.\nN24: The remaining activity was focused on production validation and rollout across the product roadmap.",
+ "usage": {
+  "completion_tokens": 10600,
+  "prompt_tokens": 2021,
+  "total_tokens": 12621,
+  "completion_tokens_details": {
+   "reasoning_tokens": 8521
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1253
+ },
+ "raw_content": "{\"items\": [{\"old\": [\"O12\"], \"new\": [\"N13\"], \"label\": \"weakened\", \"old_quote\": \"We could not determine from first principles whether a thin sprayed bond layer would remain intact when the aluminium plate and prismatic cells moved differentially under thermal cycling.\", \"new_quote\": \"We could not determine from the outset whether a bespoke thin bonded cold-plate architecture could be achieved within the programme time and budget while meeting the demanding thermal and durability goals for the modular 48 V pack.\", \"note\": \"Technical differential-movement uncertainty replaced by broad programme time and budget feasibility.\", \"tags\": [\"specificity_reduced\"], \"cost_categories\": []}, {\"old\": [\"O13\"], \"new\": [\"N14\"], \"label\": \"weakened\", \"old_quote\": \"The through-thickness CTE mismatch was roughly 21 µm/mK between the plate and cell can, giving sub-millimetre shear strain over the 2.2 m plate length, but the peel and shear strength of the candidate dielectric at 60 °C and after coolant exposure was unknown.\", \"new_quote\": \"It was uncertain whether the proprietary bonding materials and plate treatments would deliver the seamless thermal path required without compromising mechanical integrity under repeated thermal excursions, and whether the resulting construction could be manufactured at scale with consistent quality.\", \"note\": \"CTE/shear strength specifics replaced by generic material and manufacturability uncertainty.\", \"tags\": [\"specificity_reduced\"], \"cost_categories\": []}, {\"old\": [\"O14\"], \"new\": [\"N14\"], \"label\": \"weakened\", \"old_quote\": \"It was also unclear whether the required 0.25 K/W could be reached without a metallic shim, because the candidate coating's bulk conductivity was only 0.9 W/mK and its practical bond thickness under 0.2 MPa clamp load had not been measured.\", \"new_quote\": \"It was uncertain whether the proprietary bonding materials and plate treatments would deliver the seamless thermal path required without compromising mechanical integrity under repeated thermal excursions, and whether the resulting construction could be manufactured at scale with consistent quality.\", \"note\": \"Thermal resistance and bond-thickness specifics replaced by generic seamless thermal-path uncertainty.\", \"tags\": [\"specificity_reduced\"], \"cost_categories\": []}, {\"old\": [\"O15\"], \"new\": [\"N16\"], \"label\": \"weakened\", \"old_quote\": \"A further uncertainty was whether the cooling circuit's 45 °C coolant and 4C pulse profile would cause local dry-out or coating degradation that accelerated void growth.\", \"new_quote\": \"The behaviour of candidate materials under combined thermal cycling, vibration and coolant exposure was not established in supplier data or published practice, and no solution existed in the industry that could be adopted directly.\", \"note\": \"Specific coolant dry-out/void-growth uncertainty replaced by broader material/vibration exposure uncertainty.\", \"tags\": [\"specificity_reduced\", \"new_fact\"], \"cost_categories\": []}, {\"old\": [\"O16\"], \"new\": [\"N16\"], \"label\": \"strengthened\", \"old_quote\": \"These could not be resolved by literature review or supplier data sheets; they required instrumented builds and cyclic testing.\", \"new_quote\": \"The behaviour of candidate materials under combined thermal cycling, vibration and coolant exposure was not established in supplier data or published practice, and no solution existed in the industry that could be adopted directly.\", \"note\": \"Adds claim that no direct industry solution existed; evidence sources generalised.\", \"tags\": [\"scope_broadened\"], \"cost_categories\": []}, {\"old\": [\"O16\"], \"new\": [\"N17\"], \"label\": \"strengthened\", \"old_quote\": \"These could not be resolved by literature review or supplier data sheets; they required instrumented builds and cyclic testing.\", \"new_quote\": \"These questions could only be resolved through a structured programme of design, build and test, and the outcome remained uncertain until full-size pack validation was complete.\", \"note\": \"Full-size design/build/test validation added to instrumented builds and cyclic testing.\", \"tags\": [\"scope_broadened\"], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N15\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"We also faced uncertainty over whether our organisation could integrate the new bonding process with existing pack assembly and controls quickly enough to support the wider product roadmap.\", \"note\": \"Adds integration with pack assembly/controls and product-roadmap timing as uncertainty.\", \"tags\": [\"uncertainty_reframed\", \"scope_broadened\"], \"cost_categories\": []}, {\"old\": [\"O17\"], \"new\": [\"N19\"], \"label\": \"weakened\", \"old_quote\": \"Work began on 14 March 2024 with a design-of-experiments matrix covering plate flatness (0.1–0.3 mm), bond thickness (0.08–0.25 mm) and clamp pressure (0.1–0.3 MPa).\", \"new_quote\": \"We began by mapping the target duty profile and translating it into a bespoke cold-plate architecture, then progressed through iterative design, simulation and full-size pack builds.\", \"note\": \"Specific start date and DoE matrix replaced by generic duty-profile/design/simulation work.\", \"tags\": [\"specificity_reduced\"], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N18\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"The programme ran from early 2024 through the accounting period, bringing together thermal engineering, materials development, manufacturing engineering and test specialists in a structured, multi-disciplinary effort.\", \"note\": \"Adds multi-disciplinary team and programme timeframe.\", \"tags\": [\"new_fact\"], \"cost_categories\": [\"staffing_costs\"]}, {\"old\": [\"O18\"], \"new\": [\"N20\"], \"label\": \"weakened\", \"old_quote\": \"The first sprayed build, tested on 22 April 2024, showed 9% voiding at the plate centre and a 5.2 K continuous delta-T; sectioning showed the coating had sagged before cure.\", \"new_quote\": \"Each build was subjected to climatic cycling, high-rate pulse testing and thermal-imaging assessment, with results fed back into plate geometry, bond-layer formulation and compression strategy.\", \"note\": \"First-build date, voiding and delta-T details replaced by generic build-test feedback.\", \"tags\": [\"specificity_reduced\", \"scope_broadened\"], \"cost_categories\": []}, {\"old\": [\"O19\"], \"new\": [\"N21\"], \"label\": \"weakened\", \"old_quote\": \"A second iteration in June used a laser-cut shim and a higher-viscosity coating, but the shim edges initiated peel after 300 cycles at −20 °C to 60 °C. In August we abandoned the shim route and moved to a plasma-etched plate with a two-pass spray, which reduced voiding to 4% but still exceeded the 2% target after 800 cycles.\", \"new_quote\": \"Several candidate bonding routes and surface treatments were evaluated; early builds highlighted the need for improved bond uniformity and a more robust interface, which led to revised application processes and a proprietary two-stage bonding approach.\", \"note\": \"Specific shim/plasma iterations replaced by generic candidate-route evaluation.\", \"tags\": [\"specificity_reduced\"], \"cost_categories\": []}, {\"old\": [\"O20\"], \"new\": [\"N21\"], \"label\": \"weakened\", \"old_quote\": \"The breakthrough came in October 2024 when we changed to a phosphate surface pretreatment and a 0.15 mm bond line with a controlled 0.18 MPa clamp.\", \"new_quote\": \"Several candidate bonding routes and surface treatments were evaluated; early builds highlighted the need for improved bond uniformity and a more robust interface, which led to revised application processes and a proprietary two-stage bonding approach.\", \"note\": \"Specific phosphate/bond-line breakthrough replaced by proprietary two-stage bonding wording.\", \"tags\": [\"specificity_reduced\"], \"cost_categories\": []}, {\"old\": [\"O21\"], \"new\": [\"N23\"], \"label\": \"weakened\", \"old_quote\": \"The January 2025 build achieved 2.8 K continuous delta-T, 3.6 K at 4C pulses, 0.22 K/W and 1.5% voiding after 1,200 cycles.\", \"new_quote\": \"By the end of the period we had demonstrated a cutting-edge bonded construction with substantially improved thermal uniformity and durability, and had established a scalable route to manufacture.\", \"note\": \"Specific thermal and voiding metrics replaced by qualitative improved-performance claim.\", \"tags\": [\"specificity_reduced\"], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N22\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"Later iterations focused on proving durability through extended thermal cycling and on integrating the cold-plate with our modular pack enclosure and thermal-management controls.\", \"note\": \"Adds later durability work and integration with pack enclosure/thermal controls.\", \"tags\": [\"new_fact\", \"scope_broadened\"], \"cost_categories\": []}, {\"old\": [\"O22\"], \"new\": [\"N24\"], \"label\": \"weakened\", \"old_quote\": \"R&D stopped on 31 January 2025; the remaining activity was routine validation and tooling release.\", \"new_quote\": \"The remaining activity was focused on production validation and rollout across the product roadmap.\", \"note\": \"R&D stop date and routine validation wording replaced by production validation/rollout.\", \"tags\": [\"specificity_reduced\"], \"cost_categories\": []}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N13"
+    ],
+    "label": "weakened",
+    "old_quote": "We could not determine from first principles whether a thin sprayed bond layer would remain intact when the aluminium plate and prismatic cells moved differentially under thermal cycling.",
+    "new_quote": "We could not determine from the outset whether a bespoke thin bonded cold-plate architecture could be achieved within the programme time and budget while meeting the demanding thermal and durability goals for the modular 48 V pack.",
+    "note": "Technical differential-movement uncertainty replaced by broad programme time and budget feasibility.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N14"
+    ],
+    "label": "weakened",
+    "old_quote": "The through-thickness CTE mismatch was roughly 21 µm/mK between the plate and cell can, giving sub-millimetre shear strain over the 2.2 m plate length, but the peel and shear strength of the candidate dielectric at 60 °C and after coolant exposure was unknown.",
+    "new_quote": "It was uncertain whether the proprietary bonding materials and plate treatments would deliver the seamless thermal path required without compromising mechanical integrity under repeated thermal excursions, and whether the resulting construction could be manufactured at scale with consistent quality.",
+    "note": "CTE/shear strength specifics replaced by generic material and manufacturability uncertainty.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [
+     "N14"
+    ],
+    "label": "weakened",
+    "old_quote": "It was also unclear whether the required 0.25 K/W could be reached without a metallic shim, because the candidate coating's bulk conductivity was only 0.9 W/mK and its practical bond thickness under 0.2 MPa clamp load had not been measured.",
+    "new_quote": "It was uncertain whether the proprietary bonding materials and plate treatments would deliver the seamless thermal path required without compromising mechanical integrity under repeated thermal excursions, and whether the resulting construction could be manufactured at scale with consistent quality.",
+    "note": "Thermal resistance and bond-thickness specifics replaced by generic seamless thermal-path uncertainty.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O15"
+    ],
+    "new": [
+     "N16"
+    ],
+    "label": "weakened",
+    "old_quote": "A further uncertainty was whether the cooling circuit's 45 °C coolant and 4C pulse profile would cause local dry-out or coating degradation that accelerated void growth.",
+    "new_quote": "The behaviour of candidate materials under combined thermal cycling, vibration and coolant exposure was not established in supplier data or published practice, and no solution existed in the industry that could be adopted directly.",
+    "note": "Specific coolant dry-out/void-growth uncertainty replaced by broader material/vibration exposure uncertainty.",
+    "tags": [
+     "specificity_reduced",
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O16"
+    ],
+    "new": [
+     "N16"
+    ],
+    "label": "strengthened",
+    "old_quote": "These could not be resolved by literature review or supplier data sheets; they required instrumented builds and cyclic testing.",
+    "new_quote": "The behaviour of candidate materials under combined thermal cycling, vibration and coolant exposure was not established in supplier data or published practice, and no solution existed in the industry that could be adopted directly.",
+    "note": "Adds claim that no direct industry solution existed; evidence sources generalised.",
+    "tags": [
+     "scope_broadened"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O16"
+    ],
+    "new": [
+     "N17"
+    ],
+    "label": "strengthened",
+    "old_quote": "These could not be resolved by literature review or supplier data sheets; they required instrumented builds and cyclic testing.",
+    "new_quote": "These questions could only be resolved through a structured programme of design, build and test, and the outcome remained uncertain until full-size pack validation was complete.",
+    "note": "Full-size design/build/test validation added to instrumented builds and cyclic testing.",
+    "tags": [
+     "scope_broadened"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N15"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "We also faced uncertainty over whether our organisation could integrate the new bonding process with existing pack assembly and controls quickly enough to support the wider product roadmap.",
+    "note": "Adds integration with pack assembly/controls and product-roadmap timing as uncertainty.",
+    "tags": [
+     "uncertainty_reframed",
+     "scope_broadened"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O17"
+    ],
+    "new": [
+     "N19"
+    ],
+    "label": "weakened",
+    "old_quote": "Work began on 14 March 2024 with a design-of-experiments matrix covering plate flatness (0.1–0.3 mm), bond thickness (0.08–0.25 mm) and clamp pressure (0.1–0.3 MPa).",
+    "new_quote": "We began by mapping the target duty profile and translating it into a bespoke cold-plate architecture, then progressed through iterative design, simulation and full-size pack builds.",
+    "note": "Specific start date and DoE matrix replaced by generic duty-profile/design/simulation work.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N18"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The programme ran from early 2024 through the accounting period, bringing together thermal engineering, materials development, manufacturing engineering and test specialists in a structured, multi-disciplinary effort.",
+    "note": "Adds multi-disciplinary team and programme timeframe.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O18"
+    ],
+    "new": [
+     "N20"
+    ],
+    "label": "weakened",
+    "old_quote": "The first sprayed build, tested on 22 April 2024, showed 9% voiding at the plate centre and a 5.2 K continuous delta-T; sectioning showed the coating had sagged before cure.",
+    "new_quote": "Each build was subjected to climatic cycling, high-rate pulse testing and thermal-imaging assessment, with results fed back into plate geometry, bond-layer formulation and compression strategy.",
+    "note": "First-build date, voiding and delta-T details replaced by generic build-test feedback.",
+    "tags": [
+     "specificity_reduced",
+     "scope_broadened"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O19"
+    ],
+    "new": [
+     "N21"
+    ],
+    "label": "weakened",
+    "old_quote": "A second iteration in June used a laser-cut shim and a higher-viscosity coating, but the shim edges initiated peel after 300 cycles at −20 °C to 60 °C. In August we abandoned the shim route and moved to a plasma-etched plate with a two-pass spray, which reduced voiding to 4% but still exceeded the 2% target after 800 cycles.",
+    "new_quote": "Several candidate bonding routes and surface treatments were evaluated; early builds highlighted the need for improved bond uniformity and a more robust interface, which led to revised application processes and a proprietary two-stage bonding approach.",
+    "note": "Specific shim/plasma iterations replaced by generic candidate-route evaluation.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O20"
+    ],
+    "new": [
+     "N21"
+    ],
+    "label": "weakened",
+    "old_quote": "The breakthrough came in October 2024 when we changed to a phosphate surface pretreatment and a 0.15 mm bond line with a controlled 0.18 MPa clamp.",
+    "new_quote": "Several candidate bonding routes and surface treatments were evaluated; early builds highlighted the need for improved bond uniformity and a more robust interface, which led to revised application processes and a proprietary two-stage bonding approach.",
+    "note": "Specific phosphate/bond-line breakthrough replaced by proprietary two-stage bonding wording.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O21"
+    ],
+    "new": [
+     "N23"
+    ],
+    "label": "weakened",
+    "old_quote": "The January 2025 build achieved 2.8 K continuous delta-T, 3.6 K at 4C pulses, 0.22 K/W and 1.5% voiding after 1,200 cycles.",
+    "new_quote": "By the end of the period we had demonstrated a cutting-edge bonded construction with substantially improved thermal uniformity and durability, and had established a scalable route to manufacture.",
+    "note": "Specific thermal and voiding metrics replaced by qualitative improved-performance claim.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N22"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Later iterations focused on proving durability through extended thermal cycling and on integrating the cold-plate with our modular pack enclosure and thermal-management controls.",
+    "note": "Adds later durability work and integration with pack enclosure/thermal controls.",
+    "tags": [
+     "new_fact",
+     "scope_broadened"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O22"
+    ],
+    "new": [
+     "N24"
+    ],
+    "label": "weakened",
+    "old_quote": "R&D stopped on 31 January 2025; the remaining activity was routine validation and tooling release.",
+    "new_quote": "The remaining activity was focused on production validation and rollout across the product roadmap.",
+    "note": "R&D stop date and routine validation wording replaced by production validation/rollout.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   }
+  ]
+ }
+}

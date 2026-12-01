@@ -1,0 +1,204 @@
+{
+ "key": "1245f1dd0646ee230a03",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:33:20",
+ "seconds": 13.8,
+ "attempt": 1,
+ "meta": {
+  "pair": "N085",
+  "project": "Microbial shelf-life of fermented plant-protein matrices"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Microbial shelf-life of fermented plant-protein matrices\nProject in the AMENDED claim: Microbial shelf-life of fermented plant-protein matrices\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO1: At the commencement of the project in January 2025, we reviewed the published literature on biopreservation of plant-based protein matrices, including studies on lactic acid bacteria (LAB) and protective cultures in legume and cereal fermentations.\nO2: Existing commercial approaches rely on thermal processing, pH reduction or modified atmosphere packaging, but these methods often produce inconsistent results when applied to high-protein plant emulsions; reported shelf-lives range from 7 to 14 days at chilled temperatures.\nO3: Our internal baseline trials in November and December 2024, using a pea and faba bean protein blend fermented with a commercial LAB starter, achieved 9–11 days before visible spoilage and off-flavour development.\nO4: The team therefore set out to establish a systematic understanding of the microbial ecology and physicochemical changes during storage, with a view to defining a robust process window.\nNEW sentences not present unchanged in the original:\nN1: At the start of the project in January 2025, we reviewed the published literature on biopreservation of plant-based protein matrices, including work on lactic acid bacteria (LAB) and protective cultures in legume and cereal fermentations.\nN2: Commercial approaches then relied on thermal processing, pH reduction or modified atmosphere packaging, but these methods gave inconsistent results in high-protein plant emulsions; reported shelf-lives were typically 7 to 14 days at chilled temperatures.\nN3: Our own baseline trials in November and December 2024, using a pea and faba bean protein blend fermented with a commercial LAB starter, reached 9–11 days before visible spoilage and off-flavour development.\nN4: The team therefore set out to establish a systematic understanding of the microbial ecology and physicochemical changes during storage, with the aim of defining a robust process window.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO5: The advance sought was a validated fermentation and downstream stabilisation protocol that would extend the chilled shelf-life of the plant-protein matrix to at least 21 days at 4 °C, compared with the 9–11 day baseline, while maintaining sensory acceptability and achieving a reduction of targeted spoilage organisms by at least 2 log CFU/g.\nO6: This represented a capability gap because published biopreservation strategies for plant proteins rarely exceed 14 days and seldom provide mechanistic models linking metabolite profiles to spoilage.\nO7: Success would be demonstrated by three independent replicate trials meeting the shelf-life and microbiological targets, and by a model that predicted spoilage onset within ±2 days across a validation set.\nNEW sentences not present unchanged in the original:\nN5: The advance sought was a validated fermentation and downstream stabilisation protocol that would extend the chilled shelf-life of the plant-protein matrix to at least 21 days at 4 °C, against the 9–11 day baseline, while maintaining sensory acceptability and reducing targeted spoilage organisms by at least 2 log CFU/g.\nN6: This was a capability gap because published biopreservation strategies for plant proteins rarely exceeded 14 days and seldom offered mechanistic models linking metabolite profiles to spoilage.\nN7: Success would be shown by three independent replicate trials meeting the shelf-life and microbiological targets, and by a model that predicted spoilage onset within ±2 days across a validation set.\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO8: A central uncertainty was whether the spoilage of the fermented plant-protein matrix was primarily driven by outgrowth of Bacillus spores or by acid-tolerant psychrotrophic LAB, and how the choice of starter culture would affect the outcome.\nO9: Although the literature reports both mechanisms, no study had systematically compared them in a high-protein pea–faba emulsion under the chilled conditions used by the company.\nO10: We were also uncertain about the relationship between fermentation end-products (lactic and acetic acid, diacetyl) and the perception of off-flavours, since sensory thresholds for these compounds in plant proteins are poorly documented.\nO11: A third uncertainty concerned the predictive modelling: it was not clear whether a simple kinetic model, calibrated on pH and viable counts, could forecast spoilage onset within ±2 days, or whether a more complex metabolic profile would be required.\nO12: These questions could not be resolved by reference to existing published data alone, because the specific matrix and process conditions had not been characterised, and because the company’s own baseline trials in late 2024 had shown high batch-to-batch variability (9–11 days), suggesting that multiple factors were interacting.\nNEW sentences not present unchanged in the original:\nN8: A central uncertainty was whether spoilage of the fermented plant-protein matrix was driven mainly by outgrowth of Bacillus spores or by acid-tolerant psychrotrophic LAB, and how starter culture choice would affect the outcome.\nN9: The literature reported both mechanisms, but no study had systematically compared them in a high-protein pea–faba emulsion under the company’s chilled conditions.\nN10: We were also uncertain about the relationship between fermentation end-products (lactic and acetic acid, diacetyl) and perceived off-flavours, since sensory thresholds for these compounds in plant proteins are poorly documented.\nN11: A third uncertainty concerned predictive modelling: it was not clear whether a simple kinetic model calibrated on pH and viable counts could forecast spoilage onset within ±2 days, or whether a more complex metabolic profile would be needed.\nN12: These questions could not be resolved from existing published data alone, because the specific matrix and process conditions had not been characterised and because our late-2024 baseline trials had shown high batch-to-batch variability (9–11 days), suggesting multiple interacting factors.",
+ "usage": {
+  "completion_tokens": 3132,
+  "prompt_tokens": 2194,
+  "total_tokens": 5326,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1359
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1426
+ },
+ "raw_content": "{\"items\": [\n  {\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"reworded\", \"old_quote\": \"At the commencement of the project in January 2025, we reviewed the published literature on biopreservation of plant-based protein matrices, including studies on lactic acid bacteria (LAB) and protective cultures in legume and cereal fermentations.\", \"new_quote\": \"At the start of the project in January 2025, we reviewed the published literature on biopreservation of plant-based protein matrices, including work on lactic acid bacteria (LAB) and protective cultures in legume and cereal fermentations.\", \"note\": \"Minor wording changes only; same literature review and date.\", \"tags\": [], \"cost_categories\": []},\n  {\"old\": [\"O2\"], \"new\": [\"N2\"], \"label\": \"reworded\", \"old_quote\": \"Existing commercial approaches rely on thermal processing, pH reduction or modified atmosphere packaging, but these methods often produce inconsistent results when applied to high-protein plant emulsions; reported shelf-lives range from 7 to 14 days at chilled temperatures.\", \"new_quote\": \"Commercial approaches then relied on thermal processing, pH reduction or modified atmosphere packaging, but these methods gave inconsistent results in high-protein plant emulsions; reported shelf-lives were typically 7 to 14 days at chilled temperatures.\", \"note\": \"Wording adjusted; same commercial methods and reported shelf-life range.\", \"tags\": [], \"cost_categories\": []},\n  {\"old\": [\"O3\"], \"new\": [\"N3\"], \"label\": \"reworded\", \"old_quote\": \"Our internal baseline trials in November and December 2024, using a pea and faba bean protein blend fermented with a commercial LAB starter, achieved 9–11 days before visible spoilage and off-flavour development.\", \"new_quote\": \"Our own baseline trials in November and December 2024, using a pea and faba bean protein blend fermented with a commercial LAB starter, reached 9–11 days before visible spoilage and off-flavour development.\", \"note\": \"Minor wording changes; same baseline trials and shelf-life figures.\", \"tags\": [], \"cost_categories\": []},\n  {\"old\": [\"O4\"], \"new\": [\"N4\"], \"label\": \"reworded\", \"old_quote\": \"The team therefore set out to establish a systematic understanding of the microbial ecology and physicochemical changes during storage, with a view to defining a robust process window.\", \"new_quote\": \"The team therefore set out to establish a systematic understanding of the microbial ecology and physicochemical changes during storage, with the aim of defining a robust process window.\", \"note\": \"Synonym change only; same project aim.\", \"tags\": [], \"cost_categories\": []},\n  {\"old\": [\"O5\"], \"new\": [\"N5\"], \"label\": \"reworded\", \"old_quote\": \"The advance sought was a validated fermentation and downstream stabilisation protocol that would extend the chilled shelf-life of the plant-protein matrix to at least 21 days at 4 °C, compared with the 9–11 day baseline, while maintaining sensory acceptability and achieving a reduction of targeted spoilage organisms by at least 2 log CFU/g.\", \"new_quote\": \"The advance sought was a validated fermentation and downstream stabilisation protocol that would extend the chilled shelf-life of the plant-protein matrix to at least 21 days at 4 °C, against the 9–11 day baseline, while maintaining sensory acceptability and reducing targeted spoilage organisms by at least 2 log CFU/g.\", \"note\": \"Wording adjusted; same targets and baseline comparison.\", \"tags\": [], \"cost_categories\": []},\n  {\"old\": [\"O6\"], \"new\": [\"N6\"], \"label\": \"reworded\", \"old_quote\": \"This represented a capability gap because published biopreservation strategies for plant proteins rarely exceed 14 days and seldom provide mechanistic models linking metabolite profiles to spoilage.\", \"new_quote\": \"This was a capability gap because published biopreservation strategies for plant proteins rarely exceeded 14 days and seldom offered mechanistic models linking metabolite profiles to spoilage.\", \"note\": \"Tense and synonym changes only; same capability gap.\", \"tags\": [], \"cost_categories\": []},\n  {\"old\": [\"O7\"], \"new\": [\"N7\"], \"label\": \"reworded\", \"old_quote\": \"Success would be demonstrated by three independent replicate trials meeting the shelf-life and microbiological targets, and by a model that predicted spoilage onset within ±2 days across a validation set.\", \"new_quote\": \"Success would be shown by three independent replicate trials meeting the shelf-life and microbiological targets, and by a model that predicted spoilage onset within ±2 days across a validation set.\", \"note\": \"Synonym change only; same success criteria.\", \"tags\": [], \"cost_categories\": []},\n  {\"old\": [\"O8\"], \"new\": [\"N8\"], \"label\": \"reworded\", \"old_quote\": \"A central uncertainty was whether the spoilage of the fermented plant-protein matrix was primarily driven by outgrowth of Bacillus spores or by acid-tolerant psychrotrophic LAB, and how the choice of starter culture would affect the outcome.\", \"new_quote\": \"A central uncertainty was whether spoilage of the fermented plant-protein matrix was driven mainly by outgrowth of Bacillus spores or by acid-tolerant psychrotrophic LAB, and how starter culture choice would affect the outcome.\", \"note\": \"Minor word-order and synonym changes; same uncertainty.\", \"tags\": [], \"cost_categories\": []},\n  {\"old\": [\"O9\"], \"new\": [\"N9\"], \"label\": \"reworded\", \"old_quote\": \"Although the literature reports both mechanisms, no study had systematically compared them in a high-protein pea–faba emulsion under the chilled conditions used by the company.\", \"new_quote\": \"The literature reported both mechanisms, but no study had systematically compared them in a high-protein pea–faba emulsion under the company’s chilled conditions.\", \"note\": \"Wording adjusted; same literature gap and conditions.\", \"tags\": [], \"cost_categories\": []},\n  {\"old\": [\"O10\"], \"new\": [\"N10\"], \"label\": \"reworded\", \"old_quote\": \"We were also uncertain about the relationship between fermentation end-products (lactic and acetic acid, diacetyl) and the perception of off-flavours, since sensory thresholds for these compounds in plant proteins are poorly documented.\", \"new_quote\": \"We were also uncertain about the relationship between fermentation end-products (lactic and acetic acid, diacetyl) and perceived off-flavours, since sensory thresholds for these compounds in plant proteins are poorly documented.\", \"note\": \"Minor wording change; same uncertainty about off-flavours.\", \"tags\": [], \"cost_categories\": []},\n  {\"old\": [\"O11\"], \"new\": [\"N11\"], \"label\": \"reworded\", \"old_quote\": \"A third uncertainty concerned the predictive modelling: it was not clear whether a simple kinetic model, calibrated on pH and viable counts, could forecast spoilage onset within ±2 days, or whether a more complex metabolic profile would be required.\", \"new_quote\": \"A third uncertainty concerned predictive modelling: it was not clear whether a simple kinetic model calibrated on pH and viable counts could forecast spoilage onset within ±2 days, or whether a more complex metabolic profile would be needed.\", \"note\": \"Punctuation and synonym changes only; same modelling uncertainty.\", \"tags\": [], \"cost_categories\": []},\n  {\"old\": [\"O12\"], \"new\": [\"N12\"], \"label\": \"reworded\", \"old_quote\": \"These questions could not be resolved by reference to existing published data alone, because the specific matrix and process conditions had not been characterised, and because the company’s own baseline trials in late 2024 had shown high batch-to-batch variability (9–11 days), suggesting that multiple factors were interacting.\", \"new_quote\": \"These questions could not be resolved from existing published data alone, because the specific matrix and process conditions had not been characterised and because our late-2024 baseline trials had shown high batch-to-batch variability (9–11 days), suggesting multiple interacting factors.\", \"note\": \"Wording and sentence structure adjusted; same rationale and variability.\", \"tags\": [], \"cost_categories\": []}\n]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "At the commencement of the project in January 2025, we reviewed the published literature on biopreservation of plant-based protein matrices, including studies on lactic acid bacteria (LAB) and protective cultures in legume and cereal fermentations.",
+    "new_quote": "At the start of the project in January 2025, we reviewed the published literature on biopreservation of plant-based protein matrices, including work on lactic acid bacteria (LAB) and protective cultures in legume and cereal fermentations.",
+    "note": "Minor wording changes only; same literature review and date.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "Existing commercial approaches rely on thermal processing, pH reduction or modified atmosphere packaging, but these methods often produce inconsistent results when applied to high-protein plant emulsions; reported shelf-lives range from 7 to 14 days at chilled temperatures.",
+    "new_quote": "Commercial approaches then relied on thermal processing, pH reduction or modified atmosphere packaging, but these methods gave inconsistent results in high-protein plant emulsions; reported shelf-lives were typically 7 to 14 days at chilled temperatures.",
+    "note": "Wording adjusted; same commercial methods and reported shelf-life range.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "Our internal baseline trials in November and December 2024, using a pea and faba bean protein blend fermented with a commercial LAB starter, achieved 9–11 days before visible spoilage and off-flavour development.",
+    "new_quote": "Our own baseline trials in November and December 2024, using a pea and faba bean protein blend fermented with a commercial LAB starter, reached 9–11 days before visible spoilage and off-flavour development.",
+    "note": "Minor wording changes; same baseline trials and shelf-life figures.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "The team therefore set out to establish a systematic understanding of the microbial ecology and physicochemical changes during storage, with a view to defining a robust process window.",
+    "new_quote": "The team therefore set out to establish a systematic understanding of the microbial ecology and physicochemical changes during storage, with the aim of defining a robust process window.",
+    "note": "Synonym change only; same project aim.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "The advance sought was a validated fermentation and downstream stabilisation protocol that would extend the chilled shelf-life of the plant-protein matrix to at least 21 days at 4 °C, compared with the 9–11 day baseline, while maintaining sensory acceptability and achieving a reduction of targeted spoilage organisms by at least 2 log CFU/g.",
+    "new_quote": "The advance sought was a validated fermentation and downstream stabilisation protocol that would extend the chilled shelf-life of the plant-protein matrix to at least 21 days at 4 °C, against the 9–11 day baseline, while maintaining sensory acceptability and reducing targeted spoilage organisms by at least 2 log CFU/g.",
+    "note": "Wording adjusted; same targets and baseline comparison.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "reworded",
+    "old_quote": "This represented a capability gap because published biopreservation strategies for plant proteins rarely exceed 14 days and seldom provide mechanistic models linking metabolite profiles to spoilage.",
+    "new_quote": "This was a capability gap because published biopreservation strategies for plant proteins rarely exceeded 14 days and seldom offered mechanistic models linking metabolite profiles to spoilage.",
+    "note": "Tense and synonym changes only; same capability gap.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "Success would be demonstrated by three independent replicate trials meeting the shelf-life and microbiological targets, and by a model that predicted spoilage onset within ±2 days across a validation set.",
+    "new_quote": "Success would be shown by three independent replicate trials meeting the shelf-life and microbiological targets, and by a model that predicted spoilage onset within ±2 days across a validation set.",
+    "note": "Synonym change only; same success criteria.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "A central uncertainty was whether the spoilage of the fermented plant-protein matrix was primarily driven by outgrowth of Bacillus spores or by acid-tolerant psychrotrophic LAB, and how the choice of starter culture would affect the outcome.",
+    "new_quote": "A central uncertainty was whether spoilage of the fermented plant-protein matrix was driven mainly by outgrowth of Bacillus spores or by acid-tolerant psychrotrophic LAB, and how starter culture choice would affect the outcome.",
+    "note": "Minor word-order and synonym changes; same uncertainty.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "reworded",
+    "old_quote": "Although the literature reports both mechanisms, no study had systematically compared them in a high-protein pea–faba emulsion under the chilled conditions used by the company.",
+    "new_quote": "The literature reported both mechanisms, but no study had systematically compared them in a high-protein pea–faba emulsion under the company’s chilled conditions.",
+    "note": "Wording adjusted; same literature gap and conditions.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "reworded",
+    "old_quote": "We were also uncertain about the relationship between fermentation end-products (lactic and acetic acid, diacetyl) and the perception of off-flavours, since sensory thresholds for these compounds in plant proteins are poorly documented.",
+    "new_quote": "We were also uncertain about the relationship between fermentation end-products (lactic and acetic acid, diacetyl) and perceived off-flavours, since sensory thresholds for these compounds in plant proteins are poorly documented.",
+    "note": "Minor wording change; same uncertainty about off-flavours.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "reworded",
+    "old_quote": "A third uncertainty concerned the predictive modelling: it was not clear whether a simple kinetic model, calibrated on pH and viable counts, could forecast spoilage onset within ±2 days, or whether a more complex metabolic profile would be required.",
+    "new_quote": "A third uncertainty concerned predictive modelling: it was not clear whether a simple kinetic model calibrated on pH and viable counts could forecast spoilage onset within ±2 days, or whether a more complex metabolic profile would be needed.",
+    "note": "Punctuation and synonym changes only; same modelling uncertainty.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "reworded",
+    "old_quote": "These questions could not be resolved by reference to existing published data alone, because the specific matrix and process conditions had not been characterised, and because the company’s own baseline trials in late 2024 had shown high batch-to-batch variability (9–11 days), suggesting that multiple factors were interacting.",
+    "new_quote": "These questions could not be resolved from existing published data alone, because the specific matrix and process conditions had not been characterised and because our late-2024 baseline trials had shown high batch-to-batch variability (9–11 days), suggesting multiple interacting factors.",
+    "note": "Wording and sentence structure adjusted; same rationale and variability.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

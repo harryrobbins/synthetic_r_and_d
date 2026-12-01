@@ -1,0 +1,232 @@
+{
+ "key": "c92a295c329cf3ac1ad9",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:36:12",
+ "seconds": 36.8,
+ "attempt": 1,
+ "meta": {
+  "pair": "N097",
+  "project": "Cryogenic Surface Treatment for Stainless Steel Valve Bodies"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Cryogenic Surface Treatment for Stainless Steel Valve Bodies\nProject in the AMENDED claim: Cryogenic Surface Treatment for Stainless Steel Valve Bodies\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO1: At the start of the project in September 2024, our standard process for 316L stainless steel valve bodies was passivation to ASTM A967 followed by electropolishing.\nO2: Salt spray testing to ASTM B117 on production samples gave an average time to red rust of 210 hours, against a customer requirement of 500 hours.\nO3: Published literature on cryogenic treatment is concentrated on tool steels; data for austenitic stainless steel weldments, and in particular for our thin-walled valve geometry, is limited.\nO4: A competent materials engineer could not readily predict whether deep cryogenic treatment followed by controlled tempering would improve passive-layer stability without introducing martensite or cracking in weld heat-affected zones.\nO5: We therefore needed to establish whether a practical cryogenic cycle could deliver a step change in corrosion resistance while maintaining dimensional tolerance of ±0.02 mm and surface finish Ra 0.4 µm.\nNEW sentences not present unchanged in the original:\nN1: At project start in September 2024, our baseline route for 316L stainless steel valve bodies was passivation to ASTM A967 followed by electropolishing.\nN2: ASTM B117 salt spray on production samples averaged 210 h to red rust; the customer requirement was 500 h.\nN3: Published cryogenic-treatment literature is concentrated on tool steels.\nN4: Data for austenitic stainless steel weldments—particularly our thin-walled valve geometry—are limited.\nN5: A competent materials engineer could not readily predict whether deep cryogenic treatment plus controlled tempering would improve passive-layer stability without introducing martensite or cracking in weld heat-affected zones.\nN6: We needed to establish whether a practical cryogenic cycle could deliver a step change in corrosion resistance while holding dimensional tolerance ±0.02 mm and surface finish Ra 0.4 µm.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO6: We sought to establish a cryogenic treatment cycle that would increase salt spray resistance of 316L valve bodies from the measured 210 hours to at least 500 hours, while holding dimensional tolerance at ±0.02 mm and surface finish at Ra 0.4 µm.\nO7: In addition, we aimed to reduce residual stress in the weld heat-affected zone by at least 30%, measured by X-ray diffraction, compared with the passivated baseline.\nO8: The advance would be demonstrated by a repeatable process window rather than a single coupon result, with at least 20 production-representative parts meeting all three criteria.\nO9: Success would allow us to offer a corrosion-resistant valve body without an applied coating, which was not achievable with our existing process route.\nNEW sentences not present unchanged in the original:\nN7: We sought a cryogenic treatment cycle that would lift salt spray resistance of 316L valve bodies from the measured 210 h to at least 500 h, while holding dimensional tolerance ±0.02 mm and surface finish Ra 0.4 µm.\nN8: We also aimed to cut residual stress in the weld heat-affected zone by at least 30% versus the passivated baseline, measured by X-ray diffraction.\nN9: Demonstration would be a repeatable process window, not a single coupon result: at least 20 production-representative parts meeting all three criteria.\nN10: Success would let us offer a corrosion-resistant valve body without an applied coating—not achievable on our existing process route.\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO10: The interaction between cooling rate, hold time and tempering temperature was not documented for our geometry, and published work on tool steels did not translate reliably.\nO11: We did not know whether the treatment would affect dimensional stability or surface finish after final machining.\nO12: A further uncertainty was whether any benefit would persist through the subsequent passivation and electropolishing steps.\nO13: Because the valve bodies include circumferential welds with varying heat input, the risk of localised cracking in the heat-affected zone could not be assessed from first principles; we needed physical trials to establish a safe cooling rate and to determine whether the corrosion improvement was uniform across the weld and parent material.\nNEW sentences not present unchanged in the original:\nN11: Cooling rate, hold time and tempering temperature were not documented for our geometry; published tool-steel work did not translate reliably.\nN12: We did not know whether treatment would affect dimensional stability or surface finish after final machining.\nN13: A further uncertainty was whether any benefit would survive subsequent passivation and electropolishing.\nN14: Because valve bodies include circumferential welds with varying heat input, the risk of localised cracking in the heat-affected zone could not be assessed from first principles; physical trials were needed to establish a safe cooling rate and to determine whether corrosion improvement was uniform across weld and parent material.",
+ "usage": {
+  "completion_tokens": 5648,
+  "prompt_tokens": 2039,
+  "total_tokens": 7687,
+  "completion_tokens_details": {
+   "reasoning_tokens": 4017
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1271
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\"],\"new\":[\"N1\"],\"label\":\"reworded\",\"old_quote\":\"At the start of the project in September 2024, our standard process for 316L stainless steel valve bodies was passivation to ASTM A967 followed by electropolishing.\",\"new_quote\":\"At project start in September 2024, our baseline route for 316L stainless steel valve bodies was passivation to ASTM A967 followed by electropolishing.\",\"note\":\"Minor rewording; same September 2024 baseline process.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N2\"],\"label\":\"reworded\",\"old_quote\":\"Salt spray testing to ASTM B117 on production samples gave an average time to red rust of 210 hours, against a customer requirement of 500 hours.\",\"new_quote\":\"ASTM B117 salt spray on production samples averaged 210 h to red rust; the customer requirement was 500 h.\",\"note\":\"Same 210-hour result and 500-hour customer requirement.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N3\"],\"label\":\"reworded\",\"old_quote\":\"Published literature on cryogenic treatment is concentrated on tool steels\",\"new_quote\":\"Published cryogenic-treatment literature is concentrated on tool steels.\",\"note\":\"Reworded; literature still concentrated on tool steels.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N4\"],\"label\":\"reworded\",\"old_quote\":\"data for austenitic stainless steel weldments, and in particular for our thin-walled valve geometry, is limited.\",\"new_quote\":\"Data for austenitic stainless steel weldments—particularly our thin-walled valve geometry—are limited.\",\"note\":\"Reworded; weldment data still described as limited.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N5\"],\"label\":\"reworded\",\"old_quote\":\"A competent materials engineer could not readily predict whether deep cryogenic treatment followed by controlled tempering would improve passive-layer stability without introducing martensite or cracking in weld heat-affected zones.\",\"new_quote\":\"A competent materials engineer could not readily predict whether deep cryogenic treatment plus controlled tempering would improve passive-layer stability without introducing martensite or cracking in weld heat-affected zones.\",\"note\":\"Minor rewording; same prediction difficulty for materials engineer.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N6\"],\"label\":\"reworded\",\"old_quote\":\"We therefore needed to establish whether a practical cryogenic cycle could deliver a step change in corrosion resistance while maintaining dimensional tolerance of ±0.02 mm and surface finish Ra 0.4 µm.\",\"new_quote\":\"We needed to establish whether a practical cryogenic cycle could deliver a step change in corrosion resistance while holding dimensional tolerance ±0.02 mm and surface finish Ra 0.4 µm.\",\"note\":\"Minor rewording; same tolerance and finish targets.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[\"N7\"],\"label\":\"reworded\",\"old_quote\":\"We sought to establish a cryogenic treatment cycle that would increase salt spray resistance of 316L valve bodies from the measured 210 hours to at least 500 hours, while holding dimensional tolerance at ±0.02 mm and surface finish at Ra 0.4 µm.\",\"new_quote\":\"We sought a cryogenic treatment cycle that would lift salt spray resistance of 316L valve bodies from the measured 210 h to at least 500 h, while holding dimensional tolerance ±0.02 mm and surface finish Ra 0.4 µm.\",\"note\":\"Same targets restated with unit abbreviations.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N8\"],\"label\":\"reworded\",\"old_quote\":\"In addition, we aimed to reduce residual stress in the weld heat-affected zone by at least 30%, measured by X-ray diffraction, compared with the passivated baseline.\",\"new_quote\":\"We also aimed to cut residual stress in the weld heat-affected zone by at least 30% versus the passivated baseline, measured by X-ray diffraction.\",\"note\":\"Same residual-stress target and measurement method.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[\"N9\"],\"label\":\"reworded\",\"old_quote\":\"The advance would be demonstrated by a repeatable process window rather than a single coupon result, with at least 20 production-representative parts meeting all three criteria.\",\"new_quote\":\"Demonstration would be a repeatable process window, not a single coupon result: at least 20 production-representative parts meeting all three criteria.\",\"note\":\"Same repeatability and 20-part demonstration requirement.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N10\"],\"label\":\"reworded\",\"old_quote\":\"Success would allow us to offer a corrosion-resistant valve body without an applied coating, which was not achievable with our existing process route.\",\"new_quote\":\"Success would let us offer a corrosion-resistant valve body without an applied coating—not achievable on our existing process route.\",\"note\":\"Same coating-free valve body objective restated.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O10\"],\"new\":[\"N11\"],\"label\":\"reworded\",\"old_quote\":\"The interaction between cooling rate, hold time and tempering temperature was not documented for our geometry, and published work on tool steels did not translate reliably.\",\"new_quote\":\"Cooling rate, hold time and tempering temperature were not documented for our geometry; published tool-steel work did not translate reliably.\",\"note\":\"Reworded; same undocumented variables and tool-steel issue.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O11\"],\"new\":[\"N12\"],\"label\":\"reworded\",\"old_quote\":\"We did not know whether the treatment would affect dimensional stability or surface finish after final machining.\",\"new_quote\":\"We did not know whether treatment would affect dimensional stability or surface finish after final machining.\",\"note\":\"Reworded; same dimensional-stability and finish uncertainty.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O12\"],\"new\":[\"N13\"],\"label\":\"reworded\",\"old_quote\":\"A further uncertainty was whether any benefit would persist through the subsequent passivation and electropolishing steps.\",\"new_quote\":\"A further uncertainty was whether any benefit would survive subsequent passivation and electropolishing.\",\"note\":\"Reworded; same uncertainty about later process steps.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O13\"],\"new\":[\"N14\"],\"label\":\"reworded\",\"old_quote\":\"Because the valve bodies include circumferential welds with varying heat input, the risk of localised cracking in the heat-affected zone could not be assessed from first principles; we needed physical trials to establish a safe cooling rate and to determine whether the corrosion improvement was uniform across the weld and parent material.\",\"new_quote\":\"Because valve bodies include circumferential welds with varying heat input, the risk of localised cracking in the heat-affected zone could not be assessed from first principles; physical trials were needed to establish a safe cooling rate and to determine whether corrosion improvement was uniform across weld and parent material.\",\"note\":\"Reworded; same weld-cracking risk and trial need.\",\"tags\":[],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "At the start of the project in September 2024, our standard process for 316L stainless steel valve bodies was passivation to ASTM A967 followed by electropolishing.",
+    "new_quote": "At project start in September 2024, our baseline route for 316L stainless steel valve bodies was passivation to ASTM A967 followed by electropolishing.",
+    "note": "Minor rewording; same September 2024 baseline process.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "Salt spray testing to ASTM B117 on production samples gave an average time to red rust of 210 hours, against a customer requirement of 500 hours.",
+    "new_quote": "ASTM B117 salt spray on production samples averaged 210 h to red rust; the customer requirement was 500 h.",
+    "note": "Same 210-hour result and 500-hour customer requirement.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "Published literature on cryogenic treatment is concentrated on tool steels",
+    "new_quote": "Published cryogenic-treatment literature is concentrated on tool steels.",
+    "note": "Reworded; literature still concentrated on tool steels.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "data for austenitic stainless steel weldments, and in particular for our thin-walled valve geometry, is limited.",
+    "new_quote": "Data for austenitic stainless steel weldments—particularly our thin-walled valve geometry—are limited.",
+    "note": "Reworded; weldment data still described as limited.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "A competent materials engineer could not readily predict whether deep cryogenic treatment followed by controlled tempering would improve passive-layer stability without introducing martensite or cracking in weld heat-affected zones.",
+    "new_quote": "A competent materials engineer could not readily predict whether deep cryogenic treatment plus controlled tempering would improve passive-layer stability without introducing martensite or cracking in weld heat-affected zones.",
+    "note": "Minor rewording; same prediction difficulty for materials engineer.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "reworded",
+    "old_quote": "We therefore needed to establish whether a practical cryogenic cycle could deliver a step change in corrosion resistance while maintaining dimensional tolerance of ±0.02 mm and surface finish Ra 0.4 µm.",
+    "new_quote": "We needed to establish whether a practical cryogenic cycle could deliver a step change in corrosion resistance while holding dimensional tolerance ±0.02 mm and surface finish Ra 0.4 µm.",
+    "note": "Minor rewording; same tolerance and finish targets.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "We sought to establish a cryogenic treatment cycle that would increase salt spray resistance of 316L valve bodies from the measured 210 hours to at least 500 hours, while holding dimensional tolerance at ±0.02 mm and surface finish at Ra 0.4 µm.",
+    "new_quote": "We sought a cryogenic treatment cycle that would lift salt spray resistance of 316L valve bodies from the measured 210 h to at least 500 h, while holding dimensional tolerance ±0.02 mm and surface finish Ra 0.4 µm.",
+    "note": "Same targets restated with unit abbreviations.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "In addition, we aimed to reduce residual stress in the weld heat-affected zone by at least 30%, measured by X-ray diffraction, compared with the passivated baseline.",
+    "new_quote": "We also aimed to cut residual stress in the weld heat-affected zone by at least 30% versus the passivated baseline, measured by X-ray diffraction.",
+    "note": "Same residual-stress target and measurement method.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "reworded",
+    "old_quote": "The advance would be demonstrated by a repeatable process window rather than a single coupon result, with at least 20 production-representative parts meeting all three criteria.",
+    "new_quote": "Demonstration would be a repeatable process window, not a single coupon result: at least 20 production-representative parts meeting all three criteria.",
+    "note": "Same repeatability and 20-part demonstration requirement.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "reworded",
+    "old_quote": "Success would allow us to offer a corrosion-resistant valve body without an applied coating, which was not achievable with our existing process route.",
+    "new_quote": "Success would let us offer a corrosion-resistant valve body without an applied coating—not achievable on our existing process route.",
+    "note": "Same coating-free valve body objective restated.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "reworded",
+    "old_quote": "The interaction between cooling rate, hold time and tempering temperature was not documented for our geometry, and published work on tool steels did not translate reliably.",
+    "new_quote": "Cooling rate, hold time and tempering temperature were not documented for our geometry; published tool-steel work did not translate reliably.",
+    "note": "Reworded; same undocumented variables and tool-steel issue.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "reworded",
+    "old_quote": "We did not know whether the treatment would affect dimensional stability or surface finish after final machining.",
+    "new_quote": "We did not know whether treatment would affect dimensional stability or surface finish after final machining.",
+    "note": "Reworded; same dimensional-stability and finish uncertainty.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N13"
+    ],
+    "label": "reworded",
+    "old_quote": "A further uncertainty was whether any benefit would persist through the subsequent passivation and electropolishing steps.",
+    "new_quote": "A further uncertainty was whether any benefit would survive subsequent passivation and electropolishing.",
+    "note": "Reworded; same uncertainty about later process steps.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N14"
+    ],
+    "label": "reworded",
+    "old_quote": "Because the valve bodies include circumferential welds with varying heat input, the risk of localised cracking in the heat-affected zone could not be assessed from first principles; we needed physical trials to establish a safe cooling rate and to determine whether the corrosion improvement was uniform across the weld and parent material.",
+    "new_quote": "Because valve bodies include circumferential welds with varying heat input, the risk of localised cracking in the heat-affected zone could not be assessed from first principles; physical trials were needed to establish a safe cooling rate and to determine whether corrosion improvement was uniform across weld and parent material.",
+    "note": "Reworded; same weld-cracking risk and trial need.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

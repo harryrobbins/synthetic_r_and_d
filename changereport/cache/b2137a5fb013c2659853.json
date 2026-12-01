@@ -1,0 +1,190 @@
+{
+ "key": "b2137a5fb013c2659853",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:27:54",
+ "seconds": 21.2,
+ "attempt": 1,
+ "meta": {
+  "pair": "N053",
+  "project": "Adaptive machine-learning threat detection platform"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Next-generation AI threat detection platform\nProject in the AMENDED claim: Adaptive machine-learning threat detection platform\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO21: We tackled these uncertainties through an iterative development programme running from April 2023 through to March 2024.\nO22: The team worked in two-week sprints, building prototypes and testing them with a small group of beta customers.\nO23: We used cloud computing to train and evaluate models, and refined our algorithms based on feedback and observed performance.\nO24: When initial models produced too many false positives, we re-engineered the feature extraction and added a feedback loop so that analysts could label alerts and improve the model over time.\nO25: We also ran customer workshops to understand adoption barriers and simplify the user interface.\nO26: To support collaborative development and customer relationship management, we purchased company-wide productivity and CRM licences and integrated these into our project workflows, using them to track pilot feedback and manage beta onboarding.\nO27: We documented our experiments and held regular reviews to decide which approaches to take forward.\nO28: By the end of the period we had a working prototype and several pilot deployments, and we began planning the transition to routine product development and commercial rollout.\nNEW sentences not present unchanged in the original:\nN21: Work proceeded as an iterative experimental programme from April 2023 to March 2024.\nN22: The team ran two-week sprints, building prototypes and evaluating them with a small group of beta customers.\nN23: We used cloud computing to train and test candidate models, and refined the algorithms in response to observed performance.\nN24: In June 2023, initial models generated excessive false positives; we therefore re-engineered the feature-extraction pipeline and introduced an analyst-labelling feedback loop to improve the model over successive iterations.\nN25: During August and September 2023 we compared alternative anomaly-scoring methods and adjusted the triage thresholds using precision–recall analysis.\nN26: Customer workshops were used to identify usability barriers and simplify the dashboard, and we documented each experiment and held regular technical reviews to decide which approaches to carry forward.\nN27: By January 2024 we had a working prototype deployed in several pilot environments.\nN28: The R&D phase concluded at the end of March 2024 with the validated prototype and the experimental findings; subsequent hardening, packaging, sales and customer-support activity constituted routine product development and commercial rollout.",
+ "usage": {
+  "completion_tokens": 4409,
+  "prompt_tokens": 1492,
+  "total_tokens": 5901,
+  "completion_tokens_details": {
+   "reasoning_tokens": 3301
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 724
+ },
+ "raw_content": "{\"items\": [{\"old\": [\"O21\"], \"new\": [\"N21\"], \"label\": \"reworded\", \"old_quote\": \"We tackled these uncertainties through an iterative development programme running from April 2023 through to March 2024.\", \"new_quote\": \"Work proceeded as an iterative experimental programme from April 2023 to March 2024.\", \"note\": \"Same period, but 'development programme' is now 'experimental programme'\", \"tags\": [\"eligibility_vocabulary\"], \"cost_categories\": []}, {\"old\": [\"O22\"], \"new\": [\"N22\"], \"label\": \"reworded\", \"old_quote\": \"The team worked in two-week sprints, building prototypes and testing them with a small group of beta customers.\", \"new_quote\": \"The team ran two-week sprints, building prototypes and evaluating them with a small group of beta customers.\", \"note\": \"Sprints unchanged; 'testing' with beta customers reworded as 'evaluating'\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O23\"], \"new\": [\"N23\"], \"label\": \"reworded\", \"old_quote\": \"We used cloud computing to train and evaluate models, and refined our algorithms based on feedback and observed performance.\", \"new_quote\": \"We used cloud computing to train and test candidate models, and refined the algorithms in response to observed performance.\", \"note\": \"Cloud training retained; models now called 'candidate models', feedback wording trimmed\", \"tags\": [], \"cost_categories\": [\"cloud_computing\"]}, {\"old\": [\"O24\"], \"new\": [\"N24\"], \"label\": \"strengthened\", \"old_quote\": \"When initial models produced too many false positives, we re-engineered the feature extraction and added a feedback loop so that analysts could label alerts and improve the model over time.\", \"new_quote\": \"In June 2023, initial models generated excessive false positives; we therefore re-engineered the feature-extraction pipeline and introduced an analyst-labelling feedback loop to improve the model over successive iterations.\", \"note\": \"Adds June 2023 date, feature-extraction pipeline and successive iterations\", \"tags\": [\"new_fact\"], \"cost_categories\": []}, {\"old\": [\"O25\"], \"new\": [\"N26\"], \"label\": \"reworded\", \"old_quote\": \"We also ran customer workshops to understand adoption barriers and simplify the user interface.\", \"new_quote\": \"Customer workshops were used to identify usability barriers and simplify the dashboard\", \"note\": \"Workshops kept; adoption barriers become usability barriers, interface becomes dashboard\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O27\"], \"new\": [\"N26\"], \"label\": \"reworded\", \"old_quote\": \"We documented our experiments and held regular reviews to decide which approaches to take forward.\", \"new_quote\": \"we documented each experiment and held regular technical reviews to decide which approaches to carry forward\", \"note\": \"Same documentation and review activity, now described as 'technical reviews'\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O26\"], \"new\": [], \"label\": \"removed\", \"old_quote\": \"To support collaborative development and customer relationship management, we purchased company-wide productivity and CRM licences and integrated these into our project workflows, using them to track pilot feedback and manage beta onboarding.\", \"new_quote\": \"\", \"note\": \"Purchase of productivity and CRM licences no longer described\", \"tags\": [\"removed_commercial_or_routine\", \"boundary_tightened\"], \"cost_categories\": [\"software\"]}, {\"old\": [], \"new\": [\"N25\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"During August and September 2023 we compared alternative anomaly-scoring methods and adjusted the triage thresholds using precision–recall analysis.\", \"note\": \"Adds Aug–Sep 2023 comparison of anomaly-scoring methods and threshold tuning\", \"tags\": [\"new_fact\"], \"cost_categories\": []}, {\"old\": [\"O28\"], \"new\": [\"N27\"], \"label\": \"strengthened\", \"old_quote\": \"By the end of the period we had a working prototype and several pilot deployments\", \"new_quote\": \"By January 2024 we had a working prototype deployed in several pilot environments.\", \"note\": \"Prototype milestone now dated January 2024 instead of end of period\", \"tags\": [\"new_fact\"], \"cost_categories\": []}, {\"old\": [\"O28\"], \"new\": [\"N28\"], \"label\": \"strengthened\", \"old_quote\": \"and we began planning the transition to routine product development and commercial rollout.\", \"new_quote\": \"The R&D phase concluded at the end of March 2024 with the validated prototype and the experimental findings; subsequent hardening, packaging, sales and customer-support activity constituted routine product development and commercial rollout.\", \"note\": \"R&D now closes March 2024; hardening, sales and support classed routine\", \"tags\": [\"boundary_tightened\", \"new_fact\"], \"cost_categories\": []}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O21"
+    ],
+    "new": [
+     "N21"
+    ],
+    "label": "reworded",
+    "old_quote": "We tackled these uncertainties through an iterative development programme running from April 2023 through to March 2024.",
+    "new_quote": "Work proceeded as an iterative experimental programme from April 2023 to March 2024.",
+    "note": "Same period, but 'development programme' is now 'experimental programme'",
+    "tags": [
+     "eligibility_vocabulary"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O22"
+    ],
+    "new": [
+     "N22"
+    ],
+    "label": "reworded",
+    "old_quote": "The team worked in two-week sprints, building prototypes and testing them with a small group of beta customers.",
+    "new_quote": "The team ran two-week sprints, building prototypes and evaluating them with a small group of beta customers.",
+    "note": "Sprints unchanged; 'testing' with beta customers reworded as 'evaluating'",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O23"
+    ],
+    "new": [
+     "N23"
+    ],
+    "label": "reworded",
+    "old_quote": "We used cloud computing to train and evaluate models, and refined our algorithms based on feedback and observed performance.",
+    "new_quote": "We used cloud computing to train and test candidate models, and refined the algorithms in response to observed performance.",
+    "note": "Cloud training retained; models now called 'candidate models', feedback wording trimmed",
+    "tags": [],
+    "cost_categories": [
+     "cloud_computing"
+    ]
+   },
+   {
+    "old": [
+     "O24"
+    ],
+    "new": [
+     "N24"
+    ],
+    "label": "strengthened",
+    "old_quote": "When initial models produced too many false positives, we re-engineered the feature extraction and added a feedback loop so that analysts could label alerts and improve the model over time.",
+    "new_quote": "In June 2023, initial models generated excessive false positives; we therefore re-engineered the feature-extraction pipeline and introduced an analyst-labelling feedback loop to improve the model over successive iterations.",
+    "note": "Adds June 2023 date, feature-extraction pipeline and successive iterations",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O25"
+    ],
+    "new": [
+     "N26"
+    ],
+    "label": "reworded",
+    "old_quote": "We also ran customer workshops to understand adoption barriers and simplify the user interface.",
+    "new_quote": "Customer workshops were used to identify usability barriers and simplify the dashboard",
+    "note": "Workshops kept; adoption barriers become usability barriers, interface becomes dashboard",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O27"
+    ],
+    "new": [
+     "N26"
+    ],
+    "label": "reworded",
+    "old_quote": "We documented our experiments and held regular reviews to decide which approaches to take forward.",
+    "new_quote": "we documented each experiment and held regular technical reviews to decide which approaches to carry forward",
+    "note": "Same documentation and review activity, now described as 'technical reviews'",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O26"
+    ],
+    "new": [],
+    "label": "removed",
+    "old_quote": "To support collaborative development and customer relationship management, we purchased company-wide productivity and CRM licences and integrated these into our project workflows, using them to track pilot feedback and manage beta onboarding.",
+    "new_quote": "",
+    "note": "Purchase of productivity and CRM licences no longer described",
+    "tags": [
+     "removed_commercial_or_routine",
+     "boundary_tightened"
+    ],
+    "cost_categories": [
+     "software"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N25"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "During August and September 2023 we compared alternative anomaly-scoring methods and adjusted the triage thresholds using precision–recall analysis.",
+    "note": "Adds Aug–Sep 2023 comparison of anomaly-scoring methods and threshold tuning",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O28"
+    ],
+    "new": [
+     "N27"
+    ],
+    "label": "strengthened",
+    "old_quote": "By the end of the period we had a working prototype and several pilot deployments",
+    "new_quote": "By January 2024 we had a working prototype deployed in several pilot environments.",
+    "note": "Prototype milestone now dated January 2024 instead of end of period",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O28"
+    ],
+    "new": [
+     "N28"
+    ],
+    "label": "strengthened",
+    "old_quote": "and we began planning the transition to routine product development and commercial rollout.",
+    "new_quote": "The R&D phase concluded at the end of March 2024 with the validated prototype and the experimental findings; subsequent hardening, packaging, sales and customer-support activity constituted routine product development and commercial rollout.",
+    "note": "R&D now closes March 2024; hardening, sales and support classed routine",
+    "tags": [
+     "boundary_tightened",
+     "new_fact"
+    ],
+    "cost_categories": []
+   }
+  ]
+ }
+}

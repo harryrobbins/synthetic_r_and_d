@@ -1,0 +1,208 @@
+{
+ "key": "689bc3d2542baa8dd17d",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:33:43",
+ "seconds": 31.6,
+ "attempt": 1,
+ "meta": {
+  "pair": "N087",
+  "project": "Distributed multi-site patient-flow scheduling engine"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Distributed multi-site patient-flow scheduling engine\nProject in the AMENDED claim: Distributed multi-site patient-flow scheduling engine\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO1: The existing VitalPath scheduler, built on a single-tenant PostgreSQL queue with optimistic locking, achieved a p95 latency of 3.1 seconds at 1,200 concurrent sessions but failed to converge beyond two sites; no readily available solution existed for the multi-site constraint problem we faced.\nO2: We sought to achieve an appreciable advance beyond these published limits, targeting sub-500 ms p95 conflict resolution across eight sites and 20,000 concurrent sessions.\nNEW sentences not present unchanged in the original:\nN1: The existing VitalPath scheduler, built on a single-tenant PostgreSQL queue with optimistic locking, achieved a p95 latency of 3.1 seconds at 1,200 concurrent sessions but did not converge reliably beyond two sites; at that stage no readily available solution addressed the multi-site constraint problem with which we were concerned.\nN2: We therefore sought an appreciable advance beyond these published limits, targeting sub-500 ms p95 conflict resolution across eight sites and 20,000 concurrent sessions.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO3: The advance sought was an industry-leading distributed scheduling engine achieving p95 conflict resolution below 500 ms across eight NHS trust sites and 20,000 concurrent clinic sessions, with deterministic conflict resolution and no double-booking under network partition.\nO4: Published methods sat at 2.4 s p95 at 5,000 sessions and 11.6 minutes per 100 appointments; our target represented a 4.8× latency improvement and an order-of-magnitude reduction in manual conflict handling.\nO5: We also sought linear horizontal scalability to 64 nodes with less than 5% throughput degradation per added node, a capability absent from the 2024 FHIR guide and from the single-tenant VitalPath architecture.\nNEW sentences not present unchanged in the original:\nN3: The advance sought was an industry-leading distributed scheduling engine that would achieve p95 conflict resolution below 500 ms across eight NHS trust sites and 20,000 concurrent clinic sessions, with deterministic conflict resolution and no double-booking under network partition.\nN4: Published methods were reported at 2.4 s p95 at 5,000 sessions and at 11.6 minutes per 100 appointments; our target therefore represented a 4.8× latency improvement and an order-of-magnitude reduction in manual conflict handling.\nN5: We further sought linear horizontal scalability to 64 nodes with less than 5% throughput degradation per added node, a capability that was absent both from the 2024 FHIR guide and from the single-tenant VitalPath architecture.\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO6: It was uncertain whether a novel CRDT-based appointment slot could preserve the strong consistency required by clinical safety rules while meeting the latency target; the interaction between vector-clock conflict resolution and the FHIR R4 slot state machine was not documented in any published method.\nO7: It was likewise uncertain whether the chosen Raft consensus group could sustain 20,000 sessions without leader hotspots, since the 2023 Adeyemi benchmarks topped out at 5,000 and did not report tail latency under partition.\nO8: A competent professional could not readily resolve these questions from the literature because no published study combined CRDT slot semantics with Raft-replicated scheduling under NHS clinical safety constraints, and because the failure modes only emerged under multi-site partition simulations that had to be built specifically for this project.\nNEW sentences not present unchanged in the original:\nN6: It was uncertain whether a novel CRDT-based appointment slot could preserve the strong consistency required by clinical safety rules while meeting the latency target, since the interaction between vector-clock conflict resolution and the FHIR R4 slot state machine was not documented in any published method.\nN7: It was likewise uncertain whether the chosen Raft consensus group could sustain 20,000 sessions without leader hotspots, because the 2023 Adeyemi benchmarks topped out at 5,000 and did not report tail latency under partition.\nN8: A competent professional could not readily resolve these questions from the literature, both because no published study combined CRDT slot semantics with Raft-replicated scheduling under NHS clinical safety constraints and because the relevant failure modes only emerged under multi-site partition simulations that had to be built specifically for this project.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO9: Iteration 1 (March 2025) used pure CRDTs and failed clinical safety validation because concurrent slot holds could both confirm, producing double-booking in 0.7% of 10,000 simulated appointments.\nO10: Iteration 2 (May 2025) introduced a Raft-authoritative slot lease and reduced double-booking to zero but raised p95 latency to 1.8 s at 12,000 sessions, missing target.\nO11: Iteration 3 (July 2025) sharded the Raft groups by trust and added a read-only CRDT cache, achieving 410 ms p95 at 20,000 sessions and linear scaling to 64 nodes.\nNEW sentences not present unchanged in the original:\nN9: Iteration 1, in March 2025, used pure CRDTs and failed clinical safety validation because concurrent slot holds could both confirm, producing double-booking in 0.7% of 10,000 simulated appointments.\nN10: Iteration 2, in May 2025, introduced a Raft-authoritative slot lease and reduced double-booking to zero but raised p95 latency to 1.8 s at 12,000 sessions, missing the target.\nN11: Iteration 3, in July 2025, sharded the Raft groups by trust and added a read-only CRDT cache, achieving 410 ms p95 at 20,000 sessions and linear scaling to 64 nodes.\nN12: Throughout March to September 2025 the engineering team used licensed discrete-event simulation software, Orrinvale SimGrid 6.2, to construct the multi-site partition scenarios and replay the 20,000-session workloads.",
+ "usage": {
+  "completion_tokens": 4430,
+  "prompt_tokens": 2301,
+  "total_tokens": 6731,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2639
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1533
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\"],\"new\":[\"N1\"],\"label\":\"reworded\",\"old_quote\":\"The existing VitalPath scheduler, built on a single-tenant PostgreSQL queue with optimistic locking, achieved a p95 latency of 3.1 seconds at 1,200 concurrent sessions but failed to converge beyond two sites; no readily available solution existed for the multi-site constraint problem we faced.\",\"new_quote\":\"The existing VitalPath scheduler, built on a single-tenant PostgreSQL queue with optimistic locking, achieved a p95 latency of 3.1 seconds at 1,200 concurrent sessions but did not converge reliably beyond two sites; at that stage no readily available solution addressed the multi-site constraint problem with which we were concerned.\",\"note\":\"Reworded baseline; no factual change to the measured latency or two-site limit.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N2\"],\"label\":\"reworded\",\"old_quote\":\"We sought to achieve an appreciable advance beyond these published limits, targeting sub-500 ms p95 conflict resolution across eight sites and 20,000 concurrent sessions.\",\"new_quote\":\"We therefore sought an appreciable advance beyond these published limits, targeting sub-500 ms p95 conflict resolution across eight sites and 20,000 concurrent sessions.\",\"note\":\"Only adds 'therefore'; targets are unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N3\"],\"label\":\"reworded\",\"old_quote\":\"The advance sought was an industry-leading distributed scheduling engine achieving p95 conflict resolution below 500 ms across eight NHS trust sites and 20,000 concurrent clinic sessions, with deterministic conflict resolution and no double-booking under network partition.\",\"new_quote\":\"The advance sought was an industry-leading distributed scheduling engine that would achieve p95 conflict resolution below 500 ms across eight NHS trust sites and 20,000 concurrent clinic sessions, with deterministic conflict resolution and no double-booking under network partition.\",\"note\":\"Wording only; same advance sought and same targets.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N4\"],\"label\":\"reworded\",\"old_quote\":\"Published methods sat at 2.4 s p95 at 5,000 sessions and 11.6 minutes per 100 appointments; our target represented a 4.8× latency improvement and an order-of-magnitude reduction in manual conflict handling.\",\"new_quote\":\"Published methods were reported at 2.4 s p95 at 5,000 sessions and at 11.6 minutes per 100 appointments; our target therefore represented a 4.8× latency improvement and an order-of-magnitude reduction in manual conflict handling.\",\"note\":\"Rewording only; benchmark figures and improvement targets unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N5\"],\"label\":\"reworded\",\"old_quote\":\"We also sought linear horizontal scalability to 64 nodes with less than 5% throughput degradation per added node, a capability absent from the 2024 FHIR guide and from the single-tenant VitalPath architecture.\",\"new_quote\":\"We further sought linear horizontal scalability to 64 nodes with less than 5% throughput degradation per added node, a capability that was absent both from the 2024 FHIR guide and from the single-tenant VitalPath architecture.\",\"note\":\"Wording only; scalability target and cited sources unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[\"N6\"],\"label\":\"reworded\",\"old_quote\":\"It was uncertain whether a novel CRDT-based appointment slot could preserve the strong consistency required by clinical safety rules while meeting the latency target; the interaction between vector-clock conflict resolution and the FHIR R4 slot state machine was not documented in any published method.\",\"new_quote\":\"It was uncertain whether a novel CRDT-based appointment slot could preserve the strong consistency required by clinical safety rules while meeting the latency target, since the interaction between vector-clock conflict resolution and the FHIR R4 slot state machine was not documented in any published method.\",\"note\":\"Rewording only; same uncertainty and same missing documentation.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N7\"],\"label\":\"reworded\",\"old_quote\":\"It was likewise uncertain whether the chosen Raft consensus group could sustain 20,000 sessions without leader hotspots, since the 2023 Adeyemi benchmarks topped out at 5,000 and did not report tail latency under partition.\",\"new_quote\":\"It was likewise uncertain whether the chosen Raft consensus group could sustain 20,000 sessions without leader hotspots, because the 2023 Adeyemi benchmarks topped out at 5,000 and did not report tail latency under partition.\",\"note\":\"Only 'since' changed to 'because'; uncertainty unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[\"N8\"],\"label\":\"reworded\",\"old_quote\":\"A competent professional could not readily resolve these questions from the literature because no published study combined CRDT slot semantics with Raft-replicated scheduling under NHS clinical safety constraints, and because the failure modes only emerged under multi-site partition simulations that had to be built specifically for this project.\",\"new_quote\":\"A competent professional could not readily resolve these questions from the literature, both because no published study combined CRDT slot semantics with Raft-replicated scheduling under NHS clinical safety constraints and because the relevant failure modes only emerged under multi-site partition simulations that had to be built specifically for this project.\",\"note\":\"Wording only; same rationale about literature and project-specific simulations.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N9\"],\"label\":\"reworded\",\"old_quote\":\"Iteration 1 (March 2025) used pure CRDTs and failed clinical safety validation because concurrent slot holds could both confirm, producing double-booking in 0.7% of 10,000 simulated appointments.\",\"new_quote\":\"Iteration 1, in March 2025, used pure CRDTs and failed clinical safety validation because concurrent slot holds could both confirm, producing double-booking in 0.7% of 10,000 simulated appointments.\",\"note\":\"Only date formatting changed; iteration result unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O10\"],\"new\":[\"N10\"],\"label\":\"reworded\",\"old_quote\":\"Iteration 2 (May 2025) introduced a Raft-authoritative slot lease and reduced double-booking to zero but raised p95 latency to 1.8 s at 12,000 sessions, missing target.\",\"new_quote\":\"Iteration 2, in May 2025, introduced a Raft-authoritative slot lease and reduced double-booking to zero but raised p95 latency to 1.8 s at 12,000 sessions, missing the target.\",\"note\":\"Only date formatting and article changed; same result and latency.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O11\"],\"new\":[\"N11\"],\"label\":\"reworded\",\"old_quote\":\"Iteration 3 (July 2025) sharded the Raft groups by trust and added a read-only CRDT cache, achieving 410 ms p95 at 20,000 sessions and linear scaling to 64 nodes.\",\"new_quote\":\"Iteration 3, in July 2025, sharded the Raft groups by trust and added a read-only CRDT cache, achieving 410 ms p95 at 20,000 sessions and linear scaling to 64 nodes.\",\"note\":\"Only date formatting changed; iteration result unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N12\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"Throughout March to September 2025 the engineering team used licensed discrete-event simulation software, Orrinvale SimGrid 6.2, to construct the multi-site partition scenarios and replay the 20,000-session workloads.\",\"note\":\"Adds use of Orrinvale SimGrid 6.2 for partition simulation and workload replay.\",\"tags\":[\"new_fact\",\"scope_broadened\"],\"cost_categories\":[\"staffing_costs\",\"software\"]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "The existing VitalPath scheduler, built on a single-tenant PostgreSQL queue with optimistic locking, achieved a p95 latency of 3.1 seconds at 1,200 concurrent sessions but failed to converge beyond two sites; no readily available solution existed for the multi-site constraint problem we faced.",
+    "new_quote": "The existing VitalPath scheduler, built on a single-tenant PostgreSQL queue with optimistic locking, achieved a p95 latency of 3.1 seconds at 1,200 concurrent sessions but did not converge reliably beyond two sites; at that stage no readily available solution addressed the multi-site constraint problem with which we were concerned.",
+    "note": "Reworded baseline; no factual change to the measured latency or two-site limit.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "We sought to achieve an appreciable advance beyond these published limits, targeting sub-500 ms p95 conflict resolution across eight sites and 20,000 concurrent sessions.",
+    "new_quote": "We therefore sought an appreciable advance beyond these published limits, targeting sub-500 ms p95 conflict resolution across eight sites and 20,000 concurrent sessions.",
+    "note": "Only adds 'therefore'; targets are unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "The advance sought was an industry-leading distributed scheduling engine achieving p95 conflict resolution below 500 ms across eight NHS trust sites and 20,000 concurrent clinic sessions, with deterministic conflict resolution and no double-booking under network partition.",
+    "new_quote": "The advance sought was an industry-leading distributed scheduling engine that would achieve p95 conflict resolution below 500 ms across eight NHS trust sites and 20,000 concurrent clinic sessions, with deterministic conflict resolution and no double-booking under network partition.",
+    "note": "Wording only; same advance sought and same targets.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "Published methods sat at 2.4 s p95 at 5,000 sessions and 11.6 minutes per 100 appointments; our target represented a 4.8× latency improvement and an order-of-magnitude reduction in manual conflict handling.",
+    "new_quote": "Published methods were reported at 2.4 s p95 at 5,000 sessions and at 11.6 minutes per 100 appointments; our target therefore represented a 4.8× latency improvement and an order-of-magnitude reduction in manual conflict handling.",
+    "note": "Rewording only; benchmark figures and improvement targets unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "We also sought linear horizontal scalability to 64 nodes with less than 5% throughput degradation per added node, a capability absent from the 2024 FHIR guide and from the single-tenant VitalPath architecture.",
+    "new_quote": "We further sought linear horizontal scalability to 64 nodes with less than 5% throughput degradation per added node, a capability that was absent both from the 2024 FHIR guide and from the single-tenant VitalPath architecture.",
+    "note": "Wording only; scalability target and cited sources unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "reworded",
+    "old_quote": "It was uncertain whether a novel CRDT-based appointment slot could preserve the strong consistency required by clinical safety rules while meeting the latency target; the interaction between vector-clock conflict resolution and the FHIR R4 slot state machine was not documented in any published method.",
+    "new_quote": "It was uncertain whether a novel CRDT-based appointment slot could preserve the strong consistency required by clinical safety rules while meeting the latency target, since the interaction between vector-clock conflict resolution and the FHIR R4 slot state machine was not documented in any published method.",
+    "note": "Rewording only; same uncertainty and same missing documentation.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "It was likewise uncertain whether the chosen Raft consensus group could sustain 20,000 sessions without leader hotspots, since the 2023 Adeyemi benchmarks topped out at 5,000 and did not report tail latency under partition.",
+    "new_quote": "It was likewise uncertain whether the chosen Raft consensus group could sustain 20,000 sessions without leader hotspots, because the 2023 Adeyemi benchmarks topped out at 5,000 and did not report tail latency under partition.",
+    "note": "Only 'since' changed to 'because'; uncertainty unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "A competent professional could not readily resolve these questions from the literature because no published study combined CRDT slot semantics with Raft-replicated scheduling under NHS clinical safety constraints, and because the failure modes only emerged under multi-site partition simulations that had to be built specifically for this project.",
+    "new_quote": "A competent professional could not readily resolve these questions from the literature, both because no published study combined CRDT slot semantics with Raft-replicated scheduling under NHS clinical safety constraints and because the relevant failure modes only emerged under multi-site partition simulations that had to be built specifically for this project.",
+    "note": "Wording only; same rationale about literature and project-specific simulations.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "reworded",
+    "old_quote": "Iteration 1 (March 2025) used pure CRDTs and failed clinical safety validation because concurrent slot holds could both confirm, producing double-booking in 0.7% of 10,000 simulated appointments.",
+    "new_quote": "Iteration 1, in March 2025, used pure CRDTs and failed clinical safety validation because concurrent slot holds could both confirm, producing double-booking in 0.7% of 10,000 simulated appointments.",
+    "note": "Only date formatting changed; iteration result unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "reworded",
+    "old_quote": "Iteration 2 (May 2025) introduced a Raft-authoritative slot lease and reduced double-booking to zero but raised p95 latency to 1.8 s at 12,000 sessions, missing target.",
+    "new_quote": "Iteration 2, in May 2025, introduced a Raft-authoritative slot lease and reduced double-booking to zero but raised p95 latency to 1.8 s at 12,000 sessions, missing the target.",
+    "note": "Only date formatting and article changed; same result and latency.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "reworded",
+    "old_quote": "Iteration 3 (July 2025) sharded the Raft groups by trust and added a read-only CRDT cache, achieving 410 ms p95 at 20,000 sessions and linear scaling to 64 nodes.",
+    "new_quote": "Iteration 3, in July 2025, sharded the Raft groups by trust and added a read-only CRDT cache, achieving 410 ms p95 at 20,000 sessions and linear scaling to 64 nodes.",
+    "note": "Only date formatting changed; iteration result unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N12"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Throughout March to September 2025 the engineering team used licensed discrete-event simulation software, Orrinvale SimGrid 6.2, to construct the multi-site partition scenarios and replay the 20,000-session workloads.",
+    "note": "Adds use of Orrinvale SimGrid 6.2 for partition simulation and workload replay.",
+    "tags": [
+     "new_fact",
+     "scope_broadened"
+    ],
+    "cost_categories": [
+     "staffing_costs",
+     "software"
+    ]
+   }
+  ]
+ }
+}

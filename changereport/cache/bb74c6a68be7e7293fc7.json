@@ -1,0 +1,232 @@
+{
+ "key": "bb74c6a68be7e7293fc7",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:31:27",
+ "seconds": 58.3,
+ "attempt": 1,
+ "meta": {
+  "pair": "N069",
+  "project": "Adaptive thermal compensation for precision boring of aluminium valve bodies"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Adaptive thermal compensation for precision boring of aluminium valve bodies\nProject in the AMENDED claim: Adaptive thermal compensation for precision boring of aluminium valve bodies\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO13: Three matters could not be resolved from the literature or from our November 2024 trials.\nO14: First, the relative contribution of spindle growth, ball-screw growth and workpiece thermal expansion to the measured drift was unknown for this machine and part; published models assumed a dominant spindle term that our 26 µm linear-offset trial suggested was not the whole story.\nO15: Second, whether a low-cost sensor set (coolant temperature, spindle-bearing thermocouples and a single air-temperature probe) would give enough observability to predict drift to ±3 µm, or whether linear-scale feedback would be needed, was not established; the published sensor-fusion work used scale feedback that our machine lacks.\nO16: Third, whether the tool-wear signal could be separated from thermal drift when both produce a slow change in bore diameter.\nO17: A competent professional could not have resolved these without experiment because the machine's thermal response is specific to its structure, its duty cycle and the local airflow in our unit, none of which is captured by generic models.\nNEW sentences not present unchanged in the original:\nN10: At the outset it was not known how the overall drift divided between spindle growth, ball-screw growth and thermal expansion of the workpiece itself, and our earlier fixed-offset attempt suggested that the published assumption of a dominant spindle effect did not hold for this machine.\nN11: It was also uncertain whether a low-cost sensor set could give sufficient observability to predict the drift accurately, or whether additional feedback would be required that the machine did not have.\nN12: A third question was whether thermal drift could be separated from tool wear, given that both change bore diameter slowly and in the same direction.\nN13: Alongside these technical questions, the team needed to establish whether the solution could be deployed cost-effectively across the machine shop and whether the development could be completed within the programme window alongside existing production commitments.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO18: Work started on 13 January 2025 with a 12-hour instrumented test in which we logged 24 thermocouples on the machine structure, coolant temperature and bore diameter every 90 seconds.\nO19: The data showed that the ball-screw contributed about 60% of the drift and the spindle only 25%, contrary to the published assumption; a compensation model built on that assumption on 3 February 2025 reduced drift only to 31 µm.\nO20: We then tested a lumped-capacitance model with separate time constants for screw and spindle, which reached 18 µm in a trial on 26 February 2025 but was unstable when the shop doors were opened, because the air-temperature step entered the model as a false spindle event.\nO21: Adding a first-order air-temperature filter on 19 March 2025 stabilised the model at 14 µm.\nO22: A trial on 8 April 2025 failed when tool wear and thermal drift were confused, producing a 22 µm overshoot; we separated them by adding a spindle-load signal and a cut-by-cut regression, validated on 21 May 2025.\nO23: Final capability was demonstrated on 17 July 2025 at ±4.6 µm over 60 parts.\nO24: R&D closed on 25 July 2025 and the compensation was thereafter a standard production setting.\nNEW sentences not present unchanged in the original:\nN14: Work started in January 2025 with an instrumented test in which temperatures around the machine structure, the coolant and the bore measurements were logged continuously through a full production day.\nN15: The data showed that the ball-screw contributed more of the drift than had been assumed, and an early model built on the published assumption gave only a modest improvement.\nN16: The team then developed a lumped-capacitance model with separate time constants for screw and spindle, which performed well in steady conditions but became unstable when shop doors were opened, as the air-temperature step was interpreted as a spindle event.\nN17: A first-order filter on the air-temperature input resolved this and brought the error within the target band.\nN18: A subsequent trial exposed confusion between tool wear and thermal drift, corrected by adding a spindle-load signal and a cut-by-cut regression.\nN19: Capability was demonstrated in mid-2025 and the compensation became a standard production setting thereafter.",
+ "usage": {
+  "completion_tokens": 11527,
+  "prompt_tokens": 1938,
+  "total_tokens": 13465,
+  "completion_tokens_details": {
+   "reasoning_tokens": 9845
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1170
+ },
+ "raw_content": "{\"items\": [{\"old\": [\"O13\"], \"new\": [], \"label\": \"removed\", \"old_quote\": \"Three matters could not be resolved from the literature or from our November 2024 trials.\", \"new_quote\": \"\", \"note\": \"Removes summary sentence on three unresolved matters\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O14\"], \"new\": [\"N10\"], \"label\": \"weakened\", \"old_quote\": \"First, the relative contribution of spindle growth, ball-screw growth and workpiece thermal expansion to the measured drift was unknown for this machine and part; published models assumed a dominant spindle term that our 26 µm linear-offset trial suggested was not the whole story.\", \"new_quote\": \"At the outset it was not known how the overall drift divided between spindle growth, ball-screw growth and thermal expansion of the workpiece itself, and our earlier fixed-offset attempt suggested that the published assumption of a dominant spindle effect did not hold for this machine.\", \"note\": \"Removes 26 µm trial detail from unresolved spindle contribution\", \"tags\": [\"specificity_reduced\"], \"cost_categories\": []}, {\"old\": [\"O15\"], \"new\": [\"N11\"], \"label\": \"weakened\", \"old_quote\": \"Second, whether a low-cost sensor set (coolant temperature, spindle-bearing thermocouples and a single air-temperature probe) would give enough observability to predict drift to ±3 µm, or whether linear-scale feedback would be needed, was not established; the published sensor-fusion work used scale feedback that our machine lacks.\", \"new_quote\": \"It was also uncertain whether a low-cost sensor set could give sufficient observability to predict the drift accurately, or whether additional feedback would be required that the machine did not have.\", \"note\": \"Drops ±3 µm target and linear-scale feedback detail\", \"tags\": [\"specificity_reduced\"], \"cost_categories\": []}, {\"old\": [\"O16\"], \"new\": [\"N12\"], \"label\": \"reworded\", \"old_quote\": \"Third, whether the tool-wear signal could be separated from thermal drift when both produce a slow change in bore diameter.\", \"new_quote\": \"A third question was whether thermal drift could be separated from tool wear, given that both change bore diameter slowly and in the same direction.\", \"note\": \"Adds that both effects change bore diameter in same direction\", \"tags\": [\"new_fact\"], \"cost_categories\": []}, {\"old\": [\"O17\"], \"new\": [], \"label\": \"removed\", \"old_quote\": \"A competent professional could not have resolved these without experiment because the machine's thermal response is specific to its structure, its duty cycle and the local airflow in our unit, none of which is captured by generic models.\", \"new_quote\": \"\", \"note\": \"Removes competent-professional and machine-specific justification\", \"tags\": [], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N13\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"Alongside these technical questions, the team needed to establish whether the solution could be deployed cost-effectively across the machine shop and whether the development could be completed within the programme window alongside existing production commitments.\", \"note\": \"Adds commercial deployment and programme-window concerns\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O18\"], \"new\": [\"N14\"], \"label\": \"weakened\", \"old_quote\": \"Work started on 13 January 2025 with a 12-hour instrumented test in which we logged 24 thermocouples on the machine structure, coolant temperature and bore diameter every 90 seconds.\", \"new_quote\": \"Work started in January 2025 with an instrumented test in which temperatures around the machine structure, the coolant and the bore measurements were logged continuously through a full production day.\", \"note\": \"Removes exact date, 24 thermocouples and 90-second logging interval\", \"tags\": [\"specificity_reduced\"], \"cost_categories\": []}, {\"old\": [\"O19\"], \"new\": [\"N15\"], \"label\": \"weakened\", \"old_quote\": \"The data showed that the ball-screw contributed about 60% of the drift and the spindle only 25%, contrary to the published assumption; a compensation model built on that assumption on 3 February 2025 reduced drift only to 31 µm.\", \"new_quote\": \"The data showed that the ball-screw contributed more of the drift than had been assumed, and an early model built on the published assumption gave only a modest improvement.\", \"note\": \"Drops 60%/25%, 31 µm result and 3 February date\", \"tags\": [\"specificity_reduced\"], \"cost_categories\": []}, {\"old\": [\"O20\"], \"new\": [\"N16\"], \"label\": \"reworded\", \"old_quote\": \"We then tested a lumped-capacitance model with separate time constants for screw and spindle, which reached 18 µm in a trial on 26 February 2025 but was unstable when the shop doors were opened, because the air-temperature step entered the model as a false spindle event.\", \"new_quote\": \"The team then developed a lumped-capacitance model with separate time constants for screw and spindle, which performed well in steady conditions but became unstable when shop doors were opened, as the air-temperature step was interpreted as a spindle event.\", \"note\": \"Removes 18 µm result and date; adds steady-condition performance\", \"tags\": [\"specificity_reduced\"], \"cost_categories\": []}, {\"old\": [\"O21\"], \"new\": [\"N17\"], \"label\": \"weakened\", \"old_quote\": \"Adding a first-order air-temperature filter on 19 March 2025 stabilised the model at 14 µm.\", \"new_quote\": \"A first-order filter on the air-temperature input resolved this and brought the error within the target band.\", \"note\": \"Replaces 14 µm result and date with within-target wording\", \"tags\": [\"specificity_reduced\"], \"cost_categories\": []}, {\"old\": [\"O22\"], \"new\": [\"N18\"], \"label\": \"weakened\", \"old_quote\": \"A trial on 8 April 2025 failed when tool wear and thermal drift were confused, producing a 22 µm overshoot; we separated them by adding a spindle-load signal and a cut-by-cut regression, validated on 21 May 2025.\", \"new_quote\": \"A subsequent trial exposed confusion between tool wear and thermal drift, corrected by adding a spindle-load signal and a cut-by-cut regression.\", \"note\": \"Drops 8 April/21 May dates and 22 µm overshoot\", \"tags\": [\"specificity_reduced\"], \"cost_categories\": []}, {\"old\": [\"O23\"], \"new\": [\"N19\"], \"label\": \"weakened\", \"old_quote\": \"Final capability was demonstrated on 17 July 2025 at ±4.6 µm over 60 parts.\", \"new_quote\": \"Capability was demonstrated in mid-2025 and the compensation became a standard production setting thereafter.\", \"note\": \"Replaces 17 July 2025, ±4.6 µm, 60 parts with mid-2025 capability\", \"tags\": [\"specificity_reduced\"], \"cost_categories\": []}, {\"old\": [\"O24\"], \"new\": [\"N19\"], \"label\": \"weakened\", \"old_quote\": \"R&D closed on 25 July 2025 and the compensation was thereafter a standard production setting.\", \"new_quote\": \"Capability was demonstrated in mid-2025 and the compensation became a standard production setting thereafter.\", \"note\": \"Removes R&D closure date; retains production-setting statement\", \"tags\": [\"specificity_reduced\"], \"cost_categories\": []}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [],
+    "label": "removed",
+    "old_quote": "Three matters could not be resolved from the literature or from our November 2024 trials.",
+    "new_quote": "",
+    "note": "Removes summary sentence on three unresolved matters",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "weakened",
+    "old_quote": "First, the relative contribution of spindle growth, ball-screw growth and workpiece thermal expansion to the measured drift was unknown for this machine and part; published models assumed a dominant spindle term that our 26 µm linear-offset trial suggested was not the whole story.",
+    "new_quote": "At the outset it was not known how the overall drift divided between spindle growth, ball-screw growth and thermal expansion of the workpiece itself, and our earlier fixed-offset attempt suggested that the published assumption of a dominant spindle effect did not hold for this machine.",
+    "note": "Removes 26 µm trial detail from unresolved spindle contribution",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O15"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "weakened",
+    "old_quote": "Second, whether a low-cost sensor set (coolant temperature, spindle-bearing thermocouples and a single air-temperature probe) would give enough observability to predict drift to ±3 µm, or whether linear-scale feedback would be needed, was not established; the published sensor-fusion work used scale feedback that our machine lacks.",
+    "new_quote": "It was also uncertain whether a low-cost sensor set could give sufficient observability to predict the drift accurately, or whether additional feedback would be required that the machine did not have.",
+    "note": "Drops ±3 µm target and linear-scale feedback detail",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O16"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "reworded",
+    "old_quote": "Third, whether the tool-wear signal could be separated from thermal drift when both produce a slow change in bore diameter.",
+    "new_quote": "A third question was whether thermal drift could be separated from tool wear, given that both change bore diameter slowly and in the same direction.",
+    "note": "Adds that both effects change bore diameter in same direction",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O17"
+    ],
+    "new": [],
+    "label": "removed",
+    "old_quote": "A competent professional could not have resolved these without experiment because the machine's thermal response is specific to its structure, its duty cycle and the local airflow in our unit, none of which is captured by generic models.",
+    "new_quote": "",
+    "note": "Removes competent-professional and machine-specific justification",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N13"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Alongside these technical questions, the team needed to establish whether the solution could be deployed cost-effectively across the machine shop and whether the development could be completed within the programme window alongside existing production commitments.",
+    "note": "Adds commercial deployment and programme-window concerns",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O18"
+    ],
+    "new": [
+     "N14"
+    ],
+    "label": "weakened",
+    "old_quote": "Work started on 13 January 2025 with a 12-hour instrumented test in which we logged 24 thermocouples on the machine structure, coolant temperature and bore diameter every 90 seconds.",
+    "new_quote": "Work started in January 2025 with an instrumented test in which temperatures around the machine structure, the coolant and the bore measurements were logged continuously through a full production day.",
+    "note": "Removes exact date, 24 thermocouples and 90-second logging interval",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O19"
+    ],
+    "new": [
+     "N15"
+    ],
+    "label": "weakened",
+    "old_quote": "The data showed that the ball-screw contributed about 60% of the drift and the spindle only 25%, contrary to the published assumption; a compensation model built on that assumption on 3 February 2025 reduced drift only to 31 µm.",
+    "new_quote": "The data showed that the ball-screw contributed more of the drift than had been assumed, and an early model built on the published assumption gave only a modest improvement.",
+    "note": "Drops 60%/25%, 31 µm result and 3 February date",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O20"
+    ],
+    "new": [
+     "N16"
+    ],
+    "label": "reworded",
+    "old_quote": "We then tested a lumped-capacitance model with separate time constants for screw and spindle, which reached 18 µm in a trial on 26 February 2025 but was unstable when the shop doors were opened, because the air-temperature step entered the model as a false spindle event.",
+    "new_quote": "The team then developed a lumped-capacitance model with separate time constants for screw and spindle, which performed well in steady conditions but became unstable when shop doors were opened, as the air-temperature step was interpreted as a spindle event.",
+    "note": "Removes 18 µm result and date; adds steady-condition performance",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O21"
+    ],
+    "new": [
+     "N17"
+    ],
+    "label": "weakened",
+    "old_quote": "Adding a first-order air-temperature filter on 19 March 2025 stabilised the model at 14 µm.",
+    "new_quote": "A first-order filter on the air-temperature input resolved this and brought the error within the target band.",
+    "note": "Replaces 14 µm result and date with within-target wording",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O22"
+    ],
+    "new": [
+     "N18"
+    ],
+    "label": "weakened",
+    "old_quote": "A trial on 8 April 2025 failed when tool wear and thermal drift were confused, producing a 22 µm overshoot; we separated them by adding a spindle-load signal and a cut-by-cut regression, validated on 21 May 2025.",
+    "new_quote": "A subsequent trial exposed confusion between tool wear and thermal drift, corrected by adding a spindle-load signal and a cut-by-cut regression.",
+    "note": "Drops 8 April/21 May dates and 22 µm overshoot",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O23"
+    ],
+    "new": [
+     "N19"
+    ],
+    "label": "weakened",
+    "old_quote": "Final capability was demonstrated on 17 July 2025 at ±4.6 µm over 60 parts.",
+    "new_quote": "Capability was demonstrated in mid-2025 and the compensation became a standard production setting thereafter.",
+    "note": "Replaces 17 July 2025, ±4.6 µm, 60 parts with mid-2025 capability",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O24"
+    ],
+    "new": [
+     "N19"
+    ],
+    "label": "weakened",
+    "old_quote": "R&D closed on 25 July 2025 and the compensation was thereafter a standard production setting.",
+    "new_quote": "Capability was demonstrated in mid-2025 and the compensation became a standard production setting thereafter.",
+    "note": "Removes R&D closure date; retains production-setting statement",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   }
+  ]
+ }
+}

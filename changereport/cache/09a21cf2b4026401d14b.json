@@ -1,0 +1,175 @@
+{
+ "key": "09a21cf2b4026401d14b",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:34:20",
+ "seconds": 52.6,
+ "attempt": 1,
+ "meta": {
+  "pair": "N088",
+  "project": "Advanced Thermal Management for High-Voltage Battery Packs"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Advanced Thermal Management for High-Voltage Battery Packs\nProject in the AMENDED claim: Advanced Thermal Management for High-Voltage Battery Packs\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO13: The uncertainties surrounding the project were primarily related to the integration of phase-change materials with liquid cooling channels, and the lack of established methods for predicting thermal runaway propagation in large-format cells.\nO14: The team was uncertain whether the proposed design could be manufactured at a competitive cost and within the project timeline.\nO15: There were also commercial uncertainties regarding market acceptance of the new thermal management system, as automotive OEMs may be reluctant to adopt unproven technology.\nO16: The company's limited experience in advanced thermal simulation and its reliance on external expertise added to the technical risk.\nO17: Additionally, the project faced uncertainties in relation to the availability of test facilities and the performance of the system under real-world driving conditions.\nO18: The team was unsure whether the bespoke control algorithms could be developed and validated within the available budget.\nO19: These factors combined to create a significant level of uncertainty that could only be resolved through systematic R&D.\nNEW sentences not present unchanged in the original:\nN21: It was uncertain whether PCM elements could be integrated with liquid-cooling channels without excessive thermal resistance or blockage, because published correlations for such hybrid channels in production-representative packs were limited.\nN22: 2.\nN23: There were no established validated methods for predicting thermal-runaway propagation between large-format cells in this pack architecture; cell-level data did not scale reliably to pack level.\nN24: 3.\nN25: The behaviour of PCMs under repeated fast-charge cycles was uncertain, particularly the extent of phase segregation and changes in effective conductivity.\nN26: 4.\nN27: It was not known whether adaptive control could maintain temperature uniformity across different drive and charge profiles without causing control instability or excessive actuator use.\nN28: 5.\nN29: The repeatability of prototype manufacture for test articles was uncertain, since the assembly route for PCM-filled modules had not been qualified.\nN30: 6.\nN31: These matters could only be resolved by combined modelling, material testing and instrumented prototype trials.",
+ "usage": {
+  "completion_tokens": 10193,
+  "prompt_tokens": 1442,
+  "total_tokens": 11635,
+  "completion_tokens_details": {
+   "reasoning_tokens": 9274
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 674
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O13\"],\"new\":[\"N21\"],\"label\":\"strengthened\",\"old_quote\":\"The uncertainties surrounding the project were primarily related to the integration of phase-change materials with liquid cooling channels, and the lack of established methods for predicting thermal runaway propagation in large-format cells.\",\"new_quote\":\"It was uncertain whether PCM elements could be integrated with liquid-cooling channels without excessive thermal resistance or blockage, because published correlations for such hybrid channels in production-representative packs were limited.\",\"note\":\"Adds thermal-resistance/blockage detail and limited correlations\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O13\"],\"new\":[\"N22\",\"N23\"],\"label\":\"strengthened\",\"old_quote\":\"The uncertainties surrounding the project were primarily related to the integration of phase-change materials with liquid cooling channels, and the lack of established methods for predicting thermal runaway propagation in large-format cells.\",\"new_quote\":\"There were no established validated methods for predicting thermal-runaway propagation between large-format cells in this pack architecture; cell-level data did not scale reliably to pack level.\",\"note\":\"Adds validated-method gap and cell-to-pack scaling limitation\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O14\"],\"new\":[\"N28\",\"N29\"],\"label\":\"weakened\",\"old_quote\":\"The team was uncertain whether the proposed design could be manufactured at a competitive cost and within the project timeline.\",\"new_quote\":\"The repeatability of prototype manufacture for test articles was uncertain, since the assembly route for PCM-filled modules had not been qualified.\",\"note\":\"Cost/timeline uncertainty narrowed to prototype repeatability\",\"tags\":[\"uncertainty_reframed\",\"removed_commercial_or_routine\",\"boundary_tightened\"],\"cost_categories\":[]},{\"old\":[\"O15\"],\"new\":[],\"label\":\"removed\",\"old_quote\":\"There were also commercial uncertainties regarding market acceptance of the new thermal management system, as automotive OEMs may be reluctant to adopt unproven technology.\",\"new_quote\":\"\",\"note\":\"Removes market acceptance and OEM adoption uncertainty\",\"tags\":[\"removed_commercial_or_routine\"],\"cost_categories\":[]},{\"old\":[\"O16\"],\"new\":[],\"label\":\"removed\",\"old_quote\":\"The company's limited experience in advanced thermal simulation and its reliance on external expertise added to the technical risk.\",\"new_quote\":\"\",\"note\":\"Removes limited simulation experience and external expertise risk\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O17\"],\"new\":[],\"label\":\"removed\",\"old_quote\":\"Additionally, the project faced uncertainties in relation to the availability of test facilities and the performance of the system under real-world driving conditions.\",\"new_quote\":\"\",\"note\":\"Removes test-facility and real-world driving uncertainties\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O18\"],\"new\":[\"N26\",\"N27\"],\"label\":\"strengthened\",\"old_quote\":\"The team was unsure whether the bespoke control algorithms could be developed and validated within the available budget.\",\"new_quote\":\"It was not known whether adaptive control could maintain temperature uniformity across different drive and charge profiles without causing control instability or excessive actuator use.\",\"note\":\"Budget uncertainty reframed as control-stability/actuator technical uncertainty\",\"tags\":[\"uncertainty_reframed\"],\"cost_categories\":[]},{\"old\":[\"O19\"],\"new\":[\"N30\",\"N31\"],\"label\":\"strengthened\",\"old_quote\":\"These factors combined to create a significant level of uncertainty that could only be resolved through systematic R&D.\",\"new_quote\":\"These matters could only be resolved by combined modelling, material testing and instrumented prototype trials.\",\"note\":\"Specifies resolution by modelling, material testing and instrumented trials\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N24\",\"N25\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The behaviour of PCMs under repeated fast-charge cycles was uncertain, particularly the extent of phase segregation and changes in effective conductivity.\",\"note\":\"Adds PCM fast-charge degradation uncertainty\",\"tags\":[\"new_fact\"],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N21"
+    ],
+    "label": "strengthened",
+    "old_quote": "The uncertainties surrounding the project were primarily related to the integration of phase-change materials with liquid cooling channels, and the lack of established methods for predicting thermal runaway propagation in large-format cells.",
+    "new_quote": "It was uncertain whether PCM elements could be integrated with liquid-cooling channels without excessive thermal resistance or blockage, because published correlations for such hybrid channels in production-representative packs were limited.",
+    "note": "Adds thermal-resistance/blockage detail and limited correlations",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N22",
+     "N23"
+    ],
+    "label": "strengthened",
+    "old_quote": "The uncertainties surrounding the project were primarily related to the integration of phase-change materials with liquid cooling channels, and the lack of established methods for predicting thermal runaway propagation in large-format cells.",
+    "new_quote": "There were no established validated methods for predicting thermal-runaway propagation between large-format cells in this pack architecture; cell-level data did not scale reliably to pack level.",
+    "note": "Adds validated-method gap and cell-to-pack scaling limitation",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [
+     "N28",
+     "N29"
+    ],
+    "label": "weakened",
+    "old_quote": "The team was uncertain whether the proposed design could be manufactured at a competitive cost and within the project timeline.",
+    "new_quote": "The repeatability of prototype manufacture for test articles was uncertain, since the assembly route for PCM-filled modules had not been qualified.",
+    "note": "Cost/timeline uncertainty narrowed to prototype repeatability",
+    "tags": [
+     "uncertainty_reframed",
+     "removed_commercial_or_routine",
+     "boundary_tightened"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O15"
+    ],
+    "new": [],
+    "label": "removed",
+    "old_quote": "There were also commercial uncertainties regarding market acceptance of the new thermal management system, as automotive OEMs may be reluctant to adopt unproven technology.",
+    "new_quote": "",
+    "note": "Removes market acceptance and OEM adoption uncertainty",
+    "tags": [
+     "removed_commercial_or_routine"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O16"
+    ],
+    "new": [],
+    "label": "removed",
+    "old_quote": "The company's limited experience in advanced thermal simulation and its reliance on external expertise added to the technical risk.",
+    "new_quote": "",
+    "note": "Removes limited simulation experience and external expertise risk",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O17"
+    ],
+    "new": [],
+    "label": "removed",
+    "old_quote": "Additionally, the project faced uncertainties in relation to the availability of test facilities and the performance of the system under real-world driving conditions.",
+    "new_quote": "",
+    "note": "Removes test-facility and real-world driving uncertainties",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O18"
+    ],
+    "new": [
+     "N26",
+     "N27"
+    ],
+    "label": "strengthened",
+    "old_quote": "The team was unsure whether the bespoke control algorithms could be developed and validated within the available budget.",
+    "new_quote": "It was not known whether adaptive control could maintain temperature uniformity across different drive and charge profiles without causing control instability or excessive actuator use.",
+    "note": "Budget uncertainty reframed as control-stability/actuator technical uncertainty",
+    "tags": [
+     "uncertainty_reframed"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O19"
+    ],
+    "new": [
+     "N30",
+     "N31"
+    ],
+    "label": "strengthened",
+    "old_quote": "These factors combined to create a significant level of uncertainty that could only be resolved through systematic R&D.",
+    "new_quote": "These matters could only be resolved by combined modelling, material testing and instrumented prototype trials.",
+    "note": "Specifies resolution by modelling, material testing and instrumented trials",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N24",
+     "N25"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The behaviour of PCMs under repeated fast-charge cycles was uncertain, particularly the extent of phase segregation and changes in effective conductivity.",
+    "note": "Adds PCM fast-charge degradation uncertainty",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   }
+  ]
+ }
+}

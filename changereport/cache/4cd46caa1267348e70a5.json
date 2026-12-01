@@ -1,0 +1,120 @@
+{
+ "key": "4cd46caa1267348e70a5",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:35:59",
+ "seconds": 19.0,
+ "attempt": 1,
+ "meta": {
+  "pair": "N097",
+  "project": "Cryogenic Surface Treatment for Stainless Steel Valve Bodies"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Cryogenic Surface Treatment for Stainless Steel Valve Bodies\nProject in the AMENDED claim: Cryogenic Surface Treatment for Stainless Steel Valve Bodies\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO14: We varied cryogenic hold time from 2 to 8 hours and tempering temperature from 150 °C to 250 °C, then measured salt spray life, residual stress by X-ray diffraction, and microstructure.\nO15: In December 2024, three coupons cracked in the heat-affected zone after a fast cool of 10 °C/min; we reduced the cooling rate to 2 °C/min and introduced a stepped temper, which eliminated cracking in the next batch.\nO16: January 2025 trials showed salt spray life of 380 hours, still below target.\nO17: By March 2025, after adjusting the hold time to 6 hours and tempering at 200 °C, we reached 530 hours on 18 of 20 parts.\nO18: The process was frozen in April 2025 and transferred to production; further routine validation and operator training followed, with R&D stopping at that point.\nNEW sentences not present unchanged in the original:\nN15: We varied cryogenic hold time from 2 to 8 h and tempering temperature from 150 °C to 250 °C, then measured salt spray life, residual stress by X-ray diffraction, and microstructure.\nN16: In December 2024, three coupons cracked in the heat-affected zone after a fast cool of 10 °C/min; we reduced cooling rate to 2 °C/min and introduced a stepped temper, eliminating cracking in the next batch.\nN17: January 2025 trials gave 380 h salt spray life, still below target.\nN18: By March 2025, after adjusting hold time to 6 h and tempering at 200 °C, we reached 530 h on 18 of 20 parts.\nN19: The process was frozen in April 2025 and transferred to production; routine validation and operator training followed, with R&D stopping at that point.",
+ "usage": {
+  "completion_tokens": 3809,
+  "prompt_tokens": 1427,
+  "total_tokens": 5236,
+  "completion_tokens_details": {
+   "reasoning_tokens": 3093
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 659
+ },
+ "raw_content": "{\"items\": [{\"old\": [\"O14\"], \"new\": [\"N15\"], \"label\": \"reworded\", \"old_quote\": \"We varied cryogenic hold time from 2 to 8 hours and tempering temperature from 150 °C to 250 °C, then measured salt spray life, residual stress by X-ray diffraction, and microstructure.\", \"new_quote\": \"We varied cryogenic hold time from 2 to 8 h and tempering temperature from 150 °C to 250 °C, then measured salt spray life, residual stress by X-ray diffraction, and microstructure.\", \"note\": \"Units abbreviated from hours to h; same parameters and results.\", \"tags\": [], \"cost_categories\": [\"staffing_costs\", \"consumables\"]}, {\"old\": [\"O15\"], \"new\": [\"N16\"], \"label\": \"reworded\", \"old_quote\": \"In December 2024, three coupons cracked in the heat-affected zone after a fast cool of 10 °C/min; we reduced the cooling rate to 2 °C/min and introduced a stepped temper, which eliminated cracking in the next batch.\", \"new_quote\": \"In December 2024, three coupons cracked in the heat-affected zone after a fast cool of 10 °C/min; we reduced cooling rate to 2 °C/min and introduced a stepped temper, eliminating cracking in the next batch.\", \"note\": \"Minor grammar only; same December 2024 cracking and fix.\", \"tags\": [], \"cost_categories\": [\"staffing_costs\", \"consumables\"]}, {\"old\": [\"O16\"], \"new\": [\"N17\"], \"label\": \"reworded\", \"old_quote\": \"January 2025 trials showed salt spray life of 380 hours, still below target.\", \"new_quote\": \"January 2025 trials gave 380 h salt spray life, still below target.\", \"note\": \"Same January 2025 result; 380 hours written as 380 h.\", \"tags\": [], \"cost_categories\": [\"staffing_costs\", \"consumables\"]}, {\"old\": [\"O17\"], \"new\": [\"N18\"], \"label\": \"reworded\", \"old_quote\": \"By March 2025, after adjusting the hold time to 6 hours and tempering at 200 °C, we reached 530 hours on 18 of 20 parts.\", \"new_quote\": \"By March 2025, after adjusting hold time to 6 h and tempering at 200 °C, we reached 530 h on 18 of 20 parts.\", \"note\": \"Same March 2025 result; hours abbreviated and article dropped.\", \"tags\": [], \"cost_categories\": [\"staffing_costs\", \"consumables\"]}, {\"old\": [\"O18\"], \"new\": [\"N19\"], \"label\": \"reworded\", \"old_quote\": \"The process was frozen in April 2025 and transferred to production; further routine validation and operator training followed, with R&D stopping at that point.\", \"new_quote\": \"The process was frozen in April 2025 and transferred to production; routine validation and operator training followed, with R&D stopping at that point.\", \"note\": \"Removes 'further' before routine validation; R&D stop unchanged.\", \"tags\": [], \"cost_categories\": [\"staffing_costs\"]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [
+     "N15"
+    ],
+    "label": "reworded",
+    "old_quote": "We varied cryogenic hold time from 2 to 8 hours and tempering temperature from 150 °C to 250 °C, then measured salt spray life, residual stress by X-ray diffraction, and microstructure.",
+    "new_quote": "We varied cryogenic hold time from 2 to 8 h and tempering temperature from 150 °C to 250 °C, then measured salt spray life, residual stress by X-ray diffraction, and microstructure.",
+    "note": "Units abbreviated from hours to h; same parameters and results.",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs",
+     "consumables"
+    ]
+   },
+   {
+    "old": [
+     "O15"
+    ],
+    "new": [
+     "N16"
+    ],
+    "label": "reworded",
+    "old_quote": "In December 2024, three coupons cracked in the heat-affected zone after a fast cool of 10 °C/min; we reduced the cooling rate to 2 °C/min and introduced a stepped temper, which eliminated cracking in the next batch.",
+    "new_quote": "In December 2024, three coupons cracked in the heat-affected zone after a fast cool of 10 °C/min; we reduced cooling rate to 2 °C/min and introduced a stepped temper, eliminating cracking in the next batch.",
+    "note": "Minor grammar only; same December 2024 cracking and fix.",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs",
+     "consumables"
+    ]
+   },
+   {
+    "old": [
+     "O16"
+    ],
+    "new": [
+     "N17"
+    ],
+    "label": "reworded",
+    "old_quote": "January 2025 trials showed salt spray life of 380 hours, still below target.",
+    "new_quote": "January 2025 trials gave 380 h salt spray life, still below target.",
+    "note": "Same January 2025 result; 380 hours written as 380 h.",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs",
+     "consumables"
+    ]
+   },
+   {
+    "old": [
+     "O17"
+    ],
+    "new": [
+     "N18"
+    ],
+    "label": "reworded",
+    "old_quote": "By March 2025, after adjusting the hold time to 6 hours and tempering at 200 °C, we reached 530 hours on 18 of 20 parts.",
+    "new_quote": "By March 2025, after adjusting hold time to 6 h and tempering at 200 °C, we reached 530 h on 18 of 20 parts.",
+    "note": "Same March 2025 result; hours abbreviated and article dropped.",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs",
+     "consumables"
+    ]
+   },
+   {
+    "old": [
+     "O18"
+    ],
+    "new": [
+     "N19"
+    ],
+    "label": "reworded",
+    "old_quote": "The process was frozen in April 2025 and transferred to production; further routine validation and operator training followed, with R&D stopping at that point.",
+    "new_quote": "The process was frozen in April 2025 and transferred to production; routine validation and operator training followed, with R&D stopping at that point.",
+    "note": "Removes 'further' before routine validation; R&D stop unchanged.",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   }
+  ]
+ }
+}

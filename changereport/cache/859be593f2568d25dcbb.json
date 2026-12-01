@@ -1,0 +1,250 @@
+{
+ "key": "859be593f2568d25dcbb",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:27:19",
+ "seconds": 23.3,
+ "attempt": 1,
+ "meta": {
+  "pair": "L018",
+  "project": "CTS-VB, customer-specific tooling and gauging for valve body variant DV-220C"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: (none - this project is new in the amended claim)\nProject in the AMENDED claim: CTS-VB, customer-specific tooling and gauging for valve body variant DV-220C\n\n### field_science_technology (Field of science or technology)\nOLD: (none)\nNEW sentences not present unchanged in the original:\nN1: Manufacturing engineering: tooling, workholding and metrology for machining of valve bodies.\n\n### knowledge_at_start (Knowledge at the start)\nOLD: (none)\nNEW sentences not present unchanged in the original:\nN2: The DV-220 valve body has been machined by the company since 2019 on horizontal machining centres with standard soft-jaw fixtures and go/no-go gauges.\nN3: The customer variant DV-220C (Dunmore Fluid Controls, order DFC-2208) changes the port configuration and adds a cross-drilled gallery.\nN4: Typical practice for a new variant is bespoke soft jaws and a repurposed gauge set, with proving taking 9 to 11 weeks.\n\n### advance_sought (Advance sought)\nOLD: (none)\nNEW sentences not present unchanged in the original:\nN5: A dedicated cutting-tool, fixture and gauge set for DV-220C achieving cycle time of 38 minutes or less (against 52 for the DV-220 route), no more than one fixture re-grip, and gauge R&R of not more than 10%, with proving completed in 6 weeks.\n\n### uncertainties (Uncertainties)\nOLD: (none)\nNEW sentences not present unchanged in the original:\nN6: (1) Whether the cross-drilled gallery could be machined in a single setup with a dedicated fixture.\nN7: (2) Whether tool selection and toolpaths verified in simulation would transfer to the machine without proving iterations.\nN8: (3) Whether the customer's delivery timescale was achievable.\nN9: (4) Whether the tooling would integrate with the existing pallet pool and operator routines.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD: (none)\nNEW sentences not present unchanged in the original:\nN10: 12 Mar to 18 Oct 2024.\nN11: Fixture Rev A (Apr 2024), Rev B (Jun 2024), Rev C (Aug 2024).\nN12: Single-setup machining proved on 15 trial bodies (Aug 2024).\nN13: Cycle time 36 minutes; one re-grip; gauge R&R 8.1%.\nN14: Proving took 5 weeks 3 days.\nN15: Customer first article accepted 18 Oct 2024.",
+ "usage": {
+  "completion_tokens": 3305,
+  "prompt_tokens": 1533,
+  "total_tokens": 4838,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2014
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 765
+ },
+ "raw_content": "{\"items\": [{\"old\": [], \"new\": [\"N1\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"Manufacturing engineering: tooling, workholding and metrology for machining of valve bodies.\", \"note\": \"New field-of-science statement for the project.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N2\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"The DV-220 valve body has been machined by the company since 2019 on horizontal machining centres with standard soft-jaw fixtures and go/no-go gauges.\", \"note\": \"Adds baseline: valve bodies machined since 2019 with standard fixtures and gauges.\", \"tags\": [\"new_fact\"], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N3\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"The customer variant DV-220C (Dunmore Fluid Controls, order DFC-2208) changes the port configuration and adds a cross-drilled gallery.\", \"note\": \"Adds customer, order number and variant design changes.\", \"tags\": [\"new_fact\"], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N4\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"Typical practice for a new variant is bespoke soft jaws and a repurposed gauge set, with proving taking 9 to 11 weeks.\", \"note\": \"Adds typical practice and 9-11 week proving baseline.\", \"tags\": [\"new_fact\", \"routine_work\"], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N5\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"A dedicated cutting-tool, fixture and gauge set for DV-220C achieving cycle time of 38 minutes or less (against 52 for the DV-220 route), no more than one fixture re-grip, and gauge R&R of not more than 10%, with proving completed in 6 weeks.\", \"note\": \"Adds target cycle time, re-grip limit, gauge R&R and 6-week proving target.\", \"tags\": [\"new_fact\"], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N6\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"(1) Whether the cross-drilled gallery could be machined in a single setup with a dedicated fixture.\", \"note\": \"Adds single-setup machining uncertainty for the cross-drilled gallery.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N7\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"(2) Whether tool selection and toolpaths verified in simulation would transfer to the machine without proving iterations.\", \"note\": \"Adds simulation-to-machine transfer uncertainty.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N8\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"(3) Whether the customer's delivery timescale was achievable.\", \"note\": \"Frames customer delivery timing as a project uncertainty.\", \"tags\": [\"uncertainty_reframed\"], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N9\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"(4) Whether the tooling would integrate with the existing pallet pool and operator routines.\", \"note\": \"Frames pallet-pool and operator-routine integration as an uncertainty.\", \"tags\": [\"uncertainty_reframed\", \"routine_work\"], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N10\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"12 Mar to 18 Oct 2024.\", \"note\": \"Adds the project period, 12 March to 18 October 2024.\", \"tags\": [\"new_fact\"], \"cost_categories\": [\"staffing_costs\"]}, {\"old\": [], \"new\": [\"N11\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"Fixture Rev A (Apr 2024), Rev B (Jun 2024), Rev C (Aug 2024).\", \"note\": \"Adds three fixture revisions with dates.\", \"tags\": [\"new_fact\"], \"cost_categories\": [\"consumables\"]}, {\"old\": [], \"new\": [\"N12\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"Single-setup machining proved on 15 trial bodies (Aug 2024).\", \"note\": \"Adds 15 trial bodies used to prove single-setup machining.\", \"tags\": [\"new_fact\"], \"cost_categories\": [\"consumables\"]}, {\"old\": [], \"new\": [\"N13\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"Cycle time 36 minutes; one re-grip; gauge R&R 8.1%.\", \"note\": \"Adds achieved cycle time, re-grip count and gauge R&R result.\", \"tags\": [\"new_fact\"], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N14\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"Proving took 5 weeks 3 days.\", \"note\": \"Adds actual proving duration of 5 weeks 3 days.\", \"tags\": [\"new_fact\"], \"cost_categories\": [\"staffing_costs\"]}, {\"old\": [], \"new\": [\"N15\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"Customer first article accepted 18 Oct 2024.\", \"note\": \"Adds customer first-article acceptance date.\", \"tags\": [\"new_fact\"], \"cost_categories\": []}]}",
+ "result": {
+  "items": [
+   {
+    "old": [],
+    "new": [
+     "N1"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Manufacturing engineering: tooling, workholding and metrology for machining of valve bodies.",
+    "note": "New field-of-science statement for the project.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N2"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The DV-220 valve body has been machined by the company since 2019 on horizontal machining centres with standard soft-jaw fixtures and go/no-go gauges.",
+    "note": "Adds baseline: valve bodies machined since 2019 with standard fixtures and gauges.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N3"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The customer variant DV-220C (Dunmore Fluid Controls, order DFC-2208) changes the port configuration and adds a cross-drilled gallery.",
+    "note": "Adds customer, order number and variant design changes.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N4"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Typical practice for a new variant is bespoke soft jaws and a repurposed gauge set, with proving taking 9 to 11 weeks.",
+    "note": "Adds typical practice and 9-11 week proving baseline.",
+    "tags": [
+     "new_fact",
+     "routine_work"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N5"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "A dedicated cutting-tool, fixture and gauge set for DV-220C achieving cycle time of 38 minutes or less (against 52 for the DV-220 route), no more than one fixture re-grip, and gauge R&R of not more than 10%, with proving completed in 6 weeks.",
+    "note": "Adds target cycle time, re-grip limit, gauge R&R and 6-week proving target.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N6"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "(1) Whether the cross-drilled gallery could be machined in a single setup with a dedicated fixture.",
+    "note": "Adds single-setup machining uncertainty for the cross-drilled gallery.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N7"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "(2) Whether tool selection and toolpaths verified in simulation would transfer to the machine without proving iterations.",
+    "note": "Adds simulation-to-machine transfer uncertainty.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N8"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "(3) Whether the customer's delivery timescale was achievable.",
+    "note": "Frames customer delivery timing as a project uncertainty.",
+    "tags": [
+     "uncertainty_reframed"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N9"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "(4) Whether the tooling would integrate with the existing pallet pool and operator routines.",
+    "note": "Frames pallet-pool and operator-routine integration as an uncertainty.",
+    "tags": [
+     "uncertainty_reframed",
+     "routine_work"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N10"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "12 Mar to 18 Oct 2024.",
+    "note": "Adds the project period, 12 March to 18 October 2024.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N11"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Fixture Rev A (Apr 2024), Rev B (Jun 2024), Rev C (Aug 2024).",
+    "note": "Adds three fixture revisions with dates.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "consumables"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N12"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Single-setup machining proved on 15 trial bodies (Aug 2024).",
+    "note": "Adds 15 trial bodies used to prove single-setup machining.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "consumables"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N13"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Cycle time 36 minutes; one re-grip; gauge R&R 8.1%.",
+    "note": "Adds achieved cycle time, re-grip count and gauge R&R result.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N14"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Proving took 5 weeks 3 days.",
+    "note": "Adds actual proving duration of 5 weeks 3 days.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N15"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Customer first article accepted 18 Oct 2024.",
+    "note": "Adds customer first-article acceptance date.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   }
+  ]
+ }
+}

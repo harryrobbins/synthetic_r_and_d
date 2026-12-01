@@ -1,0 +1,206 @@
+{
+ "key": "7bb8cb056c05c4f5702e",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:36:07",
+ "seconds": 12.8,
+ "attempt": 1,
+ "meta": {
+  "pair": "N097",
+  "project": "In-Process Probing and Compensation for Five-Axis Machining"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: In-Process Probing and Compensation for Five-Axis Machining\nProject in the AMENDED claim: In-Process Probing and Compensation for Five-Axis Machining\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO1: At the start of the project in September 2024, we inspected five-axis machined parts on a coordinate measuring machine after machining.\nO2: Thermal drift and tool wear caused about 12% of parts to require rework, with an average inspection delay of four hours.\nO3: A competent manufacturing engineer could not readily predict whether on-machine probing could achieve a measurement uncertainty below 10 µm and reduce rework to under 3%.\nNEW sentences not present unchanged in the original:\nN1: At project start in September 2024, we inspected five-axis machined parts on a coordinate measuring machine after machining.\nN2: Thermal drift and tool wear caused about 12% of parts to require rework, with average inspection delay of four hours.\nN3: A competent manufacturing engineer could not readily predict whether on-machine probing could achieve measurement uncertainty below 10 µm and reduce rework to under 3%.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO4: We aimed to develop an in-process probing and compensation system that would reduce rework from 12% to below 3%, raise first-pass yield to at least 95%, and achieve a measurement uncertainty below 10 µm on complex five-axis parts.\nO5: We also sought to cut inspection time by 60% and to integrate the probing cycles with our CAM post-processor so that no manual intervention was needed.\nO6: The advance would be demonstrated on at least 50 production-representative parts across three part families, with the results verified against coordinate measuring machine inspection.\nNEW sentences not present unchanged in the original:\nN4: We aimed to develop an in-process probing and compensation system that would reduce rework from 12% to below 3%, raise first-pass yield to at least 95%, and achieve measurement uncertainty below 10 µm on complex five-axis parts.\nN5: We also sought to cut inspection time by 60% and integrate probing cycles with our CAM post-processor, removing manual intervention.\nN6: The advance would be demonstrated on at least 50 production-representative parts across three part families, verified against coordinate measuring machine inspection.\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO7: We did not know how often probe calibration would need to be repeated, nor whether a simple thermal model could predict spindle growth and lead-screw expansion across our five-axis machines.\nO8: A competent engineer could not readily resolve these points from published data because most studies use stable environmental conditions and different machine tools.\nO9: We also needed to establish whether compensation would introduce false rejects or unstable control behaviour when cutting forces changed.\nO10: The commercial risk of disrupting production during trials added pressure, but the technical questions required physical testing on our own machines.\nNEW sentences not present unchanged in the original:\nN7: We did not know how often probe calibration would need repeating, nor whether a simple thermal model could predict spindle growth and lead-screw expansion across our five-axis machines.\nN8: A competent engineer could not readily resolve these points from published data: most studies use stable environmental conditions and different machine tools.\nN9: We also needed to establish whether compensation would introduce false rejects or unstable control when cutting forces changed.\nN10: Production disruption during trials added pressure, but the technical questions required physical testing on our own machines.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO11: A December 2024 trial gave 8% rework because probe stylus deflection caused measurement errors of up to 18 µm on curved surfaces.\nO12: In January 2025, we added a thermal compensation model using eight machine-mounted temperature sensors, which reduced measurement uncertainty to 12 µm.\nNEW sentences not present unchanged in the original:\nN11: A December 2024 trial gave 8% rework because probe stylus deflection caused measurement errors up to 18 µm on curved surfaces.\nN12: In January 2025, we added a thermal compensation model using eight machine-mounted temperature sensors, reducing measurement uncertainty to 12 µm.",
+ "usage": {
+  "completion_tokens": 2939,
+  "prompt_tokens": 1886,
+  "total_tokens": 4825,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1582
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1118
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\"],\"new\":[\"N1\"],\"label\":\"reworded\",\"old_quote\":\"At the start of the project in September 2024, we inspected five-axis machined parts on a coordinate measuring machine after machining.\",\"new_quote\":\"At project start in September 2024, we inspected five-axis machined parts on a coordinate measuring machine after machining.\",\"note\":\"Shortens 'at the start of the project' to 'at project start'.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N2\"],\"label\":\"reworded\",\"old_quote\":\"Thermal drift and tool wear caused about 12% of parts to require rework, with an average inspection delay of four hours.\",\"new_quote\":\"Thermal drift and tool wear caused about 12% of parts to require rework, with average inspection delay of four hours.\",\"note\":\"Removes article before 'average inspection delay'.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N3\"],\"label\":\"reworded\",\"old_quote\":\"A competent manufacturing engineer could not readily predict whether on-machine probing could achieve a measurement uncertainty below 10 µm and reduce rework to under 3%.\",\"new_quote\":\"A competent manufacturing engineer could not readily predict whether on-machine probing could achieve measurement uncertainty below 10 µm and reduce rework to under 3%.\",\"note\":\"Removes article before 'measurement uncertainty'.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N4\"],\"label\":\"reworded\",\"old_quote\":\"We aimed to develop an in-process probing and compensation system that would reduce rework from 12% to below 3%, raise first-pass yield to at least 95%, and achieve a measurement uncertainty below 10 µm on complex five-axis parts.\",\"new_quote\":\"We aimed to develop an in-process probing and compensation system that would reduce rework from 12% to below 3%, raise first-pass yield to at least 95%, and achieve measurement uncertainty below 10 µm on complex five-axis parts.\",\"note\":\"Removes article before 'measurement uncertainty'.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N5\"],\"label\":\"reworded\",\"old_quote\":\"We also sought to cut inspection time by 60% and to integrate the probing cycles with our CAM post-processor so that no manual intervention was needed.\",\"new_quote\":\"We also sought to cut inspection time by 60% and integrate probing cycles with our CAM post-processor, removing manual intervention.\",\"note\":\"Rephrases manual intervention clause; same meaning.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[\"N6\"],\"label\":\"reworded\",\"old_quote\":\"The advance would be demonstrated on at least 50 production-representative parts across three part families, with the results verified against coordinate measuring machine inspection.\",\"new_quote\":\"The advance would be demonstrated on at least 50 production-representative parts across three part families, verified against coordinate measuring machine inspection.\",\"note\":\"Removes 'with the results' before 'verified'.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N7\"],\"label\":\"reworded\",\"old_quote\":\"We did not know how often probe calibration would need to be repeated, nor whether a simple thermal model could predict spindle growth and lead-screw expansion across our five-axis machines.\",\"new_quote\":\"We did not know how often probe calibration would need repeating, nor whether a simple thermal model could predict spindle growth and lead-screw expansion across our five-axis machines.\",\"note\":\"Rephrases 'need to be repeated' as 'need repeating'.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[\"N8\"],\"label\":\"reworded\",\"old_quote\":\"A competent engineer could not readily resolve these points from published data because most studies use stable environmental conditions and different machine tools.\",\"new_quote\":\"A competent engineer could not readily resolve these points from published data: most studies use stable environmental conditions and different machine tools.\",\"note\":\"Replaces 'because' with colon; same explanation.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N9\"],\"label\":\"reworded\",\"old_quote\":\"We also needed to establish whether compensation would introduce false rejects or unstable control behaviour when cutting forces changed.\",\"new_quote\":\"We also needed to establish whether compensation would introduce false rejects or unstable control when cutting forces changed.\",\"note\":\"Shortens 'unstable control behaviour' to 'unstable control'.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O10\"],\"new\":[\"N10\"],\"label\":\"weakened\",\"old_quote\":\"The commercial risk of disrupting production during trials added pressure, but the technical questions required physical testing on our own machines.\",\"new_quote\":\"Production disruption during trials added pressure, but the technical questions required physical testing on our own machines.\",\"note\":\"Drops 'commercial risk'; production disruption pressure remains.\",\"tags\":[\"removed_commercial_or_routine\"],\"cost_categories\":[]},{\"old\":[\"O11\"],\"new\":[\"N11\"],\"label\":\"reworded\",\"old_quote\":\"A December 2024 trial gave 8% rework because probe stylus deflection caused measurement errors of up to 18 µm on curved surfaces.\",\"new_quote\":\"A December 2024 trial gave 8% rework because probe stylus deflection caused measurement errors up to 18 µm on curved surfaces.\",\"note\":\"Removes 'of' before 'up to 18 µm'.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O12\"],\"new\":[\"N12\"],\"label\":\"reworded\",\"old_quote\":\"In January 2025, we added a thermal compensation model using eight machine-mounted temperature sensors, which reduced measurement uncertainty to 12 µm.\",\"new_quote\":\"In January 2025, we added a thermal compensation model using eight machine-mounted temperature sensors, reducing measurement uncertainty to 12 µm.\",\"note\":\"Replaces 'which reduced' with 'reducing'; same result.\",\"tags\":[],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "At the start of the project in September 2024, we inspected five-axis machined parts on a coordinate measuring machine after machining.",
+    "new_quote": "At project start in September 2024, we inspected five-axis machined parts on a coordinate measuring machine after machining.",
+    "note": "Shortens 'at the start of the project' to 'at project start'.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "Thermal drift and tool wear caused about 12% of parts to require rework, with an average inspection delay of four hours.",
+    "new_quote": "Thermal drift and tool wear caused about 12% of parts to require rework, with average inspection delay of four hours.",
+    "note": "Removes article before 'average inspection delay'.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "A competent manufacturing engineer could not readily predict whether on-machine probing could achieve a measurement uncertainty below 10 µm and reduce rework to under 3%.",
+    "new_quote": "A competent manufacturing engineer could not readily predict whether on-machine probing could achieve measurement uncertainty below 10 µm and reduce rework to under 3%.",
+    "note": "Removes article before 'measurement uncertainty'.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "We aimed to develop an in-process probing and compensation system that would reduce rework from 12% to below 3%, raise first-pass yield to at least 95%, and achieve a measurement uncertainty below 10 µm on complex five-axis parts.",
+    "new_quote": "We aimed to develop an in-process probing and compensation system that would reduce rework from 12% to below 3%, raise first-pass yield to at least 95%, and achieve measurement uncertainty below 10 µm on complex five-axis parts.",
+    "note": "Removes article before 'measurement uncertainty'.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "We also sought to cut inspection time by 60% and to integrate the probing cycles with our CAM post-processor so that no manual intervention was needed.",
+    "new_quote": "We also sought to cut inspection time by 60% and integrate probing cycles with our CAM post-processor, removing manual intervention.",
+    "note": "Rephrases manual intervention clause; same meaning.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "reworded",
+    "old_quote": "The advance would be demonstrated on at least 50 production-representative parts across three part families, with the results verified against coordinate measuring machine inspection.",
+    "new_quote": "The advance would be demonstrated on at least 50 production-representative parts across three part families, verified against coordinate measuring machine inspection.",
+    "note": "Removes 'with the results' before 'verified'.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "We did not know how often probe calibration would need to be repeated, nor whether a simple thermal model could predict spindle growth and lead-screw expansion across our five-axis machines.",
+    "new_quote": "We did not know how often probe calibration would need repeating, nor whether a simple thermal model could predict spindle growth and lead-screw expansion across our five-axis machines.",
+    "note": "Rephrases 'need to be repeated' as 'need repeating'.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "A competent engineer could not readily resolve these points from published data because most studies use stable environmental conditions and different machine tools.",
+    "new_quote": "A competent engineer could not readily resolve these points from published data: most studies use stable environmental conditions and different machine tools.",
+    "note": "Replaces 'because' with colon; same explanation.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "reworded",
+    "old_quote": "We also needed to establish whether compensation would introduce false rejects or unstable control behaviour when cutting forces changed.",
+    "new_quote": "We also needed to establish whether compensation would introduce false rejects or unstable control when cutting forces changed.",
+    "note": "Shortens 'unstable control behaviour' to 'unstable control'.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "weakened",
+    "old_quote": "The commercial risk of disrupting production during trials added pressure, but the technical questions required physical testing on our own machines.",
+    "new_quote": "Production disruption during trials added pressure, but the technical questions required physical testing on our own machines.",
+    "note": "Drops 'commercial risk'; production disruption pressure remains.",
+    "tags": [
+     "removed_commercial_or_routine"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "reworded",
+    "old_quote": "A December 2024 trial gave 8% rework because probe stylus deflection caused measurement errors of up to 18 µm on curved surfaces.",
+    "new_quote": "A December 2024 trial gave 8% rework because probe stylus deflection caused measurement errors up to 18 µm on curved surfaces.",
+    "note": "Removes 'of' before 'up to 18 µm'.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "reworded",
+    "old_quote": "In January 2025, we added a thermal compensation model using eight machine-mounted temperature sensors, which reduced measurement uncertainty to 12 µm.",
+    "new_quote": "In January 2025, we added a thermal compensation model using eight machine-mounted temperature sensors, reducing measurement uncertainty to 12 µm.",
+    "note": "Replaces 'which reduced' with 'reducing'; same result.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

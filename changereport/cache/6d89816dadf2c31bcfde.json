@@ -1,0 +1,308 @@
+{
+ "key": "6d89816dadf2c31bcfde",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:25:53",
+ "seconds": 52.3,
+ "attempt": 1,
+ "meta": {
+  "pair": "L015",
+  "project": "VOLTAMESH – proprietary cell-level state estimation and active balancing for a 400 V pack"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: VOLTAMESH – cell-level state estimation and active balancing for a 400 V pack\nProject in the AMENDED claim: VOLTAMESH – proprietary cell-level state estimation and active balancing for a 400 V pack\n\n### field_science_technology (Field of science or technology)\nOLD sentences not present unchanged in the amended text:\nO1: Electrical engineering (power electronics, battery state estimation and embedded control).\nNEW sentences not present unchanged in the original:\nN1: Electrical engineering: battery state estimation, embedded real-time control and power electronics.\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO2: Production battery management systems for 96-cell-series packs estimate state of charge by coulomb counting corrected by an open-circuit-voltage lookup, giving pack-level errors of 4% to 6% once cells age unevenly.\nO3: Published electro-thermal observers reach cell-level accuracy only where each cell carries its own temperature sensor, or where surface sensors are fused with a 3D thermal model that cannot run on automotive-grade controllers.\nO4: Commercial passive balancers dissipate excess charge as heat; commercially available active balancers of 3 A rating occupy more than 20 mm of module height and fail CISPR 25 class 4 conducted emissions without shielding that adds mass.\nO5: Our review of the literature, of two competitor systems purchased for teardown and of supplier data sheets found no system estimating cell-level state of charge to 1.5% and core temperature to 2 K from one sensor per twelve cells.\nNEW sentences not present unchanged in the original:\nN2: Today's production battery management systems estimate state of charge for a 96-cell-series pack by coulomb counting with open-circuit-voltage correction, which drifts to 4% to 6% error as cells age at different rates.\nN3: The cutting-edge academic observers need a temperature sensor on every cell, or a full thermal model too heavy for an automotive controller.\nN4: Commercial active balancers rated at 3 A stand more than 20 mm tall and need shielding to pass CISPR 25 class 4.\nN5: Our review of 31 papers, two purchased competitor units and six balancing integrated circuits found nothing offering cell-level accuracy from one sensor per twelve cells, in real time, with a slim, shield-free balancer.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO6: An observer-based estimator running within 8 ms on a 300 MHz dual-lockstep automotive microcontroller, achieving cell-level state-of-charge error not above 1.5% RMS and cell core temperature error not above 2.0 K from one temperature sensor per twelve cells, across -10 °C to 45 °C and up to 20% capacity fade; and a 3 A bidirectional balancing converter with efficiency of at least 91% in a 14 mm height envelope that meets CISPR 25 class 4 conducted emissions without added shielding.\nNEW sentences not present unchanged in the original:\nN6: A bespoke estimator combining an electro-thermal observer with a proprietary AI correction network, running in 8 ms on a 300 MHz automotive microcontroller, to deliver 1.5% RMS cell state-of-charge error and 2.0 K core-temperature error across -10 °C to 45 °C and 20% fade; plus a 3 A bidirectional balancer at 91% efficiency or better, within 14 mm, passing class 4 emissions unshielded.\nN7: This leaps beyond the state of the art in compact battery management: fewer sensors, lower mass, less wasted energy, and a system that stays accurate as a pack ages, which no commercially available management system does today.\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO7: (1) Whether a reduced-order electro-thermal model with sparse sensing was observable, and could hold core-temperature error within 2 K through current transients and ageing, was not known.\nO8: (2) It was uncertain whether an observer with online parameter adaptation and a learned correction term would remain stable under measurement noise and cell-to-cell parameter drift while fitting the 8 ms computing budget.\nO9: (3) It was uncertain whether a 3 A flyback-type balancer could reach 91% efficiency and conducted-emission compliance within the 14 mm envelope, given the switching losses and parasitic coupling at the required frequency.\nO10: These could not be resolved by a competent professional from published data, because the interaction of sensing sparsity, ageing and computing limits is not documented for packs of this size.\nNEW sentences not present unchanged in the original:\nN8: It was uncertain whether the sparse-sensing observer could ever be made observable enough to hold 2 K through transients and ageing; whether adaptive parameters and the learned correction would remain stable under noise and still fit the 8 ms budget; and whether a slim 3 A converter could be achieved at 91% efficiency and within emissions limits, and delivered within the time and budget available.\nN9: Each question interacts with the others: reducing balancer height raises switching frequency and couples the power stage to the sensing harness, while richer estimation consumes the computing budget.\nN10: These could not be resolved by a competent professional from published data or by calculation alone, and needed experimental work on real cells and hardware.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO11: Between November 2024 and September 2025 the team characterised 240 cells, built and simulated four observer generations, and moved to fixed-point code on a hardware-in-the-loop bench.\nO12: Observer v1 gave 4.8 K core-temperature error (December 2024); v2 gave 3.1 K (January 2025); adaptation diverged on noisy current (February 2025) until covariance bounding was introduced; a compact learned correction brought the error to 2.3 K (March 2025) but ran at 11.4 ms, and pruning plus fixed-point arithmetic reached 7.2 ms with 1.9 K on the bench (April 2025).\nO13: The balancer went through three board revisions, from 84.0% efficiency and a 9 dB emissions failure (February 2025) to 91.6% with a 1.5 dB margin (June 2025, independently measured).\nO14: A 96-cell demonstrator confirmed 1.3% RMS state-of-charge error and 1.8 K core temperature error in August 2025.\nNEW sentences not present unchanged in the original:\nN11: From November 2024 to September 2025 the team characterised 240 cells, iterated four observer generations (4.8 K, 3.1 K, 2.3 K and finally 1.9 K on the hardware-in-the-loop bench by April 2025), solved an adaptation divergence by covariance bounding, and pruned the learned correction from 11.4 ms to 7.2 ms. The balancer went through three board revisions between February and June 2025, reaching 91.6% efficiency and a 1.5 dB emissions margin, independently measured.\nN12: The 96-cell demonstrator, run on a drive-cycle rig with two aged modules at 15% and 20% fade, confirmed 1.3% RMS state-of-charge error and 1.8 K temperature error in August 2025.\nN13: The programme was reviewed and closed by the technical steering group on 25 September 2025.",
+ "usage": {
+  "completion_tokens": 8538,
+  "prompt_tokens": 2578,
+  "total_tokens": 11116,
+  "completion_tokens_details": {
+   "reasoning_tokens": 5917
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1810
+ },
+ "raw_content": "{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"reworded\", \"old_quote\": \"Electrical engineering (power electronics, battery state estimation and embedded control).\", \"new_quote\": \"Electrical engineering: battery state estimation, embedded real-time control and power electronics.\", \"note\": \"Same field; order changed and 'embedded control' becomes 'embedded real-time control'.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O2\"], \"new\": [\"N2\"], \"label\": \"reworded\", \"old_quote\": \"Production battery management systems for 96-cell-series packs estimate state of charge by coulomb counting corrected by an open-circuit-voltage lookup, giving pack-level errors of 4% to 6% once cells age unevenly.\", \"new_quote\": \"Today's production battery management systems estimate state of charge for a 96-cell-series pack by coulomb counting with open-circuit-voltage correction, which drifts to 4% to 6% error as cells age at different rates.\", \"note\": \"Same baseline: coulomb counting plus OCV lookup, 4% to 6% error with uneven ageing.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O3\"], \"new\": [\"N3\"], \"label\": \"reworded\", \"old_quote\": \"Published electro-thermal observers reach cell-level accuracy only where each cell carries its own temperature sensor, or where surface sensors are fused with a 3D thermal model that cannot run on automotive-grade controllers.\", \"new_quote\": \"The cutting-edge academic observers need a temperature sensor on every cell, or a full thermal model too heavy for an automotive controller.\", \"note\": \"Same point on published observers, sensor per cell or thermal model too heavy.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O4\"], \"new\": [], \"label\": \"removed\", \"old_quote\": \"Commercial passive balancers dissipate excess charge as heat;\", \"new_quote\": \"\", \"note\": \"Passive-balancer comparison dropped from prior art discussion.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O4\"], \"new\": [\"N4\"], \"label\": \"reworded\", \"old_quote\": \"commercially available active balancers of 3 A rating occupy more than 20 mm of module height and fail CISPR 25 class 4 conducted emissions without shielding that adds mass.\", \"new_quote\": \"Commercial active balancers rated at 3 A stand more than 20 mm tall and need shielding to pass CISPR 25 class 4.\", \"note\": \"Same 3 A, 20 mm and CISPR 25 point; the 'adds mass' detail is dropped.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O5\"], \"new\": [\"N5\"], \"label\": \"strengthened\", \"old_quote\": \"Our review of the literature, of two competitor systems purchased for teardown and of supplier data sheets found no system estimating cell-level state of charge to 1.5% and core temperature to 2 K from one sensor per twelve cells.\", \"new_quote\": \"Our review of 31 papers, two purchased competitor units and six balancing integrated circuits found nothing offering cell-level accuracy from one sensor per twelve cells, in real time, with a slim, shield-free balancer.\", \"note\": \"Quantifies the review: 31 papers, two competitor units, six balancing ICs; adds real-time and slim criteria.\", \"tags\": [\"new_fact\"], \"cost_categories\": []}, {\"old\": [\"O6\"], \"new\": [\"N6\"], \"label\": \"reworded\", \"old_quote\": \"An observer-based estimator running within 8 ms on a 300 MHz dual-lockstep automotive microcontroller, achieving cell-level state-of-charge error not above 1.5% RMS and cell core temperature error not above 2.0 K from one temperature sensor per twelve cells, across -10 °C to 45 °C and up to 20% capacity fade; and a 3 A bidirectional balancing converter with efficiency of at least 91% in a 14 mm height envelope that meets CISPR 25 class 4 conducted emissions without added shielding.\", \"new_quote\": \"A bespoke estimator combining an electro-thermal observer with a proprietary AI correction network, running in 8 ms on a 300 MHz automotive microcontroller, to deliver 1.5% RMS cell state-of-charge error and 2.0 K core-temperature error across -10 °C to 45 °C and 20% fade; plus a 3 A bidirectional balancer at 91% efficiency or better, within 14 mm, passing class 4 emissions unshielded.\", \"note\": \"Same 8 ms, 1.5%, 2.0 K, 91% and 14 mm targets; names an AI correction network, drops 'dual-lockstep'.\", \"tags\": [\"new_fact\"], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N7\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"This leaps beyond the state of the art in compact battery management: fewer sensors, lower mass, less wasted energy, and a system that stays accurate as a pack ages, which no commercially available management system does today.\", \"note\": \"Adds a state-of-the-art leap claim summarising sensors, mass, energy and ageing accuracy.\", \"tags\": [\"eligibility_vocabulary\"], \"cost_categories\": []}, {\"old\": [\"O7\"], \"new\": [\"N8\"], \"label\": \"reworded\", \"old_quote\": \"Whether a reduced-order electro-thermal model with sparse sensing was observable, and could hold core-temperature error within 2 K through current transients and ageing, was not known.\", \"new_quote\": \"whether the sparse-sensing observer could ever be made observable enough to hold 2 K through transients and ageing\", \"note\": \"Same observability and 2 K uncertainty; reduced-order model framing condensed.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O8\"], \"new\": [\"N8\"], \"label\": \"reworded\", \"old_quote\": \"It was uncertain whether an observer with online parameter adaptation and a learned correction term would remain stable under measurement noise and cell-to-cell parameter drift while fitting the 8 ms computing budget.\", \"new_quote\": \"whether adaptive parameters and the learned correction would remain stable under noise and still fit the 8 ms budget\", \"note\": \"Same stability and 8 ms budget uncertainty; cell-to-cell drift wording dropped.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O9\"], \"new\": [\"N8\"], \"label\": \"weakened\", \"old_quote\": \"It was uncertain whether a 3 A flyback-type balancer could reach 91% efficiency and conducted-emission compliance within the 14 mm envelope, given the switching losses and parasitic coupling at the required frequency.\", \"new_quote\": \"whether a slim 3 A converter could be achieved at 91% efficiency and within emissions limits, and delivered within the time and budget available\", \"note\": \"Drops flyback type, 14 mm envelope and loss mechanism; adds time and budget constraint.\", \"tags\": [\"specificity_reduced\"], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N9\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"Each question interacts with the others: reducing balancer height raises switching frequency and couples the power stage to the sensing harness, while richer estimation consumes the computing budget.\", \"note\": \"New statement of coupling between balancer height, switching frequency and compute budget.\", \"tags\": [\"new_fact\"], \"cost_categories\": []}, {\"old\": [\"O10\"], \"new\": [\"N10\"], \"label\": \"reworded\", \"old_quote\": \"These could not be resolved by a competent professional from published data, because the interaction of sensing sparsity, ageing and computing limits is not documented for packs of this size.\", \"new_quote\": \"These could not be resolved by a competent professional from published data or by calculation alone, and needed experimental work on real cells and hardware.\", \"note\": \"Adds 'or by calculation alone' and experimental work; drops 'not documented for packs of this size'.\", \"tags\": [\"eligibility_vocabulary\"], \"cost_categories\": []}, {\"old\": [\"O11\"], \"new\": [\"N11\"], \"label\": \"reworded\", \"old_quote\": \"Between November 2024 and September 2025 the team characterised 240 cells, built and simulated four observer generations, and moved to fixed-point code on a hardware-in-the-loop bench.\", \"new_quote\": \"From November 2024 to September 2025 the team characterised 240 cells, iterated four observer generations\", \"note\": \"Same period, 240 cells and four observer generations; 'built and simulated' becomes 'iterated'.\", \"tags\": [], \"cost_categories\": [\"staffing_costs\"]}, {\"old\": [\"O12\"], \"new\": [\"N11\"], \"label\": \"weakened\", \"old_quote\": \"Observer v1 gave 4.8 K core-temperature error (December 2024); v2 gave 3.1 K (January 2025); adaptation diverged on noisy current (February 2025) until covariance bounding was introduced; a compact learned correction brought the error to 2.3 K (March 2025) but ran at 11.4 ms, and pruning plus fixed-point arithmetic reached 7.2 ms with 1.9 K on the bench (April 2025).\", \"new_quote\": \"iterated four observer generations (4.8 K, 3.1 K, 2.3 K and finally 1.9 K on the hardware-in-the-loop bench by April 2025), solved an adaptation divergence by covariance bounding, and pruned the learned correction from 11.4 ms to 7.2 ms\", \"note\": \"Intermediate month dates and fixed-point arithmetic dropped; all error and timing figures kept.\", \"tags\": [\"specificity_reduced\"], \"cost_categories\": [\"staffing_costs\"]}, {\"old\": [\"O13\"], \"new\": [\"N11\"], \"label\": \"weakened\", \"old_quote\": \"The balancer went through three board revisions, from 84.0% efficiency and a 9 dB emissions failure (February 2025) to 91.6% with a 1.5 dB margin (June 2025, independently measured).\", \"new_quote\": \"The balancer went through three board revisions between February and June 2025, reaching 91.6% efficiency and a 1.5 dB emissions margin, independently measured.\", \"note\": \"Starting values, 84.0% efficiency and 9 dB failure, are dropped; end results kept.\", \"tags\": [\"specificity_reduced\"], \"cost_categories\": [\"staffing_costs\"]}, {\"old\": [\"O14\"], \"new\": [\"N12\"], \"label\": \"strengthened\", \"old_quote\": \"A 96-cell demonstrator confirmed 1.3% RMS state-of-charge error and 1.8 K core temperature error in August 2025.\", \"new_quote\": \"The 96-cell demonstrator, run on a drive-cycle rig with two aged modules at 15% and 20% fade, confirmed 1.3% RMS state-of-charge error and 1.8 K temperature error in August 2025.\", \"note\": \"Adds drive-cycle rig and two aged modules at 15% and 20% fade.\", \"tags\": [\"new_fact\"], \"cost_categories\": [\"staffing_costs\"]}, {\"old\": [], \"new\": [\"N13\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"The programme was reviewed and closed by the technical steering group on 25 September 2025.\", \"note\": \"Adds project closure by technical steering group on 25 September 2025.\", \"tags\": [\"new_fact\"], \"cost_categories\": []}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "Electrical engineering (power electronics, battery state estimation and embedded control).",
+    "new_quote": "Electrical engineering: battery state estimation, embedded real-time control and power electronics.",
+    "note": "Same field; order changed and 'embedded control' becomes 'embedded real-time control'.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "Production battery management systems for 96-cell-series packs estimate state of charge by coulomb counting corrected by an open-circuit-voltage lookup, giving pack-level errors of 4% to 6% once cells age unevenly.",
+    "new_quote": "Today's production battery management systems estimate state of charge for a 96-cell-series pack by coulomb counting with open-circuit-voltage correction, which drifts to 4% to 6% error as cells age at different rates.",
+    "note": "Same baseline: coulomb counting plus OCV lookup, 4% to 6% error with uneven ageing.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "Published electro-thermal observers reach cell-level accuracy only where each cell carries its own temperature sensor, or where surface sensors are fused with a 3D thermal model that cannot run on automotive-grade controllers.",
+    "new_quote": "The cutting-edge academic observers need a temperature sensor on every cell, or a full thermal model too heavy for an automotive controller.",
+    "note": "Same point on published observers, sensor per cell or thermal model too heavy.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [],
+    "label": "removed",
+    "old_quote": "Commercial passive balancers dissipate excess charge as heat;",
+    "new_quote": "",
+    "note": "Passive-balancer comparison dropped from prior art discussion.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "commercially available active balancers of 3 A rating occupy more than 20 mm of module height and fail CISPR 25 class 4 conducted emissions without shielding that adds mass.",
+    "new_quote": "Commercial active balancers rated at 3 A stand more than 20 mm tall and need shielding to pass CISPR 25 class 4.",
+    "note": "Same 3 A, 20 mm and CISPR 25 point; the 'adds mass' detail is dropped.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "strengthened",
+    "old_quote": "Our review of the literature, of two competitor systems purchased for teardown and of supplier data sheets found no system estimating cell-level state of charge to 1.5% and core temperature to 2 K from one sensor per twelve cells.",
+    "new_quote": "Our review of 31 papers, two purchased competitor units and six balancing integrated circuits found nothing offering cell-level accuracy from one sensor per twelve cells, in real time, with a slim, shield-free balancer.",
+    "note": "Quantifies the review: 31 papers, two competitor units, six balancing ICs; adds real-time and slim criteria.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "reworded",
+    "old_quote": "An observer-based estimator running within 8 ms on a 300 MHz dual-lockstep automotive microcontroller, achieving cell-level state-of-charge error not above 1.5% RMS and cell core temperature error not above 2.0 K from one temperature sensor per twelve cells, across -10 °C to 45 °C and up to 20% capacity fade; and a 3 A bidirectional balancing converter with efficiency of at least 91% in a 14 mm height envelope that meets CISPR 25 class 4 conducted emissions without added shielding.",
+    "new_quote": "A bespoke estimator combining an electro-thermal observer with a proprietary AI correction network, running in 8 ms on a 300 MHz automotive microcontroller, to deliver 1.5% RMS cell state-of-charge error and 2.0 K core-temperature error across -10 °C to 45 °C and 20% fade; plus a 3 A bidirectional balancer at 91% efficiency or better, within 14 mm, passing class 4 emissions unshielded.",
+    "note": "Same 8 ms, 1.5%, 2.0 K, 91% and 14 mm targets; names an AI correction network, drops 'dual-lockstep'.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N7"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "This leaps beyond the state of the art in compact battery management: fewer sensors, lower mass, less wasted energy, and a system that stays accurate as a pack ages, which no commercially available management system does today.",
+    "note": "Adds a state-of-the-art leap claim summarising sensors, mass, energy and ageing accuracy.",
+    "tags": [
+     "eligibility_vocabulary"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "Whether a reduced-order electro-thermal model with sparse sensing was observable, and could hold core-temperature error within 2 K through current transients and ageing, was not known.",
+    "new_quote": "whether the sparse-sensing observer could ever be made observable enough to hold 2 K through transients and ageing",
+    "note": "Same observability and 2 K uncertainty; reduced-order model framing condensed.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "It was uncertain whether an observer with online parameter adaptation and a learned correction term would remain stable under measurement noise and cell-to-cell parameter drift while fitting the 8 ms computing budget.",
+    "new_quote": "whether adaptive parameters and the learned correction would remain stable under noise and still fit the 8 ms budget",
+    "note": "Same stability and 8 ms budget uncertainty; cell-to-cell drift wording dropped.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "weakened",
+    "old_quote": "It was uncertain whether a 3 A flyback-type balancer could reach 91% efficiency and conducted-emission compliance within the 14 mm envelope, given the switching losses and parasitic coupling at the required frequency.",
+    "new_quote": "whether a slim 3 A converter could be achieved at 91% efficiency and within emissions limits, and delivered within the time and budget available",
+    "note": "Drops flyback type, 14 mm envelope and loss mechanism; adds time and budget constraint.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N9"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Each question interacts with the others: reducing balancer height raises switching frequency and couples the power stage to the sensing harness, while richer estimation consumes the computing budget.",
+    "note": "New statement of coupling between balancer height, switching frequency and compute budget.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "reworded",
+    "old_quote": "These could not be resolved by a competent professional from published data, because the interaction of sensing sparsity, ageing and computing limits is not documented for packs of this size.",
+    "new_quote": "These could not be resolved by a competent professional from published data or by calculation alone, and needed experimental work on real cells and hardware.",
+    "note": "Adds 'or by calculation alone' and experimental work; drops 'not documented for packs of this size'.",
+    "tags": [
+     "eligibility_vocabulary"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "reworded",
+    "old_quote": "Between November 2024 and September 2025 the team characterised 240 cells, built and simulated four observer generations, and moved to fixed-point code on a hardware-in-the-loop bench.",
+    "new_quote": "From November 2024 to September 2025 the team characterised 240 cells, iterated four observer generations",
+    "note": "Same period, 240 cells and four observer generations; 'built and simulated' becomes 'iterated'.",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "weakened",
+    "old_quote": "Observer v1 gave 4.8 K core-temperature error (December 2024); v2 gave 3.1 K (January 2025); adaptation diverged on noisy current (February 2025) until covariance bounding was introduced; a compact learned correction brought the error to 2.3 K (March 2025) but ran at 11.4 ms, and pruning plus fixed-point arithmetic reached 7.2 ms with 1.9 K on the bench (April 2025).",
+    "new_quote": "iterated four observer generations (4.8 K, 3.1 K, 2.3 K and finally 1.9 K on the hardware-in-the-loop bench by April 2025), solved an adaptation divergence by covariance bounding, and pruned the learned correction from 11.4 ms to 7.2 ms",
+    "note": "Intermediate month dates and fixed-point arithmetic dropped; all error and timing figures kept.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "weakened",
+    "old_quote": "The balancer went through three board revisions, from 84.0% efficiency and a 9 dB emissions failure (February 2025) to 91.6% with a 1.5 dB margin (June 2025, independently measured).",
+    "new_quote": "The balancer went through three board revisions between February and June 2025, reaching 91.6% efficiency and a 1.5 dB emissions margin, independently measured.",
+    "note": "Starting values, 84.0% efficiency and 9 dB failure, are dropped; end results kept.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "strengthened",
+    "old_quote": "A 96-cell demonstrator confirmed 1.3% RMS state-of-charge error and 1.8 K core temperature error in August 2025.",
+    "new_quote": "The 96-cell demonstrator, run on a drive-cycle rig with two aged modules at 15% and 20% fade, confirmed 1.3% RMS state-of-charge error and 1.8 K temperature error in August 2025.",
+    "note": "Adds drive-cycle rig and two aged modules at 15% and 20% fade.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N13"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The programme was reviewed and closed by the technical steering group on 25 September 2025.",
+    "note": "Adds project closure by technical steering group on 25 September 2025.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   }
+  ]
+ }
+}

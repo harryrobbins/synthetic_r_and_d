@@ -1,0 +1,254 @@
+{
+ "key": "e8fd2365de26e0487033",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:25:43",
+ "seconds": 54.3,
+ "attempt": 1,
+ "meta": {
+  "pair": "L014",
+  "project": "FIX-COMP – Residual-stress-based distortion compensation for thin aluminium plate parts"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: FIX-COMP – Residual-stress-based distortion compensation for thin aluminium plate parts\nProject in the AMENDED claim: FIX-COMP – Residual-stress-based distortion compensation for thin aluminium plate parts\n\n### field_science_technology (Field of science or technology)\nOLD sentences not present unchanged in the amended text:\nO1: Mechanical engineering (manufacturing processes and structural mechanics).\nNEW sentences not present unchanged in the original:\nN1: Mechanical engineering (advanced manufacturing processes and structural mechanics).\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO2: (1) 7075-T7351 plate is supplied stress-relieved by stretching, which reduces but does not remove residual stress.\nO3: (2) Machining thin pocketed parts from the plate typically produces distortion, handled in industry by rough machining, releasing the part and re-fixturing, which costs set-up time and reduces yield.\nO4: (3) Residual stress prediction by the contour method and finite element modelling is published for large aerospace forgings and billets, but not as a routine method for small-batch parts where no supplier stress data exist.\nO5: (4) The company's existing parts (600 × 300 × 6 mm) showed flatness errors of 0.4–0.9 mm after machining.\nNEW sentences not present unchanged in the original:\nN2: 7075-T7351 plate is stretched to relieve stress, but residual stress remains and redistributes as material is machined, distorting thin pocketed parts.\nN3: Industry practice is rough, release, re-fixture and finish, which adds set-ups and scrap.\nN4: The contour method and finite element prediction of distortion are published chiefly for large aerospace forgings and billets; we found no practice for small-batch parts where the supplier gives no stress data and measurements must be few.\nN5: The company's 600 × 300 × 6 mm parts showed 0.4–0.9 mm flatness error, averaging three set-ups per part with about 20% scrap, and thermal stress relief was not acceptable to the customer.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO6: A method that, for each plate lot, (1) measures residual stress by incremental hole drilling at a limited number of points, (2) uses a calibrated finite element model with material-removal simulation to predict final distortion, and (3) applies compensation through toolpath offsets and clamping force settings to achieve flatness of 0.10 mm or better without an intermediate stress-relief step.\nNEW sentences not present unchanged in the original:\nN6: A bespoke, data-driven method for each plate lot that (1) measures residual stress by incremental hole drilling at nine points, (2) predicts distortion with a calibrated finite element model including material removal, and (3) compensates through toolpath offsets and clamping settings, achieving flatness of 0.10 mm or better with no intermediate stress relief.\nN7: The plate-specific calibration is the company's proprietary know-how.\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO7: (1) Whether nine hole-drilling points could characterise the in-plane and through-thickness stress field well enough to predict distortion.\nO8: (2) Whether finite element material-removal simulation could predict final flatness within 0.05 mm of measured values.\nO9: (3) Whether compensation by toolpath offset would hold without the cutting itself introducing new stresses.\nO10: (4) Whether clamp force could be set with sufficient repeatability using torque-controlled clamps.\nNEW sentences not present unchanged in the original:\nN8: (1) Whether nine hole-drilling points could characterise the stress field well enough to predict distortion.\nN9: (2) Whether the model could predict flatness within 0.05 mm of measured.\nN10: (3) Whether toolpath compensation would hold without the cutting introducing new stress.\nN11: (4) Whether torque-controlled clamps would be repeatable enough to use as a compensation variable.\nN12: It was uncertain whether all of this could be achieved within the time and budget available.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO11: (1) Measurements on eight plates (11 September 2023 to 24 November 2023) showed stress variation between plates from the same lot that exceeded the assumptions of a single-plate model.\nO12: (2) The model was recalibrated using plate-specific data; prediction error fell below 0.06 mm on 14 of 16 validation plates (11 December 2023 to 9 February 2024).\nO13: (3) Compensated machining of 12 parts (19 February 2024 to 17 May 2024) gave a mean flatness of 0.08 mm and a maximum of 0.12 mm, within target on 10 of 12.\nNEW sentences not present unchanged in the original:\nN13: Measurements on eight plates (11 September 2023 to 24 November 2023) showed up to 40% stress variation between plates in one lot.\nN14: Recalibrating the model with plate-specific stress data (11 December 2023 to 9 February 2024) brought prediction error below 0.06 mm on 14 of 16 validation plates.\nN15: Compensated machining of 12 parts (19 February 2024 to 17 May 2024) gave a mean flatness of 0.08 mm and a maximum of 0.12 mm, within target on 10 of 12.",
+ "usage": {
+  "completion_tokens": 8329,
+  "prompt_tokens": 2185,
+  "total_tokens": 10514,
+  "completion_tokens_details": {
+   "reasoning_tokens": 6510
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1417
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\"],\"new\":[\"N1\"],\"label\":\"reworded\",\"old_quote\":\"Mechanical engineering (manufacturing processes and structural mechanics).\",\"new_quote\":\"Mechanical engineering (advanced manufacturing processes and structural mechanics).\",\"note\":\"Adds 'advanced' before manufacturing processes in field description.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N2\"],\"label\":\"strengthened\",\"old_quote\":\"(1) 7075-T7351 plate is supplied stress-relieved by stretching, which reduces but does not remove residual stress.\",\"new_quote\":\"7075-T7351 plate is stretched to relieve stress, but residual stress remains and redistributes as material is machined, distorting thin pocketed parts.\",\"note\":\"Adds that residual stress redistributes during machining, distorting thin pocketed parts.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N3\"],\"label\":\"reworded\",\"old_quote\":\"(2) Machining thin pocketed parts from the plate typically produces distortion, handled in industry by rough machining, releasing the part and re-fixturing, which costs set-up time and reduces yield.\",\"new_quote\":\"Industry practice is rough, release, re-fixture and finish, which adds set-ups and scrap.\",\"note\":\"Condenses industry practice to rough, release, re-fixture and finish, adding set-ups and scrap.\",\"tags\":[\"routine_work\"],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N4\"],\"label\":\"strengthened\",\"old_quote\":\"(3) Residual stress prediction by the contour method and finite element modelling is published for large aerospace forgings and billets, but not as a routine method for small-batch parts where no supplier stress data exist.\",\"new_quote\":\"The contour method and finite element prediction of distortion are published chiefly for large aerospace forgings and billets; we found no practice for small-batch parts where the supplier gives no stress data and measurements must be few.\",\"note\":\"Adds 'chiefly', 'we found no practice', and that measurements must be few.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N5\"],\"label\":\"strengthened\",\"old_quote\":\"(4) The company's existing parts (600 × 300 × 6 mm) showed flatness errors of 0.4–0.9 mm after machining.\",\"new_quote\":\"The company's 600 × 300 × 6 mm parts showed 0.4–0.9 mm flatness error, averaging three set-ups per part with about 20% scrap, and thermal stress relief was not acceptable to the customer.\",\"note\":\"Adds three set-ups per part, about 20% scrap, and customer rejection of thermal relief.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[\"N6\"],\"label\":\"strengthened\",\"old_quote\":\"A method that, for each plate lot, (1) measures residual stress by incremental hole drilling at a limited number of points, (2) uses a calibrated finite element model with material-removal simulation to predict final distortion, and (3) applies compensation through toolpath offsets and clamping force settings to achieve flatness of 0.10 mm or better without an intermediate stress-relief step.\",\"new_quote\":\"A bespoke, data-driven method for each plate lot that (1) measures residual stress by incremental hole drilling at nine points, (2) predicts distortion with a calibrated finite element model including material removal, and (3) compensates through toolpath offsets and clamping settings, achieving flatness of 0.10 mm or better with no intermediate stress relief.\",\"note\":\"Specifies nine hole-drilling points and calls the method bespoke and data-driven.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N7\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The plate-specific calibration is the company's proprietary know-how.\",\"note\":\"Adds proprietary know-how claim for plate-specific calibration.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N8\"],\"label\":\"weakened\",\"old_quote\":\"(1) Whether nine hole-drilling points could characterise the in-plane and through-thickness stress field well enough to predict distortion.\",\"new_quote\":\"(1) Whether nine hole-drilling points could characterise the stress field well enough to predict distortion.\",\"note\":\"Drops in-plane and through-thickness description of the stress field.\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[\"N9\"],\"label\":\"weakened\",\"old_quote\":\"(2) Whether finite element material-removal simulation could predict final flatness within 0.05 mm of measured values.\",\"new_quote\":\"(2) Whether the model could predict flatness within 0.05 mm of measured.\",\"note\":\"Replaces finite element material-removal simulation with 'the model'.\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N10\"],\"label\":\"reworded\",\"old_quote\":\"(3) Whether compensation by toolpath offset would hold without the cutting itself introducing new stresses.\",\"new_quote\":\"(3) Whether toolpath compensation would hold without the cutting introducing new stress.\",\"note\":\"Rewords same toolpath compensation uncertainty.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O10\"],\"new\":[\"N11\"],\"label\":\"reworded\",\"old_quote\":\"(4) Whether clamp force could be set with sufficient repeatability using torque-controlled clamps.\",\"new_quote\":\"(4) Whether torque-controlled clamps would be repeatable enough to use as a compensation variable.\",\"note\":\"Rewords clamp repeatability as use as a compensation variable.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N12\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"It was uncertain whether all of this could be achieved within the time and budget available.\",\"note\":\"Adds an overall time-and-budget uncertainty.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O11\"],\"new\":[\"N13\"],\"label\":\"strengthened\",\"old_quote\":\"(1) Measurements on eight plates (11 September 2023 to 24 November 2023) showed stress variation between plates from the same lot that exceeded the assumptions of a single-plate model.\",\"new_quote\":\"Measurements on eight plates (11 September 2023 to 24 November 2023) showed up to 40% stress variation between plates in one lot.\",\"note\":\"Replaces model-assumption exceedance with quantified up to 40% stress variation.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O12\"],\"new\":[\"N14\"],\"label\":\"reworded\",\"old_quote\":\"(2) The model was recalibrated using plate-specific data; prediction error fell below 0.06 mm on 14 of 16 validation plates (11 December 2023 to 9 February 2024).\",\"new_quote\":\"Recalibrating the model with plate-specific stress data (11 December 2023 to 9 February 2024) brought prediction error below 0.06 mm on 14 of 16 validation plates.\",\"note\":\"Rewords recalibration result and specifies stress data.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O13\"],\"new\":[\"N15\"],\"label\":\"reworded\",\"old_quote\":\"(3) Compensated machining of 12 parts (19 February 2024 to 17 May 2024) gave a mean flatness of 0.08 mm and a maximum of 0.12 mm, within target on 10 of 12.\",\"new_quote\":\"Compensated machining of 12 parts (19 February 2024 to 17 May 2024) gave a mean flatness of 0.08 mm and a maximum of 0.12 mm, within target on 10 of 12.\",\"note\":\"Removes list number; technical result is unchanged.\",\"tags\":[],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "Mechanical engineering (manufacturing processes and structural mechanics).",
+    "new_quote": "Mechanical engineering (advanced manufacturing processes and structural mechanics).",
+    "note": "Adds 'advanced' before manufacturing processes in field description.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "strengthened",
+    "old_quote": "(1) 7075-T7351 plate is supplied stress-relieved by stretching, which reduces but does not remove residual stress.",
+    "new_quote": "7075-T7351 plate is stretched to relieve stress, but residual stress remains and redistributes as material is machined, distorting thin pocketed parts.",
+    "note": "Adds that residual stress redistributes during machining, distorting thin pocketed parts.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "(2) Machining thin pocketed parts from the plate typically produces distortion, handled in industry by rough machining, releasing the part and re-fixturing, which costs set-up time and reduces yield.",
+    "new_quote": "Industry practice is rough, release, re-fixture and finish, which adds set-ups and scrap.",
+    "note": "Condenses industry practice to rough, release, re-fixture and finish, adding set-ups and scrap.",
+    "tags": [
+     "routine_work"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "strengthened",
+    "old_quote": "(3) Residual stress prediction by the contour method and finite element modelling is published for large aerospace forgings and billets, but not as a routine method for small-batch parts where no supplier stress data exist.",
+    "new_quote": "The contour method and finite element prediction of distortion are published chiefly for large aerospace forgings and billets; we found no practice for small-batch parts where the supplier gives no stress data and measurements must be few.",
+    "note": "Adds 'chiefly', 'we found no practice', and that measurements must be few.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "strengthened",
+    "old_quote": "(4) The company's existing parts (600 × 300 × 6 mm) showed flatness errors of 0.4–0.9 mm after machining.",
+    "new_quote": "The company's 600 × 300 × 6 mm parts showed 0.4–0.9 mm flatness error, averaging three set-ups per part with about 20% scrap, and thermal stress relief was not acceptable to the customer.",
+    "note": "Adds three set-ups per part, about 20% scrap, and customer rejection of thermal relief.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "strengthened",
+    "old_quote": "A method that, for each plate lot, (1) measures residual stress by incremental hole drilling at a limited number of points, (2) uses a calibrated finite element model with material-removal simulation to predict final distortion, and (3) applies compensation through toolpath offsets and clamping force settings to achieve flatness of 0.10 mm or better without an intermediate stress-relief step.",
+    "new_quote": "A bespoke, data-driven method for each plate lot that (1) measures residual stress by incremental hole drilling at nine points, (2) predicts distortion with a calibrated finite element model including material removal, and (3) compensates through toolpath offsets and clamping settings, achieving flatness of 0.10 mm or better with no intermediate stress relief.",
+    "note": "Specifies nine hole-drilling points and calls the method bespoke and data-driven.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N7"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The plate-specific calibration is the company's proprietary know-how.",
+    "note": "Adds proprietary know-how claim for plate-specific calibration.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "weakened",
+    "old_quote": "(1) Whether nine hole-drilling points could characterise the in-plane and through-thickness stress field well enough to predict distortion.",
+    "new_quote": "(1) Whether nine hole-drilling points could characterise the stress field well enough to predict distortion.",
+    "note": "Drops in-plane and through-thickness description of the stress field.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "weakened",
+    "old_quote": "(2) Whether finite element material-removal simulation could predict final flatness within 0.05 mm of measured values.",
+    "new_quote": "(2) Whether the model could predict flatness within 0.05 mm of measured.",
+    "note": "Replaces finite element material-removal simulation with 'the model'.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "reworded",
+    "old_quote": "(3) Whether compensation by toolpath offset would hold without the cutting itself introducing new stresses.",
+    "new_quote": "(3) Whether toolpath compensation would hold without the cutting introducing new stress.",
+    "note": "Rewords same toolpath compensation uncertainty.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "reworded",
+    "old_quote": "(4) Whether clamp force could be set with sufficient repeatability using torque-controlled clamps.",
+    "new_quote": "(4) Whether torque-controlled clamps would be repeatable enough to use as a compensation variable.",
+    "note": "Rewords clamp repeatability as use as a compensation variable.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N12"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "It was uncertain whether all of this could be achieved within the time and budget available.",
+    "note": "Adds an overall time-and-budget uncertainty.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N13"
+    ],
+    "label": "strengthened",
+    "old_quote": "(1) Measurements on eight plates (11 September 2023 to 24 November 2023) showed stress variation between plates from the same lot that exceeded the assumptions of a single-plate model.",
+    "new_quote": "Measurements on eight plates (11 September 2023 to 24 November 2023) showed up to 40% stress variation between plates in one lot.",
+    "note": "Replaces model-assumption exceedance with quantified up to 40% stress variation.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N14"
+    ],
+    "label": "reworded",
+    "old_quote": "(2) The model was recalibrated using plate-specific data; prediction error fell below 0.06 mm on 14 of 16 validation plates (11 December 2023 to 9 February 2024).",
+    "new_quote": "Recalibrating the model with plate-specific stress data (11 December 2023 to 9 February 2024) brought prediction error below 0.06 mm on 14 of 16 validation plates.",
+    "note": "Rewords recalibration result and specifies stress data.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N15"
+    ],
+    "label": "reworded",
+    "old_quote": "(3) Compensated machining of 12 parts (19 February 2024 to 17 May 2024) gave a mean flatness of 0.08 mm and a maximum of 0.12 mm, within target on 10 of 12.",
+    "new_quote": "Compensated machining of 12 parts (19 February 2024 to 17 May 2024) gave a mean flatness of 0.08 mm and a maximum of 0.12 mm, within target on 10 of 12.",
+    "note": "Removes list number; technical result is unchanged.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

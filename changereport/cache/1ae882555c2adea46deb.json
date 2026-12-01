@@ -1,0 +1,197 @@
+{
+ "key": "1ae882555c2adea46deb",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:28:08",
+ "seconds": 14.3,
+ "attempt": 1,
+ "meta": {
+  "pair": "N054",
+  "project": "Sustained-release biologic tablet formulation and stability-indicating assay"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Sustained-release biologic tablet formulation and stability assay\nProject in the AMENDED claim: Sustained-release biologic tablet formulation and stability-indicating assay\n\n### field_science_technology (Field of science or technology)\nOLD sentences not present unchanged in the amended text:\nO1: Pharmaceutical formulation science, dissolution testing and stability-indicating analytical assay development\nNEW sentences not present unchanged in the original:\nN1: Pharmaceutical formulation science, dissolution method development and stability-indicating HPLC assay development for a peptide biologic\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO2: At project start on 12 April 2023, the company had an immediate-release capsule presentation and an in-house reverse-phase HPLC-UV assay validated to ICH Q2(R1) for assay and related substances.\nO3: Published USP <711> dissolution testing in pH 6.8 phosphate buffer showed less than 65% release at 8 hours for the capsule, and forced-degradation work in March 2023 gave a 9.4% loss of the peptide marker at 40°C/75% RH after four weeks.\nO4: Existing enteric-coated tablet prototypes from a contract manufacturer released more than 20% in simulated gastric fluid over 2 hours, which was above the project target.\nO5: The company had not previously developed a matrix tablet intended to release a biologic over 12 hours, and its stability-indicating method had only been qualified for the capsule matrix.\nO6: The Technical Director and one technician were assigned to the work, with the technician carrying out the majority of bench experiments.\nNEW sentences not present unchanged in the original:\nN2: At the start of the project on 12 April 2023, Brackenmoor held an immediate-release capsule presentation and an in-house reverse-phase HPLC-UV method validated to ICH Q2(R1) for assay and related substances.\nN3: USP <711> dissolution testing in pH 6.8 phosphate buffer had shown less than 65% release at 8 hours from the capsule, and forced-degradation studies completed in March 2023 produced a 9.4% loss of the peptide marker after four weeks at 40°C/75% RH.\nN4: Enteric-coated tablet prototypes supplied by a contract manufacturer released more than 20% in simulated gastric fluid over 2 hours, exceeding the project target.\nN5: The company had no prior experience of a matrix tablet designed to release a biologic over 12 hours, and its stability-indicating method had been qualified only for the capsule matrix.\nN6: The Technical Director and one technician led the work, with the wider engineering team supporting pilot-scale activities.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO7: The project sought to establish a 12-hour sustained-release matrix tablet for the peptide biologic that would remain chemically and physically stable for at least 12 months at 25°C/60% RH.\nO8: The target profile required 20–40% release at 2 hours and more than 80% at 12 hours in pH 6.8 buffer, no more than 5.0% degradation by stability-indicating HPLC, and assay precision below 2.0% RSD across three validation batches.\nO9: A further advance was a dissolution method able to discriminate between 10% and 30% methacrylate copolymer content without interference from the peptide.\nO10: The work aimed to move from a capsule with incomplete 8-hour release to a tablet presenting a controlled release profile suitable for once-daily dosing, while retaining peptide integrity through wet granulation and compression.\nO11: Success was to be judged against those measured release, degradation and precision thresholds rather than against a single prototype batch.\nNEW sentences not present unchanged in the original:\nN7: The project set out to establish a 12-hour sustained-release matrix tablet for the peptide biologic that would remain chemically and physically stable for at least 12 months at 25°C/60% RH.\nN8: The target release profile was 20–40% at 2 hours and more than 80% at 12 hours in pH 6.8 buffer, with no more than 5.0% degradation by stability-indicating HPLC and assay precision below 2.0% RSD across three validation batches.\nN9: A further objective was a dissolution method capable of discriminating between 10% and 30% methacrylate copolymer content without interference from the peptide.\nN10: The advance sought was a move from a capsule with incomplete 8-hour release to a tablet giving a controlled release profile suitable for once-daily dosing while preserving peptide integrity through wet granulation and compression.\nN11: Success would be judged against those measured release, degradation and precision thresholds, not against a single prototype batch.",
+ "usage": {
+  "completion_tokens": 3098,
+  "prompt_tokens": 1981,
+  "total_tokens": 5079,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1576
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1213
+ },
+ "raw_content": "{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"reworded\", \"old_quote\": \"Pharmaceutical formulation science, dissolution testing and stability-indicating analytical assay development\", \"new_quote\": \"Pharmaceutical formulation science, dissolution method development and stability-indicating HPLC assay development for a peptide biologic\", \"note\": \"Names HPLC, adds peptide biologic, and 'testing' becomes 'method development'\", \"tags\": [\"new_fact\"], \"cost_categories\": []}, {\"old\": [\"O2\"], \"new\": [\"N2\"], \"label\": \"reworded\", \"old_quote\": \"At project start on 12 April 2023, the company had an immediate-release capsule presentation and an in-house reverse-phase HPLC-UV assay validated to ICH Q2(R1) for assay and related substances.\", \"new_quote\": \"At the start of the project on 12 April 2023, Brackenmoor held an immediate-release capsule presentation and an in-house reverse-phase HPLC-UV method validated to ICH Q2(R1) for assay and related substances.\", \"note\": \"Same baseline facts; company name inserted, 'assay' becomes 'method'\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O3\"], \"new\": [\"N3\"], \"label\": \"reworded\", \"old_quote\": \"Published USP <711> dissolution testing in pH 6.8 phosphate buffer showed less than 65% release at 8 hours for the capsule, and forced-degradation work in March 2023 gave a 9.4% loss of the peptide marker at 40°C/75% RH after four weeks.\", \"new_quote\": \"USP <711> dissolution testing in pH 6.8 phosphate buffer had shown less than 65% release at 8 hours from the capsule, and forced-degradation studies completed in March 2023 produced a 9.4% loss of the peptide marker after four weeks at 40°C/75% RH.\", \"note\": \"Same measurements, reordered and reworded\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O4\"], \"new\": [\"N4\"], \"label\": \"reworded\", \"old_quote\": \"Existing enteric-coated tablet prototypes from a contract manufacturer released more than 20% in simulated gastric fluid over 2 hours, which was above the project target.\", \"new_quote\": \"Enteric-coated tablet prototypes supplied by a contract manufacturer released more than 20% in simulated gastric fluid over 2 hours, exceeding the project target.\", \"note\": \"Same result and comparison, worded more compactly\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O5\"], \"new\": [\"N5\"], \"label\": \"reworded\", \"old_quote\": \"The company had not previously developed a matrix tablet intended to release a biologic over 12 hours, and its stability-indicating method had only been qualified for the capsule matrix.\", \"new_quote\": \"The company had no prior experience of a matrix tablet designed to release a biologic over 12 hours, and its stability-indicating method had been qualified only for the capsule matrix.\", \"note\": \"Same absence of prior experience and same qualification scope\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O6\"], \"new\": [\"N6\"], \"label\": \"strengthened\", \"old_quote\": \"The Technical Director and one technician were assigned to the work, with the technician carrying out the majority of bench experiments.\", \"new_quote\": \"The Technical Director and one technician led the work, with the wider engineering team supporting pilot-scale activities.\", \"note\": \"Adds a wider engineering team and pilot-scale work; drops technician bench majority\", \"tags\": [\"new_fact\", \"scope_broadened\"], \"cost_categories\": [\"staffing_costs\"]}, {\"old\": [\"O7\"], \"new\": [\"N7\"], \"label\": \"reworded\", \"old_quote\": \"The project sought to establish a 12-hour sustained-release matrix tablet for the peptide biologic that would remain chemically and physically stable for at least 12 months at 25°C/60% RH.\", \"new_quote\": \"The project set out to establish a 12-hour sustained-release matrix tablet for the peptide biologic that would remain chemically and physically stable for at least 12 months at 25°C/60% RH.\", \"note\": \"Identical target; only 'sought to' becomes 'set out to'\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O8\"], \"new\": [\"N8\"], \"label\": \"reworded\", \"old_quote\": \"The target profile required 20–40% release at 2 hours and more than 80% at 12 hours in pH 6.8 buffer, no more than 5.0% degradation by stability-indicating HPLC, and assay precision below 2.0% RSD across three validation batches.\", \"new_quote\": \"The target release profile was 20–40% at 2 hours and more than 80% at 12 hours in pH 6.8 buffer, with no more than 5.0% degradation by stability-indicating HPLC and assay precision below 2.0% RSD across three validation batches.\", \"note\": \"Same thresholds, restructured sentence\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O9\"], \"new\": [\"N9\"], \"label\": \"weakened\", \"old_quote\": \"A further advance was a dissolution method able to discriminate between 10% and 30% methacrylate copolymer content without interference from the peptide.\", \"new_quote\": \"A further objective was a dissolution method capable of discriminating between 10% and 30% methacrylate copolymer content without interference from the peptide.\", \"note\": \"Dissolution method now an objective rather than a further advance\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O10\"], \"new\": [\"N10\"], \"label\": \"reworded\", \"old_quote\": \"The work aimed to move from a capsule with incomplete 8-hour release to a tablet presenting a controlled release profile suitable for once-daily dosing, while retaining peptide integrity through wet granulation and compression.\", \"new_quote\": \"The advance sought was a move from a capsule with incomplete 8-hour release to a tablet giving a controlled release profile suitable for once-daily dosing while preserving peptide integrity through wet granulation and compression.\", \"note\": \"Same move from capsule to tablet and same processing concerns\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O11\"], \"new\": [\"N11\"], \"label\": \"reworded\", \"old_quote\": \"Success was to be judged against those measured release, degradation and precision thresholds rather than against a single prototype batch.\", \"new_quote\": \"Success would be judged against those measured release, degradation and precision thresholds, not against a single prototype batch.\", \"note\": \"Same success criterion, wording tidied\", \"tags\": [], \"cost_categories\": []}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "Pharmaceutical formulation science, dissolution testing and stability-indicating analytical assay development",
+    "new_quote": "Pharmaceutical formulation science, dissolution method development and stability-indicating HPLC assay development for a peptide biologic",
+    "note": "Names HPLC, adds peptide biologic, and 'testing' becomes 'method development'",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "At project start on 12 April 2023, the company had an immediate-release capsule presentation and an in-house reverse-phase HPLC-UV assay validated to ICH Q2(R1) for assay and related substances.",
+    "new_quote": "At the start of the project on 12 April 2023, Brackenmoor held an immediate-release capsule presentation and an in-house reverse-phase HPLC-UV method validated to ICH Q2(R1) for assay and related substances.",
+    "note": "Same baseline facts; company name inserted, 'assay' becomes 'method'",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "Published USP <711> dissolution testing in pH 6.8 phosphate buffer showed less than 65% release at 8 hours for the capsule, and forced-degradation work in March 2023 gave a 9.4% loss of the peptide marker at 40°C/75% RH after four weeks.",
+    "new_quote": "USP <711> dissolution testing in pH 6.8 phosphate buffer had shown less than 65% release at 8 hours from the capsule, and forced-degradation studies completed in March 2023 produced a 9.4% loss of the peptide marker after four weeks at 40°C/75% RH.",
+    "note": "Same measurements, reordered and reworded",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "Existing enteric-coated tablet prototypes from a contract manufacturer released more than 20% in simulated gastric fluid over 2 hours, which was above the project target.",
+    "new_quote": "Enteric-coated tablet prototypes supplied by a contract manufacturer released more than 20% in simulated gastric fluid over 2 hours, exceeding the project target.",
+    "note": "Same result and comparison, worded more compactly",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "The company had not previously developed a matrix tablet intended to release a biologic over 12 hours, and its stability-indicating method had only been qualified for the capsule matrix.",
+    "new_quote": "The company had no prior experience of a matrix tablet designed to release a biologic over 12 hours, and its stability-indicating method had been qualified only for the capsule matrix.",
+    "note": "Same absence of prior experience and same qualification scope",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "strengthened",
+    "old_quote": "The Technical Director and one technician were assigned to the work, with the technician carrying out the majority of bench experiments.",
+    "new_quote": "The Technical Director and one technician led the work, with the wider engineering team supporting pilot-scale activities.",
+    "note": "Adds a wider engineering team and pilot-scale work; drops technician bench majority",
+    "tags": [
+     "new_fact",
+     "scope_broadened"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "The project sought to establish a 12-hour sustained-release matrix tablet for the peptide biologic that would remain chemically and physically stable for at least 12 months at 25°C/60% RH.",
+    "new_quote": "The project set out to establish a 12-hour sustained-release matrix tablet for the peptide biologic that would remain chemically and physically stable for at least 12 months at 25°C/60% RH.",
+    "note": "Identical target; only 'sought to' becomes 'set out to'",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "The target profile required 20–40% release at 2 hours and more than 80% at 12 hours in pH 6.8 buffer, no more than 5.0% degradation by stability-indicating HPLC, and assay precision below 2.0% RSD across three validation batches.",
+    "new_quote": "The target release profile was 20–40% at 2 hours and more than 80% at 12 hours in pH 6.8 buffer, with no more than 5.0% degradation by stability-indicating HPLC and assay precision below 2.0% RSD across three validation batches.",
+    "note": "Same thresholds, restructured sentence",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "weakened",
+    "old_quote": "A further advance was a dissolution method able to discriminate between 10% and 30% methacrylate copolymer content without interference from the peptide.",
+    "new_quote": "A further objective was a dissolution method capable of discriminating between 10% and 30% methacrylate copolymer content without interference from the peptide.",
+    "note": "Dissolution method now an objective rather than a further advance",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "reworded",
+    "old_quote": "The work aimed to move from a capsule with incomplete 8-hour release to a tablet presenting a controlled release profile suitable for once-daily dosing, while retaining peptide integrity through wet granulation and compression.",
+    "new_quote": "The advance sought was a move from a capsule with incomplete 8-hour release to a tablet giving a controlled release profile suitable for once-daily dosing while preserving peptide integrity through wet granulation and compression.",
+    "note": "Same move from capsule to tablet and same processing concerns",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "reworded",
+    "old_quote": "Success was to be judged against those measured release, degradation and precision thresholds rather than against a single prototype batch.",
+    "new_quote": "Success would be judged against those measured release, degradation and precision thresholds, not against a single prototype batch.",
+    "note": "Same success criterion, wording tidied",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

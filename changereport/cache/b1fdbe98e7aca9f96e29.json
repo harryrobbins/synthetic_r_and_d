@@ -1,0 +1,275 @@
+{
+ "key": "b1fdbe98e7aca9f96e29",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:26:19",
+ "seconds": 65.9,
+ "attempt": 2,
+ "meta": {
+  "pair": "L012",
+  "project": "RegDelta – obligation-level change attribution in amended regulatory text"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 24000,
+  "reasoning_effort": "low"
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: RegDelta – Regulatory Change Intelligence Engine\nProject in the AMENDED claim: RegDelta – obligation-level change attribution in amended regulatory text\n\n### field_science_technology (Field of science or technology)\nOLD sentences not present unchanged in the amended text:\nO1: Computer science, with a specific focus on artificial intelligence, natural language processing and machine learning applied to legal and regulatory text.\nNEW sentences not present unchanged in the original:\nN1: Computer science: natural language processing, specifically structured information extraction from legal text, long-context sequence modelling and graph-based relevance prediction, together with neural network compression for constrained deployment.\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO2: The industry did not have a system capable of automatically understanding how amendments to regulatory instruments change the underlying legal obligations.\nO3: Existing regtech tools available in the industry rely on manual review by compliance professionals or on simple text comparison tools, which show that text has changed but not what the change means for the regulated firm.\nO4: Existing natural language processing libraries and pre-trained language models, including transformer-based models, were available, but these were general-purpose and had not been shown to work for the structure of UK and EU regulatory amendments.\nO5: The Company's own earlier version of its platform used rules and regular expressions to detect changes and could not handle the full range of amendments.\nO6: At the start of the period the state of the art in the industry therefore consisted of manual processes and basic automated comparison.\nNEW sentences not present unchanged in the original:\nN2: As at 16 October 2023, published work on amendment-instruction extraction reported exact-application rates of 88% to 93% on single-operation instructions (substitute, omit, insert) but, on the Company's measurements, a grammar-based parser achieved 74.3% exact application on a fixed evaluation set of 412 UK and EU amendment instructions, falling to 51.2% on the 127 compound or ordinally anchored instructions.\nN3: Sentence-level obligation extraction with BERT-style encoders was reported at F1 0.78 to 0.85, limited to 512 tokens; the Company's provisions averaged 1,940 tokens once cross-referenced text was included, with a maximum of 7,380.\nN4: Following every cross-reference to propagate change flagged a mean of 14.6 provisions per amended provision, of which 11% were genuinely affected.\nN5: No published method addressed whether a change propagates across a reference.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO7: The Company sought to advance the capability of machine-learning systems to interpret amending regulatory instruments and to identify automatically which obligations on regulated firms had changed, including knock-on changes caused by cross-references.\nO8: The advance was a cutting-edge system that combined deep learning, graph-based methods and model compression so that the whole solution could run within the hardware limits of customers' own secure environments.\nO9: This would be a significant improvement over what was available to the industry, and would be capable of accuracy sufficient for use by compliance teams.\nO10: The advance was in the underlying technology, and was not limited to the user-facing product.\nNEW sentences not present unchanged in the original:\nN6: A system that converts an amending instrument and its base text into obligation-level change records with: at least 97% exact application of amendment instructions; micro-F1 of at least 0.92 for obligation-level change detection on provisions of up to 8,000 tokens; precision of at least 0.60 at recall of at least 0.90 for attributing change across cross-references; and execution within 16 GB of GPU memory at a 95th-percentile latency of no more than 4 seconds per page, with no more than 1.5 points of F1 lost to compression.\nN7: These figures exceeded the baseline in each dimension.\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO11: At the start of the project it was not known whether the following could be achieved by a competent professional.\nO12: First, it was uncertain whether a machine-learning model could reliably convert the wording of amendment instructions, including compound and nested instructions, into exact changes to the base text.\nO13: Second, it was uncertain how to determine automatically whether a change to one provision altered the obligations in other provisions that referred to it through cross-references, without producing large numbers of false alerts.\nO14: Third, it was uncertain whether models could process long legal provisions with their related cross-referenced text without losing important conditions and exceptions.\nO15: Fourth, it was uncertain whether the resulting models could be made small and fast enough to run on customer hardware while remaining accurate.\nO16: These uncertainties used technologies including Python, PyTorch, Hugging Face Transformers, spaCy, Neo4j, ONNX Runtime and Kubernetes.\nNEW sentences not present unchanged in the original:\nN8: (1) Whether constrained span selection could resolve compound and ordinally anchored instructions to exact base-text spans at 97% when only about 1,900 annotated instructions were available for training, given that free generation was expected to introduce text absent from the base.\nN9: (2) Whether a model could learn which cross-references transmit a change in meaning, rather than merely mention a changed provision, when the first-order structural signal (graph proximity) was known to be weak.\nN10: (3) Whether an encoder fitting in 16 GB could retain conditions and exceptions distributed across provisions of up to 7,380 tokens, where truncation was expected to discard them.\nN11: (4) Whether quantisation and distillation of the resulting model would remain within 1.5 points of F1, since post-training 4-bit quantisation of comparable encoders was known to degrade structured prediction.",
+ "usage": {
+  "completion_tokens": 9307,
+  "prompt_tokens": 2210,
+  "total_tokens": 11517,
+  "completion_tokens_details": {
+   "reasoning_tokens": 7253
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1442
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\"],\"new\":[\"N1\"],\"label\":\"reworded\",\"old_quote\":\"Computer science, with a specific focus on artificial intelligence, natural language processing and machine learning applied to legal and regulatory text.\",\"new_quote\":\"Computer science: natural language processing, specifically structured information extraction from legal text, long-context sequence modelling and graph-based relevance prediction, together with neural network compression for constrained deployment.\",\"note\":\"Field description now names specific NLP, graph and compression methods.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N5\"],\"label\":\"weakened\",\"old_quote\":\"The industry did not have a system capable of automatically understanding how amendments to regulatory instruments change the underlying legal obligations.\",\"new_quote\":\"No published method addressed whether a change propagates across a reference.\",\"note\":\"Broad no-system claim narrowed to no published propagation method.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N4\"],\"label\":\"strengthened\",\"old_quote\":\"Existing regtech tools available in the industry rely on manual review by compliance professionals or on simple text comparison tools, which show that text has changed but not what the change means for the regulated firm.\",\"new_quote\":\"Following every cross-reference to propagate change flagged a mean of 14.6 provisions per amended provision, of which 11% were genuinely affected.\",\"note\":\"Adds measured false-positive rate for naive cross-reference propagation.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N3\"],\"label\":\"strengthened\",\"old_quote\":\"Existing natural language processing libraries and pre-trained language models, including transformer-based models, were available, but these were general-purpose and had not been shown to work for the structure of UK and EU regulatory amendments.\",\"new_quote\":\"Sentence-level obligation extraction with BERT-style encoders was reported at F1 0.78 to 0.85, limited to 512 tokens; the Company's provisions averaged 1,940 tokens once cross-referenced text was included, with a maximum of 7,380.\",\"note\":\"Replaces general pretrained-model limitation with reported F1 and token lengths.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N2\"],\"label\":\"strengthened\",\"old_quote\":\"The Company's own earlier version of its platform used rules and regular expressions to detect changes and could not handle the full range of amendments.\",\"new_quote\":\"As at 16 October 2023, published work on amendment-instruction extraction reported exact-application rates of 88% to 93% on single-operation instructions (substitute, omit, insert) but, on the Company's measurements, a grammar-based parser achieved 74.3% exact application on a fixed evaluation set of 412 UK and EU amendment instructions, falling to 51.2% on the 127 compound or ordinally anchored instructions.\",\"note\":\"Adds exact-application rates and evaluation-set size for earlier parser.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[],\"label\":\"removed\",\"old_quote\":\"At the start of the period the state of the art in the industry therefore consisted of manual processes and basic automated comparison.\",\"new_quote\":\"\",\"note\":\"General state-of-the-art summary removed.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N6\"],\"label\":\"strengthened\",\"old_quote\":\"The Company sought to advance the capability of machine-learning systems to interpret amending regulatory instruments and to identify automatically which obligations on regulated firms had changed, including knock-on changes caused by cross-references.\",\"new_quote\":\"A system that converts an amending instrument and its base text into obligation-level change records with: at least 97% exact application of amendment instructions; micro-F1 of at least 0.92 for obligation-level change detection on provisions of up to 8,000 tokens; precision of at least 0.60 at recall of at least 0.90 for attributing change across cross-references; and execution within 16 GB of GPU memory at a 95th-percentile latency of no more than 4 seconds per page, with no more than 1.5 points of F1 lost to compression.\",\"note\":\"Replaces sought capability with quantified performance targets.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[\"N6\"],\"label\":\"strengthened\",\"old_quote\":\"The advance was a cutting-edge system that combined deep learning, graph-based methods and model compression so that the whole solution could run within the hardware limits of customers' own secure environments.\",\"new_quote\":\"A system that converts an amending instrument and its base text into obligation-level change records with: at least 97% exact application of amendment instructions; micro-F1 of at least 0.92 for obligation-level change detection on provisions of up to 8,000 tokens; precision of at least 0.60 at recall of at least 0.90 for attributing change across cross-references; and execution within 16 GB of GPU memory at a 95th-percentile latency of no more than 4 seconds per page, with no more than 1.5 points of F1 lost to compression.\",\"note\":\"System description now includes quantified accuracy, memory and latency targets.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N7\"],\"label\":\"reworded\",\"old_quote\":\"This would be a significant improvement over what was available to the industry, and would be capable of accuracy sufficient for use by compliance teams.\",\"new_quote\":\"These figures exceeded the baseline in each dimension.\",\"note\":\"Improvement claim now stated as exceeding baseline in each dimension.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O10\"],\"new\":[],\"label\":\"removed\",\"old_quote\":\"The advance was in the underlying technology, and was not limited to the user-facing product.\",\"new_quote\":\"\",\"note\":\"Statement that advance was in underlying technology removed.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O11\"],\"new\":[],\"label\":\"removed\",\"old_quote\":\"At the start of the project it was not known whether the following could be achieved by a competent professional.\",\"new_quote\":\"\",\"note\":\"Introductory competent-professional framing removed.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O12\"],\"new\":[\"N8\"],\"label\":\"strengthened\",\"old_quote\":\"First, it was uncertain whether a machine-learning model could reliably convert the wording of amendment instructions, including compound and nested instructions, into exact changes to the base text.\",\"new_quote\":\"(1) Whether constrained span selection could resolve compound and ordinally anchored instructions to exact base-text spans at 97% when only about 1,900 annotated instructions were available for training, given that free generation was expected to introduce text absent from the base.\",\"note\":\"Adds 97% target, training-data size and free-generation concern.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O13\"],\"new\":[\"N9\"],\"label\":\"strengthened\",\"old_quote\":\"Second, it was uncertain how to determine automatically whether a change to one provision altered the obligations in other provisions that referred to it through cross-references, without producing large numbers of false alerts.\",\"new_quote\":\"(2) Whether a model could learn which cross-references transmit a change in meaning, rather than merely mention a changed provision, when the first-order structural signal (graph proximity) was known to be weak.\",\"note\":\"Reframes cross-reference uncertainty as learning meaning-transmitting links.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O14\"],\"new\":[\"N10\"],\"label\":\"strengthened\",\"old_quote\":\"Third, it was uncertain whether models could process long legal provisions with their related cross-referenced text without losing important conditions and exceptions.\",\"new_quote\":\"(3) Whether an encoder fitting in 16 GB could retain conditions and exceptions distributed across provisions of up to 7,380 tokens, where truncation was expected to discard them.\",\"note\":\"Adds 16 GB, 7,380-token limit and truncation concern.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O15\"],\"new\":[\"N11\"],\"label\":\"strengthened\",\"old_quote\":\"Fourth, it was uncertain whether the resulting models could be made small and fast enough to run on customer hardware while remaining accurate.\",\"new_quote\":\"(4) Whether quantisation and distillation of the resulting model would remain within 1.5 points of F1, since post-training 4-bit quantisation of comparable encoders was known to degrade structured prediction.\",\"note\":\"Adds quantisation/distillation and 1.5-point F1 limit.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O16\"],\"new\":[],\"label\":\"removed\",\"old_quote\":\"These uncertainties used technologies including Python, PyTorch, Hugging Face Transformers, spaCy, Neo4j, ONNX Runtime and Kubernetes.\",\"new_quote\":\"\",\"note\":\"Technology stack list removed.\",\"tags\":[],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "Computer science, with a specific focus on artificial intelligence, natural language processing and machine learning applied to legal and regulatory text.",
+    "new_quote": "Computer science: natural language processing, specifically structured information extraction from legal text, long-context sequence modelling and graph-based relevance prediction, together with neural network compression for constrained deployment.",
+    "note": "Field description now names specific NLP, graph and compression methods.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "weakened",
+    "old_quote": "The industry did not have a system capable of automatically understanding how amendments to regulatory instruments change the underlying legal obligations.",
+    "new_quote": "No published method addressed whether a change propagates across a reference.",
+    "note": "Broad no-system claim narrowed to no published propagation method.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "strengthened",
+    "old_quote": "Existing regtech tools available in the industry rely on manual review by compliance professionals or on simple text comparison tools, which show that text has changed but not what the change means for the regulated firm.",
+    "new_quote": "Following every cross-reference to propagate change flagged a mean of 14.6 provisions per amended provision, of which 11% were genuinely affected.",
+    "note": "Adds measured false-positive rate for naive cross-reference propagation.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "strengthened",
+    "old_quote": "Existing natural language processing libraries and pre-trained language models, including transformer-based models, were available, but these were general-purpose and had not been shown to work for the structure of UK and EU regulatory amendments.",
+    "new_quote": "Sentence-level obligation extraction with BERT-style encoders was reported at F1 0.78 to 0.85, limited to 512 tokens; the Company's provisions averaged 1,940 tokens once cross-referenced text was included, with a maximum of 7,380.",
+    "note": "Replaces general pretrained-model limitation with reported F1 and token lengths.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "strengthened",
+    "old_quote": "The Company's own earlier version of its platform used rules and regular expressions to detect changes and could not handle the full range of amendments.",
+    "new_quote": "As at 16 October 2023, published work on amendment-instruction extraction reported exact-application rates of 88% to 93% on single-operation instructions (substitute, omit, insert) but, on the Company's measurements, a grammar-based parser achieved 74.3% exact application on a fixed evaluation set of 412 UK and EU amendment instructions, falling to 51.2% on the 127 compound or ordinally anchored instructions.",
+    "note": "Adds exact-application rates and evaluation-set size for earlier parser.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [],
+    "label": "removed",
+    "old_quote": "At the start of the period the state of the art in the industry therefore consisted of manual processes and basic automated comparison.",
+    "new_quote": "",
+    "note": "General state-of-the-art summary removed.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "strengthened",
+    "old_quote": "The Company sought to advance the capability of machine-learning systems to interpret amending regulatory instruments and to identify automatically which obligations on regulated firms had changed, including knock-on changes caused by cross-references.",
+    "new_quote": "A system that converts an amending instrument and its base text into obligation-level change records with: at least 97% exact application of amendment instructions; micro-F1 of at least 0.92 for obligation-level change detection on provisions of up to 8,000 tokens; precision of at least 0.60 at recall of at least 0.90 for attributing change across cross-references; and execution within 16 GB of GPU memory at a 95th-percentile latency of no more than 4 seconds per page, with no more than 1.5 points of F1 lost to compression.",
+    "note": "Replaces sought capability with quantified performance targets.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "strengthened",
+    "old_quote": "The advance was a cutting-edge system that combined deep learning, graph-based methods and model compression so that the whole solution could run within the hardware limits of customers' own secure environments.",
+    "new_quote": "A system that converts an amending instrument and its base text into obligation-level change records with: at least 97% exact application of amendment instructions; micro-F1 of at least 0.92 for obligation-level change detection on provisions of up to 8,000 tokens; precision of at least 0.60 at recall of at least 0.90 for attributing change across cross-references; and execution within 16 GB of GPU memory at a 95th-percentile latency of no more than 4 seconds per page, with no more than 1.5 points of F1 lost to compression.",
+    "note": "System description now includes quantified accuracy, memory and latency targets.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "This would be a significant improvement over what was available to the industry, and would be capable of accuracy sufficient for use by compliance teams.",
+    "new_quote": "These figures exceeded the baseline in each dimension.",
+    "note": "Improvement claim now stated as exceeding baseline in each dimension.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [],
+    "label": "removed",
+    "old_quote": "The advance was in the underlying technology, and was not limited to the user-facing product.",
+    "new_quote": "",
+    "note": "Statement that advance was in underlying technology removed.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [],
+    "label": "removed",
+    "old_quote": "At the start of the project it was not known whether the following could be achieved by a competent professional.",
+    "new_quote": "",
+    "note": "Introductory competent-professional framing removed.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "strengthened",
+    "old_quote": "First, it was uncertain whether a machine-learning model could reliably convert the wording of amendment instructions, including compound and nested instructions, into exact changes to the base text.",
+    "new_quote": "(1) Whether constrained span selection could resolve compound and ordinally anchored instructions to exact base-text spans at 97% when only about 1,900 annotated instructions were available for training, given that free generation was expected to introduce text absent from the base.",
+    "note": "Adds 97% target, training-data size and free-generation concern.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "strengthened",
+    "old_quote": "Second, it was uncertain how to determine automatically whether a change to one provision altered the obligations in other provisions that referred to it through cross-references, without producing large numbers of false alerts.",
+    "new_quote": "(2) Whether a model could learn which cross-references transmit a change in meaning, rather than merely mention a changed provision, when the first-order structural signal (graph proximity) was known to be weak.",
+    "note": "Reframes cross-reference uncertainty as learning meaning-transmitting links.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "strengthened",
+    "old_quote": "Third, it was uncertain whether models could process long legal provisions with their related cross-referenced text without losing important conditions and exceptions.",
+    "new_quote": "(3) Whether an encoder fitting in 16 GB could retain conditions and exceptions distributed across provisions of up to 7,380 tokens, where truncation was expected to discard them.",
+    "note": "Adds 16 GB, 7,380-token limit and truncation concern.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O15"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "strengthened",
+    "old_quote": "Fourth, it was uncertain whether the resulting models could be made small and fast enough to run on customer hardware while remaining accurate.",
+    "new_quote": "(4) Whether quantisation and distillation of the resulting model would remain within 1.5 points of F1, since post-training 4-bit quantisation of comparable encoders was known to degrade structured prediction.",
+    "note": "Adds quantisation/distillation and 1.5-point F1 limit.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O16"
+    ],
+    "new": [],
+    "label": "removed",
+    "old_quote": "These uncertainties used technologies including Python, PyTorch, Hugging Face Transformers, spaCy, Neo4j, ONNX Runtime and Kubernetes.",
+    "new_quote": "",
+    "note": "Technology stack list removed.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

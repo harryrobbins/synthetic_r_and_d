@@ -1,0 +1,277 @@
+{
+ "key": "1af7ae10f99e3cf6d006",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:29:25",
+ "seconds": 47.3,
+ "attempt": 2,
+ "meta": {
+  "pair": "L020",
+  "project": "AMBIENT-HS lyophilised room-temperature-stable immunoassay conjugate reagent"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 24000,
+  "reasoning_effort": "low"
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: AMBIENT-HS lyophilised room-temperature-stable immunoassay conjugate reagent\nProject in the AMENDED claim: AMBIENT-HS lyophilised room-temperature-stable immunoassay conjugate reagent\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO1: The industry currently supplies enzyme-labelled antibody reagents for immunoassays as liquid reagents or lyophilised cakes that require storage at 2–8°C. Standard stabilisation uses sugars such as sucrose and trehalose, bulking agents such as mannitol, buffers such as phosphate, histidine and Tris, and surfactants such as polysorbate 20.\nO2: These approaches are well documented for individual enzymes and full-length antibodies.\nO3: The Company's own existing reagent, which uses a conventional sucrose-mannitol-phosphate formulation, loses more than 35% of its signal after six weeks at 40°C and requires a cold chain.\nO4: No commercially available reagent or published formulation was found to stabilise the covalently linked nanobody-alkaline phosphatase conjugate used by the Company at 25°C for twelve months.\nNEW sentences not present unchanged in the original:\nN1: Tarrowmere set out to go beyond the state of the art in ambient-stable diagnostic reagents.\nN2: Today's best-in-class immunoassay detection reagents are supplied as liquids or lyophilised cakes needing storage at 2–8°C, using conventional sucrose, trehalose, mannitol, phosphate, histidine and polysorbate systems.\nN3: These work for individual enzymes and full-length antibodies, but the Company found no commercial or published formulation able to hold its covalently linked nanobody-alkaline phosphatase conjugate at 25°C for twelve months.\nN4: Tarrowmere's own conventional sucrose-mannitol-phosphate formulation lost more than 35% of its signal after six weeks at 40°C and needed a cold chain, which is the benchmark the project had to beat.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO5: To achieve a lyophilised, single-vial nanobody-enzyme conjugate reagent that retains at least 90% of its initial specific signal and binding after twelve months at 25°C and 60% relative humidity, with vial-to-vial coefficient of variation below 8% and reconstitution within 60 seconds, so that the high-sensitivity troponin I assay can be shipped and stored without refrigeration.\nO6: This would be an advance in the overall knowledge of formulation of covalent nanobody-enzyme conjugates, not merely an improvement to one product.\nNEW sentences not present unchanged in the original:\nN5: A bespoke, cutting-edge dried formulation system delivering a single-vial nanobody-enzyme conjugate reagent that retains at least 90% of its initial specific signal and binding after twelve months at 25°C and 60% relative humidity, with vial-to-vial coefficient of variation below 8% and reconstitution within 60 seconds.\nN6: That would let the Company's high-sensitivity troponin I assay be shipped and stored without refrigeration, and it would advance the field's knowledge of how covalent nanobody-enzyme conjugates can be stabilised in a dried glass, well beyond an incremental product improvement.\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO7: (1) Whether any glass-forming excipient system could prevent aggregation of the conjugate during primary and secondary drying, given the hydrophobic linker and the low glass transition temperature of the frozen concentrate.\nO8: (2) Whether a freeze-drying cycle of practical length could be designed that stayed below the collapse temperature while achieving residual moisture below 1.5%.\nO9: (3) Whether the vial-to-vial variability seen across the shelf could be reduced below 8%.\nO10: (4) Whether accelerated-temperature stability data would predict real-time behaviour at 25°C, given the moisture sensitivity of the conjugate.\nO11: These could not be resolved by a competent professional from existing knowledge.\nNEW sentences not present unchanged in the original:\nN7: The principal uncertainty was whether the target could be achieved at all, and whether it could be achieved within time and budget.\nN8: Specific technical uncertainties were: whether any glass-forming excipient system could prevent aggregation of the conjugate during primary and secondary drying, given its hydrophobic linker; whether a freeze-drying cycle of practical length could be designed below the collapse temperature while reaching residual moisture under 1.5%; whether vial-to-vial variability could be brought below 8%; and whether accelerated-temperature stability data would predict real-time behaviour at 25°C for a moisture-sensitive conjugate.\nN9: None of these could be resolved by a competent professional from published knowledge.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO12: Between April 2024 and March 2025 the Company ran three formulation iterations using designed experiments (April to November 2024), thermal characterisation by differential scanning calorimetry and freeze-drying microscopy (June 2024), a controlled-nucleation freeze-drying study (November 2024) and a three-lot stability study (from December 2024).\nO13: A binary trehalose-dextran 40 glass with histidine buffer and low-moisture stoppers (formulation TBL-F7) retained 93.4% of signal at 12 weeks at 25°C and 60% relative humidity with a vial-to-vial CV of 6.1%.\nO14: Twelve-month real-time data will complete after the end of the period.\nNEW sentences not present unchanged in the original:\nN10: Between April 2024 and March 2025 the team ran three formulation iterations using designed experiments (April to November 2024), specialist thermal characterisation by differential scanning calorimetry and freeze-drying microscopy (June 2024), a proprietary molecular dynamics modelling study (October 2024), a controlled-nucleation freeze-drying study (November 2024) and a three-lot stability study (from December 2024).\nN11: A binary trehalose-dextran 40 glass with histidine buffer and low-moisture stoppers (TBL-F7) retained 93.4% of signal at 12 weeks at 25°C and 60% relative humidity with a vial-to-vial CV of 6.1%.\nN12: Twelve-month real-time data complete after the end of the period.",
+ "usage": {
+  "completion_tokens": 9944,
+  "prompt_tokens": 2351,
+  "total_tokens": 12295,
+  "completion_tokens_details": {
+   "reasoning_tokens": 7897
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1583
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\"],\"new\":[\"N2\"],\"label\":\"reworded\",\"old_quote\":\"The industry currently supplies enzyme-labelled antibody reagents for immunoassays as liquid reagents or lyophilised cakes that require storage at 2–8°C. Standard stabilisation uses sugars such as sucrose and trehalose, bulking agents such as mannitol, buffers such as phosphate, histidine and Tris, and surfactants such as polysorbate 20.\",\"new_quote\":\"Today's best-in-class immunoassay detection reagents are supplied as liquids or lyophilised cakes needing storage at 2–8°C, using conventional sucrose, trehalose, mannitol, phosphate, histidine and polysorbate systems.\",\"note\":\"Condenses industry baseline and names conventional excipient systems.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N3\"],\"label\":\"reworded\",\"old_quote\":\"These approaches are well documented for individual enzymes and full-length antibodies.\",\"new_quote\":\"These work for individual enzymes and full-length antibodies\",\"note\":\"Rewords documented approaches as working for these antibody formats.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N3\"],\"label\":\"reworded\",\"old_quote\":\"No commercially available reagent or published formulation was found to stabilise the covalently linked nanobody-alkaline phosphatase conjugate used by the Company at 25°C for twelve months.\",\"new_quote\":\"but the Company found no commercial or published formulation able to hold its covalently linked nanobody-alkaline phosphatase conjugate at 25°C for twelve months.\",\"note\":\"Same finding that no formulation stabilised the conjugate.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N4\"],\"label\":\"reworded\",\"old_quote\":\"The Company's own existing reagent, which uses a conventional sucrose-mannitol-phosphate formulation, loses more than 35% of its signal after six weeks at 40°C and requires a cold chain.\",\"new_quote\":\"Tarrowmere's own conventional sucrose-mannitol-phosphate formulation lost more than 35% of its signal after six weeks at 40°C and needed a cold chain, which is the benchmark the project had to beat.\",\"note\":\"Same signal-loss and cold-chain benchmark; adds benchmark framing.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N1\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"Tarrowmere set out to go beyond the state of the art in ambient-stable diagnostic reagents.\",\"note\":\"Adds aim to go beyond state of the art.\",\"tags\":[\"eligibility_vocabulary\"],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N5\"],\"label\":\"reworded\",\"old_quote\":\"To achieve a lyophilised, single-vial nanobody-enzyme conjugate reagent that retains at least 90% of its initial specific signal and binding after twelve months at 25°C and 60% relative humidity, with vial-to-vial coefficient of variation below 8% and reconstitution within 60 seconds, so that the high-sensitivity troponin I assay can be shipped and stored without refrigeration.\",\"new_quote\":\"A bespoke, cutting-edge dried formulation system delivering a single-vial nanobody-enzyme conjugate reagent that retains at least 90% of its initial specific signal and binding after twelve months at 25°C and 60% relative humidity, with vial-to-vial coefficient of variation below 8% and reconstitution within 60 seconds.\",\"note\":\"Targets unchanged; wording becomes bespoke/cutting-edge dried system.\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[\"N6\"],\"label\":\"strengthened\",\"old_quote\":\"This would be an advance in the overall knowledge of formulation of covalent nanobody-enzyme conjugates, not merely an improvement to one product.\",\"new_quote\":\"That would let the Company's high-sensitivity troponin I assay be shipped and stored without refrigeration, and it would advance the field's knowledge of how covalent nanobody-enzyme conjugates can be stabilised in a dried glass, well beyond an incremental product improvement.\",\"note\":\"Adds dried-glass framing and stronger 'well beyond incremental' claim.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N7\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The principal uncertainty was whether the target could be achieved at all, and whether it could be achieved within time and budget.\",\"note\":\"Adds overarching achievability and time/budget uncertainty.\",\"tags\":[\"uncertainty_reframed\"],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N8\"],\"label\":\"reworded\",\"old_quote\":\"(1) Whether any glass-forming excipient system could prevent aggregation of the conjugate during primary and secondary drying, given the hydrophobic linker and the low glass transition temperature of the frozen concentrate.\",\"new_quote\":\"whether any glass-forming excipient system could prevent aggregation of the conjugate during primary and secondary drying, given its hydrophobic linker\",\"note\":\"Drops low glass transition temperature detail from aggregation uncertainty.\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[\"N8\"],\"label\":\"reworded\",\"old_quote\":\"(2) Whether a freeze-drying cycle of practical length could be designed that stayed below the collapse temperature while achieving residual moisture below 1.5%.\",\"new_quote\":\"whether a freeze-drying cycle of practical length could be designed below the collapse temperature while reaching residual moisture under 1.5%\",\"note\":\"Same cycle and residual-moisture uncertainty, reworded.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N8\"],\"label\":\"reworded\",\"old_quote\":\"(3) Whether the vial-to-vial variability seen across the shelf could be reduced below 8%.\",\"new_quote\":\"whether vial-to-vial variability could be brought below 8%\",\"note\":\"Same vial-to-vial variability threshold, reworded.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O10\"],\"new\":[\"N8\"],\"label\":\"reworded\",\"old_quote\":\"(4) Whether accelerated-temperature stability data would predict real-time behaviour at 25°C, given the moisture sensitivity of the conjugate.\",\"new_quote\":\"whether accelerated-temperature stability data would predict real-time behaviour at 25°C for a moisture-sensitive conjugate\",\"note\":\"Same accelerated-stability prediction uncertainty, condensed.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O11\"],\"new\":[\"N9\"],\"label\":\"weakened\",\"old_quote\":\"These could not be resolved by a competent professional from existing knowledge.\",\"new_quote\":\"None of these could be resolved by a competent professional from published knowledge.\",\"note\":\"Narrows 'existing knowledge' to 'published knowledge'.\",\"tags\":[\"boundary_tightened\"],\"cost_categories\":[]},{\"old\":[\"O12\"],\"new\":[\"N10\"],\"label\":\"strengthened\",\"old_quote\":\"Between April 2024 and March 2025 the Company ran three formulation iterations using designed experiments (April to November 2024), thermal characterisation by differential scanning calorimetry and freeze-drying microscopy (June 2024), a controlled-nucleation freeze-drying study (November 2024) and a three-lot stability study (from December 2024).\",\"new_quote\":\"Between April 2024 and March 2025 the team ran three formulation iterations using designed experiments (April to November 2024), specialist thermal characterisation by differential scanning calorimetry and freeze-drying microscopy (June 2024), a proprietary molecular dynamics modelling study (October 2024), a controlled-nucleation freeze-drying study (November 2024) and a three-lot stability study (from December 2024).\",\"note\":\"Adds molecular dynamics modelling study and specialist/proprietary framing.\",\"tags\":[\"new_fact\",\"scope_broadened\"],\"cost_categories\":[\"staffing_costs\",\"software\"]},{\"old\":[\"O13\"],\"new\":[\"N11\"],\"label\":\"reworded\",\"old_quote\":\"A binary trehalose-dextran 40 glass with histidine buffer and low-moisture stoppers (formulation TBL-F7) retained 93.4% of signal at 12 weeks at 25°C and 60% relative humidity with a vial-to-vial CV of 6.1%.\",\"new_quote\":\"A binary trehalose-dextran 40 glass with histidine buffer and low-moisture stoppers (TBL-F7) retained 93.4% of signal at 12 weeks at 25°C and 60% relative humidity with a vial-to-vial CV of 6.1%.\",\"note\":\"Same formulation result; formulation name now parenthetical.\",\"tags\":[],\"cost_categories\":[\"consumables\"]},{\"old\":[\"O14\"],\"new\":[\"N12\"],\"label\":\"reworded\",\"old_quote\":\"Twelve-month real-time data will complete after the end of the period.\",\"new_quote\":\"Twelve-month real-time data complete after the end of the period.\",\"note\":\"Tense change only.\",\"tags\":[],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "The industry currently supplies enzyme-labelled antibody reagents for immunoassays as liquid reagents or lyophilised cakes that require storage at 2–8°C. Standard stabilisation uses sugars such as sucrose and trehalose, bulking agents such as mannitol, buffers such as phosphate, histidine and Tris, and surfactants such as polysorbate 20.",
+    "new_quote": "Today's best-in-class immunoassay detection reagents are supplied as liquids or lyophilised cakes needing storage at 2–8°C, using conventional sucrose, trehalose, mannitol, phosphate, histidine and polysorbate systems.",
+    "note": "Condenses industry baseline and names conventional excipient systems.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "These approaches are well documented for individual enzymes and full-length antibodies.",
+    "new_quote": "These work for individual enzymes and full-length antibodies",
+    "note": "Rewords documented approaches as working for these antibody formats.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "No commercially available reagent or published formulation was found to stabilise the covalently linked nanobody-alkaline phosphatase conjugate used by the Company at 25°C for twelve months.",
+    "new_quote": "but the Company found no commercial or published formulation able to hold its covalently linked nanobody-alkaline phosphatase conjugate at 25°C for twelve months.",
+    "note": "Same finding that no formulation stabilised the conjugate.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "The Company's own existing reagent, which uses a conventional sucrose-mannitol-phosphate formulation, loses more than 35% of its signal after six weeks at 40°C and requires a cold chain.",
+    "new_quote": "Tarrowmere's own conventional sucrose-mannitol-phosphate formulation lost more than 35% of its signal after six weeks at 40°C and needed a cold chain, which is the benchmark the project had to beat.",
+    "note": "Same signal-loss and cold-chain benchmark; adds benchmark framing.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N1"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Tarrowmere set out to go beyond the state of the art in ambient-stable diagnostic reagents.",
+    "note": "Adds aim to go beyond state of the art.",
+    "tags": [
+     "eligibility_vocabulary"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "To achieve a lyophilised, single-vial nanobody-enzyme conjugate reagent that retains at least 90% of its initial specific signal and binding after twelve months at 25°C and 60% relative humidity, with vial-to-vial coefficient of variation below 8% and reconstitution within 60 seconds, so that the high-sensitivity troponin I assay can be shipped and stored without refrigeration.",
+    "new_quote": "A bespoke, cutting-edge dried formulation system delivering a single-vial nanobody-enzyme conjugate reagent that retains at least 90% of its initial specific signal and binding after twelve months at 25°C and 60% relative humidity, with vial-to-vial coefficient of variation below 8% and reconstitution within 60 seconds.",
+    "note": "Targets unchanged; wording becomes bespoke/cutting-edge dried system.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "strengthened",
+    "old_quote": "This would be an advance in the overall knowledge of formulation of covalent nanobody-enzyme conjugates, not merely an improvement to one product.",
+    "new_quote": "That would let the Company's high-sensitivity troponin I assay be shipped and stored without refrigeration, and it would advance the field's knowledge of how covalent nanobody-enzyme conjugates can be stabilised in a dried glass, well beyond an incremental product improvement.",
+    "note": "Adds dried-glass framing and stronger 'well beyond incremental' claim.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N7"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The principal uncertainty was whether the target could be achieved at all, and whether it could be achieved within time and budget.",
+    "note": "Adds overarching achievability and time/budget uncertainty.",
+    "tags": [
+     "uncertainty_reframed"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "(1) Whether any glass-forming excipient system could prevent aggregation of the conjugate during primary and secondary drying, given the hydrophobic linker and the low glass transition temperature of the frozen concentrate.",
+    "new_quote": "whether any glass-forming excipient system could prevent aggregation of the conjugate during primary and secondary drying, given its hydrophobic linker",
+    "note": "Drops low glass transition temperature detail from aggregation uncertainty.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "(2) Whether a freeze-drying cycle of practical length could be designed that stayed below the collapse temperature while achieving residual moisture below 1.5%.",
+    "new_quote": "whether a freeze-drying cycle of practical length could be designed below the collapse temperature while reaching residual moisture under 1.5%",
+    "note": "Same cycle and residual-moisture uncertainty, reworded.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "(3) Whether the vial-to-vial variability seen across the shelf could be reduced below 8%.",
+    "new_quote": "whether vial-to-vial variability could be brought below 8%",
+    "note": "Same vial-to-vial variability threshold, reworded.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "(4) Whether accelerated-temperature stability data would predict real-time behaviour at 25°C, given the moisture sensitivity of the conjugate.",
+    "new_quote": "whether accelerated-temperature stability data would predict real-time behaviour at 25°C for a moisture-sensitive conjugate",
+    "note": "Same accelerated-stability prediction uncertainty, condensed.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "weakened",
+    "old_quote": "These could not be resolved by a competent professional from existing knowledge.",
+    "new_quote": "None of these could be resolved by a competent professional from published knowledge.",
+    "note": "Narrows 'existing knowledge' to 'published knowledge'.",
+    "tags": [
+     "boundary_tightened"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "strengthened",
+    "old_quote": "Between April 2024 and March 2025 the Company ran three formulation iterations using designed experiments (April to November 2024), thermal characterisation by differential scanning calorimetry and freeze-drying microscopy (June 2024), a controlled-nucleation freeze-drying study (November 2024) and a three-lot stability study (from December 2024).",
+    "new_quote": "Between April 2024 and March 2025 the team ran three formulation iterations using designed experiments (April to November 2024), specialist thermal characterisation by differential scanning calorimetry and freeze-drying microscopy (June 2024), a proprietary molecular dynamics modelling study (October 2024), a controlled-nucleation freeze-drying study (November 2024) and a three-lot stability study (from December 2024).",
+    "note": "Adds molecular dynamics modelling study and specialist/proprietary framing.",
+    "tags": [
+     "new_fact",
+     "scope_broadened"
+    ],
+    "cost_categories": [
+     "staffing_costs",
+     "software"
+    ]
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "reworded",
+    "old_quote": "A binary trehalose-dextran 40 glass with histidine buffer and low-moisture stoppers (formulation TBL-F7) retained 93.4% of signal at 12 weeks at 25°C and 60% relative humidity with a vial-to-vial CV of 6.1%.",
+    "new_quote": "A binary trehalose-dextran 40 glass with histidine buffer and low-moisture stoppers (TBL-F7) retained 93.4% of signal at 12 weeks at 25°C and 60% relative humidity with a vial-to-vial CV of 6.1%.",
+    "note": "Same formulation result; formulation name now parenthetical.",
+    "tags": [],
+    "cost_categories": [
+     "consumables"
+    ]
+   },
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "reworded",
+    "old_quote": "Twelve-month real-time data will complete after the end of the period.",
+    "new_quote": "Twelve-month real-time data complete after the end of the period.",
+    "note": "Tense change only.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

@@ -1,0 +1,204 @@
+{
+ "key": "023b1ca50a4572a5a37f",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:36:14",
+ "seconds": 40.9,
+ "attempt": 1,
+ "meta": {
+  "pair": "N096",
+  "project": "Anomaly detection engine for encrypted endpoint telemetry"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Encrypted endpoint anomaly detection engine\nProject in the AMENDED claim: Anomaly detection engine for encrypted endpoint telemetry\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO12: It was uncertain whether flow-level features retained enough discriminating signal once TLS 1.3 padding, connection multiplexing and CDN fronting were present.\nO13: Published work gave conflicting results, and Vantrell had no labelled corpus of novel attacks on which to estimate achievable recall.\nO14: It was also unknown whether a single unsupervised model could generalise across Windows, Linux and container endpoints without per-platform tuning; the company's earlier supervised classifier had required separate feature sets for each.\nO15: A third uncertainty was operational calibration: whether drift in benign traffic would push false positives beyond the pilot threshold within a 30-day window, and whether the evidence bundle could be produced without storing payload content.\nO16: These questions could not be resolved by literature review or vendor comparison because the relevant traffic mix and endpoint estate were specific to Vantrell's pilot customers.\nNEW sentences not present unchanged in the original:\nN12: It was uncertain whether flow-level features retained enough discriminating signal once TLS 1.3 padding, connection multiplexing and CDN fronting were present; published results conflicted, and Vantrell held no labelled corpus of novel attacks from which to estimate achievable recall.\nN13: It was unknown whether one unsupervised model could generalise across Windows, Linux and container endpoints without per-platform tuning, since the earlier supervised classifier had needed separate feature sets for each.\nN14: Operational calibration was a third open question: whether drift in benign traffic would push the false-positive rate past the pilot threshold inside a 30-day window, and whether an evidence bundle could be produced at all without storing payload content.\nN15: None of these could be settled by literature review or vendor comparison, because the traffic mix, endpoint estate and privacy constraints were specific to Vantrell's pilot customers.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO17: Work began on 20 January 2025 with capture of benign and red-team traffic from a 40-host range, producing 2.3 million labelled flows by 14 March.\nO18: The team built a feature store covering flow timing, packet-size distributions, TLS fingerprints and certificate metadata, then compared isolation forest, robust covariance and a sequence autoencoder.\nO19: The first autoencoder, trained on 18 March, collapsed to a trivial threshold and missed 62% of beaconing cases; root-cause analysis showed the loss function was dominated by bulk transfer sessions.\nO20: A revised contrastive objective on 22 April improved recall to 71% but produced 2.1 false positives per endpoint per day.\nO21: From 9 June the team added per-platform normalisation and a drift monitor, reaching 86% recall and 0.4 false positives per endpoint per day on 18 August.\nO22: R&D stopped on 17 October 2025; subsequent work was routine hardening, UI integration and documentation.\nNEW sentences not present unchanged in the original:\nN16: Work started on 20 January 2025 with capture of benign and red-team traffic from a 40-host range, yielding 2.3 million labelled flows by 14 March.\nN17: The team built a feature store over flow timing, packet-size distributions, TLS fingerprints and certificate metadata, then benchmarked isolation forest, robust covariance and a sequence autoencoder.\nN18: The first autoencoder, trained on 18 March, collapsed onto a trivial threshold and missed 62% of beaconing cases; root-cause analysis showed the loss was dominated by bulk transfer sessions.\nN19: A contrastive objective introduced on 22 April raised recall to 71% but produced 2.1 false positives per endpoint per day.\nN20: Per-platform normalisation and a drift monitor were added from 9 June, giving 86% recall at 0.4 false positives per endpoint per day by 18 August.\nN21: R&D ended on 17 October 2025; the work that followed was routine hardening, interface integration and documentation.",
+ "usage": {
+  "completion_tokens": 8652,
+  "prompt_tokens": 1850,
+  "total_tokens": 10502,
+  "completion_tokens_details": {
+   "reasoning_tokens": 7199
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1082
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O12\"],\"new\":[\"N12\"],\"label\":\"reworded\",\"old_quote\":\"It was uncertain whether flow-level features retained enough discriminating signal once TLS 1.3 padding, connection multiplexing and CDN fronting were present.\",\"new_quote\":\"It was uncertain whether flow-level features retained enough discriminating signal once TLS 1.3 padding, connection multiplexing and CDN fronting were present; published results conflicted, and Vantrell held no labelled corpus of novel attacks from which to estimate achievable recall.\",\"note\":\"First uncertainty rephrased and merged with published-results point.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O13\"],\"new\":[\"N12\"],\"label\":\"reworded\",\"old_quote\":\"Published work gave conflicting results, and Vantrell had no labelled corpus of novel attacks on which to estimate achievable recall.\",\"new_quote\":\"It was uncertain whether flow-level features retained enough discriminating signal once TLS 1.3 padding, connection multiplexing and CDN fronting were present; published results conflicted, and Vantrell held no labelled corpus of novel attacks from which to estimate achievable recall.\",\"note\":\"Rephrases conflicting published results and lack of labelled novel-attack corpus.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O14\"],\"new\":[\"N13\"],\"label\":\"reworded\",\"old_quote\":\"It was also unknown whether a single unsupervised model could generalise across Windows, Linux and container endpoints without per-platform tuning; the company's earlier supervised classifier had required separate feature sets for each.\",\"new_quote\":\"It was unknown whether one unsupervised model could generalise across Windows, Linux and container endpoints without per-platform tuning, since the earlier supervised classifier had needed separate feature sets for each.\",\"note\":\"Same unsupervised generalisation question, platforms and earlier classifier issue.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O15\"],\"new\":[\"N14\"],\"label\":\"reworded\",\"old_quote\":\"A third uncertainty was operational calibration: whether drift in benign traffic would push false positives beyond the pilot threshold within a 30-day window, and whether the evidence bundle could be produced without storing payload content.\",\"new_quote\":\"Operational calibration was a third open question: whether drift in benign traffic would push the false-positive rate past the pilot threshold inside a 30-day window, and whether an evidence bundle could be produced at all without storing payload content.\",\"note\":\"Same calibration uncertainty: drift, threshold, 30-day window and evidence bundle.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O16\"],\"new\":[\"N15\"],\"label\":\"strengthened\",\"old_quote\":\"These questions could not be resolved by literature review or vendor comparison because the relevant traffic mix and endpoint estate were specific to Vantrell's pilot customers.\",\"new_quote\":\"None of these could be settled by literature review or vendor comparison, because the traffic mix, endpoint estate and privacy constraints were specific to Vantrell's pilot customers.\",\"note\":\"Adds privacy constraints to why literature and vendor comparison could not resolve questions.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O17\"],\"new\":[\"N16\"],\"label\":\"reworded\",\"old_quote\":\"Work began on 20 January 2025 with capture of benign and red-team traffic from a 40-host range, producing 2.3 million labelled flows by 14 March.\",\"new_quote\":\"Work started on 20 January 2025 with capture of benign and red-team traffic from a 40-host range, yielding 2.3 million labelled flows by 14 March.\",\"note\":\"Same start date, 40-host range and labelled-flow count; wording only.\",\"tags\":[],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[\"O18\"],\"new\":[\"N17\"],\"label\":\"reworded\",\"old_quote\":\"The team built a feature store covering flow timing, packet-size distributions, TLS fingerprints and certificate metadata, then compared isolation forest, robust covariance and a sequence autoencoder.\",\"new_quote\":\"The team built a feature store over flow timing, packet-size distributions, TLS fingerprints and certificate metadata, then benchmarked isolation forest, robust covariance and a sequence autoencoder.\",\"note\":\"Same feature-store contents and compared models; 'benchmarked' replaces 'compared'.\",\"tags\":[],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[\"O19\"],\"new\":[\"N18\"],\"label\":\"reworded\",\"old_quote\":\"The first autoencoder, trained on 18 March, collapsed to a trivial threshold and missed 62% of beaconing cases; root-cause analysis showed the loss function was dominated by bulk transfer sessions.\",\"new_quote\":\"The first autoencoder, trained on 18 March, collapsed onto a trivial threshold and missed 62% of beaconing cases; root-cause analysis showed the loss was dominated by bulk transfer sessions.\",\"note\":\"Same failure, 62% miss and root cause; minor wording changes.\",\"tags\":[],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[\"O20\"],\"new\":[\"N19\"],\"label\":\"reworded\",\"old_quote\":\"A revised contrastive objective on 22 April improved recall to 71% but produced 2.1 false positives per endpoint per day.\",\"new_quote\":\"A contrastive objective introduced on 22 April raised recall to 71% but produced 2.1 false positives per endpoint per day.\",\"note\":\"Same date, recall and false-positive rate; objective described as introduced.\",\"tags\":[],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[\"O21\"],\"new\":[\"N20\"],\"label\":\"reworded\",\"old_quote\":\"From 9 June the team added per-platform normalisation and a drift monitor, reaching 86% recall and 0.4 false positives per endpoint per day on 18 August.\",\"new_quote\":\"Per-platform normalisation and a drift monitor were added from 9 June, giving 86% recall at 0.4 false positives per endpoint per day by 18 August.\",\"note\":\"Same normalisation, drift monitor, dates and performance; passive wording.\",\"tags\":[],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[\"O22\"],\"new\":[\"N21\"],\"label\":\"reworded\",\"old_quote\":\"R&D stopped on 17 October 2025; subsequent work was routine hardening, UI integration and documentation.\",\"new_quote\":\"R&D ended on 17 October 2025; the work that followed was routine hardening, interface integration and documentation.\",\"note\":\"Same R&D end date and routine follow-on work; UI becomes interface.\",\"tags\":[\"routine_work\"],\"cost_categories\":[\"staffing_costs\"]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "reworded",
+    "old_quote": "It was uncertain whether flow-level features retained enough discriminating signal once TLS 1.3 padding, connection multiplexing and CDN fronting were present.",
+    "new_quote": "It was uncertain whether flow-level features retained enough discriminating signal once TLS 1.3 padding, connection multiplexing and CDN fronting were present; published results conflicted, and Vantrell held no labelled corpus of novel attacks from which to estimate achievable recall.",
+    "note": "First uncertainty rephrased and merged with published-results point.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "reworded",
+    "old_quote": "Published work gave conflicting results, and Vantrell had no labelled corpus of novel attacks on which to estimate achievable recall.",
+    "new_quote": "It was uncertain whether flow-level features retained enough discriminating signal once TLS 1.3 padding, connection multiplexing and CDN fronting were present; published results conflicted, and Vantrell held no labelled corpus of novel attacks from which to estimate achievable recall.",
+    "note": "Rephrases conflicting published results and lack of labelled novel-attack corpus.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [
+     "N13"
+    ],
+    "label": "reworded",
+    "old_quote": "It was also unknown whether a single unsupervised model could generalise across Windows, Linux and container endpoints without per-platform tuning; the company's earlier supervised classifier had required separate feature sets for each.",
+    "new_quote": "It was unknown whether one unsupervised model could generalise across Windows, Linux and container endpoints without per-platform tuning, since the earlier supervised classifier had needed separate feature sets for each.",
+    "note": "Same unsupervised generalisation question, platforms and earlier classifier issue.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O15"
+    ],
+    "new": [
+     "N14"
+    ],
+    "label": "reworded",
+    "old_quote": "A third uncertainty was operational calibration: whether drift in benign traffic would push false positives beyond the pilot threshold within a 30-day window, and whether the evidence bundle could be produced without storing payload content.",
+    "new_quote": "Operational calibration was a third open question: whether drift in benign traffic would push the false-positive rate past the pilot threshold inside a 30-day window, and whether an evidence bundle could be produced at all without storing payload content.",
+    "note": "Same calibration uncertainty: drift, threshold, 30-day window and evidence bundle.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O16"
+    ],
+    "new": [
+     "N15"
+    ],
+    "label": "strengthened",
+    "old_quote": "These questions could not be resolved by literature review or vendor comparison because the relevant traffic mix and endpoint estate were specific to Vantrell's pilot customers.",
+    "new_quote": "None of these could be settled by literature review or vendor comparison, because the traffic mix, endpoint estate and privacy constraints were specific to Vantrell's pilot customers.",
+    "note": "Adds privacy constraints to why literature and vendor comparison could not resolve questions.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O17"
+    ],
+    "new": [
+     "N16"
+    ],
+    "label": "reworded",
+    "old_quote": "Work began on 20 January 2025 with capture of benign and red-team traffic from a 40-host range, producing 2.3 million labelled flows by 14 March.",
+    "new_quote": "Work started on 20 January 2025 with capture of benign and red-team traffic from a 40-host range, yielding 2.3 million labelled flows by 14 March.",
+    "note": "Same start date, 40-host range and labelled-flow count; wording only.",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O18"
+    ],
+    "new": [
+     "N17"
+    ],
+    "label": "reworded",
+    "old_quote": "The team built a feature store covering flow timing, packet-size distributions, TLS fingerprints and certificate metadata, then compared isolation forest, robust covariance and a sequence autoencoder.",
+    "new_quote": "The team built a feature store over flow timing, packet-size distributions, TLS fingerprints and certificate metadata, then benchmarked isolation forest, robust covariance and a sequence autoencoder.",
+    "note": "Same feature-store contents and compared models; 'benchmarked' replaces 'compared'.",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O19"
+    ],
+    "new": [
+     "N18"
+    ],
+    "label": "reworded",
+    "old_quote": "The first autoencoder, trained on 18 March, collapsed to a trivial threshold and missed 62% of beaconing cases; root-cause analysis showed the loss function was dominated by bulk transfer sessions.",
+    "new_quote": "The first autoencoder, trained on 18 March, collapsed onto a trivial threshold and missed 62% of beaconing cases; root-cause analysis showed the loss was dominated by bulk transfer sessions.",
+    "note": "Same failure, 62% miss and root cause; minor wording changes.",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O20"
+    ],
+    "new": [
+     "N19"
+    ],
+    "label": "reworded",
+    "old_quote": "A revised contrastive objective on 22 April improved recall to 71% but produced 2.1 false positives per endpoint per day.",
+    "new_quote": "A contrastive objective introduced on 22 April raised recall to 71% but produced 2.1 false positives per endpoint per day.",
+    "note": "Same date, recall and false-positive rate; objective described as introduced.",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O21"
+    ],
+    "new": [
+     "N20"
+    ],
+    "label": "reworded",
+    "old_quote": "From 9 June the team added per-platform normalisation and a drift monitor, reaching 86% recall and 0.4 false positives per endpoint per day on 18 August.",
+    "new_quote": "Per-platform normalisation and a drift monitor were added from 9 June, giving 86% recall at 0.4 false positives per endpoint per day by 18 August.",
+    "note": "Same normalisation, drift monitor, dates and performance; passive wording.",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O22"
+    ],
+    "new": [
+     "N21"
+    ],
+    "label": "reworded",
+    "old_quote": "R&D stopped on 17 October 2025; subsequent work was routine hardening, UI integration and documentation.",
+    "new_quote": "R&D ended on 17 October 2025; the work that followed was routine hardening, interface integration and documentation.",
+    "note": "Same R&D end date and routine follow-on work; UI becomes interface.",
+    "tags": [
+     "routine_work"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   }
+  ]
+ }
+}

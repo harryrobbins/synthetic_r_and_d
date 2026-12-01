@@ -1,0 +1,243 @@
+{
+ "key": "f233decd92de152dda21",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:28:15",
+ "seconds": 40.1,
+ "attempt": 2,
+ "meta": {
+  "pair": "L015",
+  "project": "COLDSPINE – bespoke lightweight structural pack enclosure with integrated cooling and propagation barriers"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 24000,
+  "reasoning_effort": "low"
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: COLDSPINE – lightweight structural pack enclosure with integrated cooling and propagation barriers\nProject in the AMENDED claim: COLDSPINE – bespoke lightweight structural pack enclosure with integrated cooling and propagation barriers\n\n### field_science_technology (Field of science or technology)\nOLD sentences not present unchanged in the amended text:\nO1: Mechanical engineering (thermal management, composite and metal structures, thermal runaway containment).\nNEW sentences not present unchanged in the original:\nN1: Mechanical engineering: thermal management, composite and metal structures, and thermal runaway barrier design.\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO2: The incumbent enclosure for a 62 kWh pack combines a welded steel tray, a separate brazed aluminium cold plate and 3 mm inter-module barriers, with a combined mass of 55 kg.\nO3: Published and supplier-reported cold plates hold cell temperature spread to 5 K to 6 K at 2C charge.\nO4: Barriers thin enough for a 1.2 mm cell gap (aerogel blankets, mica sheet) are reported to delay but not prevent propagation at module level, and no source we could identify reports sustained containment at pack level in a composite-aluminium structure with an integral cooling plate.\nO5: Joint data for bonded composite to aluminium exist only for ambient or moderate cycling, not for -40 °C to 85 °C with a sealed coolant path.\nNEW sentences not present unchanged in the original:\nN2: The incumbent 62 kWh enclosure uses a welded steel tray, a separate brazed aluminium cold plate and 3 mm module barriers, at 55 kg and a 5.4 K cell temperature spread at 2C charge.\nN3: The published literature treats composite structure and cooling separately, uses constant-width channels in metal, and reports thin barriers (aerogel, mica, ceramic paper) delaying but not stopping module-level propagation.\nN4: No source we found describes a composite-aluminium joint carrying a coolant path through -40 °C to 85 °C cycling.\nN5: Existing composite enclosures are bespoke one-offs for premium vehicles, and none combines structure, cooling and barriers in one moulding at this mass.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO6: An enclosure and cooling system of not more than 41 kg (a reduction of at least 25%); cell temperature spread of not more than 3 K at 2C charge in 35 °C ambient with coolant flow not above 8 L/min and pressure drop not above 40 kPa; no propagation from a forced single-cell thermal runaway for at least 20 minutes at module and at pack level with barriers of 1.2 mm; and a composite-aluminium joint retaining IP67 and coolant sealing through 3,000 thermal cycles and ISO 16750-3 random vibration.\nNEW sentences not present unchanged in the original:\nN6: A cutting-edge, integrated enclosure and cooling system at or below 41 kg (a 25% reduction), holding cell spread to 3 K at 2C charge within 8 L/min and 40 kPa, with 1.2 mm barriers giving at least 20 minutes without propagation at module level, and a composite-aluminium joint keeping IP67 and coolant sealing through 3,000 thermal cycles and ISO 16750-3 vibration.\nN7: Achieving all four together would deliver a step-change in pack energy density and safety for commercial vehicles, and sets a new benchmark for compact structural battery enclosures.\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO7: (1) Whether a 1.2 mm laminate could stop propagation without blocking heat extraction in normal charging was uncertain, because the two requirements pull the barrier material properties in opposite directions.\nO8: (2) It was uncertain whether channels formed in a composite floor could hold a 3 K spread within the pressure drop limit, since available correlations do not cover variable-width channels at this aspect ratio.\nO9: (3) It was uncertain whether an adhesive and mechanical joint would resist creep and coefficient-of-expansion mismatch over 3,000 cycles.\nO10: (4) Whether the vent path and barrier would together contain propagation at pack scale, where gas flow dominates, could not be predicted by the available models.\nNEW sentences not present unchanged in the original:\nN8: It was uncertain whether a 1.2 mm barrier could resist propagation without choking normal heat extraction; whether channels moulded into a composite floor could balance temperatures within the pressure budget; and whether the joint would hold its seal over 3,000 cycles, in each case whether the target could be achieved within the available time and budget.\nN9: Barrier insulation and heat extraction pull the material properties in opposite directions, the composite floor moulding is unlike any published cooling geometry, and the joint has to carry both structure and coolant.\nN10: Competent professionals could not deduce the answers from existing knowledge, so the answers were sought by designing, building and testing prototypes in an ordered series of iterations.",
+ "usage": {
+  "completion_tokens": 8030,
+  "prompt_tokens": 2032,
+  "total_tokens": 10062,
+  "completion_tokens_details": {
+   "reasoning_tokens": 6196
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1264
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\"],\"new\":[\"N1\"],\"label\":\"reworded\",\"old_quote\":\"Mechanical engineering (thermal management, composite and metal structures, thermal runaway containment).\",\"new_quote\":\"Mechanical engineering: thermal management, composite and metal structures, and thermal runaway barrier design.\",\"note\":\"Thermal runaway containment reworded as barrier design.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N2\"],\"label\":\"strengthened\",\"old_quote\":\"The incumbent enclosure for a 62 kWh pack combines a welded steel tray, a separate brazed aluminium cold plate and 3 mm inter-module barriers, with a combined mass of 55 kg.\",\"new_quote\":\"The incumbent 62 kWh enclosure uses a welded steel tray, a separate brazed aluminium cold plate and 3 mm module barriers, at 55 kg and a 5.4 K cell temperature spread at 2C charge.\",\"note\":\"Adds 5.4 K cell spread to incumbent baseline.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N2\"],\"label\":\"strengthened\",\"old_quote\":\"Published and supplier-reported cold plates hold cell temperature spread to 5 K to 6 K at 2C charge.\",\"new_quote\":\"The incumbent 62 kWh enclosure uses a welded steel tray, a separate brazed aluminium cold plate and 3 mm module barriers, at 55 kg and a 5.4 K cell temperature spread at 2C charge.\",\"note\":\"Published 5–6 K range becomes specific 5.4 K incumbent figure.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N3\"],\"label\":\"strengthened\",\"old_quote\":\"Barriers thin enough for a 1.2 mm cell gap (aerogel blankets, mica sheet) are reported to delay but not prevent propagation at module level, and no source we could identify reports sustained containment at pack level in a composite-aluminium structure with an integral cooling plate.\",\"new_quote\":\"The published literature treats composite structure and cooling separately, uses constant-width channels in metal, and reports thin barriers (aerogel, mica, ceramic paper) delaying but not stopping module-level propagation.\",\"note\":\"Adds literature detail and removes explicit pack-level containment claim.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N4\"],\"label\":\"reworded\",\"old_quote\":\"Joint data for bonded composite to aluminium exist only for ambient or moderate cycling, not for -40 °C to 85 °C with a sealed coolant path.\",\"new_quote\":\"No source we found describes a composite-aluminium joint carrying a coolant path through -40 °C to 85 °C cycling.\",\"note\":\"Joint cycling gap restated for composite-aluminium coolant path.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N5\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"Existing composite enclosures are bespoke one-offs for premium vehicles, and none combines structure, cooling and barriers in one moulding at this mass.\",\"note\":\"Adds baseline that existing composite enclosures are bespoke one-offs.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[\"N6\"],\"label\":\"weakened\",\"old_quote\":\"An enclosure and cooling system of not more than 41 kg (a reduction of at least 25%); cell temperature spread of not more than 3 K at 2C charge in 35 °C ambient with coolant flow not above 8 L/min and pressure drop not above 40 kPa; no propagation from a forced single-cell thermal runaway for at least 20 minutes at module and at pack level with barriers of 1.2 mm; and a composite-aluminium joint retaining IP67 and coolant sealing through 3,000 thermal cycles and ISO 16750-3 random vibration.\",\"new_quote\":\"A cutting-edge, integrated enclosure and cooling system at or below 41 kg (a 25% reduction), holding cell spread to 3 K at 2C charge within 8 L/min and 40 kPa, with 1.2 mm barriers giving at least 20 minutes without propagation at module level, and a composite-aluminium joint keeping IP67 and coolant sealing through 3,000 thermal cycles and ISO 16750-3 vibration.\",\"note\":\"Drops 35 °C ambient and pack-level propagation target.\",\"tags\":[\"specificity_reduced\",\"boundary_tightened\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N7\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"Achieving all four together would deliver a step-change in pack energy density and safety for commercial vehicles, and sets a new benchmark for compact structural battery enclosures.\",\"note\":\"Adds promotional step-change and benchmark claim.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N8\"],\"label\":\"reworded\",\"old_quote\":\"(1) Whether a 1.2 mm laminate could stop propagation without blocking heat extraction in normal charging was uncertain, because the two requirements pull the barrier material properties in opposite directions.\",\"new_quote\":\"It was uncertain whether a 1.2 mm barrier could resist propagation without choking normal heat extraction; whether channels moulded into a composite floor could balance temperatures within the pressure budget; and whether the joint would hold its seal over 3,000 cycles, in each case whether the target could be achieved within the available time and budget.\",\"note\":\"Adds time and budget limit to barrier uncertainty.\",\"tags\":[\"uncertainty_reframed\"],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[\"N8\"],\"label\":\"weakened\",\"old_quote\":\"(2) It was uncertain whether channels formed in a composite floor could hold a 3 K spread within the pressure drop limit, since available correlations do not cover variable-width channels at this aspect ratio.\",\"new_quote\":\"It was uncertain whether a 1.2 mm barrier could resist propagation without choking normal heat extraction; whether channels moulded into a composite floor could balance temperatures within the pressure budget; and whether the joint would hold its seal over 3,000 cycles, in each case whether the target could be achieved within the available time and budget.\",\"note\":\"Channel uncertainty loses variable-width correlation detail.\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N8\"],\"label\":\"weakened\",\"old_quote\":\"(3) It was uncertain whether an adhesive and mechanical joint would resist creep and coefficient-of-expansion mismatch over 3,000 cycles.\",\"new_quote\":\"It was uncertain whether a 1.2 mm barrier could resist propagation without choking normal heat extraction; whether channels moulded into a composite floor could balance temperatures within the pressure budget; and whether the joint would hold its seal over 3,000 cycles, in each case whether the target could be achieved within the available time and budget.\",\"note\":\"Joint uncertainty loses creep and expansion-mismatch detail.\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[\"O10\"],\"new\":[],\"label\":\"removed\",\"old_quote\":\"(4) Whether the vent path and barrier would together contain propagation at pack scale, where gas flow dominates, could not be predicted by the available models.\",\"new_quote\":\"\",\"note\":\"Removes pack-scale vent-path propagation uncertainty.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N9\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"Barrier insulation and heat extraction pull the material properties in opposite directions, the composite floor moulding is unlike any published cooling geometry, and the joint has to carry both structure and coolant.\",\"note\":\"Adds technical rationale: material conflict, novel moulding, dual-duty joint.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N10\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"Competent professionals could not deduce the answers from existing knowledge, so the answers were sought by designing, building and testing prototypes in an ordered series of iterations.\",\"note\":\"Adds competent-professional non-deducibility and iterative prototype testing.\",\"tags\":[\"eligibility_vocabulary\",\"new_fact\"],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "Mechanical engineering (thermal management, composite and metal structures, thermal runaway containment).",
+    "new_quote": "Mechanical engineering: thermal management, composite and metal structures, and thermal runaway barrier design.",
+    "note": "Thermal runaway containment reworded as barrier design.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "strengthened",
+    "old_quote": "The incumbent enclosure for a 62 kWh pack combines a welded steel tray, a separate brazed aluminium cold plate and 3 mm inter-module barriers, with a combined mass of 55 kg.",
+    "new_quote": "The incumbent 62 kWh enclosure uses a welded steel tray, a separate brazed aluminium cold plate and 3 mm module barriers, at 55 kg and a 5.4 K cell temperature spread at 2C charge.",
+    "note": "Adds 5.4 K cell spread to incumbent baseline.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "strengthened",
+    "old_quote": "Published and supplier-reported cold plates hold cell temperature spread to 5 K to 6 K at 2C charge.",
+    "new_quote": "The incumbent 62 kWh enclosure uses a welded steel tray, a separate brazed aluminium cold plate and 3 mm module barriers, at 55 kg and a 5.4 K cell temperature spread at 2C charge.",
+    "note": "Published 5–6 K range becomes specific 5.4 K incumbent figure.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "strengthened",
+    "old_quote": "Barriers thin enough for a 1.2 mm cell gap (aerogel blankets, mica sheet) are reported to delay but not prevent propagation at module level, and no source we could identify reports sustained containment at pack level in a composite-aluminium structure with an integral cooling plate.",
+    "new_quote": "The published literature treats composite structure and cooling separately, uses constant-width channels in metal, and reports thin barriers (aerogel, mica, ceramic paper) delaying but not stopping module-level propagation.",
+    "note": "Adds literature detail and removes explicit pack-level containment claim.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "Joint data for bonded composite to aluminium exist only for ambient or moderate cycling, not for -40 °C to 85 °C with a sealed coolant path.",
+    "new_quote": "No source we found describes a composite-aluminium joint carrying a coolant path through -40 °C to 85 °C cycling.",
+    "note": "Joint cycling gap restated for composite-aluminium coolant path.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N5"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Existing composite enclosures are bespoke one-offs for premium vehicles, and none combines structure, cooling and barriers in one moulding at this mass.",
+    "note": "Adds baseline that existing composite enclosures are bespoke one-offs.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "weakened",
+    "old_quote": "An enclosure and cooling system of not more than 41 kg (a reduction of at least 25%); cell temperature spread of not more than 3 K at 2C charge in 35 °C ambient with coolant flow not above 8 L/min and pressure drop not above 40 kPa; no propagation from a forced single-cell thermal runaway for at least 20 minutes at module and at pack level with barriers of 1.2 mm; and a composite-aluminium joint retaining IP67 and coolant sealing through 3,000 thermal cycles and ISO 16750-3 random vibration.",
+    "new_quote": "A cutting-edge, integrated enclosure and cooling system at or below 41 kg (a 25% reduction), holding cell spread to 3 K at 2C charge within 8 L/min and 40 kPa, with 1.2 mm barriers giving at least 20 minutes without propagation at module level, and a composite-aluminium joint keeping IP67 and coolant sealing through 3,000 thermal cycles and ISO 16750-3 vibration.",
+    "note": "Drops 35 °C ambient and pack-level propagation target.",
+    "tags": [
+     "specificity_reduced",
+     "boundary_tightened"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N7"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Achieving all four together would deliver a step-change in pack energy density and safety for commercial vehicles, and sets a new benchmark for compact structural battery enclosures.",
+    "note": "Adds promotional step-change and benchmark claim.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "(1) Whether a 1.2 mm laminate could stop propagation without blocking heat extraction in normal charging was uncertain, because the two requirements pull the barrier material properties in opposite directions.",
+    "new_quote": "It was uncertain whether a 1.2 mm barrier could resist propagation without choking normal heat extraction; whether channels moulded into a composite floor could balance temperatures within the pressure budget; and whether the joint would hold its seal over 3,000 cycles, in each case whether the target could be achieved within the available time and budget.",
+    "note": "Adds time and budget limit to barrier uncertainty.",
+    "tags": [
+     "uncertainty_reframed"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "weakened",
+    "old_quote": "(2) It was uncertain whether channels formed in a composite floor could hold a 3 K spread within the pressure drop limit, since available correlations do not cover variable-width channels at this aspect ratio.",
+    "new_quote": "It was uncertain whether a 1.2 mm barrier could resist propagation without choking normal heat extraction; whether channels moulded into a composite floor could balance temperatures within the pressure budget; and whether the joint would hold its seal over 3,000 cycles, in each case whether the target could be achieved within the available time and budget.",
+    "note": "Channel uncertainty loses variable-width correlation detail.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "weakened",
+    "old_quote": "(3) It was uncertain whether an adhesive and mechanical joint would resist creep and coefficient-of-expansion mismatch over 3,000 cycles.",
+    "new_quote": "It was uncertain whether a 1.2 mm barrier could resist propagation without choking normal heat extraction; whether channels moulded into a composite floor could balance temperatures within the pressure budget; and whether the joint would hold its seal over 3,000 cycles, in each case whether the target could be achieved within the available time and budget.",
+    "note": "Joint uncertainty loses creep and expansion-mismatch detail.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [],
+    "label": "removed",
+    "old_quote": "(4) Whether the vent path and barrier would together contain propagation at pack scale, where gas flow dominates, could not be predicted by the available models.",
+    "new_quote": "",
+    "note": "Removes pack-scale vent-path propagation uncertainty.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N9"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Barrier insulation and heat extraction pull the material properties in opposite directions, the composite floor moulding is unlike any published cooling geometry, and the joint has to carry both structure and coolant.",
+    "note": "Adds technical rationale: material conflict, novel moulding, dual-duty joint.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N10"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Competent professionals could not deduce the answers from existing knowledge, so the answers were sought by designing, building and testing prototypes in an ordered series of iterations.",
+    "note": "Adds competent-professional non-deducibility and iterative prototype testing.",
+    "tags": [
+     "eligibility_vocabulary",
+     "new_fact"
+    ],
+    "cost_categories": []
+   }
+  ]
+ }
+}

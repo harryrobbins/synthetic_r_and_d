@@ -1,0 +1,148 @@
+{
+ "key": "38efec342589e24a38a2",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:35:57",
+ "seconds": 4.8,
+ "attempt": 1,
+ "meta": {
+  "pair": "N097",
+  "project": "Laser Cladding of Cobalt-Based Wear Coatings on Valve Seats"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Laser Cladding of Cobalt-Based Wear Coatings on Valve Seats\nProject in the AMENDED claim: Laser Cladding of Cobalt-Based Wear Coatings on Valve Seats\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO1: At the start of the project in October 2024, we applied tungsten carbide coatings to valve seats by high-velocity oxygen fuel spraying.\nO2: Abrasive slurry testing gave a wear life of about 1,500 hours, against a customer target of 3,000 hours, and some batches showed coating delamination after 800 hours.\nNEW sentences not present unchanged in the original:\nN1: At project start in October 2024, we applied tungsten carbide coatings to valve seats by high-velocity oxygen fuel spraying.\nN2: Abrasive slurry testing gave about 1,500 h wear life against a customer target of 3,000 h; some batches showed coating delamination after 800 h.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO3: We sought to develop a laser cladding process for cobalt-based wear coatings on 316L valve seats that would achieve a wear life of at least 3,000 hours in our abrasive slurry test, a bond strength above 70 MPa, dilution below 10% and porosity below 1%.\nO4: The coating also needed to be crack-free after a 500 °C thermal cycle and to be machinable to a final surface finish of Ra 0.8 µm.\nO5: The advance would be a repeatable parameter window validated on at least 15 production-representative seats, rather than a single laboratory sample.\nNEW sentences not present unchanged in the original:\nN3: We sought to develop a laser cladding process for cobalt-based wear coatings on 316L valve seats achieving at least 3,000 h wear life in our abrasive slurry test, bond strength above 70 MPa, dilution below 10% and porosity below 1%.\nN4: The coating also needed to be crack-free after a 500 °C thermal cycle and machinable to final surface finish Ra 0.8 µm.\nN5: The advance would be a repeatable parameter window validated on at least 15 production-representative seats, not a single laboratory sample.\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO6: The main uncertainty was whether laser cladding could avoid transverse cracking in cobalt-based coatings on thin valve seats, given the high thermal gradients and the stiffness of the substrate.\nO7: The acceptable range of laser power and scan speed was not documented for our geometry, and published parameter maps were mostly for flat plates.\nNEW sentences not present unchanged in the original:\nN6: The main uncertainty was whether laser cladding could avoid transverse cracking in cobalt-based coatings on thin valve seats, given high thermal gradients and substrate stiffness.\nN7: The acceptable range of laser power and scan speed was not documented for our geometry; published parameter maps were mostly for flat plates.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO8: Abrasive wear testing in March 2025 reached 2,800 hours; an April 2025 optimisation achieved 3,200 hours.\nNEW sentences not present unchanged in the original:\nN8: Abrasive wear testing in March 2025 reached 2,800 h; an April 2025 optimisation achieved 3,200 h.",
+ "usage": {
+  "completion_tokens": 1252,
+  "prompt_tokens": 1715,
+  "total_tokens": 2967,
+  "completion_tokens_details": {
+   "reasoning_tokens": 191
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 947
+ },
+ "raw_content": "{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"reworded\", \"old_quote\": \"At the start of the project in October 2024, we applied tungsten carbide coatings to valve seats by high-velocity oxygen fuel spraying.\", \"new_quote\": \"At project start in October 2024, we applied tungsten carbide coatings to valve seats by high-velocity oxygen fuel spraying.\", \"note\": \"\\\"At the start of the project\\\" reworded to \\\"At project start\\\"; facts unchanged.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O2\"], \"new\": [\"N2\"], \"label\": \"reworded\", \"old_quote\": \"Abrasive slurry testing gave a wear life of about 1,500 hours, against a customer target of 3,000 hours, and some batches showed coating delamination after 800 hours.\", \"new_quote\": \"Abrasive slurry testing gave about 1,500 h wear life against a customer target of 3,000 h; some batches showed coating delamination after 800 h.\", \"note\": \"Same figures; \\\"hours\\\" abbreviated to \\\"h\\\" and clauses joined with a semicolon.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O3\"], \"new\": [\"N3\"], \"label\": \"reworded\", \"old_quote\": \"We sought to develop a laser cladding process for cobalt-based wear coatings on 316L valve seats that would achieve a wear life of at least 3,000 hours in our abrasive slurry test, a bond strength above 70 MPa, dilution below 10% and porosity below 1%.\", \"new_quote\": \"We sought to develop a laser cladding process for cobalt-based wear coatings on 316L valve seats achieving at least 3,000 h wear life in our abrasive slurry test, bond strength above 70 MPa, dilution below 10% and porosity below 1%.\", \"note\": \"Tightened phrasing and \\\"hours\\\" to \\\"h\\\"; all targets identical.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O4\"], \"new\": [\"N4\"], \"label\": \"reworded\", \"old_quote\": \"The coating also needed to be crack-free after a 500 °C thermal cycle and to be machinable to a final surface finish of Ra 0.8 µm.\", \"new_quote\": \"The coating also needed to be crack-free after a 500 °C thermal cycle and machinable to final surface finish Ra 0.8 µm.\", \"note\": \"Minor grammatical trimming; thermal cycle and finish requirement unchanged.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O5\"], \"new\": [\"N5\"], \"label\": \"reworded\", \"old_quote\": \"The advance would be a repeatable parameter window validated on at least 15 production-representative seats, rather than a single laboratory sample.\", \"new_quote\": \"The advance would be a repeatable parameter window validated on at least 15 production-representative seats, not a single laboratory sample.\", \"note\": \"\\\"rather than\\\" changed to \\\"not\\\"; same 15-seat validation claim.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O6\"], \"new\": [\"N6\"], \"label\": \"reworded\", \"old_quote\": \"The main uncertainty was whether laser cladding could avoid transverse cracking in cobalt-based coatings on thin valve seats, given the high thermal gradients and the stiffness of the substrate.\", \"new_quote\": \"The main uncertainty was whether laser cladding could avoid transverse cracking in cobalt-based coatings on thin valve seats, given high thermal gradients and substrate stiffness.\", \"note\": \"Dropped articles; uncertainty statement otherwise identical.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O7\"], \"new\": [\"N7\"], \"label\": \"reworded\", \"old_quote\": \"The acceptable range of laser power and scan speed was not documented for our geometry, and published parameter maps were mostly for flat plates.\", \"new_quote\": \"The acceptable range of laser power and scan speed was not documented for our geometry; published parameter maps were mostly for flat plates.\", \"note\": \"Coordinating \\\"and\\\" replaced by a semicolon; meaning unchanged.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O8\"], \"new\": [\"N8\"], \"label\": \"reworded\", \"old_quote\": \"Abrasive wear testing in March 2025 reached 2,800 hours; an April 2025 optimisation achieved 3,200 hours.\", \"new_quote\": \"Abrasive wear testing in March 2025 reached 2,800 h; an April 2025 optimisation achieved 3,200 h.\", \"note\": \"Same dates and results; \\\"hours\\\" abbreviated to \\\"h\\\".\", \"tags\": [], \"cost_categories\": []}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "At the start of the project in October 2024, we applied tungsten carbide coatings to valve seats by high-velocity oxygen fuel spraying.",
+    "new_quote": "At project start in October 2024, we applied tungsten carbide coatings to valve seats by high-velocity oxygen fuel spraying.",
+    "note": "\"At the start of the project\" reworded to \"At project start\"; facts unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "Abrasive slurry testing gave a wear life of about 1,500 hours, against a customer target of 3,000 hours, and some batches showed coating delamination after 800 hours.",
+    "new_quote": "Abrasive slurry testing gave about 1,500 h wear life against a customer target of 3,000 h; some batches showed coating delamination after 800 h.",
+    "note": "Same figures; \"hours\" abbreviated to \"h\" and clauses joined with a semicolon.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "We sought to develop a laser cladding process for cobalt-based wear coatings on 316L valve seats that would achieve a wear life of at least 3,000 hours in our abrasive slurry test, a bond strength above 70 MPa, dilution below 10% and porosity below 1%.",
+    "new_quote": "We sought to develop a laser cladding process for cobalt-based wear coatings on 316L valve seats achieving at least 3,000 h wear life in our abrasive slurry test, bond strength above 70 MPa, dilution below 10% and porosity below 1%.",
+    "note": "Tightened phrasing and \"hours\" to \"h\"; all targets identical.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "The coating also needed to be crack-free after a 500 °C thermal cycle and to be machinable to a final surface finish of Ra 0.8 µm.",
+    "new_quote": "The coating also needed to be crack-free after a 500 °C thermal cycle and machinable to final surface finish Ra 0.8 µm.",
+    "note": "Minor grammatical trimming; thermal cycle and finish requirement unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "The advance would be a repeatable parameter window validated on at least 15 production-representative seats, rather than a single laboratory sample.",
+    "new_quote": "The advance would be a repeatable parameter window validated on at least 15 production-representative seats, not a single laboratory sample.",
+    "note": "\"rather than\" changed to \"not\"; same 15-seat validation claim.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "reworded",
+    "old_quote": "The main uncertainty was whether laser cladding could avoid transverse cracking in cobalt-based coatings on thin valve seats, given the high thermal gradients and the stiffness of the substrate.",
+    "new_quote": "The main uncertainty was whether laser cladding could avoid transverse cracking in cobalt-based coatings on thin valve seats, given high thermal gradients and substrate stiffness.",
+    "note": "Dropped articles; uncertainty statement otherwise identical.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "The acceptable range of laser power and scan speed was not documented for our geometry, and published parameter maps were mostly for flat plates.",
+    "new_quote": "The acceptable range of laser power and scan speed was not documented for our geometry; published parameter maps were mostly for flat plates.",
+    "note": "Coordinating \"and\" replaced by a semicolon; meaning unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "Abrasive wear testing in March 2025 reached 2,800 hours; an April 2025 optimisation achieved 3,200 hours.",
+    "new_quote": "Abrasive wear testing in March 2025 reached 2,800 h; an April 2025 optimisation achieved 3,200 h.",
+    "note": "Same dates and results; \"hours\" abbreviated to \"h\".",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

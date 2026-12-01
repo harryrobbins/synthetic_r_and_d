@@ -1,0 +1,106 @@
+{
+ "key": "ed6496b3237dae98d7d1",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:33:01",
+ "seconds": 6.3,
+ "attempt": 1,
+ "meta": {
+  "pair": "N084",
+  "project": "Grounded retrieval for long technical documents"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Grounded retrieval for long technical documents\nProject in the AMENDED claim: Grounded retrieval for long technical documents\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO15: In November 2024 we built a layout-aware parser and a benchmark harness that recorded retrieved passages and citations.\nO16: A first hybrid retriever in December 2024 improved recall on prose but failed on tables because cell text was detached from headers.\nO17: In January 2025 we introduced table-aware chunking and a passage-level reranker; latency rose above the budget, so we tested smaller rerankers and caching.\nO18: A February 2025 attempt to score groundedness with an off-the-shelf entailment model disagreed with human labels on 18 of 80 cases, and we replaced it with a passage-attribution check plus human review.\nO19: By March 2025 the selected configuration reached recall@10 of 0.87 and citation precision 0.86 on the held-out set.\nNEW sentences not present unchanged in the original:\nN15: In November 2024 we built a layout-aware parser and a benchmark harness that logged retrieved passages and their citations.\nN16: A first hybrid retriever in December 2024 improved recall on prose but failed on tables, where cell text came adrift from its headers.\nN17: In January 2025 we added table-aware chunking and a passage-level reranker; latency went above budget, so we tested smaller rerankers and caching.\nN18: When an off-the-shelf entailment model was used in February 2025 to score groundedness, it disagreed with human labels on 18 of 80 cases, and we replaced it with a passage-attribution check supported by human review.\nN19: By March 2025 the chosen configuration reached recall@10 of 0.87 and citation precision of 0.86 on the held-out set.",
+ "usage": {
+  "completion_tokens": 1472,
+  "prompt_tokens": 1390,
+  "total_tokens": 2862,
+  "completion_tokens_details": {
+   "reasoning_tokens": 847
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 622
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O15\"],\"new\":[\"N15\"],\"label\":\"reworded\",\"old_quote\":\"In November 2024 we built a layout-aware parser and a benchmark harness that recorded retrieved passages and citations.\",\"new_quote\":\"In November 2024 we built a layout-aware parser and a benchmark harness that logged retrieved passages and their citations.\",\"note\":\"Replaces 'recorded' with 'logged' and adds 'their'; same meaning.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O16\"],\"new\":[\"N16\"],\"label\":\"reworded\",\"old_quote\":\"A first hybrid retriever in December 2024 improved recall on prose but failed on tables because cell text was detached from headers.\",\"new_quote\":\"A first hybrid retriever in December 2024 improved recall on prose but failed on tables, where cell text came adrift from its headers.\",\"note\":\"Same table failure described with different wording.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O17\"],\"new\":[\"N17\"],\"label\":\"reworded\",\"old_quote\":\"In January 2025 we introduced table-aware chunking and a passage-level reranker; latency rose above the budget, so we tested smaller rerankers and caching.\",\"new_quote\":\"In January 2025 we added table-aware chunking and a passage-level reranker; latency went above budget, so we tested smaller rerankers and caching.\",\"note\":\"Synonym changes only: 'introduced' to 'added', 'rose' to 'went'.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O18\"],\"new\":[\"N18\"],\"label\":\"reworded\",\"old_quote\":\"A February 2025 attempt to score groundedness with an off-the-shelf entailment model disagreed with human labels on 18 of 80 cases, and we replaced it with a passage-attribution check plus human review.\",\"new_quote\":\"When an off-the-shelf entailment model was used in February 2025 to score groundedness, it disagreed with human labels on 18 of 80 cases, and we replaced it with a passage-attribution check supported by human review.\",\"note\":\"Same event and result, rephrased; 'plus' becomes 'supported by'.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O19\"],\"new\":[\"N19\"],\"label\":\"reworded\",\"old_quote\":\"By March 2025 the selected configuration reached recall@10 of 0.87 and citation precision 0.86 on the held-out set.\",\"new_quote\":\"By March 2025 the chosen configuration reached recall@10 of 0.87 and citation precision of 0.86 on the held-out set.\",\"note\":\"'Selected' becomes 'chosen' and adds 'of'; metrics unchanged.\",\"tags\":[],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O15"
+    ],
+    "new": [
+     "N15"
+    ],
+    "label": "reworded",
+    "old_quote": "In November 2024 we built a layout-aware parser and a benchmark harness that recorded retrieved passages and citations.",
+    "new_quote": "In November 2024 we built a layout-aware parser and a benchmark harness that logged retrieved passages and their citations.",
+    "note": "Replaces 'recorded' with 'logged' and adds 'their'; same meaning.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O16"
+    ],
+    "new": [
+     "N16"
+    ],
+    "label": "reworded",
+    "old_quote": "A first hybrid retriever in December 2024 improved recall on prose but failed on tables because cell text was detached from headers.",
+    "new_quote": "A first hybrid retriever in December 2024 improved recall on prose but failed on tables, where cell text came adrift from its headers.",
+    "note": "Same table failure described with different wording.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O17"
+    ],
+    "new": [
+     "N17"
+    ],
+    "label": "reworded",
+    "old_quote": "In January 2025 we introduced table-aware chunking and a passage-level reranker; latency rose above the budget, so we tested smaller rerankers and caching.",
+    "new_quote": "In January 2025 we added table-aware chunking and a passage-level reranker; latency went above budget, so we tested smaller rerankers and caching.",
+    "note": "Synonym changes only: 'introduced' to 'added', 'rose' to 'went'.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O18"
+    ],
+    "new": [
+     "N18"
+    ],
+    "label": "reworded",
+    "old_quote": "A February 2025 attempt to score groundedness with an off-the-shelf entailment model disagreed with human labels on 18 of 80 cases, and we replaced it with a passage-attribution check plus human review.",
+    "new_quote": "When an off-the-shelf entailment model was used in February 2025 to score groundedness, it disagreed with human labels on 18 of 80 cases, and we replaced it with a passage-attribution check supported by human review.",
+    "note": "Same event and result, rephrased; 'plus' becomes 'supported by'.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O19"
+    ],
+    "new": [
+     "N19"
+    ],
+    "label": "reworded",
+    "old_quote": "By March 2025 the selected configuration reached recall@10 of 0.87 and citation precision 0.86 on the held-out set.",
+    "new_quote": "By March 2025 the chosen configuration reached recall@10 of 0.87 and citation precision of 0.86 on the held-out set.",
+    "note": "'Selected' becomes 'chosen' and adds 'of'; metrics unchanged.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

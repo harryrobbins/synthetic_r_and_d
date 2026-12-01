@@ -1,0 +1,380 @@
+{
+ "key": "87ab6cb0bd806d1f418c",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:05:34",
+ "seconds": 40.7,
+ "attempt": 1,
+ "meta": {
+  "pair": "N057",
+  "project": "Cross-platform rebuild of the RegulaTrack mobile application"
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: (none - this project is new in the amended claim)\nProject in the AMENDED claim: Cross-platform rebuild of the RegulaTrack mobile application\n\n### field_science_technology (Field of science or technology)\nOLD: (none)\nNEW sentences not present unchanged in the original:\nN1: Mobile software engineering, specifically cross-platform application development and integration with existing cloud services\n\n### knowledge_at_start (Knowledge at the start)\nOLD: (none)\nNEW sentences not present unchanged in the original:\nN2: At the start of this bespoke programme in September 2023, the company maintained separate native iOS and Android applications for RegulaTrack, each with its own codebase and release cycle.\nN3: The existing apps provided regulatory alerts, contract summaries and a document viewer across 38 screens, and averaged 3.2 seconds to first meaningful render on a mid-range device.\nN4: Deployment of a routine update required two independent builds and had historically taken around six weeks from code freeze to store availability.\nN5: We had reviewed published documentation and community benchmarks for the OrbitUI cross-platform framework, and had built a small internal proof of concept that rendered a list and detail view, but we had not previously delivered a production application in that framework.\nN6: It was not known how the platform's existing native modules for biometric authentication, secure document caching and push notifications would behave when wrapped for OrbitUI, nor how the bespoke design system would translate to a single cross-platform codebase.\nN7: The commercial goal was to consolidate to one codebase and accelerate release cadence, and the team was confident that a cutting-edge cross-platform rebuild could deliver a seamless experience for our users.\n\n### advance_sought (Advance sought)\nOLD: (none)\nNEW sentences not present unchanged in the original:\nN8: The advance sought was a bespoke cross-platform mobile application that would deliver functional parity with the existing native apps across all 38 screens, while consolidating development onto a single OrbitUI codebase.\nN9: The application was required to maintain a first meaningful render time of no more than 2.5 seconds on a mid-range device, to support offline access to the 20 most recent regulatory alerts and contract summaries, and to integrate with the platform's existing biometric authentication, secure document caching and push notification services.\nN10: It was also intended that the rebuild would reduce the release cycle from approximately six weeks to under two weeks, and that a single quality-assurance process would cover both iOS and Android.\nN11: Success was to be measured against a test matrix of 12 device models and three operating-system versions, with automated regression tests for the critical user journeys.\nN12: The intended outcome was a cutting-edge, seamless mobile experience that would extend the reach of the RegulaTrack platform and could not be achieved by simply wrapping the existing web application.\nN13: The team was confident that this proprietary mobile capability would set a new standard for regulatory professionals on the move.\n\n### uncertainties (Uncertainties)\nOLD: (none)\nNEW sentences not present unchanged in the original:\nN14: It was uncertain whether the new cross-platform navigation model, which replaced the separate native interaction patterns with a unified tab-and-drawer structure, would be accepted by existing users who had grown accustomed to the platform-specific layouts.\nN15: The company could not readily determine whether the integration effort required to wrap the existing biometric authentication, secure document caching and push notification modules for OrbitUI would fit within the planned sprint allocation, or whether additional native bridging work would be needed.\nN16: The timeline for achieving full parity across all 38 screens was also uncertain, since the bespoke design system had been specified for native components and its translation to a single codebase had not been scheduled in detail.\nN17: A further uncertainty concerned commercial fit: it was not known whether customers would value the consolidated mobile experience enough to justify the rebuild, or whether uptake would be slower than the product team forecast.\nN18: Finally, the company had not previously delivered a production app in OrbitUI, and it was unclear whether the team's existing mobile skills would transfer quickly enough to meet the release window.\nN19: Whether the whole programme could be achieved within time and budget was therefore a live question.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD: (none)\nNEW sentences not present unchanged in the original:\nN20: Work began in October 2023 with a two-week integration spike that wrapped the biometric authentication and secure document caching modules for OrbitUI, and with the creation of a shared component library for the bespoke design system.\nN21: A first internal build, completed in November 2023, covered 24 of the 38 screens and was tested with 15 existing users; feedback showed that the unified navigation was initially confusing for users accustomed to the native layouts, so the team revised the information architecture and introduced a guided first-run tour.\nN22: In December 2023 the push notification and offline caching integrations were completed, and automated regression tests were added for the eight critical user journeys.\nN23: A release candidate in January 2024 achieved a first meaningful render time of 2.4 seconds on the target mid-range device and passed the 12-device test matrix.\nN24: Usability testing in February 2024 with 30 users showed a task-completion rate above 90 per cent for the main regulatory alert workflow.\nN25: The app was submitted to both app stores in March 2024, and the programme concluded with the single codebase in production and the release cycle reduced to under two weeks.",
+ "usage": {
+  "completion_tokens": 8186,
+  "prompt_tokens": 2126,
+  "total_tokens": 10312,
+  "completion_tokens_details": {
+   "reasoning_tokens": 5660
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 2126
+ },
+ "raw_content": "{\"items\": [\n  {\"old\": [], \"new\": [\"N1\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"Mobile software engineering, specifically cross-platform application development and integration with existing cloud services\", \"note\": \"New project field: cross-platform mobile software engineering.\", \"tags\": [], \"cost_categories\": []},\n  {\"old\": [], \"new\": [\"N2\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"At the start of this bespoke programme in September 2023, the company maintained separate native iOS and Android applications for RegulaTrack, each with its own codebase and release cycle.\", \"note\": \"Baseline: separate native apps, own codebases and release cycles, from September 2023.\", \"tags\": [\"new_fact\"], \"cost_categories\": []},\n  {\"old\": [], \"new\": [\"N3\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"The existing apps provided regulatory alerts, contract summaries and a document viewer across 38 screens, and averaged 3.2 seconds to first meaningful render on a mid-range device.\", \"note\": \"Existing apps covered 38 screens and averaged 3.2 seconds to first render.\", \"tags\": [\"new_fact\"], \"cost_categories\": []},\n  {\"old\": [], \"new\": [\"N4\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"Deployment of a routine update required two independent builds and had historically taken around six weeks from code freeze to store availability.\", \"note\": \"Routine update needed two builds and six weeks from freeze to store.\", \"tags\": [\"new_fact\", \"routine_work\"], \"cost_categories\": []},\n  {\"old\": [], \"new\": [\"N5\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"We had reviewed published documentation and community benchmarks for the OrbitUI cross-platform framework, and had built a small internal proof of concept that rendered a list and detail view, but we had not previously delivered a production application in that framework.\", \"note\": \"Prior knowledge: documentation review and small OrbitUI proof of concept only.\", \"tags\": [\"new_fact\"], \"cost_categories\": [\"staffing_costs\"]},\n  {\"old\": [], \"new\": [\"N6\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"It was not known how the platform's existing native modules for biometric authentication, secure document caching and push notifications would behave when wrapped for OrbitUI, nor how the bespoke design system would translate to a single cross-platform codebase.\", \"note\": \"Uncertainty over wrapping native modules and translating design system to OrbitUI.\", \"tags\": [\"new_fact\"], \"cost_categories\": []},\n  {\"old\": [], \"new\": [\"N7\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"The commercial goal was to consolidate to one codebase and accelerate release cadence, and the team was confident that a cutting-edge cross-platform rebuild could deliver a seamless experience for our users.\", \"note\": \"Commercial goal: one codebase and faster release cadence.\", \"tags\": [], \"cost_categories\": []},\n  {\"old\": [], \"new\": [\"N8\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"The advance sought was a bespoke cross-platform mobile application that would deliver functional parity with the existing native apps across all 38 screens, while consolidating development onto a single OrbitUI codebase.\", \"note\": \"Advance: bespoke cross-platform app with parity across 38 screens.\", \"tags\": [\"new_fact\"], \"cost_categories\": []},\n  {\"old\": [], \"new\": [\"N9\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"The application was required to maintain a first meaningful render time of no more than 2.5 seconds on a mid-range device, to support offline access to the 20 most recent regulatory alerts and contract summaries, and to integrate with the platform's existing biometric authentication, secure document caching and push notification services.\", \"note\": \"Targets: 2.5-second render, offline 20 items, integrate existing services.\", \"tags\": [\"new_fact\"], \"cost_categories\": []},\n  {\"old\": [], \"new\": [\"N10\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"It was also intended that the rebuild would reduce the release cycle from approximately six weeks to under two weeks, and that a single quality-assurance process would cover both iOS and Android.\", \"note\": \"Aims: reduce release cycle to under two weeks and use one QA process.\", \"tags\": [\"new_fact\"], \"cost_categories\": []},\n  {\"old\": [], \"new\": [\"N11\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"Success was to be measured against a test matrix of 12 device models and three operating-system versions, with automated regression tests for the critical user journeys.\", \"note\": \"Success measured on 12 devices, three OS versions, automated regression tests.\", \"tags\": [\"new_fact\"], \"cost_categories\": []},\n  {\"old\": [], \"new\": [\"N12\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"The intended outcome was a cutting-edge, seamless mobile experience that would extend the reach of the RegulaTrack platform and could not be achieved by simply wrapping the existing web application.\", \"note\": \"Intended outcome: seamless experience not achievable by wrapping web app.\", \"tags\": [], \"cost_categories\": []},\n  {\"old\": [], \"new\": [\"N13\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"The team was confident that this proprietary mobile capability would set a new standard for regulatory professionals on the move.\", \"note\": \"Confidence that proprietary mobile capability will set a new standard.\", \"tags\": [], \"cost_categories\": []},\n  {\"old\": [], \"new\": [\"N14\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"It was uncertain whether the new cross-platform navigation model, which replaced the separate native interaction patterns with a unified tab-and-drawer structure, would be accepted by existing users who had grown accustomed to the platform-specific layouts.\", \"note\": \"Uncertainty whether unified navigation will be accepted by existing users.\", \"tags\": [\"new_fact\"], \"cost_categories\": []},\n  {\"old\": [], \"new\": [\"N15\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"The company could not readily determine whether the integration effort required to wrap the existing biometric authentication, secure document caching and push notification modules for OrbitUI would fit within the planned sprint allocation, or whether additional native bridging work would be needed.\", \"note\": \"Could not readily determine integration effort or need for native bridging.\", \"tags\": [\"eligibility_vocabulary\"], \"cost_categories\": [\"staffing_costs\"]},\n  {\"old\": [], \"new\": [\"N16\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"The timeline for achieving full parity across all 38 screens was also uncertain, since the bespoke design system had been specified for native components and its translation to a single codebase had not been scheduled in detail.\", \"note\": \"Uncertainty over timeline for full parity and design-system translation.\", \"tags\": [], \"cost_categories\": []},\n  {\"old\": [], \"new\": [\"N17\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"A further uncertainty concerned commercial fit: it was not known whether customers would value the consolidated mobile experience enough to justify the rebuild, or whether uptake would be slower than the product team forecast.\", \"note\": \"Commercial uncertainty whether customers value rebuild enough to justify it.\", \"tags\": [], \"cost_categories\": []},\n  {\"old\": [], \"new\": [\"N18\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"Finally, the company had not previously delivered a production app in OrbitUI, and it was unclear whether the team's existing mobile skills would transfer quickly enough to meet the release window.\", \"note\": \"Uncertainty whether team's mobile skills transfer quickly enough.\", \"tags\": [\"new_fact\"], \"cost_categories\": []},\n  {\"old\": [], \"new\": [\"N19\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"Whether the whole programme could be achieved within time and budget was therefore a live question.\", \"note\": \"Whether programme fits time and budget remains a live question.\", \"tags\": [], \"cost_categories\": []},\n  {\"old\": [], \"new\": [\"N20\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"Work began in October 2023 with a two-week integration spike that wrapped the biometric authentication and secure document caching modules for OrbitUI, and with the creation of a shared component library for the bespoke design system.\", \"note\": \"Work began October 2023 with integration spike and shared component library.\", \"tags\": [\"new_fact\"], \"cost_categories\": [\"staffing_costs\"]},\n  {\"old\": [], \"new\": [\"N21\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"A first internal build, completed in November 2023, covered 24 of the 38 screens and was tested with 15 existing users; feedback showed that the unified navigation was initially confusing for users accustomed to the native layouts, so the team revised the information architecture and introduced a guided first-run tour.\", \"note\": \"First build covered 24 screens; 15-user feedback led to revised navigation.\", \"tags\": [\"new_fact\"], \"cost_categories\": [\"staffing_costs\"]},\n  {\"old\": [], \"new\": [\"N22\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"In December 2023 the push notification and offline caching integrations were completed, and automated regression tests were added for the eight critical user journeys.\", \"note\": \"December 2023 integrations completed; regression tests added for eight journeys.\", \"tags\": [\"new_fact\"], \"cost_categories\": [\"staffing_costs\"]},\n  {\"old\": [], \"new\": [\"N23\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"A release candidate in January 2024 achieved a first meaningful render time of 2.4 seconds on the target mid-range device and passed the 12-device test matrix.\", \"note\": \"January 2024 release candidate met 2.4-second render and 12-device matrix.\", \"tags\": [\"new_fact\"], \"cost_categories\": []},\n  {\"old\": [], \"new\": [\"N24\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"Usability testing in February 2024 with 30 users showed a task-completion rate above 90 per cent for the main regulatory alert workflow.\", \"note\": \"February 2024 usability testing: 30 users, over 90 per cent task completion.\", \"tags\": [\"new_fact\"], \"cost_categories\": [\"staffing_costs\"]},\n  {\"old\": [], \"new\": [\"N25\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"The app was submitted to both app stores in March 2024, and the programme concluded with the single codebase in production and the release cycle reduced to under two weeks.\", \"note\": \"March 2024 app-store submission; single codebase in production, release under two weeks.\", \"tags\": [\"new_fact\"], \"cost_categories\": []}\n]}",
+ "result": {
+  "items": [
+   {
+    "old": [],
+    "new": [
+     "N1"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Mobile software engineering, specifically cross-platform application development and integration with existing cloud services",
+    "note": "New project field: cross-platform mobile software engineering.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N2"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "At the start of this bespoke programme in September 2023, the company maintained separate native iOS and Android applications for RegulaTrack, each with its own codebase and release cycle.",
+    "note": "Baseline: separate native apps, own codebases and release cycles, from September 2023.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N3"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The existing apps provided regulatory alerts, contract summaries and a document viewer across 38 screens, and averaged 3.2 seconds to first meaningful render on a mid-range device.",
+    "note": "Existing apps covered 38 screens and averaged 3.2 seconds to first render.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N4"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Deployment of a routine update required two independent builds and had historically taken around six weeks from code freeze to store availability.",
+    "note": "Routine update needed two builds and six weeks from freeze to store.",
+    "tags": [
+     "new_fact",
+     "routine_work"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N5"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "We had reviewed published documentation and community benchmarks for the OrbitUI cross-platform framework, and had built a small internal proof of concept that rendered a list and detail view, but we had not previously delivered a production application in that framework.",
+    "note": "Prior knowledge: documentation review and small OrbitUI proof of concept only.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N6"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "It was not known how the platform's existing native modules for biometric authentication, secure document caching and push notifications would behave when wrapped for OrbitUI, nor how the bespoke design system would translate to a single cross-platform codebase.",
+    "note": "Uncertainty over wrapping native modules and translating design system to OrbitUI.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N7"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The commercial goal was to consolidate to one codebase and accelerate release cadence, and the team was confident that a cutting-edge cross-platform rebuild could deliver a seamless experience for our users.",
+    "note": "Commercial goal: one codebase and faster release cadence.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N8"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The advance sought was a bespoke cross-platform mobile application that would deliver functional parity with the existing native apps across all 38 screens, while consolidating development onto a single OrbitUI codebase.",
+    "note": "Advance: bespoke cross-platform app with parity across 38 screens.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N9"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The application was required to maintain a first meaningful render time of no more than 2.5 seconds on a mid-range device, to support offline access to the 20 most recent regulatory alerts and contract summaries, and to integrate with the platform's existing biometric authentication, secure document caching and push notification services.",
+    "note": "Targets: 2.5-second render, offline 20 items, integrate existing services.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N10"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "It was also intended that the rebuild would reduce the release cycle from approximately six weeks to under two weeks, and that a single quality-assurance process would cover both iOS and Android.",
+    "note": "Aims: reduce release cycle to under two weeks and use one QA process.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N11"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Success was to be measured against a test matrix of 12 device models and three operating-system versions, with automated regression tests for the critical user journeys.",
+    "note": "Success measured on 12 devices, three OS versions, automated regression tests.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N12"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The intended outcome was a cutting-edge, seamless mobile experience that would extend the reach of the RegulaTrack platform and could not be achieved by simply wrapping the existing web application.",
+    "note": "Intended outcome: seamless experience not achievable by wrapping web app.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N13"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The team was confident that this proprietary mobile capability would set a new standard for regulatory professionals on the move.",
+    "note": "Confidence that proprietary mobile capability will set a new standard.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N14"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "It was uncertain whether the new cross-platform navigation model, which replaced the separate native interaction patterns with a unified tab-and-drawer structure, would be accepted by existing users who had grown accustomed to the platform-specific layouts.",
+    "note": "Uncertainty whether unified navigation will be accepted by existing users.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N15"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The company could not readily determine whether the integration effort required to wrap the existing biometric authentication, secure document caching and push notification modules for OrbitUI would fit within the planned sprint allocation, or whether additional native bridging work would be needed.",
+    "note": "Could not readily determine integration effort or need for native bridging.",
+    "tags": [
+     "eligibility_vocabulary"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N16"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The timeline for achieving full parity across all 38 screens was also uncertain, since the bespoke design system had been specified for native components and its translation to a single codebase had not been scheduled in detail.",
+    "note": "Uncertainty over timeline for full parity and design-system translation.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N17"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "A further uncertainty concerned commercial fit: it was not known whether customers would value the consolidated mobile experience enough to justify the rebuild, or whether uptake would be slower than the product team forecast.",
+    "note": "Commercial uncertainty whether customers value rebuild enough to justify it.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N18"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Finally, the company had not previously delivered a production app in OrbitUI, and it was unclear whether the team's existing mobile skills would transfer quickly enough to meet the release window.",
+    "note": "Uncertainty whether team's mobile skills transfer quickly enough.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N19"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Whether the whole programme could be achieved within time and budget was therefore a live question.",
+    "note": "Whether programme fits time and budget remains a live question.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N20"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Work began in October 2023 with a two-week integration spike that wrapped the biometric authentication and secure document caching modules for OrbitUI, and with the creation of a shared component library for the bespoke design system.",
+    "note": "Work began October 2023 with integration spike and shared component library.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N21"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "A first internal build, completed in November 2023, covered 24 of the 38 screens and was tested with 15 existing users; feedback showed that the unified navigation was initially confusing for users accustomed to the native layouts, so the team revised the information architecture and introduced a guided first-run tour.",
+    "note": "First build covered 24 screens; 15-user feedback led to revised navigation.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N22"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "In December 2023 the push notification and offline caching integrations were completed, and automated regression tests were added for the eight critical user journeys.",
+    "note": "December 2023 integrations completed; regression tests added for eight journeys.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N23"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "A release candidate in January 2024 achieved a first meaningful render time of 2.4 seconds on the target mid-range device and passed the 12-device test matrix.",
+    "note": "January 2024 release candidate met 2.4-second render and 12-device matrix.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N24"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Usability testing in February 2024 with 30 users showed a task-completion rate above 90 per cent for the main regulatory alert workflow.",
+    "note": "February 2024 usability testing: 30 users, over 90 per cent task completion.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N25"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The app was submitted to both app stores in March 2024, and the programme concluded with the single codebase in production and the release cycle reduced to under two weeks.",
+    "note": "March 2024 app-store submission; single codebase in production, release under two weeks.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   }
+  ]
+ }
+}

@@ -1,0 +1,390 @@
+{
+ "key": "e1ca48b59134f48acfd4",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:30:52",
+ "seconds": 53.5,
+ "attempt": 1,
+ "meta": {
+  "pair": "N067",
+  "project": "Customer-specific tooling for modular raft foundation installation"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: (none - this project is new in the amended claim)\nProject in the AMENDED claim: Customer-specific tooling for modular raft foundation installation\n\n### field_science_technology (Field of science or technology)\nOLD: (none)\nNEW sentences not present unchanged in the original:\nN1: Mechanical tooling design, fabrication and integration with modular raft foundation installation\n\n### knowledge_at_start (Knowledge at the start)\nOLD: (none)\nNEW sentences not present unchanged in the original:\nN2: In September 2024, Freshfield Ground Engineering Ltd was asked by a regional contractor to supply a customer-specific tooling package for an existing modular raft foundation design.\nN3: The contractor required a lifting and alignment tool that would work with its existing craneage and site access constraints, and with the raft units already in production.\nN4: The industry has established approaches to modular lifting and alignment, including spreader beams, guide pins and adjustable props, and we reviewed these alongside the existing raft design drawings and the contractor's method statements.\nN5: We also reviewed the relevant lift-planning guidance and our own installation procedures.\nN6: At the start, we had not established how the tooling would interface with the contractor's existing lifting beams, how site teams would use the revised procedure, or whether the tooling could be manufactured and commissioned within the contractor's programme.\nN7: The design also needed to suit the raft unit geometry and the contractor's preferred sequence of installation.\n\n### advance_sought (Advance sought)\nOLD: (none)\nNEW sentences not present unchanged in the original:\nN8: The project sought to develop, fabricate and commission a customer-specific tooling set for the existing modular raft foundation design.\nN9: The tooling was to provide controlled lifting, alignment and temporary support of the raft units on the contractor's sites, using the contractor's existing craneage and access arrangements.\nN10: The advance would be demonstrated through a factory trial, a site trial with the contractor's installation team, and a review of the tooling against the contractor's method statement.\nN11: Success would be measured by the tooling integrating with the existing lifting beams, the site team completing a trial installation within the contractor's programme, and the contractor accepting the tooling for use on its first project.\nN12: The aim was to provide a practical tooling solution for a specific customer requirement, building on the existing raft design rather than changing the foundation system itself.\n\n### uncertainties (Uncertainties)\nOLD: (none)\nNEW sentences not present unchanged in the original:\nN13: The uncertainties were centred on the fit between the tooling and the customer's operations.\nN14: Whether the tooling could be integrated with the contractor's existing lifting beams without modification, and how much adaptation would be needed on site.\nN15: Whether the contractor's site teams would adopt the revised lifting and alignment procedure within the planned installation sequence.\nN16: Whether the tooling could be manufactured, delivered and commissioned within the contractor's programme, given the availability of fabrication slots and the contractor's site start date.\nN17: Whether the commercial terms would suit both parties, including the tooling cost, the number of reuses and the contractor's procurement route.\nN18: Whether the existing raft unit geometry and tolerances would allow a standard tooling interface, or whether customer-specific adjustments would be required.\nN19: These were practical questions of integration, usability and programme, and they were addressed through design reviews, factory trials and a site trial with the contractor's team.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD: (none)\nNEW sentences not present unchanged in the original:\nN20: October 2024: design review with the contractor's engineering team; we produced a tooling concept and an interface schedule for the existing lifting beams.\nN21: November 2024: fabrication of a first tooling set; the factory trial identified an interference with the contractor's spreader beam, and we revised the bracket geometry.\nN22: December 2024: a second factory trial with the contractor's site team; the team requested a revised guide-pin arrangement to suit their preferred alignment sequence.\nN23: January 2025: site trial on a contractor's project; the tooling was used for three raft units, and the team completed the trial installation within the contractor's programme.\nN24: February 2025: we incorporated feedback into the final tooling drawings and operating procedure.\nN25: March 2025: the contractor accepted the tooling for use, and the project closed.\nN26: The work involved design, fabrication, trial and revision of the tooling, and the final package was handed over to the contractor.",
+ "usage": {
+  "completion_tokens": 7221,
+  "prompt_tokens": 1945,
+  "total_tokens": 9166,
+  "completion_tokens_details": {
+   "reasoning_tokens": 5028
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1177
+ },
+ "raw_content": "{\"items\":[{\"old\":[],\"new\":[\"N1\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"Mechanical tooling design, fabrication and integration with modular raft foundation installation\",\"note\":\"Adds mechanical tooling design, fabrication and integration as the field of technology.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N2\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"In September 2024, Freshfield Ground Engineering Ltd was asked by a regional contractor to supply a customer-specific tooling package for an existing modular raft foundation design.\",\"note\":\"Adds September 2024 request from regional contractor for customer-specific tooling package.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N3\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The contractor required a lifting and alignment tool that would work with its existing craneage and site access constraints, and with the raft units already in production.\",\"note\":\"Adds tool compatibility requirements with existing craneage, site access and raft units.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N4\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The industry has established approaches to modular lifting and alignment, including spreader beams, guide pins and adjustable props, and we reviewed these alongside the existing raft design drawings and the contractor's method statements.\",\"note\":\"Adds review of established lifting approaches and existing drawings and method statements.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N5\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"We also reviewed the relevant lift-planning guidance and our own installation procedures.\",\"note\":\"Adds review of lift-planning guidance and internal installation procedures.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N6\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"At the start, we had not established how the tooling would interface with the contractor's existing lifting beams, how site teams would use the revised procedure, or whether the tooling could be manufactured and commissioned within the contractor's programme.\",\"note\":\"Adds initial uncertainties about interfaces, use and manufacture within programme.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N7\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The design also needed to suit the raft unit geometry and the contractor's preferred sequence of installation.\",\"note\":\"Adds need to suit raft geometry and contractor's preferred installation sequence.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N8\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The project sought to develop, fabricate and commission a customer-specific tooling set for the existing modular raft foundation design.\",\"note\":\"Adds aim to develop, fabricate and commission customer-specific tooling set.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N9\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The tooling was to provide controlled lifting, alignment and temporary support of the raft units on the contractor's sites, using the contractor's existing craneage and access arrangements.\",\"note\":\"Adds technical aim for controlled lifting, alignment and temporary support.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N10\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The advance would be demonstrated through a factory trial, a site trial with the contractor's installation team, and a review of the tooling against the contractor's method statement.\",\"note\":\"Adds factory trial, site trial and method-statement review as demonstration.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N11\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"Success would be measured by the tooling integrating with the existing lifting beams, the site team completing a trial installation within the contractor's programme, and the contractor accepting the tooling for use on its first project.\",\"note\":\"Adds success criteria including integration, trial completion and contractor acceptance.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N12\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The aim was to provide a practical tooling solution for a specific customer requirement, building on the existing raft design rather than changing the foundation system itself.\",\"note\":\"Adds practical customer-specific aim, building on existing raft design.\",\"tags\":[\"boundary_tightened\",\"routine_work\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N13\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The uncertainties were centred on the fit between the tooling and the customer's operations.\",\"note\":\"Adds uncertainties focused on fit between tooling and customer operations.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N14\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"Whether the tooling could be integrated with the contractor's existing lifting beams without modification, and how much adaptation would be needed on site.\",\"note\":\"Adds uncertainty about lifting-beam integration and on-site adaptation.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N15\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"Whether the contractor's site teams would adopt the revised lifting and alignment procedure within the planned installation sequence.\",\"note\":\"Adds uncertainty about site-team adoption of revised procedure.\",\"tags\":[\"uncertainty_reframed\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N16\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"Whether the tooling could be manufactured, delivered and commissioned within the contractor's programme, given the availability of fabrication slots and the contractor's site start date.\",\"note\":\"Adds manufacturing and commissioning timing uncertainty within contractor's programme.\",\"tags\":[\"uncertainty_reframed\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N17\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"Whether the commercial terms would suit both parties, including the tooling cost, the number of reuses and the contractor's procurement route.\",\"note\":\"Adds commercial-terms uncertainty about cost, reuses and procurement route.\",\"tags\":[\"uncertainty_reframed\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N18\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"Whether the existing raft unit geometry and tolerances would allow a standard tooling interface, or whether customer-specific adjustments would be required.\",\"note\":\"Adds uncertainty about standard interface versus customer-specific adjustments.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N19\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"These were practical questions of integration, usability and programme, and they were addressed through design reviews, factory trials and a site trial with the contractor's team.\",\"note\":\"Adds that practical integration, usability and programme questions drove trials.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N20\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"October 2024: design review with the contractor's engineering team; we produced a tooling concept and an interface schedule for the existing lifting beams.\",\"note\":\"Adds October 2024 design review, tooling concept and interface schedule.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[],\"new\":[\"N21\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"November 2024: fabrication of a first tooling set; the factory trial identified an interference with the contractor's spreader beam, and we revised the bracket geometry.\",\"note\":\"Adds November 2024 first tooling fabrication, interference finding and bracket revision.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"consumables\"]},{\"old\":[],\"new\":[\"N22\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"December 2024: a second factory trial with the contractor's site team; the team requested a revised guide-pin arrangement to suit their preferred alignment sequence.\",\"note\":\"Adds December 2024 second trial and revised guide-pin arrangement.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"consumables\"]},{\"old\":[],\"new\":[\"N23\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"January 2025: site trial on a contractor's project; the tooling was used for three raft units, and the team completed the trial installation within the contractor's programme.\",\"note\":\"Adds January 2025 site trial using three raft units within programme.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N24\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"February 2025: we incorporated feedback into the final tooling drawings and operating procedure.\",\"note\":\"Adds February 2025 final drawings and operating procedure incorporating feedback.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[],\"new\":[\"N25\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"March 2025: the contractor accepted the tooling for use, and the project closed.\",\"note\":\"Adds March 2025 contractor acceptance and project closure.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N26\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The work involved design, fabrication, trial and revision of the tooling, and the final package was handed over to the contractor.\",\"note\":\"Adds summary of design, fabrication, trial, revision and handover work.\",\"tags\":[],\"cost_categories\":[\"staffing_costs\",\"consumables\"]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [],
+    "new": [
+     "N1"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Mechanical tooling design, fabrication and integration with modular raft foundation installation",
+    "note": "Adds mechanical tooling design, fabrication and integration as the field of technology.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N2"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "In September 2024, Freshfield Ground Engineering Ltd was asked by a regional contractor to supply a customer-specific tooling package for an existing modular raft foundation design.",
+    "note": "Adds September 2024 request from regional contractor for customer-specific tooling package.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N3"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The contractor required a lifting and alignment tool that would work with its existing craneage and site access constraints, and with the raft units already in production.",
+    "note": "Adds tool compatibility requirements with existing craneage, site access and raft units.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N4"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The industry has established approaches to modular lifting and alignment, including spreader beams, guide pins and adjustable props, and we reviewed these alongside the existing raft design drawings and the contractor's method statements.",
+    "note": "Adds review of established lifting approaches and existing drawings and method statements.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N5"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "We also reviewed the relevant lift-planning guidance and our own installation procedures.",
+    "note": "Adds review of lift-planning guidance and internal installation procedures.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N6"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "At the start, we had not established how the tooling would interface with the contractor's existing lifting beams, how site teams would use the revised procedure, or whether the tooling could be manufactured and commissioned within the contractor's programme.",
+    "note": "Adds initial uncertainties about interfaces, use and manufacture within programme.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N7"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The design also needed to suit the raft unit geometry and the contractor's preferred sequence of installation.",
+    "note": "Adds need to suit raft geometry and contractor's preferred installation sequence.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N8"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The project sought to develop, fabricate and commission a customer-specific tooling set for the existing modular raft foundation design.",
+    "note": "Adds aim to develop, fabricate and commission customer-specific tooling set.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N9"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The tooling was to provide controlled lifting, alignment and temporary support of the raft units on the contractor's sites, using the contractor's existing craneage and access arrangements.",
+    "note": "Adds technical aim for controlled lifting, alignment and temporary support.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N10"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The advance would be demonstrated through a factory trial, a site trial with the contractor's installation team, and a review of the tooling against the contractor's method statement.",
+    "note": "Adds factory trial, site trial and method-statement review as demonstration.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N11"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Success would be measured by the tooling integrating with the existing lifting beams, the site team completing a trial installation within the contractor's programme, and the contractor accepting the tooling for use on its first project.",
+    "note": "Adds success criteria including integration, trial completion and contractor acceptance.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N12"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The aim was to provide a practical tooling solution for a specific customer requirement, building on the existing raft design rather than changing the foundation system itself.",
+    "note": "Adds practical customer-specific aim, building on existing raft design.",
+    "tags": [
+     "boundary_tightened",
+     "routine_work"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N13"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The uncertainties were centred on the fit between the tooling and the customer's operations.",
+    "note": "Adds uncertainties focused on fit between tooling and customer operations.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N14"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Whether the tooling could be integrated with the contractor's existing lifting beams without modification, and how much adaptation would be needed on site.",
+    "note": "Adds uncertainty about lifting-beam integration and on-site adaptation.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N15"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Whether the contractor's site teams would adopt the revised lifting and alignment procedure within the planned installation sequence.",
+    "note": "Adds uncertainty about site-team adoption of revised procedure.",
+    "tags": [
+     "uncertainty_reframed"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N16"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Whether the tooling could be manufactured, delivered and commissioned within the contractor's programme, given the availability of fabrication slots and the contractor's site start date.",
+    "note": "Adds manufacturing and commissioning timing uncertainty within contractor's programme.",
+    "tags": [
+     "uncertainty_reframed"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N17"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Whether the commercial terms would suit both parties, including the tooling cost, the number of reuses and the contractor's procurement route.",
+    "note": "Adds commercial-terms uncertainty about cost, reuses and procurement route.",
+    "tags": [
+     "uncertainty_reframed"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N18"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Whether the existing raft unit geometry and tolerances would allow a standard tooling interface, or whether customer-specific adjustments would be required.",
+    "note": "Adds uncertainty about standard interface versus customer-specific adjustments.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N19"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "These were practical questions of integration, usability and programme, and they were addressed through design reviews, factory trials and a site trial with the contractor's team.",
+    "note": "Adds that practical integration, usability and programme questions drove trials.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N20"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "October 2024: design review with the contractor's engineering team; we produced a tooling concept and an interface schedule for the existing lifting beams.",
+    "note": "Adds October 2024 design review, tooling concept and interface schedule.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N21"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "November 2024: fabrication of a first tooling set; the factory trial identified an interference with the contractor's spreader beam, and we revised the bracket geometry.",
+    "note": "Adds November 2024 first tooling fabrication, interference finding and bracket revision.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "consumables"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N22"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "December 2024: a second factory trial with the contractor's site team; the team requested a revised guide-pin arrangement to suit their preferred alignment sequence.",
+    "note": "Adds December 2024 second trial and revised guide-pin arrangement.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "consumables"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N23"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "January 2025: site trial on a contractor's project; the tooling was used for three raft units, and the team completed the trial installation within the contractor's programme.",
+    "note": "Adds January 2025 site trial using three raft units within programme.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N24"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "February 2025: we incorporated feedback into the final tooling drawings and operating procedure.",
+    "note": "Adds February 2025 final drawings and operating procedure incorporating feedback.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N25"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "March 2025: the contractor accepted the tooling for use, and the project closed.",
+    "note": "Adds March 2025 contractor acceptance and project closure.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N26"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The work involved design, fabrication, trial and revision of the tooling, and the final package was handed over to the contractor.",
+    "note": "Adds summary of design, fabrication, trial, revision and handover work.",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs",
+     "consumables"
+    ]
+   }
+  ]
+ }
+}

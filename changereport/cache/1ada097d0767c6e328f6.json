@@ -1,0 +1,244 @@
+{
+ "key": "1ada097d0767c6e328f6",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:28:46",
+ "seconds": 30.8,
+ "attempt": 1,
+ "meta": {
+  "pair": "N055",
+  "project": "Adaptive Query Acceleration for a Multi-Modal Stream Lakehouse"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Adaptive Query Acceleration for a Multi-Modal Stream Lakehouse\nProject in the AMENDED claim: Adaptive Query Acceleration for a Multi-Modal Stream Lakehouse\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO1: At the outset of the project on 4 March 2024, the team's knowledge drew on published benchmarks for open-source stream processors and distributed SQL engines, together with the company's own operational experience of the Helios Stream Lakehouse.\nO2: The industry position was that separate streaming and batch query paths were normally maintained, with materialised views refreshed on fixed intervals.\nO3: Published methods for incremental view maintenance indicated that join-heavy workloads could be supported, but the measured limits in multi-modal pipelines were less clear: typical open-source configurations achieved end-to-end latency in the low seconds at sustained rates of tens of thousands of events per second, and query planning costs grew sharply when semi-structured payloads were combined with relational joins.\nO4: The team had characterised baseline behaviour in a controlled test harness during February 2024 and understood that state size, checkpoint intervals and data-skew handling were dominant factors.\nO5: The existing Helios components provided a known starting point for comparing any advance.\nNEW sentences not present unchanged in the original:\nN1: On 4 March 2024 the team drew on published benchmarks for open-source stream processors and distributed SQL engines, and on its operational experience of the Helios Stream Lakehouse.\nN2: The industry norm was to keep streaming and batch query paths separate, with materialised views refreshed at fixed intervals.\nN3: Published incremental view-maintenance methods suggested join-heavy workloads could be supported, but the measured limits in multi-modal pipelines were unclear.\nN4: Typical open-source configurations reached end-to-end latency in the low seconds at sustained rates of tens of thousands of events per second, and planning costs rose sharply when semi-structured payloads were joined to relational data.\nN5: A controlled test harness characterised baseline behaviour in February 2024.\nN6: State size, checkpoint intervals and data-skew handling were identified as dominant factors.\nN7: Existing Helios components gave a known starting point against which any advance could be compared.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO6: The advance sought was a unified acceleration layer within Helios that could serve concurrent streaming and historical queries over the same lakehouse tables without duplicating data or maintaining separate engine configurations.\nO7: The advance was not a routine tuning exercise; it required new mechanisms for state partitioning, adaptive query planning and consistency across streaming and batch views.\nNEW sentences not present unchanged in the original:\nN8: The advance sought was a unified acceleration layer in Helios that could serve concurrent streaming and historical queries over the same lakehouse tables without duplicating data or maintaining separate engine configurations.\nN9: This was not routine tuning.\nN10: It required new mechanisms for state partitioning, adaptive query planning and consistency across streaming and batch views.\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO8: Several technical uncertainties could not be resolved from published literature or the company's prior work.\nO9: First, it was unclear whether a single state backend could maintain the low-latency guarantees required for streaming joins while also supporting the snapshot isolation needed by long-running analytical queries; the interaction between checkpoint barriers and query planning under skew had not been characterised for multi-modal pipelines.\nO10: Second, the team did not know whether adaptive partitioning could keep planning costs bounded when semi-structured payloads varied widely in schema, because existing cost models assumed more regular relational statistics.\nO11: Third, the failure-recovery behaviour of a combined streaming and batch view was uncertain: it was not clear how much state would need to be rebuilt after a node loss, nor whether recovery could meet the 90-second target without over-provisioning.\nO12: Fourth, the team could not predict whether the chosen approach would preserve correctness when late-arriving events updated historical aggregates.\nNEW sentences not present unchanged in the original:\nN11: It was unclear whether a single state backend could maintain low-latency guarantees for streaming joins while also supporting the snapshot isolation needed by long-running analytical queries; the interaction between checkpoint barriers and query planning under skew had not been characterised for multi-modal pipelines.\nN12: The team did not know whether adaptive partitioning could keep planning costs bounded when semi-structured payloads varied widely in schema, because existing cost models assumed more regular relational statistics.\nN13: Failure-recovery behaviour of a combined streaming and batch view was uncertain: how much state would need rebuilding after node loss, and whether recovery could meet the 90-second target without over-provisioning.\nN14: The team could not predict whether the approach would preserve correctness when late-arriving events updated historical aggregates.",
+ "usage": {
+  "completion_tokens": 6872,
+  "prompt_tokens": 1978,
+  "total_tokens": 8850,
+  "completion_tokens_details": {
+   "reasoning_tokens": 5223
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1210
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\"],\"new\":[\"N1\"],\"label\":\"reworded\",\"old_quote\":\"At the outset of the project on 4 March 2024, the team's knowledge drew on published benchmarks for open-source stream processors and distributed SQL engines, together with the company's own operational experience of the Helios Stream Lakehouse.\",\"new_quote\":\"On 4 March 2024 the team drew on published benchmarks for open-source stream processors and distributed SQL engines, and on its operational experience of the Helios Stream Lakehouse.\",\"note\":\"Rephrases same knowledge sources and 4 March 2024 start date.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N2\"],\"label\":\"reworded\",\"old_quote\":\"The industry position was that separate streaming and batch query paths were normally maintained, with materialised views refreshed on fixed intervals.\",\"new_quote\":\"The industry norm was to keep streaming and batch query paths separate, with materialised views refreshed at fixed intervals.\",\"note\":\"Rephrases industry norm and fixed-interval materialised views.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N3\"],\"label\":\"reworded\",\"old_quote\":\"Published methods for incremental view maintenance indicated that join-heavy workloads could be supported, but the measured limits in multi-modal pipelines were less clear\",\"new_quote\":\"Published incremental view-maintenance methods suggested join-heavy workloads could be supported, but the measured limits in multi-modal pipelines were unclear.\",\"note\":\"Rephrases incremental view-maintenance literature and unclear limits.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N4\"],\"label\":\"reworded\",\"old_quote\":\"typical open-source configurations achieved end-to-end latency in the low seconds at sustained rates of tens of thousands of events per second, and query planning costs grew sharply when semi-structured payloads were combined with relational joins.\",\"new_quote\":\"Typical open-source configurations reached end-to-end latency in the low seconds at sustained rates of tens of thousands of events per second, and planning costs rose sharply when semi-structured payloads were joined to relational data.\",\"note\":\"Rephrases latency and planning-cost benchmark figures.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N5\"],\"label\":\"reworded\",\"old_quote\":\"The team had characterised baseline behaviour in a controlled test harness during February 2024\",\"new_quote\":\"A controlled test harness characterised baseline behaviour in February 2024.\",\"note\":\"Passive rephrasing; February 2024 baseline characterisation unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N6\"],\"label\":\"reworded\",\"old_quote\":\"understood that state size, checkpoint intervals and data-skew handling were dominant factors.\",\"new_quote\":\"State size, checkpoint intervals and data-skew handling were identified as dominant factors.\",\"note\":\"Passive rephrasing; same three dominant factors are listed.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N7\"],\"label\":\"reworded\",\"old_quote\":\"The existing Helios components provided a known starting point for comparing any advance.\",\"new_quote\":\"Existing Helios components gave a known starting point against which any advance could be compared.\",\"note\":\"Rephrases existing Helios components as comparison baseline.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[\"N8\"],\"label\":\"reworded\",\"old_quote\":\"The advance sought was a unified acceleration layer within Helios that could serve concurrent streaming and historical queries over the same lakehouse tables without duplicating data or maintaining separate engine configurations.\",\"new_quote\":\"The advance sought was a unified acceleration layer in Helios that could serve concurrent streaming and historical queries over the same lakehouse tables without duplicating data or maintaining separate engine configurations.\",\"note\":\"Rephrases unified acceleration layer; only wording changes.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N9\"],\"label\":\"reworded\",\"old_quote\":\"The advance was not a routine tuning exercise\",\"new_quote\":\"This was not routine tuning.\",\"note\":\"Splits first part of non-routine claim; meaning unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N10\"],\"label\":\"reworded\",\"old_quote\":\"it required new mechanisms for state partitioning, adaptive query planning and consistency across streaming and batch views.\",\"new_quote\":\"It required new mechanisms for state partitioning, adaptive query planning and consistency across streaming and batch views.\",\"note\":\"Rephrases required new mechanisms; same technical scope.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[],\"label\":\"removed\",\"old_quote\":\"Several technical uncertainties could not be resolved from published literature or the company's prior work.\",\"new_quote\":\"\",\"note\":\"Introductory sentence on unresolved technical uncertainties is removed.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N11\"],\"label\":\"reworded\",\"old_quote\":\"First, it was unclear whether a single state backend could maintain the low-latency guarantees required for streaming joins while also supporting the snapshot isolation needed by long-running analytical queries; the interaction between checkpoint barriers and query planning under skew had not been characterised for multi-modal pipelines.\",\"new_quote\":\"It was unclear whether a single state backend could maintain low-latency guarantees for streaming joins while also supporting the snapshot isolation needed by long-running analytical queries; the interaction between checkpoint barriers and query planning under skew had not been characterised for multi-modal pipelines.\",\"note\":\"Drops 'First' and 'required'; same state-backend uncertainty.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O10\"],\"new\":[\"N12\"],\"label\":\"reworded\",\"old_quote\":\"Second, the team did not know whether adaptive partitioning could keep planning costs bounded when semi-structured payloads varied widely in schema, because existing cost models assumed more regular relational statistics.\",\"new_quote\":\"The team did not know whether adaptive partitioning could keep planning costs bounded when semi-structured payloads varied widely in schema, because existing cost models assumed more regular relational statistics.\",\"note\":\"Drops 'Second'; same adaptive-partitioning uncertainty.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O11\"],\"new\":[\"N13\"],\"label\":\"reworded\",\"old_quote\":\"Third, the failure-recovery behaviour of a combined streaming and batch view was uncertain: it was not clear how much state would need to be rebuilt after a node loss, nor whether recovery could meet the 90-second target without over-provisioning.\",\"new_quote\":\"Failure-recovery behaviour of a combined streaming and batch view was uncertain: how much state would need rebuilding after node loss, and whether recovery could meet the 90-second target without over-provisioning.\",\"note\":\"Drops 'Third'; same failure-recovery uncertainty and 90-second target.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O12\"],\"new\":[\"N14\"],\"label\":\"reworded\",\"old_quote\":\"Fourth, the team could not predict whether the chosen approach would preserve correctness when late-arriving events updated historical aggregates.\",\"new_quote\":\"The team could not predict whether the approach would preserve correctness when late-arriving events updated historical aggregates.\",\"note\":\"Drops 'Fourth' and 'chosen'; same correctness uncertainty.\",\"tags\":[],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "At the outset of the project on 4 March 2024, the team's knowledge drew on published benchmarks for open-source stream processors and distributed SQL engines, together with the company's own operational experience of the Helios Stream Lakehouse.",
+    "new_quote": "On 4 March 2024 the team drew on published benchmarks for open-source stream processors and distributed SQL engines, and on its operational experience of the Helios Stream Lakehouse.",
+    "note": "Rephrases same knowledge sources and 4 March 2024 start date.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "The industry position was that separate streaming and batch query paths were normally maintained, with materialised views refreshed on fixed intervals.",
+    "new_quote": "The industry norm was to keep streaming and batch query paths separate, with materialised views refreshed at fixed intervals.",
+    "note": "Rephrases industry norm and fixed-interval materialised views.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "Published methods for incremental view maintenance indicated that join-heavy workloads could be supported, but the measured limits in multi-modal pipelines were less clear",
+    "new_quote": "Published incremental view-maintenance methods suggested join-heavy workloads could be supported, but the measured limits in multi-modal pipelines were unclear.",
+    "note": "Rephrases incremental view-maintenance literature and unclear limits.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "typical open-source configurations achieved end-to-end latency in the low seconds at sustained rates of tens of thousands of events per second, and query planning costs grew sharply when semi-structured payloads were combined with relational joins.",
+    "new_quote": "Typical open-source configurations reached end-to-end latency in the low seconds at sustained rates of tens of thousands of events per second, and planning costs rose sharply when semi-structured payloads were joined to relational data.",
+    "note": "Rephrases latency and planning-cost benchmark figures.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "The team had characterised baseline behaviour in a controlled test harness during February 2024",
+    "new_quote": "A controlled test harness characterised baseline behaviour in February 2024.",
+    "note": "Passive rephrasing; February 2024 baseline characterisation unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "reworded",
+    "old_quote": "understood that state size, checkpoint intervals and data-skew handling were dominant factors.",
+    "new_quote": "State size, checkpoint intervals and data-skew handling were identified as dominant factors.",
+    "note": "Passive rephrasing; same three dominant factors are listed.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "The existing Helios components provided a known starting point for comparing any advance.",
+    "new_quote": "Existing Helios components gave a known starting point against which any advance could be compared.",
+    "note": "Rephrases existing Helios components as comparison baseline.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "The advance sought was a unified acceleration layer within Helios that could serve concurrent streaming and historical queries over the same lakehouse tables without duplicating data or maintaining separate engine configurations.",
+    "new_quote": "The advance sought was a unified acceleration layer in Helios that could serve concurrent streaming and historical queries over the same lakehouse tables without duplicating data or maintaining separate engine configurations.",
+    "note": "Rephrases unified acceleration layer; only wording changes.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "reworded",
+    "old_quote": "The advance was not a routine tuning exercise",
+    "new_quote": "This was not routine tuning.",
+    "note": "Splits first part of non-routine claim; meaning unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "reworded",
+    "old_quote": "it required new mechanisms for state partitioning, adaptive query planning and consistency across streaming and batch views.",
+    "new_quote": "It required new mechanisms for state partitioning, adaptive query planning and consistency across streaming and batch views.",
+    "note": "Rephrases required new mechanisms; same technical scope.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [],
+    "label": "removed",
+    "old_quote": "Several technical uncertainties could not be resolved from published literature or the company's prior work.",
+    "new_quote": "",
+    "note": "Introductory sentence on unresolved technical uncertainties is removed.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "reworded",
+    "old_quote": "First, it was unclear whether a single state backend could maintain the low-latency guarantees required for streaming joins while also supporting the snapshot isolation needed by long-running analytical queries; the interaction between checkpoint barriers and query planning under skew had not been characterised for multi-modal pipelines.",
+    "new_quote": "It was unclear whether a single state backend could maintain low-latency guarantees for streaming joins while also supporting the snapshot isolation needed by long-running analytical queries; the interaction between checkpoint barriers and query planning under skew had not been characterised for multi-modal pipelines.",
+    "note": "Drops 'First' and 'required'; same state-backend uncertainty.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "reworded",
+    "old_quote": "Second, the team did not know whether adaptive partitioning could keep planning costs bounded when semi-structured payloads varied widely in schema, because existing cost models assumed more regular relational statistics.",
+    "new_quote": "The team did not know whether adaptive partitioning could keep planning costs bounded when semi-structured payloads varied widely in schema, because existing cost models assumed more regular relational statistics.",
+    "note": "Drops 'Second'; same adaptive-partitioning uncertainty.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N13"
+    ],
+    "label": "reworded",
+    "old_quote": "Third, the failure-recovery behaviour of a combined streaming and batch view was uncertain: it was not clear how much state would need to be rebuilt after a node loss, nor whether recovery could meet the 90-second target without over-provisioning.",
+    "new_quote": "Failure-recovery behaviour of a combined streaming and batch view was uncertain: how much state would need rebuilding after node loss, and whether recovery could meet the 90-second target without over-provisioning.",
+    "note": "Drops 'Third'; same failure-recovery uncertainty and 90-second target.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N14"
+    ],
+    "label": "reworded",
+    "old_quote": "Fourth, the team could not predict whether the chosen approach would preserve correctness when late-arriving events updated historical aggregates.",
+    "new_quote": "The team could not predict whether the approach would preserve correctness when late-arriving events updated historical aggregates.",
+    "note": "Drops 'Fourth' and 'chosen'; same correctness uncertainty.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

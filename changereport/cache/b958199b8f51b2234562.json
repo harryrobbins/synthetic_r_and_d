@@ -1,0 +1,205 @@
+{
+ "key": "b958199b8f51b2234562",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:32:04",
+ "seconds": 80.5,
+ "attempt": 1,
+ "meta": {
+  "pair": "N070",
+  "project": "Thermal management integration for modular battery pack platform"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Thermal management integration for modular EV battery packs\nProject in the AMENDED claim: Thermal management integration for modular battery pack platform\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO22: Work commenced in November 2023 with a series of computational fluid dynamics (CFD) simulations using a fictionalised solver, ThermoFlow v4.2, to evaluate five coolant channel geometries.\nO23: By January 2024, the team had identified that a serpentine channel with variable cross-section offered the best compromise between heat transfer and pressure drop, but predicted temperature uniformity was still ±3.5°C, outside the target.\nO24: A first physical test rig, built in February 2024, used a 12-cell module with embedded thermocouples and a controlled coolant loop.\nO25: Initial results showed a hot spot near the module centre, with a temperature variation of 6.2°C at 2C discharge; the cause was maldistribution in the inlet manifold.\nO26: In March 2024, the manifold was redesigned with a tapered plenum, which reduced variation to 2.8°C. Further iterations in April and May 2024 refined the channel depth and flow rate, achieving 1.9°C uniformity by 14 June 2024.\nO27: Structural testing of the composite floor revealed delamination at the channel edges after 500 thermal cycles, leading to a revised layup and adhesive specification.\nO28: By September 2024, a full-scale prototype passed both thermal and structural targets.\nO29: R&D stopped in October 2024 when the design was frozen and routine production engineering began.\nNEW sentences not present unchanged in the original:\nN21: Work commenced in November 2023 with a programme of computational fluid dynamics simulations to evaluate a range of coolant channel geometries.\nN22: The team used finite element analysis to assess structural performance and thermal cycling rigs to validate the integrated floor concept.\nN23: Early simulations identified a serpentine channel design with variable cross-section as the most promising compromise between heat transfer and pressure drop.\nN24: Physical testing of a representative module was carried out during the first half of 2024, revealing hot spots caused by inlet manifold maldistribution.\nN25: The manifold was redesigned with a tapered plenum, and further iterations refined channel depth and flow rate.\nN26: Structural testing of the composite floor exposed delamination at channel edges after repeated thermal cycling, leading to a revised layup and adhesive specification.\nN27: By mid-2024, temperature uniformity was brought within the target range, and a full-scale prototype was validated against thermal and structural requirements.\nN28: Work continued through the accounting period to refine the design, and R&D activity concluded when the design was frozen and routine production engineering began.",
+ "usage": {
+  "completion_tokens": 10548,
+  "prompt_tokens": 1569,
+  "total_tokens": 12117,
+  "completion_tokens_details": {
+   "reasoning_tokens": 9336
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 801
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O22\"],\"new\":[\"N21\"],\"label\":\"weakened\",\"old_quote\":\"Work commenced in November 2023 with a series of computational fluid dynamics (CFD) simulations using a fictionalised solver, ThermoFlow v4.2, to evaluate five coolant channel geometries.\",\"new_quote\":\"Work commenced in November 2023 with a programme of computational fluid dynamics simulations to evaluate a range of coolant channel geometries.\",\"note\":\"Solver name and exact count of five geometries removed.\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[\"software\"]},{\"old\":[],\"new\":[\"N22\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The team used finite element analysis to assess structural performance and thermal cycling rigs to validate the integrated floor concept.\",\"note\":\"Adds FEA and thermal cycling rig validation of integrated floor.\",\"tags\":[\"new_fact\",\"scope_broadened\"],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[\"O23\"],\"new\":[\"N23\"],\"label\":\"weakened\",\"old_quote\":\"By January 2024, the team had identified that a serpentine channel with variable cross-section offered the best compromise between heat transfer and pressure drop, but predicted temperature uniformity was still ±3.5°C, outside the target.\",\"new_quote\":\"Early simulations identified a serpentine channel design with variable cross-section as the most promising compromise between heat transfer and pressure drop.\",\"note\":\"Drops January 2024 date and ±3.5°C predicted uniformity shortfall.\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[\"O24\"],\"new\":[\"N24\"],\"label\":\"weakened\",\"old_quote\":\"A first physical test rig, built in February 2024, used a 12-cell module with embedded thermocouples and a controlled coolant loop.\",\"new_quote\":\"Physical testing of a representative module was carried out during the first half of 2024, revealing hot spots caused by inlet manifold maldistribution.\",\"note\":\"Test-rig build date and 12-cell thermocouple setup replaced by representative module.\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[\"consumables\"]},{\"old\":[\"O25\"],\"new\":[\"N24\"],\"label\":\"weakened\",\"old_quote\":\"Initial results showed a hot spot near the module centre, with a temperature variation of 6.2°C at 2C discharge; the cause was maldistribution in the inlet manifold.\",\"new_quote\":\"Physical testing of a representative module was carried out during the first half of 2024, revealing hot spots caused by inlet manifold maldistribution.\",\"note\":\"Removes 6.2°C at 2C and central hot-spot detail; keeps manifold maldistribution.\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[\"O26\"],\"new\":[\"N25\"],\"label\":\"weakened\",\"old_quote\":\"In March 2024, the manifold was redesigned with a tapered plenum, which reduced variation to 2.8°C. Further iterations in April and May 2024 refined the channel depth and flow rate, achieving 1.9°C uniformity by 14 June 2024.\",\"new_quote\":\"The manifold was redesigned with a tapered plenum, and further iterations refined channel depth and flow rate.\",\"note\":\"Drops March–May 2024 dates and 2.8°C to 1.9°C reductions.\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[\"O26\"],\"new\":[\"N27\"],\"label\":\"weakened\",\"old_quote\":\"achieving 1.9°C uniformity by 14 June 2024\",\"new_quote\":\"By mid-2024, temperature uniformity was brought within the target range\",\"note\":\"Specific 1.9°C by 14 June becomes within target range by mid-2024.\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[\"O27\"],\"new\":[\"N26\"],\"label\":\"weakened\",\"old_quote\":\"Structural testing of the composite floor revealed delamination at the channel edges after 500 thermal cycles, leading to a revised layup and adhesive specification.\",\"new_quote\":\"Structural testing of the composite floor exposed delamination at channel edges after repeated thermal cycling, leading to a revised layup and adhesive specification.\",\"note\":\"500 thermal cycles replaced by repeated thermal cycling.\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[\"consumables\"]},{\"old\":[\"O28\"],\"new\":[\"N27\"],\"label\":\"contradicted\",\"old_quote\":\"By September 2024, a full-scale prototype passed both thermal and structural targets.\",\"new_quote\":\"By mid-2024, temperature uniformity was brought within the target range, and a full-scale prototype was validated against thermal and structural requirements.\",\"note\":\"Full-scale validation moves from September 2024 to mid-2024.\",\"tags\":[\"contradiction_date\"],\"cost_categories\":[]},{\"old\":[\"O29\"],\"new\":[\"N28\"],\"label\":\"strengthened\",\"old_quote\":\"R&D stopped in October 2024 when the design was frozen and routine production engineering began.\",\"new_quote\":\"Work continued through the accounting period to refine the design, and R&D activity concluded when the design was frozen and routine production engineering began.\",\"note\":\"R&D end date replaced by work continuing through accounting period.\",\"tags\":[\"scope_broadened\"],\"cost_categories\":[\"staffing_costs\"]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O22"
+    ],
+    "new": [
+     "N21"
+    ],
+    "label": "weakened",
+    "old_quote": "Work commenced in November 2023 with a series of computational fluid dynamics (CFD) simulations using a fictionalised solver, ThermoFlow v4.2, to evaluate five coolant channel geometries.",
+    "new_quote": "Work commenced in November 2023 with a programme of computational fluid dynamics simulations to evaluate a range of coolant channel geometries.",
+    "note": "Solver name and exact count of five geometries removed.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": [
+     "software"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N22"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The team used finite element analysis to assess structural performance and thermal cycling rigs to validate the integrated floor concept.",
+    "note": "Adds FEA and thermal cycling rig validation of integrated floor.",
+    "tags": [
+     "new_fact",
+     "scope_broadened"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O23"
+    ],
+    "new": [
+     "N23"
+    ],
+    "label": "weakened",
+    "old_quote": "By January 2024, the team had identified that a serpentine channel with variable cross-section offered the best compromise between heat transfer and pressure drop, but predicted temperature uniformity was still ±3.5°C, outside the target.",
+    "new_quote": "Early simulations identified a serpentine channel design with variable cross-section as the most promising compromise between heat transfer and pressure drop.",
+    "note": "Drops January 2024 date and ±3.5°C predicted uniformity shortfall.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O24"
+    ],
+    "new": [
+     "N24"
+    ],
+    "label": "weakened",
+    "old_quote": "A first physical test rig, built in February 2024, used a 12-cell module with embedded thermocouples and a controlled coolant loop.",
+    "new_quote": "Physical testing of a representative module was carried out during the first half of 2024, revealing hot spots caused by inlet manifold maldistribution.",
+    "note": "Test-rig build date and 12-cell thermocouple setup replaced by representative module.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": [
+     "consumables"
+    ]
+   },
+   {
+    "old": [
+     "O25"
+    ],
+    "new": [
+     "N24"
+    ],
+    "label": "weakened",
+    "old_quote": "Initial results showed a hot spot near the module centre, with a temperature variation of 6.2°C at 2C discharge; the cause was maldistribution in the inlet manifold.",
+    "new_quote": "Physical testing of a representative module was carried out during the first half of 2024, revealing hot spots caused by inlet manifold maldistribution.",
+    "note": "Removes 6.2°C at 2C and central hot-spot detail; keeps manifold maldistribution.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O26"
+    ],
+    "new": [
+     "N25"
+    ],
+    "label": "weakened",
+    "old_quote": "In March 2024, the manifold was redesigned with a tapered plenum, which reduced variation to 2.8°C. Further iterations in April and May 2024 refined the channel depth and flow rate, achieving 1.9°C uniformity by 14 June 2024.",
+    "new_quote": "The manifold was redesigned with a tapered plenum, and further iterations refined channel depth and flow rate.",
+    "note": "Drops March–May 2024 dates and 2.8°C to 1.9°C reductions.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O26"
+    ],
+    "new": [
+     "N27"
+    ],
+    "label": "weakened",
+    "old_quote": "achieving 1.9°C uniformity by 14 June 2024",
+    "new_quote": "By mid-2024, temperature uniformity was brought within the target range",
+    "note": "Specific 1.9°C by 14 June becomes within target range by mid-2024.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O27"
+    ],
+    "new": [
+     "N26"
+    ],
+    "label": "weakened",
+    "old_quote": "Structural testing of the composite floor revealed delamination at the channel edges after 500 thermal cycles, leading to a revised layup and adhesive specification.",
+    "new_quote": "Structural testing of the composite floor exposed delamination at channel edges after repeated thermal cycling, leading to a revised layup and adhesive specification.",
+    "note": "500 thermal cycles replaced by repeated thermal cycling.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": [
+     "consumables"
+    ]
+   },
+   {
+    "old": [
+     "O28"
+    ],
+    "new": [
+     "N27"
+    ],
+    "label": "contradicted",
+    "old_quote": "By September 2024, a full-scale prototype passed both thermal and structural targets.",
+    "new_quote": "By mid-2024, temperature uniformity was brought within the target range, and a full-scale prototype was validated against thermal and structural requirements.",
+    "note": "Full-scale validation moves from September 2024 to mid-2024.",
+    "tags": [
+     "contradiction_date"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O29"
+    ],
+    "new": [
+     "N28"
+    ],
+    "label": "strengthened",
+    "old_quote": "R&D stopped in October 2024 when the design was frozen and routine production engineering began.",
+    "new_quote": "Work continued through the accounting period to refine the design, and R&D activity concluded when the design was frozen and routine production engineering began.",
+    "note": "R&D end date replaced by work continuing through accounting period.",
+    "tags": [
+     "scope_broadened"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,204 @@
+{
+ "key": "9328e30c17185a1bfedb",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:38:14",
+ "seconds": 26.3,
+ "attempt": 1,
+ "meta": {
+  "pair": "L006v3",
+  "project": "ZIFLOW – dendrite-free zinc deposition at high current density in an alkaline zinc-iron flow cell"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: ZIFLOW – dendrite-free zinc deposition at high current density in an alkaline zinc-iron flow cell\nProject in the AMENDED claim: ZIFLOW – dendrite-free zinc deposition at high current density in an alkaline zinc-iron flow cell\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO11: (1) It was not known whether any pulse-reverse waveform existed that would keep the zinc deposit compact at 80 mAh/cm² without a net loss of coulombic efficiency from the reverse (stripping) pulse, since published pulse work covers loadings below 20 mAh/cm².\nO12: (2) It was not known whether organic additives would remain adsorbed and effective in the presence of ferricyanide, which can oxidise or displace them, over several hundred cycles.\nO13: (3) It was not known how current and zinc deposition would distribute through a 6 mm carbon felt in the presence of additives, because hydrogen evolution kinetics on zinc with adsorbed additives are not published and the model could not be parameterised from the literature.\nO14: (4) It was not known whether the microporous separator would resist zincate crossover and zinc penetration over 500 cycles.\nNEW sentences not present unchanged in the original:\nN11: (1) It was not known whether a pulse-reverse waveform could exist that keeps the zinc deposit compact at 80 mAh/cm² without the reverse (stripping) pulse costing coulombic efficiency, given that published pulse work stops below 20 mAh/cm².\nN12: (2) It was not known whether organic additives would stay adsorbed and effective alongside ferricyanide, which can oxidise or displace them, over several hundred cycles.\nN13: (3) It was not known how current and zinc deposition would spread through a 6 mm carbon felt with additives present.\nN14: Hydrogen evolution kinetics for zinc with adsorbed additives are unpublished, so the model could not be parameterised from the literature.\nN15: (4) It was not known whether the microporous separator would hold back zincate crossover and zinc penetration over 500 cycles.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO15: Between September 2024 and August 2025 the company ran a programme of cell tests, half-cell additive screens and model-guided electrode changes.\nO16: A baseline cell failed after 14 cycles at 60 mA/cm² (October 2024).\nO17: Additive screening in half-cells isolated a two-component additive package by December 2024.\nO18: A pulse-reverse waveform of 8 s forward, 0.4 s reverse at 12 per cent of forward current density was identified through a factorial series in March 2025.\nO19: Grading the felt porosity resolved the current distribution problem in April 2025.\nO20: A 100 cm² cell then completed 540 cycles at 80 mA/cm² and 310 cycles at 100 mA/cm² before shorting, with post-mortem analysis in August 2025 confirming the failure mode.\nO21: Evidence is indexed in section 07.\nNEW sentences not present unchanged in the original:\nN16: From September 2024 to August 2025 the company carried out cell tests, half-cell additive screens and electrode changes guided by a model.\nN17: The baseline cell failed after 14 cycles at 60 mA/cm² in October 2024.\nN18: Half-cell additive screening settled on a two-component additive package by December 2024.\nN19: A factorial series in March 2025 identified a pulse-reverse waveform of 8 s forward and 0.4 s reverse at 12 per cent of forward current density.\nN20: Grading the felt porosity fixed the current distribution problem in April 2025.\nN21: A 100 cm² cell went on to complete 540 cycles at 80 mA/cm² and 310 cycles at 100 mA/cm² before shorting, and post-mortem work in August 2025 confirmed the failure mode.\nN22: Section 07 indexes the evidence.",
+ "usage": {
+  "completion_tokens": 6302,
+  "prompt_tokens": 1853,
+  "total_tokens": 8155,
+  "completion_tokens_details": {
+   "reasoning_tokens": 4961
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 1024
+  },
+  "prompt_cache_hit_tokens": 1024,
+  "prompt_cache_miss_tokens": 829
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O11\"],\"new\":[\"N11\"],\"label\":\"reworded\",\"old_quote\":\"(1) It was not known whether any pulse-reverse waveform existed that would keep the zinc deposit compact at 80 mAh/cm² without a net loss of coulombic efficiency from the reverse (stripping) pulse, since published pulse work covers loadings below 20 mAh/cm².\",\"new_quote\":\"(1) It was not known whether a pulse-reverse waveform could exist that keeps the zinc deposit compact at 80 mAh/cm² without the reverse (stripping) pulse costing coulombic efficiency, given that published pulse work stops below 20 mAh/cm².\",\"note\":\"Reworded with no change to the stated uncertainty.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O12\"],\"new\":[\"N12\"],\"label\":\"reworded\",\"old_quote\":\"(2) It was not known whether organic additives would remain adsorbed and effective in the presence of ferricyanide, which can oxidise or displace them, over several hundred cycles.\",\"new_quote\":\"(2) It was not known whether organic additives would stay adsorbed and effective alongside ferricyanide, which can oxidise or displace them, over several hundred cycles.\",\"note\":\"Synonym changes only; uncertainty unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O13\"],\"new\":[\"N13\"],\"label\":\"reworded\",\"old_quote\":\"(3) It was not known how current and zinc deposition would distribute through a 6 mm carbon felt in the presence of additives\",\"new_quote\":\"(3) It was not known how current and zinc deposition would spread through a 6 mm carbon felt with additives present.\",\"note\":\"Uncertainty wording reordered; rationale moved to next sentence.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O13\"],\"new\":[\"N14\"],\"label\":\"reworded\",\"old_quote\":\"because hydrogen evolution kinetics on zinc with adsorbed additives are not published and the model could not be parameterised from the literature.\",\"new_quote\":\"Hydrogen evolution kinetics for zinc with adsorbed additives are unpublished, so the model could not be parameterised from the literature.\",\"note\":\"Rationale moved to a separate sentence; meaning unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O14\"],\"new\":[\"N15\"],\"label\":\"reworded\",\"old_quote\":\"(4) It was not known whether the microporous separator would resist zincate crossover and zinc penetration over 500 cycles.\",\"new_quote\":\"(4) It was not known whether the microporous separator would hold back zincate crossover and zinc penetration over 500 cycles.\",\"note\":\"Resist/hold back synonym; uncertainty unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O15\"],\"new\":[\"N16\"],\"label\":\"reworded\",\"old_quote\":\"Between September 2024 and August 2025 the company ran a programme of cell tests, half-cell additive screens and model-guided electrode changes.\",\"new_quote\":\"From September 2024 to August 2025 the company carried out cell tests, half-cell additive screens and electrode changes guided by a model.\",\"note\":\"Same dates and activities in different words.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O16\"],\"new\":[\"N17\"],\"label\":\"reworded\",\"old_quote\":\"A baseline cell failed after 14 cycles at 60 mA/cm² (October 2024).\",\"new_quote\":\"The baseline cell failed after 14 cycles at 60 mA/cm² in October 2024.\",\"note\":\"Parenthetical date now in prose; facts unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O17\"],\"new\":[\"N18\"],\"label\":\"reworded\",\"old_quote\":\"Additive screening in half-cells isolated a two-component additive package by December 2024.\",\"new_quote\":\"Half-cell additive screening settled on a two-component additive package by December 2024.\",\"note\":\"Same additive screening result; wording changed.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O18\"],\"new\":[\"N19\"],\"label\":\"reworded\",\"old_quote\":\"A pulse-reverse waveform of 8 s forward, 0.4 s reverse at 12 per cent of forward current density was identified through a factorial series in March 2025.\",\"new_quote\":\"A factorial series in March 2025 identified a pulse-reverse waveform of 8 s forward and 0.4 s reverse at 12 per cent of forward current density.\",\"note\":\"Same waveform and date; sentence order changed.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O19\"],\"new\":[\"N20\"],\"label\":\"reworded\",\"old_quote\":\"Grading the felt porosity resolved the current distribution problem in April 2025.\",\"new_quote\":\"Grading the felt porosity fixed the current distribution problem in April 2025.\",\"note\":\"Resolved/fixed synonym; date and result unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O20\"],\"new\":[\"N21\"],\"label\":\"reworded\",\"old_quote\":\"A 100 cm² cell then completed 540 cycles at 80 mA/cm² and 310 cycles at 100 mA/cm² before shorting, with post-mortem analysis in August 2025 confirming the failure mode.\",\"new_quote\":\"A 100 cm² cell went on to complete 540 cycles at 80 mA/cm² and 310 cycles at 100 mA/cm² before shorting, and post-mortem work in August 2025 confirmed the failure mode.\",\"note\":\"Same cycle counts and August 2025 post-mortem; wording changed.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O21\"],\"new\":[\"N22\"],\"label\":\"reworded\",\"old_quote\":\"Evidence is indexed in section 07.\",\"new_quote\":\"Section 07 indexes the evidence.\",\"note\":\"Active/passive rephrasing; same evidence index.\",\"tags\":[],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "reworded",
+    "old_quote": "(1) It was not known whether any pulse-reverse waveform existed that would keep the zinc deposit compact at 80 mAh/cm² without a net loss of coulombic efficiency from the reverse (stripping) pulse, since published pulse work covers loadings below 20 mAh/cm².",
+    "new_quote": "(1) It was not known whether a pulse-reverse waveform could exist that keeps the zinc deposit compact at 80 mAh/cm² without the reverse (stripping) pulse costing coulombic efficiency, given that published pulse work stops below 20 mAh/cm².",
+    "note": "Reworded with no change to the stated uncertainty.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "reworded",
+    "old_quote": "(2) It was not known whether organic additives would remain adsorbed and effective in the presence of ferricyanide, which can oxidise or displace them, over several hundred cycles.",
+    "new_quote": "(2) It was not known whether organic additives would stay adsorbed and effective alongside ferricyanide, which can oxidise or displace them, over several hundred cycles.",
+    "note": "Synonym changes only; uncertainty unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N13"
+    ],
+    "label": "reworded",
+    "old_quote": "(3) It was not known how current and zinc deposition would distribute through a 6 mm carbon felt in the presence of additives",
+    "new_quote": "(3) It was not known how current and zinc deposition would spread through a 6 mm carbon felt with additives present.",
+    "note": "Uncertainty wording reordered; rationale moved to next sentence.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N14"
+    ],
+    "label": "reworded",
+    "old_quote": "because hydrogen evolution kinetics on zinc with adsorbed additives are not published and the model could not be parameterised from the literature.",
+    "new_quote": "Hydrogen evolution kinetics for zinc with adsorbed additives are unpublished, so the model could not be parameterised from the literature.",
+    "note": "Rationale moved to a separate sentence; meaning unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [
+     "N15"
+    ],
+    "label": "reworded",
+    "old_quote": "(4) It was not known whether the microporous separator would resist zincate crossover and zinc penetration over 500 cycles.",
+    "new_quote": "(4) It was not known whether the microporous separator would hold back zincate crossover and zinc penetration over 500 cycles.",
+    "note": "Resist/hold back synonym; uncertainty unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O15"
+    ],
+    "new": [
+     "N16"
+    ],
+    "label": "reworded",
+    "old_quote": "Between September 2024 and August 2025 the company ran a programme of cell tests, half-cell additive screens and model-guided electrode changes.",
+    "new_quote": "From September 2024 to August 2025 the company carried out cell tests, half-cell additive screens and electrode changes guided by a model.",
+    "note": "Same dates and activities in different words.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O16"
+    ],
+    "new": [
+     "N17"
+    ],
+    "label": "reworded",
+    "old_quote": "A baseline cell failed after 14 cycles at 60 mA/cm² (October 2024).",
+    "new_quote": "The baseline cell failed after 14 cycles at 60 mA/cm² in October 2024.",
+    "note": "Parenthetical date now in prose; facts unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O17"
+    ],
+    "new": [
+     "N18"
+    ],
+    "label": "reworded",
+    "old_quote": "Additive screening in half-cells isolated a two-component additive package by December 2024.",
+    "new_quote": "Half-cell additive screening settled on a two-component additive package by December 2024.",
+    "note": "Same additive screening result; wording changed.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O18"
+    ],
+    "new": [
+     "N19"
+    ],
+    "label": "reworded",
+    "old_quote": "A pulse-reverse waveform of 8 s forward, 0.4 s reverse at 12 per cent of forward current density was identified through a factorial series in March 2025.",
+    "new_quote": "A factorial series in March 2025 identified a pulse-reverse waveform of 8 s forward and 0.4 s reverse at 12 per cent of forward current density.",
+    "note": "Same waveform and date; sentence order changed.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O19"
+    ],
+    "new": [
+     "N20"
+    ],
+    "label": "reworded",
+    "old_quote": "Grading the felt porosity resolved the current distribution problem in April 2025.",
+    "new_quote": "Grading the felt porosity fixed the current distribution problem in April 2025.",
+    "note": "Resolved/fixed synonym; date and result unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O20"
+    ],
+    "new": [
+     "N21"
+    ],
+    "label": "reworded",
+    "old_quote": "A 100 cm² cell then completed 540 cycles at 80 mA/cm² and 310 cycles at 100 mA/cm² before shorting, with post-mortem analysis in August 2025 confirming the failure mode.",
+    "new_quote": "A 100 cm² cell went on to complete 540 cycles at 80 mA/cm² and 310 cycles at 100 mA/cm² before shorting, and post-mortem work in August 2025 confirmed the failure mode.",
+    "note": "Same cycle counts and August 2025 post-mortem; wording changed.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O21"
+    ],
+    "new": [
+     "N22"
+    ],
+    "label": "reworded",
+    "old_quote": "Evidence is indexed in section 07.",
+    "new_quote": "Section 07 indexes the evidence.",
+    "note": "Active/passive rephrasing; same evidence index.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

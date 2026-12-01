@@ -1,0 +1,246 @@
+{
+ "key": "8cfc06eb178c27369b8f",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:38:13",
+ "seconds": 62.8,
+ "attempt": 1,
+ "meta": {
+  "pair": "L004v3",
+  "project": "TW-STABLE – Stable machining of thin-walled titanium housings"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: TW-STABLE – Stable machining of thin-walled titanium housings\nProject in the AMENDED claim: TW-STABLE – Stable machining of thin-walled titanium housings\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO1: (1) Stable cutting depths and speeds are normally selected from stability lobe diagrams derived from a tap test of the tool and workpiece, which assumes the dynamics stay fixed during the cut.\nO2: (2) Published work on spindle-speed variation has mostly used stiff workpieces and laboratory turning set-ups.\nO3: (3) Commercial chatter-monitoring modules detect chatter and then reduce feed or speed, which lowers the removal rate.\nO4: (4) The company's existing practice for 0.8 mm wall Ti-6Al-4V housings was light finishing passes at a metal removal rate of about 3.5 cm³/min.\nO5: We found no available system that holds chatter-free cutting while the wall dynamics change as material is removed.\nNEW sentences not present unchanged in the original:\nN1: The company normally picks stable cutting depths and speeds from stability lobe diagrams, which come from a tap test of the tool and workpiece and assume the dynamics do not change during the cut.\nN2: Spindle-speed variation in the published work has mostly been tried on stiff workpieces and in laboratory turning rigs.\nN3: Commercial chatter-monitoring modules sense chatter and then slow the feed or speed, which cuts the removal rate.\nN4: The company's own practice for 0.8 mm wall Ti-6Al-4V housings was light finishing passes at about 3.5 cm³/min, and we could find no system that keeps cutting chatter-free while the wall dynamics shift as material comes away.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO6: A bench-validated machining strategy for thin-walled Ti-6Al-4V housings (0.8 mm wall, 120 mm height) that (1) holds chatter-free cutting over the whole wall height, (2) achieves surface roughness Ra of 1.6 µm or better and wall thickness within ±0.03 mm, and (3) raises the metal removal rate by at least 60% (to 5.6 cm³/min or better).\nO7: The means is real-time modulation of spindle speed, with the modulation settings set by vibration feedback from a workpiece-mounted accelerometer.\nNEW sentences not present unchanged in the original:\nN5: A bench-validated machining strategy for thin-walled Ti-6Al-4V housings (0.8 mm wall, 120 mm height).\nN6: It should keep cutting chatter-free over the whole wall height, reach Ra 1.6 µm or better with wall thickness within ±0.03 mm, and raise the metal removal rate by at least 60% (to 5.6 cm³/min or more).\nN7: The method is real-time spindle-speed modulation, with the modulation settings driven by vibration feedback from an accelerometer on the workpiece.\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO8: (1) Whether modulation settings exist that suppress regenerative chatter across the full change in wall dynamics, with the first bending mode expected to move from about 1.8 kHz to 3.4 kHz as the wall thins.\nO9: (2) Whether chatter onset could be separated from tooth-passing harmonics from an accelerometer signal within 20 ms. (3) Whether the machine's spindle drive could follow ±10–15% speed modulation at 1–2 Hz without faults or heating.\nO10: (4) Whether tool life and surface integrity in titanium would be acceptable under modulation.\nO11: A competent professional could not determine these in advance from published data.\nNEW sentences not present unchanged in the original:\nN8: It was not known whether any modulation settings could suppress regenerative chatter across the full change in wall dynamics, with the first bending mode expected to move from roughly 1.8 kHz to 3.4 kHz as the wall thins.\nN9: Also unknown: whether chatter onset could be separated from tooth-passing harmonics in the accelerometer signal within 20 ms; whether the spindle drive could follow ±10–15% speed modulation at 1–2 Hz without faults or heating; and whether tool life and surface integrity in titanium would stay acceptable under modulation.\nN10: A competent professional could not work these out in advance from published data.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO12: (1) Tap-test and cutting trials between 12 June 2023 and 20 September 2023 (22 test cuts) established that fixed modulation could not cover the full wall height.\nO13: (2) Between 9 October 2023 and 14 December 2023 a feedback routine was developed that detects chatter and adjusts modulation amplitude and frequency; detection time was reduced to 14 ms. (3) Drive tracking was shown to be acceptable at ±10% and 1.5 Hz.\nO14: (4) Closed-loop trials from 8 January 2024 and validation on 20 housings (26 February 2024 to 28 March 2024) achieved Ra 1.2 µm, wall tolerance held on 17 of 20 parts, and a removal rate of 6.1 cm³/min (a 74% increase).\nNEW sentences not present unchanged in the original:\nN11: Tap-test and cutting trials between 12 June 2023 and 20 September 2023 (22 test cuts) showed that fixed modulation could not cover the full wall height.\nN12: A feedback routine that detects chatter and adjusts modulation amplitude and frequency was built between 9 October 2023 and 14 December 2023, and detection time came down to 14 ms. Drive tracking was shown to be acceptable at ±10% and 1.5 Hz.\nN13: Closed-loop trials began on 8 January 2024, and validation on 20 housings (26 February 2024 to 28 March 2024) achieved Ra 1.2 µm, wall tolerance on 17 of 20 parts, and a removal rate of 6.1 cm³/min (a 74% increase).",
+ "usage": {
+  "completion_tokens": 9599,
+  "prompt_tokens": 2311,
+  "total_tokens": 11910,
+  "completion_tokens_details": {
+   "reasoning_tokens": 7687
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 896
+  },
+  "prompt_cache_hit_tokens": 896,
+  "prompt_cache_miss_tokens": 1415
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\"],\"new\":[\"N1\"],\"label\":\"reworded\",\"old_quote\":\"(1) Stable cutting depths and speeds are normally selected from stability lobe diagrams derived from a tap test of the tool and workpiece, which assumes the dynamics stay fixed during the cut.\",\"new_quote\":\"The company normally picks stable cutting depths and speeds from stability lobe diagrams, which come from a tap test of the tool and workpiece and assume the dynamics do not change during the cut.\",\"note\":\"Stability-lobe sentence rephrased; meaning and assumptions unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N2\"],\"label\":\"reworded\",\"old_quote\":\"(2) Published work on spindle-speed variation has mostly used stiff workpieces and laboratory turning set-ups.\",\"new_quote\":\"Spindle-speed variation in the published work has mostly been tried on stiff workpieces and in laboratory turning rigs.\",\"note\":\"Published-work sentence rephrased; same scope.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N3\"],\"label\":\"reworded\",\"old_quote\":\"(3) Commercial chatter-monitoring modules detect chatter and then reduce feed or speed, which lowers the removal rate.\",\"new_quote\":\"Commercial chatter-monitoring modules sense chatter and then slow the feed or speed, which cuts the removal rate.\",\"note\":\"Commercial-module sentence rephrased; same limitation stated.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N4\"],\"label\":\"reworded\",\"old_quote\":\"The company's existing practice for 0.8 mm wall Ti-6Al-4V housings was light finishing passes at a metal removal rate of about 3.5 cm³/min.\",\"new_quote\":\"The company's own practice for 0.8 mm wall Ti-6Al-4V housings was light finishing passes at about 3.5 cm³/min\",\"note\":\"Existing-practice wording simplified; removal rate unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N4\"],\"label\":\"reworded\",\"old_quote\":\"We found no available system that holds chatter-free cutting while the wall dynamics change as material is removed.\",\"new_quote\":\"we could find no system that keeps cutting chatter-free while the wall dynamics shift as material comes away\",\"note\":\"No-system finding rephrased and merged into practice sentence.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[\"N5\"],\"label\":\"reworded\",\"old_quote\":\"A bench-validated machining strategy for thin-walled Ti-6Al-4V housings (0.8 mm wall, 120 mm height)\",\"new_quote\":\"A bench-validated machining strategy for thin-walled Ti-6Al-4V housings (0.8 mm wall, 120 mm height).\",\"note\":\"Strategy description split out; dimensions unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[\"N6\"],\"label\":\"reworded\",\"old_quote\":\"holds chatter-free cutting over the whole wall height, (2) achieves surface roughness Ra of 1.6 µm or better and wall thickness within ±0.03 mm, and (3) raises the metal removal rate by at least 60% (to 5.6 cm³/min or better).\",\"new_quote\":\"It should keep cutting chatter-free over the whole wall height, reach Ra 1.6 µm or better with wall thickness within ±0.03 mm, and raise the metal removal rate by at least 60% (to 5.6 cm³/min or more).\",\"note\":\"Performance targets reworded; all values unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N7\"],\"label\":\"reworded\",\"old_quote\":\"The means is real-time modulation of spindle speed, with the modulation settings set by vibration feedback from a workpiece-mounted accelerometer.\",\"new_quote\":\"The method is real-time spindle-speed modulation, with the modulation settings driven by vibration feedback from an accelerometer on the workpiece.\",\"note\":\"Method and feedback wording rephrased; same modulation approach.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[\"N8\"],\"label\":\"reworded\",\"old_quote\":\"Whether modulation settings exist that suppress regenerative chatter across the full change in wall dynamics, with the first bending mode expected to move from about 1.8 kHz to 3.4 kHz as the wall thins.\",\"new_quote\":\"It was not known whether any modulation settings could suppress regenerative chatter across the full change in wall dynamics, with the first bending mode expected to move from roughly 1.8 kHz to 3.4 kHz as the wall thins.\",\"note\":\"Uncertainty rephrased as unknown; mode values unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N9\"],\"label\":\"reworded\",\"old_quote\":\"(2) Whether chatter onset could be separated from tooth-passing harmonics from an accelerometer signal within 20 ms. (3) Whether the machine's spindle drive could follow ±10–15% speed modulation at 1–2 Hz without faults or heating.\",\"new_quote\":\"whether chatter onset could be separated from tooth-passing harmonics in the accelerometer signal within 20 ms; whether the spindle drive could follow ±10–15% speed modulation at 1–2 Hz without faults or heating;\",\"note\":\"Two uncertainties rephrased and merged into a list.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O10\"],\"new\":[\"N9\"],\"label\":\"reworded\",\"old_quote\":\"Whether tool life and surface integrity in titanium would be acceptable under modulation.\",\"new_quote\":\"whether tool life and surface integrity in titanium would stay acceptable under modulation.\",\"note\":\"Tool-life uncertainty rephrased; acceptability claim unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O11\"],\"new\":[\"N10\"],\"label\":\"reworded\",\"old_quote\":\"A competent professional could not determine these in advance from published data.\",\"new_quote\":\"A competent professional could not work these out in advance from published data.\",\"note\":\"Competent-professional statement rephrased; same meaning.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O12\"],\"new\":[\"N11\"],\"label\":\"reworded\",\"old_quote\":\"Tap-test and cutting trials between 12 June 2023 and 20 September 2023 (22 test cuts) established that fixed modulation could not cover the full wall height.\",\"new_quote\":\"Tap-test and cutting trials between 12 June 2023 and 20 September 2023 (22 test cuts) showed that fixed modulation could not cover the full wall height.\",\"note\":\"Trials statement rephrased; dates and 22 cuts unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O13\"],\"new\":[\"N12\"],\"label\":\"reworded\",\"old_quote\":\"(2) Between 9 October 2023 and 14 December 2023 a feedback routine was developed that detects chatter and adjusts modulation amplitude and frequency; detection time was reduced to 14 ms. (3) Drive tracking was shown to be acceptable at ±10% and 1.5 Hz.\",\"new_quote\":\"A feedback routine that detects chatter and adjusts modulation amplitude and frequency was built between 9 October 2023 and 14 December 2023, and detection time came down to 14 ms. Drive tracking was shown to be acceptable at ±10% and 1.5 Hz.\",\"note\":\"Feedback routine and tracking results rephrased; dates and values same.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O14\"],\"new\":[\"N13\"],\"label\":\"reworded\",\"old_quote\":\"Closed-loop trials from 8 January 2024 and validation on 20 housings (26 February 2024 to 28 March 2024) achieved Ra 1.2 µm, wall tolerance held on 17 of 20 parts, and a removal rate of 6.1 cm³/min (a 74% increase).\",\"new_quote\":\"Closed-loop trials began on 8 January 2024, and validation on 20 housings (26 February 2024 to 28 March 2024) achieved Ra 1.2 µm, wall tolerance on 17 of 20 parts, and a removal rate of 6.1 cm³/min (a 74% increase).\",\"note\":\"Validation results rephrased; dates and measurements unchanged.\",\"tags\":[],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "(1) Stable cutting depths and speeds are normally selected from stability lobe diagrams derived from a tap test of the tool and workpiece, which assumes the dynamics stay fixed during the cut.",
+    "new_quote": "The company normally picks stable cutting depths and speeds from stability lobe diagrams, which come from a tap test of the tool and workpiece and assume the dynamics do not change during the cut.",
+    "note": "Stability-lobe sentence rephrased; meaning and assumptions unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "(2) Published work on spindle-speed variation has mostly used stiff workpieces and laboratory turning set-ups.",
+    "new_quote": "Spindle-speed variation in the published work has mostly been tried on stiff workpieces and in laboratory turning rigs.",
+    "note": "Published-work sentence rephrased; same scope.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "(3) Commercial chatter-monitoring modules detect chatter and then reduce feed or speed, which lowers the removal rate.",
+    "new_quote": "Commercial chatter-monitoring modules sense chatter and then slow the feed or speed, which cuts the removal rate.",
+    "note": "Commercial-module sentence rephrased; same limitation stated.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "The company's existing practice for 0.8 mm wall Ti-6Al-4V housings was light finishing passes at a metal removal rate of about 3.5 cm³/min.",
+    "new_quote": "The company's own practice for 0.8 mm wall Ti-6Al-4V housings was light finishing passes at about 3.5 cm³/min",
+    "note": "Existing-practice wording simplified; removal rate unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "We found no available system that holds chatter-free cutting while the wall dynamics change as material is removed.",
+    "new_quote": "we could find no system that keeps cutting chatter-free while the wall dynamics shift as material comes away",
+    "note": "No-system finding rephrased and merged into practice sentence.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "A bench-validated machining strategy for thin-walled Ti-6Al-4V housings (0.8 mm wall, 120 mm height)",
+    "new_quote": "A bench-validated machining strategy for thin-walled Ti-6Al-4V housings (0.8 mm wall, 120 mm height).",
+    "note": "Strategy description split out; dimensions unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "reworded",
+    "old_quote": "holds chatter-free cutting over the whole wall height, (2) achieves surface roughness Ra of 1.6 µm or better and wall thickness within ±0.03 mm, and (3) raises the metal removal rate by at least 60% (to 5.6 cm³/min or better).",
+    "new_quote": "It should keep cutting chatter-free over the whole wall height, reach Ra 1.6 µm or better with wall thickness within ±0.03 mm, and raise the metal removal rate by at least 60% (to 5.6 cm³/min or more).",
+    "note": "Performance targets reworded; all values unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "The means is real-time modulation of spindle speed, with the modulation settings set by vibration feedback from a workpiece-mounted accelerometer.",
+    "new_quote": "The method is real-time spindle-speed modulation, with the modulation settings driven by vibration feedback from an accelerometer on the workpiece.",
+    "note": "Method and feedback wording rephrased; same modulation approach.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "Whether modulation settings exist that suppress regenerative chatter across the full change in wall dynamics, with the first bending mode expected to move from about 1.8 kHz to 3.4 kHz as the wall thins.",
+    "new_quote": "It was not known whether any modulation settings could suppress regenerative chatter across the full change in wall dynamics, with the first bending mode expected to move from roughly 1.8 kHz to 3.4 kHz as the wall thins.",
+    "note": "Uncertainty rephrased as unknown; mode values unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "reworded",
+    "old_quote": "(2) Whether chatter onset could be separated from tooth-passing harmonics from an accelerometer signal within 20 ms. (3) Whether the machine's spindle drive could follow ±10–15% speed modulation at 1–2 Hz without faults or heating.",
+    "new_quote": "whether chatter onset could be separated from tooth-passing harmonics in the accelerometer signal within 20 ms; whether the spindle drive could follow ±10–15% speed modulation at 1–2 Hz without faults or heating;",
+    "note": "Two uncertainties rephrased and merged into a list.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "reworded",
+    "old_quote": "Whether tool life and surface integrity in titanium would be acceptable under modulation.",
+    "new_quote": "whether tool life and surface integrity in titanium would stay acceptable under modulation.",
+    "note": "Tool-life uncertainty rephrased; acceptability claim unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "reworded",
+    "old_quote": "A competent professional could not determine these in advance from published data.",
+    "new_quote": "A competent professional could not work these out in advance from published data.",
+    "note": "Competent-professional statement rephrased; same meaning.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "reworded",
+    "old_quote": "Tap-test and cutting trials between 12 June 2023 and 20 September 2023 (22 test cuts) established that fixed modulation could not cover the full wall height.",
+    "new_quote": "Tap-test and cutting trials between 12 June 2023 and 20 September 2023 (22 test cuts) showed that fixed modulation could not cover the full wall height.",
+    "note": "Trials statement rephrased; dates and 22 cuts unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "reworded",
+    "old_quote": "(2) Between 9 October 2023 and 14 December 2023 a feedback routine was developed that detects chatter and adjusts modulation amplitude and frequency; detection time was reduced to 14 ms. (3) Drive tracking was shown to be acceptable at ±10% and 1.5 Hz.",
+    "new_quote": "A feedback routine that detects chatter and adjusts modulation amplitude and frequency was built between 9 October 2023 and 14 December 2023, and detection time came down to 14 ms. Drive tracking was shown to be acceptable at ±10% and 1.5 Hz.",
+    "note": "Feedback routine and tracking results rephrased; dates and values same.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [
+     "N13"
+    ],
+    "label": "reworded",
+    "old_quote": "Closed-loop trials from 8 January 2024 and validation on 20 housings (26 February 2024 to 28 March 2024) achieved Ra 1.2 µm, wall tolerance held on 17 of 20 parts, and a removal rate of 6.1 cm³/min (a 74% increase).",
+    "new_quote": "Closed-loop trials began on 8 January 2024, and validation on 20 housings (26 February 2024 to 28 March 2024) achieved Ra 1.2 µm, wall tolerance on 17 of 20 parts, and a removal rate of 6.1 cm³/min (a 74% increase).",
+    "note": "Validation results rephrased; dates and measurements unchanged.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

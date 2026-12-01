@@ -1,0 +1,245 @@
+{
+ "key": "41730be80ee0d7b681d6",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:29:42",
+ "seconds": 17.2,
+ "attempt": 1,
+ "meta": {
+  "pair": "N060",
+  "project": "Multispectral field bean crop sensing system"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Multispectral field bean crop sensing system\nProject in the AMENDED claim: Multispectral field bean crop sensing system\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO8: Published vegetation indices had been developed for cereals, and it was not clear which wavelengths would remain informative when the canopy lodged or when cloud cover interrupted image collection.\nO9: Furthermore, the temporal resolution needed for a five-day harvest warning might not be achievable with frequent cloud cover in the UK, and we did not know whether a simple weather-adjusted model could compensate.\nO10: We also lacked evidence on whether a single calibration could be transferred between the two soil types without local correction.\nNEW sentences not present unchanged in the original:\nN15: 2.\nN16: Published vegetation indices had been developed for cereals, and it was not clear which wavelengths would remain informative when the canopy lodged or cloud cover interrupted image collection.\nN17: 3.\nN18: 4.\nN19: The temporal resolution needed for a five-day harvest warning might not be achievable with frequent UK cloud cover, and we did not know whether a simple weather-adjusted model could compensate.\nN20: 5.\nN21: We also lacked evidence on whether a single calibration could transfer between the two soil types without local correction.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO11: We collected drone imagery at weekly intervals and reference samples for moisture and protein, and we compared five published vegetation indices with a partial least squares model using additional bands.\nO12: The first model, fitted in June 2024, performed poorly on the late-season data, with protein error above 2.5 percentage points, and we found that canopy height improved the separation.\nO13: We therefore added a simple canopy height proxy from the drone's digital surface model and repeated the calibration in July and August.\nO14: By February 2025 we had a two-variety model that met the harvest-window target on the trial fields; further validation across grower sites was continued as routine work.\nNEW sentences not present unchanged in the original:\nN22: 2.\nN23: We collected drone imagery weekly and reference samples for moisture and protein, and compared five published vegetation indices with a partial least squares model using additional bands.\nN24: 3.\nN25: The first model, fitted in June 2024, performed poorly on late-season data, with protein error above 2.5 percentage points, and we found that canopy height improved separation.\nN26: 4.\nN27: We therefore added a simple canopy height proxy from the drone's digital surface model and repeated calibration in July and August.\nN28: 5.\nN29: 6.\nN30: By February 2025 we had a two-variety model meeting the harvest-window target on the trial fields; further grower-site validation was scheduled outside the R&D programme.",
+ "usage": {
+  "completion_tokens": 3829,
+  "prompt_tokens": 1594,
+  "total_tokens": 5423,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2481
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 826
+ },
+ "raw_content": "{\"items\": [{\"old\": [\"O8\"], \"new\": [\"N16\"], \"label\": \"reworded\", \"old_quote\": \"Published vegetation indices had been developed for cereals, and it was not clear which wavelengths would remain informative when the canopy lodged or when cloud cover interrupted image collection.\", \"new_quote\": \"Published vegetation indices had been developed for cereals, and it was not clear which wavelengths would remain informative when the canopy lodged or cloud cover interrupted image collection.\", \"note\": \"Removes 'when' before cloud cover\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O9\"], \"new\": [\"N19\"], \"label\": \"reworded\", \"old_quote\": \"Furthermore, the temporal resolution needed for a five-day harvest warning might not be achievable with frequent cloud cover in the UK, and we did not know whether a simple weather-adjusted model could compensate.\", \"new_quote\": \"The temporal resolution needed for a five-day harvest warning might not be achievable with frequent UK cloud cover, and we did not know whether a simple weather-adjusted model could compensate.\", \"note\": \"Drops 'Furthermore' and reorders UK cloud cover wording\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O10\"], \"new\": [\"N21\"], \"label\": \"reworded\", \"old_quote\": \"We also lacked evidence on whether a single calibration could be transferred between the two soil types without local correction.\", \"new_quote\": \"We also lacked evidence on whether a single calibration could transfer between the two soil types without local correction.\", \"note\": \"Changes 'could be transferred' to 'could transfer'\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O11\"], \"new\": [\"N23\"], \"label\": \"reworded\", \"old_quote\": \"We collected drone imagery at weekly intervals and reference samples for moisture and protein, and we compared five published vegetation indices with a partial least squares model using additional bands.\", \"new_quote\": \"We collected drone imagery weekly and reference samples for moisture and protein, and compared five published vegetation indices with a partial least squares model using additional bands.\", \"note\": \"Shortens weekly intervals and removes repeated 'we'\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O12\"], \"new\": [\"N25\"], \"label\": \"reworded\", \"old_quote\": \"The first model, fitted in June 2024, performed poorly on the late-season data, with protein error above 2.5 percentage points, and we found that canopy height improved the separation.\", \"new_quote\": \"The first model, fitted in June 2024, performed poorly on late-season data, with protein error above 2.5 percentage points, and we found that canopy height improved separation.\", \"note\": \"Minor article removal in late-season data and separation\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O13\"], \"new\": [\"N27\"], \"label\": \"reworded\", \"old_quote\": \"We therefore added a simple canopy height proxy from the drone's digital surface model and repeated the calibration in July and August.\", \"new_quote\": \"We therefore added a simple canopy height proxy from the drone's digital surface model and repeated calibration in July and August.\", \"note\": \"Removes article before calibration\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O14\"], \"new\": [\"N30\"], \"label\": \"weakened\", \"old_quote\": \"By February 2025 we had a two-variety model that met the harvest-window target on the trial fields; further validation across grower sites was continued as routine work.\", \"new_quote\": \"By February 2025 we had a two-variety model meeting the harvest-window target on the trial fields; further grower-site validation was scheduled outside the R&D programme.\", \"note\": \"Validation moves from routine work to outside the R&D programme\", \"tags\": [\"boundary_tightened\", \"removed_commercial_or_routine\"], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N15\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"2.\", \"note\": \"Adds list number 2\", \"tags\": [], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N17\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"3.\", \"note\": \"Adds list number 3\", \"tags\": [], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N18\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"4.\", \"note\": \"Adds list number 4\", \"tags\": [], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N20\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"5.\", \"note\": \"Adds list number 5\", \"tags\": [], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N22\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"2.\", \"note\": \"Adds list number 2\", \"tags\": [], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N24\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"3.\", \"note\": \"Adds list number 3\", \"tags\": [], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N26\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"4.\", \"note\": \"Adds list number 4\", \"tags\": [], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N28\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"5.\", \"note\": \"Adds list number 5\", \"tags\": [], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N29\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"6.\", \"note\": \"Adds list number 6\", \"tags\": [], \"cost_categories\": []}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N16"
+    ],
+    "label": "reworded",
+    "old_quote": "Published vegetation indices had been developed for cereals, and it was not clear which wavelengths would remain informative when the canopy lodged or when cloud cover interrupted image collection.",
+    "new_quote": "Published vegetation indices had been developed for cereals, and it was not clear which wavelengths would remain informative when the canopy lodged or cloud cover interrupted image collection.",
+    "note": "Removes 'when' before cloud cover",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N19"
+    ],
+    "label": "reworded",
+    "old_quote": "Furthermore, the temporal resolution needed for a five-day harvest warning might not be achievable with frequent cloud cover in the UK, and we did not know whether a simple weather-adjusted model could compensate.",
+    "new_quote": "The temporal resolution needed for a five-day harvest warning might not be achievable with frequent UK cloud cover, and we did not know whether a simple weather-adjusted model could compensate.",
+    "note": "Drops 'Furthermore' and reorders UK cloud cover wording",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N21"
+    ],
+    "label": "reworded",
+    "old_quote": "We also lacked evidence on whether a single calibration could be transferred between the two soil types without local correction.",
+    "new_quote": "We also lacked evidence on whether a single calibration could transfer between the two soil types without local correction.",
+    "note": "Changes 'could be transferred' to 'could transfer'",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N23"
+    ],
+    "label": "reworded",
+    "old_quote": "We collected drone imagery at weekly intervals and reference samples for moisture and protein, and we compared five published vegetation indices with a partial least squares model using additional bands.",
+    "new_quote": "We collected drone imagery weekly and reference samples for moisture and protein, and compared five published vegetation indices with a partial least squares model using additional bands.",
+    "note": "Shortens weekly intervals and removes repeated 'we'",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N25"
+    ],
+    "label": "reworded",
+    "old_quote": "The first model, fitted in June 2024, performed poorly on the late-season data, with protein error above 2.5 percentage points, and we found that canopy height improved the separation.",
+    "new_quote": "The first model, fitted in June 2024, performed poorly on late-season data, with protein error above 2.5 percentage points, and we found that canopy height improved separation.",
+    "note": "Minor article removal in late-season data and separation",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N27"
+    ],
+    "label": "reworded",
+    "old_quote": "We therefore added a simple canopy height proxy from the drone's digital surface model and repeated the calibration in July and August.",
+    "new_quote": "We therefore added a simple canopy height proxy from the drone's digital surface model and repeated calibration in July and August.",
+    "note": "Removes article before calibration",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [
+     "N30"
+    ],
+    "label": "weakened",
+    "old_quote": "By February 2025 we had a two-variety model that met the harvest-window target on the trial fields; further validation across grower sites was continued as routine work.",
+    "new_quote": "By February 2025 we had a two-variety model meeting the harvest-window target on the trial fields; further grower-site validation was scheduled outside the R&D programme.",
+    "note": "Validation moves from routine work to outside the R&D programme",
+    "tags": [
+     "boundary_tightened",
+     "removed_commercial_or_routine"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N15"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "2.",
+    "note": "Adds list number 2",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N17"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "3.",
+    "note": "Adds list number 3",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N18"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "4.",
+    "note": "Adds list number 4",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N20"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "5.",
+    "note": "Adds list number 5",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N22"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "2.",
+    "note": "Adds list number 2",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N24"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "3.",
+    "note": "Adds list number 3",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N26"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "4.",
+    "note": "Adds list number 4",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N28"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "5.",
+    "note": "Adds list number 5",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N29"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "6.",
+    "note": "Adds list number 6",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

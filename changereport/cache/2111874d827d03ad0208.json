@@ -1,0 +1,218 @@
+{
+ "key": "2111874d827d03ad0208",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:34:45",
+ "seconds": 20.9,
+ "attempt": 1,
+ "meta": {
+  "pair": "N089",
+  "project": "Machine learning models for document understanding and retrieval"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Machine learning models for document understanding and retrieval\nProject in the AMENDED claim: Machine learning models for document understanding and retrieval\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO1: At the start of the project we understood from our own research and from publicly available literature that retrieval-augmented generation and document understanding were active areas of development, with a range of open-source models and commercial services available.\nO2: However, there was no solution on the market that provided the accuracy, flexibility and efficiency required for the type of documents our customers use, and the industry standard approaches to summarisation and extraction were limited.\nO3: Our team had some experience of machine learning and had reviewed published benchmarks and model documentation.\nO4: We wanted to develop an innovative, AI-powered pipeline that would combine retrieval, generation, compression and evaluation in a way that delivered real benefits to users.\nO5: We believed that a bespoke approach, built on open models and tailored to our domain, would produce significantly better results than generic tools.\nNEW sentences not present unchanged in the original:\nN1: At the project start, our own research and the publicly available literature indicated that retrieval-augmented generation and document understanding were active areas of development, with a range of open-source models and commercial services available.\nN2: Nevertheless, no available solution offered the accuracy, flexibility and efficiency required for the document types used by our customers, and prevailing approaches to summarisation and extraction were limited.\nN3: The team had some machine-learning experience and had reviewed published benchmarks and model documentation.\nN4: We intended to develop a pipeline combining retrieval, generation, compression and evaluation in a manner that delivered practical benefits to users.\nN5: We considered that an approach built on open models and tailored to our domain would outperform generic tools.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO6: We sought to advance our capability by developing a machine learning pipeline that would deliver accurate, reliable answers over large document collections while remaining efficient to run at scale.\nO7: The objective was a cutting-edge system combining retrieval-augmented generation with document understanding, model compression and evaluation methods, all tuned to our customers' content.\nO8: We aimed to improve on the accuracy and relevance of generic approaches, to reduce the computational cost through model compression, and to establish a robust evaluation framework that would allow us to measure quality objectively.\nO9: Success would be demonstrated by better answers on our own test sets, lower running costs and a working evaluation suite, all validated against user feedback from pilot deployments.\nNEW sentences not present unchanged in the original:\nN6: We sought to advance our capability by developing a machine-learning pipeline capable of delivering accurate, reliable answers over large document collections while remaining efficient at scale.\nN7: The objective was a system combining retrieval-augmented generation with document understanding, model compression and evaluation methods, tuned to our customers' content.\nN8: We aimed to improve on the accuracy and relevance of generic approaches, to reduce computational cost through model compression, and to establish a robust evaluation framework permitting objective measurement of quality.\nN9: Success would be demonstrated by improved answers on our own test sets, lower running costs and a working evaluation suite, validated against user feedback from pilot deployments.\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO10: It was uncertain whether retrieval-augmented generation would deliver the accuracy improvements we anticipated on the document types our customers use, and which retrieval methods and chunking strategies would prove most effective.\nO11: We did not know how different large language models would perform, whether open models would be adequate or commercial models would be required, and how model compression would affect answer quality.\nO12: There was uncertainty around the best way to evaluate the system, since standard benchmarks did not reflect our customers' content, and around how much data and compute would be needed.\nO13: We were also unsure whether the team could resolve these questions within the time and budget available, given our limited experience of machine learning at this scale.\nNEW sentences not present unchanged in the original:\nN10: It was uncertain whether retrieval-augmented generation would deliver the anticipated accuracy gains on the document types used by our customers, and which retrieval methods and chunking strategies would prove most effective.\nN11: We did not know how different large language models would perform, whether open models would be adequate or commercial models required, or how model compression would affect answer quality.\nN12: Uncertainty also surrounded the most appropriate evaluation methodology, since standard benchmarks did not reflect our customers' content, and the quantity of data and compute that would be needed.\nN13: We were further unsure whether the team could resolve these questions within the available time and budget, given its limited experience of machine learning at this scale.",
+ "usage": {
+  "completion_tokens": 5012,
+  "prompt_tokens": 1971,
+  "total_tokens": 6983,
+  "completion_tokens_details": {
+   "reasoning_tokens": 3478
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1203
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\"],\"new\":[\"N1\"],\"label\":\"reworded\",\"old_quote\":\"At the start of the project we understood from our own research and from publicly available literature that retrieval-augmented generation and document understanding were active areas of development, with a range of open-source models and commercial services available.\",\"new_quote\":\"At the project start, our own research and the publicly available literature indicated that retrieval-augmented generation and document understanding were active areas of development, with a range of open-source models and commercial services available.\",\"note\":\"Rephrases project-start knowledge; no factual change.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N2\"],\"label\":\"reworded\",\"old_quote\":\"However, there was no solution on the market that provided the accuracy, flexibility and efficiency required for the type of documents our customers use, and the industry standard approaches to summarisation and extraction were limited.\",\"new_quote\":\"Nevertheless, no available solution offered the accuracy, flexibility and efficiency required for the document types used by our customers, and prevailing approaches to summarisation and extraction were limited.\",\"note\":\"Rephrases market gap and standard-approach limitations.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N3\"],\"label\":\"reworded\",\"old_quote\":\"Our team had some experience of machine learning and had reviewed published benchmarks and model documentation.\",\"new_quote\":\"The team had some machine-learning experience and had reviewed published benchmarks and model documentation.\",\"note\":\"Rephrases team experience and document review.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N4\"],\"label\":\"weakened\",\"old_quote\":\"We wanted to develop an innovative, AI-powered pipeline that would combine retrieval, generation, compression and evaluation in a way that delivered real benefits to users.\",\"new_quote\":\"We intended to develop a pipeline combining retrieval, generation, compression and evaluation in a manner that delivered practical benefits to users.\",\"note\":\"Removes 'innovative, AI-powered' and 'real' from pipeline aim.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N5\"],\"label\":\"weakened\",\"old_quote\":\"We believed that a bespoke approach, built on open models and tailored to our domain, would produce significantly better results than generic tools.\",\"new_quote\":\"We considered that an approach built on open models and tailored to our domain would outperform generic tools.\",\"note\":\"Drops 'bespoke' and 'significantly' from the comparison with generic tools.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[\"N6\"],\"label\":\"reworded\",\"old_quote\":\"We sought to advance our capability by developing a machine learning pipeline that would deliver accurate, reliable answers over large document collections while remaining efficient to run at scale.\",\"new_quote\":\"We sought to advance our capability by developing a machine-learning pipeline capable of delivering accurate, reliable answers over large document collections while remaining efficient at scale.\",\"note\":\"Rephrases pipeline capability; no factual change.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N7\"],\"label\":\"weakened\",\"old_quote\":\"The objective was a cutting-edge system combining retrieval-augmented generation with document understanding, model compression and evaluation methods, all tuned to our customers' content.\",\"new_quote\":\"The objective was a system combining retrieval-augmented generation with document understanding, model compression and evaluation methods, tuned to our customers' content.\",\"note\":\"Removes 'cutting-edge' and 'all' from objective.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[\"N8\"],\"label\":\"reworded\",\"old_quote\":\"We aimed to improve on the accuracy and relevance of generic approaches, to reduce the computational cost through model compression, and to establish a robust evaluation framework that would allow us to measure quality objectively.\",\"new_quote\":\"We aimed to improve on the accuracy and relevance of generic approaches, to reduce computational cost through model compression, and to establish a robust evaluation framework permitting objective measurement of quality.\",\"note\":\"Rephrases aims for accuracy, compression cost and objective evaluation.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N9\"],\"label\":\"reworded\",\"old_quote\":\"Success would be demonstrated by better answers on our own test sets, lower running costs and a working evaluation suite, all validated against user feedback from pilot deployments.\",\"new_quote\":\"Success would be demonstrated by improved answers on our own test sets, lower running costs and a working evaluation suite, validated against user feedback from pilot deployments.\",\"note\":\"Rephrases success criteria; 'better' becomes 'improved'.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O10\"],\"new\":[\"N10\"],\"label\":\"reworded\",\"old_quote\":\"It was uncertain whether retrieval-augmented generation would deliver the accuracy improvements we anticipated on the document types our customers use, and which retrieval methods and chunking strategies would prove most effective.\",\"new_quote\":\"It was uncertain whether retrieval-augmented generation would deliver the anticipated accuracy gains on the document types used by our customers, and which retrieval methods and chunking strategies would prove most effective.\",\"note\":\"Rephrases uncertainty over RAG accuracy and retrieval methods.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O11\"],\"new\":[\"N11\"],\"label\":\"reworded\",\"old_quote\":\"We did not know how different large language models would perform, whether open models would be adequate or commercial models would be required, and how model compression would affect answer quality.\",\"new_quote\":\"We did not know how different large language models would perform, whether open models would be adequate or commercial models required, or how model compression would affect answer quality.\",\"note\":\"Rephrases model-choice and compression uncertainty.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O12\"],\"new\":[\"N12\"],\"label\":\"reworded\",\"old_quote\":\"There was uncertainty around the best way to evaluate the system, since standard benchmarks did not reflect our customers' content, and around how much data and compute would be needed.\",\"new_quote\":\"Uncertainty also surrounded the most appropriate evaluation methodology, since standard benchmarks did not reflect our customers' content, and the quantity of data and compute that would be needed.\",\"note\":\"Rephrases evaluation-methodology and data/compute uncertainty.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O13\"],\"new\":[\"N13\"],\"label\":\"reworded\",\"old_quote\":\"We were also unsure whether the team could resolve these questions within the time and budget available, given our limited experience of machine learning at this scale.\",\"new_quote\":\"We were further unsure whether the team could resolve these questions within the available time and budget, given its limited experience of machine learning at this scale.\",\"note\":\"Rephrases time/budget and experience uncertainty.\",\"tags\":[],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "At the start of the project we understood from our own research and from publicly available literature that retrieval-augmented generation and document understanding were active areas of development, with a range of open-source models and commercial services available.",
+    "new_quote": "At the project start, our own research and the publicly available literature indicated that retrieval-augmented generation and document understanding were active areas of development, with a range of open-source models and commercial services available.",
+    "note": "Rephrases project-start knowledge; no factual change.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "However, there was no solution on the market that provided the accuracy, flexibility and efficiency required for the type of documents our customers use, and the industry standard approaches to summarisation and extraction were limited.",
+    "new_quote": "Nevertheless, no available solution offered the accuracy, flexibility and efficiency required for the document types used by our customers, and prevailing approaches to summarisation and extraction were limited.",
+    "note": "Rephrases market gap and standard-approach limitations.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "Our team had some experience of machine learning and had reviewed published benchmarks and model documentation.",
+    "new_quote": "The team had some machine-learning experience and had reviewed published benchmarks and model documentation.",
+    "note": "Rephrases team experience and document review.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "weakened",
+    "old_quote": "We wanted to develop an innovative, AI-powered pipeline that would combine retrieval, generation, compression and evaluation in a way that delivered real benefits to users.",
+    "new_quote": "We intended to develop a pipeline combining retrieval, generation, compression and evaluation in a manner that delivered practical benefits to users.",
+    "note": "Removes 'innovative, AI-powered' and 'real' from pipeline aim.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "weakened",
+    "old_quote": "We believed that a bespoke approach, built on open models and tailored to our domain, would produce significantly better results than generic tools.",
+    "new_quote": "We considered that an approach built on open models and tailored to our domain would outperform generic tools.",
+    "note": "Drops 'bespoke' and 'significantly' from the comparison with generic tools.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "reworded",
+    "old_quote": "We sought to advance our capability by developing a machine learning pipeline that would deliver accurate, reliable answers over large document collections while remaining efficient to run at scale.",
+    "new_quote": "We sought to advance our capability by developing a machine-learning pipeline capable of delivering accurate, reliable answers over large document collections while remaining efficient at scale.",
+    "note": "Rephrases pipeline capability; no factual change.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "weakened",
+    "old_quote": "The objective was a cutting-edge system combining retrieval-augmented generation with document understanding, model compression and evaluation methods, all tuned to our customers' content.",
+    "new_quote": "The objective was a system combining retrieval-augmented generation with document understanding, model compression and evaluation methods, tuned to our customers' content.",
+    "note": "Removes 'cutting-edge' and 'all' from objective.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "We aimed to improve on the accuracy and relevance of generic approaches, to reduce the computational cost through model compression, and to establish a robust evaluation framework that would allow us to measure quality objectively.",
+    "new_quote": "We aimed to improve on the accuracy and relevance of generic approaches, to reduce computational cost through model compression, and to establish a robust evaluation framework permitting objective measurement of quality.",
+    "note": "Rephrases aims for accuracy, compression cost and objective evaluation.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "reworded",
+    "old_quote": "Success would be demonstrated by better answers on our own test sets, lower running costs and a working evaluation suite, all validated against user feedback from pilot deployments.",
+    "new_quote": "Success would be demonstrated by improved answers on our own test sets, lower running costs and a working evaluation suite, validated against user feedback from pilot deployments.",
+    "note": "Rephrases success criteria; 'better' becomes 'improved'.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "reworded",
+    "old_quote": "It was uncertain whether retrieval-augmented generation would deliver the accuracy improvements we anticipated on the document types our customers use, and which retrieval methods and chunking strategies would prove most effective.",
+    "new_quote": "It was uncertain whether retrieval-augmented generation would deliver the anticipated accuracy gains on the document types used by our customers, and which retrieval methods and chunking strategies would prove most effective.",
+    "note": "Rephrases uncertainty over RAG accuracy and retrieval methods.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "reworded",
+    "old_quote": "We did not know how different large language models would perform, whether open models would be adequate or commercial models would be required, and how model compression would affect answer quality.",
+    "new_quote": "We did not know how different large language models would perform, whether open models would be adequate or commercial models required, or how model compression would affect answer quality.",
+    "note": "Rephrases model-choice and compression uncertainty.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "reworded",
+    "old_quote": "There was uncertainty around the best way to evaluate the system, since standard benchmarks did not reflect our customers' content, and around how much data and compute would be needed.",
+    "new_quote": "Uncertainty also surrounded the most appropriate evaluation methodology, since standard benchmarks did not reflect our customers' content, and the quantity of data and compute that would be needed.",
+    "note": "Rephrases evaluation-methodology and data/compute uncertainty.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N13"
+    ],
+    "label": "reworded",
+    "old_quote": "We were also unsure whether the team could resolve these questions within the time and budget available, given our limited experience of machine learning at this scale.",
+    "new_quote": "We were further unsure whether the team could resolve these questions within the available time and budget, given its limited experience of machine learning at this scale.",
+    "note": "Rephrases time/budget and experience uncertainty.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

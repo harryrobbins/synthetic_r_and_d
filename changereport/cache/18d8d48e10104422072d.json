@@ -1,0 +1,130 @@
+{
+ "key": "18d8d48e10104422072d",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:37:09",
+ "seconds": 5.2,
+ "attempt": 1,
+ "meta": {
+  "pair": "L003v3",
+  "project": "KEYSTONE"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: KEYSTONE\nProject in the AMENDED claim: KEYSTONE\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO14: The uncertainties were resolved by a systematic programme of design, prototyping, adversarial testing and measurement between 1 July 2024 and 27 June 2025.\nO15: Between July and September 2024 the company evaluated static and per-window deterministic tags against an inference-attack harness (QDS-BM-01).\nO16: Between October 2024 and January 2025 it developed bridge tokens and vectorised tag derivation, reaching 64% of plaintext throughput (QDS-BM-03, 29 January 2025).\nO17: Between January and March 2025 it designed and tested online key rotation driven by compaction, meeting the latency target (QDS-BM-05, 28 March 2025).\nO18: Between April and June 2025 it developed and verified the audit log across 500 rebalancing events (QDS-BM-07, 12 June 2025).\nO19: The advance was achieved and the uncertainties resolved by 27 June 2025.\nNEW sentences not present unchanged in the original:\nN12: Between 1 July 2024 and 27 June 2025 the uncertainties were worked through by a systematic programme of design, prototyping, adversarial testing and measurement.\nN13: From July to September 2024 static and per-window deterministic tags were evaluated against an inference-attack harness (QDS-BM-01).\nN14: Bridge tokens and vectorised tag derivation followed between October 2024 and January 2025, reaching 64% of plaintext throughput (QDS-BM-03, 29 January 2025).\nN15: Online key rotation driven by compaction was designed and tested between January and March 2025, meeting the latency target (QDS-BM-05, 28 March 2025).\nN16: The audit log was developed and verified across 500 rebalancing events from April to June 2025 (QDS-BM-07, 12 June 2025).\nN17: By 27 June 2025 the advance had been achieved and the uncertainties resolved.",
+ "usage": {
+  "completion_tokens": 1202,
+  "prompt_tokens": 1454,
+  "total_tokens": 2656,
+  "completion_tokens_details": {
+   "reasoning_tokens": 409
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 1024
+  },
+  "prompt_cache_hit_tokens": 1024,
+  "prompt_cache_miss_tokens": 430
+ },
+ "raw_content": "{\"items\": [{\"old\": [\"O14\"], \"new\": [\"N12\"], \"label\": \"reworded\", \"old_quote\": \"The uncertainties were resolved by a systematic programme of design, prototyping, adversarial testing and measurement between 1 July 2024 and 27 June 2025.\", \"new_quote\": \"Between 1 July 2024 and 27 June 2025 the uncertainties were worked through by a systematic programme of design, prototyping, adversarial testing and measurement.\", \"note\": \"Date moved to front; 'resolved' becomes 'worked through'\", \"tags\": [], \"cost_categories\": [\"staffing_costs\"]}, {\"old\": [\"O15\"], \"new\": [\"N13\"], \"label\": \"reworded\", \"old_quote\": \"Between July and September 2024 the company evaluated static and per-window deterministic tags against an inference-attack harness (QDS-BM-01).\", \"new_quote\": \"From July to September 2024 static and per-window deterministic tags were evaluated against an inference-attack harness (QDS-BM-01).\", \"note\": \"Passive rewrite; same period, activity and reference\", \"tags\": [], \"cost_categories\": [\"staffing_costs\"]}, {\"old\": [\"O16\"], \"new\": [\"N14\"], \"label\": \"reworded\", \"old_quote\": \"Between October 2024 and January 2025 it developed bridge tokens and vectorised tag derivation, reaching 64% of plaintext throughput (QDS-BM-03, 29 January 2025).\", \"new_quote\": \"Bridge tokens and vectorised tag derivation followed between October 2024 and January 2025, reaching 64% of plaintext throughput (QDS-BM-03, 29 January 2025).\", \"note\": \"Passive rewrite; same dates, throughput and reference\", \"tags\": [], \"cost_categories\": [\"staffing_costs\"]}, {\"old\": [\"O17\"], \"new\": [\"N15\"], \"label\": \"reworded\", \"old_quote\": \"Between January and March 2025 it designed and tested online key rotation driven by compaction, meeting the latency target (QDS-BM-05, 28 March 2025).\", \"new_quote\": \"Online key rotation driven by compaction was designed and tested between January and March 2025, meeting the latency target (QDS-BM-05, 28 March 2025).\", \"note\": \"Passive rewrite; same dates, latency result and reference\", \"tags\": [], \"cost_categories\": [\"staffing_costs\"]}, {\"old\": [\"O18\"], \"new\": [\"N16\"], \"label\": \"reworded\", \"old_quote\": \"Between April and June 2025 it developed and verified the audit log across 500 rebalancing events (QDS-BM-07, 12 June 2025).\", \"new_quote\": \"The audit log was developed and verified across 500 rebalancing events from April to June 2025 (QDS-BM-07, 12 June 2025).\", \"note\": \"Passive rewrite; same dates, 500 events and reference\", \"tags\": [], \"cost_categories\": [\"staffing_costs\"]}, {\"old\": [\"O19\"], \"new\": [\"N17\"], \"label\": \"reworded\", \"old_quote\": \"The advance was achieved and the uncertainties resolved by 27 June 2025.\", \"new_quote\": \"By 27 June 2025 the advance had been achieved and the uncertainties resolved.\", \"note\": \"Date moved to front; same conclusion\", \"tags\": [], \"cost_categories\": []}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "reworded",
+    "old_quote": "The uncertainties were resolved by a systematic programme of design, prototyping, adversarial testing and measurement between 1 July 2024 and 27 June 2025.",
+    "new_quote": "Between 1 July 2024 and 27 June 2025 the uncertainties were worked through by a systematic programme of design, prototyping, adversarial testing and measurement.",
+    "note": "Date moved to front; 'resolved' becomes 'worked through'",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O15"
+    ],
+    "new": [
+     "N13"
+    ],
+    "label": "reworded",
+    "old_quote": "Between July and September 2024 the company evaluated static and per-window deterministic tags against an inference-attack harness (QDS-BM-01).",
+    "new_quote": "From July to September 2024 static and per-window deterministic tags were evaluated against an inference-attack harness (QDS-BM-01).",
+    "note": "Passive rewrite; same period, activity and reference",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O16"
+    ],
+    "new": [
+     "N14"
+    ],
+    "label": "reworded",
+    "old_quote": "Between October 2024 and January 2025 it developed bridge tokens and vectorised tag derivation, reaching 64% of plaintext throughput (QDS-BM-03, 29 January 2025).",
+    "new_quote": "Bridge tokens and vectorised tag derivation followed between October 2024 and January 2025, reaching 64% of plaintext throughput (QDS-BM-03, 29 January 2025).",
+    "note": "Passive rewrite; same dates, throughput and reference",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O17"
+    ],
+    "new": [
+     "N15"
+    ],
+    "label": "reworded",
+    "old_quote": "Between January and March 2025 it designed and tested online key rotation driven by compaction, meeting the latency target (QDS-BM-05, 28 March 2025).",
+    "new_quote": "Online key rotation driven by compaction was designed and tested between January and March 2025, meeting the latency target (QDS-BM-05, 28 March 2025).",
+    "note": "Passive rewrite; same dates, latency result and reference",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O18"
+    ],
+    "new": [
+     "N16"
+    ],
+    "label": "reworded",
+    "old_quote": "Between April and June 2025 it developed and verified the audit log across 500 rebalancing events (QDS-BM-07, 12 June 2025).",
+    "new_quote": "The audit log was developed and verified across 500 rebalancing events from April to June 2025 (QDS-BM-07, 12 June 2025).",
+    "note": "Passive rewrite; same dates, 500 events and reference",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O19"
+    ],
+    "new": [
+     "N17"
+    ],
+    "label": "reworded",
+    "old_quote": "The advance was achieved and the uncertainties resolved by 27 June 2025.",
+    "new_quote": "By 27 June 2025 the advance had been achieved and the uncertainties resolved.",
+    "note": "Date moved to front; same conclusion",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

@@ -1,0 +1,283 @@
+{
+ "key": "b4441f328dc248f327f1",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:33:01",
+ "seconds": 61.9,
+ "attempt": 2,
+ "meta": {
+  "pair": "N070",
+  "project": "Thermal management integration for modular battery pack platform"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 24000,
+  "reasoning_effort": "low"
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Thermal management integration for modular EV battery packs\nProject in the AMENDED claim: Thermal management integration for modular battery pack platform\n\n### field_science_technology (Field of science or technology)\nOLD sentences not present unchanged in the amended text:\nO1: Mechanical engineering, particularly thermal management and structural integration of lithium-ion battery packs for commercial electric vehicles.\nNEW sentences not present unchanged in the original:\nN1: Mechanical engineering, thermal management, composite structures and battery pack integration for electric commercial vehicles.\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO2: At the start of the project in November 2023, Kestrel Automotive Systems Ltd had extensive experience in automotive mechanical design but limited knowledge of battery pack thermal management for commercial electric vehicles.\nO3: Industry-standard packs typically use indirect liquid cooling with aluminium cold plates, but published data indicated that cell-to-cell temperature variation can exceed 5°C under high-load duty cycles, accelerating degradation.\nO4: No readily available solution existed for a modular pack architecture that could accommodate different cell formats while maintaining thermal uniformity.\nO5: The team understood the principles of heat transfer and fluid dynamics, but the specific interaction between coolant flow distribution, pack structural stiffness and cell expansion was not well characterised.\nO6: Existing computational models were based on steady-state assumptions and did not capture transient heat generation during fast charging.\nO7: The company had not previously designed a production-intent battery pack, so the baseline performance of its proposed modular concept was unproven.\nO8: The project therefore sought to establish a robust baseline through simulation and bench testing before committing to detailed design.\nNEW sentences not present unchanged in the original:\nN2: At the start of the project in November 2023, Kestrel had a strong background in automotive mechanical design but had not previously developed a production-intent battery pack.\nN3: The industry standard for thermal management in electric vehicles relied on separate cold plates and indirect liquid cooling, and no solution existed in the industry for a modular pack architecture that could accommodate multiple cell formats while maintaining thermal uniformity.\nN4: The team understood heat transfer and fluid dynamics principles, but the interaction between coolant flow, structural stiffness and cell expansion was not well characterised.\nN5: Existing simulation approaches were largely steady-state and did not fully capture transient heat generation during fast charging.\nN6: The company therefore needed to establish a baseline through simulation and bench testing before committing to detailed design.\nN7: The project would draw on a combination of computational modelling, physical testing and supplier collaboration to close these knowledge gaps.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO9: The project sought to achieve an appreciable advance in the thermal and structural performance of modular battery packs for commercial electric vehicles.\nO10: The target was to develop a pack architecture that maintained cell temperature uniformity within ±2°C across all modules under a 2C continuous discharge and a 30-minute fast charge from 20% to 80% state of charge.\nO11: This represented a significant improvement over the baseline, where temperature variation of 5–8°C was typical.\nO12: In addition, the design was required to reduce pack mass by at least 12% compared with the company's previous steel-intensive prototype while maintaining torsional stiffness above 8 kNm/deg.\nO13: The advance was not merely incremental: it required a novel integration of coolant channels directly into the structural composite floor, eliminating separate cold plates.\nO14: The company also aimed to demonstrate that the modular concept could be assembled with standard automotive tooling and validated through a full-scale physical prototype by the end of the accounting period.\nO15: Success would provide an industry-leading platform for the next generation of electric commercial vehicles.\nNEW sentences not present unchanged in the original:\nN8: The project sought to deliver an innovative, next-generation modular battery pack platform with cutting-edge thermal and structural performance for commercial electric vehicles.\nN9: The goal was to achieve a step-change in cell temperature uniformity, targeting ±2°C across all modules under continuous discharge and fast-charge duty cycles, while reducing pack mass and maintaining torsional stiffness.\nN10: This represented a significant advance over conventional pack architectures, which typically exhibited wider temperature variation and required separate cold plates.\nN11: The project also aimed to demonstrate a seamless integration of coolant channels into the structural composite floor, eliminating redundant components and enabling a bespoke, scalable solution for different vehicle platforms.\nN12: Success would provide Kestrel with a world-class platform and a robust basis for future product programmes.\nN13: The advance was expected to be appreciable and would not have been obvious to a skilled person at the outset.",
+ "usage": {
+  "completion_tokens": 8380,
+  "prompt_tokens": 1946,
+  "total_tokens": 10326,
+  "completion_tokens_details": {
+   "reasoning_tokens": 6521
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1178
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\"],\"new\":[\"N1\"],\"label\":\"reworded\",\"old_quote\":\"Mechanical engineering, particularly thermal management and structural integration of lithium-ion battery packs for commercial electric vehicles.\",\"new_quote\":\"Mechanical engineering, thermal management, composite structures and battery pack integration for electric commercial vehicles.\",\"note\":\"Field wording changed; composite structures added to technical areas.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N2\"],\"label\":\"weakened\",\"old_quote\":\"At the start of the project in November 2023, Kestrel Automotive Systems Ltd had extensive experience in automotive mechanical design but limited knowledge of battery pack thermal management for commercial electric vehicles.\",\"new_quote\":\"At the start of the project in November 2023, Kestrel had a strong background in automotive mechanical design but had not previously developed a production-intent battery pack.\",\"note\":\"Drops limited thermal-management knowledge; adds no production-pack experience.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N2\"],\"label\":\"weakened\",\"old_quote\":\"The company had not previously designed a production-intent battery pack, so the baseline performance of its proposed modular concept was unproven.\",\"new_quote\":\"At the start of the project in November 2023, Kestrel had a strong background in automotive mechanical design but had not previously developed a production-intent battery pack.\",\"note\":\"Baseline-unproven point dropped; no production-intent pack retained.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N3\"],\"label\":\"weakened\",\"old_quote\":\"Industry-standard packs typically use indirect liquid cooling with aluminium cold plates, but published data indicated that cell-to-cell temperature variation can exceed 5°C under high-load duty cycles, accelerating degradation.\",\"new_quote\":\"The industry standard for thermal management in electric vehicles relied on separate cold plates and indirect liquid cooling, and no solution existed in the industry for a modular pack architecture that could accommodate multiple cell formats while maintaining thermal uniformity.\",\"note\":\"Removes published >5°C variation and degradation data.\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N3\"],\"label\":\"strengthened\",\"old_quote\":\"No readily available solution existed for a modular pack architecture that could accommodate different cell formats while maintaining thermal uniformity.\",\"new_quote\":\"The industry standard for thermal management in electric vehicles relied on separate cold plates and indirect liquid cooling, and no solution existed in the industry for a modular pack architecture that could accommodate multiple cell formats while maintaining thermal uniformity.\",\"note\":\"No readily available solution becomes no industry solution.\",\"tags\":[\"scope_broadened\"],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N4\"],\"label\":\"reworded\",\"old_quote\":\"The team understood the principles of heat transfer and fluid dynamics, but the specific interaction between coolant flow distribution, pack structural stiffness and cell expansion was not well characterised.\",\"new_quote\":\"The team understood heat transfer and fluid dynamics principles, but the interaction between coolant flow, structural stiffness and cell expansion was not well characterised.\",\"note\":\"Minor wording; technical interaction still not characterised.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[\"N5\"],\"label\":\"weakened\",\"old_quote\":\"Existing computational models were based on steady-state assumptions and did not capture transient heat generation during fast charging.\",\"new_quote\":\"Existing simulation approaches were largely steady-state and did not fully capture transient heat generation during fast charging.\",\"note\":\"Steady-state limitation softened to largely and not fully.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[\"N6\"],\"label\":\"reworded\",\"old_quote\":\"The project therefore sought to establish a robust baseline through simulation and bench testing before committing to detailed design.\",\"new_quote\":\"The company therefore needed to establish a baseline through simulation and bench testing before committing to detailed design.\",\"note\":\"Robust removed; baseline work restated as a need.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N7\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The project would draw on a combination of computational modelling, physical testing and supplier collaboration to close these knowledge gaps.\",\"note\":\"Adds supplier collaboration and closing knowledge gaps.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N8\"],\"label\":\"reworded\",\"old_quote\":\"The project sought to achieve an appreciable advance in the thermal and structural performance of modular battery packs for commercial electric vehicles.\",\"new_quote\":\"The project sought to deliver an innovative, next-generation modular battery pack platform with cutting-edge thermal and structural performance for commercial electric vehicles.\",\"note\":\"Appreciable advance recast as innovative next-generation platform.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O10\"],\"new\":[\"N9\"],\"label\":\"weakened\",\"old_quote\":\"The target was to develop a pack architecture that maintained cell temperature uniformity within ±2°C across all modules under a 2C continuous discharge and a 30-minute fast charge from 20% to 80% state of charge.\",\"new_quote\":\"The goal was to achieve a step-change in cell temperature uniformity, targeting ±2°C across all modules under continuous discharge and fast-charge duty cycles, while reducing pack mass and maintaining torsional stiffness.\",\"note\":\"Drops 2C, 30-minute and 20–80% SOC test conditions.\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[\"O12\"],\"new\":[\"N9\"],\"label\":\"weakened\",\"old_quote\":\"In addition, the design was required to reduce pack mass by at least 12% compared with the company's previous steel-intensive prototype while maintaining torsional stiffness above 8 kNm/deg.\",\"new_quote\":\"The goal was to achieve a step-change in cell temperature uniformity, targeting ±2°C across all modules under continuous discharge and fast-charge duty cycles, while reducing pack mass and maintaining torsional stiffness.\",\"note\":\"Exact 12% mass and 8 kNm/deg targets removed.\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[\"O11\"],\"new\":[\"N10\"],\"label\":\"weakened\",\"old_quote\":\"This represented a significant improvement over the baseline, where temperature variation of 5–8°C was typical.\",\"new_quote\":\"This represented a significant advance over conventional pack architectures, which typically exhibited wider temperature variation and required separate cold plates.\",\"note\":\"5–8°C baseline replaced by vague wider variation.\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[\"O13\"],\"new\":[\"N11\"],\"label\":\"strengthened\",\"old_quote\":\"The advance was not merely incremental: it required a novel integration of coolant channels directly into the structural composite floor, eliminating separate cold plates.\",\"new_quote\":\"The project also aimed to demonstrate a seamless integration of coolant channels into the structural composite floor, eliminating redundant components and enabling a bespoke, scalable solution for different vehicle platforms.\",\"note\":\"Adds bespoke scalable solution across vehicle platforms.\",\"tags\":[\"scope_broadened\"],\"cost_categories\":[]},{\"old\":[\"O14\"],\"new\":[],\"label\":\"removed\",\"old_quote\":\"The company also aimed to demonstrate that the modular concept could be assembled with standard automotive tooling and validated through a full-scale physical prototype by the end of the accounting period.\",\"new_quote\":\"\",\"note\":\"Drops standard-tooling assembly and full-scale prototype deadline.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O15\"],\"new\":[\"N12\"],\"label\":\"reworded\",\"old_quote\":\"Success would provide an industry-leading platform for the next generation of electric commercial vehicles.\",\"new_quote\":\"Success would provide Kestrel with a world-class platform and a robust basis for future product programmes.\",\"note\":\"Industry-leading next-generation rephrased as world-class future basis.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N13\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The advance was expected to be appreciable and would not have been obvious to a skilled person at the outset.\",\"note\":\"Adds appreciable and not obvious to skilled person.\",\"tags\":[\"eligibility_vocabulary\"],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "Mechanical engineering, particularly thermal management and structural integration of lithium-ion battery packs for commercial electric vehicles.",
+    "new_quote": "Mechanical engineering, thermal management, composite structures and battery pack integration for electric commercial vehicles.",
+    "note": "Field wording changed; composite structures added to technical areas.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "weakened",
+    "old_quote": "At the start of the project in November 2023, Kestrel Automotive Systems Ltd had extensive experience in automotive mechanical design but limited knowledge of battery pack thermal management for commercial electric vehicles.",
+    "new_quote": "At the start of the project in November 2023, Kestrel had a strong background in automotive mechanical design but had not previously developed a production-intent battery pack.",
+    "note": "Drops limited thermal-management knowledge; adds no production-pack experience.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "weakened",
+    "old_quote": "The company had not previously designed a production-intent battery pack, so the baseline performance of its proposed modular concept was unproven.",
+    "new_quote": "At the start of the project in November 2023, Kestrel had a strong background in automotive mechanical design but had not previously developed a production-intent battery pack.",
+    "note": "Baseline-unproven point dropped; no production-intent pack retained.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "weakened",
+    "old_quote": "Industry-standard packs typically use indirect liquid cooling with aluminium cold plates, but published data indicated that cell-to-cell temperature variation can exceed 5°C under high-load duty cycles, accelerating degradation.",
+    "new_quote": "The industry standard for thermal management in electric vehicles relied on separate cold plates and indirect liquid cooling, and no solution existed in the industry for a modular pack architecture that could accommodate multiple cell formats while maintaining thermal uniformity.",
+    "note": "Removes published >5°C variation and degradation data.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "strengthened",
+    "old_quote": "No readily available solution existed for a modular pack architecture that could accommodate different cell formats while maintaining thermal uniformity.",
+    "new_quote": "The industry standard for thermal management in electric vehicles relied on separate cold plates and indirect liquid cooling, and no solution existed in the industry for a modular pack architecture that could accommodate multiple cell formats while maintaining thermal uniformity.",
+    "note": "No readily available solution becomes no industry solution.",
+    "tags": [
+     "scope_broadened"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "The team understood the principles of heat transfer and fluid dynamics, but the specific interaction between coolant flow distribution, pack structural stiffness and cell expansion was not well characterised.",
+    "new_quote": "The team understood heat transfer and fluid dynamics principles, but the interaction between coolant flow, structural stiffness and cell expansion was not well characterised.",
+    "note": "Minor wording; technical interaction still not characterised.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "weakened",
+    "old_quote": "Existing computational models were based on steady-state assumptions and did not capture transient heat generation during fast charging.",
+    "new_quote": "Existing simulation approaches were largely steady-state and did not fully capture transient heat generation during fast charging.",
+    "note": "Steady-state limitation softened to largely and not fully.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "reworded",
+    "old_quote": "The project therefore sought to establish a robust baseline through simulation and bench testing before committing to detailed design.",
+    "new_quote": "The company therefore needed to establish a baseline through simulation and bench testing before committing to detailed design.",
+    "note": "Robust removed; baseline work restated as a need.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N7"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The project would draw on a combination of computational modelling, physical testing and supplier collaboration to close these knowledge gaps.",
+    "note": "Adds supplier collaboration and closing knowledge gaps.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "The project sought to achieve an appreciable advance in the thermal and structural performance of modular battery packs for commercial electric vehicles.",
+    "new_quote": "The project sought to deliver an innovative, next-generation modular battery pack platform with cutting-edge thermal and structural performance for commercial electric vehicles.",
+    "note": "Appreciable advance recast as innovative next-generation platform.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "weakened",
+    "old_quote": "The target was to develop a pack architecture that maintained cell temperature uniformity within ±2°C across all modules under a 2C continuous discharge and a 30-minute fast charge from 20% to 80% state of charge.",
+    "new_quote": "The goal was to achieve a step-change in cell temperature uniformity, targeting ±2°C across all modules under continuous discharge and fast-charge duty cycles, while reducing pack mass and maintaining torsional stiffness.",
+    "note": "Drops 2C, 30-minute and 20–80% SOC test conditions.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "weakened",
+    "old_quote": "In addition, the design was required to reduce pack mass by at least 12% compared with the company's previous steel-intensive prototype while maintaining torsional stiffness above 8 kNm/deg.",
+    "new_quote": "The goal was to achieve a step-change in cell temperature uniformity, targeting ±2°C across all modules under continuous discharge and fast-charge duty cycles, while reducing pack mass and maintaining torsional stiffness.",
+    "note": "Exact 12% mass and 8 kNm/deg targets removed.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "weakened",
+    "old_quote": "This represented a significant improvement over the baseline, where temperature variation of 5–8°C was typical.",
+    "new_quote": "This represented a significant advance over conventional pack architectures, which typically exhibited wider temperature variation and required separate cold plates.",
+    "note": "5–8°C baseline replaced by vague wider variation.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "strengthened",
+    "old_quote": "The advance was not merely incremental: it required a novel integration of coolant channels directly into the structural composite floor, eliminating separate cold plates.",
+    "new_quote": "The project also aimed to demonstrate a seamless integration of coolant channels into the structural composite floor, eliminating redundant components and enabling a bespoke, scalable solution for different vehicle platforms.",
+    "note": "Adds bespoke scalable solution across vehicle platforms.",
+    "tags": [
+     "scope_broadened"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [],
+    "label": "removed",
+    "old_quote": "The company also aimed to demonstrate that the modular concept could be assembled with standard automotive tooling and validated through a full-scale physical prototype by the end of the accounting period.",
+    "new_quote": "",
+    "note": "Drops standard-tooling assembly and full-scale prototype deadline.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O15"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "reworded",
+    "old_quote": "Success would provide an industry-leading platform for the next generation of electric commercial vehicles.",
+    "new_quote": "Success would provide Kestrel with a world-class platform and a robust basis for future product programmes.",
+    "note": "Industry-leading next-generation rephrased as world-class future basis.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N13"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The advance was expected to be appreciable and would not have been obvious to a skilled person at the outset.",
+    "note": "Adds appreciable and not obvious to skilled person.",
+    "tags": [
+     "eligibility_vocabulary"
+    ],
+    "cost_categories": []
+   }
+  ]
+ }
+}

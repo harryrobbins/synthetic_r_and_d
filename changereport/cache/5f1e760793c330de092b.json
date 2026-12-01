@@ -1,0 +1,331 @@
+{
+ "key": "5f1e760793c330de092b",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:33:09",
+ "seconds": 77.5,
+ "attempt": 1,
+ "meta": {
+  "pair": "N078",
+  "project": "Modular battery enclosure variant for 72 kWh utility vehicle line"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: (none - this project is new in the amended claim)\nProject in the AMENDED claim: Modular battery enclosure variant for 72 kWh utility vehicle line\n\n### field_science_technology (Field of science or technology)\nOLD: (none)\nNEW sentences not present unchanged in the original:\nN1: Lightweight enclosure adaptation and thermal control integration engineering\n\n### knowledge_at_start (Knowledge at the start)\nOLD: (none)\nNEW sentences not present unchanged in the original:\nN2: At start in March 2025, we had a clear baseline: the production Veyra VX1 enclosure, our bespoke 48 kWh pack, and the thermal control platform already in service.\nN3: The new variant sought to package a 72 kWh pack into the same 1,120 mm x 760 mm x 220 mm envelope for a family of low-volume utility vehicles.\nN4: We understood the structural and thermal behaviour from the VX1 programme, and the core technologies—folded aluminium, structural adhesive and our proprietary AI-assisted thermal control configuration—were already proven.\nN5: The uncertainty was whether the variant could be applied across the customer's existing vehicle variants without a new mounting interface, whether the integration effort would fit the launch timeline, and whether the resulting product would meet the target commercial price point.\nN6: This was a focused extension of our modular platform, using established engineering methods.\n\n### advance_sought (Advance sought)\nOLD: (none)\nNEW sentences not present unchanged in the original:\nN7: The advance sought was a 72 kWh variant of our bespoke enclosure that fits the existing chassis envelope, reuses at least 70% of the VX1 enclosure components, and brings the thermal control platform to the full utility vehicle family.\nN8: We targeted a variant mass below 58 kg, seal performance equal to the VX1's 50 kPa, and a configuration workflow that would let our engineering team specify a new vehicle variant in under 10 working days.\nN9: Success would be a production-ready variant validated on three builds, accepted by the lead customer, and launched within the planned autumn 2025 window.\nN10: We also sought a repeatable commercial configuration route so that further utility vehicle derivatives could be quoted and introduced without a new engineering programme.\n\n### uncertainties (Uncertainties)\nOLD: (none)\nNEW sentences not present unchanged in the original:\nN11: The uncertainties were whether the 72 kWh variant could be integrated into the customer's existing vehicle variants without a bespoke mounting interface, whether the thermal control configuration could be applied using our proprietary AI-assisted tool without additional calibration effort, and whether the full variant could be brought to market within the planned autumn 2025 launch window.\nN12: We also could not readily confirm whether the target price point would be accepted across the customer's procurement framework, or whether the existing service network could support the variant without new training.\nN13: A further practical uncertainty was whether the reuse target of 70% could be met once the customer's packaging constraints were fully understood, and whether the design freeze could be achieved in time for the scheduled production trial.\nN14: The broader question was whether the variant could be achieved within the time and budget available, and whether the commercial fit was strong enough to justify a full production release.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD: (none)\nNEW sentences not present unchanged in the original:\nN15: Work began in March 2025 with a structured integration review across the customer's three vehicle variants.\nN16: The first hypothesis, that the VX1 enclosure could be stretched by 180 mm without changing the mounting points, was tested in a CAD and packaging review and accepted on 18 April 2025.\nN17: We then ran two customer workshops in May 2025 to confirm the interface and service requirements.\nN18: A configuration template for our proprietary AI-assisted thermal control platform was set up in June 2025, and three trial builds were completed in July and August 2025.\nN19: The third build achieved the 58 kg target and passed the 50 kPa seal check.\nN20: Work stopped in September 2025 when the variant was released for production quotation; subsequent activity was sales and order processing.",
+ "usage": {
+  "completion_tokens": 10576,
+  "prompt_tokens": 1859,
+  "total_tokens": 12435,
+  "completion_tokens_details": {
+   "reasoning_tokens": 8675
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1091
+ },
+ "raw_content": "{\"items\":[{\"old\":[],\"new\":[\"N1\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"Lightweight enclosure adaptation and thermal control integration engineering\",\"note\":\"New field statement for enclosure adaptation and thermal integration engineering.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N2\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"At start in March 2025, we had a clear baseline: the production Veyra VX1 enclosure, our bespoke 48 kWh pack, and the thermal control platform already in service.\",\"note\":\"Adds March 2025 baseline: VX1 enclosure, 48 kWh pack, thermal platform.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N3\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The new variant sought to package a 72 kWh pack into the same 1,120 mm x 760 mm x 220 mm envelope for a family of low-volume utility vehicles.\",\"note\":\"Adds 72 kWh pack in same 1,120 x 760 x 220 mm envelope.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N4\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"We understood the structural and thermal behaviour from the VX1 programme, and the core technologies—folded aluminium, structural adhesive and our proprietary AI-assisted thermal control configuration—were already proven.\",\"note\":\"Adds proven folded aluminium, adhesive and AI-assisted thermal control from VX1.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N5\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The uncertainty was whether the variant could be applied across the customer's existing vehicle variants without a new mounting interface, whether the integration effort would fit the launch timeline, and whether the resulting product would meet the target commercial price point.\",\"note\":\"Frames variant integration, launch timing and commercial price as uncertainties.\",\"tags\":[\"eligibility_vocabulary\",\"uncertainty_reframed\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N6\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"This was a focused extension of our modular platform, using established engineering methods.\",\"note\":\"Calls project a focused extension using established engineering methods.\",\"tags\":[\"routine_work\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N7\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The advance sought was a 72 kWh variant of our bespoke enclosure that fits the existing chassis envelope, reuses at least 70% of the VX1 enclosure components, and brings the thermal control platform to the full utility vehicle family.\",\"note\":\"Adds advance targets: 72 kWh, 70% component reuse, full-family thermal platform.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N8\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"We targeted a variant mass below 58 kg, seal performance equal to the VX1's 50 kPa, and a configuration workflow that would let our engineering team specify a new vehicle variant in under 10 working days.\",\"note\":\"Adds targets: below 58 kg, 50 kPa seal, configuration under 10 working days.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N9\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"Success would be a production-ready variant validated on three builds, accepted by the lead customer, and launched within the planned autumn 2025 window.\",\"note\":\"Adds success criteria: three builds, customer acceptance, autumn 2025 launch.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N10\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"We also sought a repeatable commercial configuration route so that further utility vehicle derivatives could be quoted and introduced without a new engineering programme.\",\"note\":\"Adds repeatable commercial configuration route for further derivatives.\",\"tags\":[\"routine_work\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N11\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The uncertainties were whether the 72 kWh variant could be integrated into the customer's existing vehicle variants without a bespoke mounting interface, whether the thermal control configuration could be applied using our proprietary AI-assisted tool without additional calibration effort, and whether the full variant could be brought to market within the planned autumn 2025 launch window.\",\"note\":\"Adds uncertainties over integration, AI thermal tool calibration and autumn 2025 launch.\",\"tags\":[\"new_fact\",\"uncertainty_reframed\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N12\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"We also could not readily confirm whether the target price point would be accepted across the customer's procurement framework, or whether the existing service network could support the variant without new training.\",\"note\":\"Frames customer price acceptance and service network support as uncertainties.\",\"tags\":[\"eligibility_vocabulary\",\"uncertainty_reframed\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N13\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"A further practical uncertainty was whether the reuse target of 70% could be met once the customer's packaging constraints were fully understood, and whether the design freeze could be achieved in time for the scheduled production trial.\",\"note\":\"Adds uncertainty over 70% reuse, customer packaging and design freeze timing.\",\"tags\":[\"new_fact\",\"uncertainty_reframed\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N14\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The broader question was whether the variant could be achieved within the time and budget available, and whether the commercial fit was strong enough to justify a full production release.\",\"note\":\"Frames time, budget and commercial fit as project questions.\",\"tags\":[\"uncertainty_reframed\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N15\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"Work began in March 2025 with a structured integration review across the customer's three vehicle variants.\",\"note\":\"Adds March 2025 integration review across three customer vehicle variants.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[],\"new\":[\"N16\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The first hypothesis, that the VX1 enclosure could be stretched by 180 mm without changing the mounting points, was tested in a CAD and packaging review and accepted on 18 April 2025.\",\"note\":\"Adds 180 mm stretch hypothesis, CAD/packaging review and 18 April 2025 acceptance.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[],\"new\":[\"N17\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"We then ran two customer workshops in May 2025 to confirm the interface and service requirements.\",\"note\":\"Adds two May 2025 customer workshops on interface and service requirements.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[],\"new\":[\"N18\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"A configuration template for our proprietary AI-assisted thermal control platform was set up in June 2025, and three trial builds were completed in July and August 2025.\",\"note\":\"Adds June 2025 configuration template and three trial builds in July/August 2025.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"staffing_costs\",\"consumables\"]},{\"old\":[],\"new\":[\"N19\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The third build achieved the 58 kg target and passed the 50 kPa seal check.\",\"note\":\"Adds third build meeting 58 kg mass and 50 kPa seal check.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"consumables\"]},{\"old\":[],\"new\":[\"N20\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"Work stopped in September 2025 when the variant was released for production quotation; subsequent activity was sales and order processing.\",\"note\":\"Adds work stopped September 2025; later sales/order processing excluded.\",\"tags\":[\"boundary_tightened\",\"new_fact\",\"routine_work\"],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [],
+    "new": [
+     "N1"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Lightweight enclosure adaptation and thermal control integration engineering",
+    "note": "New field statement for enclosure adaptation and thermal integration engineering.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N2"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "At start in March 2025, we had a clear baseline: the production Veyra VX1 enclosure, our bespoke 48 kWh pack, and the thermal control platform already in service.",
+    "note": "Adds March 2025 baseline: VX1 enclosure, 48 kWh pack, thermal platform.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N3"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The new variant sought to package a 72 kWh pack into the same 1,120 mm x 760 mm x 220 mm envelope for a family of low-volume utility vehicles.",
+    "note": "Adds 72 kWh pack in same 1,120 x 760 x 220 mm envelope.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N4"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "We understood the structural and thermal behaviour from the VX1 programme, and the core technologies—folded aluminium, structural adhesive and our proprietary AI-assisted thermal control configuration—were already proven.",
+    "note": "Adds proven folded aluminium, adhesive and AI-assisted thermal control from VX1.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N5"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The uncertainty was whether the variant could be applied across the customer's existing vehicle variants without a new mounting interface, whether the integration effort would fit the launch timeline, and whether the resulting product would meet the target commercial price point.",
+    "note": "Frames variant integration, launch timing and commercial price as uncertainties.",
+    "tags": [
+     "eligibility_vocabulary",
+     "uncertainty_reframed"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N6"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "This was a focused extension of our modular platform, using established engineering methods.",
+    "note": "Calls project a focused extension using established engineering methods.",
+    "tags": [
+     "routine_work"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N7"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The advance sought was a 72 kWh variant of our bespoke enclosure that fits the existing chassis envelope, reuses at least 70% of the VX1 enclosure components, and brings the thermal control platform to the full utility vehicle family.",
+    "note": "Adds advance targets: 72 kWh, 70% component reuse, full-family thermal platform.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N8"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "We targeted a variant mass below 58 kg, seal performance equal to the VX1's 50 kPa, and a configuration workflow that would let our engineering team specify a new vehicle variant in under 10 working days.",
+    "note": "Adds targets: below 58 kg, 50 kPa seal, configuration under 10 working days.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N9"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Success would be a production-ready variant validated on three builds, accepted by the lead customer, and launched within the planned autumn 2025 window.",
+    "note": "Adds success criteria: three builds, customer acceptance, autumn 2025 launch.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N10"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "We also sought a repeatable commercial configuration route so that further utility vehicle derivatives could be quoted and introduced without a new engineering programme.",
+    "note": "Adds repeatable commercial configuration route for further derivatives.",
+    "tags": [
+     "routine_work"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N11"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The uncertainties were whether the 72 kWh variant could be integrated into the customer's existing vehicle variants without a bespoke mounting interface, whether the thermal control configuration could be applied using our proprietary AI-assisted tool without additional calibration effort, and whether the full variant could be brought to market within the planned autumn 2025 launch window.",
+    "note": "Adds uncertainties over integration, AI thermal tool calibration and autumn 2025 launch.",
+    "tags": [
+     "new_fact",
+     "uncertainty_reframed"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N12"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "We also could not readily confirm whether the target price point would be accepted across the customer's procurement framework, or whether the existing service network could support the variant without new training.",
+    "note": "Frames customer price acceptance and service network support as uncertainties.",
+    "tags": [
+     "eligibility_vocabulary",
+     "uncertainty_reframed"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N13"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "A further practical uncertainty was whether the reuse target of 70% could be met once the customer's packaging constraints were fully understood, and whether the design freeze could be achieved in time for the scheduled production trial.",
+    "note": "Adds uncertainty over 70% reuse, customer packaging and design freeze timing.",
+    "tags": [
+     "new_fact",
+     "uncertainty_reframed"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N14"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The broader question was whether the variant could be achieved within the time and budget available, and whether the commercial fit was strong enough to justify a full production release.",
+    "note": "Frames time, budget and commercial fit as project questions.",
+    "tags": [
+     "uncertainty_reframed"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N15"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Work began in March 2025 with a structured integration review across the customer's three vehicle variants.",
+    "note": "Adds March 2025 integration review across three customer vehicle variants.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N16"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The first hypothesis, that the VX1 enclosure could be stretched by 180 mm without changing the mounting points, was tested in a CAD and packaging review and accepted on 18 April 2025.",
+    "note": "Adds 180 mm stretch hypothesis, CAD/packaging review and 18 April 2025 acceptance.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N17"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "We then ran two customer workshops in May 2025 to confirm the interface and service requirements.",
+    "note": "Adds two May 2025 customer workshops on interface and service requirements.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N18"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "A configuration template for our proprietary AI-assisted thermal control platform was set up in June 2025, and three trial builds were completed in July and August 2025.",
+    "note": "Adds June 2025 configuration template and three trial builds in July/August 2025.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "staffing_costs",
+     "consumables"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N19"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The third build achieved the 58 kg target and passed the 50 kPa seal check.",
+    "note": "Adds third build meeting 58 kg mass and 50 kPa seal check.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "consumables"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N20"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Work stopped in September 2025 when the variant was released for production quotation; subsequent activity was sales and order processing.",
+    "note": "Adds work stopped September 2025; later sales/order processing excluded.",
+    "tags": [
+     "boundary_tightened",
+     "new_fact",
+     "routine_work"
+    ],
+    "cost_categories": []
+   }
+  ]
+ }
+}

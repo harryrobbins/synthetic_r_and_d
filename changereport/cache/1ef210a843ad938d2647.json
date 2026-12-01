@@ -1,0 +1,164 @@
+{
+ "key": "1ef210a843ad938d2647",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:35:52",
+ "seconds": 30.1,
+ "attempt": 1,
+ "meta": {
+  "pair": "N094",
+  "project": "Closed-loop melt-pool control for thin-wall conformal cooling channels"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Closed-loop melt-pool monitoring for thin-wall conformal cooling channels\nProject in the AMENDED claim: Closed-loop melt-pool control for thin-wall conformal cooling channels\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO14: Work began on 10 June 2024 with H1: that a coaxial photodiode at 50 kHz would detect lack-of-fusion porosity through an 8% drop in mean radiance.\nO15: Bench builds of 20×20×10 mm coupons with seeded 100 µm pores showed a 2.1% drop (SD 1.4%); H1 was rejected on 19 July 2024.\nO16: Hypothesis H2, that a wavelet-transform feature would improve discrimination, was tested from 22 July to 16 August 2024 and achieved 76% accuracy on 40 coupons, below the 92% target.\nO17: Hypothesis H3 introduced a two-colour pyrometer with a 60 µm spot, which on 9 September 2024 recorded an SNR of 14:1 at 1.2 m·s⁻¹ and detected 90 µm pores at 88%.\nO18: A reduced-order model using a moving-source analytic solution, developed between 30 September and 8 November 2024, exceeded the layer time by a factor of 2.3.\nO19: A look-up-table surrogate trained on 1,200 simulated layers and implemented from 11 November to 6 December 2024 reduced inversion to 28 seconds.\nO20: A correction trial on 13 January 2025 produced keyhole porosity in 3 of 12 samples; energy reduction was limited to 12% and a dwell-time adjustment added.\nO21: Three corrected builds on 17–28 March 2025 achieved 94% detection, 6% false positives and a porosity area fraction of 0.07%, with distortion of 31 µm.\nO22: R&D ceased on 28 March 2025; subsequent work was routine qualification and production commissioning.\nNEW sentences not present unchanged in the original:\nN14: Work opened on 10 June 2024 with H1, that a 50 kHz coaxial photodiode would register lack-of-fusion porosity as an 8% fall in mean radiance.\nN15: Coupons of 20×20×10 mm with seeded 100 µm pores gave a 2.1% fall (SD 1.4%), and H1 was rejected on 19 July 2024.\nN16: H2, wavelet-transform feature extraction, ran from 22 July to 16 August 2024 and reached 76% accuracy over 40 coupons, short of the 92% target.\nN17: H3 substituted a two-colour pyrometer with a 60 µm spot; on 9 September 2024 it recorded SNR of 14:1 at 1.2 m·s⁻¹ and detected 90 µm pores at 88%.\nN18: A moving-source analytic reduced-order model built between 30 September and 8 November 2024 overran the layer time by a factor of 2.3; a look-up surrogate trained on 1,200 simulated layers, implemented from 11 November to 6 December 2024, brought inversion to 28 seconds.\nN19: A correction trial on 13 January 2025 induced keyhole porosity in 3 of 12 samples, so energy reduction was capped at 12% and a dwell-time adjustment added.\nN20: Corrected builds between 17 and 28 March 2025 achieved 94% detection, 6% false positives, a 0.07% porosity area fraction and 31 µm distortion.\nN21: R&D closed on 28 March 2025; qualification and production commissioning followed as routine work.",
+ "usage": {
+  "completion_tokens": 6459,
+  "prompt_tokens": 1787,
+  "total_tokens": 8246,
+  "completion_tokens_details": {
+   "reasoning_tokens": 5249
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1019
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O14\"],\"new\":[\"N14\"],\"label\":\"reworded\",\"old_quote\":\"Work began on 10 June 2024 with H1: that a coaxial photodiode at 50 kHz would detect lack-of-fusion porosity through an 8% drop in mean radiance.\",\"new_quote\":\"Work opened on 10 June 2024 with H1, that a 50 kHz coaxial photodiode would register lack-of-fusion porosity as an 8% fall in mean radiance.\",\"note\":\"Rephrases H1 start and photodiode wording; same facts.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O15\"],\"new\":[\"N15\"],\"label\":\"reworded\",\"old_quote\":\"Bench builds of 20×20×10 mm coupons with seeded 100 µm pores showed a 2.1% drop (SD 1.4%); H1 was rejected on 19 July 2024.\",\"new_quote\":\"Coupons of 20×20×10 mm with seeded 100 µm pores gave a 2.1% fall (SD 1.4%), and H1 was rejected on 19 July 2024.\",\"note\":\"Rephrases coupon result; same measurements and rejection date.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O16\"],\"new\":[\"N16\"],\"label\":\"reworded\",\"old_quote\":\"Hypothesis H2, that a wavelet-transform feature would improve discrimination, was tested from 22 July to 16 August 2024 and achieved 76% accuracy on 40 coupons, below the 92% target.\",\"new_quote\":\"H2, wavelet-transform feature extraction, ran from 22 July to 16 August 2024 and reached 76% accuracy over 40 coupons, short of the 92% target.\",\"note\":\"Rephrases H2 trial; same dates, accuracy, and target.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O17\"],\"new\":[\"N17\"],\"label\":\"reworded\",\"old_quote\":\"Hypothesis H3 introduced a two-colour pyrometer with a 60 µm spot, which on 9 September 2024 recorded an SNR of 14:1 at 1.2 m·s⁻¹ and detected 90 µm pores at 88%.\",\"new_quote\":\"H3 substituted a two-colour pyrometer with a 60 µm spot; on 9 September 2024 it recorded SNR of 14:1 at 1.2 m·s⁻¹ and detected 90 µm pores at 88%.\",\"note\":\"Rephrases H3; same instrument, date, SNR, and detection.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O18\"],\"new\":[\"N18\"],\"label\":\"reworded\",\"old_quote\":\"A reduced-order model using a moving-source analytic solution, developed between 30 September and 8 November 2024, exceeded the layer time by a factor of 2.3.\",\"new_quote\":\"A moving-source analytic reduced-order model built between 30 September and 8 November 2024 overran the layer time by a factor of 2.3\",\"note\":\"Rephrases model development and overrun result; same dates and factor.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O19\"],\"new\":[\"N18\"],\"label\":\"reworded\",\"old_quote\":\"A look-up-table surrogate trained on 1,200 simulated layers and implemented from 11 November to 6 December 2024 reduced inversion to 28 seconds.\",\"new_quote\":\"a look-up surrogate trained on 1,200 simulated layers, implemented from 11 November to 6 December 2024, brought inversion to 28 seconds.\",\"note\":\"Rephrases surrogate training and inversion result; same dates and timing.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O20\"],\"new\":[\"N19\"],\"label\":\"reworded\",\"old_quote\":\"A correction trial on 13 January 2025 produced keyhole porosity in 3 of 12 samples; energy reduction was limited to 12% and a dwell-time adjustment added.\",\"new_quote\":\"A correction trial on 13 January 2025 induced keyhole porosity in 3 of 12 samples, so energy reduction was capped at 12% and a dwell-time adjustment added.\",\"note\":\"Rephrases correction trial result; same date, samples, and limits.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O21\"],\"new\":[\"N20\"],\"label\":\"weakened\",\"old_quote\":\"Three corrected builds on 17–28 March 2025 achieved 94% detection, 6% false positives and a porosity area fraction of 0.07%, with distortion of 31 µm.\",\"new_quote\":\"Corrected builds between 17 and 28 March 2025 achieved 94% detection, 6% false positives, a 0.07% porosity area fraction and 31 µm distortion.\",\"note\":\"Removes the count of three corrected builds.\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[\"O22\"],\"new\":[\"N21\"],\"label\":\"reworded\",\"old_quote\":\"R&D ceased on 28 March 2025; subsequent work was routine qualification and production commissioning.\",\"new_quote\":\"R&D closed on 28 March 2025; qualification and production commissioning followed as routine work.\",\"note\":\"Rephrases R&D end and routine follow-on work.\",\"tags\":[],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [
+     "N14"
+    ],
+    "label": "reworded",
+    "old_quote": "Work began on 10 June 2024 with H1: that a coaxial photodiode at 50 kHz would detect lack-of-fusion porosity through an 8% drop in mean radiance.",
+    "new_quote": "Work opened on 10 June 2024 with H1, that a 50 kHz coaxial photodiode would register lack-of-fusion porosity as an 8% fall in mean radiance.",
+    "note": "Rephrases H1 start and photodiode wording; same facts.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O15"
+    ],
+    "new": [
+     "N15"
+    ],
+    "label": "reworded",
+    "old_quote": "Bench builds of 20×20×10 mm coupons with seeded 100 µm pores showed a 2.1% drop (SD 1.4%); H1 was rejected on 19 July 2024.",
+    "new_quote": "Coupons of 20×20×10 mm with seeded 100 µm pores gave a 2.1% fall (SD 1.4%), and H1 was rejected on 19 July 2024.",
+    "note": "Rephrases coupon result; same measurements and rejection date.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O16"
+    ],
+    "new": [
+     "N16"
+    ],
+    "label": "reworded",
+    "old_quote": "Hypothesis H2, that a wavelet-transform feature would improve discrimination, was tested from 22 July to 16 August 2024 and achieved 76% accuracy on 40 coupons, below the 92% target.",
+    "new_quote": "H2, wavelet-transform feature extraction, ran from 22 July to 16 August 2024 and reached 76% accuracy over 40 coupons, short of the 92% target.",
+    "note": "Rephrases H2 trial; same dates, accuracy, and target.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O17"
+    ],
+    "new": [
+     "N17"
+    ],
+    "label": "reworded",
+    "old_quote": "Hypothesis H3 introduced a two-colour pyrometer with a 60 µm spot, which on 9 September 2024 recorded an SNR of 14:1 at 1.2 m·s⁻¹ and detected 90 µm pores at 88%.",
+    "new_quote": "H3 substituted a two-colour pyrometer with a 60 µm spot; on 9 September 2024 it recorded SNR of 14:1 at 1.2 m·s⁻¹ and detected 90 µm pores at 88%.",
+    "note": "Rephrases H3; same instrument, date, SNR, and detection.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O18"
+    ],
+    "new": [
+     "N18"
+    ],
+    "label": "reworded",
+    "old_quote": "A reduced-order model using a moving-source analytic solution, developed between 30 September and 8 November 2024, exceeded the layer time by a factor of 2.3.",
+    "new_quote": "A moving-source analytic reduced-order model built between 30 September and 8 November 2024 overran the layer time by a factor of 2.3",
+    "note": "Rephrases model development and overrun result; same dates and factor.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O19"
+    ],
+    "new": [
+     "N18"
+    ],
+    "label": "reworded",
+    "old_quote": "A look-up-table surrogate trained on 1,200 simulated layers and implemented from 11 November to 6 December 2024 reduced inversion to 28 seconds.",
+    "new_quote": "a look-up surrogate trained on 1,200 simulated layers, implemented from 11 November to 6 December 2024, brought inversion to 28 seconds.",
+    "note": "Rephrases surrogate training and inversion result; same dates and timing.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O20"
+    ],
+    "new": [
+     "N19"
+    ],
+    "label": "reworded",
+    "old_quote": "A correction trial on 13 January 2025 produced keyhole porosity in 3 of 12 samples; energy reduction was limited to 12% and a dwell-time adjustment added.",
+    "new_quote": "A correction trial on 13 January 2025 induced keyhole porosity in 3 of 12 samples, so energy reduction was capped at 12% and a dwell-time adjustment added.",
+    "note": "Rephrases correction trial result; same date, samples, and limits.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O21"
+    ],
+    "new": [
+     "N20"
+    ],
+    "label": "weakened",
+    "old_quote": "Three corrected builds on 17–28 March 2025 achieved 94% detection, 6% false positives and a porosity area fraction of 0.07%, with distortion of 31 µm.",
+    "new_quote": "Corrected builds between 17 and 28 March 2025 achieved 94% detection, 6% false positives, a 0.07% porosity area fraction and 31 µm distortion.",
+    "note": "Removes the count of three corrected builds.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O22"
+    ],
+    "new": [
+     "N21"
+    ],
+    "label": "reworded",
+    "old_quote": "R&D ceased on 28 March 2025; subsequent work was routine qualification and production commissioning.",
+    "new_quote": "R&D closed on 28 March 2025; qualification and production commissioning followed as routine work.",
+    "note": "Rephrases R&D end and routine follow-on work.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

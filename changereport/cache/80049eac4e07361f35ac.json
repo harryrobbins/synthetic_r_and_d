@@ -1,0 +1,384 @@
+{
+ "key": "80049eac4e07361f35ac",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:30:11",
+ "seconds": 33.9,
+ "attempt": 1,
+ "meta": {
+  "pair": "N062",
+  "project": "Customer-specific commissioning tooling for HX5 manifold variants"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: (none - this project is new in the amended claim)\nProject in the AMENDED claim: Customer-specific commissioning tooling for HX5 manifold variants\n\n### field_science_technology (Field of science or technology)\nOLD: (none)\nNEW sentences not present unchanged in the original:\nN1: Control parameter mapping, commissioning workflow design and heat pump test rig instrumentation\n\n### knowledge_at_start (Knowledge at the start)\nOLD: (none)\nNEW sentences not present unchanged in the original:\nN2: At 6 May 2024 the team had the standard HX5 controller, its 14-parameter service interface and the published commissioning procedure for the HX5 manifold kit.\nN3: Brackenwell Mechanical had asked for a factory-set variant that would let their engineers commission a low-temperature manifold without a laptop.\nN4: We had the controller source, the CAN parameter dictionary and two HX5 units on the bench under project FTS-2405.\nN5: The team had not built a handheld configuration tool before, and the customer’s commissioning sequence was only partly documented.\nN6: We needed to establish the parameter map, the tool’s menu structure and the handover procedure.\nN7: The starting point was the existing HX5 firmware and the standard CAN message set; the work was to package that known configuration into a tool that the customer’s installation teams could use on site.\n\n### advance_sought (Advance sought)\nOLD: (none)\nNEW sentences not present unchanged in the original:\nN8: The advance sought was a handheld commissioning tool and a parameter-mapping method that would let a two-person installation team set up an HX5 manifold variant in under 30 minutes, against the 90 minutes taken with the laptop service tool, and with no call-back to Fenwick.\nN9: We set acceptance criteria: the tool had to cover all 14 parameters, hold a customer-specific default set and produce a signed commissioning record.\nN10: The tool also had to work with the existing HX5 controller firmware without a firmware change.\nN11: Success would be a trial with Brackenwell on three sites and a documented parameter map that could be reused for other manifold customers.\nN12: The target was a practical commissioning workflow, not a new control algorithm.\n\n### uncertainties (Uncertainties)\nOLD: (none)\nNEW sentences not present unchanged in the original:\nN13: We could not readily predict how the customer’s engineers would use the tool on site.\nN14: The main uncertainty was usability: whether a four-button handheld with a two-line display could present 14 parameters without confusing the installer, and whether the menu order we chose would match Brackenwell’s commissioning sequence.\nN15: A second uncertainty was integration effort: the customer’s manifold controller used a proprietary CAN message set, and we did not know how much work it would take to map it to the HX5 parameter dictionary, nor whether the mapping could be done without a firmware change.\nN16: Third, we were unsure about timescales because Brackenwell wanted the tool for their autumn programme and our own engineering team had not scheduled the work.\nN17: There was also a commercial question about whether the tool should be offered as a chargeable accessory or bundled with the manifold kit, and whether the customer would accept the 30-minute target.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD: (none)\nNEW sentences not present unchanged in the original:\nN18: Work started 6 May 2024 under project FTS-2405.\nN19: The first handheld prototype was built by 3 June using a four-button enclosure and the existing CAN dictionary.\nN20: A usability trial on 8 July with two Brackenwell engineers found that the menu order did not match their commissioning sequence; we reordered the parameters and added a quick-start page by 26 July.\nN21: The CAN mapping took longer than planned: the proprietary message set required a translation layer, which was completed on 30 August without a firmware change.\nN22: A three-site trial ran from 14 October.\nN23: Two sites met the 30-minute target; the third took 45 minutes because the installer could not find the signed-record step, so we simplified the display on 4 November.\nN24: Brackenwell accepted the tool on 6 December 2024.\nN25: R&D stopped on 6 December 2024; routine production tooling and the customer handover pack began on 9 December 2024.",
+ "usage": {
+  "completion_tokens": 7531,
+  "prompt_tokens": 1919,
+  "total_tokens": 9450,
+  "completion_tokens_details": {
+   "reasoning_tokens": 5210
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1151
+ },
+ "raw_content": "{\"items\": [{\"old\": [], \"new\": [\"N1\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"Control parameter mapping, commissioning workflow design and heat pump test rig instrumentation\", \"note\": \"Adds field as control parameter mapping, commissioning workflow design and test rig instrumentation.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N2\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"At 6 May 2024 the team had the standard HX5 controller, its 14-parameter service interface and the published commissioning procedure for the HX5 manifold kit.\", \"note\": \"Adds baseline date 6 May 2024 and existing controller, service interface and commissioning procedure.\", \"tags\": [\"new_fact\"], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N3\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"Brackenwell Mechanical had asked for a factory-set variant that would let their engineers commission a low-temperature manifold without a laptop.\", \"note\": \"Adds customer request for a factory-set variant usable without a laptop.\", \"tags\": [\"new_fact\"], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N4\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"We had the controller source, the CAN parameter dictionary and two HX5 units on the bench under project FTS-2405.\", \"note\": \"Adds controller source, CAN dictionary and two bench units under FTS-2405.\", \"tags\": [\"new_fact\"], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N5\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"The team had not built a handheld configuration tool before, and the customer’s commissioning sequence was only partly documented.\", \"note\": \"Adds no prior handheld tool build and only partly documented customer sequence.\", \"tags\": [\"new_fact\"], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N6\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"We needed to establish the parameter map, the tool’s menu structure and the handover procedure.\", \"note\": \"Adds need to establish parameter map, menu structure and handover procedure.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N7\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"The starting point was the existing HX5 firmware and the standard CAN message set; the work was to package that known configuration into a tool that the customer’s installation teams could use on site.\", \"note\": \"Adds starting point as existing firmware and standard CAN message set.\", \"tags\": [\"new_fact\"], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N8\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"The advance sought was a handheld commissioning tool and a parameter-mapping method that would let a two-person installation team set up an HX5 manifold variant in under 30 minutes, against the 90 minutes taken with the laptop service tool, and with no call-back to Fenwick.\", \"note\": \"Adds target of under 30 minutes versus 90, with no Fenwick call-back.\", \"tags\": [\"new_fact\"], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N9\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"We set acceptance criteria: the tool had to cover all 14 parameters, hold a customer-specific default set and produce a signed commissioning record.\", \"note\": \"Adds acceptance criteria: 14 parameters, customer defaults and signed commissioning record.\", \"tags\": [\"new_fact\"], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N10\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"The tool also had to work with the existing HX5 controller firmware without a firmware change.\", \"note\": \"Adds requirement to use existing firmware without a firmware change.\", \"tags\": [\"new_fact\"], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N11\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"Success would be a trial with Brackenwell on three sites and a documented parameter map that could be reused for other manifold customers.\", \"note\": \"Adds success as three-site Brackenwell trial and reusable parameter map.\", \"tags\": [\"new_fact\"], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N12\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"The target was a practical commissioning workflow, not a new control algorithm.\", \"note\": \"Adds target is practical commissioning workflow, not a new control algorithm.\", \"tags\": [\"boundary_tightened\"], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N13\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"We could not readily predict how the customer’s engineers would use the tool on site.\", \"note\": \"Adds uncertainty over how customer engineers would use the tool on site.\", \"tags\": [\"eligibility_vocabulary\"], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N14\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"The main uncertainty was usability: whether a four-button handheld with a two-line display could present 14 parameters without confusing the installer, and whether the menu order we chose would match Brackenwell’s commissioning sequence.\", \"note\": \"Adds usability uncertainty over four-button display, 14 parameters and menu order.\", \"tags\": [\"new_fact\"], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N15\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"A second uncertainty was integration effort: the customer’s manifold controller used a proprietary CAN message set, and we did not know how much work it would take to map it to the HX5 parameter dictionary, nor whether the mapping could be done without a firmware change.\", \"note\": \"Adds integration uncertainty over proprietary CAN mapping and firmware-free change.\", \"tags\": [\"new_fact\"], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N16\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"Third, we were unsure about timescales because Brackenwell wanted the tool for their autumn programme and our own engineering team had not scheduled the work.\", \"note\": \"Adds timescale uncertainty from customer autumn programme and unscheduled engineering work.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N17\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"There was also a commercial question about whether the tool should be offered as a chargeable accessory or bundled with the manifold kit, and whether the customer would accept the 30-minute target.\", \"note\": \"Adds commercial uncertainty over accessory versus bundle and customer acceptance of target.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N18\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"Work started 6 May 2024 under project FTS-2405.\", \"note\": \"Adds work start date 6 May 2024 under project FTS-2405.\", \"tags\": [\"new_fact\"], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N19\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"The first handheld prototype was built by 3 June using a four-button enclosure and the existing CAN dictionary.\", \"note\": \"Adds first handheld prototype by 3 June using four-button enclosure and CAN dictionary.\", \"tags\": [\"new_fact\"], \"cost_categories\": [\"consumables\"]}, {\"old\": [], \"new\": [\"N20\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"A usability trial on 8 July with two Brackenwell engineers found that the menu order did not match their commissioning sequence; we reordered the parameters and added a quick-start page by 26 July.\", \"note\": \"Adds 8 July usability trial, parameter reorder and quick-start page by 26 July.\", \"tags\": [\"new_fact\"], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N21\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"The CAN mapping took longer than planned: the proprietary message set required a translation layer, which was completed on 30 August without a firmware change.\", \"note\": \"Adds CAN translation layer completed 30 August without firmware change.\", \"tags\": [\"new_fact\"], \"cost_categories\": [\"staffing_costs\"]}, {\"old\": [], \"new\": [\"N22\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"A three-site trial ran from 14 October.\", \"note\": \"Adds three-site trial from 14 October.\", \"tags\": [\"new_fact\"], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N23\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"Two sites met the 30-minute target; the third took 45 minutes because the installer could not find the signed-record step, so we simplified the display on 4 November.\", \"note\": \"Adds trial results: two sites met target, third took 45 minutes; display simplified 4 November.\", \"tags\": [\"new_fact\"], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N24\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"Brackenwell accepted the tool on 6 December 2024.\", \"note\": \"Adds Brackenwell acceptance on 6 December 2024.\", \"tags\": [\"new_fact\"], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N25\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"R&D stopped on 6 December 2024; routine production tooling and the customer handover pack began on 9 December 2024.\", \"note\": \"Adds R&D stop 6 December and routine production/handover start 9 December 2024.\", \"tags\": [\"new_fact\", \"routine_work\", \"boundary_tightened\"], \"cost_categories\": []}]}",
+ "result": {
+  "items": [
+   {
+    "old": [],
+    "new": [
+     "N1"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Control parameter mapping, commissioning workflow design and heat pump test rig instrumentation",
+    "note": "Adds field as control parameter mapping, commissioning workflow design and test rig instrumentation.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N2"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "At 6 May 2024 the team had the standard HX5 controller, its 14-parameter service interface and the published commissioning procedure for the HX5 manifold kit.",
+    "note": "Adds baseline date 6 May 2024 and existing controller, service interface and commissioning procedure.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N3"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Brackenwell Mechanical had asked for a factory-set variant that would let their engineers commission a low-temperature manifold without a laptop.",
+    "note": "Adds customer request for a factory-set variant usable without a laptop.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N4"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "We had the controller source, the CAN parameter dictionary and two HX5 units on the bench under project FTS-2405.",
+    "note": "Adds controller source, CAN dictionary and two bench units under FTS-2405.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N5"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The team had not built a handheld configuration tool before, and the customer’s commissioning sequence was only partly documented.",
+    "note": "Adds no prior handheld tool build and only partly documented customer sequence.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N6"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "We needed to establish the parameter map, the tool’s menu structure and the handover procedure.",
+    "note": "Adds need to establish parameter map, menu structure and handover procedure.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N7"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The starting point was the existing HX5 firmware and the standard CAN message set; the work was to package that known configuration into a tool that the customer’s installation teams could use on site.",
+    "note": "Adds starting point as existing firmware and standard CAN message set.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N8"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The advance sought was a handheld commissioning tool and a parameter-mapping method that would let a two-person installation team set up an HX5 manifold variant in under 30 minutes, against the 90 minutes taken with the laptop service tool, and with no call-back to Fenwick.",
+    "note": "Adds target of under 30 minutes versus 90, with no Fenwick call-back.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N9"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "We set acceptance criteria: the tool had to cover all 14 parameters, hold a customer-specific default set and produce a signed commissioning record.",
+    "note": "Adds acceptance criteria: 14 parameters, customer defaults and signed commissioning record.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N10"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The tool also had to work with the existing HX5 controller firmware without a firmware change.",
+    "note": "Adds requirement to use existing firmware without a firmware change.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N11"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Success would be a trial with Brackenwell on three sites and a documented parameter map that could be reused for other manifold customers.",
+    "note": "Adds success as three-site Brackenwell trial and reusable parameter map.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N12"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The target was a practical commissioning workflow, not a new control algorithm.",
+    "note": "Adds target is practical commissioning workflow, not a new control algorithm.",
+    "tags": [
+     "boundary_tightened"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N13"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "We could not readily predict how the customer’s engineers would use the tool on site.",
+    "note": "Adds uncertainty over how customer engineers would use the tool on site.",
+    "tags": [
+     "eligibility_vocabulary"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N14"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The main uncertainty was usability: whether a four-button handheld with a two-line display could present 14 parameters without confusing the installer, and whether the menu order we chose would match Brackenwell’s commissioning sequence.",
+    "note": "Adds usability uncertainty over four-button display, 14 parameters and menu order.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N15"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "A second uncertainty was integration effort: the customer’s manifold controller used a proprietary CAN message set, and we did not know how much work it would take to map it to the HX5 parameter dictionary, nor whether the mapping could be done without a firmware change.",
+    "note": "Adds integration uncertainty over proprietary CAN mapping and firmware-free change.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N16"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Third, we were unsure about timescales because Brackenwell wanted the tool for their autumn programme and our own engineering team had not scheduled the work.",
+    "note": "Adds timescale uncertainty from customer autumn programme and unscheduled engineering work.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N17"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "There was also a commercial question about whether the tool should be offered as a chargeable accessory or bundled with the manifold kit, and whether the customer would accept the 30-minute target.",
+    "note": "Adds commercial uncertainty over accessory versus bundle and customer acceptance of target.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N18"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Work started 6 May 2024 under project FTS-2405.",
+    "note": "Adds work start date 6 May 2024 under project FTS-2405.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N19"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The first handheld prototype was built by 3 June using a four-button enclosure and the existing CAN dictionary.",
+    "note": "Adds first handheld prototype by 3 June using four-button enclosure and CAN dictionary.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "consumables"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N20"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "A usability trial on 8 July with two Brackenwell engineers found that the menu order did not match their commissioning sequence; we reordered the parameters and added a quick-start page by 26 July.",
+    "note": "Adds 8 July usability trial, parameter reorder and quick-start page by 26 July.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N21"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The CAN mapping took longer than planned: the proprietary message set required a translation layer, which was completed on 30 August without a firmware change.",
+    "note": "Adds CAN translation layer completed 30 August without firmware change.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N22"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "A three-site trial ran from 14 October.",
+    "note": "Adds three-site trial from 14 October.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N23"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Two sites met the 30-minute target; the third took 45 minutes because the installer could not find the signed-record step, so we simplified the display on 4 November.",
+    "note": "Adds trial results: two sites met target, third took 45 minutes; display simplified 4 November.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N24"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Brackenwell accepted the tool on 6 December 2024.",
+    "note": "Adds Brackenwell acceptance on 6 December 2024.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N25"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "R&D stopped on 6 December 2024; routine production tooling and the customer handover pack began on 9 December 2024.",
+    "note": "Adds R&D stop 6 December and routine production/handover start 9 December 2024.",
+    "tags": [
+     "new_fact",
+     "routine_work",
+     "boundary_tightened"
+    ],
+    "cost_categories": []
+   }
+  ]
+ }
+}

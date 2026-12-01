@@ -1,0 +1,190 @@
+{
+ "key": "f8a8a7f2ea5a5effe7a1",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:36:27",
+ "seconds": 16.5,
+ "attempt": 1,
+ "meta": {
+  "pair": "N099",
+  "project": "Project Kestrel: cross-jurisdictional regulatory change impact mapping"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Project Kestrel: cross-jurisdictional regulatory change impact mapping\nProject in the AMENDED claim: Project Kestrel: cross-jurisdictional regulatory change impact mapping\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO1: At the start of the accounting period (August 2023), we had a working contract-analysis prototype (PRJ-CA-17) built on a fine-tuned open-source language model and a rules engine for clause classification.\nO2: In July 2023 baseline testing on a 4,200-document internal corpus achieved 0.71 F1 for clause extraction but only 48% recall on obligations introduced by amendments across two or more instruments.\nO3: Regulatory change tracking relied on keyword alerts and analyst triage; in a timed exercise, analysts took an average of 37 minutes per instrument to identify affected clauses, with high inter-analyst variance.\nO4: Published legal retrieval benchmarks reported strong results on single-jurisdiction retrieval but did not provide a reliable method for mapping cross-jurisdictional amendments to specific contractual obligations.\nO5: We had no validated approach for propagating a change in one regime (for example, an update to the UK money-laundering regulations) through to affected clauses in third-country supply contracts.\nO6: The baseline was therefore a mixture of a prototype extractor and manual processes, with no integrated impact map.\nNEW sentences not present unchanged in the original:\nN1: When the accounting period opened in August 2023 we held a working contract-analysis prototype (PRJ-CA-17), built on a fine-tuned open-source language model with a rules engine for clause classification.\nN2: Baseline testing in July 2023 on an internal corpus of 4,200 documents returned 0.71 F1 for clause extraction, but recall on obligations introduced by amendments spanning two or more instruments was only 48%.\nN3: Regulatory change tracking at that point depended on keyword alerts and analyst triage; in a timed exercise analysts averaged 37 minutes per instrument to identify affected clauses, with wide variation between analysts.\nN4: Published legal retrieval benchmarks reported strong results for single-jurisdiction retrieval, but offered no dependable method for mapping cross-jurisdictional amendments onto specific contractual obligations.\nN5: We had no validated way of propagating a change in one regime — an update to the UK money-laundering regulations, say — through to the affected clauses of third-country supply contracts.\nN6: The baseline was therefore part extractor, part manual process, and there was no integrated impact map.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO7: The project sought to advance from the July 2023 baseline to a system that could, by the end of the period, process a set of regulatory instruments across three jurisdictions (UK, EU, Singapore) and produce an auditable impact map linking each material change to affected contract clauses.\nO8: The specific advance was a capability to reach at least 85% recall on a held-out set of 300 manually curated novel obligations while maintaining precision at or above 0.80, and to reduce analyst review time for a 60-instrument batch from 37 minutes per instrument to under 12 minutes.\nO9: We also sought a deterministic, versioned mapping layer that could reproduce the same clause-to-obligation links for a given instrument version, with an audit trail.\nO10: The advance was not a general chatbot or a search interface; it was the combination of cross-jurisdictional obligation extraction, amendment propagation and reproducible impact mapping in one pipeline.\nO11: Success would be demonstrated by benchmark runs on an independent labelled set and by a shadow-mode pilot with the compliance operations team.\nNEW sentences not present unchanged in the original:\nN7: The project set out to move from that July 2023 baseline to a system able, by the end of the period, to process a set of regulatory instruments across three jurisdictions (UK, EU and Singapore) and produce an auditable impact map linking each material change to the contract clauses it affects.\nN8: The advance we sought was specific: recall of at least 85% on a held-out set of 300 manually curated novel obligations while holding precision at or above 0.80, and a reduction in analyst review time for a 60-instrument batch from 37 minutes per instrument to under 12 minutes.\nN9: We also wanted a deterministic, versioned mapping layer able to reproduce identical clause-to-obligation links for a given instrument version, together with an audit trail.\nN10: This was not a general-purpose chatbot or a search interface; the advance lay in combining cross-jurisdictional obligation extraction, amendment propagation and reproducible impact mapping in a single pipeline.\nN11: Success would be shown by benchmark runs against an independent labelled set and by a shadow-mode pilot with the compliance operations team.",
+ "usage": {
+  "completion_tokens": 3795,
+  "prompt_tokens": 1995,
+  "total_tokens": 5790,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2280
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1227
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\"],\"new\":[\"N1\"],\"label\":\"reworded\",\"old_quote\":\"At the start of the accounting period (August 2023), we had a working contract-analysis prototype (PRJ-CA-17) built on a fine-tuned open-source language model and a rules engine for clause classification.\",\"new_quote\":\"When the accounting period opened in August 2023 we held a working contract-analysis prototype (PRJ-CA-17), built on a fine-tuned open-source language model with a rules engine for clause classification.\",\"note\":\"Reworded the opening baseline statement; same prototype, date and technology detail.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N2\"],\"label\":\"reworded\",\"old_quote\":\"In July 2023 baseline testing on a 4,200-document internal corpus achieved 0.71 F1 for clause extraction but only 48% recall on obligations introduced by amendments across two or more instruments.\",\"new_quote\":\"Baseline testing in July 2023 on an internal corpus of 4,200 documents returned 0.71 F1 for clause extraction, but recall on obligations introduced by amendments spanning two or more instruments was only 48%.\",\"note\":\"Reworded baseline test results; same dates, corpus size, F1 and recall.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N3\"],\"label\":\"reworded\",\"old_quote\":\"Regulatory change tracking relied on keyword alerts and analyst triage; in a timed exercise, analysts took an average of 37 minutes per instrument to identify affected clauses, with high inter-analyst variance.\",\"new_quote\":\"Regulatory change tracking at that point depended on keyword alerts and analyst triage; in a timed exercise analysts averaged 37 minutes per instrument to identify affected clauses, with wide variation between analysts.\",\"note\":\"Reworded process baseline; same 37-minute average and analyst variation.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N4\"],\"label\":\"reworded\",\"old_quote\":\"Published legal retrieval benchmarks reported strong results on single-jurisdiction retrieval but did not provide a reliable method for mapping cross-jurisdictional amendments to specific contractual obligations.\",\"new_quote\":\"Published legal retrieval benchmarks reported strong results for single-jurisdiction retrieval, but offered no dependable method for mapping cross-jurisdictional amendments onto specific contractual obligations.\",\"note\":\"Reworded the benchmark gap; same meaning.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N5\"],\"label\":\"reworded\",\"old_quote\":\"We had no validated approach for propagating a change in one regime (for example, an update to the UK money-laundering regulations) through to affected clauses in third-country supply contracts.\",\"new_quote\":\"We had no validated way of propagating a change in one regime — an update to the UK money-laundering regulations, say — through to the affected clauses of third-country supply contracts.\",\"note\":\"Reworded the lack of a validated propagation approach; same example and scope.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[\"N6\"],\"label\":\"reworded\",\"old_quote\":\"The baseline was therefore a mixture of a prototype extractor and manual processes, with no integrated impact map.\",\"new_quote\":\"The baseline was therefore part extractor, part manual process, and there was no integrated impact map.\",\"note\":\"Reworded the baseline summary; same prototype/manual mix and missing impact map.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N7\"],\"label\":\"reworded\",\"old_quote\":\"The project sought to advance from the July 2023 baseline to a system that could, by the end of the period, process a set of regulatory instruments across three jurisdictions (UK, EU, Singapore) and produce an auditable impact map linking each material change to affected contract clauses.\",\"new_quote\":\"The project set out to move from that July 2023 baseline to a system able, by the end of the period, to process a set of regulatory instruments across three jurisdictions (UK, EU and Singapore) and produce an auditable impact map linking each material change to the contract clauses it affects.\",\"note\":\"Reworded the project objective; same jurisdictions, timing and impact-map aim.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[\"N8\"],\"label\":\"reworded\",\"old_quote\":\"The specific advance was a capability to reach at least 85% recall on a held-out set of 300 manually curated novel obligations while maintaining precision at or above 0.80, and to reduce analyst review time for a 60-instrument batch from 37 minutes per instrument to under 12 minutes.\",\"new_quote\":\"The advance we sought was specific: recall of at least 85% on a held-out set of 300 manually curated novel obligations while holding precision at or above 0.80, and a reduction in analyst review time for a 60-instrument batch from 37 minutes per instrument to under 12 minutes.\",\"note\":\"Reworded the target metrics; same recall, precision, batch size and time reduction.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N9\"],\"label\":\"reworded\",\"old_quote\":\"We also sought a deterministic, versioned mapping layer that could reproduce the same clause-to-obligation links for a given instrument version, with an audit trail.\",\"new_quote\":\"We also wanted a deterministic, versioned mapping layer able to reproduce identical clause-to-obligation links for a given instrument version, together with an audit trail.\",\"note\":\"Reworded the mapping-layer aim; same determinism, versioning and audit trail.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O10\"],\"new\":[\"N10\"],\"label\":\"reworded\",\"old_quote\":\"The advance was not a general chatbot or a search interface; it was the combination of cross-jurisdictional obligation extraction, amendment propagation and reproducible impact mapping in one pipeline.\",\"new_quote\":\"This was not a general-purpose chatbot or a search interface; the advance lay in combining cross-jurisdictional obligation extraction, amendment propagation and reproducible impact mapping in a single pipeline.\",\"note\":\"Reworded the advance definition; same distinction from chatbot/search and same pipeline scope.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O11\"],\"new\":[\"N11\"],\"label\":\"reworded\",\"old_quote\":\"Success would be demonstrated by benchmark runs on an independent labelled set and by a shadow-mode pilot with the compliance operations team.\",\"new_quote\":\"Success would be shown by benchmark runs against an independent labelled set and by a shadow-mode pilot with the compliance operations team.\",\"note\":\"Reworded the success-validation statement; same benchmarks and shadow-mode pilot.\",\"tags\":[],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "At the start of the accounting period (August 2023), we had a working contract-analysis prototype (PRJ-CA-17) built on a fine-tuned open-source language model and a rules engine for clause classification.",
+    "new_quote": "When the accounting period opened in August 2023 we held a working contract-analysis prototype (PRJ-CA-17), built on a fine-tuned open-source language model with a rules engine for clause classification.",
+    "note": "Reworded the opening baseline statement; same prototype, date and technology detail.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "In July 2023 baseline testing on a 4,200-document internal corpus achieved 0.71 F1 for clause extraction but only 48% recall on obligations introduced by amendments across two or more instruments.",
+    "new_quote": "Baseline testing in July 2023 on an internal corpus of 4,200 documents returned 0.71 F1 for clause extraction, but recall on obligations introduced by amendments spanning two or more instruments was only 48%.",
+    "note": "Reworded baseline test results; same dates, corpus size, F1 and recall.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "Regulatory change tracking relied on keyword alerts and analyst triage; in a timed exercise, analysts took an average of 37 minutes per instrument to identify affected clauses, with high inter-analyst variance.",
+    "new_quote": "Regulatory change tracking at that point depended on keyword alerts and analyst triage; in a timed exercise analysts averaged 37 minutes per instrument to identify affected clauses, with wide variation between analysts.",
+    "note": "Reworded process baseline; same 37-minute average and analyst variation.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "Published legal retrieval benchmarks reported strong results on single-jurisdiction retrieval but did not provide a reliable method for mapping cross-jurisdictional amendments to specific contractual obligations.",
+    "new_quote": "Published legal retrieval benchmarks reported strong results for single-jurisdiction retrieval, but offered no dependable method for mapping cross-jurisdictional amendments onto specific contractual obligations.",
+    "note": "Reworded the benchmark gap; same meaning.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "We had no validated approach for propagating a change in one regime (for example, an update to the UK money-laundering regulations) through to affected clauses in third-country supply contracts.",
+    "new_quote": "We had no validated way of propagating a change in one regime — an update to the UK money-laundering regulations, say — through to the affected clauses of third-country supply contracts.",
+    "note": "Reworded the lack of a validated propagation approach; same example and scope.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "reworded",
+    "old_quote": "The baseline was therefore a mixture of a prototype extractor and manual processes, with no integrated impact map.",
+    "new_quote": "The baseline was therefore part extractor, part manual process, and there was no integrated impact map.",
+    "note": "Reworded the baseline summary; same prototype/manual mix and missing impact map.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "The project sought to advance from the July 2023 baseline to a system that could, by the end of the period, process a set of regulatory instruments across three jurisdictions (UK, EU, Singapore) and produce an auditable impact map linking each material change to affected contract clauses.",
+    "new_quote": "The project set out to move from that July 2023 baseline to a system able, by the end of the period, to process a set of regulatory instruments across three jurisdictions (UK, EU and Singapore) and produce an auditable impact map linking each material change to the contract clauses it affects.",
+    "note": "Reworded the project objective; same jurisdictions, timing and impact-map aim.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "The specific advance was a capability to reach at least 85% recall on a held-out set of 300 manually curated novel obligations while maintaining precision at or above 0.80, and to reduce analyst review time for a 60-instrument batch from 37 minutes per instrument to under 12 minutes.",
+    "new_quote": "The advance we sought was specific: recall of at least 85% on a held-out set of 300 manually curated novel obligations while holding precision at or above 0.80, and a reduction in analyst review time for a 60-instrument batch from 37 minutes per instrument to under 12 minutes.",
+    "note": "Reworded the target metrics; same recall, precision, batch size and time reduction.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "reworded",
+    "old_quote": "We also sought a deterministic, versioned mapping layer that could reproduce the same clause-to-obligation links for a given instrument version, with an audit trail.",
+    "new_quote": "We also wanted a deterministic, versioned mapping layer able to reproduce identical clause-to-obligation links for a given instrument version, together with an audit trail.",
+    "note": "Reworded the mapping-layer aim; same determinism, versioning and audit trail.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "reworded",
+    "old_quote": "The advance was not a general chatbot or a search interface; it was the combination of cross-jurisdictional obligation extraction, amendment propagation and reproducible impact mapping in one pipeline.",
+    "new_quote": "This was not a general-purpose chatbot or a search interface; the advance lay in combining cross-jurisdictional obligation extraction, amendment propagation and reproducible impact mapping in a single pipeline.",
+    "note": "Reworded the advance definition; same distinction from chatbot/search and same pipeline scope.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "reworded",
+    "old_quote": "Success would be demonstrated by benchmark runs on an independent labelled set and by a shadow-mode pilot with the compliance operations team.",
+    "new_quote": "Success would be shown by benchmark runs against an independent labelled set and by a shadow-mode pilot with the compliance operations team.",
+    "note": "Reworded the success-validation statement; same benchmarks and shadow-mode pilot.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

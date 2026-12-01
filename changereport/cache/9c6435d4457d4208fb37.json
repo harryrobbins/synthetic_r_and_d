@@ -1,0 +1,204 @@
+{
+ "key": "9c6435d4457d4208fb37",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:38:30",
+ "seconds": 29.1,
+ "attempt": 1,
+ "meta": {
+  "pair": "L008v2",
+  "project": "STRATA, residual-stress-aware adaptive machining of thin-walled aerospace casings"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: STRATA, residual-stress-aware adaptive machining of thin-walled aerospace casings\nProject in the AMENDED claim: STRATA, residual-stress-aware adaptive machining of thin-walled aerospace casings\n\n### field_science_technology (Field of science or technology)\nOLD sentences not present unchanged in the amended text:\nO1: Manufacturing engineering: materials processing and precision machining of nickel-based superalloys and titanium alloys, with computational mechanics (finite element analysis of residual stress redistribution) and metrology.\nNEW sentences not present unchanged in the original:\nN1: Manufacturing engineering, covering materials processing and precision machining of nickel-based superalloys and titanium alloys, together with computational mechanics (finite element analysis of residual stress redistribution) and metrology.\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO2: At the start of the project, 1 November 2023, the published state of the art treated machining distortion of thin-walled forged and ring-rolled components as a problem of initial residual stress.\nO3: Contour, slitting and diffraction methods can map that stress in a sacrificial part, and finite element models using element deactivation can predict distortion when the initial stress field is assumed (Withers and Bhadeshia, 2001; Schajer, 2013).\nO4: Commercial CAM systems offer fixed geometric offsets and stress-relief annealing cycles, but no capability to infer the initial stress state of an individual blank non-destructively or to adapt finishing toolpaths to it.\nO5: The company's own best practice, a stress-relief anneal, symmetric roughing and manual iterative finishing with CMM feedback, delivered first-pass conformance of 71%, scrap of 14% and rework of 15% on thin-walled Inconel 718 and Ti-6Al-4V casings (1.2 to 2.0 mm walls, 310 to 480 mm diameter).\nNEW sentences not present unchanged in the original:\nN2: When the project began on 1 November 2023, the published literature framed machining distortion in thin-walled forged and ring-rolled parts as a question of the initial residual stress.\nN3: Contour, slitting and diffraction techniques can chart that stress in a sacrificial specimen, while finite element models based on element deactivation can forecast distortion once the starting stress field is taken as given (Withers and Bhadeshia, 2001; Schajer, 2013).\nN4: Commercial CAM packages supply fixed geometric offsets and stress-relief annealing cycles, yet none can work out the starting stress of a single blank without destroying it, nor can they tailor finishing toolpaths to that stress.\nN5: The firm's established routine (stress-relief annealing, balanced roughing, then hand-run finishing passes guided by CMM readings) produced first-pass conformance of 71%, scrap of 14% and rework of 15% on thin-walled Inconel 718 and Ti-6Al-4V casings (1.2 to 2.0 mm walls, 310 to 480 mm diameter).\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO6: A machining method that predicts and compensates the distortion of each individual blank without destructive testing of production parts.\nO7: Specifically: (i) a non-destructive or minimally invasive means of characterising the initial residual stress field of a blank to within 40 MPa; (ii) a finite element model, calibrated to that characterisation and to machining-induced surface layer stresses, that predicts final circularity error to within 0.02 mm RMS; and (iii) an adaptive finishing toolpath strategy, executed on a production machine tool without regenerative chatter, that achieves first-pass conformance of at least 92% (circularity 0.05 mm, flatness 0.04 mm) and scrap of no more than 3%.\nO8: No such combined capability is described in the published literature or available in commercial software.\nNEW sentences not present unchanged in the original:\nN6: The sought-after result was a machining method able to forecast and correct the distortion of every individual blank without destructively testing production parts.\nN7: In concrete terms, the aim had three parts: (i) a non-destructive or minimally invasive way of characterising a blank's initial residual stress field to within 40 MPa; (ii) a finite element model, calibrated against that characterisation and against machining-induced surface layer stresses, predicting final circularity error to within 0.02 mm RMS; and (iii) an adaptive finishing toolpath strategy that runs on a production machine tool without regenerative chatter and reaches first-pass conformance of at least 92% (circularity 0.05 mm, flatness 0.04 mm) with scrap no higher than 3%.\nN8: Neither the published literature nor commercial software offers this combination of capabilities.\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO9: (1) Whether the initial residual stress state of a ring-rolled blank could be inferred, to the accuracy needed, from a non-destructive measurement such as ultrasonic acoustoelastic time-of-flight, given that texture and grain size in nickel-alloy forgings confound the stress signal.\nO10: (2) Whether a finite element model could predict final distortion to within 0.02 mm when the contributions of initial stress, machining-induced layer stress, fixture compliance and clamp sequence interact in a wall only 1.2 mm thick, where the stiffness changes continuously as material is removed.\nO11: (3) Whether toolpath offsets could be updated between roughing and finishing without destabilising the cut, since the dynamic stiffness and modal frequencies of the casing change as the wall thins, and no stability data exist for these geometries.\nNEW sentences not present unchanged in the original:\nN9: (1) Whether a non-destructive measurement, such as ultrasonic acoustoelastic time-of-flight, could recover a ring-rolled blank's initial residual stress accurately enough, given that texture and grain size in nickel-alloy forgings muddy the stress signal.\nN10: (2) Whether a finite element model could get final distortion within 0.02 mm once initial stress, machining-induced layer stress, fixture compliance and clamp sequence are all interacting in a wall just 1.2 mm thick, whose stiffness keeps changing as material comes off.\nN11: (3) Whether toolpath offsets could be changed between roughing and finishing without making the cut unstable.\nN12: The casing's dynamic stiffness and modal frequencies shift as the wall thins, and no stability data existed for these geometries.",
+ "usage": {
+  "completion_tokens": 6785,
+  "prompt_tokens": 2359,
+  "total_tokens": 9144,
+  "completion_tokens_details": {
+   "reasoning_tokens": 4911
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 896
+  },
+  "prompt_cache_hit_tokens": 896,
+  "prompt_cache_miss_tokens": 1463
+ },
+ "raw_content": "{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"reworded\", \"old_quote\": \"Manufacturing engineering: materials processing and precision machining of nickel-based superalloys and titanium alloys, with computational mechanics (finite element analysis of residual stress redistribution) and metrology.\", \"new_quote\": \"Manufacturing engineering, covering materials processing and precision machining of nickel-based superalloys and titanium alloys, together with computational mechanics (finite element analysis of residual stress redistribution) and metrology.\", \"note\": \"Field of science wording reworked; no scope change.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O2\"], \"new\": [\"N2\"], \"label\": \"reworded\", \"old_quote\": \"At the start of the project, 1 November 2023, the published state of the art treated machining distortion of thin-walled forged and ring-rolled components as a problem of initial residual stress.\", \"new_quote\": \"When the project began on 1 November 2023, the published literature framed machining distortion in thin-walled forged and ring-rolled parts as a question of the initial residual stress.\", \"note\": \"Date and baseline content unchanged; wording reworked.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O3\"], \"new\": [\"N3\"], \"label\": \"reworded\", \"old_quote\": \"Contour, slitting and diffraction methods can map that stress in a sacrificial part, and finite element models using element deactivation can predict distortion when the initial stress field is assumed (Withers and Bhadeshia, 2001; Schajer, 2013).\", \"new_quote\": \"Contour, slitting and diffraction techniques can chart that stress in a sacrificial specimen, while finite element models based on element deactivation can forecast distortion once the starting stress field is taken as given (Withers and Bhadeshia, 2001; Schajer, 2013).\", \"note\": \"Same prior-art methods and limitations, reworded.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O4\"], \"new\": [\"N4\"], \"label\": \"reworded\", \"old_quote\": \"Commercial CAM systems offer fixed geometric offsets and stress-relief annealing cycles, but no capability to infer the initial stress state of an individual blank non-destructively or to adapt finishing toolpaths to it.\", \"new_quote\": \"Commercial CAM packages supply fixed geometric offsets and stress-relief annealing cycles, yet none can work out the starting stress of a single blank without destroying it, nor can they tailor finishing toolpaths to that stress.\", \"note\": \"Same CAM capability gap, reworded.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O5\"], \"new\": [\"N5\"], \"label\": \"reworded\", \"old_quote\": \"The company's own best practice, a stress-relief anneal, symmetric roughing and manual iterative finishing with CMM feedback, delivered first-pass conformance of 71%, scrap of 14% and rework of 15% on thin-walled Inconel 718 and Ti-6Al-4V casings (1.2 to 2.0 mm walls, 310 to 480 mm diameter).\", \"new_quote\": \"The firm's established routine (stress-relief annealing, balanced roughing, then hand-run finishing passes guided by CMM readings) produced first-pass conformance of 71%, scrap of 14% and rework of 15% on thin-walled Inconel 718 and Ti-6Al-4V casings (1.2 to 2.0 mm walls, 310 to 480 mm diameter).\", \"note\": \"Same baseline metrics and practices, reworded.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O6\"], \"new\": [\"N6\"], \"label\": \"reworded\", \"old_quote\": \"A machining method that predicts and compensates the distortion of each individual blank without destructive testing of production parts.\", \"new_quote\": \"The sought-after result was a machining method able to forecast and correct the distortion of every individual blank without destructively testing production parts.\", \"note\": \"Advance sought reworded; same scope.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O7\"], \"new\": [\"N7\"], \"label\": \"reworded\", \"old_quote\": \"Specifically: (i) a non-destructive or minimally invasive means of characterising the initial residual stress field of a blank to within 40 MPa; (ii) a finite element model, calibrated to that characterisation and to machining-induced surface layer stresses, that predicts final circularity error to within 0.02 mm RMS; and (iii) an adaptive finishing toolpath strategy, executed on a production machine tool without regenerative chatter, that achieves first-pass conformance of at least 92% (circularity 0.05 mm, flatness 0.04 mm) and scrap of no more than 3%.\", \"new_quote\": \"In concrete terms, the aim had three parts: (i) a non-destructive or minimally invasive way of characterising a blank's initial residual stress field to within 40 MPa; (ii) a finite element model, calibrated against that characterisation and against machining-induced surface layer stresses, predicting final circularity error to within 0.02 mm RMS; and (iii) an adaptive finishing toolpath strategy that runs on a production machine tool without regenerative chatter and reaches first-pass conformance of at least 92% (circularity 0.05 mm, flatness 0.04 mm) with scrap no higher than 3%.\", \"note\": \"Targets and thresholds unchanged; wording reworded.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O8\"], \"new\": [\"N8\"], \"label\": \"reworded\", \"old_quote\": \"No such combined capability is described in the published literature or available in commercial software.\", \"new_quote\": \"Neither the published literature nor commercial software offers this combination of capabilities.\", \"note\": \"Same novelty statement, reworded.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O9\"], \"new\": [\"N9\"], \"label\": \"reworded\", \"old_quote\": \"(1) Whether the initial residual stress state of a ring-rolled blank could be inferred, to the accuracy needed, from a non-destructive measurement such as ultrasonic acoustoelastic time-of-flight, given that texture and grain size in nickel-alloy forgings confound the stress signal.\", \"new_quote\": \"(1) Whether a non-destructive measurement, such as ultrasonic acoustoelastic time-of-flight, could recover a ring-rolled blank's initial residual stress accurately enough, given that texture and grain size in nickel-alloy forgings muddy the stress signal.\", \"note\": \"Same uncertainty about stress inference, reworded.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O10\"], \"new\": [\"N10\"], \"label\": \"reworded\", \"old_quote\": \"(2) Whether a finite element model could predict final distortion to within 0.02 mm when the contributions of initial stress, machining-induced layer stress, fixture compliance and clamp sequence interact in a wall only 1.2 mm thick, where the stiffness changes continuously as material is removed.\", \"new_quote\": \"(2) Whether a finite element model could get final distortion within 0.02 mm once initial stress, machining-induced layer stress, fixture compliance and clamp sequence are all interacting in a wall just 1.2 mm thick, whose stiffness keeps changing as material comes off.\", \"note\": \"Same FE prediction uncertainty, reworded.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O11\"], \"new\": [\"N11\"], \"label\": \"reworded\", \"old_quote\": \"(3) Whether toolpath offsets could be updated between roughing and finishing without destabilising the cut\", \"new_quote\": \"(3) Whether toolpath offsets could be changed between roughing and finishing without making the cut unstable.\", \"note\": \"Toolpath stability question reworded; same uncertainty.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O11\"], \"new\": [\"N12\"], \"label\": \"reworded\", \"old_quote\": \"since the dynamic stiffness and modal frequencies of the casing change as the wall thins, and no stability data exist for these geometries.\", \"new_quote\": \"The casing's dynamic stiffness and modal frequencies shift as the wall thins, and no stability data existed for these geometries.\", \"note\": \"Reason clause split out; same dynamic stability facts.\", \"tags\": [], \"cost_categories\": []}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "Manufacturing engineering: materials processing and precision machining of nickel-based superalloys and titanium alloys, with computational mechanics (finite element analysis of residual stress redistribution) and metrology.",
+    "new_quote": "Manufacturing engineering, covering materials processing and precision machining of nickel-based superalloys and titanium alloys, together with computational mechanics (finite element analysis of residual stress redistribution) and metrology.",
+    "note": "Field of science wording reworked; no scope change.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "At the start of the project, 1 November 2023, the published state of the art treated machining distortion of thin-walled forged and ring-rolled components as a problem of initial residual stress.",
+    "new_quote": "When the project began on 1 November 2023, the published literature framed machining distortion in thin-walled forged and ring-rolled parts as a question of the initial residual stress.",
+    "note": "Date and baseline content unchanged; wording reworked.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "Contour, slitting and diffraction methods can map that stress in a sacrificial part, and finite element models using element deactivation can predict distortion when the initial stress field is assumed (Withers and Bhadeshia, 2001; Schajer, 2013).",
+    "new_quote": "Contour, slitting and diffraction techniques can chart that stress in a sacrificial specimen, while finite element models based on element deactivation can forecast distortion once the starting stress field is taken as given (Withers and Bhadeshia, 2001; Schajer, 2013).",
+    "note": "Same prior-art methods and limitations, reworded.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "Commercial CAM systems offer fixed geometric offsets and stress-relief annealing cycles, but no capability to infer the initial stress state of an individual blank non-destructively or to adapt finishing toolpaths to it.",
+    "new_quote": "Commercial CAM packages supply fixed geometric offsets and stress-relief annealing cycles, yet none can work out the starting stress of a single blank without destroying it, nor can they tailor finishing toolpaths to that stress.",
+    "note": "Same CAM capability gap, reworded.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "The company's own best practice, a stress-relief anneal, symmetric roughing and manual iterative finishing with CMM feedback, delivered first-pass conformance of 71%, scrap of 14% and rework of 15% on thin-walled Inconel 718 and Ti-6Al-4V casings (1.2 to 2.0 mm walls, 310 to 480 mm diameter).",
+    "new_quote": "The firm's established routine (stress-relief annealing, balanced roughing, then hand-run finishing passes guided by CMM readings) produced first-pass conformance of 71%, scrap of 14% and rework of 15% on thin-walled Inconel 718 and Ti-6Al-4V casings (1.2 to 2.0 mm walls, 310 to 480 mm diameter).",
+    "note": "Same baseline metrics and practices, reworded.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "reworded",
+    "old_quote": "A machining method that predicts and compensates the distortion of each individual blank without destructive testing of production parts.",
+    "new_quote": "The sought-after result was a machining method able to forecast and correct the distortion of every individual blank without destructively testing production parts.",
+    "note": "Advance sought reworded; same scope.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "Specifically: (i) a non-destructive or minimally invasive means of characterising the initial residual stress field of a blank to within 40 MPa; (ii) a finite element model, calibrated to that characterisation and to machining-induced surface layer stresses, that predicts final circularity error to within 0.02 mm RMS; and (iii) an adaptive finishing toolpath strategy, executed on a production machine tool without regenerative chatter, that achieves first-pass conformance of at least 92% (circularity 0.05 mm, flatness 0.04 mm) and scrap of no more than 3%.",
+    "new_quote": "In concrete terms, the aim had three parts: (i) a non-destructive or minimally invasive way of characterising a blank's initial residual stress field to within 40 MPa; (ii) a finite element model, calibrated against that characterisation and against machining-induced surface layer stresses, predicting final circularity error to within 0.02 mm RMS; and (iii) an adaptive finishing toolpath strategy that runs on a production machine tool without regenerative chatter and reaches first-pass conformance of at least 92% (circularity 0.05 mm, flatness 0.04 mm) with scrap no higher than 3%.",
+    "note": "Targets and thresholds unchanged; wording reworded.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "No such combined capability is described in the published literature or available in commercial software.",
+    "new_quote": "Neither the published literature nor commercial software offers this combination of capabilities.",
+    "note": "Same novelty statement, reworded.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "reworded",
+    "old_quote": "(1) Whether the initial residual stress state of a ring-rolled blank could be inferred, to the accuracy needed, from a non-destructive measurement such as ultrasonic acoustoelastic time-of-flight, given that texture and grain size in nickel-alloy forgings confound the stress signal.",
+    "new_quote": "(1) Whether a non-destructive measurement, such as ultrasonic acoustoelastic time-of-flight, could recover a ring-rolled blank's initial residual stress accurately enough, given that texture and grain size in nickel-alloy forgings muddy the stress signal.",
+    "note": "Same uncertainty about stress inference, reworded.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "reworded",
+    "old_quote": "(2) Whether a finite element model could predict final distortion to within 0.02 mm when the contributions of initial stress, machining-induced layer stress, fixture compliance and clamp sequence interact in a wall only 1.2 mm thick, where the stiffness changes continuously as material is removed.",
+    "new_quote": "(2) Whether a finite element model could get final distortion within 0.02 mm once initial stress, machining-induced layer stress, fixture compliance and clamp sequence are all interacting in a wall just 1.2 mm thick, whose stiffness keeps changing as material comes off.",
+    "note": "Same FE prediction uncertainty, reworded.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "reworded",
+    "old_quote": "(3) Whether toolpath offsets could be updated between roughing and finishing without destabilising the cut",
+    "new_quote": "(3) Whether toolpath offsets could be changed between roughing and finishing without making the cut unstable.",
+    "note": "Toolpath stability question reworded; same uncertainty.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "reworded",
+    "old_quote": "since the dynamic stiffness and modal frequencies of the casing change as the wall thins, and no stability data exist for these geometries.",
+    "new_quote": "The casing's dynamic stiffness and modal frequencies shift as the wall thins, and no stability data existed for these geometries.",
+    "note": "Reason clause split out; same dynamic stability facts.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

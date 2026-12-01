@@ -1,0 +1,120 @@
+{
+ "key": "5b53d80ecc549655c29d",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:34:41",
+ "seconds": 10.3,
+ "attempt": 1,
+ "meta": {
+  "pair": "N091",
+  "project": "Query routing for retrieval-augmented long-document assistants"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Query routing for retrieval-augmented long-document assistants\nProject in the AMENDED claim: Query routing for retrieval-augmented long-document assistants\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO14: Hypothesis: a two-stage router using query length and entity density would beat a single hybrid index.\nO15: In June 2023 the first classifier collapsed rare table intents and recall fell to 0.58.\nO16: In August a cascade reached 0.69 recall at 2.4 s p95, failing latency.\nO17: In October a shard-aware pruning pass recovered recall to 0.74 but lost 5% on tables.\nO18: In January 2024 we replaced the classifier with a three-feature rule plus calibrated threshold, reaching 0.79 recall and 780 ms p95 on the hold-out set.\nO19: R&D stopped on 16 February 2024; subsequent index tuning, load testing and deployment were routine engineering.\nNEW sentences not present unchanged in the original:\nN14: The hypothesis we adopted was that a two-stage router drawing on query length and entity density would outperform a single hybrid index.\nN15: The first classifier, built in June 2023, collapsed rare table intents and recall fell to 0.58.\nN16: A cascade design trialled in August reached 0.69 recall but at 2.4 s p95, which failed the latency requirement.\nN17: A shard-aware pruning pass introduced in October recovered recall to 0.74 at the cost of 5% on tables.\nN18: In January 2024 the classifier was replaced by a three-feature rule with a calibrated threshold, which delivered 0.79 recall and 780 ms p95 on the hold-out set.\nN19: R&D ceased on 16 February 2024; the index tuning, load testing and deployment that followed were routine engineering.",
+ "usage": {
+  "completion_tokens": 1546,
+  "prompt_tokens": 1394,
+  "total_tokens": 2940,
+  "completion_tokens_details": {
+   "reasoning_tokens": 819
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 626
+ },
+ "raw_content": "{\"items\": [{\"old\": [\"O14\"], \"new\": [\"N14\"], \"label\": \"reworded\", \"old_quote\": \"Hypothesis: a two-stage router using query length and entity density would beat a single hybrid index.\", \"new_quote\": \"The hypothesis we adopted was that a two-stage router drawing on query length and entity density would outperform a single hybrid index.\", \"note\": \"Same hypothesis restated: 'would beat' becomes 'would outperform', 'we adopted' added.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O15\"], \"new\": [\"N15\"], \"label\": \"reworded\", \"old_quote\": \"In June 2023 the first classifier collapsed rare table intents and recall fell to 0.58.\", \"new_quote\": \"The first classifier, built in June 2023, collapsed rare table intents and recall fell to 0.58.\", \"note\": \"Same June 2023 classifier failure and 0.58 recall, rephrased.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O16\"], \"new\": [\"N16\"], \"label\": \"reworded\", \"old_quote\": \"In August a cascade reached 0.69 recall at 2.4 s p95, failing latency.\", \"new_quote\": \"A cascade design trialled in August reached 0.69 recall but at 2.4 s p95, which failed the latency requirement.\", \"note\": \"Same August cascade, 0.69 recall and 2.4 s p95 latency failure.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O17\"], \"new\": [\"N17\"], \"label\": \"reworded\", \"old_quote\": \"In October a shard-aware pruning pass recovered recall to 0.74 but lost 5% on tables.\", \"new_quote\": \"A shard-aware pruning pass introduced in October recovered recall to 0.74 at the cost of 5% on tables.\", \"note\": \"Same October pruning pass, 0.74 recall and 5% table loss.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O18\"], \"new\": [\"N18\"], \"label\": \"reworded\", \"old_quote\": \"In January 2024 we replaced the classifier with a three-feature rule plus calibrated threshold, reaching 0.79 recall and 780 ms p95 on the hold-out set.\", \"new_quote\": \"In January 2024 the classifier was replaced by a three-feature rule with a calibrated threshold, which delivered 0.79 recall and 780 ms p95 on the hold-out set.\", \"note\": \"Same January 2024 replacement and identical recall/latency results, passive voice.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O19\"], \"new\": [\"N19\"], \"label\": \"reworded\", \"old_quote\": \"R&D stopped on 16 February 2024; subsequent index tuning, load testing and deployment were routine engineering.\", \"new_quote\": \"R&D ceased on 16 February 2024; the index tuning, load testing and deployment that followed were routine engineering.\", \"note\": \"Same end date and same routine follow-on work, 'stopped' becomes 'ceased'.\", \"tags\": [], \"cost_categories\": []}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [
+     "N14"
+    ],
+    "label": "reworded",
+    "old_quote": "Hypothesis: a two-stage router using query length and entity density would beat a single hybrid index.",
+    "new_quote": "The hypothesis we adopted was that a two-stage router drawing on query length and entity density would outperform a single hybrid index.",
+    "note": "Same hypothesis restated: 'would beat' becomes 'would outperform', 'we adopted' added.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O15"
+    ],
+    "new": [
+     "N15"
+    ],
+    "label": "reworded",
+    "old_quote": "In June 2023 the first classifier collapsed rare table intents and recall fell to 0.58.",
+    "new_quote": "The first classifier, built in June 2023, collapsed rare table intents and recall fell to 0.58.",
+    "note": "Same June 2023 classifier failure and 0.58 recall, rephrased.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O16"
+    ],
+    "new": [
+     "N16"
+    ],
+    "label": "reworded",
+    "old_quote": "In August a cascade reached 0.69 recall at 2.4 s p95, failing latency.",
+    "new_quote": "A cascade design trialled in August reached 0.69 recall but at 2.4 s p95, which failed the latency requirement.",
+    "note": "Same August cascade, 0.69 recall and 2.4 s p95 latency failure.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O17"
+    ],
+    "new": [
+     "N17"
+    ],
+    "label": "reworded",
+    "old_quote": "In October a shard-aware pruning pass recovered recall to 0.74 but lost 5% on tables.",
+    "new_quote": "A shard-aware pruning pass introduced in October recovered recall to 0.74 at the cost of 5% on tables.",
+    "note": "Same October pruning pass, 0.74 recall and 5% table loss.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O18"
+    ],
+    "new": [
+     "N18"
+    ],
+    "label": "reworded",
+    "old_quote": "In January 2024 we replaced the classifier with a three-feature rule plus calibrated threshold, reaching 0.79 recall and 780 ms p95 on the hold-out set.",
+    "new_quote": "In January 2024 the classifier was replaced by a three-feature rule with a calibrated threshold, which delivered 0.79 recall and 780 ms p95 on the hold-out set.",
+    "note": "Same January 2024 replacement and identical recall/latency results, passive voice.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O19"
+    ],
+    "new": [
+     "N19"
+    ],
+    "label": "reworded",
+    "old_quote": "R&D stopped on 16 February 2024; subsequent index tuning, load testing and deployment were routine engineering.",
+    "new_quote": "R&D ceased on 16 February 2024; the index tuning, load testing and deployment that followed were routine engineering.",
+    "note": "Same end date and same routine follow-on work, 'stopped' becomes 'ceased'.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

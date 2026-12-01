@@ -1,0 +1,296 @@
+{
+ "key": "1dfa8b38222b8ac6db52",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:35:29",
+ "seconds": 47.6,
+ "attempt": 1,
+ "meta": {
+  "pair": "N091",
+  "project": "Tenant-isolated retrieval and leakage detection for LLM assistants"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Tenant-isolated retrieval and leakage detection for LLM assistants\nProject in the AMENDED claim: Tenant-isolated retrieval and leakage detection for LLM assistants\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO1: In April 2023 the baseline used role-based access control at document level and a regex PII scrubber.\nO2: On a 600-document multi-tenant test set, cross-tenant leakage rate was 4.2% under adversarial prompts, PII recall 71% and false-positive rate 9%; p95 authorisation overhead was 120 ms. Published differential-privacy retrieval work reported utility loss above 15% at ε≤3, and published prompt-injection filters reported 60–80% detection on paraphrased attacks.\nO3: No published method combined per-tenant vector filtering with prompt-injection detection for assistants that return verbatim clauses, so the baseline could not be assumed safe.\nNEW sentences not present unchanged in the original:\nN1: At the outset in April 2023 the platform relied on document-level role-based access control together with a regular-expression PII scrubber.\nN2: On a multi-tenant test set of 600 documents, the cross-tenant leakage rate under adversarial prompting was measured at 4.2%, PII recall at 71% and the false-positive rate at 9%, with p95 authorisation overhead of 120 ms. Published differential-privacy retrieval work reported utility losses above 15% at ε≤3, while published prompt-injection filters reported detection rates of 60–80% on paraphrased attacks.\nN3: No published method combined per-tenant vector filtering with prompt-injection detection for assistants that return verbatim clauses, and for that reason the baseline could not be regarded as safe.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO4: We sought tenant-scoped retrieval with pre-filtering before vector search and a prompt-injection classifier that blocked cross-tenant leakage without destroying answer utility.\nO5: The measurable gap was leakage ≤0.5%, PII recall ≥95%, false-positive rate ≤3% and p95 authorisation overhead ≤200 ms on the 600-document test set.\nO6: This was not a configuration change: the advance required a new index isolation design, a calibrated detector and a leakage test harness that exercised adversarial prompts and paraphrases.\nO7: The target capability did not exist in our platform or in the published methods we reviewed.\nNEW sentences not present unchanged in the original:\nN4: We sought to establish tenant-scoped retrieval, with pre-filtering applied ahead of vector search, together with a prompt-injection classifier that would block cross-tenant leakage without destroying answer utility.\nN5: The gap to be closed was defined measurably: leakage of no more than 0.5%, PII recall of at least 95%, a false-positive rate of no more than 3% and p95 authorisation overhead of no more than 200 ms across the 600-document test set.\nN6: This was not a matter of configuration, since the advance called for a new index-isolation design, a calibrated detector and a leakage test harness exercising adversarial prompts and paraphrases.\nN7: The target capability existed neither in our platform nor in the published methods we reviewed.\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO8: It was uncertain whether per-tenant filtering before vector search would prevent side-channel leakage, because the HNSW graph connects neighbours across tenants and approximate search can expose snippets through distance scores.\nO9: Published differential-privacy methods were unsuitable for exact-match legal clauses, and prompt-injection classifiers had unknown error rates on our user phrasing.\nO10: We could not predict whether a detector would generalise across document families or whether pre-filtering would reduce recall for legitimate cross-document queries.\nNEW sentences not present unchanged in the original:\nN8: It was by no means certain that per-tenant filtering ahead of vector search would prevent side-channel leakage, given that the HNSW graph connects neighbours across tenants and approximate search can expose snippets through distance scores.\nN9: Published differential-privacy methods were unsuitable for exact-match legal clauses, and the error rates of prompt-injection classifiers on our users' phrasing were unknown.\nN10: We could not predict whether a detector would generalise across document families, nor whether pre-filtering would depress recall on legitimate cross-document queries.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO11: Hypothesis: tenant-scoped HNSW plus a feature-based prompt classifier would stop leakage without unacceptable latency.\nO12: In July 2023 post-filtering failed, with leakage 1.8% because nearest-neighbour lists exposed snippets.\nO13: In August pre-filtering raised recall but overhead reached 340 ms. In November a canary-token detector missed paraphrased prompts and leakage was 2.4%.\nO14: Bench trials in March 2024, where materials and consumables used up in trials were consumed in the R&D work, confirmed stability.\nNEW sentences not present unchanged in the original:\nN11: The hypothesis was that tenant-scoped HNSW together with a feature-based prompt classifier would stop leakage without unacceptable latency.\nN12: Post-filtering, trialled in July 2023, failed: leakage measured 1.8% because nearest-neighbour lists exposed snippets.\nN13: Pre-filtering introduced in August improved recall but pushed overhead to 340 ms. A canary-token detector built in November missed paraphrased prompts, and leakage stood at 2.4%.\nN14: Between 4 and 22 March 2024 the design was exercised in bench trials run by two engineers, in which consumable items were wholly consumed and not carried forward: pre-paid inference capacity drawn down by 1,860 adversarial prompt runs, single-use sandbox tenant instances provisioned and destroyed for each trial batch, and disposable canary-token corpora seeded into the test documents.",
+ "usage": {
+  "completion_tokens": 10754,
+  "prompt_tokens": 2251,
+  "total_tokens": 13005,
+  "completion_tokens_details": {
+   "reasoning_tokens": 8661
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1483
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\"],\"new\":[\"N1\"],\"label\":\"reworded\",\"old_quote\":\"In April 2023 the baseline used role-based access control at document level and a regex PII scrubber.\",\"new_quote\":\"At the outset in April 2023 the platform relied on document-level role-based access control together with a regular-expression PII scrubber.\",\"note\":\"Reworded; same April 2023 baseline and regex PII scrubber.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N2\"],\"label\":\"reworded\",\"old_quote\":\"On a 600-document multi-tenant test set, cross-tenant leakage rate was 4.2% under adversarial prompts, PII recall 71% and false-positive rate 9%; p95 authorisation overhead was 120 ms.\",\"new_quote\":\"On a multi-tenant test set of 600 documents, the cross-tenant leakage rate under adversarial prompting was measured at 4.2%, PII recall at 71% and the false-positive rate at 9%, with p95 authorisation overhead of 120 ms.\",\"note\":\"Reworded; same 600-document metrics and 120 ms overhead.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N2\"],\"label\":\"reworded\",\"old_quote\":\"Published differential-privacy retrieval work reported utility loss above 15% at ε≤3, and published prompt-injection filters reported 60–80% detection on paraphrased attacks.\",\"new_quote\":\"Published differential-privacy retrieval work reported utility losses above 15% at ε≤3, while published prompt-injection filters reported detection rates of 60–80% on paraphrased attacks.\",\"note\":\"Reworded; same published utility loss and detection rates.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N3\"],\"label\":\"reworded\",\"old_quote\":\"No published method combined per-tenant vector filtering with prompt-injection detection for assistants that return verbatim clauses, so the baseline could not be assumed safe.\",\"new_quote\":\"No published method combined per-tenant vector filtering with prompt-injection detection for assistants that return verbatim clauses, and for that reason the baseline could not be regarded as safe.\",\"note\":\"Reworded; same conclusion that baseline was not safe.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N4\"],\"label\":\"reworded\",\"old_quote\":\"We sought tenant-scoped retrieval with pre-filtering before vector search and a prompt-injection classifier that blocked cross-tenant leakage without destroying answer utility.\",\"new_quote\":\"We sought to establish tenant-scoped retrieval, with pre-filtering applied ahead of vector search, together with a prompt-injection classifier that would block cross-tenant leakage without destroying answer utility.\",\"note\":\"Reworded; same tenant-scoped retrieval and classifier aim.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N5\"],\"label\":\"reworded\",\"old_quote\":\"The measurable gap was leakage ≤0.5%, PII recall ≥95%, false-positive rate ≤3% and p95 authorisation overhead ≤200 ms on the 600-document test set.\",\"new_quote\":\"The gap to be closed was defined measurably: leakage of no more than 0.5%, PII recall of at least 95%, a false-positive rate of no more than 3% and p95 authorisation overhead of no more than 200 ms across the 600-document test set.\",\"note\":\"Reworded; same measurable leakage and performance thresholds.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[\"N6\"],\"label\":\"reworded\",\"old_quote\":\"This was not a configuration change: the advance required a new index isolation design, a calibrated detector and a leakage test harness that exercised adversarial prompts and paraphrases.\",\"new_quote\":\"This was not a matter of configuration, since the advance called for a new index-isolation design, a calibrated detector and a leakage test harness exercising adversarial prompts and paraphrases.\",\"note\":\"Reworded; same index-isolation, detector and test-harness advance.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N7\"],\"label\":\"reworded\",\"old_quote\":\"The target capability did not exist in our platform or in the published methods we reviewed.\",\"new_quote\":\"The target capability existed neither in our platform nor in the published methods we reviewed.\",\"note\":\"Reworded; same claim that capability did not exist.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[\"N8\"],\"label\":\"reworded\",\"old_quote\":\"It was uncertain whether per-tenant filtering before vector search would prevent side-channel leakage, because the HNSW graph connects neighbours across tenants and approximate search can expose snippets through distance scores.\",\"new_quote\":\"It was by no means certain that per-tenant filtering ahead of vector search would prevent side-channel leakage, given that the HNSW graph connects neighbours across tenants and approximate search can expose snippets through distance scores.\",\"note\":\"Reworded; same HNSW side-channel uncertainty.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N9\"],\"label\":\"reworded\",\"old_quote\":\"Published differential-privacy methods were unsuitable for exact-match legal clauses, and prompt-injection classifiers had unknown error rates on our user phrasing.\",\"new_quote\":\"Published differential-privacy methods were unsuitable for exact-match legal clauses, and the error rates of prompt-injection classifiers on our users' phrasing were unknown.\",\"note\":\"Reworded; same DP unsuitability and unknown classifier errors.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O10\"],\"new\":[\"N10\"],\"label\":\"reworded\",\"old_quote\":\"We could not predict whether a detector would generalise across document families or whether pre-filtering would reduce recall for legitimate cross-document queries.\",\"new_quote\":\"We could not predict whether a detector would generalise across document families, nor whether pre-filtering would depress recall on legitimate cross-document queries.\",\"note\":\"Reworded; same generalisation and recall uncertainties.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O11\"],\"new\":[\"N11\"],\"label\":\"reworded\",\"old_quote\":\"Hypothesis: tenant-scoped HNSW plus a feature-based prompt classifier would stop leakage without unacceptable latency.\",\"new_quote\":\"The hypothesis was that tenant-scoped HNSW together with a feature-based prompt classifier would stop leakage without unacceptable latency.\",\"note\":\"Reworded; same hypothesis about HNSW and classifier.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O12\"],\"new\":[\"N12\"],\"label\":\"reworded\",\"old_quote\":\"In July 2023 post-filtering failed, with leakage 1.8% because nearest-neighbour lists exposed snippets.\",\"new_quote\":\"Post-filtering, trialled in July 2023, failed: leakage measured 1.8% because nearest-neighbour lists exposed snippets.\",\"note\":\"Reworded; same July 2023 post-filtering failure and 1.8% leakage.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O13\"],\"new\":[\"N13\"],\"label\":\"reworded\",\"old_quote\":\"In August pre-filtering raised recall but overhead reached 340 ms.\",\"new_quote\":\"Pre-filtering introduced in August improved recall but pushed overhead to 340 ms.\",\"note\":\"Reworded; same August recall improvement and 340 ms overhead.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O13\"],\"new\":[\"N13\"],\"label\":\"reworded\",\"old_quote\":\"In November a canary-token detector missed paraphrased prompts and leakage was 2.4%.\",\"new_quote\":\"A canary-token detector built in November missed paraphrased prompts, and leakage stood at 2.4%.\",\"note\":\"Reworded; same November detector miss and 2.4% leakage.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O14\"],\"new\":[\"N14\"],\"label\":\"strengthened\",\"old_quote\":\"Bench trials in March 2024\",\"new_quote\":\"Between 4 and 22 March 2024 the design was exercised in bench trials run by two engineers\",\"note\":\"Trial window now 4–22 March and adds two engineers.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[\"O14\"],\"new\":[\"N14\"],\"label\":\"strengthened\",\"old_quote\":\"where materials and consumables used up in trials were consumed in the R&D work\",\"new_quote\":\"in which consumable items were wholly consumed and not carried forward: pre-paid inference capacity drawn down by 1,860 adversarial prompt runs, single-use sandbox tenant instances provisioned and destroyed for each trial batch, and disposable canary-token corpora seeded into the test documents.\",\"note\":\"Specifies consumed items and 1,860 prompt runs; excludes carried-forward consumables.\",\"tags\":[\"new_fact\",\"boundary_tightened\"],\"cost_categories\":[\"consumables\",\"cloud_computing\"]},{\"old\":[\"O14\"],\"new\":[],\"label\":\"removed\",\"old_quote\":\"confirmed stability\",\"new_quote\":\"\",\"note\":\"Drops statement that trials confirmed stability.\",\"tags\":[],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "In April 2023 the baseline used role-based access control at document level and a regex PII scrubber.",
+    "new_quote": "At the outset in April 2023 the platform relied on document-level role-based access control together with a regular-expression PII scrubber.",
+    "note": "Reworded; same April 2023 baseline and regex PII scrubber.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "On a 600-document multi-tenant test set, cross-tenant leakage rate was 4.2% under adversarial prompts, PII recall 71% and false-positive rate 9%; p95 authorisation overhead was 120 ms.",
+    "new_quote": "On a multi-tenant test set of 600 documents, the cross-tenant leakage rate under adversarial prompting was measured at 4.2%, PII recall at 71% and the false-positive rate at 9%, with p95 authorisation overhead of 120 ms.",
+    "note": "Reworded; same 600-document metrics and 120 ms overhead.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "Published differential-privacy retrieval work reported utility loss above 15% at ε≤3, and published prompt-injection filters reported 60–80% detection on paraphrased attacks.",
+    "new_quote": "Published differential-privacy retrieval work reported utility losses above 15% at ε≤3, while published prompt-injection filters reported detection rates of 60–80% on paraphrased attacks.",
+    "note": "Reworded; same published utility loss and detection rates.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "No published method combined per-tenant vector filtering with prompt-injection detection for assistants that return verbatim clauses, so the baseline could not be assumed safe.",
+    "new_quote": "No published method combined per-tenant vector filtering with prompt-injection detection for assistants that return verbatim clauses, and for that reason the baseline could not be regarded as safe.",
+    "note": "Reworded; same conclusion that baseline was not safe.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "We sought tenant-scoped retrieval with pre-filtering before vector search and a prompt-injection classifier that blocked cross-tenant leakage without destroying answer utility.",
+    "new_quote": "We sought to establish tenant-scoped retrieval, with pre-filtering applied ahead of vector search, together with a prompt-injection classifier that would block cross-tenant leakage without destroying answer utility.",
+    "note": "Reworded; same tenant-scoped retrieval and classifier aim.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "The measurable gap was leakage ≤0.5%, PII recall ≥95%, false-positive rate ≤3% and p95 authorisation overhead ≤200 ms on the 600-document test set.",
+    "new_quote": "The gap to be closed was defined measurably: leakage of no more than 0.5%, PII recall of at least 95%, a false-positive rate of no more than 3% and p95 authorisation overhead of no more than 200 ms across the 600-document test set.",
+    "note": "Reworded; same measurable leakage and performance thresholds.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "reworded",
+    "old_quote": "This was not a configuration change: the advance required a new index isolation design, a calibrated detector and a leakage test harness that exercised adversarial prompts and paraphrases.",
+    "new_quote": "This was not a matter of configuration, since the advance called for a new index-isolation design, a calibrated detector and a leakage test harness exercising adversarial prompts and paraphrases.",
+    "note": "Reworded; same index-isolation, detector and test-harness advance.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "The target capability did not exist in our platform or in the published methods we reviewed.",
+    "new_quote": "The target capability existed neither in our platform nor in the published methods we reviewed.",
+    "note": "Reworded; same claim that capability did not exist.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "It was uncertain whether per-tenant filtering before vector search would prevent side-channel leakage, because the HNSW graph connects neighbours across tenants and approximate search can expose snippets through distance scores.",
+    "new_quote": "It was by no means certain that per-tenant filtering ahead of vector search would prevent side-channel leakage, given that the HNSW graph connects neighbours across tenants and approximate search can expose snippets through distance scores.",
+    "note": "Reworded; same HNSW side-channel uncertainty.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "reworded",
+    "old_quote": "Published differential-privacy methods were unsuitable for exact-match legal clauses, and prompt-injection classifiers had unknown error rates on our user phrasing.",
+    "new_quote": "Published differential-privacy methods were unsuitable for exact-match legal clauses, and the error rates of prompt-injection classifiers on our users' phrasing were unknown.",
+    "note": "Reworded; same DP unsuitability and unknown classifier errors.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "reworded",
+    "old_quote": "We could not predict whether a detector would generalise across document families or whether pre-filtering would reduce recall for legitimate cross-document queries.",
+    "new_quote": "We could not predict whether a detector would generalise across document families, nor whether pre-filtering would depress recall on legitimate cross-document queries.",
+    "note": "Reworded; same generalisation and recall uncertainties.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "reworded",
+    "old_quote": "Hypothesis: tenant-scoped HNSW plus a feature-based prompt classifier would stop leakage without unacceptable latency.",
+    "new_quote": "The hypothesis was that tenant-scoped HNSW together with a feature-based prompt classifier would stop leakage without unacceptable latency.",
+    "note": "Reworded; same hypothesis about HNSW and classifier.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "reworded",
+    "old_quote": "In July 2023 post-filtering failed, with leakage 1.8% because nearest-neighbour lists exposed snippets.",
+    "new_quote": "Post-filtering, trialled in July 2023, failed: leakage measured 1.8% because nearest-neighbour lists exposed snippets.",
+    "note": "Reworded; same July 2023 post-filtering failure and 1.8% leakage.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N13"
+    ],
+    "label": "reworded",
+    "old_quote": "In August pre-filtering raised recall but overhead reached 340 ms.",
+    "new_quote": "Pre-filtering introduced in August improved recall but pushed overhead to 340 ms.",
+    "note": "Reworded; same August recall improvement and 340 ms overhead.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N13"
+    ],
+    "label": "reworded",
+    "old_quote": "In November a canary-token detector missed paraphrased prompts and leakage was 2.4%.",
+    "new_quote": "A canary-token detector built in November missed paraphrased prompts, and leakage stood at 2.4%.",
+    "note": "Reworded; same November detector miss and 2.4% leakage.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [
+     "N14"
+    ],
+    "label": "strengthened",
+    "old_quote": "Bench trials in March 2024",
+    "new_quote": "Between 4 and 22 March 2024 the design was exercised in bench trials run by two engineers",
+    "note": "Trial window now 4–22 March and adds two engineers.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [
+     "N14"
+    ],
+    "label": "strengthened",
+    "old_quote": "where materials and consumables used up in trials were consumed in the R&D work",
+    "new_quote": "in which consumable items were wholly consumed and not carried forward: pre-paid inference capacity drawn down by 1,860 adversarial prompt runs, single-use sandbox tenant instances provisioned and destroyed for each trial batch, and disposable canary-token corpora seeded into the test documents.",
+    "note": "Specifies consumed items and 1,860 prompt runs; excludes carried-forward consumables.",
+    "tags": [
+     "new_fact",
+     "boundary_tightened"
+    ],
+    "cost_categories": [
+     "consumables",
+     "cloud_computing"
+    ]
+   },
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [],
+    "label": "removed",
+    "old_quote": "confirmed stability",
+    "new_quote": "",
+    "note": "Drops statement that trials confirmed stability.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

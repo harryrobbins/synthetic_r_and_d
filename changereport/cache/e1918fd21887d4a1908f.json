@@ -1,0 +1,182 @@
+{
+ "key": "e1918fd21887d4a1908f",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:33:34",
+ "seconds": 9.0,
+ "attempt": 1,
+ "meta": {
+  "pair": "N087",
+  "project": "Uncertainty-aware chest radiograph triage pipeline"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Uncertainty-aware chest radiograph triage pipeline\nProject in the AMENDED claim: Uncertainty-aware chest radiograph triage pipeline\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO1: The advance sought was an industry-leading uncertainty-aware triage pipeline achieving AUROC ≥0.93, ECE ≤0.04, and a deferral rate ≤3% at 95% sensitivity across 50,000 images from three trusts.\nO2: The published baseline stood at 0.89 AUROC, 0.12 ECE and 7.4% deferral; our target represented a 2.5× reduction in calibration error and a 2.5× reduction in deferral while improving discrimination.\nO3: We also sought a novel evidential deep-learning head that produced per-image uncertainty estimates robust to scanner-specific preprocessing, a combination not reported in the 2023 Chen study.\nNEW sentences not present unchanged in the original:\nN1: The advance sought was an industry-leading uncertainty-aware triage pipeline that would achieve AUROC ≥0.93, ECE ≤0.04, and a deferral rate ≤3% at 95% sensitivity across 50,000 images from three trusts.\nN2: The published baseline stood at 0.89 AUROC, 0.12 ECE and 7.4% deferral; our target therefore represented a 2.5× reduction in calibration error and a 2.5× reduction in deferral while improving discrimination.\nN3: We further sought a novel evidential deep-learning head that produced per-image uncertainty estimates robust to scanner-specific preprocessing, a combination that was not reported in the 2023 Chen study.\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO4: It was uncertain whether a deep ensemble with evidential regression could reduce ECE from 0.12 to 0.04 without increasing deferral, since the 2023 Chen study showed calibration and deferral traded off.\nO5: A competent professional could not readily resolve these because no published study combined evidential uncertainty with cross-site calibration for chest radiograph triage, and the interaction between scanner-specific preprocessing and uncertainty estimates was undocumented.\nNEW sentences not present unchanged in the original:\nN4: It was uncertain whether a deep ensemble with evidential regression could reduce ECE from 0.12 to 0.04 without increasing deferral, since the 2023 Chen study showed that calibration and deferral traded off.\nN5: A competent professional could not readily resolve these matters, because no published study combined evidential uncertainty with cross-site calibration for chest radiograph triage, and the interaction between scanner-specific preprocessing and uncertainty estimates was undocumented.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO6: Hypothesis (February 2025): evidential deep learning would meet calibration targets.\nO7: Iteration 1 (March 2025) used a five-model ensemble; ECE fell to 0.09 but deferral rose to 8.1%.\nO8: Iteration 2 (May 2025) added evidential regression heads; ECE reached 0.05 but cross-site AUROC dropped to 0.88.\nO9: Iteration 3 (July 2025) introduced scanner-aware normalisation and a calibrated deferral policy, achieving AUROC 0.93, ECE 0.038 and deferral 2.7% across 50,000 images; specialist simulation and analysis software licences used in the R&D work supported the cross-site calibration runs.\nNEW sentences not present unchanged in the original:\nN6: Hypothesis, February 2025: evidential deep learning would meet the calibration targets.\nN7: Iteration 1, in March 2025, used a five-model ensemble; ECE fell to 0.09 but deferral rose to 8.1%.\nN8: Iteration 2, in May 2025, added evidential regression heads; ECE reached 0.05 but cross-site AUROC dropped to 0.88.\nN9: Iteration 3, in July 2025, introduced scanner-aware normalisation and a calibrated deferral policy, achieving AUROC 0.93, ECE 0.038 and deferral 2.7% across 50,000 images.\nN10: From March to July 2025 the imaging data-science team used licensed simulation and calibration-analysis software, RadiantFold Analytics 5.0, to generate scanner-aware calibration runs, replay the 50,000 images and analyse deferral thresholds across sites.",
+ "usage": {
+  "completion_tokens": 2217,
+  "prompt_tokens": 1953,
+  "total_tokens": 4170,
+  "completion_tokens_details": {
+   "reasoning_tokens": 735
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1185
+ },
+ "raw_content": "{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"reworded\", \"old_quote\": \"The advance sought was an industry-leading uncertainty-aware triage pipeline achieving AUROC ≥0.93, ECE ≤0.04, and a deferral rate ≤3% at 95% sensitivity across 50,000 images from three trusts.\", \"new_quote\": \"The advance sought was an industry-leading uncertainty-aware triage pipeline that would achieve AUROC ≥0.93, ECE ≤0.04, and a deferral rate ≤3% at 95% sensitivity across 50,000 images from three trusts.\", \"note\": \"Inserts \\\"that would\\\" before the target metrics; no change in targets.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O2\"], \"new\": [\"N2\"], \"label\": \"reworded\", \"old_quote\": \"The published baseline stood at 0.89 AUROC, 0.12 ECE and 7.4% deferral; our target represented a 2.5× reduction in calibration error and a 2.5× reduction in deferral while improving discrimination.\", \"new_quote\": \"The published baseline stood at 0.89 AUROC, 0.12 ECE and 7.4% deferral; our target therefore represented a 2.5× reduction in calibration error and a 2.5× reduction in deferral while improving discrimination.\", \"note\": \"Adds \\\"therefore\\\"; baseline figures and targets unchanged.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O3\"], \"new\": [\"N3\"], \"label\": \"reworded\", \"old_quote\": \"We also sought a novel evidential deep-learning head that produced per-image uncertainty estimates robust to scanner-specific preprocessing, a combination not reported in the 2023 Chen study.\", \"new_quote\": \"We further sought a novel evidential deep-learning head that produced per-image uncertainty estimates robust to scanner-specific preprocessing, a combination that was not reported in the 2023 Chen study.\", \"note\": \"\\\"also sought\\\" to \\\"further sought\\\"; relative clause now \\\"that was not reported\\\".\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O4\"], \"new\": [\"N4\"], \"label\": \"reworded\", \"old_quote\": \"It was uncertain whether a deep ensemble with evidential regression could reduce ECE from 0.12 to 0.04 without increasing deferral, since the 2023 Chen study showed calibration and deferral traded off.\", \"new_quote\": \"It was uncertain whether a deep ensemble with evidential regression could reduce ECE from 0.12 to 0.04 without increasing deferral, since the 2023 Chen study showed that calibration and deferral traded off.\", \"note\": \"Adds \\\"that\\\" after \\\"showed\\\"; identical technical content.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O5\"], \"new\": [\"N5\"], \"label\": \"reworded\", \"old_quote\": \"A competent professional could not readily resolve these because no published study combined evidential uncertainty with cross-site calibration for chest radiograph triage, and the interaction between scanner-specific preprocessing and uncertainty estimates was undocumented.\", \"new_quote\": \"A competent professional could not readily resolve these matters, because no published study combined evidential uncertainty with cross-site calibration for chest radiograph triage, and the interaction between scanner-specific preprocessing and uncertainty estimates was undocumented.\", \"note\": \"\\\"these\\\" becomes \\\"these matters\\\" with added comma; meaning unchanged.\", \"tags\": [\"eligibility_vocabulary\"], \"cost_categories\": []}, {\"old\": [\"O6\"], \"new\": [\"N6\"], \"label\": \"reworded\", \"old_quote\": \"Hypothesis (February 2025): evidential deep learning would meet calibration targets.\", \"new_quote\": \"Hypothesis, February 2025: evidential deep learning would meet the calibration targets.\", \"note\": \"Punctuation and article change only; date and hypothesis unchanged.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O7\"], \"new\": [\"N7\"], \"label\": \"reworded\", \"old_quote\": \"Iteration 1 (March 2025) used a five-model ensemble; ECE fell to 0.09 but deferral rose to 8.1%.\", \"new_quote\": \"Iteration 1, in March 2025, used a five-model ensemble; ECE fell to 0.09 but deferral rose to 8.1%.\", \"note\": \"Date formatting reworded; iteration results unchanged.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O8\"], \"new\": [\"N8\"], \"label\": \"reworded\", \"old_quote\": \"Iteration 2 (May 2025) added evidential regression heads; ECE reached 0.05 but cross-site AUROC dropped to 0.88.\", \"new_quote\": \"Iteration 2, in May 2025, added evidential regression heads; ECE reached 0.05 but cross-site AUROC dropped to 0.88.\", \"note\": \"Date formatting reworded; iteration results unchanged.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O9\"], \"new\": [\"N9\"], \"label\": \"reworded\", \"old_quote\": \"Iteration 3 (July 2025) introduced scanner-aware normalisation and a calibrated deferral policy, achieving AUROC 0.93, ECE 0.038 and deferral 2.7% across 50,000 images; specialist simulation and analysis software licences used in the R&D work supported the cross-site calibration runs.\", \"new_quote\": \"Iteration 3, in July 2025, introduced scanner-aware normalisation and a calibrated deferral policy, achieving AUROC 0.93, ECE 0.038 and deferral 2.7% across 50,000 images.\", \"note\": \"Date formatting changed; software-licence clause split out into a separate statement.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O9\"], \"new\": [\"N10\"], \"label\": \"strengthened\", \"old_quote\": \"specialist simulation and analysis software licences used in the R&D work supported the cross-site calibration runs.\", \"new_quote\": \"From March to July 2025 the imaging data-science team used licensed simulation and calibration-analysis software, RadiantFold Analytics 5.0, to generate scanner-aware calibration runs, replay the 50,000 images and analyse deferral thresholds across sites.\", \"note\": \"Generic software mention becomes named tool, version, dates, team and tasks.\", \"tags\": [\"new_fact\"], \"cost_categories\": [\"software\"]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "The advance sought was an industry-leading uncertainty-aware triage pipeline achieving AUROC ≥0.93, ECE ≤0.04, and a deferral rate ≤3% at 95% sensitivity across 50,000 images from three trusts.",
+    "new_quote": "The advance sought was an industry-leading uncertainty-aware triage pipeline that would achieve AUROC ≥0.93, ECE ≤0.04, and a deferral rate ≤3% at 95% sensitivity across 50,000 images from three trusts.",
+    "note": "Inserts \"that would\" before the target metrics; no change in targets.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "The published baseline stood at 0.89 AUROC, 0.12 ECE and 7.4% deferral; our target represented a 2.5× reduction in calibration error and a 2.5× reduction in deferral while improving discrimination.",
+    "new_quote": "The published baseline stood at 0.89 AUROC, 0.12 ECE and 7.4% deferral; our target therefore represented a 2.5× reduction in calibration error and a 2.5× reduction in deferral while improving discrimination.",
+    "note": "Adds \"therefore\"; baseline figures and targets unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "We also sought a novel evidential deep-learning head that produced per-image uncertainty estimates robust to scanner-specific preprocessing, a combination not reported in the 2023 Chen study.",
+    "new_quote": "We further sought a novel evidential deep-learning head that produced per-image uncertainty estimates robust to scanner-specific preprocessing, a combination that was not reported in the 2023 Chen study.",
+    "note": "\"also sought\" to \"further sought\"; relative clause now \"that was not reported\".",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "It was uncertain whether a deep ensemble with evidential regression could reduce ECE from 0.12 to 0.04 without increasing deferral, since the 2023 Chen study showed calibration and deferral traded off.",
+    "new_quote": "It was uncertain whether a deep ensemble with evidential regression could reduce ECE from 0.12 to 0.04 without increasing deferral, since the 2023 Chen study showed that calibration and deferral traded off.",
+    "note": "Adds \"that\" after \"showed\"; identical technical content.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "A competent professional could not readily resolve these because no published study combined evidential uncertainty with cross-site calibration for chest radiograph triage, and the interaction between scanner-specific preprocessing and uncertainty estimates was undocumented.",
+    "new_quote": "A competent professional could not readily resolve these matters, because no published study combined evidential uncertainty with cross-site calibration for chest radiograph triage, and the interaction between scanner-specific preprocessing and uncertainty estimates was undocumented.",
+    "note": "\"these\" becomes \"these matters\" with added comma; meaning unchanged.",
+    "tags": [
+     "eligibility_vocabulary"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "reworded",
+    "old_quote": "Hypothesis (February 2025): evidential deep learning would meet calibration targets.",
+    "new_quote": "Hypothesis, February 2025: evidential deep learning would meet the calibration targets.",
+    "note": "Punctuation and article change only; date and hypothesis unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "Iteration 1 (March 2025) used a five-model ensemble; ECE fell to 0.09 but deferral rose to 8.1%.",
+    "new_quote": "Iteration 1, in March 2025, used a five-model ensemble; ECE fell to 0.09 but deferral rose to 8.1%.",
+    "note": "Date formatting reworded; iteration results unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "Iteration 2 (May 2025) added evidential regression heads; ECE reached 0.05 but cross-site AUROC dropped to 0.88.",
+    "new_quote": "Iteration 2, in May 2025, added evidential regression heads; ECE reached 0.05 but cross-site AUROC dropped to 0.88.",
+    "note": "Date formatting reworded; iteration results unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "reworded",
+    "old_quote": "Iteration 3 (July 2025) introduced scanner-aware normalisation and a calibrated deferral policy, achieving AUROC 0.93, ECE 0.038 and deferral 2.7% across 50,000 images; specialist simulation and analysis software licences used in the R&D work supported the cross-site calibration runs.",
+    "new_quote": "Iteration 3, in July 2025, introduced scanner-aware normalisation and a calibrated deferral policy, achieving AUROC 0.93, ECE 0.038 and deferral 2.7% across 50,000 images.",
+    "note": "Date formatting changed; software-licence clause split out into a separate statement.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "strengthened",
+    "old_quote": "specialist simulation and analysis software licences used in the R&D work supported the cross-site calibration runs.",
+    "new_quote": "From March to July 2025 the imaging data-science team used licensed simulation and calibration-analysis software, RadiantFold Analytics 5.0, to generate scanner-aware calibration runs, replay the 50,000 images and analyse deferral thresholds across sites.",
+    "note": "Generic software mention becomes named tool, version, dates, team and tasks.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "software"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,204 @@
+{
+ "key": "86923b00888754f3da7d",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:38:40",
+ "seconds": 26.9,
+ "attempt": 1,
+ "meta": {
+  "pair": "L009v2",
+  "project": "Project CONCORD, privacy-preserving cross-carrier load consolidation"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Project CONCORD, privacy-preserving cross-carrier load consolidation\nProject in the AMENDED claim: Project CONCORD, privacy-preserving cross-carrier load consolidation\n\n### field_science_technology (Field of science or technology)\nOLD sentences not present unchanged in the amended text:\nO1: Information security: applied cryptography (secure multi-party computation), confidential computing in trusted execution environments, and the measurement of information leakage in optimisation workloads.\nO2: The project also touched combinatorial optimisation under restricted information, which was a means of testing the security results rather than a separate objective.\nNEW sentences not present unchanged in the original:\nN1: Information security, covering applied cryptography (secure multi-party computation), confidential computing in trusted execution environments, and measuring information leakage in optimisation workloads.\nN2: Combinatorial optimisation under restricted information also featured, but only as a way of testing the security results, not as an objective in its own right.\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO3: At the start of the project, the published state of the art for computing over data held by mutually distrusting parties fell into three families.\nO4: Generic secret-sharing and garbled-circuit frameworks provide strong confidentiality but evaluate every pairwise comparison inside the secure protocol.\nO5: Property-preserving encryption (deterministic and order-preserving schemes) scales but leaks equality and order, which published inference attacks exploit.\nO6: Trusted-broker designs work but require a third party that carriers will not accept.\nO7: The company's own benchmark of a leading open-source MPC framework (TLV-BM-001) took 41 minutes to evaluate shipment compatibility for three parties with 500 shipments each, and scaling is quadratic.\nO8: No published protocol delivered a consolidation plan for several thousand shipments per party within a daily planning window while bounding what each party learns.\nNEW sentences not present unchanged in the original:\nN3: When the project started, published work on computing over data held by mutually distrusting parties fell into three families.\nN4: Generic secret-sharing and garbled-circuit frameworks give strong confidentiality but run every pairwise comparison inside the secure protocol.\nN5: Property-preserving encryption, meaning deterministic and order-preserving schemes, scales well but leaks equality and order, and published inference attacks exploit that leakage.\nN6: Trusted-broker designs work, but they need a third party that carriers will not accept.\nN7: The company benchmarked a leading open-source MPC framework (TLV-BM-001): it took 41 minutes to assess shipment compatibility for three parties with 500 shipments each, and the cost grows quadratically.\nN8: No published protocol produced a consolidation plan for several thousand shipments per party inside a daily planning window while limiting what each party learns.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO9: A protocol and reference implementation allowing three to eight competing carriers, each holding up to 5,000 shipments per planning window, to compute a joint load-consolidation plan in under 20 minutes, with each party learning only its own assignments and a quantified, bounded leakage profile, secure against a malicious participant with abort.\nO10: The advance lay in the combination of leakage-bounded pruning, an access-pattern-oblivious solver in a trusted execution environment and low-overhead active-security checking, which together were expected to move the achievable operating point by roughly two orders of magnitude.\nNEW sentences not present unchanged in the original:\nN9: The aim was a protocol and reference implementation that lets three to eight competing carriers, each holding up to 5,000 shipments per planning window, compute a joint load-consolidation plan in under 20 minutes.\nN10: Each party would learn only its own assignments and a quantified, bounded leakage profile, and the design would stay secure against a malicious participant with abort.\nN11: The novelty was the combination of leakage-bounded pruning, an access-pattern-oblivious solver in a trusted execution environment, and low-overhead active-security checking.\nN12: Together, these were expected to shift the achievable operating point by roughly two orders of magnitude.",
+ "usage": {
+  "completion_tokens": 6388,
+  "prompt_tokens": 1838,
+  "total_tokens": 8226,
+  "completion_tokens_details": {
+   "reasoning_tokens": 5026
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 896
+  },
+  "prompt_cache_hit_tokens": 896,
+  "prompt_cache_miss_tokens": 942
+ },
+ "raw_content": "{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"reworded\", \"old_quote\": \"Information security: applied cryptography (secure multi-party computation), confidential computing in trusted execution environments, and the measurement of information leakage in optimisation workloads.\", \"new_quote\": \"Information security, covering applied cryptography (secure multi-party computation), confidential computing in trusted execution environments, and measuring information leakage in optimisation workloads.\", \"note\": \"Minor rewording; same meaning.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O2\"], \"new\": [\"N2\"], \"label\": \"reworded\", \"old_quote\": \"The project also touched combinatorial optimisation under restricted information, which was a means of testing the security results rather than a separate objective.\", \"new_quote\": \"Combinatorial optimisation under restricted information also featured, but only as a way of testing the security results, not as an objective in its own right.\", \"note\": \"Minor rewording; same meaning.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O3\"], \"new\": [\"N3\"], \"label\": \"reworded\", \"old_quote\": \"At the start of the project, the published state of the art for computing over data held by mutually distrusting parties fell into three families.\", \"new_quote\": \"When the project started, published work on computing over data held by mutually distrusting parties fell into three families.\", \"note\": \"Minor rewording; same meaning.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O4\"], \"new\": [\"N4\"], \"label\": \"reworded\", \"old_quote\": \"Generic secret-sharing and garbled-circuit frameworks provide strong confidentiality but evaluate every pairwise comparison inside the secure protocol.\", \"new_quote\": \"Generic secret-sharing and garbled-circuit frameworks give strong confidentiality but run every pairwise comparison inside the secure protocol.\", \"note\": \"Minor rewording; same meaning.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O5\"], \"new\": [\"N5\"], \"label\": \"reworded\", \"old_quote\": \"Property-preserving encryption (deterministic and order-preserving schemes) scales but leaks equality and order, which published inference attacks exploit.\", \"new_quote\": \"Property-preserving encryption, meaning deterministic and order-preserving schemes, scales well but leaks equality and order, and published inference attacks exploit that leakage.\", \"note\": \"Minor rewording; same meaning.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O6\"], \"new\": [\"N6\"], \"label\": \"reworded\", \"old_quote\": \"Trusted-broker designs work but require a third party that carriers will not accept.\", \"new_quote\": \"Trusted-broker designs work, but they need a third party that carriers will not accept.\", \"note\": \"Minor rewording; same meaning.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O7\"], \"new\": [\"N7\"], \"label\": \"reworded\", \"old_quote\": \"The company's own benchmark of a leading open-source MPC framework (TLV-BM-001) took 41 minutes to evaluate shipment compatibility for three parties with 500 shipments each, and scaling is quadratic.\", \"new_quote\": \"The company benchmarked a leading open-source MPC framework (TLV-BM-001): it took 41 minutes to assess shipment compatibility for three parties with 500 shipments each, and the cost grows quadratically.\", \"note\": \"Minor rewording; same benchmark result.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O8\"], \"new\": [\"N8\"], \"label\": \"reworded\", \"old_quote\": \"No published protocol delivered a consolidation plan for several thousand shipments per party within a daily planning window while bounding what each party learns.\", \"new_quote\": \"No published protocol produced a consolidation plan for several thousand shipments per party inside a daily planning window while limiting what each party learns.\", \"note\": \"Minor rewording; same meaning.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O9\"], \"new\": [\"N9\"], \"label\": \"reworded\", \"old_quote\": \"A protocol and reference implementation allowing three to eight competing carriers, each holding up to 5,000 shipments per planning window, to compute a joint load-consolidation plan in under 20 minutes\", \"new_quote\": \"The aim was a protocol and reference implementation that lets three to eight competing carriers, each holding up to 5,000 shipments per planning window, compute a joint load-consolidation plan in under 20 minutes.\", \"note\": \"Splits objective into aim and security statements.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O9\"], \"new\": [\"N10\"], \"label\": \"reworded\", \"old_quote\": \"with each party learning only its own assignments and a quantified, bounded leakage profile, secure against a malicious participant with abort.\", \"new_quote\": \"Each party would learn only its own assignments and a quantified, bounded leakage profile, and the design would stay secure against a malicious participant with abort.\", \"note\": \"Splits objective into aim and security statements.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O10\"], \"new\": [\"N11\"], \"label\": \"reworded\", \"old_quote\": \"The advance lay in the combination of leakage-bounded pruning, an access-pattern-oblivious solver in a trusted execution environment and low-overhead active-security checking\", \"new_quote\": \"The novelty was the combination of leakage-bounded pruning, an access-pattern-oblivious solver in a trusted execution environment, and low-overhead active-security checking.\", \"note\": \"Splits advance into novelty and expected impact.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O10\"], \"new\": [\"N12\"], \"label\": \"reworded\", \"old_quote\": \"which together were expected to move the achievable operating point by roughly two orders of magnitude.\", \"new_quote\": \"Together, these were expected to shift the achievable operating point by roughly two orders of magnitude.\", \"note\": \"Splits advance into novelty and expected impact.\", \"tags\": [], \"cost_categories\": []}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "Information security: applied cryptography (secure multi-party computation), confidential computing in trusted execution environments, and the measurement of information leakage in optimisation workloads.",
+    "new_quote": "Information security, covering applied cryptography (secure multi-party computation), confidential computing in trusted execution environments, and measuring information leakage in optimisation workloads.",
+    "note": "Minor rewording; same meaning.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "The project also touched combinatorial optimisation under restricted information, which was a means of testing the security results rather than a separate objective.",
+    "new_quote": "Combinatorial optimisation under restricted information also featured, but only as a way of testing the security results, not as an objective in its own right.",
+    "note": "Minor rewording; same meaning.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "At the start of the project, the published state of the art for computing over data held by mutually distrusting parties fell into three families.",
+    "new_quote": "When the project started, published work on computing over data held by mutually distrusting parties fell into three families.",
+    "note": "Minor rewording; same meaning.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "Generic secret-sharing and garbled-circuit frameworks provide strong confidentiality but evaluate every pairwise comparison inside the secure protocol.",
+    "new_quote": "Generic secret-sharing and garbled-circuit frameworks give strong confidentiality but run every pairwise comparison inside the secure protocol.",
+    "note": "Minor rewording; same meaning.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "Property-preserving encryption (deterministic and order-preserving schemes) scales but leaks equality and order, which published inference attacks exploit.",
+    "new_quote": "Property-preserving encryption, meaning deterministic and order-preserving schemes, scales well but leaks equality and order, and published inference attacks exploit that leakage.",
+    "note": "Minor rewording; same meaning.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "reworded",
+    "old_quote": "Trusted-broker designs work but require a third party that carriers will not accept.",
+    "new_quote": "Trusted-broker designs work, but they need a third party that carriers will not accept.",
+    "note": "Minor rewording; same meaning.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "The company's own benchmark of a leading open-source MPC framework (TLV-BM-001) took 41 minutes to evaluate shipment compatibility for three parties with 500 shipments each, and scaling is quadratic.",
+    "new_quote": "The company benchmarked a leading open-source MPC framework (TLV-BM-001): it took 41 minutes to assess shipment compatibility for three parties with 500 shipments each, and the cost grows quadratically.",
+    "note": "Minor rewording; same benchmark result.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "No published protocol delivered a consolidation plan for several thousand shipments per party within a daily planning window while bounding what each party learns.",
+    "new_quote": "No published protocol produced a consolidation plan for several thousand shipments per party inside a daily planning window while limiting what each party learns.",
+    "note": "Minor rewording; same meaning.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "reworded",
+    "old_quote": "A protocol and reference implementation allowing three to eight competing carriers, each holding up to 5,000 shipments per planning window, to compute a joint load-consolidation plan in under 20 minutes",
+    "new_quote": "The aim was a protocol and reference implementation that lets three to eight competing carriers, each holding up to 5,000 shipments per planning window, compute a joint load-consolidation plan in under 20 minutes.",
+    "note": "Splits objective into aim and security statements.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "reworded",
+    "old_quote": "with each party learning only its own assignments and a quantified, bounded leakage profile, secure against a malicious participant with abort.",
+    "new_quote": "Each party would learn only its own assignments and a quantified, bounded leakage profile, and the design would stay secure against a malicious participant with abort.",
+    "note": "Splits objective into aim and security statements.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "reworded",
+    "old_quote": "The advance lay in the combination of leakage-bounded pruning, an access-pattern-oblivious solver in a trusted execution environment and low-overhead active-security checking",
+    "new_quote": "The novelty was the combination of leakage-bounded pruning, an access-pattern-oblivious solver in a trusted execution environment, and low-overhead active-security checking.",
+    "note": "Splits advance into novelty and expected impact.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "reworded",
+    "old_quote": "which together were expected to move the achievable operating point by roughly two orders of magnitude.",
+    "new_quote": "Together, these were expected to shift the achievable operating point by roughly two orders of magnitude.",
+    "note": "Splits advance into novelty and expected impact.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

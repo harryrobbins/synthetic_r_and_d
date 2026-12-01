@@ -1,0 +1,228 @@
+{
+ "key": "653f204ced0b74e911b4",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:37:27",
+ "seconds": 14.9,
+ "attempt": 1,
+ "meta": {
+  "pair": "L004v3",
+  "project": "OOA-VOID – Low-void out-of-autoclave cure of curved carbon-epoxy panels"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: OOA-VOID – Low-void out-of-autoclave cure of curved carbon-epoxy panels\nProject in the AMENDED claim: OOA-VOID – Low-void out-of-autoclave cure of curved carbon-epoxy panels\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO1: (1) Autoclave cure at elevated pressure routinely gives void content below 1% in carbon-epoxy panels.\nO2: (2) Out-of-autoclave prepregs with engineered vacuum channels are reported by their manufacturers to give 1–2% voids on flat laminates cured under vacuum only.\nO3: (3) On the company's 3 mm thick, doubly curved panels (250 mm radius, with ply drops) the manufacturer's recommended cycle gave a mean void content of 3.1% in initial trials.\nO4: (4) Published models of resin flow and cure kinetics have been validated mainly on flat or thin laminates.\nO5: The company does not have an autoclave.\nNEW sentences not present unchanged in the original:\nN1: Autoclave cure at elevated pressure routinely gives void content below 1% in carbon-epoxy panels.\nN2: Out-of-autoclave prepregs with engineered vacuum channels are reported by their makers to give 1–2% voids on flat laminates cured under vacuum only.\nN3: On the company's 3 mm thick, doubly curved panels (250 mm radius, with ply drops), the manufacturer's recommended cycle gave a mean void content of 3.1% in initial trials.\nN4: Published models of resin flow and cure kinetics have mostly been validated on flat or thin laminates.\nN5: The company has no autoclave.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO6: A cure cycle and bagging arrangement for 3 mm doubly curved carbon-epoxy panels, cured in an oven under vacuum only, that gives mean void content below 1% by volume (maximum 1.5%) as measured by micro-computed tomography, together with a validated cure-kinetics and viscosity model that predicts gel time to within 5 minutes so that the cycle can be adapted to new part geometries.\nNEW sentences not present unchanged in the original:\nN6: A cure cycle and bagging arrangement for 3 mm doubly curved carbon-epoxy panels, cured in an oven under vacuum only, giving mean void content below 1% by volume (maximum 1.5%) as measured by micro-computed tomography.\nN7: Alongside it, a validated cure-kinetics and viscosity model that predicts gel time to within 5 minutes, so the cycle can be adapted to new part geometries.\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO7: (1) Whether a staged cycle (low-temperature debulk dwell and slower ramp) could extract entrapped air and volatiles before gelation across a 3 mm thickness.\nO8: (2) Whether a breather and edge-dam arrangement could maintain gas pathways where the prepreg bridges in the curved region.\nO9: (3) Whether a kinetics and viscosity model built from calorimetry and rheology data would predict gel time to ±5 minutes on the part, allowing the cycle to be chosen without exhaustive trials.\nNEW sentences not present unchanged in the original:\nN8: Whether a staged cycle (a low-temperature debulk dwell and a slower ramp) could extract entrapped air and volatiles before gelation across 3 mm of thickness.\nN9: Whether a breather and edge-dam arrangement could keep gas pathways open where the prepreg bridges in the curved region.\nN10: Whether a kinetics and viscosity model built from calorimetry and rheology data would predict gel time to ±5 minutes on the part, so the cycle could be chosen without exhaustive trials.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO10: (1) Calorimetry and viscosity characterisation, with simulation of candidate cycles, was completed between 4 September 2023 and 30 November 2023.\nO11: (2) Eleven cure trials (6 November 2023 to 23 February 2024) established that a 3-hour 80 °C dwell and a 0.5 °C/min ramp reduced voids to 1.6%.\nO12: (3) A revised breather and dam layout (5 March 2024 to 12 April 2024) reduced voids further.\nO13: (4) Five confirmation panels scanned by an external university laboratory gave a mean void content of 0.7% (maximum 0.9%), and the model predicted gel time within 6 minutes on average.\nNEW sentences not present unchanged in the original:\nN11: Calorimetry and viscosity characterisation, along with simulation of candidate cycles, was completed between 4 September 2023 and 30 November 2023.\nN12: Eleven cure trials (6 November 2023 to 23 February 2024) established that a 3-hour 80 °C dwell and a 0.5 °C/min ramp reduced voids to 1.6%.\nN13: A revised breather and dam layout (5 March 2024 to 12 April 2024) reduced voids further.\nN14: Five confirmation panels scanned by an external university laboratory gave a mean void content of 0.7% (maximum 0.9%), and the model predicted gel time within 6 minutes on average.",
+ "usage": {
+  "completion_tokens": 2512,
+  "prompt_tokens": 2148,
+  "total_tokens": 4660,
+  "completion_tokens_details": {
+   "reasoning_tokens": 815
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 896
+  },
+  "prompt_cache_hit_tokens": 896,
+  "prompt_cache_miss_tokens": 1252
+ },
+ "raw_content": "{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"reworded\", \"old_quote\": \"(1) Autoclave cure at elevated pressure routinely gives void content below 1% in carbon-epoxy panels.\", \"new_quote\": \"Autoclave cure at elevated pressure routinely gives void content below 1% in carbon-epoxy panels.\", \"note\": \"List numbering removed; wording otherwise unchanged.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O2\"], \"new\": [\"N2\"], \"label\": \"reworded\", \"old_quote\": \"(2) Out-of-autoclave prepregs with engineered vacuum channels are reported by their manufacturers to give 1–2% voids on flat laminates cured under vacuum only.\", \"new_quote\": \"Out-of-autoclave prepregs with engineered vacuum channels are reported by their makers to give 1–2% voids on flat laminates cured under vacuum only.\", \"note\": \"\\\"Manufacturers\\\" changed to \\\"makers\\\"; numbering removed.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O3\"], \"new\": [\"N3\"], \"label\": \"reworded\", \"old_quote\": \"(3) On the company's 3 mm thick, doubly curved panels (250 mm radius, with ply drops) the manufacturer's recommended cycle gave a mean void content of 3.1% in initial trials.\", \"new_quote\": \"On the company's 3 mm thick, doubly curved panels (250 mm radius, with ply drops), the manufacturer's recommended cycle gave a mean void content of 3.1% in initial trials.\", \"note\": \"Comma added after the bracket; numbering removed.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O4\"], \"new\": [\"N4\"], \"label\": \"reworded\", \"old_quote\": \"(4) Published models of resin flow and cure kinetics have been validated mainly on flat or thin laminates.\", \"new_quote\": \"Published models of resin flow and cure kinetics have mostly been validated on flat or thin laminates.\", \"note\": \"\\\"Mainly\\\" replaced by \\\"mostly\\\"; numbering removed.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O5\"], \"new\": [\"N5\"], \"label\": \"reworded\", \"old_quote\": \"The company does not have an autoclave.\", \"new_quote\": \"The company has no autoclave.\", \"note\": \"Phrasing of the no-autoclave statement changed only.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O6\"], \"new\": [\"N6\", \"N7\"], \"label\": \"reworded\", \"old_quote\": \"A cure cycle and bagging arrangement for 3 mm doubly curved carbon-epoxy panels, cured in an oven under vacuum only, that gives mean void content below 1% by volume (maximum 1.5%) as measured by micro-computed tomography, together with a validated cure-kinetics and viscosity model that predicts gel time to within 5 minutes so that the cycle can be adapted to new part geometries.\", \"new_quote\": \"A cure cycle and bagging arrangement for 3 mm doubly curved carbon-epoxy panels, cured in an oven under vacuum only, giving mean void content below 1% by volume (maximum 1.5%) as measured by micro-computed tomography.\", \"note\": \"One target split into two sentences; targets and figures unchanged.\", \"tags\": [], \"cost_categories\": [\"consumables\"]}, {\"old\": [\"O7\"], \"new\": [\"N8\"], \"label\": \"reworded\", \"old_quote\": \"(1) Whether a staged cycle (low-temperature debulk dwell and slower ramp) could extract entrapped air and volatiles before gelation across a 3 mm thickness.\", \"new_quote\": \"Whether a staged cycle (a low-temperature debulk dwell and a slower ramp) could extract entrapped air and volatiles before gelation across 3 mm of thickness.\", \"note\": \"Articles and word order varied; numbering removed.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O8\"], \"new\": [\"N9\"], \"label\": \"reworded\", \"old_quote\": \"(2) Whether a breather and edge-dam arrangement could maintain gas pathways where the prepreg bridges in the curved region.\", \"new_quote\": \"Whether a breather and edge-dam arrangement could keep gas pathways open where the prepreg bridges in the curved region.\", \"note\": \"\\\"Maintain\\\" becomes \\\"keep...open\\\"; numbering removed.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O9\"], \"new\": [\"N10\"], \"label\": \"reworded\", \"old_quote\": \"(3) Whether a kinetics and viscosity model built from calorimetry and rheology data would predict gel time to ±5 minutes on the part, allowing the cycle to be chosen without exhaustive trials.\", \"new_quote\": \"Whether a kinetics and viscosity model built from calorimetry and rheology data would predict gel time to ±5 minutes on the part, so the cycle could be chosen without exhaustive trials.\", \"note\": \"\\\"Allowing\\\" replaced by \\\"so ... could\\\"; numbering removed.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O10\"], \"new\": [\"N11\"], \"label\": \"reworded\", \"old_quote\": \"(1) Calorimetry and viscosity characterisation, with simulation of candidate cycles, was completed between 4 September 2023 and 30 November 2023.\", \"new_quote\": \"Calorimetry and viscosity characterisation, along with simulation of candidate cycles, was completed between 4 September 2023 and 30 November 2023.\", \"note\": \"\\\"With\\\" changed to \\\"along with\\\"; dates unchanged.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O11\"], \"new\": [\"N12\"], \"label\": \"reworded\", \"old_quote\": \"(2) Eleven cure trials (6 November 2023 to 23 February 2024) established that a 3-hour 80 °C dwell and a 0.5 °C/min ramp reduced voids to 1.6%.\", \"new_quote\": \"Eleven cure trials (6 November 2023 to 23 February 2024) established that a 3-hour 80 °C dwell and a 0.5 °C/min ramp reduced voids to 1.6%.\", \"note\": \"Numbering removed; trial count, dates and result unchanged.\", \"tags\": [], \"cost_categories\": [\"consumables\"]}, {\"old\": [\"O12\"], \"new\": [\"N13\"], \"label\": \"reworded\", \"old_quote\": \"(3) A revised breather and dam layout (5 March 2024 to 12 April 2024) reduced voids further.\", \"new_quote\": \"A revised breather and dam layout (5 March 2024 to 12 April 2024) reduced voids further.\", \"note\": \"Numbering removed; wording and dates unchanged.\", \"tags\": [], \"cost_categories\": [\"consumables\"]}, {\"old\": [\"O13\"], \"new\": [\"N14\"], \"label\": \"reworded\", \"old_quote\": \"(4) Five confirmation panels scanned by an external university laboratory gave a mean void content of 0.7% (maximum 0.9%), and the model predicted gel time within 6 minutes on average.\", \"new_quote\": \"Five confirmation panels scanned by an external university laboratory gave a mean void content of 0.7% (maximum 0.9%), and the model predicted gel time within 6 minutes on average.\", \"note\": \"Numbering removed; panel count, results and laboratory unchanged.\", \"tags\": [], \"cost_categories\": [\"contracted_out_rd\", \"consumables\"]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "(1) Autoclave cure at elevated pressure routinely gives void content below 1% in carbon-epoxy panels.",
+    "new_quote": "Autoclave cure at elevated pressure routinely gives void content below 1% in carbon-epoxy panels.",
+    "note": "List numbering removed; wording otherwise unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "(2) Out-of-autoclave prepregs with engineered vacuum channels are reported by their manufacturers to give 1–2% voids on flat laminates cured under vacuum only.",
+    "new_quote": "Out-of-autoclave prepregs with engineered vacuum channels are reported by their makers to give 1–2% voids on flat laminates cured under vacuum only.",
+    "note": "\"Manufacturers\" changed to \"makers\"; numbering removed.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "(3) On the company's 3 mm thick, doubly curved panels (250 mm radius, with ply drops) the manufacturer's recommended cycle gave a mean void content of 3.1% in initial trials.",
+    "new_quote": "On the company's 3 mm thick, doubly curved panels (250 mm radius, with ply drops), the manufacturer's recommended cycle gave a mean void content of 3.1% in initial trials.",
+    "note": "Comma added after the bracket; numbering removed.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "(4) Published models of resin flow and cure kinetics have been validated mainly on flat or thin laminates.",
+    "new_quote": "Published models of resin flow and cure kinetics have mostly been validated on flat or thin laminates.",
+    "note": "\"Mainly\" replaced by \"mostly\"; numbering removed.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "The company does not have an autoclave.",
+    "new_quote": "The company has no autoclave.",
+    "note": "Phrasing of the no-autoclave statement changed only.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N6",
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "A cure cycle and bagging arrangement for 3 mm doubly curved carbon-epoxy panels, cured in an oven under vacuum only, that gives mean void content below 1% by volume (maximum 1.5%) as measured by micro-computed tomography, together with a validated cure-kinetics and viscosity model that predicts gel time to within 5 minutes so that the cycle can be adapted to new part geometries.",
+    "new_quote": "A cure cycle and bagging arrangement for 3 mm doubly curved carbon-epoxy panels, cured in an oven under vacuum only, giving mean void content below 1% by volume (maximum 1.5%) as measured by micro-computed tomography.",
+    "note": "One target split into two sentences; targets and figures unchanged.",
+    "tags": [],
+    "cost_categories": [
+     "consumables"
+    ]
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "(1) Whether a staged cycle (low-temperature debulk dwell and slower ramp) could extract entrapped air and volatiles before gelation across a 3 mm thickness.",
+    "new_quote": "Whether a staged cycle (a low-temperature debulk dwell and a slower ramp) could extract entrapped air and volatiles before gelation across 3 mm of thickness.",
+    "note": "Articles and word order varied; numbering removed.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "reworded",
+    "old_quote": "(2) Whether a breather and edge-dam arrangement could maintain gas pathways where the prepreg bridges in the curved region.",
+    "new_quote": "Whether a breather and edge-dam arrangement could keep gas pathways open where the prepreg bridges in the curved region.",
+    "note": "\"Maintain\" becomes \"keep...open\"; numbering removed.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "reworded",
+    "old_quote": "(3) Whether a kinetics and viscosity model built from calorimetry and rheology data would predict gel time to ±5 minutes on the part, allowing the cycle to be chosen without exhaustive trials.",
+    "new_quote": "Whether a kinetics and viscosity model built from calorimetry and rheology data would predict gel time to ±5 minutes on the part, so the cycle could be chosen without exhaustive trials.",
+    "note": "\"Allowing\" replaced by \"so ... could\"; numbering removed.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "reworded",
+    "old_quote": "(1) Calorimetry and viscosity characterisation, with simulation of candidate cycles, was completed between 4 September 2023 and 30 November 2023.",
+    "new_quote": "Calorimetry and viscosity characterisation, along with simulation of candidate cycles, was completed between 4 September 2023 and 30 November 2023.",
+    "note": "\"With\" changed to \"along with\"; dates unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "reworded",
+    "old_quote": "(2) Eleven cure trials (6 November 2023 to 23 February 2024) established that a 3-hour 80 °C dwell and a 0.5 °C/min ramp reduced voids to 1.6%.",
+    "new_quote": "Eleven cure trials (6 November 2023 to 23 February 2024) established that a 3-hour 80 °C dwell and a 0.5 °C/min ramp reduced voids to 1.6%.",
+    "note": "Numbering removed; trial count, dates and result unchanged.",
+    "tags": [],
+    "cost_categories": [
+     "consumables"
+    ]
+   },
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N13"
+    ],
+    "label": "reworded",
+    "old_quote": "(3) A revised breather and dam layout (5 March 2024 to 12 April 2024) reduced voids further.",
+    "new_quote": "A revised breather and dam layout (5 March 2024 to 12 April 2024) reduced voids further.",
+    "note": "Numbering removed; wording and dates unchanged.",
+    "tags": [],
+    "cost_categories": [
+     "consumables"
+    ]
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N14"
+    ],
+    "label": "reworded",
+    "old_quote": "(4) Five confirmation panels scanned by an external university laboratory gave a mean void content of 0.7% (maximum 0.9%), and the model predicted gel time within 6 minutes on average.",
+    "new_quote": "Five confirmation panels scanned by an external university laboratory gave a mean void content of 0.7% (maximum 0.9%), and the model predicted gel time within 6 minutes on average.",
+    "note": "Numbering removed; panel count, results and laboratory unchanged.",
+    "tags": [],
+    "cost_categories": [
+     "contracted_out_rd",
+     "consumables"
+    ]
+   }
+  ]
+ }
+}

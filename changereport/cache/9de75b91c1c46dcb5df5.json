@@ -1,0 +1,204 @@
+{
+ "key": "9de75b91c1c46dcb5df5",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:38:07",
+ "seconds": 19.2,
+ "attempt": 1,
+ "meta": {
+  "pair": "L007v2",
+  "project": "CAIRN, replicated clinical-state layer for intermittently connected hospital sites"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: CAIRN, replicated clinical-state layer for intermittently connected hospital sites\nProject in the AMENDED claim: CAIRN, replicated clinical-state layer for intermittently connected hospital sites\n\n### field_science_technology (Field of science or technology)\nOLD sentences not present unchanged in the amended text:\nO1: Computer science: distributed systems (replication, consistency models, fault tolerance).\nO2: Within that, the project works on invariant-preserving convergent replication under network partition.\nNEW sentences not present unchanged in the original:\nN1: Computer science, specifically distributed systems (replication, consistency models and fault tolerance).\nN2: Within that area, the project addresses invariant-preserving convergent replication under network partition.\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO3: At 1 November 2024 two families of technique were publicly known.\nO4: Strongly consistent replicated stores (Raft and Paxos derivatives, and Spanner-style commit-wait systems) preserve invariants such as \"a bed is held by one patient\" but stop accepting writes at a site that cannot reach a quorum.\nO5: Convergent replicated data types (state-based and delta-state CRDTs, with causal broadcast) accept writes everywhere and converge, but cannot on their own enforce a global uniqueness or capacity constraint; published work on escrow and bounded counters covers numeric budgets, not exclusive assignment of named resources.\nO6: Published hybrid logical clocks assume skew of the order of 100 ms to 1 s.\nO7: We found no published design that kept a clinical triage queue and a named-bed allocation both available during multi-hour partitions and invariant-safe on rejoin, on ward devices with clock skew above 4 s.\nNEW sentences not present unchanged in the original:\nN3: As at 1 November 2024 there were two publicly known families of technique.\nN4: Strongly consistent replicated stores (Raft and Paxos derivatives, plus Spanner-style commit-wait systems) keep invariants such as \"a bed is held by one patient\", but they halt writes at any site that cannot reach a quorum.\nN5: Convergent replicated data types (state-based and delta-state CRDTs, with causal broadcast) accept writes everywhere and converge, yet cannot by themselves enforce a global uniqueness or capacity limit.\nN6: Published work on escrow and bounded counters addresses numeric budgets, not the exclusive assignment of named resources.\nN7: Published hybrid logical clocks assume skew on the order of 100 ms to 1 s.\nN8: We found no published design that kept a clinical triage queue and a named-bed allocation both available through multi-hour partitions, and invariant-safe on rejoin, on ward devices with clock skew above 4 s.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO8: A replication layer in which each hospital site stays writable through a partition of up to six hours, never allocates one bed to two patients, never loses or down-grades a clinical escalation, and converges within 2 s (median) and 10 s (99th percentile) of the link returning, at 2,000 concurrent patient records across 40 sites, with state growth bounded to 10 MB per site per day.\nO9: The advance is a transferable design for exclusive-resource allocation over convergent state, with proof of its safety properties.\nNEW sentences not present unchanged in the original:\nN9: The company sought a replication layer in which every hospital site stays writable through a partition lasting up to six hours.\nN10: It must never allocate one bed to two patients, never lose or downgrade a clinical escalation, and converge within 2 s (median) and 10 s (99th percentile) of a link returning.\nN11: It must do this for 2,000 concurrent patient records across 40 sites, with state growth capped at 10 MB per site per day.\nN12: The advance is a transferable design for exclusive-resource allocation over convergent state, together with a proof of its safety properties.",
+ "usage": {
+  "completion_tokens": 4454,
+  "prompt_tokens": 1826,
+  "total_tokens": 6280,
+  "completion_tokens_details": {
+   "reasoning_tokens": 3170
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 896
+  },
+  "prompt_cache_hit_tokens": 896,
+  "prompt_cache_miss_tokens": 930
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\"],\"new\":[\"N1\"],\"label\":\"reworded\",\"old_quote\":\"Computer science: distributed systems (replication, consistency models, fault tolerance).\",\"new_quote\":\"Computer science, specifically distributed systems (replication, consistency models and fault tolerance).\",\"note\":\"Rephrases field as computer science, specifically distributed systems.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N2\"],\"label\":\"reworded\",\"old_quote\":\"Within that, the project works on invariant-preserving convergent replication under network partition.\",\"new_quote\":\"Within that area, the project addresses invariant-preserving convergent replication under network partition.\",\"note\":\"Reworded wording only.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N3\"],\"label\":\"reworded\",\"old_quote\":\"At 1 November 2024 two families of technique were publicly known.\",\"new_quote\":\"As at 1 November 2024 there were two publicly known families of technique.\",\"note\":\"Rephrases date and known technique families.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N4\"],\"label\":\"reworded\",\"old_quote\":\"Strongly consistent replicated stores (Raft and Paxos derivatives, and Spanner-style commit-wait systems) preserve invariants such as \\\"a bed is held by one patient\\\" but stop accepting writes at a site that cannot reach a quorum.\",\"new_quote\":\"Strongly consistent replicated stores (Raft and Paxos derivatives, plus Spanner-style commit-wait systems) keep invariants such as \\\"a bed is held by one patient\\\", but they halt writes at any site that cannot reach a quorum.\",\"note\":\"Reworded; same known techniques and limitation.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N5\"],\"label\":\"reworded\",\"old_quote\":\"Convergent replicated data types (state-based and delta-state CRDTs, with causal broadcast) accept writes everywhere and converge, but cannot on their own enforce a global uniqueness or capacity constraint\",\"new_quote\":\"Convergent replicated data types (state-based and delta-state CRDTs, with causal broadcast) accept writes everywhere and converge, yet cannot by themselves enforce a global uniqueness or capacity limit.\",\"note\":\"Reworded; same CRDT limitation.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N6\"],\"label\":\"reworded\",\"old_quote\":\"published work on escrow and bounded counters covers numeric budgets, not exclusive assignment of named resources.\",\"new_quote\":\"Published work on escrow and bounded counters addresses numeric budgets, not the exclusive assignment of named resources.\",\"note\":\"Reworded; same prior-work limitation.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[\"N7\"],\"label\":\"reworded\",\"old_quote\":\"Published hybrid logical clocks assume skew of the order of 100 ms to 1 s.\",\"new_quote\":\"Published hybrid logical clocks assume skew on the order of 100 ms to 1 s.\",\"note\":\"Minor wording change only.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N8\"],\"label\":\"reworded\",\"old_quote\":\"We found no published design that kept a clinical triage queue and a named-bed allocation both available during multi-hour partitions and invariant-safe on rejoin, on ward devices with clock skew above 4 s.\",\"new_quote\":\"We found no published design that kept a clinical triage queue and a named-bed allocation both available through multi-hour partitions, and invariant-safe on rejoin, on ward devices with clock skew above 4 s.\",\"note\":\"Reworded; same absence of prior design.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[\"N9\"],\"label\":\"reworded\",\"old_quote\":\"A replication layer in which each hospital site stays writable through a partition of up to six hours\",\"new_quote\":\"The company sought a replication layer in which every hospital site stays writable through a partition lasting up to six hours.\",\"note\":\"Rephrases six-hour partition requirement as company sought.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[\"N10\"],\"label\":\"reworded\",\"old_quote\":\"never allocates one bed to two patients, never loses or down-grades a clinical escalation, and converges within 2 s (median) and 10 s (99th percentile) of the link returning\",\"new_quote\":\"It must never allocate one bed to two patients, never lose or downgrade a clinical escalation, and converge within 2 s (median) and 10 s (99th percentile) of a link returning.\",\"note\":\"Reworded safety and convergence requirements.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[\"N11\"],\"label\":\"reworded\",\"old_quote\":\"at 2,000 concurrent patient records across 40 sites, with state growth bounded to 10 MB per site per day\",\"new_quote\":\"It must do this for 2,000 concurrent patient records across 40 sites, with state growth capped at 10 MB per site per day.\",\"note\":\"Reworded scale and state-growth requirements.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N12\"],\"label\":\"reworded\",\"old_quote\":\"The advance is a transferable design for exclusive-resource allocation over convergent state, with proof of its safety properties.\",\"new_quote\":\"The advance is a transferable design for exclusive-resource allocation over convergent state, together with a proof of its safety properties.\",\"note\":\"Rephrases proof wording only.\",\"tags\":[],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "Computer science: distributed systems (replication, consistency models, fault tolerance).",
+    "new_quote": "Computer science, specifically distributed systems (replication, consistency models and fault tolerance).",
+    "note": "Rephrases field as computer science, specifically distributed systems.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "Within that, the project works on invariant-preserving convergent replication under network partition.",
+    "new_quote": "Within that area, the project addresses invariant-preserving convergent replication under network partition.",
+    "note": "Reworded wording only.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "At 1 November 2024 two families of technique were publicly known.",
+    "new_quote": "As at 1 November 2024 there were two publicly known families of technique.",
+    "note": "Rephrases date and known technique families.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "Strongly consistent replicated stores (Raft and Paxos derivatives, and Spanner-style commit-wait systems) preserve invariants such as \"a bed is held by one patient\" but stop accepting writes at a site that cannot reach a quorum.",
+    "new_quote": "Strongly consistent replicated stores (Raft and Paxos derivatives, plus Spanner-style commit-wait systems) keep invariants such as \"a bed is held by one patient\", but they halt writes at any site that cannot reach a quorum.",
+    "note": "Reworded; same known techniques and limitation.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "Convergent replicated data types (state-based and delta-state CRDTs, with causal broadcast) accept writes everywhere and converge, but cannot on their own enforce a global uniqueness or capacity constraint",
+    "new_quote": "Convergent replicated data types (state-based and delta-state CRDTs, with causal broadcast) accept writes everywhere and converge, yet cannot by themselves enforce a global uniqueness or capacity limit.",
+    "note": "Reworded; same CRDT limitation.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "reworded",
+    "old_quote": "published work on escrow and bounded counters covers numeric budgets, not exclusive assignment of named resources.",
+    "new_quote": "Published work on escrow and bounded counters addresses numeric budgets, not the exclusive assignment of named resources.",
+    "note": "Reworded; same prior-work limitation.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "Published hybrid logical clocks assume skew of the order of 100 ms to 1 s.",
+    "new_quote": "Published hybrid logical clocks assume skew on the order of 100 ms to 1 s.",
+    "note": "Minor wording change only.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "We found no published design that kept a clinical triage queue and a named-bed allocation both available during multi-hour partitions and invariant-safe on rejoin, on ward devices with clock skew above 4 s.",
+    "new_quote": "We found no published design that kept a clinical triage queue and a named-bed allocation both available through multi-hour partitions, and invariant-safe on rejoin, on ward devices with clock skew above 4 s.",
+    "note": "Reworded; same absence of prior design.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "reworded",
+    "old_quote": "A replication layer in which each hospital site stays writable through a partition of up to six hours",
+    "new_quote": "The company sought a replication layer in which every hospital site stays writable through a partition lasting up to six hours.",
+    "note": "Rephrases six-hour partition requirement as company sought.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "reworded",
+    "old_quote": "never allocates one bed to two patients, never loses or down-grades a clinical escalation, and converges within 2 s (median) and 10 s (99th percentile) of the link returning",
+    "new_quote": "It must never allocate one bed to two patients, never lose or downgrade a clinical escalation, and converge within 2 s (median) and 10 s (99th percentile) of a link returning.",
+    "note": "Reworded safety and convergence requirements.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "reworded",
+    "old_quote": "at 2,000 concurrent patient records across 40 sites, with state growth bounded to 10 MB per site per day",
+    "new_quote": "It must do this for 2,000 concurrent patient records across 40 sites, with state growth capped at 10 MB per site per day.",
+    "note": "Reworded scale and state-growth requirements.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "reworded",
+    "old_quote": "The advance is a transferable design for exclusive-resource allocation over convergent state, with proof of its safety properties.",
+    "new_quote": "The advance is a transferable design for exclusive-resource allocation over convergent state, together with a proof of its safety properties.",
+    "note": "Rephrases proof wording only.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

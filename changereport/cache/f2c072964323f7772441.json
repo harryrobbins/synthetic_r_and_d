@@ -1,0 +1,232 @@
+{
+ "key": "f2c072964323f7772441",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:33:25",
+ "seconds": 30.6,
+ "attempt": 1,
+ "meta": {
+  "pair": "N084",
+  "project": "Grounded retrieval for long technical documents"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Grounded retrieval for long technical documents\nProject in the AMENDED claim: Grounded retrieval for long technical documents\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO1: At the start of the period in October 2024, Corvid used fixed 512-token chunking, an off-the-shelf dense embedding index and top-k retrieval with no reranking.\nO2: On our internal benchmark of 240 technical questions drawn from engineering manuals, recall@10 was 0.61, exact-answer accuracy 0.54 and citation precision 0.63.\nO3: The approach split tables, equations and multi-page procedures at arbitrary boundaries, and the evaluation set did not separate retrieval failure from answer-generation failure.\nO4: We had also observed that documents with dense cross-references produced plausible but unsupported answers.\nO5: The baseline was therefore a working assistant whose retrieval quality on long, structured documents was limited and whose failure modes were not well characterised.\nNEW sentences not present unchanged in the original:\nN1: At the start of the period, in October 2024, Corvid relied on fixed 512-token chunking, a dense embedding index sourced off the shelf, and top-k retrieval with no reranking stage.\nN2: On our internal benchmark of 240 technical questions taken from engineering manuals, recall@10 stood at 0.61, exact-answer accuracy at 0.54 and citation precision at 0.63.\nN3: Because tables, equations and multi-page procedures were split at arbitrary boundaries, context was lost, and the evaluation set did not distinguish a retrieval failure from a failure in answer generation.\nN4: Documents carrying dense cross-references also tended to produce plausible but unsupported answers.\nN5: The baseline was therefore a working assistant whose retrieval quality over long, structured documents was limited and whose failure modes had not been well characterised.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO6: We sought to establish a retrieval and evaluation capability that could answer questions over long technical documents with measured grounding.\nO7: The target was recall@10 of at least 0.85 and citation precision of at least 0.85 on an expanded benchmark of 400 questions, including tables and procedures, while keeping median end-to-end response time below 3 seconds.\nO8: We also aimed to separate retrieval metrics from answer-generation metrics so that improvements could be attributed, and to introduce a repeatable evaluation harness that scored groundedness against source passages.\nO9: The advance would be demonstrated by a configuration that met those thresholds on held-out documents and by an evaluation method that could be rerun as the corpus changed.\nNEW sentences not present unchanged in the original:\nN6: Our aim was a retrieval and evaluation capability that could answer questions over long technical documents with grounding we could measure.\nN7: The targets were recall@10 of at least 0.85 and citation precision of at least 0.85 on an expanded benchmark of 400 questions covering tables and procedures, with median end-to-end response time kept under 3 seconds.\nN8: We also wanted retrieval metrics separated from answer-generation metrics so that any improvement could be attributed to the right part of the pipeline, and a repeatable harness that scored groundedness against the source passages.\nN9: The advance would be shown by a configuration meeting those thresholds on held-out documents, and by an evaluation method that could be rerun as the corpus changed.\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO10: It was not readily apparent which chunking strategy would preserve table and procedure structure without fragmenting context.\nO11: We did not know whether a hybrid of dense and learned sparse retrieval would improve recall enough to justify the additional latency, or whether a cross-encoder reranker could be applied within the response-time budget.\nO12: The relationship between retrieval recall and answer groundedness was also uncertain: higher recall might introduce distractors that reduced citation precision.\nO13: We lacked a reliable automatic measure of groundedness and could not assume that lexical overlap with source text indicated correct attribution.\nO14: These were technical uncertainties that could only be resolved by building candidate pipelines, measuring them on the benchmark and comparing failure cases.\nNEW sentences not present unchanged in the original:\nN10: It was not readily apparent which chunking strategy would preserve the structure of tables and procedures without fragmenting context.\nN11: We did not know whether a hybrid of dense and learned sparse retrieval would lift recall enough to justify the extra latency, or whether a cross-encoder reranker could be fitted within the response-time budget.\nN12: How retrieval recall related to answer groundedness was likewise uncertain: higher recall might bring in distractors that lowered citation precision.\nN13: We had no reliable automatic measure of groundedness, and we could not assume that lexical overlap with source text meant correct attribution.\nN14: These were technical questions that could only be settled by building candidate pipelines, measuring them on the benchmark and comparing failure cases.",
+ "usage": {
+  "completion_tokens": 6640,
+  "prompt_tokens": 2026,
+  "total_tokens": 8666,
+  "completion_tokens_details": {
+   "reasoning_tokens": 4962
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1258
+ },
+ "raw_content": "{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"reworded\", \"old_quote\": \"At the start of the period in October 2024, Corvid used fixed 512-token chunking, an off-the-shelf dense embedding index and top-k retrieval with no reranking.\", \"new_quote\": \"At the start of the period, in October 2024, Corvid relied on fixed 512-token chunking, a dense embedding index sourced off the shelf, and top-k retrieval with no reranking stage.\", \"note\": \"Rephrases the same baseline setup.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O2\"], \"new\": [\"N2\"], \"label\": \"reworded\", \"old_quote\": \"On our internal benchmark of 240 technical questions drawn from engineering manuals, recall@10 was 0.61, exact-answer accuracy 0.54 and citation precision 0.63.\", \"new_quote\": \"On our internal benchmark of 240 technical questions taken from engineering manuals, recall@10 stood at 0.61, exact-answer accuracy at 0.54 and citation precision at 0.63.\", \"note\": \"Rephrases the same benchmark metrics.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O3\"], \"new\": [\"N3\"], \"label\": \"strengthened\", \"old_quote\": \"The approach split tables, equations and multi-page procedures at arbitrary boundaries, and the evaluation set did not separate retrieval failure from answer-generation failure.\", \"new_quote\": \"Because tables, equations and multi-page procedures were split at arbitrary boundaries, context was lost, and the evaluation set did not distinguish a retrieval failure from a failure in answer generation.\", \"note\": \"Adds that arbitrary splitting caused context loss.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O4\"], \"new\": [\"N4\"], \"label\": \"weakened\", \"old_quote\": \"We had also observed that documents with dense cross-references produced plausible but unsupported answers.\", \"new_quote\": \"Documents carrying dense cross-references also tended to produce plausible but unsupported answers.\", \"note\": \"Cross-reference failures now stated as a tendency.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O5\"], \"new\": [\"N5\"], \"label\": \"reworded\", \"old_quote\": \"The baseline was therefore a working assistant whose retrieval quality on long, structured documents was limited and whose failure modes were not well characterised.\", \"new_quote\": \"The baseline was therefore a working assistant whose retrieval quality over long, structured documents was limited and whose failure modes had not been well characterised.\", \"note\": \"Rephrases the same baseline limitation.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O6\"], \"new\": [\"N6\"], \"label\": \"reworded\", \"old_quote\": \"We sought to establish a retrieval and evaluation capability that could answer questions over long technical documents with measured grounding.\", \"new_quote\": \"Our aim was a retrieval and evaluation capability that could answer questions over long technical documents with grounding we could measure.\", \"note\": \"Rephrases the same aim.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O7\"], \"new\": [\"N7\"], \"label\": \"reworded\", \"old_quote\": \"The target was recall@10 of at least 0.85 and citation precision of at least 0.85 on an expanded benchmark of 400 questions, including tables and procedures, while keeping median end-to-end response time below 3 seconds.\", \"new_quote\": \"The targets were recall@10 of at least 0.85 and citation precision of at least 0.85 on an expanded benchmark of 400 questions covering tables and procedures, with median end-to-end response time kept under 3 seconds.\", \"note\": \"Rephrases the same target thresholds.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O8\"], \"new\": [\"N8\"], \"label\": \"reworded\", \"old_quote\": \"We also aimed to separate retrieval metrics from answer-generation metrics so that improvements could be attributed, and to introduce a repeatable evaluation harness that scored groundedness against source passages.\", \"new_quote\": \"We also wanted retrieval metrics separated from answer-generation metrics so that any improvement could be attributed to the right part of the pipeline, and a repeatable harness that scored groundedness against the source passages.\", \"note\": \"Rephrases evaluation aims; attribution now names the pipeline part.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O9\"], \"new\": [\"N9\"], \"label\": \"reworded\", \"old_quote\": \"The advance would be demonstrated by a configuration that met those thresholds on held-out documents and by an evaluation method that could be rerun as the corpus changed.\", \"new_quote\": \"The advance would be shown by a configuration meeting those thresholds on held-out documents, and by an evaluation method that could be rerun as the corpus changed.\", \"note\": \"Rephrases the same demonstration plan.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O10\"], \"new\": [\"N10\"], \"label\": \"reworded\", \"old_quote\": \"It was not readily apparent which chunking strategy would preserve table and procedure structure without fragmenting context.\", \"new_quote\": \"It was not readily apparent which chunking strategy would preserve the structure of tables and procedures without fragmenting context.\", \"note\": \"Rephrases the same chunking uncertainty.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O11\"], \"new\": [\"N11\"], \"label\": \"reworded\", \"old_quote\": \"We did not know whether a hybrid of dense and learned sparse retrieval would improve recall enough to justify the additional latency, or whether a cross-encoder reranker could be applied within the response-time budget.\", \"new_quote\": \"We did not know whether a hybrid of dense and learned sparse retrieval would lift recall enough to justify the extra latency, or whether a cross-encoder reranker could be fitted within the response-time budget.\", \"note\": \"Rephrases the same retrieval and reranker uncertainties.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O12\"], \"new\": [\"N12\"], \"label\": \"reworded\", \"old_quote\": \"The relationship between retrieval recall and answer groundedness was also uncertain: higher recall might introduce distractors that reduced citation precision.\", \"new_quote\": \"How retrieval recall related to answer groundedness was likewise uncertain: higher recall might bring in distractors that lowered citation precision.\", \"note\": \"Rephrases the same recall-grounding uncertainty.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O13\"], \"new\": [\"N13\"], \"label\": \"reworded\", \"old_quote\": \"We lacked a reliable automatic measure of groundedness and could not assume that lexical overlap with source text indicated correct attribution.\", \"new_quote\": \"We had no reliable automatic measure of groundedness, and we could not assume that lexical overlap with source text meant correct attribution.\", \"note\": \"Rephrases the same groundedness measurement uncertainty.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O14\"], \"new\": [\"N14\"], \"label\": \"reworded\", \"old_quote\": \"These were technical uncertainties that could only be resolved by building candidate pipelines, measuring them on the benchmark and comparing failure cases.\", \"new_quote\": \"These were technical questions that could only be settled by building candidate pipelines, measuring them on the benchmark and comparing failure cases.\", \"note\": \"Rephrases technical uncertainties as technical questions.\", \"tags\": [], \"cost_categories\": []}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "At the start of the period in October 2024, Corvid used fixed 512-token chunking, an off-the-shelf dense embedding index and top-k retrieval with no reranking.",
+    "new_quote": "At the start of the period, in October 2024, Corvid relied on fixed 512-token chunking, a dense embedding index sourced off the shelf, and top-k retrieval with no reranking stage.",
+    "note": "Rephrases the same baseline setup.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "On our internal benchmark of 240 technical questions drawn from engineering manuals, recall@10 was 0.61, exact-answer accuracy 0.54 and citation precision 0.63.",
+    "new_quote": "On our internal benchmark of 240 technical questions taken from engineering manuals, recall@10 stood at 0.61, exact-answer accuracy at 0.54 and citation precision at 0.63.",
+    "note": "Rephrases the same benchmark metrics.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "strengthened",
+    "old_quote": "The approach split tables, equations and multi-page procedures at arbitrary boundaries, and the evaluation set did not separate retrieval failure from answer-generation failure.",
+    "new_quote": "Because tables, equations and multi-page procedures were split at arbitrary boundaries, context was lost, and the evaluation set did not distinguish a retrieval failure from a failure in answer generation.",
+    "note": "Adds that arbitrary splitting caused context loss.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "weakened",
+    "old_quote": "We had also observed that documents with dense cross-references produced plausible but unsupported answers.",
+    "new_quote": "Documents carrying dense cross-references also tended to produce plausible but unsupported answers.",
+    "note": "Cross-reference failures now stated as a tendency.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "The baseline was therefore a working assistant whose retrieval quality on long, structured documents was limited and whose failure modes were not well characterised.",
+    "new_quote": "The baseline was therefore a working assistant whose retrieval quality over long, structured documents was limited and whose failure modes had not been well characterised.",
+    "note": "Rephrases the same baseline limitation.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "reworded",
+    "old_quote": "We sought to establish a retrieval and evaluation capability that could answer questions over long technical documents with measured grounding.",
+    "new_quote": "Our aim was a retrieval and evaluation capability that could answer questions over long technical documents with grounding we could measure.",
+    "note": "Rephrases the same aim.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "The target was recall@10 of at least 0.85 and citation precision of at least 0.85 on an expanded benchmark of 400 questions, including tables and procedures, while keeping median end-to-end response time below 3 seconds.",
+    "new_quote": "The targets were recall@10 of at least 0.85 and citation precision of at least 0.85 on an expanded benchmark of 400 questions covering tables and procedures, with median end-to-end response time kept under 3 seconds.",
+    "note": "Rephrases the same target thresholds.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "We also aimed to separate retrieval metrics from answer-generation metrics so that improvements could be attributed, and to introduce a repeatable evaluation harness that scored groundedness against source passages.",
+    "new_quote": "We also wanted retrieval metrics separated from answer-generation metrics so that any improvement could be attributed to the right part of the pipeline, and a repeatable harness that scored groundedness against the source passages.",
+    "note": "Rephrases evaluation aims; attribution now names the pipeline part.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "reworded",
+    "old_quote": "The advance would be demonstrated by a configuration that met those thresholds on held-out documents and by an evaluation method that could be rerun as the corpus changed.",
+    "new_quote": "The advance would be shown by a configuration meeting those thresholds on held-out documents, and by an evaluation method that could be rerun as the corpus changed.",
+    "note": "Rephrases the same demonstration plan.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "reworded",
+    "old_quote": "It was not readily apparent which chunking strategy would preserve table and procedure structure without fragmenting context.",
+    "new_quote": "It was not readily apparent which chunking strategy would preserve the structure of tables and procedures without fragmenting context.",
+    "note": "Rephrases the same chunking uncertainty.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "reworded",
+    "old_quote": "We did not know whether a hybrid of dense and learned sparse retrieval would improve recall enough to justify the additional latency, or whether a cross-encoder reranker could be applied within the response-time budget.",
+    "new_quote": "We did not know whether a hybrid of dense and learned sparse retrieval would lift recall enough to justify the extra latency, or whether a cross-encoder reranker could be fitted within the response-time budget.",
+    "note": "Rephrases the same retrieval and reranker uncertainties.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "reworded",
+    "old_quote": "The relationship between retrieval recall and answer groundedness was also uncertain: higher recall might introduce distractors that reduced citation precision.",
+    "new_quote": "How retrieval recall related to answer groundedness was likewise uncertain: higher recall might bring in distractors that lowered citation precision.",
+    "note": "Rephrases the same recall-grounding uncertainty.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N13"
+    ],
+    "label": "reworded",
+    "old_quote": "We lacked a reliable automatic measure of groundedness and could not assume that lexical overlap with source text indicated correct attribution.",
+    "new_quote": "We had no reliable automatic measure of groundedness, and we could not assume that lexical overlap with source text meant correct attribution.",
+    "note": "Rephrases the same groundedness measurement uncertainty.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [
+     "N14"
+    ],
+    "label": "reworded",
+    "old_quote": "These were technical uncertainties that could only be resolved by building candidate pipelines, measuring them on the benchmark and comparing failure cases.",
+    "new_quote": "These were technical questions that could only be settled by building candidate pipelines, measuring them on the benchmark and comparing failure cases.",
+    "note": "Rephrases technical uncertainties as technical questions.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

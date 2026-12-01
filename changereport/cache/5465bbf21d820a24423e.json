@@ -1,0 +1,244 @@
+{
+ "key": "5465bbf21d820a24423e",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:33:06",
+ "seconds": 22.8,
+ "attempt": 1,
+ "meta": {
+  "pair": "N081",
+  "project": "CareLoom AI Clinical Triage Platform Development Programme"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: CareLoom AI Clinical Triage Platform Development\nProject in the AMENDED claim: CareLoom AI Clinical Triage Platform Development Programme\n\n### field_science_technology (Field of science or technology)\nOLD sentences not present unchanged in the amended text:\nO1: Computer science and software engineering applied to AI-assisted clinical triage and patient-flow management.\nNEW sentences not present unchanged in the original:\nN1: Computer science and software engineering applied to AI-assisted clinical triage, patient-flow management and end-to-end clinical workflow integration.\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO2: At the start of the project our team had extensive experience in healthtech SaaS and had delivered patient-flow scheduling tools to several NHS trusts.\nO3: We reviewed the market and found no solution that offered a truly seamless, AI-powered approach to clinical triage.\nO4: We wanted to build a cutting-edge platform that could learn from historical triage decisions and support clinicians in real time.\nO5: Our knowledge of the underlying machine-learning methods was good, but we had not previously combined them with live clinical workflows.\nO6: The project therefore began with a period of discovery and prototyping from November 2024, working closely with a small group of clinicians to understand their needs.\nO7: We believed that a bespoke AI engine could transform triage, but we did not know what model architecture would be most suitable.\nNEW sentences not present unchanged in the original:\nN2: At the start of the programme our team had extensive experience in healthtech SaaS and had delivered patient-flow scheduling tools to several NHS trusts.\nN3: We reviewed the market and found no solution offering a truly seamless, AI-powered approach to clinical triage across the whole patient journey.\nN4: We set out to build a cutting-edge, bespoke platform, spanning all engineering workstreams, that could learn from historical triage decisions and support clinicians in real time.\nN5: Our knowledge of the underlying machine-learning methods was strong, but we had not previously combined them with live clinical workflows at this scale, nor carried that work end-to-end from data ingestion through to the clinician-facing interface.\nN6: The programme therefore began with a period of discovery and prototyping from November 2024, working closely with a small group of clinicians to understand their needs.\nN7: We believed a proprietary AI engine could transform triage, but we did not know what model architecture would prove most suitable.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO8: We aimed to create an innovative, AI-powered clinical triage platform that would deliver a step change in how clinicians prioritise patients.\nO9: The advance sought was a system that could automatically ingest patient presentation data, apply machine-learning models to predict acuity, and present recommendations through a seamless user interface.\nO10: A key element was a bespoke model that could be trained on local data and continuously improve.\nO11: We also sought to integrate the platform with existing electronic health record systems to create a joined-up workflow.\nO12: Success would be measured by clinician satisfaction, adoption rates and reductions in waiting times.\nO13: The platform was intended to be scalable across multiple trusts and to support a wide range of clinical specialties.\nO14: We believed this would be a cutting-edge advance over the static tools currently available.\nNEW sentences not present unchanged in the original:\nN8: We aimed to create an innovative, AI-powered clinical triage platform delivering a step change in how clinicians prioritise patients, covering the platform end-to-end rather than a single point solution.\nN9: The advance sought was a system that could automatically ingest patient presentation data, apply machine-learning models to predict acuity, and present recommendations through a seamless user interface, with all engineering workstreams — data, modelling, integration and front end — brought together in one bespoke architecture.\nN10: A key element was a proprietary model that could be trained on local data and continuously improve.\nN11: We also sought to integrate the platform with existing electronic health record systems to create a joined-up, end-to-end workflow.\nN12: Success would be measured by clinician satisfaction, adoption rates and reductions in waiting times, and by whether the full scope could be achieved within time and budget.\nN13: The platform was intended to scale across multiple trusts and to support a wide range of clinical specialties.",
+ "usage": {
+  "completion_tokens": 4917,
+  "prompt_tokens": 1884,
+  "total_tokens": 6801,
+  "completion_tokens_details": {
+   "reasoning_tokens": 3403
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1116
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\"],\"new\":[\"N1\"],\"label\":\"strengthened\",\"old_quote\":\"Computer science and software engineering applied to AI-assisted clinical triage and patient-flow management.\",\"new_quote\":\"Computer science and software engineering applied to AI-assisted clinical triage, patient-flow management and end-to-end clinical workflow integration.\",\"note\":\"Adds end-to-end clinical workflow integration to the field.\",\"tags\":[\"scope_broadened\"],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N2\"],\"label\":\"reworded\",\"old_quote\":\"At the start of the project our team had extensive experience in healthtech SaaS and had delivered patient-flow scheduling tools to several NHS trusts.\",\"new_quote\":\"At the start of the programme our team had extensive experience in healthtech SaaS and had delivered patient-flow scheduling tools to several NHS trusts.\",\"note\":\"Project is now called programme; experience statement unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N3\"],\"label\":\"strengthened\",\"old_quote\":\"We reviewed the market and found no solution that offered a truly seamless, AI-powered approach to clinical triage.\",\"new_quote\":\"We reviewed the market and found no solution offering a truly seamless, AI-powered approach to clinical triage across the whole patient journey.\",\"note\":\"Market gap now covers the whole patient journey.\",\"tags\":[\"scope_broadened\"],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N4\"],\"label\":\"strengthened\",\"old_quote\":\"We wanted to build a cutting-edge platform that could learn from historical triage decisions and support clinicians in real time.\",\"new_quote\":\"We set out to build a cutting-edge, bespoke platform, spanning all engineering workstreams, that could learn from historical triage decisions and support clinicians in real time.\",\"note\":\"Adds bespoke platform spanning all engineering workstreams.\",\"tags\":[\"scope_broadened\"],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N5\"],\"label\":\"strengthened\",\"old_quote\":\"Our knowledge of the underlying machine-learning methods was good, but we had not previously combined them with live clinical workflows.\",\"new_quote\":\"Our knowledge of the underlying machine-learning methods was strong, but we had not previously combined them with live clinical workflows at this scale, nor carried that work end-to-end from data ingestion through to the clinician-facing interface.\",\"note\":\"Claims prior limitation at this scale and end-to-end data-to-interface work.\",\"tags\":[\"scope_broadened\"],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[\"N6\"],\"label\":\"reworded\",\"old_quote\":\"The project therefore began with a period of discovery and prototyping from November 2024, working closely with a small group of clinicians to understand their needs.\",\"new_quote\":\"The programme therefore began with a period of discovery and prototyping from November 2024, working closely with a small group of clinicians to understand their needs.\",\"note\":\"Project is now called programme; timing and discovery activity unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N7\"],\"label\":\"reworded\",\"old_quote\":\"We believed that a bespoke AI engine could transform triage, but we did not know what model architecture would be most suitable.\",\"new_quote\":\"We believed a proprietary AI engine could transform triage, but we did not know what model architecture would prove most suitable.\",\"note\":\"Bespoke engine becomes proprietary engine; wording otherwise unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[\"N8\"],\"label\":\"strengthened\",\"old_quote\":\"We aimed to create an innovative, AI-powered clinical triage platform that would deliver a step change in how clinicians prioritise patients.\",\"new_quote\":\"We aimed to create an innovative, AI-powered clinical triage platform delivering a step change in how clinicians prioritise patients, covering the platform end-to-end rather than a single point solution.\",\"note\":\"Adds end-to-end coverage rather than a single point solution.\",\"tags\":[\"scope_broadened\"],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N9\"],\"label\":\"strengthened\",\"old_quote\":\"The advance sought was a system that could automatically ingest patient presentation data, apply machine-learning models to predict acuity, and present recommendations through a seamless user interface.\",\"new_quote\":\"The advance sought was a system that could automatically ingest patient presentation data, apply machine-learning models to predict acuity, and present recommendations through a seamless user interface, with all engineering workstreams — data, modelling, integration and front end — brought together in one bespoke architecture.\",\"note\":\"Adds all engineering workstreams in one bespoke architecture.\",\"tags\":[\"scope_broadened\"],\"cost_categories\":[]},{\"old\":[\"O10\"],\"new\":[\"N10\"],\"label\":\"reworded\",\"old_quote\":\"A key element was a bespoke model that could be trained on local data and continuously improve.\",\"new_quote\":\"A key element was a proprietary model that could be trained on local data and continuously improve.\",\"note\":\"Bespoke model becomes proprietary model.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O11\"],\"new\":[\"N11\"],\"label\":\"strengthened\",\"old_quote\":\"We also sought to integrate the platform with existing electronic health record systems to create a joined-up workflow.\",\"new_quote\":\"We also sought to integrate the platform with existing electronic health record systems to create a joined-up, end-to-end workflow.\",\"note\":\"Workflow integration is now described as end-to-end.\",\"tags\":[\"scope_broadened\"],\"cost_categories\":[]},{\"old\":[\"O12\"],\"new\":[\"N12\"],\"label\":\"strengthened\",\"old_quote\":\"Success would be measured by clinician satisfaction, adoption rates and reductions in waiting times.\",\"new_quote\":\"Success would be measured by clinician satisfaction, adoption rates and reductions in waiting times, and by whether the full scope could be achieved within time and budget.\",\"note\":\"Adds time and budget as success criteria.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O13\"],\"new\":[\"N13\"],\"label\":\"reworded\",\"old_quote\":\"The platform was intended to be scalable across multiple trusts and to support a wide range of clinical specialties.\",\"new_quote\":\"The platform was intended to scale across multiple trusts and to support a wide range of clinical specialties.\",\"note\":\"Scalable is rephrased as scale; scope unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O14\"],\"new\":[],\"label\":\"removed\",\"old_quote\":\"We believed this would be a cutting-edge advance over the static tools currently available.\",\"new_quote\":\"\",\"note\":\"Removes comparison to static tools currently available.\",\"tags\":[],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "strengthened",
+    "old_quote": "Computer science and software engineering applied to AI-assisted clinical triage and patient-flow management.",
+    "new_quote": "Computer science and software engineering applied to AI-assisted clinical triage, patient-flow management and end-to-end clinical workflow integration.",
+    "note": "Adds end-to-end clinical workflow integration to the field.",
+    "tags": [
+     "scope_broadened"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "At the start of the project our team had extensive experience in healthtech SaaS and had delivered patient-flow scheduling tools to several NHS trusts.",
+    "new_quote": "At the start of the programme our team had extensive experience in healthtech SaaS and had delivered patient-flow scheduling tools to several NHS trusts.",
+    "note": "Project is now called programme; experience statement unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "strengthened",
+    "old_quote": "We reviewed the market and found no solution that offered a truly seamless, AI-powered approach to clinical triage.",
+    "new_quote": "We reviewed the market and found no solution offering a truly seamless, AI-powered approach to clinical triage across the whole patient journey.",
+    "note": "Market gap now covers the whole patient journey.",
+    "tags": [
+     "scope_broadened"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "strengthened",
+    "old_quote": "We wanted to build a cutting-edge platform that could learn from historical triage decisions and support clinicians in real time.",
+    "new_quote": "We set out to build a cutting-edge, bespoke platform, spanning all engineering workstreams, that could learn from historical triage decisions and support clinicians in real time.",
+    "note": "Adds bespoke platform spanning all engineering workstreams.",
+    "tags": [
+     "scope_broadened"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "strengthened",
+    "old_quote": "Our knowledge of the underlying machine-learning methods was good, but we had not previously combined them with live clinical workflows.",
+    "new_quote": "Our knowledge of the underlying machine-learning methods was strong, but we had not previously combined them with live clinical workflows at this scale, nor carried that work end-to-end from data ingestion through to the clinician-facing interface.",
+    "note": "Claims prior limitation at this scale and end-to-end data-to-interface work.",
+    "tags": [
+     "scope_broadened"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "reworded",
+    "old_quote": "The project therefore began with a period of discovery and prototyping from November 2024, working closely with a small group of clinicians to understand their needs.",
+    "new_quote": "The programme therefore began with a period of discovery and prototyping from November 2024, working closely with a small group of clinicians to understand their needs.",
+    "note": "Project is now called programme; timing and discovery activity unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "We believed that a bespoke AI engine could transform triage, but we did not know what model architecture would be most suitable.",
+    "new_quote": "We believed a proprietary AI engine could transform triage, but we did not know what model architecture would prove most suitable.",
+    "note": "Bespoke engine becomes proprietary engine; wording otherwise unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "strengthened",
+    "old_quote": "We aimed to create an innovative, AI-powered clinical triage platform that would deliver a step change in how clinicians prioritise patients.",
+    "new_quote": "We aimed to create an innovative, AI-powered clinical triage platform delivering a step change in how clinicians prioritise patients, covering the platform end-to-end rather than a single point solution.",
+    "note": "Adds end-to-end coverage rather than a single point solution.",
+    "tags": [
+     "scope_broadened"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "strengthened",
+    "old_quote": "The advance sought was a system that could automatically ingest patient presentation data, apply machine-learning models to predict acuity, and present recommendations through a seamless user interface.",
+    "new_quote": "The advance sought was a system that could automatically ingest patient presentation data, apply machine-learning models to predict acuity, and present recommendations through a seamless user interface, with all engineering workstreams — data, modelling, integration and front end — brought together in one bespoke architecture.",
+    "note": "Adds all engineering workstreams in one bespoke architecture.",
+    "tags": [
+     "scope_broadened"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "reworded",
+    "old_quote": "A key element was a bespoke model that could be trained on local data and continuously improve.",
+    "new_quote": "A key element was a proprietary model that could be trained on local data and continuously improve.",
+    "note": "Bespoke model becomes proprietary model.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "strengthened",
+    "old_quote": "We also sought to integrate the platform with existing electronic health record systems to create a joined-up workflow.",
+    "new_quote": "We also sought to integrate the platform with existing electronic health record systems to create a joined-up, end-to-end workflow.",
+    "note": "Workflow integration is now described as end-to-end.",
+    "tags": [
+     "scope_broadened"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "strengthened",
+    "old_quote": "Success would be measured by clinician satisfaction, adoption rates and reductions in waiting times.",
+    "new_quote": "Success would be measured by clinician satisfaction, adoption rates and reductions in waiting times, and by whether the full scope could be achieved within time and budget.",
+    "note": "Adds time and budget as success criteria.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N13"
+    ],
+    "label": "reworded",
+    "old_quote": "The platform was intended to be scalable across multiple trusts and to support a wide range of clinical specialties.",
+    "new_quote": "The platform was intended to scale across multiple trusts and to support a wide range of clinical specialties.",
+    "note": "Scalable is rephrased as scale; scope unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [],
+    "label": "removed",
+    "old_quote": "We believed this would be a cutting-edge advance over the static tools currently available.",
+    "new_quote": "",
+    "note": "Removes comparison to static tools currently available.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

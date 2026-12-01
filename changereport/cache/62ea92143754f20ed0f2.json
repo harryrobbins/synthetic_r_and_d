@@ -1,0 +1,193 @@
+{
+ "key": "62ea92143754f20ed0f2",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:28:42",
+ "seconds": 34.2,
+ "attempt": 1,
+ "meta": {
+  "pair": "N054",
+  "project": "Sustained-release biologic tablet formulation and stability-indicating assay"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Sustained-release biologic tablet formulation and stability assay\nProject in the AMENDED claim: Sustained-release biologic tablet formulation and stability-indicating assay\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO12: It was uncertain whether a methacrylate copolymer matrix could suppress gastric release while maintaining useful release at 12 hours, because the peptide’s solubility and the polymer’s pH-dependent erosion were expected to compete in the 1.2–6.8 pH range.\nO13: It was also unclear whether wet granulation with a PVP binder would cause aggregation or deamidation of the peptide; the capsule process offered no direct evidence, and published stability data for this peptide were limited.\nO14: The separation of the peptide from hydroxypropyl methylcellulose and methacrylate excipients by HPLC was not predictable from the existing capsule method, so co-elution of degradation products was a real risk.\nO15: Finally, scale-up from 500 g laboratory batches to 5 kg pilot batches could change granule density and tablet hardness enough to alter the dissolution profile.\nO16: Each of these required experimental resolution because no established formulation or analytical method covered the combination.\nNEW sentences not present unchanged in the original:\nN12: It was uncertain whether a methacrylate copolymer matrix could suppress gastric release while still giving useful release at 12 hours, since the peptide’s solubility and the polymer’s pH-dependent erosion were expected to compete across the 1.2–6.8 pH range.\nN13: It was also unclear whether wet granulation with a PVP binder would cause aggregation or deamidation of the peptide; the capsule process provided no direct evidence, and published stability data for this peptide were limited.\nN14: Separation of the peptide from hydroxypropyl methylcellulose and methacrylate excipients by HPLC could not be predicted from the existing capsule method, so co-elution of degradation products remained a real risk.\nN15: Finally, scale-up from 500 g laboratory batches to 5 kg pilot batches might change granule density and tablet hardness sufficiently to alter the dissolution profile.\nN16: Each point required experimental resolution because no established formulation or analytical method covered the combination.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO17: April–May 2023: screened methacrylate copolymer at 10%, 20% and 30% w/w in 500 g batches.\nO18: The 30% batch formed a gel layer that ruptured by 8 hours, giving erratic release, so the hypothesis was revised to a lower polymer level with a PVP binder.\nO19: June 2023: wet granulation trials reduced assay recovery to 82% in the first batch; changing binder addition time and granulation end-point restored recovery to 94%.\nO20: August–October 2023: repeated with a lower-peroxide excipient grade and 0.5% antioxidant; degradation fell to 4.1% at the 6-month timepoint.\nO21: Director dividends were treated as salary within the project labour records to reflect the Technical Director’s time on these formulation and assay trials.\nO22: By 26 January 2024 the 5 kg pilot batch met the release and degradation targets, and further work moved to routine stability monitoring.\nNEW sentences not present unchanged in the original:\nN17: April–May 2023: methacrylate copolymer was screened at 10%, 20% and 30% w/w in 500 g batches.\nN18: The 30% batch formed a gel layer that ruptured by 8 hours and gave erratic release, so the hypothesis was revised to a lower polymer level with a PVP binder.\nN19: June 2023: wet granulation trials reduced assay recovery to 82% in the first batch; adjusting binder addition time and the granulation end-point restored recovery to 94%.\nN20: August–October 2023: the trials were repeated with a lower-peroxide excipient grade and 0.5% antioxidant; degradation fell to 4.1% at the 6-month timepoint.\nN21: The R&D phase concluded on 26 January 2024 when the 5 kg pilot batch met the release and degradation targets; subsequent stability monitoring and commercial manufacture were routine.",
+ "usage": {
+  "completion_tokens": 7211,
+  "prompt_tokens": 1880,
+  "total_tokens": 9091,
+  "completion_tokens_details": {
+   "reasoning_tokens": 5762
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1112
+ },
+ "raw_content": "{\"items\": [{\"old\": [\"O12\"], \"new\": [\"N12\"], \"label\": \"reworded\", \"old_quote\": \"It was uncertain whether a methacrylate copolymer matrix could suppress gastric release while maintaining useful release at 12 hours, because the peptide’s solubility and the polymer’s pH-dependent erosion were expected to compete in the 1.2–6.8 pH range.\", \"new_quote\": \"It was uncertain whether a methacrylate copolymer matrix could suppress gastric release while still giving useful release at 12 hours, since the peptide’s solubility and the polymer’s pH-dependent erosion were expected to compete across the 1.2–6.8 pH range.\", \"note\": \"Wording changes only; same 12-hour release uncertainty.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O13\"], \"new\": [\"N13\"], \"label\": \"reworded\", \"old_quote\": \"It was also unclear whether wet granulation with a PVP binder would cause aggregation or deamidation of the peptide; the capsule process offered no direct evidence, and published stability data for this peptide were limited.\", \"new_quote\": \"It was also unclear whether wet granulation with a PVP binder would cause aggregation or deamidation of the peptide; the capsule process provided no direct evidence, and published stability data for this peptide were limited.\", \"note\": \"Wording changes only; same granulation and stability uncertainty.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O14\"], \"new\": [\"N14\"], \"label\": \"reworded\", \"old_quote\": \"The separation of the peptide from hydroxypropyl methylcellulose and methacrylate excipients by HPLC was not predictable from the existing capsule method, so co-elution of degradation products was a real risk.\", \"new_quote\": \"Separation of the peptide from hydroxypropyl methylcellulose and methacrylate excipients by HPLC could not be predicted from the existing capsule method, so co-elution of degradation products remained a real risk.\", \"note\": \"Rephrased passive/verb tense; same co-elution risk.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O15\"], \"new\": [\"N15\"], \"label\": \"reworded\", \"old_quote\": \"Finally, scale-up from 500 g laboratory batches to 5 kg pilot batches could change granule density and tablet hardness enough to alter the dissolution profile.\", \"new_quote\": \"Finally, scale-up from 500 g laboratory batches to 5 kg pilot batches might change granule density and tablet hardness sufficiently to alter the dissolution profile.\", \"note\": \"Rephrased possibility of scale-up altering dissolution.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O16\"], \"new\": [\"N16\"], \"label\": \"reworded\", \"old_quote\": \"Each of these required experimental resolution because no established formulation or analytical method covered the combination.\", \"new_quote\": \"Each point required experimental resolution because no established formulation or analytical method covered the combination.\", \"note\": \"Phrasing only ('Each point' for 'Each of these').\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O17\"], \"new\": [\"N17\"], \"label\": \"reworded\", \"old_quote\": \"April–May 2023: screened methacrylate copolymer at 10%, 20% and 30% w/w in 500 g batches.\", \"new_quote\": \"April–May 2023: methacrylate copolymer was screened at 10%, 20% and 30% w/w in 500 g batches.\", \"note\": \"Passive phrasing; same screening trial and polymer levels.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O18\"], \"new\": [\"N18\"], \"label\": \"reworded\", \"old_quote\": \"The 30% batch formed a gel layer that ruptured by 8 hours, giving erratic release, so the hypothesis was revised to a lower polymer level with a PVP binder.\", \"new_quote\": \"The 30% batch formed a gel layer that ruptured by 8 hours and gave erratic release, so the hypothesis was revised to a lower polymer level with a PVP binder.\", \"note\": \"Minor connective change; same 30% batch result.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O19\"], \"new\": [\"N19\"], \"label\": \"reworded\", \"old_quote\": \"June 2023: wet granulation trials reduced assay recovery to 82% in the first batch; changing binder addition time and granulation end-point restored recovery to 94%.\", \"new_quote\": \"June 2023: wet granulation trials reduced assay recovery to 82% in the first batch; adjusting binder addition time and the granulation end-point restored recovery to 94%.\", \"note\": \"Adjusting/restored wording; same recovery results.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O20\"], \"new\": [\"N20\"], \"label\": \"reworded\", \"old_quote\": \"August–October 2023: repeated with a lower-peroxide excipient grade and 0.5% antioxidant; degradation fell to 4.1% at the 6-month timepoint.\", \"new_quote\": \"August–October 2023: the trials were repeated with a lower-peroxide excipient grade and 0.5% antioxidant; degradation fell to 4.1% at the 6-month timepoint.\", \"note\": \"Adds 'the trials were'; same repeat and degradation result.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O21\"], \"new\": [], \"label\": \"removed\", \"old_quote\": \"Director dividends were treated as salary within the project labour records to reflect the Technical Director’s time on these formulation and assay trials.\", \"new_quote\": \"\", \"note\": \"Removes treatment of director dividends as salary in labour records.\", \"tags\": [], \"cost_categories\": [\"staffing_costs\"]}, {\"old\": [\"O22\"], \"new\": [\"N21\"], \"label\": \"weakened\", \"old_quote\": \"By 26 January 2024 the 5 kg pilot batch met the release and degradation targets, and further work moved to routine stability monitoring.\", \"new_quote\": \"The R&D phase concluded on 26 January 2024 when the 5 kg pilot batch met the release and degradation targets; subsequent stability monitoring and commercial manufacture were routine.\", \"note\": \"Narrows R&D to end 26 January 2024; adds commercial manufacture as routine.\", \"tags\": [\"boundary_tightened\", \"routine_work\"], \"cost_categories\": []}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "reworded",
+    "old_quote": "It was uncertain whether a methacrylate copolymer matrix could suppress gastric release while maintaining useful release at 12 hours, because the peptide’s solubility and the polymer’s pH-dependent erosion were expected to compete in the 1.2–6.8 pH range.",
+    "new_quote": "It was uncertain whether a methacrylate copolymer matrix could suppress gastric release while still giving useful release at 12 hours, since the peptide’s solubility and the polymer’s pH-dependent erosion were expected to compete across the 1.2–6.8 pH range.",
+    "note": "Wording changes only; same 12-hour release uncertainty.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N13"
+    ],
+    "label": "reworded",
+    "old_quote": "It was also unclear whether wet granulation with a PVP binder would cause aggregation or deamidation of the peptide; the capsule process offered no direct evidence, and published stability data for this peptide were limited.",
+    "new_quote": "It was also unclear whether wet granulation with a PVP binder would cause aggregation or deamidation of the peptide; the capsule process provided no direct evidence, and published stability data for this peptide were limited.",
+    "note": "Wording changes only; same granulation and stability uncertainty.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [
+     "N14"
+    ],
+    "label": "reworded",
+    "old_quote": "The separation of the peptide from hydroxypropyl methylcellulose and methacrylate excipients by HPLC was not predictable from the existing capsule method, so co-elution of degradation products was a real risk.",
+    "new_quote": "Separation of the peptide from hydroxypropyl methylcellulose and methacrylate excipients by HPLC could not be predicted from the existing capsule method, so co-elution of degradation products remained a real risk.",
+    "note": "Rephrased passive/verb tense; same co-elution risk.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O15"
+    ],
+    "new": [
+     "N15"
+    ],
+    "label": "reworded",
+    "old_quote": "Finally, scale-up from 500 g laboratory batches to 5 kg pilot batches could change granule density and tablet hardness enough to alter the dissolution profile.",
+    "new_quote": "Finally, scale-up from 500 g laboratory batches to 5 kg pilot batches might change granule density and tablet hardness sufficiently to alter the dissolution profile.",
+    "note": "Rephrased possibility of scale-up altering dissolution.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O16"
+    ],
+    "new": [
+     "N16"
+    ],
+    "label": "reworded",
+    "old_quote": "Each of these required experimental resolution because no established formulation or analytical method covered the combination.",
+    "new_quote": "Each point required experimental resolution because no established formulation or analytical method covered the combination.",
+    "note": "Phrasing only ('Each point' for 'Each of these').",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O17"
+    ],
+    "new": [
+     "N17"
+    ],
+    "label": "reworded",
+    "old_quote": "April–May 2023: screened methacrylate copolymer at 10%, 20% and 30% w/w in 500 g batches.",
+    "new_quote": "April–May 2023: methacrylate copolymer was screened at 10%, 20% and 30% w/w in 500 g batches.",
+    "note": "Passive phrasing; same screening trial and polymer levels.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O18"
+    ],
+    "new": [
+     "N18"
+    ],
+    "label": "reworded",
+    "old_quote": "The 30% batch formed a gel layer that ruptured by 8 hours, giving erratic release, so the hypothesis was revised to a lower polymer level with a PVP binder.",
+    "new_quote": "The 30% batch formed a gel layer that ruptured by 8 hours and gave erratic release, so the hypothesis was revised to a lower polymer level with a PVP binder.",
+    "note": "Minor connective change; same 30% batch result.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O19"
+    ],
+    "new": [
+     "N19"
+    ],
+    "label": "reworded",
+    "old_quote": "June 2023: wet granulation trials reduced assay recovery to 82% in the first batch; changing binder addition time and granulation end-point restored recovery to 94%.",
+    "new_quote": "June 2023: wet granulation trials reduced assay recovery to 82% in the first batch; adjusting binder addition time and the granulation end-point restored recovery to 94%.",
+    "note": "Adjusting/restored wording; same recovery results.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O20"
+    ],
+    "new": [
+     "N20"
+    ],
+    "label": "reworded",
+    "old_quote": "August–October 2023: repeated with a lower-peroxide excipient grade and 0.5% antioxidant; degradation fell to 4.1% at the 6-month timepoint.",
+    "new_quote": "August–October 2023: the trials were repeated with a lower-peroxide excipient grade and 0.5% antioxidant; degradation fell to 4.1% at the 6-month timepoint.",
+    "note": "Adds 'the trials were'; same repeat and degradation result.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O21"
+    ],
+    "new": [],
+    "label": "removed",
+    "old_quote": "Director dividends were treated as salary within the project labour records to reflect the Technical Director’s time on these formulation and assay trials.",
+    "new_quote": "",
+    "note": "Removes treatment of director dividends as salary in labour records.",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O22"
+    ],
+    "new": [
+     "N21"
+    ],
+    "label": "weakened",
+    "old_quote": "By 26 January 2024 the 5 kg pilot batch met the release and degradation targets, and further work moved to routine stability monitoring.",
+    "new_quote": "The R&D phase concluded on 26 January 2024 when the 5 kg pilot batch met the release and degradation targets; subsequent stability monitoring and commercial manufacture were routine.",
+    "note": "Narrows R&D to end 26 January 2024; adds commercial manufacture as routine.",
+    "tags": [
+     "boundary_tightened",
+     "routine_work"
+    ],
+    "cost_categories": []
+   }
+  ]
+ }
+}

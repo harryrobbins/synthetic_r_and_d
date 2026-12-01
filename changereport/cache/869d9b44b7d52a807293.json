@@ -1,0 +1,201 @@
+{
+ "key": "869d9b44b7d52a807293",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:31:59",
+ "seconds": 14.8,
+ "attempt": 1,
+ "meta": {
+  "pair": "N077",
+  "project": "End-to-end dynamic multi-drop dispatch optimisation under stochastic service windows"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Dynamic multi-drop route optimisation under stochastic service windows\nProject in the AMENDED claim: End-to-end dynamic multi-drop dispatch optimisation under stochastic service windows\n\n### field_science_technology (Field of science or technology)\nOLD sentences not present unchanged in the amended text:\nO1: Operations research and machine learning for stochastic vehicle routing and dispatch optimisation\nNEW sentences not present unchanged in the original:\nN1: Operations research, stochastic programming and machine learning for end-to-end vehicle routing and dispatch optimisation\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO2: At the outset of the project on 8 May 2023, the state of the art we assessed comprised Solomon benchmark-tuned adaptive large neighbourhood search and an open-source guided local search solver, whose published results for 100-customer vehicle-routing problems with time windows typically report optimality gaps in the low single-digit percentages but assume known, deterministic travel times and hard service windows.\nO3: Published stochastic vehicle-routing work that we reviewed in April 2023 reported expected-tardiness improvements of 17–23% over deterministic adaptive large neighbourhood search, but those results were obtained on smaller instances and did not report dispatcher intervention rates or planning latency for routes of 120 stops.\nO4: We therefore regarded the published evidence as insufficient to establish what performance could be achieved on our own operational data.\nNEW sentences not present unchanged in the original:\nN2: At the outset of the project on 8 May 2023, the state of the art we assessed comprised Solomon benchmark-tuned adaptive large neighbourhood search and an open-source guided local search solver; the published results of these methods for 100-customer vehicle-routing problems with time windows typically report optimality gaps in the low single-digit percentages, but they assume known, deterministic travel times and hard service windows.\nN3: The stochastic vehicle-routing literature reviewed in April 2023 reported expected-tardiness improvements of 17–23% over deterministic adaptive large neighbourhood search, although those results were obtained on smaller instances and did not report dispatcher intervention rates or planning latency for routes of 120 stops.\nN4: We therefore regarded the published evidence as insufficient to establish what performance could be achieved on our own operational data, and we treated the end-to-end dispatch platform — spanning forecasting, optimisation and re-planning across all engineering workstreams — as requiring empirical resolution rather than straightforward application of published methods.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO5: The advance sought was a dispatch capability that could plan multi-drop routes against stochastic service windows and travel-time distributions while holding on-time arrival above 94% on a held-out set of at least 2,500 historical jobs, without dispatcher intervention on more than 5% of routes, and producing plans within 90 seconds for 120-stop routes on commodity cloud hardware.\nO6: The gap was therefore both algorithmic and operational: it concerned converting distributional travel-time forecasts into route decisions that remained stable under real-time re-planning, rather than merely improving a deterministic route objective.\nNEW sentences not present unchanged in the original:\nN5: The advance sought was an end-to-end dispatch capability, across the platform and all engineering workstreams, that could plan multi-drop routes against stochastic service windows and travel-time distributions while holding on-time arrival above 94% on a held-out set of at least 2,500 historical jobs, without dispatcher intervention on more than 5% of routes, and producing plans within 90 seconds for 120-stop routes on commodity cloud hardware.\nN6: The gap was therefore both algorithmic and operational: it concerned converting distributional travel-time forecasts into route decisions that remained stable under real-time re-planning across the platform, rather than merely improving a deterministic route objective.\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO7: A further uncertainty concerned non-stationarity: it could not be determined from the literature whether a model calibrated on January–March 2023 dispatch data would retain calibration under the summer parcel-volume shift, or whether the resulting route plans would become unstable and require more, rather than less, dispatcher intervention.\nNEW sentences not present unchanged in the original:\nN7: A further uncertainty concerned non-stationarity: it could not be determined from the literature whether a model calibrated on January–March 2023 dispatch data would retain calibration under the summer parcel-volume shift, or whether the resulting route plans would become unstable and require more, rather than less, dispatcher intervention across the platform.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO8: Work began on 15 May 2023 with a hypothesis that quantile regression forests trained on fourteen weeks of GPS and depot scan data could supply tenth, fiftieth and ninetieth percentile travel times for each arc.\nO9: Between October 2023 and January 2024 we iterated on a two-stage stochastic programme with learned quantiles and a rolling-horizon repair heuristic; the February 2024 evaluation on 2,612 held-out jobs achieved 94.6% on-time arrival, 4.2% intervention and 86 seconds for 120 stops.\nO10: R&D stopped on 29 February 2024; the remaining work was routine engineering to integrate the chosen configuration into the production dispatch service.\nNEW sentences not present unchanged in the original:\nN8: Work began on 15 May 2023 with the hypothesis that quantile regression forests trained on fourteen weeks of GPS and depot scan data could supply tenth, fiftieth and ninetieth percentile travel times for each arc.\nN9: Between October 2023 and January 2024 we iterated on a two-stage stochastic programme with learned quantiles and a rolling-horizon repair heuristic across all engineering workstreams; the February 2024 evaluation on 2,612 held-out jobs achieved 94.6% on-time arrival, 4.2% intervention and 86 seconds for 120 stops.\nN10: R&D stopped on 29 February 2024; the remaining work was routine engineering to integrate the chosen end-to-end configuration into the production dispatch service.",
+ "usage": {
+  "completion_tokens": 3484,
+  "prompt_tokens": 2268,
+  "total_tokens": 5752,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2254
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1500
+ },
+ "raw_content": "{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"strengthened\", \"old_quote\": \"Operations research and machine learning for stochastic vehicle routing and dispatch optimisation\", \"new_quote\": \"Operations research, stochastic programming and machine learning for end-to-end vehicle routing and dispatch optimisation\", \"note\": \"Adds stochastic programming as a named method and 'end-to-end' scope\", \"tags\": [\"new_fact\", \"scope_broadened\"], \"cost_categories\": []}, {\"old\": [\"O2\"], \"new\": [\"N2\"], \"label\": \"reworded\", \"old_quote\": \"whose published results for 100-customer vehicle-routing problems with time windows typically report optimality gaps in the low single-digit percentages\", \"new_quote\": \"the published results of these methods for 100-customer vehicle-routing problems with time windows typically report optimality gaps in the low single-digit percentages\", \"note\": \"Same benchmark gaps and same deterministic-travel-time limitation, rephrased\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O3\"], \"new\": [\"N3\"], \"label\": \"reworded\", \"old_quote\": \"Published stochastic vehicle-routing work that we reviewed in April 2023 reported expected-tardiness improvements of 17–23% over deterministic adaptive large neighbourhood search\", \"new_quote\": \"The stochastic vehicle-routing literature reviewed in April 2023 reported expected-tardiness improvements of 17–23% over deterministic adaptive large neighbourhood search\", \"note\": \"Wording of the April 2023 literature attribution changed; figures identical\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O4\"], \"new\": [\"N4\"], \"label\": \"strengthened\", \"old_quote\": \"We therefore regarded the published evidence as insufficient to establish what performance could be achieved on our own operational data.\", \"new_quote\": \"and we treated the end-to-end dispatch platform — spanning forecasting, optimisation and re-planning across all engineering workstreams — as requiring empirical resolution rather than straightforward application of published methods\", \"note\": \"Adds R&D framing: whole platform needs empirical resolution, not published methods\", \"tags\": [\"eligibility_vocabulary\", \"scope_broadened\"], \"cost_categories\": [\"staffing_costs\"]}, {\"old\": [\"O5\"], \"new\": [\"N5\"], \"label\": \"strengthened\", \"old_quote\": \"The advance sought was a dispatch capability that could plan multi-drop routes against stochastic service windows and travel-time distributions\", \"new_quote\": \"The advance sought was an end-to-end dispatch capability, across the platform and all engineering workstreams, that could plan multi-drop routes against stochastic service windows and travel-time distributions\", \"note\": \"Target broadened to end-to-end capability across platform and all workstreams\", \"tags\": [\"scope_broadened\"], \"cost_categories\": [\"staffing_costs\", \"cloud_computing\"]}, {\"old\": [\"O6\"], \"new\": [\"N6\"], \"label\": \"strengthened\", \"old_quote\": \"converting distributional travel-time forecasts into route decisions that remained stable under real-time re-planning, rather than merely improving a deterministic route objective\", \"new_quote\": \"converting distributional travel-time forecasts into route decisions that remained stable under real-time re-planning across the platform, rather than merely improving a deterministic route objective\", \"note\": \"Stability requirement now stated across the whole platform\", \"tags\": [\"scope_broadened\"], \"cost_categories\": [\"staffing_costs\"]}, {\"old\": [\"O7\"], \"new\": [\"N7\"], \"label\": \"strengthened\", \"old_quote\": \"or whether the resulting route plans would become unstable and require more, rather than less, dispatcher intervention\", \"new_quote\": \"or whether the resulting route plans would become unstable and require more, rather than less, dispatcher intervention across the platform\", \"note\": \"Non-stationarity uncertainty extended to the entire platform\", \"tags\": [\"scope_broadened\"], \"cost_categories\": [\"staffing_costs\"]}, {\"old\": [\"O8\"], \"new\": [\"N8\"], \"label\": \"reworded\", \"old_quote\": \"Work began on 15 May 2023 with a hypothesis that quantile regression forests trained on fourteen weeks\", \"new_quote\": \"Work began on 15 May 2023 with the hypothesis that quantile regression forests trained on fourteen weeks\", \"note\": \"Only article changed from 'a hypothesis' to 'the hypothesis'\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O9\"], \"new\": [\"N9\"], \"label\": \"strengthened\", \"old_quote\": \"we iterated on a two-stage stochastic programme with learned quantiles and a rolling-horizon repair heuristic\", \"new_quote\": \"we iterated on a two-stage stochastic programme with learned quantiles and a rolling-horizon repair heuristic across all engineering workstreams\", \"note\": \"Iteration work now spans all engineering workstreams; results unchanged\", \"tags\": [\"scope_broadened\"], \"cost_categories\": [\"staffing_costs\"]}, {\"old\": [\"O10\"], \"new\": [\"N10\"], \"label\": \"reworded\", \"old_quote\": \"the remaining work was routine engineering to integrate the chosen configuration into the production dispatch service\", \"new_quote\": \"the remaining work was routine engineering to integrate the chosen end-to-end configuration into the production dispatch service\", \"note\": \"Adds 'end-to-end' to configuration; routine engineering and 29 Feb 2024 stop unchanged\", \"tags\": [], \"cost_categories\": []}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "strengthened",
+    "old_quote": "Operations research and machine learning for stochastic vehicle routing and dispatch optimisation",
+    "new_quote": "Operations research, stochastic programming and machine learning for end-to-end vehicle routing and dispatch optimisation",
+    "note": "Adds stochastic programming as a named method and 'end-to-end' scope",
+    "tags": [
+     "new_fact",
+     "scope_broadened"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "whose published results for 100-customer vehicle-routing problems with time windows typically report optimality gaps in the low single-digit percentages",
+    "new_quote": "the published results of these methods for 100-customer vehicle-routing problems with time windows typically report optimality gaps in the low single-digit percentages",
+    "note": "Same benchmark gaps and same deterministic-travel-time limitation, rephrased",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "Published stochastic vehicle-routing work that we reviewed in April 2023 reported expected-tardiness improvements of 17–23% over deterministic adaptive large neighbourhood search",
+    "new_quote": "The stochastic vehicle-routing literature reviewed in April 2023 reported expected-tardiness improvements of 17–23% over deterministic adaptive large neighbourhood search",
+    "note": "Wording of the April 2023 literature attribution changed; figures identical",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "strengthened",
+    "old_quote": "We therefore regarded the published evidence as insufficient to establish what performance could be achieved on our own operational data.",
+    "new_quote": "and we treated the end-to-end dispatch platform — spanning forecasting, optimisation and re-planning across all engineering workstreams — as requiring empirical resolution rather than straightforward application of published methods",
+    "note": "Adds R&D framing: whole platform needs empirical resolution, not published methods",
+    "tags": [
+     "eligibility_vocabulary",
+     "scope_broadened"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "strengthened",
+    "old_quote": "The advance sought was a dispatch capability that could plan multi-drop routes against stochastic service windows and travel-time distributions",
+    "new_quote": "The advance sought was an end-to-end dispatch capability, across the platform and all engineering workstreams, that could plan multi-drop routes against stochastic service windows and travel-time distributions",
+    "note": "Target broadened to end-to-end capability across platform and all workstreams",
+    "tags": [
+     "scope_broadened"
+    ],
+    "cost_categories": [
+     "staffing_costs",
+     "cloud_computing"
+    ]
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "strengthened",
+    "old_quote": "converting distributional travel-time forecasts into route decisions that remained stable under real-time re-planning, rather than merely improving a deterministic route objective",
+    "new_quote": "converting distributional travel-time forecasts into route decisions that remained stable under real-time re-planning across the platform, rather than merely improving a deterministic route objective",
+    "note": "Stability requirement now stated across the whole platform",
+    "tags": [
+     "scope_broadened"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "strengthened",
+    "old_quote": "or whether the resulting route plans would become unstable and require more, rather than less, dispatcher intervention",
+    "new_quote": "or whether the resulting route plans would become unstable and require more, rather than less, dispatcher intervention across the platform",
+    "note": "Non-stationarity uncertainty extended to the entire platform",
+    "tags": [
+     "scope_broadened"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "Work began on 15 May 2023 with a hypothesis that quantile regression forests trained on fourteen weeks",
+    "new_quote": "Work began on 15 May 2023 with the hypothesis that quantile regression forests trained on fourteen weeks",
+    "note": "Only article changed from 'a hypothesis' to 'the hypothesis'",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "strengthened",
+    "old_quote": "we iterated on a two-stage stochastic programme with learned quantiles and a rolling-horizon repair heuristic",
+    "new_quote": "we iterated on a two-stage stochastic programme with learned quantiles and a rolling-horizon repair heuristic across all engineering workstreams",
+    "note": "Iteration work now spans all engineering workstreams; results unchanged",
+    "tags": [
+     "scope_broadened"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "reworded",
+    "old_quote": "the remaining work was routine engineering to integrate the chosen configuration into the production dispatch service",
+    "new_quote": "the remaining work was routine engineering to integrate the chosen end-to-end configuration into the production dispatch service",
+    "note": "Adds 'end-to-end' to configuration; routine engineering and 29 Feb 2024 stop unchanged",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

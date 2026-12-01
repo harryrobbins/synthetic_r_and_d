@@ -1,0 +1,210 @@
+{
+ "key": "44b1bd1a5d76d2327af5",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:32:43",
+ "seconds": 44.1,
+ "attempt": 1,
+ "meta": {
+  "pair": "N079",
+  "project": "Retrofit heat-pump manifold with passive low-differential balancing"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Low-temperature retrofit heat-pump distribution manifold\nProject in the AMENDED claim: Retrofit heat-pump manifold with passive low-differential balancing\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO10: The main uncertainty was whether stable hydraulic balance could be achieved passively when the shortest loop had less than one-third the pressure loss of the longest.\nO11: We could not resolve from published data whether thermosiphon effects would cause low-demand oscillation, or whether a fixed orifice could be shaped to give shear-thinning behaviour across the 0.02–0.12 l/s range without audible noise.\nO12: The relationship between orifice geometry, cavitation onset and flow noise was non-linear and our CFD model had no validated damping data.\nO13: We also did not know whether a single supply-temperature sensor could infer branch flow within ±10% when pipe lengths were unknown.\nO14: Each point required physical measurement; a competent professional could not read the answer from standards or manufacturer curves.\nNEW sentences not present unchanged in the original:\nN12: The unresolved issue was whether passive balance could remain stable when the shortest loop had less than one-third the pressure loss of the longest.\nN13: Published sources did not show whether thermosiphon effects would produce low-demand oscillation, or whether a fixed orifice could be shaped to give shear-thinning behaviour over 0.02–0.12 l/s without audible noise.\nN14: Orifice geometry, cavitation onset and flow noise interacted non-linearly, and the CFD model had no validated damping data above 50 Hz.\nN15: We also could not establish whether a single supply-temperature sensor would infer branch flow within ±10% when pipe lengths were unknown, or whether a passive cartridge would stay in balance after 14 days of thermal cycling.\nN16: Each question needed physical measurement; the standards and manufacturer curves did not contain the answer.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO15: We hypothesised that a passive flow-limiting cartridge plus a shaped orifice would hold balance at 3 kPa.\nO16: On 8 February 2024 the first bench rig failed: the shortest loop reversed at low demand and gave a 2.1 K spread.\nO17: We redesigned the orifice on 4 April and tested a second prototype on 16 May; it oscillated at 0.03 l/s because the cartridge spring was too soft.\nO18: On 7 June we added a FlowTrim 40 cartridge and a 0.8 mm bypass bleed.\nO19: The 19 July test achieved ±0.9 K across six loops at 40 °C and 3 kPa, with noise at 23 dB(A).\nO20: A 14-day test-bay run started on 9 October and confirmed ±0.8 K on 8 November.\nO21: We stopped R&D on 15 November 2024; the remaining work was routine production drawing and supplier quotation.\nNEW sentences not present unchanged in the original:\nN17: The working hypothesis was that a passive flow-limiting cartridge and a shaped orifice would hold balance at 3 kPa.\nN18: The first bench rig on 8 February 2024 failed when the shortest loop reversed at low demand, giving a 2.1 K spread.\nN19: The orifice was redesigned on 4 April and a second prototype was tested on 16 May; it oscillated at 0.03 l/s because the cartridge spring was too soft.\nN20: On 7 June a FlowTrim 40 cartridge was fitted with a 0.8 mm bypass bleed.\nN21: The 19 July test reached ±0.9 K across six loops at 40 °C and 3 kPa, with noise at 23 dB(A).\nN22: A 14-day test-bay run began on 9 October and confirmed ±0.8 K on 8 November.\nN23: R&D stopped on 15 November 2024; the following work was production drawing and supplier quotation.",
+ "usage": {
+  "completion_tokens": 8542,
+  "prompt_tokens": 1828,
+  "total_tokens": 10370,
+  "completion_tokens_details": {
+   "reasoning_tokens": 7208
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1060
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O10\"],\"new\":[\"N12\"],\"label\":\"reworded\",\"old_quote\":\"The main uncertainty was whether stable hydraulic balance could be achieved passively when the shortest loop had less than one-third the pressure loss of the longest.\",\"new_quote\":\"The unresolved issue was whether passive balance could remain stable when the shortest loop had less than one-third the pressure loss of the longest.\",\"note\":\"Same uncertainty rephrased.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O11\"],\"new\":[\"N13\"],\"label\":\"reworded\",\"old_quote\":\"We could not resolve from published data whether thermosiphon effects would cause low-demand oscillation, or whether a fixed orifice could be shaped to give shear-thinning behaviour across the 0.02–0.12 l/s range without audible noise.\",\"new_quote\":\"Published sources did not show whether thermosiphon effects would produce low-demand oscillation, or whether a fixed orifice could be shaped to give shear-thinning behaviour over 0.02–0.12 l/s without audible noise.\",\"note\":\"Same two uncertainties reworded.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O12\"],\"new\":[\"N14\"],\"label\":\"strengthened\",\"old_quote\":\"The relationship between orifice geometry, cavitation onset and flow noise was non-linear and our CFD model had no validated damping data.\",\"new_quote\":\"Orifice geometry, cavitation onset and flow noise interacted non-linearly, and the CFD model had no validated damping data above 50 Hz.\",\"note\":\"Adds 50 Hz limit to missing CFD damping data.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O13\"],\"new\":[\"N15\"],\"label\":\"strengthened\",\"old_quote\":\"We also did not know whether a single supply-temperature sensor could infer branch flow within ±10% when pipe lengths were unknown.\",\"new_quote\":\"We also could not establish whether a single supply-temperature sensor would infer branch flow within ±10% when pipe lengths were unknown, or whether a passive cartridge would stay in balance after 14 days of thermal cycling.\",\"note\":\"Adds 14-day thermal-cycling cartridge balance as unresolved.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O14\"],\"new\":[\"N16\"],\"label\":\"reworded\",\"old_quote\":\"Each point required physical measurement; a competent professional could not read the answer from standards or manufacturer curves.\",\"new_quote\":\"Each question needed physical measurement; the standards and manufacturer curves did not contain the answer.\",\"note\":\"Replaces competent-professional wording with standards and curves phrasing.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O15\"],\"new\":[\"N17\"],\"label\":\"reworded\",\"old_quote\":\"We hypothesised that a passive flow-limiting cartridge plus a shaped orifice would hold balance at 3 kPa.\",\"new_quote\":\"The working hypothesis was that a passive flow-limiting cartridge and a shaped orifice would hold balance at 3 kPa.\",\"note\":\"Same hypothesis rephrased.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O16\"],\"new\":[\"N18\"],\"label\":\"reworded\",\"old_quote\":\"On 8 February 2024 the first bench rig failed: the shortest loop reversed at low demand and gave a 2.1 K spread.\",\"new_quote\":\"The first bench rig on 8 February 2024 failed when the shortest loop reversed at low demand, giving a 2.1 K spread.\",\"note\":\"Same test failure reworded.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O17\"],\"new\":[\"N19\"],\"label\":\"reworded\",\"old_quote\":\"We redesigned the orifice on 4 April and tested a second prototype on 16 May; it oscillated at 0.03 l/s because the cartridge spring was too soft.\",\"new_quote\":\"The orifice was redesigned on 4 April and a second prototype was tested on 16 May; it oscillated at 0.03 l/s because the cartridge spring was too soft.\",\"note\":\"Same redesign and test result reworded.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O18\"],\"new\":[\"N20\"],\"label\":\"reworded\",\"old_quote\":\"On 7 June we added a FlowTrim 40 cartridge and a 0.8 mm bypass bleed.\",\"new_quote\":\"On 7 June a FlowTrim 40 cartridge was fitted with a 0.8 mm bypass bleed.\",\"note\":\"Same modification reworded.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O19\"],\"new\":[\"N21\"],\"label\":\"reworded\",\"old_quote\":\"The 19 July test achieved ±0.9 K across six loops at 40 °C and 3 kPa, with noise at 23 dB(A).\",\"new_quote\":\"The 19 July test reached ±0.9 K across six loops at 40 °C and 3 kPa, with noise at 23 dB(A).\",\"note\":\"Same test result reworded.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O20\"],\"new\":[\"N22\"],\"label\":\"reworded\",\"old_quote\":\"A 14-day test-bay run started on 9 October and confirmed ±0.8 K on 8 November.\",\"new_quote\":\"A 14-day test-bay run began on 9 October and confirmed ±0.8 K on 8 November.\",\"note\":\"Same test run reworded.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O21\"],\"new\":[\"N23\"],\"label\":\"weakened\",\"old_quote\":\"We stopped R&D on 15 November 2024; the remaining work was routine production drawing and supplier quotation.\",\"new_quote\":\"R&D stopped on 15 November 2024; the following work was production drawing and supplier quotation.\",\"note\":\"Drops routine from post-R&D production drawing and quotation.\",\"tags\":[\"removed_commercial_or_routine\"],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "reworded",
+    "old_quote": "The main uncertainty was whether stable hydraulic balance could be achieved passively when the shortest loop had less than one-third the pressure loss of the longest.",
+    "new_quote": "The unresolved issue was whether passive balance could remain stable when the shortest loop had less than one-third the pressure loss of the longest.",
+    "note": "Same uncertainty rephrased.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N13"
+    ],
+    "label": "reworded",
+    "old_quote": "We could not resolve from published data whether thermosiphon effects would cause low-demand oscillation, or whether a fixed orifice could be shaped to give shear-thinning behaviour across the 0.02–0.12 l/s range without audible noise.",
+    "new_quote": "Published sources did not show whether thermosiphon effects would produce low-demand oscillation, or whether a fixed orifice could be shaped to give shear-thinning behaviour over 0.02–0.12 l/s without audible noise.",
+    "note": "Same two uncertainties reworded.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N14"
+    ],
+    "label": "strengthened",
+    "old_quote": "The relationship between orifice geometry, cavitation onset and flow noise was non-linear and our CFD model had no validated damping data.",
+    "new_quote": "Orifice geometry, cavitation onset and flow noise interacted non-linearly, and the CFD model had no validated damping data above 50 Hz.",
+    "note": "Adds 50 Hz limit to missing CFD damping data.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N15"
+    ],
+    "label": "strengthened",
+    "old_quote": "We also did not know whether a single supply-temperature sensor could infer branch flow within ±10% when pipe lengths were unknown.",
+    "new_quote": "We also could not establish whether a single supply-temperature sensor would infer branch flow within ±10% when pipe lengths were unknown, or whether a passive cartridge would stay in balance after 14 days of thermal cycling.",
+    "note": "Adds 14-day thermal-cycling cartridge balance as unresolved.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [
+     "N16"
+    ],
+    "label": "reworded",
+    "old_quote": "Each point required physical measurement; a competent professional could not read the answer from standards or manufacturer curves.",
+    "new_quote": "Each question needed physical measurement; the standards and manufacturer curves did not contain the answer.",
+    "note": "Replaces competent-professional wording with standards and curves phrasing.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O15"
+    ],
+    "new": [
+     "N17"
+    ],
+    "label": "reworded",
+    "old_quote": "We hypothesised that a passive flow-limiting cartridge plus a shaped orifice would hold balance at 3 kPa.",
+    "new_quote": "The working hypothesis was that a passive flow-limiting cartridge and a shaped orifice would hold balance at 3 kPa.",
+    "note": "Same hypothesis rephrased.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O16"
+    ],
+    "new": [
+     "N18"
+    ],
+    "label": "reworded",
+    "old_quote": "On 8 February 2024 the first bench rig failed: the shortest loop reversed at low demand and gave a 2.1 K spread.",
+    "new_quote": "The first bench rig on 8 February 2024 failed when the shortest loop reversed at low demand, giving a 2.1 K spread.",
+    "note": "Same test failure reworded.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O17"
+    ],
+    "new": [
+     "N19"
+    ],
+    "label": "reworded",
+    "old_quote": "We redesigned the orifice on 4 April and tested a second prototype on 16 May; it oscillated at 0.03 l/s because the cartridge spring was too soft.",
+    "new_quote": "The orifice was redesigned on 4 April and a second prototype was tested on 16 May; it oscillated at 0.03 l/s because the cartridge spring was too soft.",
+    "note": "Same redesign and test result reworded.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O18"
+    ],
+    "new": [
+     "N20"
+    ],
+    "label": "reworded",
+    "old_quote": "On 7 June we added a FlowTrim 40 cartridge and a 0.8 mm bypass bleed.",
+    "new_quote": "On 7 June a FlowTrim 40 cartridge was fitted with a 0.8 mm bypass bleed.",
+    "note": "Same modification reworded.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O19"
+    ],
+    "new": [
+     "N21"
+    ],
+    "label": "reworded",
+    "old_quote": "The 19 July test achieved ±0.9 K across six loops at 40 °C and 3 kPa, with noise at 23 dB(A).",
+    "new_quote": "The 19 July test reached ±0.9 K across six loops at 40 °C and 3 kPa, with noise at 23 dB(A).",
+    "note": "Same test result reworded.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O20"
+    ],
+    "new": [
+     "N22"
+    ],
+    "label": "reworded",
+    "old_quote": "A 14-day test-bay run started on 9 October and confirmed ±0.8 K on 8 November.",
+    "new_quote": "A 14-day test-bay run began on 9 October and confirmed ±0.8 K on 8 November.",
+    "note": "Same test run reworded.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O21"
+    ],
+    "new": [
+     "N23"
+    ],
+    "label": "weakened",
+    "old_quote": "We stopped R&D on 15 November 2024; the remaining work was routine production drawing and supplier quotation.",
+    "new_quote": "R&D stopped on 15 November 2024; the following work was production drawing and supplier quotation.",
+    "note": "Drops routine from post-R&D production drawing and quotation.",
+    "tags": [
+     "removed_commercial_or_routine"
+    ],
+    "cost_categories": []
+   }
+  ]
+ }
+}

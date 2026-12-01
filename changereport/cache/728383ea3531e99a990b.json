@@ -1,0 +1,224 @@
+{
+ "key": "728383ea3531e99a990b",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:37:59",
+ "seconds": 28.0,
+ "attempt": 1,
+ "meta": {
+  "pair": "L005v3",
+  "project": "VOLTAMESH – cell-level state estimation and active balancing for a 400 V pack"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: VOLTAMESH – cell-level state estimation and active balancing for a 400 V pack\nProject in the AMENDED claim: VOLTAMESH – cell-level state estimation and active balancing for a 400 V pack\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO1: Production battery management systems for 96-cell-series packs estimate state of charge by coulomb counting corrected by an open-circuit-voltage lookup, giving pack-level errors of 4% to 6% once cells age unevenly.\nO2: Published electro-thermal observers reach cell-level accuracy only where each cell carries its own temperature sensor, or where surface sensors are fused with a 3D thermal model that cannot run on automotive-grade controllers.\nO3: Commercial passive balancers dissipate excess charge as heat; commercially available active balancers of 3 A rating occupy more than 20 mm of module height and fail CISPR 25 class 4 conducted emissions without shielding that adds mass.\nO4: Our review of the literature, of two competitor systems purchased for teardown and of supplier data sheets found no system estimating cell-level state of charge to 1.5% and core temperature to 2 K from one sensor per twelve cells.\nNEW sentences not present unchanged in the original:\nN1: Production battery management systems for 96-cell-series packs estimate state of charge by coulomb counting, corrected with an open-circuit-voltage lookup, which leaves pack-level errors of 4% to 6% once cells age unevenly.\nN2: Published electro-thermal observers reach cell-level accuracy only where each cell has its own temperature sensor, or where surface sensors are fused with a 3D thermal model that automotive-grade controllers cannot run.\nN3: Commercial passive balancers burn off excess charge as heat.\nN4: Commercially available active balancers of 3 A rating take up more than 20 mm of module height and fail CISPR 25 class 4 conducted emissions unless shielding that adds mass is fitted.\nN5: Across the literature, two competitor systems bought for teardown and supplier data sheets, we found no system estimating cell-level state of charge to 1.5% and core temperature to 2 K from one sensor per twelve cells.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO5: An observer-based estimator running within 8 ms on a 300 MHz dual-lockstep automotive microcontroller, achieving cell-level state-of-charge error not above 1.5% RMS and cell core temperature error not above 2.0 K from one temperature sensor per twelve cells, across -10 °C to 45 °C and up to 20% capacity fade; and a 3 A bidirectional balancing converter with efficiency of at least 91% in a 14 mm height envelope that meets CISPR 25 class 4 conducted emissions without added shielding.\nNEW sentences not present unchanged in the original:\nN6: An observer-based estimator running within 8 ms on a 300 MHz dual-lockstep automotive microcontroller, with cell-level state-of-charge error no higher than 1.5% RMS and cell core temperature error no higher than 2.0 K, from one temperature sensor per twelve cells, across -10 °C to 45 °C and up to 20% capacity fade.\nN7: Also a 3 A bidirectional balancing converter with efficiency of at least 91% in a 14 mm height envelope, meeting CISPR 25 class 4 conducted emissions without added shielding.\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO6: (1) Whether a reduced-order electro-thermal model with sparse sensing was observable, and could hold core-temperature error within 2 K through current transients and ageing, was not known.\nO7: (2) It was uncertain whether an observer with online parameter adaptation and a learned correction term would remain stable under measurement noise and cell-to-cell parameter drift while fitting the 8 ms computing budget.\nO8: These could not be resolved by a competent professional from published data, because the interaction of sensing sparsity, ageing and computing limits is not documented for packs of this size.\nNEW sentences not present unchanged in the original:\nN8: (1) Whether a reduced-order electro-thermal model with sparse sensing was observable, and could keep core-temperature error within 2 K through current transients and ageing, was not known.\nN9: (2) It was uncertain whether an observer with online parameter adaptation and a learned correction term would stay stable under measurement noise and cell-to-cell parameter drift while fitting the 8 ms computing budget.\nN10: A competent professional could not have resolved any of these from published data, because the interaction of sensing sparsity, ageing and computing limits is not documented for packs of this size.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO9: Observer v1 gave 4.8 K core-temperature error (December 2024); v2 gave 3.1 K (January 2025); adaptation diverged on noisy current (February 2025) until covariance bounding was introduced; a compact learned correction brought the error to 2.3 K (March 2025) but ran at 11.4 ms, and pruning plus fixed-point arithmetic reached 7.2 ms with 1.9 K on the bench (April 2025).\nNEW sentences not present unchanged in the original:\nN11: Observer v1 gave 4.8 K core-temperature error (December 2024); v2 gave 3.1 K (January 2025).\nN12: Adaptation diverged on noisy current (February 2025) until covariance bounding was introduced.\nN13: A compact learned correction brought the error to 2.3 K (March 2025), but it ran at 11.4 ms. Pruning plus fixed-point arithmetic reached 7.2 ms, with 1.9 K on the bench (April 2025).",
+ "usage": {
+  "completion_tokens": 6281,
+  "prompt_tokens": 2239,
+  "total_tokens": 8520,
+  "completion_tokens_details": {
+   "reasoning_tokens": 4531
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 1024
+  },
+  "prompt_cache_hit_tokens": 1024,
+  "prompt_cache_miss_tokens": 1215
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\"],\"new\":[\"N1\"],\"label\":\"reworded\",\"old_quote\":\"Production battery management systems for 96-cell-series packs estimate state of charge by coulomb counting corrected by an open-circuit-voltage lookup, giving pack-level errors of 4% to 6% once cells age unevenly.\",\"new_quote\":\"Production battery management systems for 96-cell-series packs estimate state of charge by coulomb counting, corrected with an open-circuit-voltage lookup, which leaves pack-level errors of 4% to 6% once cells age unevenly.\",\"note\":\"Rephrases the same accuracy limitation with no factual change.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N2\"],\"label\":\"reworded\",\"old_quote\":\"Published electro-thermal observers reach cell-level accuracy only where each cell carries its own temperature sensor, or where surface sensors are fused with a 3D thermal model that cannot run on automotive-grade controllers.\",\"new_quote\":\"Published electro-thermal observers reach cell-level accuracy only where each cell has its own temperature sensor, or where surface sensors are fused with a 3D thermal model that automotive-grade controllers cannot run.\",\"note\":\"Rephrases the same limitation of published observers.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N3\"],\"label\":\"reworded\",\"old_quote\":\"Commercial passive balancers dissipate excess charge as heat\",\"new_quote\":\"Commercial passive balancers burn off excess charge as heat.\",\"note\":\"Rephrases passive balancer heat dissipation.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N4\"],\"label\":\"reworded\",\"old_quote\":\"commercially available active balancers of 3 A rating occupy more than 20 mm of module height and fail CISPR 25 class 4 conducted emissions without shielding that adds mass\",\"new_quote\":\"Commercially available active balancers of 3 A rating take up more than 20 mm of module height and fail CISPR 25 class 4 conducted emissions unless shielding that adds mass is fitted.\",\"note\":\"Rephrases the same active balancer size and emissions limitation.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N5\"],\"label\":\"reworded\",\"old_quote\":\"Our review of the literature, of two competitor systems purchased for teardown and of supplier data sheets found no system estimating cell-level state of charge to 1.5% and core temperature to 2 K from one sensor per twelve cells.\",\"new_quote\":\"Across the literature, two competitor systems bought for teardown and supplier data sheets, we found no system estimating cell-level state of charge to 1.5% and core temperature to 2 K from one sensor per twelve cells.\",\"note\":\"Rephrases the same review and finding.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N6\"],\"label\":\"reworded\",\"old_quote\":\"An observer-based estimator running within 8 ms on a 300 MHz dual-lockstep automotive microcontroller, achieving cell-level state-of-charge error not above 1.5% RMS and cell core temperature error not above 2.0 K from one temperature sensor per twelve cells, across -10 °C to 45 °C and up to 20% capacity fade\",\"new_quote\":\"An observer-based estimator running within 8 ms on a 300 MHz dual-lockstep automotive microcontroller, with cell-level state-of-charge error no higher than 1.5% RMS and cell core temperature error no higher than 2.0 K, from one temperature sensor per twelve cells, across -10 °C to 45 °C and up to 20% capacity fade.\",\"note\":\"Rephrases the same observer performance targets.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N7\"],\"label\":\"reworded\",\"old_quote\":\"a 3 A bidirectional balancing converter with efficiency of at least 91% in a 14 mm height envelope that meets CISPR 25 class 4 conducted emissions without added shielding\",\"new_quote\":\"Also a 3 A bidirectional balancing converter with efficiency of at least 91% in a 14 mm height envelope, meeting CISPR 25 class 4 conducted emissions without added shielding.\",\"note\":\"Rephrases the same converter targets.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[\"N8\"],\"label\":\"reworded\",\"old_quote\":\"(1) Whether a reduced-order electro-thermal model with sparse sensing was observable, and could hold core-temperature error within 2 K through current transients and ageing, was not known.\",\"new_quote\":\"(1) Whether a reduced-order electro-thermal model with sparse sensing was observable, and could keep core-temperature error within 2 K through current transients and ageing, was not known.\",\"note\":\"Rephrases the same uncertainty about observability and temperature error.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N9\"],\"label\":\"reworded\",\"old_quote\":\"(2) It was uncertain whether an observer with online parameter adaptation and a learned correction term would remain stable under measurement noise and cell-to-cell parameter drift while fitting the 8 ms computing budget.\",\"new_quote\":\"(2) It was uncertain whether an observer with online parameter adaptation and a learned correction term would stay stable under measurement noise and cell-to-cell parameter drift while fitting the 8 ms computing budget.\",\"note\":\"Rephrases the same stability and timing uncertainty.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[\"N10\"],\"label\":\"reworded\",\"old_quote\":\"These could not be resolved by a competent professional from published data, because the interaction of sensing sparsity, ageing and computing limits is not documented for packs of this size.\",\"new_quote\":\"A competent professional could not have resolved any of these from published data, because the interaction of sensing sparsity, ageing and computing limits is not documented for packs of this size.\",\"note\":\"Rephrases the same non-obviousness statement.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N11\"],\"label\":\"reworded\",\"old_quote\":\"Observer v1 gave 4.8 K core-temperature error (December 2024); v2 gave 3.1 K (January 2025)\",\"new_quote\":\"Observer v1 gave 4.8 K core-temperature error (December 2024); v2 gave 3.1 K (January 2025).\",\"note\":\"Same version results and dates, split from the longer sentence.\",\"tags\":[],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[\"O9\"],\"new\":[\"N12\"],\"label\":\"reworded\",\"old_quote\":\"adaptation diverged on noisy current (February 2025) until covariance bounding was introduced\",\"new_quote\":\"Adaptation diverged on noisy current (February 2025) until covariance bounding was introduced.\",\"note\":\"Same divergence event and fix, split from the longer sentence.\",\"tags\":[],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[\"O9\"],\"new\":[\"N13\"],\"label\":\"reworded\",\"old_quote\":\"a compact learned correction brought the error to 2.3 K (March 2025) but ran at 11.4 ms, and pruning plus fixed-point arithmetic reached 7.2 ms with 1.9 K on the bench (April 2025).\",\"new_quote\":\"A compact learned correction brought the error to 2.3 K (March 2025), but it ran at 11.4 ms. Pruning plus fixed-point arithmetic reached 7.2 ms, with 1.9 K on the bench (April 2025).\",\"note\":\"Splits final milestones into two sentences; same measurements.\",\"tags\":[],\"cost_categories\":[\"staffing_costs\"]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "Production battery management systems for 96-cell-series packs estimate state of charge by coulomb counting corrected by an open-circuit-voltage lookup, giving pack-level errors of 4% to 6% once cells age unevenly.",
+    "new_quote": "Production battery management systems for 96-cell-series packs estimate state of charge by coulomb counting, corrected with an open-circuit-voltage lookup, which leaves pack-level errors of 4% to 6% once cells age unevenly.",
+    "note": "Rephrases the same accuracy limitation with no factual change.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "Published electro-thermal observers reach cell-level accuracy only where each cell carries its own temperature sensor, or where surface sensors are fused with a 3D thermal model that cannot run on automotive-grade controllers.",
+    "new_quote": "Published electro-thermal observers reach cell-level accuracy only where each cell has its own temperature sensor, or where surface sensors are fused with a 3D thermal model that automotive-grade controllers cannot run.",
+    "note": "Rephrases the same limitation of published observers.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "Commercial passive balancers dissipate excess charge as heat",
+    "new_quote": "Commercial passive balancers burn off excess charge as heat.",
+    "note": "Rephrases passive balancer heat dissipation.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "commercially available active balancers of 3 A rating occupy more than 20 mm of module height and fail CISPR 25 class 4 conducted emissions without shielding that adds mass",
+    "new_quote": "Commercially available active balancers of 3 A rating take up more than 20 mm of module height and fail CISPR 25 class 4 conducted emissions unless shielding that adds mass is fitted.",
+    "note": "Rephrases the same active balancer size and emissions limitation.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "Our review of the literature, of two competitor systems purchased for teardown and of supplier data sheets found no system estimating cell-level state of charge to 1.5% and core temperature to 2 K from one sensor per twelve cells.",
+    "new_quote": "Across the literature, two competitor systems bought for teardown and supplier data sheets, we found no system estimating cell-level state of charge to 1.5% and core temperature to 2 K from one sensor per twelve cells.",
+    "note": "Rephrases the same review and finding.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "reworded",
+    "old_quote": "An observer-based estimator running within 8 ms on a 300 MHz dual-lockstep automotive microcontroller, achieving cell-level state-of-charge error not above 1.5% RMS and cell core temperature error not above 2.0 K from one temperature sensor per twelve cells, across -10 °C to 45 °C and up to 20% capacity fade",
+    "new_quote": "An observer-based estimator running within 8 ms on a 300 MHz dual-lockstep automotive microcontroller, with cell-level state-of-charge error no higher than 1.5% RMS and cell core temperature error no higher than 2.0 K, from one temperature sensor per twelve cells, across -10 °C to 45 °C and up to 20% capacity fade.",
+    "note": "Rephrases the same observer performance targets.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "a 3 A bidirectional balancing converter with efficiency of at least 91% in a 14 mm height envelope that meets CISPR 25 class 4 conducted emissions without added shielding",
+    "new_quote": "Also a 3 A bidirectional balancing converter with efficiency of at least 91% in a 14 mm height envelope, meeting CISPR 25 class 4 conducted emissions without added shielding.",
+    "note": "Rephrases the same converter targets.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "(1) Whether a reduced-order electro-thermal model with sparse sensing was observable, and could hold core-temperature error within 2 K through current transients and ageing, was not known.",
+    "new_quote": "(1) Whether a reduced-order electro-thermal model with sparse sensing was observable, and could keep core-temperature error within 2 K through current transients and ageing, was not known.",
+    "note": "Rephrases the same uncertainty about observability and temperature error.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "reworded",
+    "old_quote": "(2) It was uncertain whether an observer with online parameter adaptation and a learned correction term would remain stable under measurement noise and cell-to-cell parameter drift while fitting the 8 ms computing budget.",
+    "new_quote": "(2) It was uncertain whether an observer with online parameter adaptation and a learned correction term would stay stable under measurement noise and cell-to-cell parameter drift while fitting the 8 ms computing budget.",
+    "note": "Rephrases the same stability and timing uncertainty.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "reworded",
+    "old_quote": "These could not be resolved by a competent professional from published data, because the interaction of sensing sparsity, ageing and computing limits is not documented for packs of this size.",
+    "new_quote": "A competent professional could not have resolved any of these from published data, because the interaction of sensing sparsity, ageing and computing limits is not documented for packs of this size.",
+    "note": "Rephrases the same non-obviousness statement.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "reworded",
+    "old_quote": "Observer v1 gave 4.8 K core-temperature error (December 2024); v2 gave 3.1 K (January 2025)",
+    "new_quote": "Observer v1 gave 4.8 K core-temperature error (December 2024); v2 gave 3.1 K (January 2025).",
+    "note": "Same version results and dates, split from the longer sentence.",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "reworded",
+    "old_quote": "adaptation diverged on noisy current (February 2025) until covariance bounding was introduced",
+    "new_quote": "Adaptation diverged on noisy current (February 2025) until covariance bounding was introduced.",
+    "note": "Same divergence event and fix, split from the longer sentence.",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N13"
+    ],
+    "label": "reworded",
+    "old_quote": "a compact learned correction brought the error to 2.3 K (March 2025) but ran at 11.4 ms, and pruning plus fixed-point arithmetic reached 7.2 ms with 1.9 K on the bench (April 2025).",
+    "new_quote": "A compact learned correction brought the error to 2.3 K (March 2025), but it ran at 11.4 ms. Pruning plus fixed-point arithmetic reached 7.2 ms, with 1.9 K on the bench (April 2025).",
+    "note": "Splits final milestones into two sentences; same measurements.",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   }
+  ]
+ }
+}

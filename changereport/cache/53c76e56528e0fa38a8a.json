@@ -1,0 +1,139 @@
+{
+ "key": "53c76e56528e0fa38a8a",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:37:48",
+ "seconds": 25.9,
+ "attempt": 1,
+ "meta": {
+  "pair": "L005v2",
+  "project": "VOLTAMESH – cell-level state estimation and active balancing for a 400 V pack"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: VOLTAMESH – cell-level state estimation and active balancing for a 400 V pack\nProject in the AMENDED claim: VOLTAMESH – cell-level state estimation and active balancing for a 400 V pack\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO10: Between November 2024 and September 2025 the team characterised 240 cells, built and simulated four observer generations, and moved to fixed-point code on a hardware-in-the-loop bench.\nO11: Observer v1 gave 4.8 K core-temperature error (December 2024); v2 gave 3.1 K (January 2025); adaptation diverged on noisy current (February 2025) until covariance bounding was introduced; a compact learned correction brought the error to 2.3 K (March 2025) but ran at 11.4 ms, and pruning plus fixed-point arithmetic reached 7.2 ms with 1.9 K on the bench (April 2025).\nO12: The balancer went through three board revisions, from 84.0% efficiency and a 9 dB emissions failure (February 2025) to 91.6% with a 1.5 dB margin (June 2025, independently measured).\nNEW sentences not present unchanged in the original:\nN14: From November 2024 to September 2025 the team characterised 240 cells, built and simulated four observer generations, and moved to fixed-point code on a hardware-in-the-loop bench.\nN15: Observer v1 produced a 4.8 K core-temperature error (December 2024). v2 brought that down to 3.1 K (January 2025).\nN16: Adaptation diverged on noisy current (February 2025) until covariance bounding was introduced.\nN17: A compact learned correction cut the error to 2.3 K (March 2025), but it ran at 11.4 ms. Pruning and fixed-point arithmetic brought the run time to 7.2 ms, with 1.9 K on the bench (April 2025).\nN18: The balancer went through three board revisions, starting at 84.0% efficiency with a 9 dB emissions failure (February 2025) and reaching 91.6% with a 1.5 dB margin (June 2025, independently measured).",
+ "usage": {
+  "completion_tokens": 5369,
+  "prompt_tokens": 1484,
+  "total_tokens": 6853,
+  "completion_tokens_details": {
+   "reasoning_tokens": 4553
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 716
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O10\"],\"new\":[\"N14\"],\"label\":\"reworded\",\"old_quote\":\"Between November 2024 and September 2025 the team characterised 240 cells, built and simulated four observer generations, and moved to fixed-point code on a hardware-in-the-loop bench.\",\"new_quote\":\"From November 2024 to September 2025 the team characterised 240 cells, built and simulated four observer generations, and moved to fixed-point code on a hardware-in-the-loop bench.\",\"note\":\"Same period and activities; 'Between' becomes 'From'.\",\"tags\":[],\"cost_categories\":[\"staffing_costs\",\"consumables\"]},{\"old\":[\"O11\"],\"new\":[\"N15\"],\"label\":\"reworded\",\"old_quote\":\"Observer v1 gave 4.8 K core-temperature error (December 2024)\",\"new_quote\":\"Observer v1 produced a 4.8 K core-temperature error (December 2024).\",\"note\":\"Same v1 error and date; 'gave' becomes 'produced'.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O11\"],\"new\":[\"N15\"],\"label\":\"reworded\",\"old_quote\":\"v2 gave 3.1 K (January 2025)\",\"new_quote\":\"v2 brought that down to 3.1 K (January 2025).\",\"note\":\"Same v2 error and date; wording becomes 'brought that down to'.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O11\"],\"new\":[\"N16\"],\"label\":\"reworded\",\"old_quote\":\"adaptation diverged on noisy current (February 2025) until covariance bounding was introduced\",\"new_quote\":\"Adaptation diverged on noisy current (February 2025) until covariance bounding was introduced.\",\"note\":\"Same divergence and covariance-bounding event, now a separate sentence.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O11\"],\"new\":[\"N17\"],\"label\":\"reworded\",\"old_quote\":\"a compact learned correction brought the error to 2.3 K (March 2025) but ran at 11.4 ms\",\"new_quote\":\"A compact learned correction cut the error to 2.3 K (March 2025), but it ran at 11.4 ms.\",\"note\":\"Same error and run time; wording and sentence split changed.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O11\"],\"new\":[\"N17\"],\"label\":\"reworded\",\"old_quote\":\"pruning plus fixed-point arithmetic reached 7.2 ms with 1.9 K on the bench (April 2025)\",\"new_quote\":\"Pruning and fixed-point arithmetic brought the run time to 7.2 ms, with 1.9 K on the bench (April 2025).\",\"note\":\"Same run time and accuracy; wording and sentence split changed.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O12\"],\"new\":[\"N18\"],\"label\":\"reworded\",\"old_quote\":\"The balancer went through three board revisions, from 84.0% efficiency and a 9 dB emissions failure (February 2025) to 91.6% with a 1.5 dB margin (June 2025, independently measured).\",\"new_quote\":\"The balancer went through three board revisions, starting at 84.0% efficiency with a 9 dB emissions failure (February 2025) and reaching 91.6% with a 1.5 dB margin (June 2025, independently measured).\",\"note\":\"Same revisions and results; 'from/to' becomes 'starting at/reaching'.\",\"tags\":[],\"cost_categories\":[\"consumables\"]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N14"
+    ],
+    "label": "reworded",
+    "old_quote": "Between November 2024 and September 2025 the team characterised 240 cells, built and simulated four observer generations, and moved to fixed-point code on a hardware-in-the-loop bench.",
+    "new_quote": "From November 2024 to September 2025 the team characterised 240 cells, built and simulated four observer generations, and moved to fixed-point code on a hardware-in-the-loop bench.",
+    "note": "Same period and activities; 'Between' becomes 'From'.",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs",
+     "consumables"
+    ]
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N15"
+    ],
+    "label": "reworded",
+    "old_quote": "Observer v1 gave 4.8 K core-temperature error (December 2024)",
+    "new_quote": "Observer v1 produced a 4.8 K core-temperature error (December 2024).",
+    "note": "Same v1 error and date; 'gave' becomes 'produced'.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N15"
+    ],
+    "label": "reworded",
+    "old_quote": "v2 gave 3.1 K (January 2025)",
+    "new_quote": "v2 brought that down to 3.1 K (January 2025).",
+    "note": "Same v2 error and date; wording becomes 'brought that down to'.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N16"
+    ],
+    "label": "reworded",
+    "old_quote": "adaptation diverged on noisy current (February 2025) until covariance bounding was introduced",
+    "new_quote": "Adaptation diverged on noisy current (February 2025) until covariance bounding was introduced.",
+    "note": "Same divergence and covariance-bounding event, now a separate sentence.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N17"
+    ],
+    "label": "reworded",
+    "old_quote": "a compact learned correction brought the error to 2.3 K (March 2025) but ran at 11.4 ms",
+    "new_quote": "A compact learned correction cut the error to 2.3 K (March 2025), but it ran at 11.4 ms.",
+    "note": "Same error and run time; wording and sentence split changed.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N17"
+    ],
+    "label": "reworded",
+    "old_quote": "pruning plus fixed-point arithmetic reached 7.2 ms with 1.9 K on the bench (April 2025)",
+    "new_quote": "Pruning and fixed-point arithmetic brought the run time to 7.2 ms, with 1.9 K on the bench (April 2025).",
+    "note": "Same run time and accuracy; wording and sentence split changed.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N18"
+    ],
+    "label": "reworded",
+    "old_quote": "The balancer went through three board revisions, from 84.0% efficiency and a 9 dB emissions failure (February 2025) to 91.6% with a 1.5 dB margin (June 2025, independently measured).",
+    "new_quote": "The balancer went through three board revisions, starting at 84.0% efficiency with a 9 dB emissions failure (February 2025) and reaching 91.6% with a 1.5 dB margin (June 2025, independently measured).",
+    "note": "Same revisions and results; 'from/to' becomes 'starting at/reaching'.",
+    "tags": [],
+    "cost_categories": [
+     "consumables"
+    ]
+   }
+  ]
+ }
+}

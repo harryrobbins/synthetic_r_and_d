@@ -1,0 +1,111 @@
+{
+ "key": "f5d01564a7b1d0cb50b7",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:05:08",
+ "seconds": 15.1,
+ "attempt": 1,
+ "meta": {
+  "pair": "N057",
+  "project": "Automated mapping of regulatory changes to contract clauses"
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Automated mapping of regulatory changes to contract clauses\nProject in the AMENDED claim: Automated mapping of regulatory changes to contract clauses\n\n### field_science_technology (Field of science or technology)\nOLD sentences not present unchanged in the amended text:\nO1: Software engineering, specifically natural language processing for obligation extraction and clause alignment\nNEW sentences not present unchanged in the original:\nN1: Software engineering, specifically bespoke natural language processing for obligation extraction and clause alignment\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO2: At the start of the project in April 2023, the company's RegulaTrack platform used regular expressions and keyword matching to identify regulatory obligations, and a TF-IDF cosine similarity method to propose corresponding contract clauses.\nNEW sentences not present unchanged in the original:\nN2: At the start of this bespoke programme in April 2023, the company's RegulaTrack platform used regular expressions and keyword matching to identify regulatory obligations, and a TF-IDF cosine similarity method to propose corresponding contract clauses.\nN3: The ambition was to create a proprietary AI capability that would deliver a step change in mapping accuracy.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO3: The advance sought was a software capability that could automatically extract obligations from a regulatory update and align each obligation to one or more contract clauses with a precision of at least 85 per cent and a recall of at least 75 per cent on a held-out test set of 150 documents.\nNEW sentences not present unchanged in the original:\nN4: The advance sought was a bespoke software capability that could automatically extract obligations from a regulatory update and align each obligation to one or more contract clauses with a precision of at least 85 per cent and a recall of at least 75 per cent on a held-out test set of 150 documents.\nN5: This proprietary AI capability was expected to redefine the economics of regulatory change analysis.\n\n### uncertainties (Uncertainties)\nOLD: (none)\nNEW sentences not present unchanged in the original:\nN6: Whether the cutting-edge AI could be delivered within the ambitious timescales and budget set for the programme was likewise genuinely uncertain.",
+ "usage": {
+  "completion_tokens": 2795,
+  "prompt_tokens": 1435,
+  "total_tokens": 4230,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2071
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1435
+ },
+ "raw_content": "{\n  \"items\": [\n    {\n      \"old\": [\"O1\"],\n      \"new\": [\"N1\"],\n      \"label\": \"reworded\",\n      \"old_quote\": \"Software engineering, specifically natural language processing for obligation extraction and clause alignment\",\n      \"new_quote\": \"Software engineering, specifically bespoke natural language processing for obligation extraction and clause alignment\",\n      \"note\": \"Adds 'bespoke' before natural language processing.\",\n      \"tags\": [],\n      \"cost_categories\": []\n    },\n    {\n      \"old\": [\"O2\"],\n      \"new\": [\"N2\"],\n      \"label\": \"reworded\",\n      \"old_quote\": \"At the start of the project in April 2023, the company's RegulaTrack platform used regular expressions and keyword matching to identify regulatory obligations, and a TF-IDF cosine similarity method to propose corresponding contract clauses.\",\n      \"new_quote\": \"At the start of this bespoke programme in April 2023, the company's RegulaTrack platform used regular expressions and keyword matching to identify regulatory obligations, and a TF-IDF cosine similarity method to propose corresponding contract clauses.\",\n      \"note\": \"Project is now described as 'this bespoke programme'.\",\n      \"tags\": [],\n      \"cost_categories\": []\n    },\n    {\n      \"old\": [],\n      \"new\": [\"N3\"],\n      \"label\": \"added\",\n      \"old_quote\": \"\",\n      \"new_quote\": \"The ambition was to create a proprietary AI capability that would deliver a step change in mapping accuracy.\",\n      \"note\": \"Adds an ambition for a proprietary AI step change.\",\n      \"tags\": [],\n      \"cost_categories\": []\n    },\n    {\n      \"old\": [\"O3\"],\n      \"new\": [\"N4\"],\n      \"label\": \"reworded\",\n      \"old_quote\": \"The advance sought was a software capability that could automatically extract obligations from a regulatory update and align each obligation to one or more contract clauses with a precision of at least 85 per cent and a recall of at least 75 per cent on a held-out test set of 150 documents.\",\n      \"new_quote\": \"The advance sought was a bespoke software capability that could automatically extract obligations from a regulatory update and align each obligation to one or more contract clauses with a precision of at least 85 per cent and a recall of at least 75 per cent on a held-out test set of 150 documents.\",\n      \"note\": \"Adds 'bespoke' before software capability.\",\n      \"tags\": [],\n      \"cost_categories\": []\n    },\n    {\n      \"old\": [],\n      \"new\": [\"N5\"],\n      \"label\": \"added\",\n      \"old_quote\": \"\",\n      \"new_quote\": \"This proprietary AI capability was expected to redefine the economics of regulatory change analysis.\",\n      \"note\": \"Adds a claim about redefining economics of analysis.\",\n      \"tags\": [],\n      \"cost_categories\": []\n    },\n    {\n      \"old\": [],\n      \"new\": [\"N6\"],\n      \"label\": \"added\",\n      \"old_quote\": \"\",\n      \"new_quote\": \"Whether the cutting-edge AI could be delivered within the ambitious timescales and budget set for the programme was likewise genuinely uncertain.\",\n      \"note\": \"Adds delivery timescales and budget as an uncertainty.\",\n      \"tags\": [\"uncertainty_reframed\"],\n      \"cost_categories\": []\n    }\n  ]\n}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "Software engineering, specifically natural language processing for obligation extraction and clause alignment",
+    "new_quote": "Software engineering, specifically bespoke natural language processing for obligation extraction and clause alignment",
+    "note": "Adds 'bespoke' before natural language processing.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "At the start of the project in April 2023, the company's RegulaTrack platform used regular expressions and keyword matching to identify regulatory obligations, and a TF-IDF cosine similarity method to propose corresponding contract clauses.",
+    "new_quote": "At the start of this bespoke programme in April 2023, the company's RegulaTrack platform used regular expressions and keyword matching to identify regulatory obligations, and a TF-IDF cosine similarity method to propose corresponding contract clauses.",
+    "note": "Project is now described as 'this bespoke programme'.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N3"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The ambition was to create a proprietary AI capability that would deliver a step change in mapping accuracy.",
+    "note": "Adds an ambition for a proprietary AI step change.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "The advance sought was a software capability that could automatically extract obligations from a regulatory update and align each obligation to one or more contract clauses with a precision of at least 85 per cent and a recall of at least 75 per cent on a held-out test set of 150 documents.",
+    "new_quote": "The advance sought was a bespoke software capability that could automatically extract obligations from a regulatory update and align each obligation to one or more contract clauses with a precision of at least 85 per cent and a recall of at least 75 per cent on a held-out test set of 150 documents.",
+    "note": "Adds 'bespoke' before software capability.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N5"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "This proprietary AI capability was expected to redefine the economics of regulatory change analysis.",
+    "note": "Adds a claim about redefining economics of analysis.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N6"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Whether the cutting-edge AI could be delivered within the ambitious timescales and budget set for the programme was likewise genuinely uncertain.",
+    "note": "Adds delivery timescales and budget as an uncertainty.",
+    "tags": [
+     "uncertainty_reframed"
+    ],
+    "cost_categories": []
+   }
+  ]
+ }
+}

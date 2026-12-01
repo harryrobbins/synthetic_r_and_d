@@ -1,0 +1,420 @@
+{
+ "key": "5e8f98c992c110245557",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:30:44",
+ "seconds": 65.0,
+ "attempt": 1,
+ "meta": {
+  "pair": "N062",
+  "project": "HX5 three-phase product line extension for light commercial retrofit"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: (none - this project is new in the amended claim)\nProject in the AMENDED claim: HX5 three-phase product line extension for light commercial retrofit\n\n### field_science_technology (Field of science or technology)\nOLD: (none)\nNEW sentences not present unchanged in the original:\nN1: Heat pump controller variant engineering, three-phase power sequencing and retrofit interface design\n\n### knowledge_at_start (Knowledge at the start)\nOLD: (none)\nNEW sentences not present unchanged in the original:\nN2: At 7 October 2024 the team had the single-phase HX5 controller, its firmware and the 2023 platform test record.\nN3: The three-phase extension was intended for light commercial retrofit sites where a single-phase supply was not available.\nN4: We reviewed the existing power board, the supplier’s three-phase reference design and the HX5 enclosure under project FTS-2410.\nN5: The known technology was a three-phase input filter, a phase-sequence monitor and a contactor interlock; the open question was whether a variant could be built within the existing enclosure and whether the light commercial market would take it.\nN6: We had two single-phase units and a three-phase bench supply.\nN7: We needed to establish the variant specification, the firmware changes for phase loss and the sales configuration.\nN8: The work was an extension of the existing HX5 platform rather than a new controller architecture.\n\n### advance_sought (Advance sought)\nOLD: (none)\nNEW sentences not present unchanged in the original:\nN9: The advance sought was a three-phase HX5 variant that would operate from a 400 V three-phase supply, fit the existing HX5 enclosure and use the same control firmware with a phase-monitoring module.\nN10: The target was to demonstrate the variant on a bench supply and on one light commercial site, with phase-loss detection and a 12-week route to a production pilot.\nN11: We set acceptance criteria: correct start and stop on all three phases; phase-loss trip within 2 seconds; no change to the defrost control; and a bill of materials that reused at least 70% of the single-phase board.\nN12: Success would be a working prototype and a decision on whether to add the variant to the 2025 catalogue.\nN13: The intention was to reuse the HX5 control law and adapt the power input and enclosure.\n\n### uncertainties (Uncertainties)\nOLD: (none)\nNEW sentences not present unchanged in the original:\nN14: The main uncertainty was commercial fit.\nN15: We did not know whether light commercial installers would buy a three-phase HX5 variant or whether they would continue to use a separate three-phase controller with a single-phase heat pump.\nN16: A second uncertainty was integration effort: the three-phase filter and contactor had to fit the existing enclosure, and the phase-monitoring module had to be integrated with the HX5 firmware without disturbing the defrost control law.\nN17: We also had limited engineering time because the HX5 defrost project was running in parallel, so the timescale for a prototype was not fixed.\nN18: A further question was whether the sales team could support a second product line, and whether the variant would meet the price point that light commercial customers expected.\nN19: The phase-loss logic itself used established principles, but the packaging and route to market were not settled.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD: (none)\nNEW sentences not present unchanged in the original:\nN20: Work started 7 October 2024 under project FTS-2410.\nN21: The first task was a fit check: the three-phase filter and contactor were too tall for the standard enclosure, so by 1 November we had moved the filter to a remote sub-panel and kept the controller enclosure unchanged.\nN22: In December we integrated the phase-monitoring module with the firmware; the first phase-loss test did not trip because the module sampled only two phases, and this was corrected on 9 December.\nN23: A bench prototype ran from 13 January 2025.\nN24: The light commercial site trial on 3 February 2025 worked but the installer asked for a larger terminal block, which we added on 14 February.\nN25: The decision on catalogue entry was taken on 24 February 2025; the variant was not launched in the period.\nN26: R&D stopped on 21 February 2025 when the bench and site acceptance criteria were met; routine production engineering began on 24 February 2025.",
+ "usage": {
+  "completion_tokens": 13196,
+  "prompt_tokens": 1935,
+  "total_tokens": 15131,
+  "completion_tokens_details": {
+   "reasoning_tokens": 10918
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1167
+ },
+ "raw_content": "{\"items\":[{\"old\":[],\"new\":[\"N1\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"Heat pump controller variant engineering, three-phase power sequencing and retrofit interface design\",\"note\":\"Adds field of technology: controller variant, power sequencing, retrofit interface design.\",\"tags\":[],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[],\"new\":[\"N2\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"At 7 October 2024 the team had the single-phase HX5 controller, its firmware and the 2023 platform test record.\",\"note\":\"Baseline: single-phase controller/firmware and 2023 test record at 7 Oct 2024.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N3\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The three-phase extension was intended for light commercial retrofit sites where a single-phase supply was not available.\",\"note\":\"Intended for light commercial retrofit sites without single-phase supply.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N4\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"We reviewed the existing power board, the supplier’s three-phase reference design and the HX5 enclosure under project FTS-2410.\",\"note\":\"Reviews power board, supplier three-phase reference design and enclosure under FTS-2410.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[],\"new\":[\"N5\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The known technology was a three-phase input filter, a phase-sequence monitor and a contactor interlock; the open question was whether a variant could be built within the existing enclosure and whether the light commercial market would take it.\",\"note\":\"Known technology and open question: enclosure fit and market acceptance.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N6\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"We had two single-phase units and a three-phase bench supply.\",\"note\":\"Two single-phase units and a three-phase bench supply available.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N7\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"We needed to establish the variant specification, the firmware changes for phase loss and the sales configuration.\",\"note\":\"Needed variant spec, phase-loss firmware changes and sales configuration.\",\"tags\":[],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[],\"new\":[\"N8\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The work was an extension of the existing HX5 platform rather than a new controller architecture.\",\"note\":\"Work framed as extension of existing HX5 platform, not new architecture.\",\"tags\":[\"boundary_tightened\",\"routine_work\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N9\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The advance sought was a three-phase HX5 variant that would operate from a 400 V three-phase supply, fit the existing HX5 enclosure and use the same control firmware with a phase-monitoring module.\",\"note\":\"Advance: 400 V three-phase variant fitting existing enclosure with same firmware.\",\"tags\":[\"new_fact\",\"eligibility_vocabulary\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N10\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The target was to demonstrate the variant on a bench supply and on one light commercial site, with phase-loss detection and a 12-week route to a production pilot.\",\"note\":\"Targets bench and one site demonstration with 12-week production pilot route.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N11\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"We set acceptance criteria: correct start and stop on all three phases; phase-loss trip within 2 seconds; no change to the defrost control; and a bill of materials that reused at least 70% of the single-phase board.\",\"note\":\"Acceptance criteria include 2-second phase-loss trip and 70% board reuse.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N12\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"Success would be a working prototype and a decision on whether to add the variant to the 2025 catalogue.\",\"note\":\"Success: working prototype and 2025 catalogue decision.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"consumables\"]},{\"old\":[],\"new\":[\"N13\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The intention was to reuse the HX5 control law and adapt the power input and enclosure.\",\"note\":\"Intention to reuse HX5 control law, adapt power input and enclosure.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N14\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The main uncertainty was commercial fit.\",\"note\":\"Main uncertainty stated as commercial fit.\",\"tags\":[\"routine_work\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N15\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"We did not know whether light commercial installers would buy a three-phase HX5 variant or whether they would continue to use a separate three-phase controller with a single-phase heat pump.\",\"note\":\"Uncertainty over installer adoption versus separate three-phase controller.\",\"tags\":[\"routine_work\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N16\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"A second uncertainty was integration effort: the three-phase filter and contactor had to fit the existing enclosure, and the phase-monitoring module had to be integrated with the HX5 firmware without disturbing the defrost control law.\",\"note\":\"Integration uncertainty: filter/contactor fit and firmware integration without disturbing defrost.\",\"tags\":[\"eligibility_vocabulary\"],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[],\"new\":[\"N17\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"We also had limited engineering time because the HX5 defrost project was running in parallel, so the timescale for a prototype was not fixed.\",\"note\":\"Limited engineering time due parallel defrost project; prototype timescale unfixed.\",\"tags\":[],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[],\"new\":[\"N18\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"A further question was whether the sales team could support a second product line, and whether the variant would meet the price point that light commercial customers expected.\",\"note\":\"Commercial uncertainty: sales support and expected price point.\",\"tags\":[\"routine_work\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N19\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The phase-loss logic itself used established principles, but the packaging and route to market were not settled.\",\"note\":\"Phase-loss logic uses established principles; packaging and market route unsettled.\",\"tags\":[\"routine_work\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N20\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"Work started 7 October 2024 under project FTS-2410.\",\"note\":\"Work started 7 Oct 2024 under project FTS-2410.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[],\"new\":[\"N21\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The first task was a fit check: the three-phase filter and contactor were too tall for the standard enclosure, so by 1 November we had moved the filter to a remote sub-panel and kept the controller enclosure unchanged.\",\"note\":\"Fit check found filter/contactor too tall; remote sub-panel by 1 Nov.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"staffing_costs\",\"consumables\"]},{\"old\":[],\"new\":[\"N22\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"In December we integrated the phase-monitoring module with the firmware; the first phase-loss test did not trip because the module sampled only two phases, and this was corrected on 9 December.\",\"note\":\"Firmware integration; first phase-loss test failed due two-phase sampling, corrected 9 Dec.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[],\"new\":[\"N23\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"A bench prototype ran from 13 January 2025.\",\"note\":\"Bench prototype ran from 13 Jan 2025.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"staffing_costs\",\"consumables\"]},{\"old\":[],\"new\":[\"N24\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The light commercial site trial on 3 February 2025 worked but the installer asked for a larger terminal block, which we added on 14 February.\",\"note\":\"Site trial 3 Feb 2025; larger terminal block added 14 Feb.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"staffing_costs\",\"consumables\"]},{\"old\":[],\"new\":[\"N25\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The decision on catalogue entry was taken on 24 February 2025; the variant was not launched in the period.\",\"note\":\"Catalogue entry decided 24 Feb 2025; variant not launched in period.\",\"tags\":[\"new_fact\",\"routine_work\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N26\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"R&D stopped on 21 February 2025 when the bench and site acceptance criteria were met; routine production engineering began on 24 February 2025.\",\"note\":\"R&D stopped 21 Feb 2025; routine production engineering began 24 Feb.\",\"tags\":[\"new_fact\",\"routine_work\",\"boundary_tightened\"],\"cost_categories\":[\"staffing_costs\"]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [],
+    "new": [
+     "N1"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Heat pump controller variant engineering, three-phase power sequencing and retrofit interface design",
+    "note": "Adds field of technology: controller variant, power sequencing, retrofit interface design.",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N2"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "At 7 October 2024 the team had the single-phase HX5 controller, its firmware and the 2023 platform test record.",
+    "note": "Baseline: single-phase controller/firmware and 2023 test record at 7 Oct 2024.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N3"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The three-phase extension was intended for light commercial retrofit sites where a single-phase supply was not available.",
+    "note": "Intended for light commercial retrofit sites without single-phase supply.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N4"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "We reviewed the existing power board, the supplier’s three-phase reference design and the HX5 enclosure under project FTS-2410.",
+    "note": "Reviews power board, supplier three-phase reference design and enclosure under FTS-2410.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N5"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The known technology was a three-phase input filter, a phase-sequence monitor and a contactor interlock; the open question was whether a variant could be built within the existing enclosure and whether the light commercial market would take it.",
+    "note": "Known technology and open question: enclosure fit and market acceptance.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N6"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "We had two single-phase units and a three-phase bench supply.",
+    "note": "Two single-phase units and a three-phase bench supply available.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N7"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "We needed to establish the variant specification, the firmware changes for phase loss and the sales configuration.",
+    "note": "Needed variant spec, phase-loss firmware changes and sales configuration.",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N8"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The work was an extension of the existing HX5 platform rather than a new controller architecture.",
+    "note": "Work framed as extension of existing HX5 platform, not new architecture.",
+    "tags": [
+     "boundary_tightened",
+     "routine_work"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N9"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The advance sought was a three-phase HX5 variant that would operate from a 400 V three-phase supply, fit the existing HX5 enclosure and use the same control firmware with a phase-monitoring module.",
+    "note": "Advance: 400 V three-phase variant fitting existing enclosure with same firmware.",
+    "tags": [
+     "new_fact",
+     "eligibility_vocabulary"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N10"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The target was to demonstrate the variant on a bench supply and on one light commercial site, with phase-loss detection and a 12-week route to a production pilot.",
+    "note": "Targets bench and one site demonstration with 12-week production pilot route.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N11"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "We set acceptance criteria: correct start and stop on all three phases; phase-loss trip within 2 seconds; no change to the defrost control; and a bill of materials that reused at least 70% of the single-phase board.",
+    "note": "Acceptance criteria include 2-second phase-loss trip and 70% board reuse.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N12"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Success would be a working prototype and a decision on whether to add the variant to the 2025 catalogue.",
+    "note": "Success: working prototype and 2025 catalogue decision.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "consumables"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N13"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The intention was to reuse the HX5 control law and adapt the power input and enclosure.",
+    "note": "Intention to reuse HX5 control law, adapt power input and enclosure.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N14"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The main uncertainty was commercial fit.",
+    "note": "Main uncertainty stated as commercial fit.",
+    "tags": [
+     "routine_work"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N15"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "We did not know whether light commercial installers would buy a three-phase HX5 variant or whether they would continue to use a separate three-phase controller with a single-phase heat pump.",
+    "note": "Uncertainty over installer adoption versus separate three-phase controller.",
+    "tags": [
+     "routine_work"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N16"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "A second uncertainty was integration effort: the three-phase filter and contactor had to fit the existing enclosure, and the phase-monitoring module had to be integrated with the HX5 firmware without disturbing the defrost control law.",
+    "note": "Integration uncertainty: filter/contactor fit and firmware integration without disturbing defrost.",
+    "tags": [
+     "eligibility_vocabulary"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N17"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "We also had limited engineering time because the HX5 defrost project was running in parallel, so the timescale for a prototype was not fixed.",
+    "note": "Limited engineering time due parallel defrost project; prototype timescale unfixed.",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N18"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "A further question was whether the sales team could support a second product line, and whether the variant would meet the price point that light commercial customers expected.",
+    "note": "Commercial uncertainty: sales support and expected price point.",
+    "tags": [
+     "routine_work"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N19"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The phase-loss logic itself used established principles, but the packaging and route to market were not settled.",
+    "note": "Phase-loss logic uses established principles; packaging and market route unsettled.",
+    "tags": [
+     "routine_work"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N20"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Work started 7 October 2024 under project FTS-2410.",
+    "note": "Work started 7 Oct 2024 under project FTS-2410.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N21"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The first task was a fit check: the three-phase filter and contactor were too tall for the standard enclosure, so by 1 November we had moved the filter to a remote sub-panel and kept the controller enclosure unchanged.",
+    "note": "Fit check found filter/contactor too tall; remote sub-panel by 1 Nov.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "staffing_costs",
+     "consumables"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N22"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "In December we integrated the phase-monitoring module with the firmware; the first phase-loss test did not trip because the module sampled only two phases, and this was corrected on 9 December.",
+    "note": "Firmware integration; first phase-loss test failed due two-phase sampling, corrected 9 Dec.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N23"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "A bench prototype ran from 13 January 2025.",
+    "note": "Bench prototype ran from 13 Jan 2025.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "staffing_costs",
+     "consumables"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N24"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The light commercial site trial on 3 February 2025 worked but the installer asked for a larger terminal block, which we added on 14 February.",
+    "note": "Site trial 3 Feb 2025; larger terminal block added 14 Feb.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "staffing_costs",
+     "consumables"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N25"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The decision on catalogue entry was taken on 24 February 2025; the variant was not launched in the period.",
+    "note": "Catalogue entry decided 24 Feb 2025; variant not launched in period.",
+    "tags": [
+     "new_fact",
+     "routine_work"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N26"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "R&D stopped on 21 February 2025 when the bench and site acceptance criteria were met; routine production engineering began on 24 February 2025.",
+    "note": "R&D stopped 21 Feb 2025; routine production engineering began 24 Feb.",
+    "tags": [
+     "new_fact",
+     "routine_work",
+     "boundary_tightened"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   }
+  ]
+ }
+}

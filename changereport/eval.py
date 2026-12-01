@@ -1,0 +1,316 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = []
+# ///
+"""Evaluate the change reports against the organiser ground truth (claims_full.jsonl `revision`).
+
+    uv run changereport/eval.py [--examples BEST,TYPICAL,WORST]
+
+Reads changereport/reports/*.json (and reports/controls/*.json if present) plus the organiser-only
+data/aif_cohort/claims_full.jsonl, and writes changereport/results.md. The pipeline itself never reads
+these truth fields; only this script does.
+"""
+import argparse
+import json
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import llm  # noqa: E402
+
+ROOT = HERE.parent
+FULL = ROOT / "data" / "aif_cohort" / "claims_full.jsonl"
+COST = {"staffing_costs", "externally_provided_workers", "contracted_out_rd", "consumables", "software",
+        "cloud_computing", "other_costs"}
+FLAG = {"none", "weak"}
+FAILURE_MODES = """
+## Failure modes (written after reading the outputs)
+
+1. **Mixed fixes hide padding.** In `fix_plus_padding` the staff R&D-percentage uplift is netted against a genuine
+   reduction, and the text describing the fix is linked as support for the staff line. 5 of the 6 unjustified staff
+   uplifts there (L015, N054, N056, N085, N100) were labelled "supported". The report still prints the
+   per-person percentage changes in the question, but the item ranks low.
+2. **Removals described in unexpected words.** Two genuine exclusions (L016 other costs, N086 subcontracted R&D) were not
+   linked to the text that explains them, so the reduction shows "no related text change". Linking depends on the LLM's
+   cost-category tag plus a keyword list; neither caught those phrasings.
+3. **False contradictions in heavily restructured text.** Long-form rewrites that re-tell an experiment sequence
+   (L016) produce "versions contradict" items where the facts are consistent but split differently across sentences.
+   On the 20 same-facts controls this happened once (L008v2, a "figure in text changed" item).
+4. **Legitimate scheme corrections look like ERIS gaming.** Both cut the intensity denominator and cross 30%; only the
+   "lands within 3 points of the threshold" rule and any added "R&D-intensive" sentence separate them, so
+   `scheme_correction` (legitimate) has the fourth-highest mean triage score.
+5. **Rearticulations still raise narrative items** (mean 2 per pair, none about money): a sharper rewrite really does drop
+   commercial uncertainties and generic sentences, which the report raises as "uncertainty reframed" / "removal".
+   This is arguably correct, but it is reading load.
+6. **The triage score adds little ranking power over benefit change %** (AUC 0.915 vs 0.901). Its value is the
+   explanation and the questions, not the ordering. Filing-circumstance signals are planted to correlate with
+   aggressive claims, so the score is also shown without them.
+7. **Project-level spend** is only shown when `project_spend` has one entry per project; spend moved between projects
+   with no total change is listed in the full diff but not raised as an item.
+8. **Model cost.** `deepseek-v4-flash` reasons at length (≈30 s and ≈5,500 completion tokens per call). Full rewrites
+   ran out of room at 16k tokens; the client retries those with low reasoning effort (13 failed attempts in the full run).
+   Development runs before the full run made a further 23 calls (≈42k prompt + ≈239k completion tokens) that are not
+   in the cache totals above.
+
+Not done: no embeddings (token cosine was enough for project alignment: 111 kept, 22 renamed, 8 added, 0 wrongly
+dropped); no per-field "baseline" contradiction model beyond the LLM label and the number check.
+"""
+
+
+def auc(pos, neg):
+    if not pos or not neg:
+        return None
+    s = 0.0
+    for p in pos:
+        for n in neg:
+            s += 1 if p > n else 0.5 if p == n else 0
+    return s / (len(pos) * len(neg))
+
+
+def load_reports(d):
+    return {json.loads(p.read_text())["header"]["amended_id"]: json.loads(p.read_text()) for p in sorted(d.glob("*.json"))}
+
+
+def pct(a, b):
+    return f"{100 * a / b:.0f}% ({a}/{b})" if b else "n/a (0)"
+
+
+def field_in_diff(rep, field):
+    for f in rep["figures"]["fields"]:
+        if f["field"] in (field, f"costs.{field}"):
+            return f
+    return None
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--examples", default="", help="three amended ids: best,typical,worst")
+    args = ap.parse_args()
+    full = {}
+    for line in open(FULL):
+        if line.strip():
+            r = json.loads(line)
+            full[r["claim_id"]] = r
+    reps = load_reports(HERE / "reports")
+    ctrl = load_reports(HERE / "reports" / "controls") if (HERE / "reports" / "controls").exists() else {}
+    out = ["# Change report: evaluation against the organiser ground truth", "",
+           "Generated by `uv run changereport/eval.py`. The pipeline read only `claims.jsonl`; the revision type, class and "
+           "planted changes below come from `claims_full.jsonl` and were used for scoring only.", ""]
+    rows = []
+    for rid, rep in reps.items():
+        t = full.get(rid)
+        if not t or not t.get("revision"):
+            continue
+        rows.append((rid, rep, t["revision"], t))
+    out += [f"Pairs evaluated: **{len(rows)}** ({sum(1 for r in rows if r[0].startswith('N'))} cohort 2, "
+            f"{sum(1 for r in rows if r[0].startswith('L'))} cohort 3 long-form). "
+            f"Pairing check: {sum(1 for rid, rep, rv, t in rows if rep['header']['original_id'] == t.get('supersedes'))}/{len(rows)} "
+            f"pairs found by company number + UTR + period match the organiser's `supersedes` link.", ""]
+
+    # (a) recall of planted figure changes
+    a_tot = a_hit = 0
+    a_miss = []
+    for rid, rep, rv, t in rows:
+        for ch in rv.get("changes") or []:
+            if ch.get("field") == "text_only" or ch.get("before") == ch.get("after"):
+                continue
+            a_tot += 1
+            if field_in_diff(rep, ch["field"]):
+                a_hit += 1
+            else:
+                a_miss.append(f"{rid}:{ch['field']}")
+    out += ["## (a) Recall of planted figure changes", "",
+            f"Every `revision.changes` entry with before ≠ after: **{pct(a_hit, a_tot)}** appear in the figures diff."
+            + (f" Missed: {', '.join(a_miss)}." if a_miss else ""), ""]
+
+    # (b) linking
+    b = defaultdict(Counter)
+    detail = []
+    for rid, rep, rv, t in rows:
+        links = {l["figure"]: l for l in rep["links"]}
+        for ch in rv.get("changes") or []:
+            f = ch.get("field")
+            if f == "text_only" or ch.get("before") == ch.get("after"):
+                continue
+            j = bool(ch.get("justified_by_text"))
+            if f in COST:
+                l = links.get(f)
+                status = l["status"] if l else "absent"
+                if f == "staffing_costs" and any(c["type"] == "staff_recalc" for c in rep["items_to_decide"] + rep["other_flags"]):
+                    status = "recalc"  # raised as "same staff and percentages: is this a recalculation?", not as missing text
+                up = (ch["after"] or 0) > (ch["before"] or 0)
+                kind = "cost line"
+            elif f == "total_qualifying_expenditure":
+                ups = [l for l in rep["links"] if l["delta"] > 0]
+                status = "none" if any(l["status"] == "none" for l in ups) else "weak" if any(l["status"] == "weak" for l in ups) else "supported"
+                if any(c["type"] == "project_added" and "routine" in c["question"] for c in rep["items_to_decide"] + rep["other_flags"]):
+                    status = "weak" if status == "supported" else status
+                up = True
+                kind = "total QE (all lines)"
+            else:
+                kind = f
+                status = "n/a"
+                up = None
+            b[(kind, j)][status] += 1
+            detail.append((rid, rv["type"], f, j, status, up))
+    out += ["## (b) Money moved: is supporting narrative found?", "",
+            "Status per planted change: `none` = no related text change found (the report raises “no supporting text”), "
+            "`weak` = only general wording / routine work / broadened scope found (the report raises “only general wording”), "
+            "`supported` = a specific new statement was linked. For decreases, `supported` means the removal was found in the text.", "",
+            "`recalc` = staff cost moved with the staff list and R&D percentages unchanged; the report asks whether it is a recalculation "
+            "(e.g. NIC or pension) instead of looking for text.", "",
+            "| Field kind | justified_by_text | n | none | weak | supported | recalc |", "|---|---|---:|---:|---:|---:|---:|"]
+    for (kind, j), c in sorted(b.items(), key=lambda kv: (kv[0][0], kv[0][1])):
+        n = sum(c.values())
+        if kind in ("total_relevant_expenditure",):
+            continue
+        out.append(f"| {kind} | {j} | {n} | {c['none']} | {c['weak']} | {c['supported']} | {c['recalc']} |")
+    cost_like = [d for d in detail if d[2] in COST or d[2] == "total_qualifying_expenditure"]
+    unj = [d for d in cost_like if not d[3]]
+    jus = [d for d in cost_like if d[3]]
+    flag_unj = sum(1 for d in unj if d[4] in FLAG)
+    flag_unj_none = sum(1 for d in unj if d[4] == "none")
+    link_jus = sum(1 for d in jus if d[4] == "supported")
+    false_flag = sum(1 for d in jus if d[4] in FLAG)
+    recalc = sum(1 for d in jus if d[4] == "recalc")
+    jus_up = [d for d in jus if d[5]]
+    jus_down = [d for d in jus if d[5] is False]
+    tre = [d for d in detail if d[2] == "total_relevant_expenditure"]
+    out += ["",
+            f"- justified_by_text = **false** (cost lines and total QE): flag raised (none or weak) on **{pct(flag_unj, len(unj))}**; "
+            f"strict “no supporting text” on {pct(flag_unj_none, len(unj))}.",
+            f"- justified_by_text = **true**: supporting text correctly linked on **{pct(link_jus, len(jus))}** "
+            f"(increases {pct(sum(1 for d in jus_up if d[4] == 'supported'), len(jus_up))}, decreases {pct(sum(1 for d in jus_down if d[4] == 'supported'), len(jus_down))}); "
+            f"false flag rate (none or weak) **{pct(false_flag, len(jus))}**; a further {recalc} were raised as recalculation questions.",
+            f"- Total relevant expenditure (intensity denominator) changes: {len(tre)} "
+            f"({sum(1 for d in tre if d[3])} justified, {sum(1 for d in tre if not d[3])} not). These are not linked to text: the denominator "
+            "comes from the accounts, so the report always raises them as a question with the threshold context instead.", "",
+            "Misses and false flags:", ""]
+    for d in detail:
+        if d[2] in COST or d[2] == "total_qualifying_expenditure":
+            if (not d[3] and d[4] not in FLAG) or (d[3] and d[4] not in ("supported",)):
+                out.append(f"- {d[0]} {d[1]} `{d[2]}` justified={d[3]} → {d[4]}")
+    out.append("")
+
+    # (c) noise
+    out += ["## (c) Noise on text-only revisions", "",
+            "Items a specialist would read. `Listed` = statement-level changes shown in the full diff (reworded items hidden); "
+            "`To decide` = items in the top section; `figure flags` = items about money or thresholds.", "",
+            "| Pair | Type | Listed statement changes | Hidden reworded | To decide | of which figure flags | Top item |",
+            "|---|---|---:|---:|---:|---:|---|"]
+    fig_types = {"cost_up_none", "cost_up_weak", "cost_up_supported", "cost_down", "staff_recalc", "threshold", "project_added", "project_dropped"}
+
+    def noise_row(rid, rep, typ):
+        itd = rep["items_to_decide"]
+        figs = sum(1 for c in itd if c["type"] in fig_types)
+        top = itd[0]["type"] if itd else "—"
+        return (f"| {rid} | {typ} | {rep['counts']['listed_statement_changes']} | {rep['hidden_counts']['reworded']} | {len(itd)} | {figs} | {top} |",
+                rep["counts"]["listed_statement_changes"], len(itd), figs)
+    tl = []
+    for rid, rep, rv, t in rows:
+        if rv["type"] in ("rearticulation", "boilerplate_rewrite"):
+            line, ls, td, fg = noise_row(rid, rep, rv["type"])
+            out.append(line)
+            tl.append((rv["type"], ls, td, fg))
+    for typ in ("rearticulation", "boilerplate_rewrite"):
+        x = [r for r in tl if r[0] == typ]
+        if x:
+            out.append(f"| **mean** | {typ} | {sum(r[1] for r in x) / len(x):.1f} | | {sum(r[2] for r in x) / len(x):.1f} | {sum(r[3] for r in x) / len(x):.1f} | |")
+    out += ["", "In rearticulation pairs no figure changed, so every figure flag there is noise; the statement changes are real "
+            "rewording but, by construction, add no new claim facts. In boilerplate rewrites the figure flags are real (all costs rose).", ""]
+    if ctrl:
+        out += ["**Control: same facts, different words.** Each long-form original diffed against its own wording variant "
+                "(cohort 3 `v2` close paraphrase and `v3` free rewrite; same figures and facts by construction). Everything reported "
+                "here is noise.", "", "| Control pair | Listed statement changes | Hidden reworded | Unchanged sentences | To decide | Contradiction flags | Top item |",
+                "|---|---:|---:|---:|---:|---:|---|"]
+        cl = []
+        for rid, rep in ctrl.items():
+            itd = rep["items_to_decide"]
+            con = sum(1 for c in itd + rep["other_flags"] if c["type"] in ("contradiction", "possible_contradiction"))
+            out.append(f"| {rep['header']['original_id']} → {rid} | {rep['counts']['listed_statement_changes']} | {rep['hidden_counts']['reworded']} | "
+                       f"{rep['hidden_counts']['unchanged']} | {len(itd)} | {con} | {itd[0]['type'] if itd else '—'} |")
+            cl.append((rid, rep['counts']['listed_statement_changes'], rep['hidden_counts']['reworded'], len(itd), con))
+        for suffix, name in (("v2", "close paraphrase"), ("v3", "free rewrite")):
+            x = [c for c in cl if c[0].endswith(suffix)]
+            if x:
+                n = len(x)
+                out.append(f"| **mean, {name}** | {sum(c[1] for c in x) / n:.1f} | {sum(c[2] for c in x) / n:.1f} | | {sum(c[3] for c in x) / n:.1f} | {sum(c[4] for c in x) / n:.1f} | |")
+        out.append("")
+
+    # (d) AUC
+    def scores(key, include_mixed_as=None):
+        pos, neg = [], []
+        for rid, rep, rv, t in rows:
+            c = rv.get("class")
+            v = key(rep, t)
+            if c == "aggressive" or (c == "mixed" and include_mixed_as == "aggressive"):
+                pos.append(v)
+            elif c == "legitimate" or (c == "mixed" and include_mixed_as == "legitimate"):
+                neg.append(v)
+        return pos, neg
+    keys = {
+        "triage score": lambda r, t: r["triage_score"],
+        "triage score without filing signals": lambda r, t: r["triage_score_without_filing_signals"],
+        "baseline: benefit change £": lambda r, t: r["header"]["benefit_change"],
+        "baseline: benefit change %": lambda r, t: (r["header"]["benefit_change"] / r["header"]["benefit_before"]) if r["header"]["benefit_before"] else 0,
+    }
+    out += ["## (d) Does the triage score separate aggressive from legitimate?", "",
+            "The pipeline never saw the class. Mixed (`fix_plus_padding`) pairs are excluded, then counted as aggressive.", "",
+            "| Score | AUC (aggressive vs legitimate) | AUC (mixed counted as aggressive) |", "|---|---:|---:|"]
+    for name, k in keys.items():
+        p, n = scores(k)
+        p2, n2 = scores(k, "aggressive")
+        out.append(f"| {name} | {auc(p, n):.3f} | {auc(p2, n2):.3f} |")
+    p, n = scores(keys["triage score"])
+    out += ["", f"n = {len(p)} aggressive, {len(n)} legitimate, {sum(1 for r in rows if r[2]['class'] == 'mixed')} mixed.", "",
+            "Mean triage score by revision type:", "", "| Type | Class | n | Mean triage | Mean benefit change | Most common top item |", "|---|---|---:|---:|---:|---|"]
+    by = defaultdict(list)
+    for rid, rep, rv, t in rows:
+        by[(rv["type"], rv["class"])].append(rep)
+    for (typ, cls), rs in sorted(by.items(), key=lambda kv: -sum(r["triage_score"] for r in kv[1]) / len(kv[1])):
+        top = Counter(r["items_to_decide"][0]["type"] if r["items_to_decide"] else "—" for r in rs).most_common(1)[0][0]
+        out.append(f"| {typ} | {cls} | {len(rs)} | {sum(r['triage_score'] for r in rs) / len(rs):.1f} | "
+                   f"£{sum(r['header']['benefit_change'] for r in rs) / len(rs):,.0f} | {top} |")
+    out.append("")
+
+    # (e) quote verification
+    q = Counter()
+    for rep in list(reps.values()) + list(ctrl.values()):
+        q.update(rep.get("quote_verification") or {})
+    out += ["## (e) Quote verification", "",
+            f"LLM quotes checked by exact string match (whitespace and quote-mark style normalised): **{q['quotes']}**. "
+            f"Failed before repair: **{pct(q['quote_failed'], q['quotes'])}**. Repaired to the closest cited sentence: {q['quote_repaired']}. "
+            f"Unrepairable (item dropped): {q['quote_unrepairable']} quotes, {q['items_dropped']} items. "
+            f"LLM items citing no valid sentence id (dropped): {q['dropped_no_valid_ids']}. "
+            "Sentences the LLM left uncovered are reported as rule-based items quoting the whole sentence, so every listed change "
+            "carries text that exists in the claim.", ""]
+
+    # (f) LLM usage
+    u = llm.cache_usage()
+    n_err = sum(rep["llm"]["llm_errors"] for rep in list(reps.values()) + list(ctrl.values()))
+    n_need = sum(rep["llm"]["calls_needed"] for rep in list(reps.values()) + list(ctrl.values()))
+    out += ["## (f) LLM calls and tokens", "",
+            f"Model `{llm.model_name()}` via the LiteLLM proxy. One call per project pair whose text differs: {n_need} needed "
+            f"({sum(r['llm']['calls_needed'] for r in reps.values())} for the {len(reps)} real pairs, "
+            f"{sum(r['llm']['calls_needed'] for r in ctrl.values())} for the {len(ctrl)} controls); {n_err} ended in error and fell back to rule-based items.",
+            f"Cached responses on disk: {u['responses']} (includes any superseded prompt versions from development); "
+            f"{u['prompt_tokens']:,} prompt + {u['completion_tokens']:,} completion tokens; {u['seconds']:,.0f} s of model time "
+            f"(≈{u['seconds'] / max(1, u['responses']):.0f} s per call).", ""]
+
+    # examples
+    ex = [e for e in args.examples.split(",") if e]
+    if ex:
+        out += ["## Example reports", ""]
+        for tag, rid in zip(["Best", "Typical", "Worst"], ex):
+            rv = full.get(rid, {}).get("revision", {})
+            out += [f"### {tag}: {rid} ({rv.get('type')}, {rv.get('class')})", "",
+                    "````markdown", (HERE / "reports" / f"{rid}.md").read_text().strip(), "````", ""]
+    out += [FAILURE_MODES.strip(), ""]
+    (HERE / "results.md").write_text("\n".join(out) + "\n")
+    print("\n".join(out[:120]))
+
+
+if __name__ == "__main__":
+    main()

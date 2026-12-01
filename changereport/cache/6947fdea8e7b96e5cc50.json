@@ -1,0 +1,218 @@
+{
+ "key": "6947fdea8e7b96e5cc50",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:37:02",
+ "seconds": 11.9,
+ "attempt": 1,
+ "meta": {
+  "pair": "L002v2",
+  "project": "RegDelta – Regulatory Change Intelligence Engine"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: RegDelta – Regulatory Change Intelligence Engine\nProject in the AMENDED claim: RegDelta – Regulatory Change Intelligence Engine\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO10: At the start of the project it was not known whether the following could be achieved by a competent professional.\nO11: First, it was uncertain whether a machine-learning model could reliably convert the wording of amendment instructions, including compound and nested instructions, into exact changes to the base text.\nO12: Second, it was uncertain how to determine automatically whether a change to one provision altered the obligations in other provisions that referred to it through cross-references, without producing large numbers of false alerts.\nO13: Third, it was uncertain whether models could process long legal provisions with their related cross-referenced text without losing important conditions and exceptions.\nO14: Fourth, it was uncertain whether the resulting models could be made small and fast enough to run on customer hardware while remaining accurate.\nO15: These uncertainties used technologies including Python, PyTorch, Hugging Face Transformers, spaCy, Neo4j, ONNX Runtime and Kubernetes.\nNEW sentences not present unchanged in the original:\nN10: At the start of the project it was not known whether a competent professional could achieve the following.\nN11: First, whether a machine-learning model could reliably turn the wording of amendment instructions, including compound and nested instructions, into exact changes to the base text.\nN12: Second, how to decide automatically whether a change to one provision altered the obligations of other provisions that refer to it through cross-references, without producing large numbers of false alerts.\nN13: Third, whether models could process long legal provisions together with their related cross-referenced text without losing important conditions and exceptions.\nN14: Fourth, whether the resulting models could be made small and fast enough to run on customer hardware while staying accurate.\nN15: These uncertainties involved technologies including Python, PyTorch, Hugging Face Transformers, spaCy, Neo4j, ONNX Runtime and Kubernetes.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO16: The Company followed a systematic programme of experiments between October 2023 and September 2024, recorded in its experiment log and Jira tickets.\nO17: Several approaches were tried for each uncertainty and the failed approaches were discarded.\nO18: A sequence-to-sequence approach to amendment instructions was abandoned in favour of a span-tagging approach with constrained decoding, which was working by early 2024.\nO19: A graph-based model with features describing the type of cross-reference was developed in spring 2024 and resolved the cross-reference uncertainty.\nO20: A hierarchical model for long provisions was developed by mid-2024.\nO21: Final end-to-end testing against held-out regulatory instruments was completed in September 2024, at which point the targets set at the start of the project had been met and R&D ceased.\nO22: Subsequent work to productionise the system and build the user interface was not R&D and is not claimed.\nNEW sentences not present unchanged in the original:\nN16: Between October 2023 and September 2024 the Company carried out a systematic programme of experiments, recorded in its experiment log and Jira tickets.\nN17: For each uncertainty several approaches were tried, and the ones that failed were dropped.\nN18: A sequence-to-sequence approach to amendment instructions was given up in favour of a span-tagging approach with constrained decoding, which was working by early 2024.\nN19: In spring 2024 a graph-based model using features that describe the type of cross-reference was built, and it resolved the cross-reference uncertainty.\nN20: A hierarchical model for long provisions was ready by mid-2024.\nN21: Final end-to-end testing against held-out regulatory instruments finished in September 2024, by which point the targets set at the start had been met and R&D stopped.\nN22: The later work to productionise the system and build the user interface was not R&D and is not claimed.",
+ "usage": {
+  "completion_tokens": 2689,
+  "prompt_tokens": 1827,
+  "total_tokens": 4516,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1301
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1059
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O10\"],\"new\":[\"N10\"],\"label\":\"reworded\",\"old_quote\":\"At the start of the project it was not known whether the following could be achieved by a competent professional.\",\"new_quote\":\"At the start of the project it was not known whether a competent professional could achieve the following.\",\"note\":\"Wording reordered only; meaning unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O11\"],\"new\":[\"N11\"],\"label\":\"reworded\",\"old_quote\":\"First, it was uncertain whether a machine-learning model could reliably convert the wording of amendment instructions, including compound and nested instructions, into exact changes to the base text.\",\"new_quote\":\"First, whether a machine-learning model could reliably turn the wording of amendment instructions, including compound and nested instructions, into exact changes to the base text.\",\"note\":\"Synonym substitutions and minor reordering; no factual change.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O12\"],\"new\":[\"N12\"],\"label\":\"reworded\",\"old_quote\":\"Second, it was uncertain how to determine automatically whether a change to one provision altered the obligations in other provisions that referred to it through cross-references, without producing large numbers of false alerts.\",\"new_quote\":\"Second, how to decide automatically whether a change to one provision altered the obligations of other provisions that refer to it through cross-references, without producing large numbers of false alerts.\",\"note\":\"Reworded uncertainty statement; meaning unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O13\"],\"new\":[\"N13\"],\"label\":\"reworded\",\"old_quote\":\"Third, it was uncertain whether models could process long legal provisions with their related cross-referenced text without losing important conditions and exceptions.\",\"new_quote\":\"Third, whether models could process long legal provisions together with their related cross-referenced text without losing important conditions and exceptions.\",\"note\":\"Minor wording change only; same uncertainty.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O14\"],\"new\":[\"N14\"],\"label\":\"reworded\",\"old_quote\":\"Fourth, it was uncertain whether the resulting models could be made small and fast enough to run on customer hardware while remaining accurate.\",\"new_quote\":\"Fourth, whether the resulting models could be made small and fast enough to run on customer hardware while staying accurate.\",\"note\":\"Reworded phrasing; same meaning.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O15\"],\"new\":[\"N15\"],\"label\":\"reworded\",\"old_quote\":\"These uncertainties used technologies including Python, PyTorch, Hugging Face Transformers, spaCy, Neo4j, ONNX Runtime and Kubernetes.\",\"new_quote\":\"These uncertainties involved technologies including Python, PyTorch, Hugging Face Transformers, spaCy, Neo4j, ONNX Runtime and Kubernetes.\",\"note\":\"Verb changed from used to involved; technology list unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O16\"],\"new\":[\"N16\"],\"label\":\"reworded\",\"old_quote\":\"The Company followed a systematic programme of experiments between October 2023 and September 2024, recorded in its experiment log and Jira tickets.\",\"new_quote\":\"Between October 2023 and September 2024 the Company carried out a systematic programme of experiments, recorded in its experiment log and Jira tickets.\",\"note\":\"Date phrase moved; meaning unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O17\"],\"new\":[\"N17\"],\"label\":\"reworded\",\"old_quote\":\"Several approaches were tried for each uncertainty and the failed approaches were discarded.\",\"new_quote\":\"For each uncertainty several approaches were tried, and the ones that failed were dropped.\",\"note\":\"Reworded clause order and synonyms; meaning unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O18\"],\"new\":[\"N18\"],\"label\":\"reworded\",\"old_quote\":\"A sequence-to-sequence approach to amendment instructions was abandoned in favour of a span-tagging approach with constrained decoding, which was working by early 2024.\",\"new_quote\":\"A sequence-to-sequence approach to amendment instructions was given up in favour of a span-tagging approach with constrained decoding, which was working by early 2024.\",\"note\":\"Abandoned reworded as given up; no factual change.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O19\"],\"new\":[\"N19\"],\"label\":\"reworded\",\"old_quote\":\"A graph-based model with features describing the type of cross-reference was developed in spring 2024 and resolved the cross-reference uncertainty.\",\"new_quote\":\"In spring 2024 a graph-based model using features that describe the type of cross-reference was built, and it resolved the cross-reference uncertainty.\",\"note\":\"Wording reordered; same model, date and result.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O20\"],\"new\":[\"N20\"],\"label\":\"reworded\",\"old_quote\":\"A hierarchical model for long provisions was developed by mid-2024.\",\"new_quote\":\"A hierarchical model for long provisions was ready by mid-2024.\",\"note\":\"Developed replaced with ready; meaning essentially unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O21\"],\"new\":[\"N21\"],\"label\":\"reworded\",\"old_quote\":\"Final end-to-end testing against held-out regulatory instruments was completed in September 2024, at which point the targets set at the start of the project had been met and R&D ceased.\",\"new_quote\":\"Final end-to-end testing against held-out regulatory instruments finished in September 2024, by which point the targets set at the start had been met and R&D stopped.\",\"note\":\"Synonym substitutions; same date and outcome.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O22\"],\"new\":[\"N22\"],\"label\":\"reworded\",\"old_quote\":\"Subsequent work to productionise the system and build the user interface was not R&D and is not claimed.\",\"new_quote\":\"The later work to productionise the system and build the user interface was not R&D and is not claimed.\",\"note\":\"Subsequent work rephrased as the later work; meaning unchanged.\",\"tags\":[],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "reworded",
+    "old_quote": "At the start of the project it was not known whether the following could be achieved by a competent professional.",
+    "new_quote": "At the start of the project it was not known whether a competent professional could achieve the following.",
+    "note": "Wording reordered only; meaning unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "reworded",
+    "old_quote": "First, it was uncertain whether a machine-learning model could reliably convert the wording of amendment instructions, including compound and nested instructions, into exact changes to the base text.",
+    "new_quote": "First, whether a machine-learning model could reliably turn the wording of amendment instructions, including compound and nested instructions, into exact changes to the base text.",
+    "note": "Synonym substitutions and minor reordering; no factual change.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "reworded",
+    "old_quote": "Second, it was uncertain how to determine automatically whether a change to one provision altered the obligations in other provisions that referred to it through cross-references, without producing large numbers of false alerts.",
+    "new_quote": "Second, how to decide automatically whether a change to one provision altered the obligations of other provisions that refer to it through cross-references, without producing large numbers of false alerts.",
+    "note": "Reworded uncertainty statement; meaning unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N13"
+    ],
+    "label": "reworded",
+    "old_quote": "Third, it was uncertain whether models could process long legal provisions with their related cross-referenced text without losing important conditions and exceptions.",
+    "new_quote": "Third, whether models could process long legal provisions together with their related cross-referenced text without losing important conditions and exceptions.",
+    "note": "Minor wording change only; same uncertainty.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [
+     "N14"
+    ],
+    "label": "reworded",
+    "old_quote": "Fourth, it was uncertain whether the resulting models could be made small and fast enough to run on customer hardware while remaining accurate.",
+    "new_quote": "Fourth, whether the resulting models could be made small and fast enough to run on customer hardware while staying accurate.",
+    "note": "Reworded phrasing; same meaning.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O15"
+    ],
+    "new": [
+     "N15"
+    ],
+    "label": "reworded",
+    "old_quote": "These uncertainties used technologies including Python, PyTorch, Hugging Face Transformers, spaCy, Neo4j, ONNX Runtime and Kubernetes.",
+    "new_quote": "These uncertainties involved technologies including Python, PyTorch, Hugging Face Transformers, spaCy, Neo4j, ONNX Runtime and Kubernetes.",
+    "note": "Verb changed from used to involved; technology list unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O16"
+    ],
+    "new": [
+     "N16"
+    ],
+    "label": "reworded",
+    "old_quote": "The Company followed a systematic programme of experiments between October 2023 and September 2024, recorded in its experiment log and Jira tickets.",
+    "new_quote": "Between October 2023 and September 2024 the Company carried out a systematic programme of experiments, recorded in its experiment log and Jira tickets.",
+    "note": "Date phrase moved; meaning unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O17"
+    ],
+    "new": [
+     "N17"
+    ],
+    "label": "reworded",
+    "old_quote": "Several approaches were tried for each uncertainty and the failed approaches were discarded.",
+    "new_quote": "For each uncertainty several approaches were tried, and the ones that failed were dropped.",
+    "note": "Reworded clause order and synonyms; meaning unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O18"
+    ],
+    "new": [
+     "N18"
+    ],
+    "label": "reworded",
+    "old_quote": "A sequence-to-sequence approach to amendment instructions was abandoned in favour of a span-tagging approach with constrained decoding, which was working by early 2024.",
+    "new_quote": "A sequence-to-sequence approach to amendment instructions was given up in favour of a span-tagging approach with constrained decoding, which was working by early 2024.",
+    "note": "Abandoned reworded as given up; no factual change.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O19"
+    ],
+    "new": [
+     "N19"
+    ],
+    "label": "reworded",
+    "old_quote": "A graph-based model with features describing the type of cross-reference was developed in spring 2024 and resolved the cross-reference uncertainty.",
+    "new_quote": "In spring 2024 a graph-based model using features that describe the type of cross-reference was built, and it resolved the cross-reference uncertainty.",
+    "note": "Wording reordered; same model, date and result.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O20"
+    ],
+    "new": [
+     "N20"
+    ],
+    "label": "reworded",
+    "old_quote": "A hierarchical model for long provisions was developed by mid-2024.",
+    "new_quote": "A hierarchical model for long provisions was ready by mid-2024.",
+    "note": "Developed replaced with ready; meaning essentially unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O21"
+    ],
+    "new": [
+     "N21"
+    ],
+    "label": "reworded",
+    "old_quote": "Final end-to-end testing against held-out regulatory instruments was completed in September 2024, at which point the targets set at the start of the project had been met and R&D ceased.",
+    "new_quote": "Final end-to-end testing against held-out regulatory instruments finished in September 2024, by which point the targets set at the start had been met and R&D stopped.",
+    "note": "Synonym substitutions; same date and outcome.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O22"
+    ],
+    "new": [
+     "N22"
+    ],
+    "label": "reworded",
+    "old_quote": "Subsequent work to productionise the system and build the user interface was not R&D and is not claimed.",
+    "new_quote": "The later work to productionise the system and build the user interface was not R&D and is not claimed.",
+    "note": "Subsequent work rephrased as the later work; meaning unchanged.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

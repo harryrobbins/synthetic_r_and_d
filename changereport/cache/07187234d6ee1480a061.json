@@ -1,0 +1,255 @@
+{
+ "key": "07187234d6ee1480a061",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:27:29",
+ "seconds": 95.7,
+ "attempt": 1,
+ "meta": {
+  "pair": "L017",
+  "project": "CAIRN, replicated clinical-state layer for intermittently connected hospital sites"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: CAIRN, replicated clinical-state layer for intermittently connected hospital sites\nProject in the AMENDED claim: CAIRN, replicated clinical-state layer for intermittently connected hospital sites\n\n### field_science_technology (Field of science or technology)\nOLD sentences not present unchanged in the amended text:\nO1: Computer science: distributed systems (replication, consistency models, fault tolerance).\nO2: Within that, the project works on invariant-preserving convergent replication under network partition.\nNEW sentences not present unchanged in the original:\nN1: Computer science: distributed systems, including data replication, resilience and fault tolerance for healthcare software.\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO3: At 1 November 2024 two families of technique were publicly known.\nO4: Strongly consistent replicated stores (Raft and Paxos derivatives, and Spanner-style commit-wait systems) preserve invariants such as \"a bed is held by one patient\" but stop accepting writes at a site that cannot reach a quorum.\nO5: Convergent replicated data types (state-based and delta-state CRDTs, with causal broadcast) accept writes everywhere and converge, but cannot on their own enforce a global uniqueness or capacity constraint; published work on escrow and bounded counters covers numeric budgets, not exclusive assignment of named resources.\nO6: Published hybrid logical clocks assume skew of the order of 100 ms to 1 s.\nO7: We found no published design that kept a clinical triage queue and a named-bed allocation both available during multi-hour partitions and invariant-safe on rejoin, on ward devices with clock skew above 4 s.\nNEW sentences not present unchanged in the original:\nN2: At the start of the project no solution existed in the industry that delivered a resilient, always-available and safe replicated clinical-state capability for hospital sites with intermittent connectivity.\nN3: Existing approaches to replication, including strongly consistent stores and convergent data types, did not address the needs of the healthcare sector and were not suitable for the company's use case.\nN4: The state of overall knowledge and capability in the field did not provide a readily available approach to the combination of availability, safety and performance the company required.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO8: A replication layer in which each hospital site stays writable through a partition of up to six hours, never allocates one bed to two patients, never loses or down-grades a clinical escalation, and converges within 2 s (median) and 10 s (99th percentile) of the link returning, at 2,000 concurrent patient records across 40 sites, with state growth bounded to 10 MB per site per day.\nO9: The advance is a transferable design for exclusive-resource allocation over convergent state, with proof of its safety properties.\nNEW sentences not present unchanged in the original:\nN5: The project sought to deliver a cutting-edge, scalable and resilient replication layer that would advance the state of the art in distributed systems for healthcare.\nN6: The advance is a novel platform capability that enables hospital sites to continue operating safely during network disruption while maintaining the integrity of clinical data across sites.\nN7: The resulting architecture is robust, extensible and capable of operating at scale, and it represents a step change in the capability available to the industry.\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO10: (1) Whether exclusive allocation of named beds could be made partition-tolerant using pre-allocated reservation ranges while keeping utilisation above 90% of the bed pool; published escrow schemes did not address named, heterogeneous resources.\nO11: (2) Whether delta-state CRDT metadata could be garbage-collected safely when sites are down for hours and causal stability cannot be established; initial prototypes grew state at 38 MB per site per day.\nO12: (3) Whether hybrid logical clocks could provide a usable causal ordering with ward-device skew up to ±4.2 s without violating the escalation-monotonicity invariant.\nO13: (4) Whether anti-entropy reconciliation could meet the 10 s rejoin target on constrained hospital links (2 Mbit/s uplink at some community sites).\nNEW sentences not present unchanged in the original:\nN8: The project faced significant technological uncertainty in achieving the goals of the system.\nN9: These included achieving high availability and strong data integrity at the same time; ensuring safe behaviour when sites were disconnected; managing the growth of replicated data over time; coping with unreliable timing on hospital devices; and achieving acceptable performance and reconciliation speed on constrained networks.\nN10: It was not known whether these goals could be achieved together in a production-ready solution, and a competent professional could not have readily determined how to achieve them.",
+ "usage": {
+  "completion_tokens": 12637,
+  "prompt_tokens": 1971,
+  "total_tokens": 14608,
+  "completion_tokens_details": {
+   "reasoning_tokens": 11055
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1203
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\",\"O2\"],\"new\":[\"N1\"],\"label\":\"weakened\",\"old_quote\":\"Within that, the project works on invariant-preserving convergent replication under network partition.\",\"new_quote\":\"Computer science: distributed systems, including data replication, resilience and fault tolerance for healthcare software.\",\"note\":\"Removes invariant-preserving convergent replication under partition and consistency models, replacing with generic resilience.\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N2\"],\"label\":\"strengthened\",\"old_quote\":\"At 1 November 2024 two families of technique were publicly known.\",\"new_quote\":\"At the start of the project no solution existed in the industry that delivered a resilient, always-available and safe replicated clinical-state capability for hospital sites with intermittent connectivity.\",\"note\":\"Specific date and two known technique families become broad no-industry-solution claim.\",\"tags\":[\"scope_broadened\",\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[\"O4\",\"O5\"],\"new\":[\"N3\"],\"label\":\"weakened\",\"old_quote\":\"Convergent replicated data types (state-based and delta-state CRDTs, with causal broadcast) accept writes everywhere and converge, but cannot on their own enforce a global uniqueness or capacity constraint; published work on escrow and bounded counters covers numeric budgets, not exclusive assignment of named resources.\",\"new_quote\":\"Existing approaches to replication, including strongly consistent stores and convergent data types, did not address the needs of the healthcare sector and were not suitable for the company's use case.\",\"note\":\"Detailed quorum and CRDT limitations become generic healthcare unsuitability.\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[],\"label\":\"removed\",\"old_quote\":\"Published hybrid logical clocks assume skew of the order of 100 ms to 1 s.\",\"new_quote\":\"\",\"note\":\"Removes specific published hybrid-logical-clock skew baseline.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N4\"],\"label\":\"weakened\",\"old_quote\":\"We found no published design that kept a clinical triage queue and a named-bed allocation both available during multi-hour partitions and invariant-safe on rejoin, on ward devices with clock skew above 4 s.\",\"new_quote\":\"The state of overall knowledge and capability in the field did not provide a readily available approach to the combination of availability, safety and performance the company required.\",\"note\":\"Specific no-published-design claim becomes generic 'readily available approach'.\",\"tags\":[\"specificity_reduced\",\"eligibility_vocabulary\"],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[\"N5\"],\"label\":\"weakened\",\"old_quote\":\"A replication layer in which each hospital site stays writable through a partition of up to six hours, never allocates one bed to two patients, never loses or down-grades a clinical escalation, and converges within 2 s (median) and 10 s (99th percentile) of the link returning, at 2,000 concurrent patient records across 40 sites, with state growth bounded to 10 MB per site per day.\",\"new_quote\":\"The project sought to deliver a cutting-edge, scalable and resilient replication layer that would advance the state of the art in distributed systems for healthcare.\",\"note\":\"Quantified partition, safety and convergence targets replaced by generic cutting-edge aspiration.\",\"tags\":[\"specificity_reduced\",\"eligibility_vocabulary\"],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N6\"],\"label\":\"weakened\",\"old_quote\":\"The advance is a transferable design for exclusive-resource allocation over convergent state, with proof of its safety properties.\",\"new_quote\":\"The advance is a novel platform capability that enables hospital sites to continue operating safely during network disruption while maintaining the integrity of clinical data across sites.\",\"note\":\"Transferable design with safety proof replaced by novel platform capability.\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N7\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The resulting architecture is robust, extensible and capable of operating at scale, and it represents a step change in the capability available to the industry.\",\"note\":\"Adds generic robust, extensible, scalable and step-change claim.\",\"tags\":[\"eligibility_vocabulary\"],\"cost_categories\":[]},{\"old\":[\"O10\"],\"new\":[\"N9\"],\"label\":\"weakened\",\"old_quote\":\"(1) Whether exclusive allocation of named beds could be made partition-tolerant using pre-allocated reservation ranges while keeping utilisation above 90% of the bed pool; published escrow schemes did not address named, heterogeneous resources.\",\"new_quote\":\"achieving high availability and strong data integrity at the same time\",\"note\":\"Specific bed-allocation and utilisation uncertainty replaced by generic availability and integrity.\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[\"O11\"],\"new\":[\"N9\"],\"label\":\"weakened\",\"old_quote\":\"(2) Whether delta-state CRDT metadata could be garbage-collected safely when sites are down for hours and causal stability cannot be established; initial prototypes grew state at 38 MB per site per day.\",\"new_quote\":\"managing the growth of replicated data over time\",\"note\":\"Removes CRDT garbage-collection and 38 MB/day prototype detail.\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[\"O12\"],\"new\":[\"N9\"],\"label\":\"weakened\",\"old_quote\":\"(3) Whether hybrid logical clocks could provide a usable causal ordering with ward-device skew up to ±4.2 s without violating the escalation-monotonicity invariant.\",\"new_quote\":\"coping with unreliable timing on hospital devices\",\"note\":\"Removes ±4.2 s skew and escalation-monotonicity invariant detail.\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[\"O13\"],\"new\":[\"N9\"],\"label\":\"weakened\",\"old_quote\":\"(4) Whether anti-entropy reconciliation could meet the 10 s rejoin target on constrained hospital links (2 Mbit/s uplink at some community sites).\",\"new_quote\":\"achieving acceptable performance and reconciliation speed on constrained networks\",\"note\":\"Removes 10 s rejoin target and 2 Mbit/s uplink detail.\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N8\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The project faced significant technological uncertainty in achieving the goals of the system.\",\"note\":\"Adds generic significant-technological-uncertainty framing.\",\"tags\":[\"eligibility_vocabulary\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N10\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"It was not known whether these goals could be achieved together in a production-ready solution, and a competent professional could not have readily determined how to achieve them.\",\"note\":\"Adds competent-professional and not-readily-determinable framing.\",\"tags\":[\"eligibility_vocabulary\"],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1",
+     "O2"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "weakened",
+    "old_quote": "Within that, the project works on invariant-preserving convergent replication under network partition.",
+    "new_quote": "Computer science: distributed systems, including data replication, resilience and fault tolerance for healthcare software.",
+    "note": "Removes invariant-preserving convergent replication under partition and consistency models, replacing with generic resilience.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "strengthened",
+    "old_quote": "At 1 November 2024 two families of technique were publicly known.",
+    "new_quote": "At the start of the project no solution existed in the industry that delivered a resilient, always-available and safe replicated clinical-state capability for hospital sites with intermittent connectivity.",
+    "note": "Specific date and two known technique families become broad no-industry-solution claim.",
+    "tags": [
+     "scope_broadened",
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4",
+     "O5"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "weakened",
+    "old_quote": "Convergent replicated data types (state-based and delta-state CRDTs, with causal broadcast) accept writes everywhere and converge, but cannot on their own enforce a global uniqueness or capacity constraint; published work on escrow and bounded counters covers numeric budgets, not exclusive assignment of named resources.",
+    "new_quote": "Existing approaches to replication, including strongly consistent stores and convergent data types, did not address the needs of the healthcare sector and were not suitable for the company's use case.",
+    "note": "Detailed quorum and CRDT limitations become generic healthcare unsuitability.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [],
+    "label": "removed",
+    "old_quote": "Published hybrid logical clocks assume skew of the order of 100 ms to 1 s.",
+    "new_quote": "",
+    "note": "Removes specific published hybrid-logical-clock skew baseline.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "weakened",
+    "old_quote": "We found no published design that kept a clinical triage queue and a named-bed allocation both available during multi-hour partitions and invariant-safe on rejoin, on ward devices with clock skew above 4 s.",
+    "new_quote": "The state of overall knowledge and capability in the field did not provide a readily available approach to the combination of availability, safety and performance the company required.",
+    "note": "Specific no-published-design claim becomes generic 'readily available approach'.",
+    "tags": [
+     "specificity_reduced",
+     "eligibility_vocabulary"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "weakened",
+    "old_quote": "A replication layer in which each hospital site stays writable through a partition of up to six hours, never allocates one bed to two patients, never loses or down-grades a clinical escalation, and converges within 2 s (median) and 10 s (99th percentile) of the link returning, at 2,000 concurrent patient records across 40 sites, with state growth bounded to 10 MB per site per day.",
+    "new_quote": "The project sought to deliver a cutting-edge, scalable and resilient replication layer that would advance the state of the art in distributed systems for healthcare.",
+    "note": "Quantified partition, safety and convergence targets replaced by generic cutting-edge aspiration.",
+    "tags": [
+     "specificity_reduced",
+     "eligibility_vocabulary"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "weakened",
+    "old_quote": "The advance is a transferable design for exclusive-resource allocation over convergent state, with proof of its safety properties.",
+    "new_quote": "The advance is a novel platform capability that enables hospital sites to continue operating safely during network disruption while maintaining the integrity of clinical data across sites.",
+    "note": "Transferable design with safety proof replaced by novel platform capability.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N7"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The resulting architecture is robust, extensible and capable of operating at scale, and it represents a step change in the capability available to the industry.",
+    "note": "Adds generic robust, extensible, scalable and step-change claim.",
+    "tags": [
+     "eligibility_vocabulary"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "weakened",
+    "old_quote": "(1) Whether exclusive allocation of named beds could be made partition-tolerant using pre-allocated reservation ranges while keeping utilisation above 90% of the bed pool; published escrow schemes did not address named, heterogeneous resources.",
+    "new_quote": "achieving high availability and strong data integrity at the same time",
+    "note": "Specific bed-allocation and utilisation uncertainty replaced by generic availability and integrity.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "weakened",
+    "old_quote": "(2) Whether delta-state CRDT metadata could be garbage-collected safely when sites are down for hours and causal stability cannot be established; initial prototypes grew state at 38 MB per site per day.",
+    "new_quote": "managing the growth of replicated data over time",
+    "note": "Removes CRDT garbage-collection and 38 MB/day prototype detail.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "weakened",
+    "old_quote": "(3) Whether hybrid logical clocks could provide a usable causal ordering with ward-device skew up to ±4.2 s without violating the escalation-monotonicity invariant.",
+    "new_quote": "coping with unreliable timing on hospital devices",
+    "note": "Removes ±4.2 s skew and escalation-monotonicity invariant detail.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "weakened",
+    "old_quote": "(4) Whether anti-entropy reconciliation could meet the 10 s rejoin target on constrained hospital links (2 Mbit/s uplink at some community sites).",
+    "new_quote": "achieving acceptable performance and reconciliation speed on constrained networks",
+    "note": "Removes 10 s rejoin target and 2 Mbit/s uplink detail.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N8"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The project faced significant technological uncertainty in achieving the goals of the system.",
+    "note": "Adds generic significant-technological-uncertainty framing.",
+    "tags": [
+     "eligibility_vocabulary"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N10"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "It was not known whether these goals could be achieved together in a production-ready solution, and a competent professional could not have readily determined how to achieve them.",
+    "note": "Adds competent-professional and not-readily-determinable framing.",
+    "tags": [
+     "eligibility_vocabulary"
+    ],
+    "cost_categories": []
+   }
+  ]
+ }
+}

@@ -1,0 +1,162 @@
+{
+ "key": "6a6d3c8c4389e9425d5e",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:36:58",
+ "seconds": 9.2,
+ "attempt": 1,
+ "meta": {
+  "pair": "L002v2",
+  "project": "RegDelta – Regulatory Change Intelligence Engine"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: RegDelta – Regulatory Change Intelligence Engine\nProject in the AMENDED claim: RegDelta – Regulatory Change Intelligence Engine\n\n### field_science_technology (Field of science or technology)\nOLD sentences not present unchanged in the amended text:\nO1: Computer science, with a specific focus on artificial intelligence, natural language processing and machine learning applied to legal and regulatory text.\nNEW sentences not present unchanged in the original:\nN1: Computer science, focused on artificial intelligence, natural language processing and machine learning as applied to legal and regulatory text.\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO2: The industry did not have a system capable of automatically understanding how amendments to regulatory instruments change the underlying legal obligations.\nO3: Existing regtech tools available in the industry rely on manual review by compliance professionals or on simple text comparison tools, which show that text has changed but not what the change means for the regulated firm.\nO4: Existing natural language processing libraries and pre-trained language models, including transformer-based models, were available, but these were general-purpose and had not been shown to work for the structure of UK and EU regulatory amendments.\nO5: The Company's own earlier version of its platform used rules and regular expressions to detect changes and could not handle the full range of amendments.\nO6: At the start of the period the state of the art in the industry therefore consisted of manual processes and basic automated comparison.\nNEW sentences not present unchanged in the original:\nN2: No system in the industry could automatically work out how amendments to regulatory instruments change the legal obligations beneath them.\nN3: Regtech tools on the market relied either on compliance professionals reviewing text by hand or on simple text comparison, which shows that wording has changed but not what the change means for the regulated firm.\nN4: Natural language processing libraries and pre-trained language models, transformer-based ones included, were available, but they were general purpose and had not been shown to work with the structure of UK and EU regulatory amendments.\nN5: The Company's earlier platform detected changes with rules and regular expressions and could not handle the full range of amendments.\nN6: The state of the art at the start of the period was therefore manual work plus basic automated comparison.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO7: The Company sought to advance the capability of machine-learning systems to interpret amending regulatory instruments and to identify automatically which obligations on regulated firms had changed, including knock-on changes caused by cross-references.\nO8: This would be a significant improvement over what was available to the industry, and would be capable of accuracy sufficient for use by compliance teams.\nO9: The advance was in the underlying technology, and was not limited to the user-facing product.\nNEW sentences not present unchanged in the original:\nN7: The Company set out to move forward what machine-learning systems can do in interpreting amending regulatory instruments, and to identify automatically which obligations on regulated firms had changed, including knock-on changes caused by cross-references.\nN8: This would be a major improvement on what the industry had, with accuracy good enough for compliance teams to rely on.\nN9: The advance was in the underlying technology and was not confined to the user-facing product.",
+ "usage": {
+  "completion_tokens": 2278,
+  "prompt_tokens": 1650,
+  "total_tokens": 3928,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1283
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 882
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\"],\"new\":[\"N1\"],\"label\":\"reworded\",\"old_quote\":\"Computer science, with a specific focus on artificial intelligence, natural language processing and machine learning applied to legal and regulatory text.\",\"new_quote\":\"Computer science, focused on artificial intelligence, natural language processing and machine learning as applied to legal and regulatory text.\",\"note\":\"Reworded the field description without changing meaning.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N2\"],\"label\":\"reworded\",\"old_quote\":\"The industry did not have a system capable of automatically understanding how amendments to regulatory instruments change the underlying legal obligations.\",\"new_quote\":\"No system in the industry could automatically work out how amendments to regulatory instruments change the legal obligations beneath them.\",\"note\":\"Reworded the same claim about lack of automated understanding.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N3\"],\"label\":\"reworded\",\"old_quote\":\"Existing regtech tools available in the industry rely on manual review by compliance professionals or on simple text comparison tools, which show that text has changed but not what the change means for the regulated firm.\",\"new_quote\":\"Regtech tools on the market relied either on compliance professionals reviewing text by hand or on simple text comparison, which shows that wording has changed but not what the change means for the regulated firm.\",\"note\":\"Reworded the description of existing regtech tools.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N4\"],\"label\":\"reworded\",\"old_quote\":\"Existing natural language processing libraries and pre-trained language models, including transformer-based models, were available, but these were general-purpose and had not been shown to work for the structure of UK and EU regulatory amendments.\",\"new_quote\":\"Natural language processing libraries and pre-trained language models, transformer-based ones included, were available, but they were general purpose and had not been shown to work with the structure of UK and EU regulatory amendments.\",\"note\":\"Reworded the same point about general-purpose NLP models.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N5\"],\"label\":\"reworded\",\"old_quote\":\"The Company's own earlier version of its platform used rules and regular expressions to detect changes and could not handle the full range of amendments.\",\"new_quote\":\"The Company's earlier platform detected changes with rules and regular expressions and could not handle the full range of amendments.\",\"note\":\"Reworded the same description of the earlier platform.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[\"N6\"],\"label\":\"reworded\",\"old_quote\":\"At the start of the period the state of the art in the industry therefore consisted of manual processes and basic automated comparison.\",\"new_quote\":\"The state of the art at the start of the period was therefore manual work plus basic automated comparison.\",\"note\":\"Reworded the same state-of-the-art summary.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N7\"],\"label\":\"reworded\",\"old_quote\":\"The Company sought to advance the capability of machine-learning systems to interpret amending regulatory instruments and to identify automatically which obligations on regulated firms had changed, including knock-on changes caused by cross-references.\",\"new_quote\":\"The Company set out to move forward what machine-learning systems can do in interpreting amending regulatory instruments, and to identify automatically which obligations on regulated firms had changed, including knock-on changes caused by cross-references.\",\"note\":\"Reworded the same advance sought.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[\"N8\"],\"label\":\"reworded\",\"old_quote\":\"This would be a significant improvement over what was available to the industry, and would be capable of accuracy sufficient for use by compliance teams.\",\"new_quote\":\"This would be a major improvement on what the industry had, with accuracy good enough for compliance teams to rely on.\",\"note\":\"Reworded the same improvement and accuracy claim.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N9\"],\"label\":\"reworded\",\"old_quote\":\"The advance was in the underlying technology, and was not limited to the user-facing product.\",\"new_quote\":\"The advance was in the underlying technology and was not confined to the user-facing product.\",\"note\":\"Reworded the same scope statement about underlying technology.\",\"tags\":[],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "Computer science, with a specific focus on artificial intelligence, natural language processing and machine learning applied to legal and regulatory text.",
+    "new_quote": "Computer science, focused on artificial intelligence, natural language processing and machine learning as applied to legal and regulatory text.",
+    "note": "Reworded the field description without changing meaning.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "The industry did not have a system capable of automatically understanding how amendments to regulatory instruments change the underlying legal obligations.",
+    "new_quote": "No system in the industry could automatically work out how amendments to regulatory instruments change the legal obligations beneath them.",
+    "note": "Reworded the same claim about lack of automated understanding.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "Existing regtech tools available in the industry rely on manual review by compliance professionals or on simple text comparison tools, which show that text has changed but not what the change means for the regulated firm.",
+    "new_quote": "Regtech tools on the market relied either on compliance professionals reviewing text by hand or on simple text comparison, which shows that wording has changed but not what the change means for the regulated firm.",
+    "note": "Reworded the description of existing regtech tools.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "Existing natural language processing libraries and pre-trained language models, including transformer-based models, were available, but these were general-purpose and had not been shown to work for the structure of UK and EU regulatory amendments.",
+    "new_quote": "Natural language processing libraries and pre-trained language models, transformer-based ones included, were available, but they were general purpose and had not been shown to work with the structure of UK and EU regulatory amendments.",
+    "note": "Reworded the same point about general-purpose NLP models.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "The Company's own earlier version of its platform used rules and regular expressions to detect changes and could not handle the full range of amendments.",
+    "new_quote": "The Company's earlier platform detected changes with rules and regular expressions and could not handle the full range of amendments.",
+    "note": "Reworded the same description of the earlier platform.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "reworded",
+    "old_quote": "At the start of the period the state of the art in the industry therefore consisted of manual processes and basic automated comparison.",
+    "new_quote": "The state of the art at the start of the period was therefore manual work plus basic automated comparison.",
+    "note": "Reworded the same state-of-the-art summary.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "The Company sought to advance the capability of machine-learning systems to interpret amending regulatory instruments and to identify automatically which obligations on regulated firms had changed, including knock-on changes caused by cross-references.",
+    "new_quote": "The Company set out to move forward what machine-learning systems can do in interpreting amending regulatory instruments, and to identify automatically which obligations on regulated firms had changed, including knock-on changes caused by cross-references.",
+    "note": "Reworded the same advance sought.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "This would be a significant improvement over what was available to the industry, and would be capable of accuracy sufficient for use by compliance teams.",
+    "new_quote": "This would be a major improvement on what the industry had, with accuracy good enough for compliance teams to rely on.",
+    "note": "Reworded the same improvement and accuracy claim.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "reworded",
+    "old_quote": "The advance was in the underlying technology, and was not limited to the user-facing product.",
+    "new_quote": "The advance was in the underlying technology and was not confined to the user-facing product.",
+    "note": "Reworded the same scope statement about underlying technology.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

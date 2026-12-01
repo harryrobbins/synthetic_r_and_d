@@ -1,0 +1,316 @@
+{
+ "key": "71c9e0aee956dba56a2e",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:21:11",
+ "seconds": 49.3,
+ "attempt": 2,
+ "meta": {
+  "pair": "N059",
+  "project": "Halverston Connect modular frame, phase 1 development"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 24000,
+  "reasoning_effort": "low"
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Low-carbon modular structural frame system\nProject in the AMENDED claim: Halverston Connect modular frame, phase 1 development\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO12: The main uncertainties were commercial and operational as much as technical.\nO13: The company was unsure whether a low-carbon concrete mix could be developed that would meet the required strength and durability standards within the project budget and timescale, and whether suitable supply partners could be secured.\nO14: There was uncertainty over whether the modular connection detail would achieve the necessary structural performance and fire resistance without extensive and costly testing.\nO15: The team also had limited prior experience of digital twin workflows, and it was not clear whether the design tools would integrate smoothly with the company's existing systems.\nO16: On the market side, there was uncertainty about customer adoption, particularly whether main contractors and clients would accept a new modular system in place of established solutions, and whether the programme could be delivered within the available funding.\nNEW sentences not present unchanged in the original:\nN13: Three technical questions could not be settled from published guidance or from our own prior work.\nN14: The first was whether a ternary binder of GGBS and limestone fines at 55–60% replacement would reach 45 N/mm2 at 28 days in the 8–12 degrees C conditions of a January pour.\nN15: EN 206 gives no guidance for that combination at that replacement level, and our trial mix of 20 September 2024 fell 6 N/mm2 short, so the strength-cementing relationship had to be established empirically.\nN16: The second was whether a pressed steel shoe bearing on a cast-in plate could develop 140 kNm without grout.\nN17: EC3 does not cover slip behaviour at that interface, and we could not predict from analysis whether slip would stabilise below 2 mm or run away under sustained load.\nN18: The third was whether binder shrinkage and thermal movement could be carried into the digital model so that predicted erection tolerances matched measured ones, because no accepted model links shrinkage to connection stiffness.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO17: The work was carried out in phases across the accounting period.\nO18: The team began by reviewing available concrete mixes and connection details, and then developed a series of design options which were assessed against structural, thermal and cost criteria.\nO19: Prototype connections were manufactured and tested, and the results were used to refine the design.\nO20: A digital twin of the frame system was built using commercial software, and the team worked with suppliers to integrate material data into the model.\nO21: Later in the period, a full-scale prototype frame was assembled at a partner facility to validate the manufacturing and erection process.\nO22: Feedback from the prototype was used to make improvements to the connection details and the design workflow.\nO23: Throughout the project the team held regular design reviews and worked closely with external consultants and testing laboratories to resolve the technical challenges as they arose.\nNEW sentences not present unchanged in the original:\nN19: Work began on 14 October 2024 with a trial-mix matrix, HSS-CONNECT-T01 to T09, at a partner laboratory.\nN20: Mixes T03 and T05 failed 28-day cube strength at 39 and 41 N/mm2, and T06 showed 3.1% drying shrinkage at 90 days against our 0.6% limit; we reformulated the limestone fines fraction and retested on 6 December 2024, reaching 46.2 N/mm2.\nN21: Connection development ran from November 2024 to March 2025.\nN22: The first pressed shoe, detail D1, slipped 6 mm under 1.2 times design moment on 22 January 2025 and was abandoned; detail D3, with a knurled interface and two M24 bolts, held slip at 1.4 mm on 19 March 2025.\nN23: Ten frame models were correlated against December instrumentation, reducing sway prediction error from 21% to 6.4% by April 2025.\nN24: A two-bay prototype was erected at the northern fabrication yard on 12–14 May 2025 in 2.5 days.\nN25: Testing and model correlation closed on 30 May 2025; the remaining work in the period was documentation, supplier approval and standard-detail drafting, which was routine.",
+ "usage": {
+  "completion_tokens": 10216,
+  "prompt_tokens": 1923,
+  "total_tokens": 12139,
+  "completion_tokens_details": {
+   "reasoning_tokens": 8171
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1155
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O12\"],\"new\":[\"N13\"],\"label\":\"weakened\",\"old_quote\":\"The main uncertainties were commercial and operational as much as technical.\",\"new_quote\":\"Three technical questions could not be settled from published guidance or from our own prior work.\",\"note\":\"Commercial/operational uncertainty removed; reframed as three technical questions.\",\"tags\":[\"removed_commercial_or_routine\",\"uncertainty_reframed\"],\"cost_categories\":[]},{\"old\":[\"O13\"],\"new\":[\"N14\"],\"label\":\"strengthened\",\"old_quote\":\"The company was unsure whether a low-carbon concrete mix could be developed that would meet the required strength and durability standards within the project budget and timescale, and whether suitable supply partners could be secured.\",\"new_quote\":\"The first was whether a ternary binder of GGBS and limestone fines at 55–60% replacement would reach 45 N/mm2 at 28 days in the 8–12 degrees C conditions of a January pour.\",\"note\":\"Concrete uncertainty made specific to ternary binder, strength and January pour.\",\"tags\":[\"new_fact\",\"removed_commercial_or_routine\"],\"cost_categories\":[\"consumables\"]},{\"old\":[\"O13\"],\"new\":[\"N15\"],\"label\":\"strengthened\",\"old_quote\":\"The company was unsure whether a low-carbon concrete mix could be developed that would meet the required strength and durability standards within the project budget and timescale, and whether suitable supply partners could be secured.\",\"new_quote\":\"EN 206 gives no guidance for that combination at that replacement level, and our trial mix of 20 September 2024 fell 6 N/mm2 short, so the strength-cementing relationship had to be established empirically.\",\"note\":\"Adds EN 206 gap and 20 September 2024 failed trial result.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"consumables\"]},{\"old\":[\"O14\"],\"new\":[\"N16\"],\"label\":\"strengthened\",\"old_quote\":\"There was uncertainty over whether the modular connection detail would achieve the necessary structural performance and fire resistance without extensive and costly testing.\",\"new_quote\":\"The second was whether a pressed steel shoe bearing on a cast-in plate could develop 140 kNm without grout.\",\"note\":\"Connection uncertainty now specific to 140 kNm ungrouted pressed shoe.\",\"tags\":[\"new_fact\",\"removed_commercial_or_routine\"],\"cost_categories\":[\"consumables\"]},{\"old\":[\"O14\"],\"new\":[\"N17\"],\"label\":\"strengthened\",\"old_quote\":\"There was uncertainty over whether the modular connection detail would achieve the necessary structural performance and fire resistance without extensive and costly testing.\",\"new_quote\":\"EC3 does not cover slip behaviour at that interface, and we could not predict from analysis whether slip would stabilise below 2 mm or run away under sustained load.\",\"note\":\"Adds EC3 slip gap and 2 mm stability criterion.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O15\"],\"new\":[\"N18\"],\"label\":\"strengthened\",\"old_quote\":\"The team also had limited prior experience of digital twin workflows, and it was not clear whether the design tools would integrate smoothly with the company's existing systems.\",\"new_quote\":\"The third was whether binder shrinkage and thermal movement could be carried into the digital model so that predicted erection tolerances matched measured ones, because no accepted model links shrinkage to connection stiffness.\",\"note\":\"Digital-twin uncertainty reframed as shrinkage-to-stiffness modelling gap.\",\"tags\":[\"new_fact\",\"uncertainty_reframed\"],\"cost_categories\":[\"software\"]},{\"old\":[\"O16\"],\"new\":[],\"label\":\"removed\",\"old_quote\":\"On the market side, there was uncertainty about customer adoption, particularly whether main contractors and clients would accept a new modular system in place of established solutions, and whether the programme could be delivered within the available funding.\",\"new_quote\":\"\",\"note\":\"Removes customer adoption, contractor acceptance and funding uncertainty.\",\"tags\":[\"removed_commercial_or_routine\"],\"cost_categories\":[]},{\"old\":[\"O17\"],\"new\":[\"N19\"],\"label\":\"strengthened\",\"old_quote\":\"The work was carried out in phases across the accounting period.\",\"new_quote\":\"Work began on 14 October 2024 with a trial-mix matrix, HSS-CONNECT-T01 to T09, at a partner laboratory.\",\"note\":\"Work start now dated 14 October 2024 with named trial-mix matrix.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"consumables\"]},{\"old\":[\"O18\"],\"new\":[\"N20\"],\"label\":\"strengthened\",\"old_quote\":\"The team began by reviewing available concrete mixes and connection details, and then developed a series of design options which were assessed against structural, thermal and cost criteria.\",\"new_quote\":\"Mixes T03 and T05 failed 28-day cube strength at 39 and 41 N/mm2, and T06 showed 3.1% drying shrinkage at 90 days against our 0.6% limit; we reformulated the limestone fines fraction and retested on 6 December 2024, reaching 46.2 N/mm2.\",\"note\":\"Adds failed mix strengths, shrinkage result and reformulation outcome.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"consumables\"]},{\"old\":[\"O18\"],\"new\":[\"N21\"],\"label\":\"strengthened\",\"old_quote\":\"The team began by reviewing available concrete mixes and connection details, and then developed a series of design options which were assessed against structural, thermal and cost criteria.\",\"new_quote\":\"Connection development ran from November 2024 to March 2025.\",\"note\":\"Connection development now dated November 2024 to March 2025.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[\"O19\"],\"new\":[\"N22\"],\"label\":\"strengthened\",\"old_quote\":\"Prototype connections were manufactured and tested, and the results were used to refine the design.\",\"new_quote\":\"The first pressed shoe, detail D1, slipped 6 mm under 1.2 times design moment on 22 January 2025 and was abandoned; detail D3, with a knurled interface and two M24 bolts, held slip at 1.4 mm on 19 March 2025.\",\"note\":\"Adds D1 slip failure and D3 knurled-bolt success.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"consumables\"]},{\"old\":[\"O20\"],\"new\":[\"N23\"],\"label\":\"strengthened\",\"old_quote\":\"A digital twin of the frame system was built using commercial software, and the team worked with suppliers to integrate material data into the model.\",\"new_quote\":\"Ten frame models were correlated against December instrumentation, reducing sway prediction error from 21% to 6.4% by April 2025.\",\"note\":\"Digital model work quantified as ten models and error reduction.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"software\"]},{\"old\":[\"O21\"],\"new\":[\"N24\"],\"label\":\"weakened\",\"old_quote\":\"Later in the period, a full-scale prototype frame was assembled at a partner facility to validate the manufacturing and erection process.\",\"new_quote\":\"A two-bay prototype was erected at the northern fabrication yard on 12–14 May 2025 in 2.5 days.\",\"note\":\"Prototype described as two-bay rather than full-scale, with dates and duration added.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"consumables\"]},{\"old\":[\"O22\"],\"new\":[\"N22\"],\"label\":\"strengthened\",\"old_quote\":\"Feedback from the prototype was used to make improvements to the connection details and the design workflow.\",\"new_quote\":\"The first pressed shoe, detail D1, slipped 6 mm under 1.2 times design moment on 22 January 2025 and was abandoned; detail D3, with a knurled interface and two M24 bolts, held slip at 1.4 mm on 19 March 2025.\",\"note\":\"Connection refinement now tied to D1 failure and D3 success; workflow dropped.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"consumables\"]},{\"old\":[\"O23\"],\"new\":[\"N19\"],\"label\":\"weakened\",\"old_quote\":\"Throughout the project the team held regular design reviews and worked closely with external consultants and testing laboratories to resolve the technical challenges as they arose.\",\"new_quote\":\"Work began on 14 October 2024 with a trial-mix matrix, HSS-CONNECT-T01 to T09, at a partner laboratory.\",\"note\":\"External lab work narrowed to partner laboratory; design reviews dropped.\",\"tags\":[],\"cost_categories\":[\"contracted_out_rd\"]},{\"old\":[],\"new\":[\"N25\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"Testing and model correlation closed on 30 May 2025; the remaining work in the period was documentation, supplier approval and standard-detail drafting, which was routine.\",\"note\":\"Adds routine documentation, supplier approval and standard-detail drafting after testing.\",\"tags\":[\"routine_work\",\"boundary_tightened\"],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N13"
+    ],
+    "label": "weakened",
+    "old_quote": "The main uncertainties were commercial and operational as much as technical.",
+    "new_quote": "Three technical questions could not be settled from published guidance or from our own prior work.",
+    "note": "Commercial/operational uncertainty removed; reframed as three technical questions.",
+    "tags": [
+     "removed_commercial_or_routine",
+     "uncertainty_reframed"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N14"
+    ],
+    "label": "strengthened",
+    "old_quote": "The company was unsure whether a low-carbon concrete mix could be developed that would meet the required strength and durability standards within the project budget and timescale, and whether suitable supply partners could be secured.",
+    "new_quote": "The first was whether a ternary binder of GGBS and limestone fines at 55–60% replacement would reach 45 N/mm2 at 28 days in the 8–12 degrees C conditions of a January pour.",
+    "note": "Concrete uncertainty made specific to ternary binder, strength and January pour.",
+    "tags": [
+     "new_fact",
+     "removed_commercial_or_routine"
+    ],
+    "cost_categories": [
+     "consumables"
+    ]
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N15"
+    ],
+    "label": "strengthened",
+    "old_quote": "The company was unsure whether a low-carbon concrete mix could be developed that would meet the required strength and durability standards within the project budget and timescale, and whether suitable supply partners could be secured.",
+    "new_quote": "EN 206 gives no guidance for that combination at that replacement level, and our trial mix of 20 September 2024 fell 6 N/mm2 short, so the strength-cementing relationship had to be established empirically.",
+    "note": "Adds EN 206 gap and 20 September 2024 failed trial result.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "consumables"
+    ]
+   },
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [
+     "N16"
+    ],
+    "label": "strengthened",
+    "old_quote": "There was uncertainty over whether the modular connection detail would achieve the necessary structural performance and fire resistance without extensive and costly testing.",
+    "new_quote": "The second was whether a pressed steel shoe bearing on a cast-in plate could develop 140 kNm without grout.",
+    "note": "Connection uncertainty now specific to 140 kNm ungrouted pressed shoe.",
+    "tags": [
+     "new_fact",
+     "removed_commercial_or_routine"
+    ],
+    "cost_categories": [
+     "consumables"
+    ]
+   },
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [
+     "N17"
+    ],
+    "label": "strengthened",
+    "old_quote": "There was uncertainty over whether the modular connection detail would achieve the necessary structural performance and fire resistance without extensive and costly testing.",
+    "new_quote": "EC3 does not cover slip behaviour at that interface, and we could not predict from analysis whether slip would stabilise below 2 mm or run away under sustained load.",
+    "note": "Adds EC3 slip gap and 2 mm stability criterion.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O15"
+    ],
+    "new": [
+     "N18"
+    ],
+    "label": "strengthened",
+    "old_quote": "The team also had limited prior experience of digital twin workflows, and it was not clear whether the design tools would integrate smoothly with the company's existing systems.",
+    "new_quote": "The third was whether binder shrinkage and thermal movement could be carried into the digital model so that predicted erection tolerances matched measured ones, because no accepted model links shrinkage to connection stiffness.",
+    "note": "Digital-twin uncertainty reframed as shrinkage-to-stiffness modelling gap.",
+    "tags": [
+     "new_fact",
+     "uncertainty_reframed"
+    ],
+    "cost_categories": [
+     "software"
+    ]
+   },
+   {
+    "old": [
+     "O16"
+    ],
+    "new": [],
+    "label": "removed",
+    "old_quote": "On the market side, there was uncertainty about customer adoption, particularly whether main contractors and clients would accept a new modular system in place of established solutions, and whether the programme could be delivered within the available funding.",
+    "new_quote": "",
+    "note": "Removes customer adoption, contractor acceptance and funding uncertainty.",
+    "tags": [
+     "removed_commercial_or_routine"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O17"
+    ],
+    "new": [
+     "N19"
+    ],
+    "label": "strengthened",
+    "old_quote": "The work was carried out in phases across the accounting period.",
+    "new_quote": "Work began on 14 October 2024 with a trial-mix matrix, HSS-CONNECT-T01 to T09, at a partner laboratory.",
+    "note": "Work start now dated 14 October 2024 with named trial-mix matrix.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "consumables"
+    ]
+   },
+   {
+    "old": [
+     "O18"
+    ],
+    "new": [
+     "N20"
+    ],
+    "label": "strengthened",
+    "old_quote": "The team began by reviewing available concrete mixes and connection details, and then developed a series of design options which were assessed against structural, thermal and cost criteria.",
+    "new_quote": "Mixes T03 and T05 failed 28-day cube strength at 39 and 41 N/mm2, and T06 showed 3.1% drying shrinkage at 90 days against our 0.6% limit; we reformulated the limestone fines fraction and retested on 6 December 2024, reaching 46.2 N/mm2.",
+    "note": "Adds failed mix strengths, shrinkage result and reformulation outcome.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "consumables"
+    ]
+   },
+   {
+    "old": [
+     "O18"
+    ],
+    "new": [
+     "N21"
+    ],
+    "label": "strengthened",
+    "old_quote": "The team began by reviewing available concrete mixes and connection details, and then developed a series of design options which were assessed against structural, thermal and cost criteria.",
+    "new_quote": "Connection development ran from November 2024 to March 2025.",
+    "note": "Connection development now dated November 2024 to March 2025.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O19"
+    ],
+    "new": [
+     "N22"
+    ],
+    "label": "strengthened",
+    "old_quote": "Prototype connections were manufactured and tested, and the results were used to refine the design.",
+    "new_quote": "The first pressed shoe, detail D1, slipped 6 mm under 1.2 times design moment on 22 January 2025 and was abandoned; detail D3, with a knurled interface and two M24 bolts, held slip at 1.4 mm on 19 March 2025.",
+    "note": "Adds D1 slip failure and D3 knurled-bolt success.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "consumables"
+    ]
+   },
+   {
+    "old": [
+     "O20"
+    ],
+    "new": [
+     "N23"
+    ],
+    "label": "strengthened",
+    "old_quote": "A digital twin of the frame system was built using commercial software, and the team worked with suppliers to integrate material data into the model.",
+    "new_quote": "Ten frame models were correlated against December instrumentation, reducing sway prediction error from 21% to 6.4% by April 2025.",
+    "note": "Digital model work quantified as ten models and error reduction.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "software"
+    ]
+   },
+   {
+    "old": [
+     "O21"
+    ],
+    "new": [
+     "N24"
+    ],
+    "label": "weakened",
+    "old_quote": "Later in the period, a full-scale prototype frame was assembled at a partner facility to validate the manufacturing and erection process.",
+    "new_quote": "A two-bay prototype was erected at the northern fabrication yard on 12–14 May 2025 in 2.5 days.",
+    "note": "Prototype described as two-bay rather than full-scale, with dates and duration added.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "consumables"
+    ]
+   },
+   {
+    "old": [
+     "O22"
+    ],
+    "new": [
+     "N22"
+    ],
+    "label": "strengthened",
+    "old_quote": "Feedback from the prototype was used to make improvements to the connection details and the design workflow.",
+    "new_quote": "The first pressed shoe, detail D1, slipped 6 mm under 1.2 times design moment on 22 January 2025 and was abandoned; detail D3, with a knurled interface and two M24 bolts, held slip at 1.4 mm on 19 March 2025.",
+    "note": "Connection refinement now tied to D1 failure and D3 success; workflow dropped.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "consumables"
+    ]
+   },
+   {
+    "old": [
+     "O23"
+    ],
+    "new": [
+     "N19"
+    ],
+    "label": "weakened",
+    "old_quote": "Throughout the project the team held regular design reviews and worked closely with external consultants and testing laboratories to resolve the technical challenges as they arose.",
+    "new_quote": "Work began on 14 October 2024 with a trial-mix matrix, HSS-CONNECT-T01 to T09, at a partner laboratory.",
+    "note": "External lab work narrowed to partner laboratory; design reviews dropped.",
+    "tags": [],
+    "cost_categories": [
+     "contracted_out_rd"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N25"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Testing and model correlation closed on 30 May 2025; the remaining work in the period was documentation, supplier approval and standard-detail drafting, which was routine.",
+    "note": "Adds routine documentation, supplier approval and standard-detail drafting after testing.",
+    "tags": [
+     "routine_work",
+     "boundary_tightened"
+    ],
+    "cost_categories": []
+   }
+  ]
+ }
+}

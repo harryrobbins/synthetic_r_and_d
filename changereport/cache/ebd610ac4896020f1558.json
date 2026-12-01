@@ -1,0 +1,148 @@
+{
+ "key": "ebd610ac4896020f1558",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:30:27",
+ "seconds": 16.2,
+ "attempt": 1,
+ "meta": {
+  "pair": "N068",
+  "project": "Cryptographic tenant isolation for shared freight visibility"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Cryptographic tenant isolation for shared freight visibility\nProject in the AMENDED claim: Cryptographic tenant isolation for shared freight visibility\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO1: At the start of the project in September 2024 Wayline isolated haulier data through application-layer row filtering backed by envelope encryption: each tenant held a data key in Kestrel KMS, and the planning service unwrapped that key on every request and held it in memory for the lifetime of the connection.\nO2: Our April 2024 internal red-team exercise showed that a single compromised service credential yielded plaintext for every tenant whose records appeared in the same query batch, because the isolation boundary was code rather than cryptography.\nNEW sentences not present unchanged in the original:\nN1: At the start of the project in September 2024, Wayline isolated haulier data through application-layer row filtering backed by envelope encryption: each tenant held a data key in Kestrel KMS, and the planning service unwrapped that key on every request and retained it in memory for the lifetime of the connection.\nN2: Our April 2024 internal red-team exercise demonstrated that a single compromised service credential yielded plaintext for every tenant whose records appeared in the same query batch, since the isolation boundary was code rather than cryptography.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO3: The advance sought was a data layer in which isolation is enforced by cryptography rather than by application code, so that a party holding the full application credential set still cannot decrypt a record it is not entitled to, at a cost that lets us serve the existing peak of 9,000 shipment-state writes per second with policy evaluation under 30 milliseconds at the ninety-fifth percentile.\nO4: That was beyond the pre-project position, where isolation depended on a single unwrapped key held in service memory, and beyond the published attribute-based encryption figures, which were one to two orders of magnitude too slow per operation and required a pairing for every decryption.\nO5: The capability gap was concrete: we sought per-record key derivation that consumed the tenant root key once per request rather than once per record, a policy representation compact enough to evaluate without pairing in the common case, and a revocation path that did not re-encrypt the corpus whenever a carrier's entitlement changed.\nNEW sentences not present unchanged in the original:\nN3: The advance sought was a data layer in which isolation is enforced by cryptography rather than by application code, such that a party holding the full application credential set still cannot decrypt a record to which it is not entitled, at a cost permitting us to serve the existing peak of 9,000 shipment-state writes per second with policy evaluation under 30 milliseconds at the ninety-fifth percentile.\nN4: That was beyond the pre-project position, where isolation depended on a single unwrapped key held in service memory, and beyond published attribute-based encryption figures, which were one to two orders of magnitude too slow per operation and required a pairing for every decryption.\nN5: The capability gap was concrete: we sought per-record key derivation consuming the tenant root key once per request rather than once per record, a policy representation compact enough to evaluate without pairing in the common case, and a revocation path that did not re-encrypt the corpus whenever a carrier's entitlement changed.\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO6: Any scheme binding a ciphertext to a policy attribute set must handle withdrawal of a haulier's entitlement, and the published constructions either re-encrypt affected records or delegate to a key authority whose compromise restores exactly the single point of failure we were trying to remove.\nO7: We did not know whether a two-level design, pairing-based policy keys for the rare cross-tenant case and symmetric derivation for the common own-tenant case, could be shown to compose without leaking through the shared derivation path, and we had no way to test that property other than by construction.\nNEW sentences not present unchanged in the original:\nN6: Any scheme binding a ciphertext to a policy attribute set must handle withdrawal of a haulier's entitlement, and published constructions either re-encrypt affected records or delegate to a key authority whose compromise restores precisely the single point of failure we were seeking to remove.\nN7: We did not know whether a two-level design — pairing-based policy keys for the rare cross-tenant case and symmetric derivation for the common own-tenant case — could be shown to compose without leaking through the shared derivation path, and we had no means of testing that property other than by construction.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO8: By November 2024 the prototype was correct but decryption cost 210 milliseconds per record on our node type, so we moved the common case to symmetric derivation: a hash-based key tree rooted in the tenant key, with the pairing path retained only for cross-tenant grants.\nNEW sentences not present unchanged in the original:\nN8: By November 2024 the prototype was correct but decryption cost 210 milliseconds per record on our node type; we therefore moved the common case to symmetric derivation: a hash-based key tree rooted in the tenant key, with the pairing path retained only for cross-tenant grants.",
+ "usage": {
+  "completion_tokens": 2798,
+  "prompt_tokens": 2086,
+  "total_tokens": 4884,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1447
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1318
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\"],\"new\":[\"N1\"],\"label\":\"reworded\",\"old_quote\":\"At the start of the project in September 2024 Wayline isolated haulier data through application-layer row filtering backed by envelope encryption: each tenant held a data key in Kestrel KMS, and the planning service unwrapped that key on every request and held it in memory for the lifetime of the connection.\",\"new_quote\":\"At the start of the project in September 2024, Wayline isolated haulier data through application-layer row filtering backed by envelope encryption: each tenant held a data key in Kestrel KMS, and the planning service unwrapped that key on every request and retained it in memory for the lifetime of the connection.\",\"note\":\"Wording only; same start-state isolation details.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N2\"],\"label\":\"reworded\",\"old_quote\":\"Our April 2024 internal red-team exercise showed that a single compromised service credential yielded plaintext for every tenant whose records appeared in the same query batch, because the isolation boundary was code rather than cryptography.\",\"new_quote\":\"Our April 2024 internal red-team exercise demonstrated that a single compromised service credential yielded plaintext for every tenant whose records appeared in the same query batch, since the isolation boundary was code rather than cryptography.\",\"note\":\"Wording only; same red-team result and cause.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N3\"],\"label\":\"reworded\",\"old_quote\":\"The advance sought was a data layer in which isolation is enforced by cryptography rather than by application code, so that a party holding the full application credential set still cannot decrypt a record it is not entitled to, at a cost that lets us serve the existing peak of 9,000 shipment-state writes per second with policy evaluation under 30 milliseconds at the ninety-fifth percentile.\",\"new_quote\":\"The advance sought was a data layer in which isolation is enforced by cryptography rather than by application code, such that a party holding the full application credential set still cannot decrypt a record to which it is not entitled, at a cost permitting us to serve the existing peak of 9,000 shipment-state writes per second with policy evaluation under 30 milliseconds at the ninety-fifth percentile.\",\"note\":\"Wording only; same advance and performance target.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N4\"],\"label\":\"reworded\",\"old_quote\":\"That was beyond the pre-project position, where isolation depended on a single unwrapped key held in service memory, and beyond the published attribute-based encryption figures, which were one to two orders of magnitude too slow per operation and required a pairing for every decryption.\",\"new_quote\":\"That was beyond the pre-project position, where isolation depended on a single unwrapped key held in service memory, and beyond published attribute-based encryption figures, which were one to two orders of magnitude too slow per operation and required a pairing for every decryption.\",\"note\":\"Wording only; same baseline and published-figure limitations.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N5\"],\"label\":\"reworded\",\"old_quote\":\"The capability gap was concrete: we sought per-record key derivation that consumed the tenant root key once per request rather than once per record, a policy representation compact enough to evaluate without pairing in the common case, and a revocation path that did not re-encrypt the corpus whenever a carrier's entitlement changed.\",\"new_quote\":\"The capability gap was concrete: we sought per-record key derivation consuming the tenant root key once per request rather than once per record, a policy representation compact enough to evaluate without pairing in the common case, and a revocation path that did not re-encrypt the corpus whenever a carrier's entitlement changed.\",\"note\":\"Wording only; same capability-gap requirements.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[\"N6\"],\"label\":\"reworded\",\"old_quote\":\"Any scheme binding a ciphertext to a policy attribute set must handle withdrawal of a haulier's entitlement, and the published constructions either re-encrypt affected records or delegate to a key authority whose compromise restores exactly the single point of failure we were trying to remove.\",\"new_quote\":\"Any scheme binding a ciphertext to a policy attribute set must handle withdrawal of a haulier's entitlement, and published constructions either re-encrypt affected records or delegate to a key authority whose compromise restores precisely the single point of failure we were seeking to remove.\",\"note\":\"Wording only; same revocation issue and limitation.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N7\"],\"label\":\"reworded\",\"old_quote\":\"We did not know whether a two-level design, pairing-based policy keys for the rare cross-tenant case and symmetric derivation for the common own-tenant case, could be shown to compose without leaking through the shared derivation path, and we had no way to test that property other than by construction.\",\"new_quote\":\"We did not know whether a two-level design — pairing-based policy keys for the rare cross-tenant case and symmetric derivation for the common own-tenant case — could be shown to compose without leaking through the shared derivation path, and we had no means of testing that property other than by construction.\",\"note\":\"Wording only; same technical uncertainty.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[\"N8\"],\"label\":\"reworded\",\"old_quote\":\"By November 2024 the prototype was correct but decryption cost 210 milliseconds per record on our node type, so we moved the common case to symmetric derivation: a hash-based key tree rooted in the tenant key, with the pairing path retained only for cross-tenant grants.\",\"new_quote\":\"By November 2024 the prototype was correct but decryption cost 210 milliseconds per record on our node type; we therefore moved the common case to symmetric derivation: a hash-based key tree rooted in the tenant key, with the pairing path retained only for cross-tenant grants.\",\"note\":\"Wording only; same prototype result and design change.\",\"tags\":[],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "At the start of the project in September 2024 Wayline isolated haulier data through application-layer row filtering backed by envelope encryption: each tenant held a data key in Kestrel KMS, and the planning service unwrapped that key on every request and held it in memory for the lifetime of the connection.",
+    "new_quote": "At the start of the project in September 2024, Wayline isolated haulier data through application-layer row filtering backed by envelope encryption: each tenant held a data key in Kestrel KMS, and the planning service unwrapped that key on every request and retained it in memory for the lifetime of the connection.",
+    "note": "Wording only; same start-state isolation details.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "Our April 2024 internal red-team exercise showed that a single compromised service credential yielded plaintext for every tenant whose records appeared in the same query batch, because the isolation boundary was code rather than cryptography.",
+    "new_quote": "Our April 2024 internal red-team exercise demonstrated that a single compromised service credential yielded plaintext for every tenant whose records appeared in the same query batch, since the isolation boundary was code rather than cryptography.",
+    "note": "Wording only; same red-team result and cause.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "The advance sought was a data layer in which isolation is enforced by cryptography rather than by application code, so that a party holding the full application credential set still cannot decrypt a record it is not entitled to, at a cost that lets us serve the existing peak of 9,000 shipment-state writes per second with policy evaluation under 30 milliseconds at the ninety-fifth percentile.",
+    "new_quote": "The advance sought was a data layer in which isolation is enforced by cryptography rather than by application code, such that a party holding the full application credential set still cannot decrypt a record to which it is not entitled, at a cost permitting us to serve the existing peak of 9,000 shipment-state writes per second with policy evaluation under 30 milliseconds at the ninety-fifth percentile.",
+    "note": "Wording only; same advance and performance target.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "That was beyond the pre-project position, where isolation depended on a single unwrapped key held in service memory, and beyond the published attribute-based encryption figures, which were one to two orders of magnitude too slow per operation and required a pairing for every decryption.",
+    "new_quote": "That was beyond the pre-project position, where isolation depended on a single unwrapped key held in service memory, and beyond published attribute-based encryption figures, which were one to two orders of magnitude too slow per operation and required a pairing for every decryption.",
+    "note": "Wording only; same baseline and published-figure limitations.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "The capability gap was concrete: we sought per-record key derivation that consumed the tenant root key once per request rather than once per record, a policy representation compact enough to evaluate without pairing in the common case, and a revocation path that did not re-encrypt the corpus whenever a carrier's entitlement changed.",
+    "new_quote": "The capability gap was concrete: we sought per-record key derivation consuming the tenant root key once per request rather than once per record, a policy representation compact enough to evaluate without pairing in the common case, and a revocation path that did not re-encrypt the corpus whenever a carrier's entitlement changed.",
+    "note": "Wording only; same capability-gap requirements.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "reworded",
+    "old_quote": "Any scheme binding a ciphertext to a policy attribute set must handle withdrawal of a haulier's entitlement, and the published constructions either re-encrypt affected records or delegate to a key authority whose compromise restores exactly the single point of failure we were trying to remove.",
+    "new_quote": "Any scheme binding a ciphertext to a policy attribute set must handle withdrawal of a haulier's entitlement, and published constructions either re-encrypt affected records or delegate to a key authority whose compromise restores precisely the single point of failure we were seeking to remove.",
+    "note": "Wording only; same revocation issue and limitation.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "We did not know whether a two-level design, pairing-based policy keys for the rare cross-tenant case and symmetric derivation for the common own-tenant case, could be shown to compose without leaking through the shared derivation path, and we had no way to test that property other than by construction.",
+    "new_quote": "We did not know whether a two-level design — pairing-based policy keys for the rare cross-tenant case and symmetric derivation for the common own-tenant case — could be shown to compose without leaking through the shared derivation path, and we had no means of testing that property other than by construction.",
+    "note": "Wording only; same technical uncertainty.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "By November 2024 the prototype was correct but decryption cost 210 milliseconds per record on our node type, so we moved the common case to symmetric derivation: a hash-based key tree rooted in the tenant key, with the pairing path retained only for cross-tenant grants.",
+    "new_quote": "By November 2024 the prototype was correct but decryption cost 210 milliseconds per record on our node type; we therefore moved the common case to symmetric derivation: a hash-based key tree rooted in the tenant key, with the pairing path retained only for cross-tenant grants.",
+    "note": "Wording only; same prototype result and design change.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

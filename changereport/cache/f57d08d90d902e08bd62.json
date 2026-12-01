@@ -1,0 +1,194 @@
+{
+ "key": "f57d08d90d902e08bd62",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:35:42",
+ "seconds": 30.9,
+ "attempt": 1,
+ "meta": {
+  "pair": "N092",
+  "project": "Low-carbon precast modular foundation system for variable ground"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Low-carbon precast modular foundation system for variable ground\nProject in the AMENDED claim: Low-carbon precast modular foundation system for variable ground\n\n### field_science_technology (Field of science or technology)\nOLD sentences not present unchanged in the amended text:\nO1: Structural engineering, geotechnical engineering and low-carbon concrete mix design\nNEW sentences not present unchanged in the original:\nN1: Structural engineering, geotechnical engineering and low-carbon precast concrete mix design\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO2: At the start of the project in August 2024, the company had experience in conventional precast concrete foundations for building structures.\nO3: Existing precast foundation solutions typically require heavy lifting equipment, such as a 20-tonne excavator or crane, and are designed for specific ground conditions; on variable or soft ground, sites often require bespoke design or ground improvement.\nO4: Published guidance, including Eurocode 7 and BS 8500, provides design rules for conventional foundations but not for a modular system that can be manually assembled and adapted on site.\nO5: Prior work on low-carbon concrete mixes for other applications indicated that a mix with 50% ground granulated blast-furnace slag (GGBS) could reduce embodied carbon by approximately 30% compared with a standard C32/40 mix, but its suitability for precast modular units had not been established.\nNEW sentences not present unchanged in the original:\nN2: TerraModular Structures Ltd is a research-led, R&D-intensive organisation.\nN3: At the outset of the programme in August 2024, the business brought a track record in conventional precast concrete foundations for building structures.\nN4: Existing precast foundation solutions on the market typically demand heavy lifting equipment, such as a 20-tonne excavator or crane, and are tailored to specific ground conditions; on variable or soft ground, sites commonly need bespoke design or ground improvement.\nN5: Published guidance, including Eurocode 7 and BS 8500, sets out design rules for conventional foundations but does not address a modular system that can be manually assembled and adapted on site.\nN6: Earlier work on low-carbon concrete mixes for other applications pointed to a mix with 50% ground granulated blast-furnace slag (GGBS) potentially reducing embodied carbon by approximately 30% compared with a standard C32/40 mix, yet its suitability for precast modular units remained unproven.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO6: The project sought to develop a precast modular foundation system that can be installed rapidly on variable ground without heavy lifting equipment, using a low-carbon concrete mix.\nNEW sentences not present unchanged in the original:\nN7: The project sought to develop a cutting-edge, bespoke precast modular foundation system that can be installed rapidly on variable ground without heavy lifting equipment, using a low-carbon concrete mix.\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO7: The key technical uncertainties were: (1) whether the low-carbon concrete mix with 50% GGBS could achieve sufficient early-age strength (12 MPa at 24 hours) to allow demoulding within 24 hours without excessive damage, given the slower strength gain of GGBS mixes; (2) whether the grouted connection between modules could maintain integrity under differential settlement of up to 20 mm, particularly where the grout might crack or debond; (3) whether the base unit could be levelled on soft ground without excessive settlement during installation, given the manual adjustment mechanism; and (4) the durability of the low-carbon concrete in sulphate-bearing soils, where the reduced cement content might affect resistance to chemical attack.\nNEW sentences not present unchanged in the original:\nN8: The central technical uncertainties were: (1) whether the low-carbon concrete mix with 50% GGBS could achieve sufficient early-age strength (12 MPa at 24 hours) to allow demoulding within 24 hours without excessive damage, given the slower strength gain of GGBS mixes; (2) whether the grouted connection between modules could maintain integrity under differential settlement of up to 20 mm, particularly where the grout might crack or debond; (3) whether the base unit could be levelled on soft ground without excessive settlement during installation, given the manual adjustment mechanism; and (4) the durability of the low-carbon concrete in sulphate-bearing soils, where the reduced cement content might affect resistance to chemical attack.\nN9: At programme level, the question was whether this bespoke system could be achieved within the time and budget set for development.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO8: Work to resolve these uncertainties began in August 2024 with a series of 20 trial concrete mixes, tested for slump, air content, and compressive strength at 1, 7, and 28 days.\nO9: Load tests to 1.5 times design load were conducted in December 2024; the initial grouted connection showed cracking at 12 mm differential settlement, leading to a revised detail incorporating a flexible sealant and a wider grout channel.\nNEW sentences not present unchanged in the original:\nN10: A structured programme of work to resolve these uncertainties began in August 2024 with a series of 20 trial concrete mixes, tested for slump, air content and compressive strength at 1, 7 and 28 days.\nN11: Load tests to 1.5 times design load were conducted in December 2024; the initial grouted connection showed cracking at 12 mm differential settlement, leading to a revised bespoke detail incorporating a flexible sealant and a wider grout channel.",
+ "usage": {
+  "completion_tokens": 6722,
+  "prompt_tokens": 2186,
+  "total_tokens": 8908,
+  "completion_tokens_details": {
+   "reasoning_tokens": 5134
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1418
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\"],\"new\":[\"N1\"],\"label\":\"reworded\",\"old_quote\":\"Structural engineering, geotechnical engineering and low-carbon concrete mix design\",\"new_quote\":\"Structural engineering, geotechnical engineering and low-carbon precast concrete mix design\",\"note\":\"Field now specifies low-carbon precast concrete mix design.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N3\"],\"label\":\"reworded\",\"old_quote\":\"At the start of the project in August 2024, the company had experience in conventional precast concrete foundations for building structures.\",\"new_quote\":\"At the outset of the programme in August 2024, the business brought a track record in conventional precast concrete foundations for building structures.\",\"note\":\"Same start-of-project experience, reworded.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N4\"],\"label\":\"reworded\",\"old_quote\":\"Existing precast foundation solutions typically require heavy lifting equipment, such as a 20-tonne excavator or crane, and are designed for specific ground conditions; on variable or soft ground, sites often require bespoke design or ground improvement.\",\"new_quote\":\"Existing precast foundation solutions on the market typically demand heavy lifting equipment, such as a 20-tonne excavator or crane, and are tailored to specific ground conditions; on variable or soft ground, sites commonly need bespoke design or ground improvement.\",\"note\":\"Market context reworded; same technical statements.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N5\"],\"label\":\"reworded\",\"old_quote\":\"Published guidance, including Eurocode 7 and BS 8500, provides design rules for conventional foundations but not for a modular system that can be manually assembled and adapted on site.\",\"new_quote\":\"Published guidance, including Eurocode 7 and BS 8500, sets out design rules for conventional foundations but does not address a modular system that can be manually assembled and adapted on site.\",\"note\":\"Guidance statement reworded, same meaning.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N6\"],\"label\":\"reworded\",\"old_quote\":\"Prior work on low-carbon concrete mixes for other applications indicated that a mix with 50% ground granulated blast-furnace slag (GGBS) could reduce embodied carbon by approximately 30% compared with a standard C32/40 mix, but its suitability for precast modular units had not been established.\",\"new_quote\":\"Earlier work on low-carbon concrete mixes for other applications pointed to a mix with 50% ground granulated blast-furnace slag (GGBS) potentially reducing embodied carbon by approximately 30% compared with a standard C32/40 mix, yet its suitability for precast modular units remained unproven.\",\"note\":\"Prior work reworded; same GGBS mix and uncertainty.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N2\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"TerraModular Structures Ltd is a research-led, R&D-intensive organisation.\",\"note\":\"Adds company description as research-led and R&D-intensive.\",\"tags\":[\"eligibility_vocabulary\"],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[\"N7\"],\"label\":\"reworded\",\"old_quote\":\"The project sought to develop a precast modular foundation system that can be installed rapidly on variable ground without heavy lifting equipment, using a low-carbon concrete mix.\",\"new_quote\":\"The project sought to develop a cutting-edge, bespoke precast modular foundation system that can be installed rapidly on variable ground without heavy lifting equipment, using a low-carbon concrete mix.\",\"note\":\"Adds promotional 'cutting-edge, bespoke' descriptors.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N8\"],\"label\":\"reworded\",\"old_quote\":\"The key technical uncertainties were: (1) whether the low-carbon concrete mix with 50% GGBS could achieve sufficient early-age strength (12 MPa at 24 hours) to allow demoulding within 24 hours without excessive damage, given the slower strength gain of GGBS mixes; (2) whether the grouted connection between modules could maintain integrity under differential settlement of up to 20 mm, particularly where the grout might crack or debond; (3) whether the base unit could be levelled on soft ground without excessive settlement during installation, given the manual adjustment mechanism; and (4) the durability of the low-carbon concrete in sulphate-bearing soils, where the reduced cement content might affect resistance to chemical attack.\",\"new_quote\":\"The central technical uncertainties were: (1) whether the low-carbon concrete mix with 50% GGBS could achieve sufficient early-age strength (12 MPa at 24 hours) to allow demoulding within 24 hours without excessive damage, given the slower strength gain of GGBS mixes; (2) whether the grouted connection between modules could maintain integrity under differential settlement of up to 20 mm, particularly where the grout might crack or debond; (3) whether the base unit could be levelled on soft ground without excessive settlement during installation, given the manual adjustment mechanism; and (4) the durability of the low-carbon concrete in sulphate-bearing soils, where the reduced cement content might affect resistance to chemical attack.\",\"note\":\"Changes 'key' to 'central'; uncertainties unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N9\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"At programme level, the question was whether this bespoke system could be achieved within the time and budget set for development.\",\"note\":\"Adds time-and-budget question at programme level.\",\"tags\":[\"uncertainty_reframed\"],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[\"N10\"],\"label\":\"strengthened\",\"old_quote\":\"Work to resolve these uncertainties began in August 2024 with a series of 20 trial concrete mixes, tested for slump, air content, and compressive strength at 1, 7, and 28 days.\",\"new_quote\":\"A structured programme of work to resolve these uncertainties began in August 2024 with a series of 20 trial concrete mixes, tested for slump, air content and compressive strength at 1, 7 and 28 days.\",\"note\":\"Adds 'structured programme' framing to the trial-mix work.\",\"tags\":[\"eligibility_vocabulary\"],\"cost_categories\":[\"consumables\"]},{\"old\":[\"O9\"],\"new\":[\"N11\"],\"label\":\"reworded\",\"old_quote\":\"Load tests to 1.5 times design load were conducted in December 2024; the initial grouted connection showed cracking at 12 mm differential settlement, leading to a revised detail incorporating a flexible sealant and a wider grout channel.\",\"new_quote\":\"Load tests to 1.5 times design load were conducted in December 2024; the initial grouted connection showed cracking at 12 mm differential settlement, leading to a revised bespoke detail incorporating a flexible sealant and a wider grout channel.\",\"note\":\"Adds 'bespoke' to the revised connection detail.\",\"tags\":[],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "Structural engineering, geotechnical engineering and low-carbon concrete mix design",
+    "new_quote": "Structural engineering, geotechnical engineering and low-carbon precast concrete mix design",
+    "note": "Field now specifies low-carbon precast concrete mix design.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "At the start of the project in August 2024, the company had experience in conventional precast concrete foundations for building structures.",
+    "new_quote": "At the outset of the programme in August 2024, the business brought a track record in conventional precast concrete foundations for building structures.",
+    "note": "Same start-of-project experience, reworded.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "Existing precast foundation solutions typically require heavy lifting equipment, such as a 20-tonne excavator or crane, and are designed for specific ground conditions; on variable or soft ground, sites often require bespoke design or ground improvement.",
+    "new_quote": "Existing precast foundation solutions on the market typically demand heavy lifting equipment, such as a 20-tonne excavator or crane, and are tailored to specific ground conditions; on variable or soft ground, sites commonly need bespoke design or ground improvement.",
+    "note": "Market context reworded; same technical statements.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "Published guidance, including Eurocode 7 and BS 8500, provides design rules for conventional foundations but not for a modular system that can be manually assembled and adapted on site.",
+    "new_quote": "Published guidance, including Eurocode 7 and BS 8500, sets out design rules for conventional foundations but does not address a modular system that can be manually assembled and adapted on site.",
+    "note": "Guidance statement reworded, same meaning.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "reworded",
+    "old_quote": "Prior work on low-carbon concrete mixes for other applications indicated that a mix with 50% ground granulated blast-furnace slag (GGBS) could reduce embodied carbon by approximately 30% compared with a standard C32/40 mix, but its suitability for precast modular units had not been established.",
+    "new_quote": "Earlier work on low-carbon concrete mixes for other applications pointed to a mix with 50% ground granulated blast-furnace slag (GGBS) potentially reducing embodied carbon by approximately 30% compared with a standard C32/40 mix, yet its suitability for precast modular units remained unproven.",
+    "note": "Prior work reworded; same GGBS mix and uncertainty.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N2"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "TerraModular Structures Ltd is a research-led, R&D-intensive organisation.",
+    "note": "Adds company description as research-led and R&D-intensive.",
+    "tags": [
+     "eligibility_vocabulary"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "The project sought to develop a precast modular foundation system that can be installed rapidly on variable ground without heavy lifting equipment, using a low-carbon concrete mix.",
+    "new_quote": "The project sought to develop a cutting-edge, bespoke precast modular foundation system that can be installed rapidly on variable ground without heavy lifting equipment, using a low-carbon concrete mix.",
+    "note": "Adds promotional 'cutting-edge, bespoke' descriptors.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "The key technical uncertainties were: (1) whether the low-carbon concrete mix with 50% GGBS could achieve sufficient early-age strength (12 MPa at 24 hours) to allow demoulding within 24 hours without excessive damage, given the slower strength gain of GGBS mixes; (2) whether the grouted connection between modules could maintain integrity under differential settlement of up to 20 mm, particularly where the grout might crack or debond; (3) whether the base unit could be levelled on soft ground without excessive settlement during installation, given the manual adjustment mechanism; and (4) the durability of the low-carbon concrete in sulphate-bearing soils, where the reduced cement content might affect resistance to chemical attack.",
+    "new_quote": "The central technical uncertainties were: (1) whether the low-carbon concrete mix with 50% GGBS could achieve sufficient early-age strength (12 MPa at 24 hours) to allow demoulding within 24 hours without excessive damage, given the slower strength gain of GGBS mixes; (2) whether the grouted connection between modules could maintain integrity under differential settlement of up to 20 mm, particularly where the grout might crack or debond; (3) whether the base unit could be levelled on soft ground without excessive settlement during installation, given the manual adjustment mechanism; and (4) the durability of the low-carbon concrete in sulphate-bearing soils, where the reduced cement content might affect resistance to chemical attack.",
+    "note": "Changes 'key' to 'central'; uncertainties unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N9"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "At programme level, the question was whether this bespoke system could be achieved within the time and budget set for development.",
+    "note": "Adds time-and-budget question at programme level.",
+    "tags": [
+     "uncertainty_reframed"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "strengthened",
+    "old_quote": "Work to resolve these uncertainties began in August 2024 with a series of 20 trial concrete mixes, tested for slump, air content, and compressive strength at 1, 7, and 28 days.",
+    "new_quote": "A structured programme of work to resolve these uncertainties began in August 2024 with a series of 20 trial concrete mixes, tested for slump, air content and compressive strength at 1, 7 and 28 days.",
+    "note": "Adds 'structured programme' framing to the trial-mix work.",
+    "tags": [
+     "eligibility_vocabulary"
+    ],
+    "cost_categories": [
+     "consumables"
+    ]
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "reworded",
+    "old_quote": "Load tests to 1.5 times design load were conducted in December 2024; the initial grouted connection showed cracking at 12 mm differential settlement, leading to a revised detail incorporating a flexible sealant and a wider grout channel.",
+    "new_quote": "Load tests to 1.5 times design load were conducted in December 2024; the initial grouted connection showed cracking at 12 mm differential settlement, leading to a revised bespoke detail incorporating a flexible sealant and a wider grout channel.",
+    "note": "Adds 'bespoke' to the revised connection detail.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

@@ -1,0 +1,203 @@
+{
+ "key": "d3a840c604d9dffb1001",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:33:11",
+ "seconds": 19.9,
+ "attempt": 1,
+ "meta": {
+  "pair": "N083",
+  "project": "Brindlewick Halo AI Energy Optimisation Programme"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Brindlewick Halo AI Energy Optimisation Programme\nProject in the AMENDED claim: Brindlewick Halo AI Energy Optimisation Programme\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO13: A central uncertainty was whether the sensor-fusion and proprietary AI approach could achieve the targeted energy savings without compromising occupant comfort across the varied plant we serviced.\nO14: It was unclear whether low-cost IoT sensors would provide sufficient data quality, or whether missing and drifting readings would force a more expensive metering upgrade.\nO15: We did not know whether a single model could generalise across VAV, fan coil and radiator systems, or whether each archetype would need separate training and commissioning.\nO16: There was also uncertainty about whether the platform could be achieved within the time and budget set by our product roadmap and customer commitments, particularly given the need to host production workloads for live customers while models were still being tuned.\nO17: Finally, we were unsure how operators would respond to automated recommendations and whether the feedback loop could be made safe and predictable in real buildings.\nNEW sentences not present unchanged in the original:\nN14: A central uncertainty was whether the sensor-fusion and machine-learning approach could deliver the targeted energy savings without compromising occupant comfort across the varied plant in scope.\nN15: It was unclear whether low-cost IoT sensors would provide sufficient data quality, or whether missing and drifting readings would necessitate a more expensive metering upgrade.\nN16: We did not know whether a single model could generalise across variable air volume, fan coil and radiator systems, or whether each archetype would require separate training and commissioning.\nN17: There was further uncertainty as to whether the platform could be realised within the time and budget set by the product roadmap and external commitments.\nN18: Finally, we were unsure how operators would respond to automated recommendations and whether the feedback loop could be rendered safe and predictable in real buildings.\nN19: Each of these questions bore directly on the feasibility of a validated closed-loop optimisation method, as distinct from a dashboard-only analytical tool.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO18: We began in January 2025 with the hypothesis that a gradient-boosted model using occupancy, weather and sub-metered electricity would outperform static schedules.\nO19: We rebuilt the ingestion layer with a bespoke time-alignment service and added Kalman filtering for temperature and CO2 streams; a second iteration in June 2025 achieved 12% savings on one site but only 4% on another, showing poor generalisation.\nO20: We then split the model into plant-specific feature sets and introduced a safety envelope that constrained setpoint changes.\nO21: Throughout this work we ran production hosting for live customers as part of the programme, using their telemetry to test the pipeline and deployment tooling.\nO22: By October 2025 the optimisation loop was stable and the remaining work moved to routine monitoring and customer onboarding.\nNEW sentences not present unchanged in the original:\nN20: The work began in January 2025 with the hypothesis that a gradient-boosted model using occupancy, weather and sub-metered electricity would outperform static schedules.\nN21: We rebuilt the ingestion layer with a time-alignment service and added Kalman filtering for temperature and CO2 streams; a second iteration in June 2025 achieved 12% savings on one site but only 4% on another, indicating poor generalisation.\nN22: The model was then decomposed into plant-specific feature sets and a safety envelope was introduced to constrain setpoint changes.\nN23: The programme concluded in October 2025 when the optimisation loop was validated as stable; subsequent routine monitoring, customer onboarding and commercial deployment were outside the R&D boundary.",
+ "usage": {
+  "completion_tokens": 4257,
+  "prompt_tokens": 1759,
+  "total_tokens": 6016,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2840
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 991
+ },
+ "raw_content": "{\"items\": [{\"old\": [\"O13\"], \"new\": [\"N14\"], \"label\": \"reworded\", \"old_quote\": \"A central uncertainty was whether the sensor-fusion and proprietary AI approach could achieve the targeted energy savings without compromising occupant comfort across the varied plant we serviced.\", \"new_quote\": \"A central uncertainty was whether the sensor-fusion and machine-learning approach could deliver the targeted energy savings without compromising occupant comfort across the varied plant in scope.\", \"note\": \"'Proprietary AI approach' becomes 'machine-learning'; 'plant we serviced' becomes 'plant in scope'\", \"tags\": [\"removed_commercial_or_routine\"], \"cost_categories\": []}, {\"old\": [\"O14\"], \"new\": [\"N15\"], \"label\": \"reworded\", \"old_quote\": \"It was unclear whether low-cost IoT sensors would provide sufficient data quality, or whether missing and drifting readings would force a more expensive metering upgrade.\", \"new_quote\": \"It was unclear whether low-cost IoT sensors would provide sufficient data quality, or whether missing and drifting readings would necessitate a more expensive metering upgrade.\", \"note\": \"Wording only: 'force' becomes 'necessitate'\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O15\"], \"new\": [\"N16\"], \"label\": \"reworded\", \"old_quote\": \"We did not know whether a single model could generalise across VAV, fan coil and radiator systems, or whether each archetype would need separate training and commissioning.\", \"new_quote\": \"We did not know whether a single model could generalise across variable air volume, fan coil and radiator systems, or whether each archetype would require separate training and commissioning.\", \"note\": \"'VAV' expanded to 'variable air volume'; 'need' becomes 'require'\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O16\"], \"new\": [\"N17\"], \"label\": \"weakened\", \"old_quote\": \"There was also uncertainty about whether the platform could be achieved within the time and budget set by our product roadmap and customer commitments, particularly given the need to host production workloads for live customers while models were still being tuned.\", \"new_quote\": \"There was further uncertainty as to whether the platform could be realised within the time and budget set by the product roadmap and external commitments.\", \"note\": \"'Customer commitments' becomes 'external commitments'; live-customer production hosting sentence dropped\", \"tags\": [\"boundary_tightened\", \"removed_commercial_or_routine\"], \"cost_categories\": []}, {\"old\": [\"O17\"], \"new\": [\"N18\"], \"label\": \"reworded\", \"old_quote\": \"Finally, we were unsure how operators would respond to automated recommendations and whether the feedback loop could be made safe and predictable in real buildings.\", \"new_quote\": \"Finally, we were unsure how operators would respond to automated recommendations and whether the feedback loop could be rendered safe and predictable in real buildings.\", \"note\": \"'Made safe' becomes 'rendered safe'; no change in meaning\", \"tags\": [], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N19\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"Each of these questions bore directly on the feasibility of a validated closed-loop optimisation method, as distinct from a dashboard-only analytical tool.\", \"note\": \"Adds R&D framing: questions bore on a validated closed-loop method, not a dashboard\", \"tags\": [\"eligibility_vocabulary\"], \"cost_categories\": []}, {\"old\": [\"O18\"], \"new\": [\"N20\"], \"label\": \"reworded\", \"old_quote\": \"We began in January 2025 with the hypothesis that a gradient-boosted model using occupancy, weather and sub-metered electricity would outperform static schedules.\", \"new_quote\": \"The work began in January 2025 with the hypothesis that a gradient-boosted model using occupancy, weather and sub-metered electricity would outperform static schedules.\", \"note\": \"Subject changed from 'we began' to 'the work began'\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O19\"], \"new\": [\"N21\"], \"label\": \"reworded\", \"old_quote\": \"We rebuilt the ingestion layer with a bespoke time-alignment service and added Kalman filtering for temperature and CO2 streams; a second iteration in June 2025 achieved 12% savings on one site but only 4% on another, showing poor generalisation.\", \"new_quote\": \"We rebuilt the ingestion layer with a time-alignment service and added Kalman filtering for temperature and CO2 streams; a second iteration in June 2025 achieved 12% savings on one site but only 4% on another, indicating poor generalisation.\", \"note\": \"'Bespoke' dropped; 'showing' becomes 'indicating'; results unchanged\", \"tags\": [\"specificity_reduced\"], \"cost_categories\": []}, {\"old\": [\"O20\"], \"new\": [\"N22\"], \"label\": \"reworded\", \"old_quote\": \"We then split the model into plant-specific feature sets and introduced a safety envelope that constrained setpoint changes.\", \"new_quote\": \"The model was then decomposed into plant-specific feature sets and a safety envelope was introduced to constrain setpoint changes.\", \"note\": \"Active voice recast in passive; same feature sets and safety envelope\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O21\"], \"new\": [], \"label\": \"removed\", \"old_quote\": \"Throughout this work we ran production hosting for live customers as part of the programme, using their telemetry to test the pipeline and deployment tooling.\", \"new_quote\": \"\", \"note\": \"Live-customer production hosting and use of their telemetry removed entirely\", \"tags\": [\"removed_commercial_or_routine\", \"boundary_tightened\"], \"cost_categories\": [\"cloud_computing\"]}, {\"old\": [\"O22\"], \"new\": [\"N23\"], \"label\": \"reworded\", \"old_quote\": \"By October 2025 the optimisation loop was stable and the remaining work moved to routine monitoring and customer onboarding.\", \"new_quote\": \"The programme concluded in October 2025 when the optimisation loop was validated as stable; subsequent routine monitoring, customer onboarding and commercial deployment were outside the R&D boundary.\", \"note\": \"Adds 'validated' and places routine monitoring, onboarding and commercial deployment outside R&D\", \"tags\": [\"boundary_tightened\", \"eligibility_vocabulary\"], \"cost_categories\": []}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N14"
+    ],
+    "label": "reworded",
+    "old_quote": "A central uncertainty was whether the sensor-fusion and proprietary AI approach could achieve the targeted energy savings without compromising occupant comfort across the varied plant we serviced.",
+    "new_quote": "A central uncertainty was whether the sensor-fusion and machine-learning approach could deliver the targeted energy savings without compromising occupant comfort across the varied plant in scope.",
+    "note": "'Proprietary AI approach' becomes 'machine-learning'; 'plant we serviced' becomes 'plant in scope'",
+    "tags": [
+     "removed_commercial_or_routine"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [
+     "N15"
+    ],
+    "label": "reworded",
+    "old_quote": "It was unclear whether low-cost IoT sensors would provide sufficient data quality, or whether missing and drifting readings would force a more expensive metering upgrade.",
+    "new_quote": "It was unclear whether low-cost IoT sensors would provide sufficient data quality, or whether missing and drifting readings would necessitate a more expensive metering upgrade.",
+    "note": "Wording only: 'force' becomes 'necessitate'",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O15"
+    ],
+    "new": [
+     "N16"
+    ],
+    "label": "reworded",
+    "old_quote": "We did not know whether a single model could generalise across VAV, fan coil and radiator systems, or whether each archetype would need separate training and commissioning.",
+    "new_quote": "We did not know whether a single model could generalise across variable air volume, fan coil and radiator systems, or whether each archetype would require separate training and commissioning.",
+    "note": "'VAV' expanded to 'variable air volume'; 'need' becomes 'require'",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O16"
+    ],
+    "new": [
+     "N17"
+    ],
+    "label": "weakened",
+    "old_quote": "There was also uncertainty about whether the platform could be achieved within the time and budget set by our product roadmap and customer commitments, particularly given the need to host production workloads for live customers while models were still being tuned.",
+    "new_quote": "There was further uncertainty as to whether the platform could be realised within the time and budget set by the product roadmap and external commitments.",
+    "note": "'Customer commitments' becomes 'external commitments'; live-customer production hosting sentence dropped",
+    "tags": [
+     "boundary_tightened",
+     "removed_commercial_or_routine"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O17"
+    ],
+    "new": [
+     "N18"
+    ],
+    "label": "reworded",
+    "old_quote": "Finally, we were unsure how operators would respond to automated recommendations and whether the feedback loop could be made safe and predictable in real buildings.",
+    "new_quote": "Finally, we were unsure how operators would respond to automated recommendations and whether the feedback loop could be rendered safe and predictable in real buildings.",
+    "note": "'Made safe' becomes 'rendered safe'; no change in meaning",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N19"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Each of these questions bore directly on the feasibility of a validated closed-loop optimisation method, as distinct from a dashboard-only analytical tool.",
+    "note": "Adds R&D framing: questions bore on a validated closed-loop method, not a dashboard",
+    "tags": [
+     "eligibility_vocabulary"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O18"
+    ],
+    "new": [
+     "N20"
+    ],
+    "label": "reworded",
+    "old_quote": "We began in January 2025 with the hypothesis that a gradient-boosted model using occupancy, weather and sub-metered electricity would outperform static schedules.",
+    "new_quote": "The work began in January 2025 with the hypothesis that a gradient-boosted model using occupancy, weather and sub-metered electricity would outperform static schedules.",
+    "note": "Subject changed from 'we began' to 'the work began'",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O19"
+    ],
+    "new": [
+     "N21"
+    ],
+    "label": "reworded",
+    "old_quote": "We rebuilt the ingestion layer with a bespoke time-alignment service and added Kalman filtering for temperature and CO2 streams; a second iteration in June 2025 achieved 12% savings on one site but only 4% on another, showing poor generalisation.",
+    "new_quote": "We rebuilt the ingestion layer with a time-alignment service and added Kalman filtering for temperature and CO2 streams; a second iteration in June 2025 achieved 12% savings on one site but only 4% on another, indicating poor generalisation.",
+    "note": "'Bespoke' dropped; 'showing' becomes 'indicating'; results unchanged",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O20"
+    ],
+    "new": [
+     "N22"
+    ],
+    "label": "reworded",
+    "old_quote": "We then split the model into plant-specific feature sets and introduced a safety envelope that constrained setpoint changes.",
+    "new_quote": "The model was then decomposed into plant-specific feature sets and a safety envelope was introduced to constrain setpoint changes.",
+    "note": "Active voice recast in passive; same feature sets and safety envelope",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O21"
+    ],
+    "new": [],
+    "label": "removed",
+    "old_quote": "Throughout this work we ran production hosting for live customers as part of the programme, using their telemetry to test the pipeline and deployment tooling.",
+    "new_quote": "",
+    "note": "Live-customer production hosting and use of their telemetry removed entirely",
+    "tags": [
+     "removed_commercial_or_routine",
+     "boundary_tightened"
+    ],
+    "cost_categories": [
+     "cloud_computing"
+    ]
+   },
+   {
+    "old": [
+     "O22"
+    ],
+    "new": [
+     "N23"
+    ],
+    "label": "reworded",
+    "old_quote": "By October 2025 the optimisation loop was stable and the remaining work moved to routine monitoring and customer onboarding.",
+    "new_quote": "The programme concluded in October 2025 when the optimisation loop was validated as stable; subsequent routine monitoring, customer onboarding and commercial deployment were outside the R&D boundary.",
+    "note": "Adds 'validated' and places routine monitoring, onboarding and commercial deployment outside R&D",
+    "tags": [
+     "boundary_tightened",
+     "eligibility_vocabulary"
+    ],
+    "cost_categories": []
+   }
+  ]
+ }
+}

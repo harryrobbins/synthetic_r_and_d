@@ -1,0 +1,180 @@
+{
+ "key": "efe1a04c6441dfc4ac0d",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:35:07",
+ "seconds": 78.1,
+ "attempt": 1,
+ "meta": {
+  "pair": "N089",
+  "project": "Development of the Beacon Assistant software platform"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Development of the Beacon Assistant software platform\nProject in the AMENDED claim: Development of the Beacon Assistant software platform\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO1: At the outset of the project the industry standard approach to document assistants relied on keyword search and rule-based extraction, which we understood from our own market research and from discussions with prospective customers to be limited in accuracy and flexibility.\nO2: There was, to our knowledge, no solution on the market that combined natural language interaction with a robust, extensible platform architecture suitable for small and mid-sized organisations.\nO3: Our team had experience of web application development and cloud services, and we had reviewed publicly available frameworks and vendor documentation.\nO4: We wanted to build a modern, innovative platform that would allow our customers to interact with their documents seamlessly and to integrate the assistant into their existing workflows.\nO5: We believed that a bespoke, AI-powered approach would deliver significant benefits in terms of user experience and productivity.\nNEW sentences not present unchanged in the original:\nN1: At the start of the project, the prevailing industry approach to document assistants was based on keyword search and rule-based extraction; our market research and discussions with prospective customers indicated that these methods were limited in both accuracy and flexibility.\nN2: To our knowledge, no commercially available system combined natural-language interaction with a robust, extensible platform architecture suited to small and mid-sized organisations.\nN3: The team had prior experience in web application development and cloud services, and we had reviewed publicly available frameworks together with vendor documentation.\nN4: Our objective was to establish a modern platform enabling customers to interrogate their documents through natural language and to integrate the assistant into existing workflows.\nN5: We considered that a tailored, AI-enabled architecture would yield measurable improvements in user experience and productivity.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO6: The aim was to create a cutting-edge software platform that would go beyond what was available and provide a seamless, bespoke experience for our users.\nO7: We sought to develop an innovative architecture that could scale, integrate with a wide range of document sources and support the flexible configuration our customers required.\nO8: The platform would include a modern user interface, a comprehensive API and a robust data pipeline, all delivered as a cloud service.\nO9: We intended to advance our own capability from a small team with limited product experience to an organisation able to deliver a reliable, AI-powered assistant.\nO10: The advance would be demonstrated by the successful delivery of a working platform with the features described, validated through trials with pilot customers and measured against our product requirements and user feedback.\nNEW sentences not present unchanged in the original:\nN6: The objective was to design and build a software platform that extended beyond the functionality then available and delivered a tailored experience for users.\nN7: We sought to establish a scalable architecture capable of integrating with a broad range of document sources and supporting the configurable workflows our customers required.\nN8: The platform would comprise a modern user interface, a comprehensive API and a resilient data pipeline, delivered as a cloud service.\nN9: Our intention was to advance the team's capability from a small group with limited product development experience to an organisation capable of delivering a reliable AI-enabled assistant.\nN10: Progress would be evidenced by delivery of a working platform with the specified features, validated through pilot-customer trials and assessed against product requirements and user feedback.",
+ "usage": {
+  "completion_tokens": 9559,
+  "prompt_tokens": 1693,
+  "total_tokens": 11252,
+  "completion_tokens_details": {
+   "reasoning_tokens": 8378
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 925
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\"],\"new\":[\"N1\"],\"label\":\"reworded\",\"old_quote\":\"At the outset of the project the industry standard approach to document assistants relied on keyword search and rule-based extraction, which we understood from our own market research and from discussions with prospective customers to be limited in accuracy and flexibility.\",\"new_quote\":\"At the start of the project, the prevailing industry approach to document assistants was based on keyword search and rule-based extraction; our market research and discussions with prospective customers indicated that these methods were limited in both accuracy and flexibility.\",\"note\":\"Rewritten in equivalent terms; same baseline on keyword/rule-based methods and customer research.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N2\"],\"label\":\"reworded\",\"old_quote\":\"There was, to our knowledge, no solution on the market that combined natural language interaction with a robust, extensible platform architecture suitable for small and mid-sized organisations.\",\"new_quote\":\"To our knowledge, no commercially available system combined natural-language interaction with a robust, extensible platform architecture suited to small and mid-sized organisations.\",\"note\":\"Rewritten; same claim that no commercial system combined natural-language interaction with an extensible architecture.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N3\"],\"label\":\"reworded\",\"old_quote\":\"Our team had experience of web application development and cloud services, and we had reviewed publicly available frameworks and vendor documentation.\",\"new_quote\":\"The team had prior experience in web application development and cloud services, and we had reviewed publicly available frameworks together with vendor documentation.\",\"note\":\"Rewritten; same team experience and review of public frameworks/vendor documentation.\",\"tags\":[],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[\"O4\"],\"new\":[\"N4\"],\"label\":\"reworded\",\"old_quote\":\"We wanted to build a modern, innovative platform that would allow our customers to interact with their documents seamlessly and to integrate the assistant into their existing workflows.\",\"new_quote\":\"Our objective was to establish a modern platform enabling customers to interrogate their documents through natural language and to integrate the assistant into existing workflows.\",\"note\":\"Reworded; 'innovative'/'seamlessly' dropped and natural-language interrogation specified.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N5\"],\"label\":\"strengthened\",\"old_quote\":\"We believed that a bespoke, AI-powered approach would deliver significant benefits in terms of user experience and productivity.\",\"new_quote\":\"We considered that a tailored, AI-enabled architecture would yield measurable improvements in user experience and productivity.\",\"note\":\"Benefits now described as measurable improvements rather than significant benefits.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[\"N6\"],\"label\":\"reworded\",\"old_quote\":\"The aim was to create a cutting-edge software platform that would go beyond what was available and provide a seamless, bespoke experience for our users.\",\"new_quote\":\"The objective was to design and build a software platform that extended beyond the functionality then available and delivered a tailored experience for users.\",\"note\":\"Promotional adjectives softened; same platform objective beyond existing functionality.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N7\"],\"label\":\"reworded\",\"old_quote\":\"We sought to develop an innovative architecture that could scale, integrate with a wide range of document sources and support the flexible configuration our customers required.\",\"new_quote\":\"We sought to establish a scalable architecture capable of integrating with a broad range of document sources and supporting the configurable workflows our customers required.\",\"note\":\"Rewritten; same scalable architecture, document-source integration and configurable workflows.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[\"N8\"],\"label\":\"reworded\",\"old_quote\":\"The platform would include a modern user interface, a comprehensive API and a robust data pipeline, all delivered as a cloud service.\",\"new_quote\":\"The platform would comprise a modern user interface, a comprehensive API and a resilient data pipeline, delivered as a cloud service.\",\"note\":\"Rewritten; same UI, API and data pipeline delivered as a cloud service.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N9\"],\"label\":\"reworded\",\"old_quote\":\"We intended to advance our own capability from a small team with limited product experience to an organisation able to deliver a reliable, AI-powered assistant.\",\"new_quote\":\"Our intention was to advance the team's capability from a small group with limited product development experience to an organisation capable of delivering a reliable AI-enabled assistant.\",\"note\":\"Rewritten; same team-capability advance from limited product experience to reliable AI assistant delivery.\",\"tags\":[],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[\"O10\"],\"new\":[\"N10\"],\"label\":\"weakened\",\"old_quote\":\"The advance would be demonstrated by the successful delivery of a working platform with the features described, validated through trials with pilot customers and measured against our product requirements and user feedback.\",\"new_quote\":\"Progress would be evidenced by delivery of a working platform with the specified features, validated through pilot-customer trials and assessed against product requirements and user feedback.\",\"note\":\"Successful delivery/advance becomes delivery/progress; validation wording otherwise unchanged.\",\"tags\":[],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "At the outset of the project the industry standard approach to document assistants relied on keyword search and rule-based extraction, which we understood from our own market research and from discussions with prospective customers to be limited in accuracy and flexibility.",
+    "new_quote": "At the start of the project, the prevailing industry approach to document assistants was based on keyword search and rule-based extraction; our market research and discussions with prospective customers indicated that these methods were limited in both accuracy and flexibility.",
+    "note": "Rewritten in equivalent terms; same baseline on keyword/rule-based methods and customer research.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "There was, to our knowledge, no solution on the market that combined natural language interaction with a robust, extensible platform architecture suitable for small and mid-sized organisations.",
+    "new_quote": "To our knowledge, no commercially available system combined natural-language interaction with a robust, extensible platform architecture suited to small and mid-sized organisations.",
+    "note": "Rewritten; same claim that no commercial system combined natural-language interaction with an extensible architecture.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "Our team had experience of web application development and cloud services, and we had reviewed publicly available frameworks and vendor documentation.",
+    "new_quote": "The team had prior experience in web application development and cloud services, and we had reviewed publicly available frameworks together with vendor documentation.",
+    "note": "Rewritten; same team experience and review of public frameworks/vendor documentation.",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "We wanted to build a modern, innovative platform that would allow our customers to interact with their documents seamlessly and to integrate the assistant into their existing workflows.",
+    "new_quote": "Our objective was to establish a modern platform enabling customers to interrogate their documents through natural language and to integrate the assistant into existing workflows.",
+    "note": "Reworded; 'innovative'/'seamlessly' dropped and natural-language interrogation specified.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "strengthened",
+    "old_quote": "We believed that a bespoke, AI-powered approach would deliver significant benefits in terms of user experience and productivity.",
+    "new_quote": "We considered that a tailored, AI-enabled architecture would yield measurable improvements in user experience and productivity.",
+    "note": "Benefits now described as measurable improvements rather than significant benefits.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "reworded",
+    "old_quote": "The aim was to create a cutting-edge software platform that would go beyond what was available and provide a seamless, bespoke experience for our users.",
+    "new_quote": "The objective was to design and build a software platform that extended beyond the functionality then available and delivered a tailored experience for users.",
+    "note": "Promotional adjectives softened; same platform objective beyond existing functionality.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "We sought to develop an innovative architecture that could scale, integrate with a wide range of document sources and support the flexible configuration our customers required.",
+    "new_quote": "We sought to establish a scalable architecture capable of integrating with a broad range of document sources and supporting the configurable workflows our customers required.",
+    "note": "Rewritten; same scalable architecture, document-source integration and configurable workflows.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "The platform would include a modern user interface, a comprehensive API and a robust data pipeline, all delivered as a cloud service.",
+    "new_quote": "The platform would comprise a modern user interface, a comprehensive API and a resilient data pipeline, delivered as a cloud service.",
+    "note": "Rewritten; same UI, API and data pipeline delivered as a cloud service.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "reworded",
+    "old_quote": "We intended to advance our own capability from a small team with limited product experience to an organisation able to deliver a reliable, AI-powered assistant.",
+    "new_quote": "Our intention was to advance the team's capability from a small group with limited product development experience to an organisation capable of delivering a reliable AI-enabled assistant.",
+    "note": "Rewritten; same team-capability advance from limited product experience to reliable AI assistant delivery.",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "weakened",
+    "old_quote": "The advance would be demonstrated by the successful delivery of a working platform with the features described, validated through trials with pilot customers and measured against our product requirements and user feedback.",
+    "new_quote": "Progress would be evidenced by delivery of a working platform with the specified features, validated through pilot-customer trials and assessed against product requirements and user feedback.",
+    "note": "Successful delivery/advance becomes delivery/progress; validation wording otherwise unchanged.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

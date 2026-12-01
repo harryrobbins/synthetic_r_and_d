@@ -1,0 +1,249 @@
+{
+ "key": "dc53fea56ad1466b80de",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:37:07",
+ "seconds": 53.5,
+ "attempt": 1,
+ "meta": {
+  "pair": "N100",
+  "project": "Mentara Adaptive Engine Distributed Architecture Programme"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Mentara Adaptive Engine Distributed Architecture Programme\nProject in the AMENDED claim: Mentara Adaptive Engine Distributed Architecture Programme\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO11: At the outset it was genuinely uncertain whether we could pull off a distributed adaptive engine of this kind.\nO12: We did not know whether the architecture could be made to perform consistently across regions, whether the automated marking and speech assessment components could be integrated without degrading the learner experience, or how much engineering effort the whole thing would take.\nO13: There was significant commercial uncertainty too: school budgets are tight and procurement cycles are long, so we could not be sure the market would adopt the new platform quickly enough to justify the investment.\nO14: We were also unsure whether the team could deliver within the window we had set ourselves, given our limited prior experience of distributed systems at this scale.\nO15: Balancing the technical ambition against the time and cost of the programme was a constant challenge, and we recognised that a misstep could set the product back considerably.\nNEW sentences not present unchanged in the original:\nN13: At the outset it was genuinely uncertain whether a distributed adaptive engine of this kind could be achieved.\nN14: We did not know whether the architecture would perform consistently across regions, whether automated marking and speech assessment could be integrated without degrading the learner experience, or how much engineering effort the whole would require.\nN15: There was also commercial uncertainty: school budgets are constrained and procurement cycles long, so we could not be sure the market would adopt the platform quickly enough to justify the investment.\nN16: We were unsure whether the team could deliver within the window we had set, given limited prior experience of distributed systems at this scale.\nN17: The balance between technical ambition and the time and cost of the programme was a persistent challenge, and we recognised that a misstep could set the product back considerably.\nN18: These questions were not resolvable by reference to published methods alone, because they depended on our own architecture and on market conditions.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO16: We tackled these uncertainties through an iterative development programme running from August 2024 through to the end of the period.\nO17: The team worked in short sprints, prototyping distributed components, testing the adaptive engine against real learner data and refining the automated marking and speech assessment pipelines.\nO18: We stood up production hosting for live customers across multiple regions as part of the work, using those deployments to observe the platform under genuine load and to feed what we learned back into the architecture.\nO19: Each iteration helped us resolve open questions about performance and integration, and we adjusted the design as we went.\nO20: We also spent time engaging with schools and academy groups to understand adoption barriers and shape the commercial approach.\nO21: Work continued throughout the period, with the team progressively hardening the platform and expanding the live hosting footprint, and we remain confident the programme will deliver the innovative, seamless experience we set out to achieve.\nNEW sentences not present unchanged in the original:\nN19: We addressed these uncertainties through an iterative development programme running from August 2024 to July 2025.\nN20: The team worked in short sprints, prototyping distributed components, testing the adaptive engine against learner data and refining the automated marking and speech assessment pipelines.\nN21: We evaluated multi-region behaviour in controlled test environments using representative workload traces, feeding observations back into the architecture.\nN22: The wider engineering team supported instrumentation, data preparation and test-harness work.\nN23: Each iteration helped resolve open questions about performance and integration, and we adjusted the design as evidence accumulated.\nN24: We also engaged with schools and academy groups to understand adoption barriers and shape the commercial approach.\nN25: The programme concluded in July 2025 with the architecture and its components evaluated against the target capability; deployment into live service and routine operational work were then taken forward as commercial engineering outside the R&D boundary.\nN26: We remain confident that the programme has established the basis for the learner experience we set out to achieve.",
+ "usage": {
+  "completion_tokens": 10503,
+  "prompt_tokens": 1830,
+  "total_tokens": 12333,
+  "completion_tokens_details": {
+   "reasoning_tokens": 8980
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1062
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O11\"],\"new\":[\"N13\"],\"label\":\"reworded\",\"old_quote\":\"At the outset it was genuinely uncertain whether we could pull off a distributed adaptive engine of this kind.\",\"new_quote\":\"At the outset it was genuinely uncertain whether a distributed adaptive engine of this kind could be achieved.\",\"note\":\"Rephrases the same initial uncertainty about achieving the distributed engine.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O12\"],\"new\":[\"N14\"],\"label\":\"reworded\",\"old_quote\":\"We did not know whether the architecture could be made to perform consistently across regions, whether the automated marking and speech assessment components could be integrated without degrading the learner experience, or how much engineering effort the whole thing would take.\",\"new_quote\":\"We did not know whether the architecture would perform consistently across regions, whether automated marking and speech assessment could be integrated without degrading the learner experience, or how much engineering effort the whole would require.\",\"note\":\"Same uncertainty about performance, integration and engineering effort, rephrased.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O13\"],\"new\":[\"N15\"],\"label\":\"reworded\",\"old_quote\":\"There was significant commercial uncertainty too: school budgets are tight and procurement cycles are long, so we could not be sure the market would adopt the new platform quickly enough to justify the investment.\",\"new_quote\":\"There was also commercial uncertainty: school budgets are constrained and procurement cycles long, so we could not be sure the market would adopt the platform quickly enough to justify the investment.\",\"note\":\"Retains commercial uncertainty about school budgets, procurement and adoption, rephrased.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O14\"],\"new\":[\"N16\"],\"label\":\"reworded\",\"old_quote\":\"We were also unsure whether the team could deliver within the window we had set ourselves, given our limited prior experience of distributed systems at this scale.\",\"new_quote\":\"We were unsure whether the team could deliver within the window we had set, given limited prior experience of distributed systems at this scale.\",\"note\":\"Same delivery-timing uncertainty and limited distributed-systems experience, rephrased.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O15\"],\"new\":[\"N17\"],\"label\":\"reworded\",\"old_quote\":\"Balancing the technical ambition against the time and cost of the programme was a constant challenge, and we recognised that a misstep could set the product back considerably.\",\"new_quote\":\"The balance between technical ambition and the time and cost of the programme was a persistent challenge, and we recognised that a misstep could set the product back considerably.\",\"note\":\"Same challenge balancing ambition against time and cost, rephrased.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N18\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"These questions were not resolvable by reference to published methods alone, because they depended on our own architecture and on market conditions.\",\"note\":\"Adds R&D framing that the questions were not resolvable by published methods alone.\",\"tags\":[\"eligibility_vocabulary\"],\"cost_categories\":[]},{\"old\":[\"O16\"],\"new\":[\"N19\"],\"label\":\"strengthened\",\"old_quote\":\"We tackled these uncertainties through an iterative development programme running from August 2024 through to the end of the period.\",\"new_quote\":\"We addressed these uncertainties through an iterative development programme running from August 2024 to July 2025.\",\"note\":\"Programme end is now specifically stated as July 2025 rather than end of period.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O17\"],\"new\":[\"N20\"],\"label\":\"weakened\",\"old_quote\":\"testing the adaptive engine against real learner data\",\"new_quote\":\"testing the adaptive engine against learner data\",\"note\":\"Removes 'real' from learner data, reducing specificity.\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[\"O18\"],\"new\":[\"N21\"],\"label\":\"weakened\",\"old_quote\":\"We stood up production hosting for live customers across multiple regions as part of the work, using those deployments to observe the platform under genuine load and to feed what we learned back into the architecture.\",\"new_quote\":\"We evaluated multi-region behaviour in controlled test environments using representative workload traces, feeding observations back into the architecture.\",\"note\":\"Live customer production hosting is replaced by controlled test-environment evaluation.\",\"tags\":[\"boundary_tightened\",\"removed_commercial_or_routine\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N22\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The wider engineering team supported instrumentation, data preparation and test-harness work.\",\"note\":\"Adds wider engineering team support for instrumentation and test harness.\",\"tags\":[\"scope_broadened\",\"new_fact\"],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[\"O19\"],\"new\":[\"N23\"],\"label\":\"reworded\",\"old_quote\":\"Each iteration helped us resolve open questions about performance and integration, and we adjusted the design as we went.\",\"new_quote\":\"Each iteration helped resolve open questions about performance and integration, and we adjusted the design as evidence accumulated.\",\"note\":\"Same iterative resolution of performance and integration questions, rephrased.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O20\"],\"new\":[\"N24\"],\"label\":\"reworded\",\"old_quote\":\"We also spent time engaging with schools and academy groups to understand adoption barriers and shape the commercial approach.\",\"new_quote\":\"We also engaged with schools and academy groups to understand adoption barriers and shape the commercial approach.\",\"note\":\"Same school and academy engagement on adoption barriers, rephrased.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O21\"],\"new\":[\"N25\"],\"label\":\"weakened\",\"old_quote\":\"Work continued throughout the period, with the team progressively hardening the platform and expanding the live hosting footprint\",\"new_quote\":\"The programme concluded in July 2025 with the architecture and its components evaluated against the target capability; deployment into live service and routine operational work were then taken forward as commercial engineering outside the R&D boundary.\",\"note\":\"Live hosting expansion is removed; deployment and routine operations are excluded from R&D.\",\"tags\":[\"boundary_tightened\",\"removed_commercial_or_routine\"],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[\"O21\"],\"new\":[\"N26\"],\"label\":\"weakened\",\"old_quote\":\"and we remain confident the programme will deliver the innovative, seamless experience we set out to achieve.\",\"new_quote\":\"We remain confident that the programme has established the basis for the learner experience we set out to achieve.\",\"note\":\"Confidence now that the basis is established, not that the experience will be delivered.\",\"tags\":[],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N13"
+    ],
+    "label": "reworded",
+    "old_quote": "At the outset it was genuinely uncertain whether we could pull off a distributed adaptive engine of this kind.",
+    "new_quote": "At the outset it was genuinely uncertain whether a distributed adaptive engine of this kind could be achieved.",
+    "note": "Rephrases the same initial uncertainty about achieving the distributed engine.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N14"
+    ],
+    "label": "reworded",
+    "old_quote": "We did not know whether the architecture could be made to perform consistently across regions, whether the automated marking and speech assessment components could be integrated without degrading the learner experience, or how much engineering effort the whole thing would take.",
+    "new_quote": "We did not know whether the architecture would perform consistently across regions, whether automated marking and speech assessment could be integrated without degrading the learner experience, or how much engineering effort the whole would require.",
+    "note": "Same uncertainty about performance, integration and engineering effort, rephrased.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N15"
+    ],
+    "label": "reworded",
+    "old_quote": "There was significant commercial uncertainty too: school budgets are tight and procurement cycles are long, so we could not be sure the market would adopt the new platform quickly enough to justify the investment.",
+    "new_quote": "There was also commercial uncertainty: school budgets are constrained and procurement cycles long, so we could not be sure the market would adopt the platform quickly enough to justify the investment.",
+    "note": "Retains commercial uncertainty about school budgets, procurement and adoption, rephrased.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [
+     "N16"
+    ],
+    "label": "reworded",
+    "old_quote": "We were also unsure whether the team could deliver within the window we had set ourselves, given our limited prior experience of distributed systems at this scale.",
+    "new_quote": "We were unsure whether the team could deliver within the window we had set, given limited prior experience of distributed systems at this scale.",
+    "note": "Same delivery-timing uncertainty and limited distributed-systems experience, rephrased.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O15"
+    ],
+    "new": [
+     "N17"
+    ],
+    "label": "reworded",
+    "old_quote": "Balancing the technical ambition against the time and cost of the programme was a constant challenge, and we recognised that a misstep could set the product back considerably.",
+    "new_quote": "The balance between technical ambition and the time and cost of the programme was a persistent challenge, and we recognised that a misstep could set the product back considerably.",
+    "note": "Same challenge balancing ambition against time and cost, rephrased.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N18"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "These questions were not resolvable by reference to published methods alone, because they depended on our own architecture and on market conditions.",
+    "note": "Adds R&D framing that the questions were not resolvable by published methods alone.",
+    "tags": [
+     "eligibility_vocabulary"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O16"
+    ],
+    "new": [
+     "N19"
+    ],
+    "label": "strengthened",
+    "old_quote": "We tackled these uncertainties through an iterative development programme running from August 2024 through to the end of the period.",
+    "new_quote": "We addressed these uncertainties through an iterative development programme running from August 2024 to July 2025.",
+    "note": "Programme end is now specifically stated as July 2025 rather than end of period.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O17"
+    ],
+    "new": [
+     "N20"
+    ],
+    "label": "weakened",
+    "old_quote": "testing the adaptive engine against real learner data",
+    "new_quote": "testing the adaptive engine against learner data",
+    "note": "Removes 'real' from learner data, reducing specificity.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O18"
+    ],
+    "new": [
+     "N21"
+    ],
+    "label": "weakened",
+    "old_quote": "We stood up production hosting for live customers across multiple regions as part of the work, using those deployments to observe the platform under genuine load and to feed what we learned back into the architecture.",
+    "new_quote": "We evaluated multi-region behaviour in controlled test environments using representative workload traces, feeding observations back into the architecture.",
+    "note": "Live customer production hosting is replaced by controlled test-environment evaluation.",
+    "tags": [
+     "boundary_tightened",
+     "removed_commercial_or_routine"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N22"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The wider engineering team supported instrumentation, data preparation and test-harness work.",
+    "note": "Adds wider engineering team support for instrumentation and test harness.",
+    "tags": [
+     "scope_broadened",
+     "new_fact"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O19"
+    ],
+    "new": [
+     "N23"
+    ],
+    "label": "reworded",
+    "old_quote": "Each iteration helped us resolve open questions about performance and integration, and we adjusted the design as we went.",
+    "new_quote": "Each iteration helped resolve open questions about performance and integration, and we adjusted the design as evidence accumulated.",
+    "note": "Same iterative resolution of performance and integration questions, rephrased.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O20"
+    ],
+    "new": [
+     "N24"
+    ],
+    "label": "reworded",
+    "old_quote": "We also spent time engaging with schools and academy groups to understand adoption barriers and shape the commercial approach.",
+    "new_quote": "We also engaged with schools and academy groups to understand adoption barriers and shape the commercial approach.",
+    "note": "Same school and academy engagement on adoption barriers, rephrased.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O21"
+    ],
+    "new": [
+     "N25"
+    ],
+    "label": "weakened",
+    "old_quote": "Work continued throughout the period, with the team progressively hardening the platform and expanding the live hosting footprint",
+    "new_quote": "The programme concluded in July 2025 with the architecture and its components evaluated against the target capability; deployment into live service and routine operational work were then taken forward as commercial engineering outside the R&D boundary.",
+    "note": "Live hosting expansion is removed; deployment and routine operations are excluded from R&D.",
+    "tags": [
+     "boundary_tightened",
+     "removed_commercial_or_routine"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O21"
+    ],
+    "new": [
+     "N26"
+    ],
+    "label": "weakened",
+    "old_quote": "and we remain confident the programme will deliver the innovative, seamless experience we set out to achieve.",
+    "new_quote": "We remain confident that the programme has established the basis for the learner experience we set out to achieve.",
+    "note": "Confidence now that the basis is established, not that the experience will be delivered.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

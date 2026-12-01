@@ -1,0 +1,190 @@
+{
+ "key": "f00a947b5139972a74af",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:37:50",
+ "seconds": 25.6,
+ "attempt": 1,
+ "meta": {
+  "pair": "L005v2",
+  "project": "COLDSPINE – lightweight structural pack enclosure with integrated cooling and propagation barriers"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: COLDSPINE – lightweight structural pack enclosure with integrated cooling and propagation barriers\nProject in the AMENDED claim: COLDSPINE – lightweight structural pack enclosure with integrated cooling and propagation barriers\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO1: The incumbent enclosure for a 62 kWh pack combines a welded steel tray, a separate brazed aluminium cold plate and 3 mm inter-module barriers, with a combined mass of 55 kg.\nO2: Published and supplier-reported cold plates hold cell temperature spread to 5 K to 6 K at 2C charge.\nO3: Barriers thin enough for a 1.2 mm cell gap (aerogel blankets, mica sheet) are reported to delay but not prevent propagation at module level, and no source we could identify reports sustained containment at pack level in a composite-aluminium structure with an integral cooling plate.\nNEW sentences not present unchanged in the original:\nN1: The incumbent enclosure for a 62 kWh pack pairs a welded steel tray, a separate brazed aluminium cold plate and 3 mm inter-module barriers, giving a combined mass of 55 kg.\nN2: Published and supplier-reported cold plates hold the cell temperature spread to 5 K to 6 K at 2C charge.\nN3: Barriers thin enough for a 1.2 mm cell gap, such as aerogel blankets and mica sheet, are reported to delay propagation at module level but not prevent it.\nN4: We could not identify any source reporting sustained containment at pack level in a composite-aluminium structure with an integral cooling plate.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO4: An enclosure and cooling system of not more than 41 kg (a reduction of at least 25%); cell temperature spread of not more than 3 K at 2C charge in 35 °C ambient with coolant flow not above 8 L/min and pressure drop not above 40 kPa; no propagation from a forced single-cell thermal runaway for at least 20 minutes at module and at pack level with barriers of 1.2 mm; and a composite-aluminium joint retaining IP67 and coolant sealing through 3,000 thermal cycles and ISO 16750-3 random vibration.\nNEW sentences not present unchanged in the original:\nN5: An enclosure and cooling system of no more than 41 kg, a reduction of at least 25%.\nN6: Cell temperature spread must be no more than 3 K at 2C charge in 35 °C ambient, with coolant flow no higher than 8 L/min and pressure drop no higher than 40 kPa.\nN7: A forced single-cell thermal runaway must not propagate for at least 20 minutes, at module and at pack level, with 1.2 mm barriers.\nN8: Finally, a composite-aluminium joint must keep IP67 and coolant sealing through 3,000 thermal cycles and ISO 16750-3 random vibration.\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO5: (1) Whether a 1.2 mm laminate could stop propagation without blocking heat extraction in normal charging was uncertain, because the two requirements pull the barrier material properties in opposite directions.\nO6: (2) It was uncertain whether channels formed in a composite floor could hold a 3 K spread within the pressure drop limit, since available correlations do not cover variable-width channels at this aspect ratio.\nO7: (4) Whether the vent path and barrier would together contain propagation at pack scale, where gas flow dominates, could not be predicted by the available models.\nNEW sentences not present unchanged in the original:\nN9: (1) It was uncertain whether a 1.2 mm laminate could stop propagation without blocking heat extraction during normal charging, since the two requirements pull the barrier material properties in opposite directions.\nN10: (2) It was unclear whether channels formed in a composite floor could hold a 3 K spread within the pressure drop limit, as the available correlations do not cover variable-width channels at this aspect ratio.\nN11: (4) The available models could not predict whether the vent path and barrier would together contain propagation at pack scale, where gas flow dominates.",
+ "usage": {
+  "completion_tokens": 6173,
+  "prompt_tokens": 1862,
+  "total_tokens": 8035,
+  "completion_tokens_details": {
+   "reasoning_tokens": 4842
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1094
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\"],\"new\":[\"N1\"],\"label\":\"reworded\",\"old_quote\":\"The incumbent enclosure for a 62 kWh pack combines a welded steel tray, a separate brazed aluminium cold plate and 3 mm inter-module barriers, with a combined mass of 55 kg.\",\"new_quote\":\"The incumbent enclosure for a 62 kWh pack pairs a welded steel tray, a separate brazed aluminium cold plate and 3 mm inter-module barriers, giving a combined mass of 55 kg.\",\"note\":\"Wording only: pairs/giving replaces combines/with.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N2\"],\"label\":\"reworded\",\"old_quote\":\"Published and supplier-reported cold plates hold cell temperature spread to 5 K to 6 K at 2C charge.\",\"new_quote\":\"Published and supplier-reported cold plates hold the cell temperature spread to 5 K to 6 K at 2C charge.\",\"note\":\"Adds 'the' before cell temperature spread; meaning unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N3\"],\"label\":\"reworded\",\"old_quote\":\"Barriers thin enough for a 1.2 mm cell gap (aerogel blankets, mica sheet) are reported to delay but not prevent propagation at module level\",\"new_quote\":\"Barriers thin enough for a 1.2 mm cell gap, such as aerogel blankets and mica sheet, are reported to delay propagation at module level but not prevent it.\",\"note\":\"Same reported limitation, reworded with 'such as' and reordered clause.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N4\"],\"label\":\"reworded\",\"old_quote\":\"and no source we could identify reports sustained containment at pack level in a composite-aluminium structure with an integral cooling plate\",\"new_quote\":\"We could not identify any source reporting sustained containment at pack level in a composite-aluminium structure with an integral cooling plate.\",\"note\":\"Same absence-of-source statement, reworded and split into its own sentence.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N5\"],\"label\":\"reworded\",\"old_quote\":\"An enclosure and cooling system of not more than 41 kg (a reduction of at least 25%)\",\"new_quote\":\"An enclosure and cooling system of no more than 41 kg, a reduction of at least 25%.\",\"note\":\"Same mass target; parenthetical reduction becomes comma clause.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N6\"],\"label\":\"reworded\",\"old_quote\":\"cell temperature spread of not more than 3 K at 2C charge in 35 °C ambient with coolant flow not above 8 L/min and pressure drop not above 40 kPa\",\"new_quote\":\"Cell temperature spread must be no more than 3 K at 2C charge in 35 °C ambient, with coolant flow no higher than 8 L/min and pressure drop no higher than 40 kPa.\",\"note\":\"Same thermal target; normative wording and punctuation changed.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N7\"],\"label\":\"reworded\",\"old_quote\":\"no propagation from a forced single-cell thermal runaway for at least 20 minutes at module and at pack level with barriers of 1.2 mm\",\"new_quote\":\"A forced single-cell thermal runaway must not propagate for at least 20 minutes, at module and at pack level, with 1.2 mm barriers.\",\"note\":\"Same propagation target; phrase order and normativity changed.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N8\"],\"label\":\"reworded\",\"old_quote\":\"and a composite-aluminium joint retaining IP67 and coolant sealing through 3,000 thermal cycles and ISO 16750-3 random vibration\",\"new_quote\":\"Finally, a composite-aluminium joint must keep IP67 and coolant sealing through 3,000 thermal cycles and ISO 16750-3 random vibration.\",\"note\":\"Same sealing and vibration target; 'retaining' becomes 'must keep'.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N9\"],\"label\":\"reworded\",\"old_quote\":\"(1) Whether a 1.2 mm laminate could stop propagation without blocking heat extraction in normal charging was uncertain, because the two requirements pull the barrier material properties in opposite directions.\",\"new_quote\":\"(1) It was uncertain whether a 1.2 mm laminate could stop propagation without blocking heat extraction during normal charging, since the two requirements pull the barrier material properties in opposite directions.\",\"note\":\"Uncertainty rephrased; 'because' becomes 'since' and clause order changes.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[\"N10\"],\"label\":\"reworded\",\"old_quote\":\"(2) It was uncertain whether channels formed in a composite floor could hold a 3 K spread within the pressure drop limit, since available correlations do not cover variable-width channels at this aspect ratio.\",\"new_quote\":\"(2) It was unclear whether channels formed in a composite floor could hold a 3 K spread within the pressure drop limit, as the available correlations do not cover variable-width channels at this aspect ratio.\",\"note\":\"Uncertain/unclear and since/as substitutions; meaning unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N11\"],\"label\":\"reworded\",\"old_quote\":\"(4) Whether the vent path and barrier would together contain propagation at pack scale, where gas flow dominates, could not be predicted by the available models.\",\"new_quote\":\"(4) The available models could not predict whether the vent path and barrier would together contain propagation at pack scale, where gas flow dominates.\",\"note\":\"Same predictive limitation, reordered into active form.\",\"tags\":[],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "The incumbent enclosure for a 62 kWh pack combines a welded steel tray, a separate brazed aluminium cold plate and 3 mm inter-module barriers, with a combined mass of 55 kg.",
+    "new_quote": "The incumbent enclosure for a 62 kWh pack pairs a welded steel tray, a separate brazed aluminium cold plate and 3 mm inter-module barriers, giving a combined mass of 55 kg.",
+    "note": "Wording only: pairs/giving replaces combines/with.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "Published and supplier-reported cold plates hold cell temperature spread to 5 K to 6 K at 2C charge.",
+    "new_quote": "Published and supplier-reported cold plates hold the cell temperature spread to 5 K to 6 K at 2C charge.",
+    "note": "Adds 'the' before cell temperature spread; meaning unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "Barriers thin enough for a 1.2 mm cell gap (aerogel blankets, mica sheet) are reported to delay but not prevent propagation at module level",
+    "new_quote": "Barriers thin enough for a 1.2 mm cell gap, such as aerogel blankets and mica sheet, are reported to delay propagation at module level but not prevent it.",
+    "note": "Same reported limitation, reworded with 'such as' and reordered clause.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "and no source we could identify reports sustained containment at pack level in a composite-aluminium structure with an integral cooling plate",
+    "new_quote": "We could not identify any source reporting sustained containment at pack level in a composite-aluminium structure with an integral cooling plate.",
+    "note": "Same absence-of-source statement, reworded and split into its own sentence.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "An enclosure and cooling system of not more than 41 kg (a reduction of at least 25%)",
+    "new_quote": "An enclosure and cooling system of no more than 41 kg, a reduction of at least 25%.",
+    "note": "Same mass target; parenthetical reduction becomes comma clause.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "reworded",
+    "old_quote": "cell temperature spread of not more than 3 K at 2C charge in 35 °C ambient with coolant flow not above 8 L/min and pressure drop not above 40 kPa",
+    "new_quote": "Cell temperature spread must be no more than 3 K at 2C charge in 35 °C ambient, with coolant flow no higher than 8 L/min and pressure drop no higher than 40 kPa.",
+    "note": "Same thermal target; normative wording and punctuation changed.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "no propagation from a forced single-cell thermal runaway for at least 20 minutes at module and at pack level with barriers of 1.2 mm",
+    "new_quote": "A forced single-cell thermal runaway must not propagate for at least 20 minutes, at module and at pack level, with 1.2 mm barriers.",
+    "note": "Same propagation target; phrase order and normativity changed.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "and a composite-aluminium joint retaining IP67 and coolant sealing through 3,000 thermal cycles and ISO 16750-3 random vibration",
+    "new_quote": "Finally, a composite-aluminium joint must keep IP67 and coolant sealing through 3,000 thermal cycles and ISO 16750-3 random vibration.",
+    "note": "Same sealing and vibration target; 'retaining' becomes 'must keep'.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "reworded",
+    "old_quote": "(1) Whether a 1.2 mm laminate could stop propagation without blocking heat extraction in normal charging was uncertain, because the two requirements pull the barrier material properties in opposite directions.",
+    "new_quote": "(1) It was uncertain whether a 1.2 mm laminate could stop propagation without blocking heat extraction during normal charging, since the two requirements pull the barrier material properties in opposite directions.",
+    "note": "Uncertainty rephrased; 'because' becomes 'since' and clause order changes.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "reworded",
+    "old_quote": "(2) It was uncertain whether channels formed in a composite floor could hold a 3 K spread within the pressure drop limit, since available correlations do not cover variable-width channels at this aspect ratio.",
+    "new_quote": "(2) It was unclear whether channels formed in a composite floor could hold a 3 K spread within the pressure drop limit, as the available correlations do not cover variable-width channels at this aspect ratio.",
+    "note": "Uncertain/unclear and since/as substitutions; meaning unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "reworded",
+    "old_quote": "(4) Whether the vent path and barrier would together contain propagation at pack scale, where gas flow dominates, could not be predicted by the available models.",
+    "new_quote": "(4) The available models could not predict whether the vent path and barrier would together contain propagation at pack scale, where gas flow dominates.",
+    "note": "Same predictive limitation, reordered into active form.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

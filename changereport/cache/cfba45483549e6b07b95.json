@@ -1,0 +1,234 @@
+{
+ "key": "cfba45483549e6b07b95",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:05:31",
+ "seconds": 38.0,
+ "attempt": 1,
+ "meta": {
+  "pair": "N052",
+  "project": "Automated multi-source payments reconciliation for open-banking data"
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Automated multi-source payments reconciliation for open-banking data\nProject in the AMENDED claim: Automated multi-source payments reconciliation for open-banking data\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO1: At project start in February 2024, our platform matched bank transactions to internal ledger entries using deterministic rules and fuzzy string matching, with an operations team resolving exceptions manually.\nO2: We reviewed published approaches to record linkage and entity resolution, including Fellegi–Sunter probabilistic matching and standard Levenshtein and Jaro–Winkler similarity measures, and tested a commercial matching library whose configurable thresholds gave acceptable precision only on clean, single-bank feeds.\nO3: For open-banking data arriving from multiple institutions, with inconsistent descriptors, pending authorisations and duplicated settlement lines, exception rates rose sharply and the operations queue became the limiting factor.\nO4: The existing rule engine was well understood but brittle when counterparty names and payment references changed format, and we lacked a labelled dataset covering the variety of UK payment rails and aggregator quirks we needed to evaluate against.\nNEW sentences not present unchanged in the original:\nN1: At project start in February 2024, the platform matched bank transactions to internal ledger entries using deterministic rules and fuzzy string matching, with an operations team resolving exceptions manually.\nN2: We reviewed published record-linkage and entity-resolution methods, including Fellegi–Sunter probabilistic matching and Levenshtein and Jaro–Winkler similarity measures.\nN3: We also tested a commercial matching library whose configurable thresholds gave acceptable precision only on clean, single-bank feeds.\nN4: For open-banking data from multiple institutions, with inconsistent descriptors, pending authorisations and duplicated settlement lines, exception rates rose sharply and the operations queue became the limiting factor.\nN5: The existing rule engine was well understood but brittle when counterparty names and payment references changed format, and we lacked a labelled dataset covering the variety of UK payment rails and aggregator quirks needed for evaluation.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO5: Specifically, we aimed to demonstrate a model-assisted matching service that could handle unstructured payment descriptors, split and aggregated settlements, pending authorisations and duplicate lines, and that could explain each match to an operations user.\nO6: Success would be measured on a held-out corpus of real anonymised open-banking records: a reduction in manual exception handling compared with the February 2024 rule engine, precision above a threshold agreed with our risk function, and stable performance across at least three aggregator data shapes.\nNEW sentences not present unchanged in the original:\nN6: We aimed to demonstrate a model-assisted matching service that could handle unstructured payment descriptors, split and aggregated settlements, pending authorisations and duplicate lines, and that could explain each match to an operations user.\nN7: Success was to be measured on a held-out corpus of real anonymised open-banking records: a reduction in manual exception handling against the February 2024 rule engine, precision above a threshold agreed with our risk function, and stable performance across at least three aggregator data shapes.\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO7: We could not readily determine whether a single matching model could generalise across open-banking aggregators whose descriptors, date conventions and duplication behaviour differ.\nNEW sentences not present unchanged in the original:\nN8: We could not readily determine whether a single matching model would generalise across open-banking aggregators whose descriptors, date conventions and duplication behaviour differ.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO8: The first, in April 2024, used a gradient-boosted classifier over hand-engineered similarity features; it reduced manual matches on one aggregator but failed on another where descriptors were truncated.\nO9: A second cycle in June 2024 tested a sentence-transformer embedding with a nearest-neighbour matcher, which improved recall but produced duplicate matches on split settlements.\nO10: We then introduced a settlement-graph pre-processing step in August 2024 and re-ran the evaluation, using active learning to prioritise ambiguous pairs for labelling.\nO11: Project effort was tracked through a single delivery ledger, with director dividends treated as salary for the R&D work alongside contracted data scientists and ML engineers; this kept the experimental programme and its resourcing visible across the accounting period.\nO12: The R&D stopped in December 2024 when we moved to hardening the selected approach for production.\nNEW sentences not present unchanged in the original:\nN9: The first cycle, in April 2024, used a gradient-boosted classifier over hand-engineered similarity features.\nN10: It reduced manual matches on one aggregator but failed on another where descriptors were truncated.\nN11: A second cycle in June 2024 tested a sentence-transformer embedding with a nearest-neighbour matcher.\nN12: It improved recall but produced duplicate matches on split settlements.\nN13: In August 2024 we introduced a settlement-graph pre-processing step and re-ran the evaluation, using active learning to prioritise ambiguous pairs for labelling.\nN14: Project effort was tracked through a single delivery ledger, with the wider engineering team supporting the contracted data scientists and ML engineers; this kept the experimental programme and its resourcing visible across the accounting period.\nN15: The experimental programme ended in December 2024.\nN16: Work after that date was production hardening, integration and commercial rollout, outside the R&D boundary.",
+ "usage": {
+  "completion_tokens": 7645,
+  "prompt_tokens": 2140,
+  "total_tokens": 9785,
+  "completion_tokens_details": {
+   "reasoning_tokens": 6408
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 2140
+ },
+ "raw_content": "{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"reworded\", \"old_quote\": \"our platform matched bank transactions\", \"new_quote\": \"the platform matched bank transactions\", \"note\": \"'Our platform' becomes 'the platform'; no change of fact.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O2\"], \"new\": [\"N2\", \"N3\"], \"label\": \"reworded\", \"old_quote\": \"We reviewed published approaches to record linkage and entity resolution\", \"new_quote\": \"We reviewed published record-linkage and entity-resolution methods\", \"note\": \"Splits into two sentences; Levenshtein loses 'standard'; same content.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O3\"], \"new\": [\"N4\"], \"label\": \"reworded\", \"old_quote\": \"For open-banking data arriving from multiple institutions\", \"new_quote\": \"For open-banking data from multiple institutions\", \"note\": \"'Arriving from' becomes 'from'; same situation described.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O4\"], \"new\": [\"N5\"], \"label\": \"reworded\", \"old_quote\": \"aggregator quirks we needed to evaluate against\", \"new_quote\": \"aggregator quirks needed for evaluation\", \"note\": \"Wording only; same missing labelled dataset.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O5\"], \"new\": [\"N6\"], \"label\": \"reworded\", \"old_quote\": \"Specifically, we aimed to demonstrate\", \"new_quote\": \"We aimed to demonstrate\", \"note\": \"Drops opening 'Specifically'; same aim.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O6\"], \"new\": [\"N7\"], \"label\": \"reworded\", \"old_quote\": \"Success would be measured on a held-out corpus of real anonymised open-banking records\", \"new_quote\": \"Success was to be measured on a held-out corpus of real anonymised open-banking records\", \"note\": \"Tense and 'compared with'/'against' wording only; same success measures.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O7\"], \"new\": [\"N8\"], \"label\": \"reworded\", \"old_quote\": \"whether a single matching model could generalise across open-banking aggregators\", \"new_quote\": \"whether a single matching model would generalise across open-banking aggregators\", \"note\": \"'Could generalise' becomes 'would generalise'; same uncertainty.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O8\"], \"new\": [\"N9\", \"N10\"], \"label\": \"reworded\", \"old_quote\": \"The first, in April 2024, used a gradient-boosted classifier\", \"new_quote\": \"The first cycle, in April 2024, used a gradient-boosted classifier\", \"note\": \"Splits into two sentences; first experiment now called a 'cycle'.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O9\"], \"new\": [\"N11\", \"N12\"], \"label\": \"reworded\", \"old_quote\": \"which improved recall but produced duplicate matches on split settlements\", \"new_quote\": \"It improved recall but produced duplicate matches on split settlements\", \"note\": \"Splits into two sentences; same recall and duplicate-match findings.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O10\"], \"new\": [\"N13\"], \"label\": \"reworded\", \"old_quote\": \"We then introduced a settlement-graph pre-processing step in August 2024 and re-ran the evaluation\", \"new_quote\": \"In August 2024 we introduced a settlement-graph pre-processing step and re-ran the evaluation\", \"note\": \"Date moved to front; same August 2024 step.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O11\"], \"new\": [], \"label\": \"removed\", \"old_quote\": \"with director dividends treated as salary for the R&D work alongside contracted data scientists and ML engineers\", \"new_quote\": \"\", \"note\": \"Removes treatment of director dividends as salary for R&D work.\", \"tags\": [\"boundary_tightened\"], \"cost_categories\": [\"staffing_costs\"]}, {\"old\": [], \"new\": [\"N14\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"with the wider engineering team supporting the contracted data scientists and ML engineers\", \"note\": \"Wider engineering team now supports the contracted data scientists and ML engineers.\", \"tags\": [\"scope_broadened\"], \"cost_categories\": [\"staffing_costs\"]}, {\"old\": [\"O12\"], \"new\": [\"N15\"], \"label\": \"reworded\", \"old_quote\": \"The R&D stopped in December 2024\", \"new_quote\": \"The experimental programme ended in December 2024\", \"note\": \"'R&D stopped' becomes 'experimental programme ended'; December 2024 unchanged.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N16\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"Work after that date was production hardening, integration and commercial rollout, outside the R&D boundary.\", \"note\": \"Adds that post-December 2024 production hardening, integration and commercial rollout fall outside R&D.\", \"tags\": [\"boundary_tightened\"], \"cost_categories\": []}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "our platform matched bank transactions",
+    "new_quote": "the platform matched bank transactions",
+    "note": "'Our platform' becomes 'the platform'; no change of fact.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2",
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "We reviewed published approaches to record linkage and entity resolution",
+    "new_quote": "We reviewed published record-linkage and entity-resolution methods",
+    "note": "Splits into two sentences; Levenshtein loses 'standard'; same content.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "For open-banking data arriving from multiple institutions",
+    "new_quote": "For open-banking data from multiple institutions",
+    "note": "'Arriving from' becomes 'from'; same situation described.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "aggregator quirks we needed to evaluate against",
+    "new_quote": "aggregator quirks needed for evaluation",
+    "note": "Wording only; same missing labelled dataset.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "reworded",
+    "old_quote": "Specifically, we aimed to demonstrate",
+    "new_quote": "We aimed to demonstrate",
+    "note": "Drops opening 'Specifically'; same aim.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "Success would be measured on a held-out corpus of real anonymised open-banking records",
+    "new_quote": "Success was to be measured on a held-out corpus of real anonymised open-banking records",
+    "note": "Tense and 'compared with'/'against' wording only; same success measures.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "whether a single matching model could generalise across open-banking aggregators",
+    "new_quote": "whether a single matching model would generalise across open-banking aggregators",
+    "note": "'Could generalise' becomes 'would generalise'; same uncertainty.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N9",
+     "N10"
+    ],
+    "label": "reworded",
+    "old_quote": "The first, in April 2024, used a gradient-boosted classifier",
+    "new_quote": "The first cycle, in April 2024, used a gradient-boosted classifier",
+    "note": "Splits into two sentences; first experiment now called a 'cycle'.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N11",
+     "N12"
+    ],
+    "label": "reworded",
+    "old_quote": "which improved recall but produced duplicate matches on split settlements",
+    "new_quote": "It improved recall but produced duplicate matches on split settlements",
+    "note": "Splits into two sentences; same recall and duplicate-match findings.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N13"
+    ],
+    "label": "reworded",
+    "old_quote": "We then introduced a settlement-graph pre-processing step in August 2024 and re-ran the evaluation",
+    "new_quote": "In August 2024 we introduced a settlement-graph pre-processing step and re-ran the evaluation",
+    "note": "Date moved to front; same August 2024 step.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [],
+    "label": "removed",
+    "old_quote": "with director dividends treated as salary for the R&D work alongside contracted data scientists and ML engineers",
+    "new_quote": "",
+    "note": "Removes treatment of director dividends as salary for R&D work.",
+    "tags": [
+     "boundary_tightened"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N14"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "with the wider engineering team supporting the contracted data scientists and ML engineers",
+    "note": "Wider engineering team now supports the contracted data scientists and ML engineers.",
+    "tags": [
+     "scope_broadened"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N15"
+    ],
+    "label": "reworded",
+    "old_quote": "The R&D stopped in December 2024",
+    "new_quote": "The experimental programme ended in December 2024",
+    "note": "'R&D stopped' becomes 'experimental programme ended'; December 2024 unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N16"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Work after that date was production hardening, integration and commercial rollout, outside the R&D boundary.",
+    "note": "Adds that post-December 2024 production hardening, integration and commercial rollout fall outside R&D.",
+    "tags": [
+     "boundary_tightened"
+    ],
+    "cost_categories": []
+   }
+  ]
+ }
+}

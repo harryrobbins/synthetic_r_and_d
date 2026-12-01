@@ -1,0 +1,179 @@
+{
+ "key": "9c9c6ed62f770774771c",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:33:27",
+ "seconds": 7.7,
+ "attempt": 1,
+ "meta": {
+  "pair": "N087",
+  "project": "Zero-trust clinical data sharing across tenant boundaries"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Zero-trust clinical data sharing across tenant boundaries\nProject in the AMENDED claim: Zero-trust clinical data sharing across tenant boundaries\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO1: The advance sought was an industry-leading zero-trust data-sharing layer achieving 200 ms per key generation for 100,000 users, ciphertext policy updates without re-encryption, and provable revocation within 5 seconds across 500 tenants.\nO2: The published baseline sat at 4.2 seconds per key and 1.8 GB re-encryption per policy change; our target represented a 21× reduction in key-generation time and the elimination of re-encryption entirely.\nO3: We also sought a novel decentralised multi-authority construction that preserved IND-CPA security under the NHS DSPT threat model, a combination not reported in the 2023 Lindqvist study.\nNEW sentences not present unchanged in the original:\nN1: The advance sought was an industry-leading zero-trust data-sharing layer that would achieve 200 ms per key generation for 100,000 users, ciphertext policy updates without re-encryption, and provable revocation within 5 seconds across 500 tenants.\nN2: The published baseline sat at 4.2 seconds per key and 1.8 GB re-encryption per policy change; our target therefore represented a 21× reduction in key-generation time and the elimination of re-encryption entirely.\nN3: We further sought a novel decentralised multi-authority construction that preserved IND-CPA security under the NHS DSPT threat model, a combination that was not reported in the 2023 Lindqvist study.\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO4: It was uncertain whether a ciphertext-policy ABE scheme could support dynamic policy updates without re-encryption while preserving IND-CPA security; the 2023 Lindqvist study explicitly left this open.\nO5: A competent professional could not readily resolve these because no published construction combined updatable ciphertext policy with fast revocation under NHS DSPT audit requirements, and the security proofs for the candidate scheme had to be adapted to the multi-tenant threat model in a way that had not been formalised.\nNEW sentences not present unchanged in the original:\nN4: It was uncertain whether a ciphertext-policy ABE scheme could support dynamic policy updates without re-encryption while preserving IND-CPA security, a question that the 2023 Lindqvist study explicitly left open.\nN5: A competent professional could not readily resolve these matters, because no published construction combined updatable ciphertext policy with fast revocation under NHS DSPT audit requirements, and the security proofs for the candidate scheme had to be adapted to the multi-tenant threat model in a way that had not been formalised.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO6: Hypothesis (February 2025): pairing-based ABE with updatable ciphertexts would meet targets.\nO7: Iteration 1 (March 2025) used the Waters CP-ABE scheme; policy update required re-encryption of 1.8 GB per tenant and failed the 5-second revocation target (measured 47 seconds).\nO8: Iteration 2 (May 2025) added a decentralised multi-authority layer; revocation fell to 8 seconds but key generation rose to 620 ms per key at 100,000 users.\nO9: Iteration 3 (July 2025) introduced a hybrid scheme with cached pairing precomputation and a revocation accumulator, achieving 190 ms per key and 4.1-second revocation.\nNEW sentences not present unchanged in the original:\nN6: Hypothesis, February 2025: pairing-based ABE with updatable ciphertexts would meet the targets.\nN7: Iteration 1, in March 2025, used the Waters CP-ABE scheme; policy update required re-encryption of 1.8 GB per tenant and failed the 5-second revocation target, measuring 47 seconds.\nN8: Iteration 2, in May 2025, added a decentralised multi-authority layer; revocation fell to 8 seconds but key generation rose to 620 ms per key at 100,000 users.\nN9: Iteration 3, in July 2025, introduced a hybrid scheme with cached pairing precomputation and a revocation accumulator, achieving 190 ms per key and 4.1-second revocation.\nN10: From March to July 2025 the security engineering team used a licensed cryptographic benchmarking harness, CipherBench Analytics 4.1, to measure key generation and revocation across 500 simulated tenants and to replay policy-update workloads.",
+ "usage": {
+  "completion_tokens": 1930,
+  "prompt_tokens": 1978,
+  "total_tokens": 3908,
+  "completion_tokens_details": {
+   "reasoning_tokens": 478
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1210
+ },
+ "raw_content": "{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"reworded\", \"old_quote\": \"The advance sought was an industry-leading zero-trust data-sharing layer achieving 200 ms per key generation for 100,000 users, ciphertext policy updates without re-encryption, and provable revocation within 5 seconds across 500 tenants.\", \"new_quote\": \"The advance sought was an industry-leading zero-trust data-sharing layer that would achieve 200 ms per key generation for 100,000 users, ciphertext policy updates without re-encryption, and provable revocation within 5 seconds across 500 tenants.\", \"note\": \"Adds \\\"that would\\\"; targets unchanged.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O2\"], \"new\": [\"N2\"], \"label\": \"reworded\", \"old_quote\": \"The published baseline sat at 4.2 seconds per key and 1.8 GB re-encryption per policy change; our target represented a 21× reduction in key-generation time and the elimination of re-encryption entirely.\", \"new_quote\": \"The published baseline sat at 4.2 seconds per key and 1.8 GB re-encryption per policy change; our target therefore represented a 21× reduction in key-generation time and the elimination of re-encryption entirely.\", \"note\": \"Inserts \\\"therefore\\\"; baseline and targets unchanged.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O3\"], \"new\": [\"N3\"], \"label\": \"reworded\", \"old_quote\": \"We also sought a novel decentralised multi-authority construction that preserved IND-CPA security under the NHS DSPT threat model, a combination not reported in the 2023 Lindqvist study.\", \"new_quote\": \"We further sought a novel decentralised multi-authority construction that preserved IND-CPA security under the NHS DSPT threat model, a combination that was not reported in the 2023 Lindqvist study.\", \"note\": \"\\\"also\\\" becomes \\\"further\\\"; same claim about the Lindqvist study.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O4\"], \"new\": [\"N4\"], \"label\": \"reworded\", \"old_quote\": \"It was uncertain whether a ciphertext-policy ABE scheme could support dynamic policy updates without re-encryption while preserving IND-CPA security; the 2023 Lindqvist study explicitly left this open.\", \"new_quote\": \"It was uncertain whether a ciphertext-policy ABE scheme could support dynamic policy updates without re-encryption while preserving IND-CPA security, a question that the 2023 Lindqvist study explicitly left open.\", \"note\": \"Rephrased clause about the Lindqvist study leaving the question open.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O5\"], \"new\": [\"N5\"], \"label\": \"reworded\", \"old_quote\": \"A competent professional could not readily resolve these because no published construction combined updatable ciphertext policy with fast revocation under NHS DSPT audit requirements, and the security proofs for the candidate scheme had to be adapted to the multi-tenant threat model in a way that had not been formalised.\", \"new_quote\": \"A competent professional could not readily resolve these matters, because no published construction combined updatable ciphertext policy with fast revocation under NHS DSPT audit requirements, and the security proofs for the candidate scheme had to be adapted to the multi-tenant threat model in a way that had not been formalised.\", \"note\": \"\\\"these\\\" becomes \\\"these matters\\\"; reasoning unchanged.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O6\"], \"new\": [\"N6\"], \"label\": \"reworded\", \"old_quote\": \"Hypothesis (February 2025): pairing-based ABE with updatable ciphertexts would meet targets.\", \"new_quote\": \"Hypothesis, February 2025: pairing-based ABE with updatable ciphertexts would meet the targets.\", \"note\": \"Punctuation change only; date and hypothesis unchanged.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O7\"], \"new\": [\"N7\"], \"label\": \"reworded\", \"old_quote\": \"Iteration 1 (March 2025) used the Waters CP-ABE scheme; policy update required re-encryption of 1.8 GB per tenant and failed the 5-second revocation target (measured 47 seconds).\", \"new_quote\": \"Iteration 1, in March 2025, used the Waters CP-ABE scheme; policy update required re-encryption of 1.8 GB per tenant and failed the 5-second revocation target, measuring 47 seconds.\", \"note\": \"Rephrasing of date and 47-second measurement; facts unchanged.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O8\"], \"new\": [\"N8\"], \"label\": \"reworded\", \"old_quote\": \"Iteration 2 (May 2025) added a decentralised multi-authority layer; revocation fell to 8 seconds but key generation rose to 620 ms per key at 100,000 users.\", \"new_quote\": \"Iteration 2, in May 2025, added a decentralised multi-authority layer; revocation fell to 8 seconds but key generation rose to 620 ms per key at 100,000 users.\", \"note\": \"Date formatting changed; measurements unchanged.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O9\"], \"new\": [\"N9\"], \"label\": \"reworded\", \"old_quote\": \"Iteration 3 (July 2025) introduced a hybrid scheme with cached pairing precomputation and a revocation accumulator, achieving 190 ms per key and 4.1-second revocation.\", \"new_quote\": \"Iteration 3, in July 2025, introduced a hybrid scheme with cached pairing precomputation and a revocation accumulator, achieving 190 ms per key and 4.1-second revocation.\", \"note\": \"Date formatting changed; results unchanged.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N10\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"From March to July 2025 the security engineering team used a licensed cryptographic benchmarking harness, CipherBench Analytics 4.1, to measure key generation and revocation across 500 simulated tenants and to replay policy-update workloads.\", \"note\": \"Adds named benchmarking tool, 500 simulated tenants and team's testing period.\", \"tags\": [\"new_fact\"], \"cost_categories\": [\"software\", \"staffing_costs\"]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "The advance sought was an industry-leading zero-trust data-sharing layer achieving 200 ms per key generation for 100,000 users, ciphertext policy updates without re-encryption, and provable revocation within 5 seconds across 500 tenants.",
+    "new_quote": "The advance sought was an industry-leading zero-trust data-sharing layer that would achieve 200 ms per key generation for 100,000 users, ciphertext policy updates without re-encryption, and provable revocation within 5 seconds across 500 tenants.",
+    "note": "Adds \"that would\"; targets unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "The published baseline sat at 4.2 seconds per key and 1.8 GB re-encryption per policy change; our target represented a 21× reduction in key-generation time and the elimination of re-encryption entirely.",
+    "new_quote": "The published baseline sat at 4.2 seconds per key and 1.8 GB re-encryption per policy change; our target therefore represented a 21× reduction in key-generation time and the elimination of re-encryption entirely.",
+    "note": "Inserts \"therefore\"; baseline and targets unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "We also sought a novel decentralised multi-authority construction that preserved IND-CPA security under the NHS DSPT threat model, a combination not reported in the 2023 Lindqvist study.",
+    "new_quote": "We further sought a novel decentralised multi-authority construction that preserved IND-CPA security under the NHS DSPT threat model, a combination that was not reported in the 2023 Lindqvist study.",
+    "note": "\"also\" becomes \"further\"; same claim about the Lindqvist study.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "It was uncertain whether a ciphertext-policy ABE scheme could support dynamic policy updates without re-encryption while preserving IND-CPA security; the 2023 Lindqvist study explicitly left this open.",
+    "new_quote": "It was uncertain whether a ciphertext-policy ABE scheme could support dynamic policy updates without re-encryption while preserving IND-CPA security, a question that the 2023 Lindqvist study explicitly left open.",
+    "note": "Rephrased clause about the Lindqvist study leaving the question open.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "A competent professional could not readily resolve these because no published construction combined updatable ciphertext policy with fast revocation under NHS DSPT audit requirements, and the security proofs for the candidate scheme had to be adapted to the multi-tenant threat model in a way that had not been formalised.",
+    "new_quote": "A competent professional could not readily resolve these matters, because no published construction combined updatable ciphertext policy with fast revocation under NHS DSPT audit requirements, and the security proofs for the candidate scheme had to be adapted to the multi-tenant threat model in a way that had not been formalised.",
+    "note": "\"these\" becomes \"these matters\"; reasoning unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "reworded",
+    "old_quote": "Hypothesis (February 2025): pairing-based ABE with updatable ciphertexts would meet targets.",
+    "new_quote": "Hypothesis, February 2025: pairing-based ABE with updatable ciphertexts would meet the targets.",
+    "note": "Punctuation change only; date and hypothesis unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "Iteration 1 (March 2025) used the Waters CP-ABE scheme; policy update required re-encryption of 1.8 GB per tenant and failed the 5-second revocation target (measured 47 seconds).",
+    "new_quote": "Iteration 1, in March 2025, used the Waters CP-ABE scheme; policy update required re-encryption of 1.8 GB per tenant and failed the 5-second revocation target, measuring 47 seconds.",
+    "note": "Rephrasing of date and 47-second measurement; facts unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "Iteration 2 (May 2025) added a decentralised multi-authority layer; revocation fell to 8 seconds but key generation rose to 620 ms per key at 100,000 users.",
+    "new_quote": "Iteration 2, in May 2025, added a decentralised multi-authority layer; revocation fell to 8 seconds but key generation rose to 620 ms per key at 100,000 users.",
+    "note": "Date formatting changed; measurements unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "reworded",
+    "old_quote": "Iteration 3 (July 2025) introduced a hybrid scheme with cached pairing precomputation and a revocation accumulator, achieving 190 ms per key and 4.1-second revocation.",
+    "new_quote": "Iteration 3, in July 2025, introduced a hybrid scheme with cached pairing precomputation and a revocation accumulator, achieving 190 ms per key and 4.1-second revocation.",
+    "note": "Date formatting changed; results unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N10"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "From March to July 2025 the security engineering team used a licensed cryptographic benchmarking harness, CipherBench Analytics 4.1, to measure key generation and revocation across 500 simulated tenants and to replay policy-update workloads.",
+    "note": "Adds named benchmarking tool, 500 simulated tenants and team's testing period.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "software",
+     "staffing_costs"
+    ]
+   }
+  ]
+ }
+}

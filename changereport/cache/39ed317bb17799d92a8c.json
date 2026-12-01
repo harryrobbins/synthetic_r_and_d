@@ -1,0 +1,142 @@
+{
+ "key": "39ed317bb17799d92a8c",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:28:53",
+ "seconds": 18.1,
+ "attempt": 1,
+ "meta": {
+  "pair": "N055",
+  "project": "Adaptive Query Acceleration for a Multi-Modal Stream Lakehouse"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Adaptive Query Acceleration for a Multi-Modal Stream Lakehouse\nProject in the AMENDED claim: Adaptive Query Acceleration for a Multi-Modal Stream Lakehouse\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO13: The team addressed the uncertainties through a structured programme of hypothesis-driven experiments.\nO14: The first hypothesis, tested from 8 April to 17 May 2024, was that a partitioned state backend with barrier-aligned checkpoints would allow streaming and analytical queries to share state without excessive contention.\nO15: Early runs failed to meet the 300 ms p95 target under skew, reaching 1.4 seconds at 60,000 events per second, so the team redesigned the partitioner and introduced a sketch-based skew detector.\nO16: A second iteration from 3 June to 26 July 2024 tested adaptive query planning against schema-variable payloads; this produced unstable plans when the semi-structured columns changed cardinality, and the team added a bounded statistics cache.\nO17: Failure-recovery trials from 5 August to 20 September 2024 showed that a full rebuild took 210 seconds, prompting incremental snapshotting and reducing recovery to 84 seconds in the final trials.\nO18: Materials and consumables used up in trials were used in the R&D work.\nO19: R&D stopped at that point; subsequent work was routine performance hardening and product integration.\nNEW sentences not present unchanged in the original:\nN15: From 8 April to 17 May 2024 the team tested the hypothesis that a partitioned state backend with barrier-aligned checkpoints would let streaming and analytical queries share state without excessive contention.\nN16: Early runs missed the 300 ms p95 target under skew, reaching 1.4 seconds at 60,000 events per second; the team redesigned the partitioner and added a sketch-based skew detector.\nN17: From 3 June to 26 July 2024 adaptive query planning was tested against schema-variable payloads.\nN18: Plans became unstable when semi-structured columns changed cardinality, so a bounded statistics cache was added.\nN19: During these iterations the test engineering group consumed short-lived cloud test clusters, generated event streams and storage volumes within the benchmark harness to run the skew and schema-variation trials.\nN20: Failure-recovery trials from 5 August to 20 September 2024 showed a full rebuild taking 210 seconds.\nN21: Incremental snapshotting reduced recovery to 84 seconds in final trials; further consumable test capacity and storage were used for repeated node-failure and state-rebuild runs.\nN22: R&D stopped there; subsequent work was routine performance hardening and product integration.",
+ "usage": {
+  "completion_tokens": 3759,
+  "prompt_tokens": 1544,
+  "total_tokens": 5303,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2879
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 776
+ },
+ "raw_content": "{\"items\": [{\"old\": [\"O13\"], \"new\": [], \"label\": \"removed\", \"old_quote\": \"The team addressed the uncertainties through a structured programme of hypothesis-driven experiments.\", \"new_quote\": \"\", \"note\": \"General statement about a structured hypothesis-driven programme is dropped.\", \"tags\": [\"eligibility_vocabulary\"], \"cost_categories\": []}, {\"old\": [\"O14\"], \"new\": [\"N15\"], \"label\": \"reworded\", \"old_quote\": \"The first hypothesis, tested from 8 April to 17 May 2024, was that a partitioned state backend with barrier-aligned checkpoints would allow streaming and analytical queries to share state without excessive contention.\", \"new_quote\": \"From 8 April to 17 May 2024 the team tested the hypothesis that a partitioned state backend with barrier-aligned checkpoints would let streaming and analytical queries share state without excessive contention.\", \"note\": \"Same hypothesis and same dates, reordered and slightly reworded.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O15\"], \"new\": [\"N16\"], \"label\": \"reworded\", \"old_quote\": \"Early runs failed to meet the 300 ms p95 target under skew, reaching 1.4 seconds at 60,000 events per second, so the team redesigned the partitioner and introduced a sketch-based skew detector.\", \"new_quote\": \"Early runs missed the 300 ms p95 target under skew, reaching 1.4 seconds at 60,000 events per second; the team redesigned the partitioner and added a sketch-based skew detector.\", \"note\": \"'Failed to meet' becomes 'missed'; same measurements and redesign.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O16\"], \"new\": [\"N17\", \"N18\"], \"label\": \"reworded\", \"old_quote\": \"A second iteration from 3 June to 26 July 2024 tested adaptive query planning against schema-variable payloads; this produced unstable plans when the semi-structured columns changed cardinality, and the team added a bounded statistics cache.\", \"new_quote\": \"From 3 June to 26 July 2024 adaptive query planning was tested against schema-variable payloads.\", \"note\": \"Same iteration, dates and statistics cache fix, split into two sentences.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O17\"], \"new\": [\"N20\", \"N21\"], \"label\": \"reworded\", \"old_quote\": \"Failure-recovery trials from 5 August to 20 September 2024 showed that a full rebuild took 210 seconds, prompting incremental snapshotting and reducing recovery to 84 seconds in the final trials.\", \"new_quote\": \"Failure-recovery trials from 5 August to 20 September 2024 showed a full rebuild taking 210 seconds.\", \"note\": \"Same trial dates and 210 s/84 s figures, split into two sentences.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O18\"], \"new\": [\"N19\"], \"label\": \"strengthened\", \"old_quote\": \"Materials and consumables used up in trials were used in the R&D work.\", \"new_quote\": \"During these iterations the test engineering group consumed short-lived cloud test clusters, generated event streams and storage volumes within the benchmark harness to run the skew and schema-variation trials.\", \"note\": \"Generic consumables claim now names cloud clusters, event streams and storage volumes.\", \"tags\": [\"new_fact\"], \"cost_categories\": [\"cloud_computing\", \"consumables\", \"staffing_costs\"]}, {\"old\": [\"O19\"], \"new\": [\"N22\"], \"label\": \"reworded\", \"old_quote\": \"R&D stopped at that point; subsequent work was routine performance hardening and product integration.\", \"new_quote\": \"R&D stopped there; subsequent work was routine performance hardening and product integration.\", \"note\": \"'At that point' becomes 'there'; end of R&D unchanged.\", \"tags\": [], \"cost_categories\": []}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [],
+    "label": "removed",
+    "old_quote": "The team addressed the uncertainties through a structured programme of hypothesis-driven experiments.",
+    "new_quote": "",
+    "note": "General statement about a structured hypothesis-driven programme is dropped.",
+    "tags": [
+     "eligibility_vocabulary"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [
+     "N15"
+    ],
+    "label": "reworded",
+    "old_quote": "The first hypothesis, tested from 8 April to 17 May 2024, was that a partitioned state backend with barrier-aligned checkpoints would allow streaming and analytical queries to share state without excessive contention.",
+    "new_quote": "From 8 April to 17 May 2024 the team tested the hypothesis that a partitioned state backend with barrier-aligned checkpoints would let streaming and analytical queries share state without excessive contention.",
+    "note": "Same hypothesis and same dates, reordered and slightly reworded.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O15"
+    ],
+    "new": [
+     "N16"
+    ],
+    "label": "reworded",
+    "old_quote": "Early runs failed to meet the 300 ms p95 target under skew, reaching 1.4 seconds at 60,000 events per second, so the team redesigned the partitioner and introduced a sketch-based skew detector.",
+    "new_quote": "Early runs missed the 300 ms p95 target under skew, reaching 1.4 seconds at 60,000 events per second; the team redesigned the partitioner and added a sketch-based skew detector.",
+    "note": "'Failed to meet' becomes 'missed'; same measurements and redesign.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O16"
+    ],
+    "new": [
+     "N17",
+     "N18"
+    ],
+    "label": "reworded",
+    "old_quote": "A second iteration from 3 June to 26 July 2024 tested adaptive query planning against schema-variable payloads; this produced unstable plans when the semi-structured columns changed cardinality, and the team added a bounded statistics cache.",
+    "new_quote": "From 3 June to 26 July 2024 adaptive query planning was tested against schema-variable payloads.",
+    "note": "Same iteration, dates and statistics cache fix, split into two sentences.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O17"
+    ],
+    "new": [
+     "N20",
+     "N21"
+    ],
+    "label": "reworded",
+    "old_quote": "Failure-recovery trials from 5 August to 20 September 2024 showed that a full rebuild took 210 seconds, prompting incremental snapshotting and reducing recovery to 84 seconds in the final trials.",
+    "new_quote": "Failure-recovery trials from 5 August to 20 September 2024 showed a full rebuild taking 210 seconds.",
+    "note": "Same trial dates and 210 s/84 s figures, split into two sentences.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O18"
+    ],
+    "new": [
+     "N19"
+    ],
+    "label": "strengthened",
+    "old_quote": "Materials and consumables used up in trials were used in the R&D work.",
+    "new_quote": "During these iterations the test engineering group consumed short-lived cloud test clusters, generated event streams and storage volumes within the benchmark harness to run the skew and schema-variation trials.",
+    "note": "Generic consumables claim now names cloud clusters, event streams and storage volumes.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "cloud_computing",
+     "consumables",
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O19"
+    ],
+    "new": [
+     "N22"
+    ],
+    "label": "reworded",
+    "old_quote": "R&D stopped at that point; subsequent work was routine performance hardening and product integration.",
+    "new_quote": "R&D stopped there; subsequent work was routine performance hardening and product integration.",
+    "note": "'At that point' becomes 'there'; end of R&D unchanged.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "key": "7dc473f02425ab03065d",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:34:24",
+ "seconds": 55.3,
+ "attempt": 1,
+ "meta": {
+  "pair": "N088",
+  "project": "Advanced Thermal Management for High-Voltage Battery Packs"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Advanced Thermal Management for High-Voltage Battery Packs\nProject in the AMENDED claim: Advanced Thermal Management for High-Voltage Battery Packs\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO20: The work to overcome these uncertainties involved a comprehensive programme of computational modelling using finite element analysis and computational fluid dynamics, followed by experimental validation.\nO21: The team designed and built several prototype battery packs, which were tested at an overseas test laboratory to assess thermal performance under controlled conditions.\nO22: This laboratory, located in a partner facility, provided the necessary instrumentation for measuring temperature distribution and heat flux.\nO23: The results were used to refine the design iteratively.\nO24: The project also involved the development of bespoke control algorithms, which were validated through hardware-in-the-loop testing.\nO25: The team conducted a series of design of experiments to optimise the phase-change material composition and channel geometry.\nO26: Throughout the project, regular reviews were held to assess progress against the plan.\nO27: The work continued from September 2023 through to August 2024, encompassing all aspects of design, build, and test.\nNEW sentences not present unchanged in the original:\nN32: The work began in September 2023 with a review of PCM and liquid-cooling data, followed by CFD and finite element models of candidate pack architectures.\nN33: 2.\nN34: The team built module-level and full-pack prototypes and tested them in the company's instrumented test cell, measuring temperature distribution, heat flux and pressure drop under controlled charge and drive cycles.\nN35: 3.\nN36: Design of experiments was used to vary PCM composition, fill fraction and channel geometry; results were fed back into the models and prototypes in successive iterations.\nN37: 4.\nN38: Control algorithms were developed and validated through hardware-in-the-loop testing before integration on the prototype pack.\nN39: 5.\nN40: Regular technical reviews compared measured performance with the 20% uniformity and 30% peak-temperature targets.\nN41: 6.\nN42: The R&D phase concluded in August 2024 with a validated prototype and correlated models; production tooling, vehicle-level homologation and commercial deployment were subsequent activities outside the project.",
+ "usage": {
+  "completion_tokens": 11053,
+  "prompt_tokens": 1457,
+  "total_tokens": 12510,
+  "completion_tokens_details": {
+   "reasoning_tokens": 10115
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 689
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O20\"],\"new\":[\"N32\"],\"label\":\"reworded\",\"old_quote\":\"The work to overcome these uncertainties involved a comprehensive programme of computational modelling using finite element analysis and computational fluid dynamics, followed by experimental validation.\",\"new_quote\":\"The work began in September 2023 with a review of PCM and liquid-cooling data, followed by CFD and finite element models of candidate pack architectures.\",\"note\":\"Modelling now starts with PCM/liquid-cooling data review and CFD/FE models.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"software\",\"staffing_costs\"]},{\"old\":[\"O21\"],\"new\":[\"N33\",\"N34\"],\"label\":\"contradicted\",\"old_quote\":\"The team designed and built several prototype battery packs, which were tested at an overseas test laboratory to assess thermal performance under controlled conditions.\",\"new_quote\":\"The team built module-level and full-pack prototypes and tested them in the company's instrumented test cell, measuring temperature distribution, heat flux and pressure drop under controlled charge and drive cycles.\",\"note\":\"Testing moves from overseas lab to company test cell; adds module-level prototypes and measured variables.\",\"tags\":[\"new_fact\",\"contradiction_other\"],\"cost_categories\":[\"staffing_costs\",\"consumables\",\"contracted_out_rd\"]},{\"old\":[\"O22\"],\"new\":[\"N34\"],\"label\":\"contradicted\",\"old_quote\":\"This laboratory, located in a partner facility, provided the necessary instrumentation for measuring temperature distribution and heat flux.\",\"new_quote\":\"tested them in the company's instrumented test cell\",\"note\":\"Partner-facility laboratory replaced by company's instrumented test cell.\",\"tags\":[\"contradiction_other\"],\"cost_categories\":[\"contracted_out_rd\"]},{\"old\":[\"O23\"],\"new\":[\"N36\"],\"label\":\"reworded\",\"old_quote\":\"The results were used to refine the design iteratively.\",\"new_quote\":\"results were fed back into the models and prototypes in successive iterations.\",\"note\":\"Iterative refinement now explicitly feeds models and prototypes.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O24\"],\"new\":[\"N37\",\"N38\"],\"label\":\"reworded\",\"old_quote\":\"The project also involved the development of bespoke control algorithms, which were validated through hardware-in-the-loop testing.\",\"new_quote\":\"Control algorithms were developed and validated through hardware-in-the-loop testing before integration on the prototype pack.\",\"note\":\"Validation now occurs before integration on prototype pack; 'bespoke' removed.\",\"tags\":[],\"cost_categories\":[\"staffing_costs\",\"software\"]},{\"old\":[\"O25\"],\"new\":[\"N35\",\"N36\"],\"label\":\"strengthened\",\"old_quote\":\"The team conducted a series of design of experiments to optimise the phase-change material composition and channel geometry.\",\"new_quote\":\"Design of experiments was used to vary PCM composition, fill fraction and channel geometry; results were fed back into the models and prototypes in successive iterations.\",\"note\":\"DOE now varies fill fraction and feeds results into models and prototypes.\",\"tags\":[\"new_fact\",\"scope_broadened\"],\"cost_categories\":[\"consumables\"]},{\"old\":[\"O26\"],\"new\":[\"N39\",\"N40\"],\"label\":\"strengthened\",\"old_quote\":\"Throughout the project, regular reviews were held to assess progress against the plan.\",\"new_quote\":\"Regular technical reviews compared measured performance with the 20% uniformity and 30% peak-temperature targets.\",\"note\":\"Reviews now compare measured performance against 20% and 30% targets.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[\"O27\"],\"new\":[\"N41\",\"N42\"],\"label\":\"weakened\",\"old_quote\":\"The work continued from September 2023 through to August 2024, encompassing all aspects of design, build, and test.\",\"new_quote\":\"The R&D phase concluded in August 2024 with a validated prototype and correlated models; production tooling, vehicle-level homologation and commercial deployment were subsequent activities outside the project.\",\"note\":\"R&D phase ends with validated prototype and correlated models; production and homologation excluded.\",\"tags\":[\"new_fact\",\"boundary_tightened\"],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O20"
+    ],
+    "new": [
+     "N32"
+    ],
+    "label": "reworded",
+    "old_quote": "The work to overcome these uncertainties involved a comprehensive programme of computational modelling using finite element analysis and computational fluid dynamics, followed by experimental validation.",
+    "new_quote": "The work began in September 2023 with a review of PCM and liquid-cooling data, followed by CFD and finite element models of candidate pack architectures.",
+    "note": "Modelling now starts with PCM/liquid-cooling data review and CFD/FE models.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "software",
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O21"
+    ],
+    "new": [
+     "N33",
+     "N34"
+    ],
+    "label": "contradicted",
+    "old_quote": "The team designed and built several prototype battery packs, which were tested at an overseas test laboratory to assess thermal performance under controlled conditions.",
+    "new_quote": "The team built module-level and full-pack prototypes and tested them in the company's instrumented test cell, measuring temperature distribution, heat flux and pressure drop under controlled charge and drive cycles.",
+    "note": "Testing moves from overseas lab to company test cell; adds module-level prototypes and measured variables.",
+    "tags": [
+     "new_fact",
+     "contradiction_other"
+    ],
+    "cost_categories": [
+     "staffing_costs",
+     "consumables",
+     "contracted_out_rd"
+    ]
+   },
+   {
+    "old": [
+     "O22"
+    ],
+    "new": [
+     "N34"
+    ],
+    "label": "contradicted",
+    "old_quote": "This laboratory, located in a partner facility, provided the necessary instrumentation for measuring temperature distribution and heat flux.",
+    "new_quote": "tested them in the company's instrumented test cell",
+    "note": "Partner-facility laboratory replaced by company's instrumented test cell.",
+    "tags": [
+     "contradiction_other"
+    ],
+    "cost_categories": [
+     "contracted_out_rd"
+    ]
+   },
+   {
+    "old": [
+     "O23"
+    ],
+    "new": [
+     "N36"
+    ],
+    "label": "reworded",
+    "old_quote": "The results were used to refine the design iteratively.",
+    "new_quote": "results were fed back into the models and prototypes in successive iterations.",
+    "note": "Iterative refinement now explicitly feeds models and prototypes.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O24"
+    ],
+    "new": [
+     "N37",
+     "N38"
+    ],
+    "label": "reworded",
+    "old_quote": "The project also involved the development of bespoke control algorithms, which were validated through hardware-in-the-loop testing.",
+    "new_quote": "Control algorithms were developed and validated through hardware-in-the-loop testing before integration on the prototype pack.",
+    "note": "Validation now occurs before integration on prototype pack; 'bespoke' removed.",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs",
+     "software"
+    ]
+   },
+   {
+    "old": [
+     "O25"
+    ],
+    "new": [
+     "N35",
+     "N36"
+    ],
+    "label": "strengthened",
+    "old_quote": "The team conducted a series of design of experiments to optimise the phase-change material composition and channel geometry.",
+    "new_quote": "Design of experiments was used to vary PCM composition, fill fraction and channel geometry; results were fed back into the models and prototypes in successive iterations.",
+    "note": "DOE now varies fill fraction and feeds results into models and prototypes.",
+    "tags": [
+     "new_fact",
+     "scope_broadened"
+    ],
+    "cost_categories": [
+     "consumables"
+    ]
+   },
+   {
+    "old": [
+     "O26"
+    ],
+    "new": [
+     "N39",
+     "N40"
+    ],
+    "label": "strengthened",
+    "old_quote": "Throughout the project, regular reviews were held to assess progress against the plan.",
+    "new_quote": "Regular technical reviews compared measured performance with the 20% uniformity and 30% peak-temperature targets.",
+    "note": "Reviews now compare measured performance against 20% and 30% targets.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O27"
+    ],
+    "new": [
+     "N41",
+     "N42"
+    ],
+    "label": "weakened",
+    "old_quote": "The work continued from September 2023 through to August 2024, encompassing all aspects of design, build, and test.",
+    "new_quote": "The R&D phase concluded in August 2024 with a validated prototype and correlated models; production tooling, vehicle-level homologation and commercial deployment were subsequent activities outside the project.",
+    "note": "R&D phase ends with validated prototype and correlated models; production and homologation excluded.",
+    "tags": [
+     "new_fact",
+     "boundary_tightened"
+    ],
+    "cost_categories": []
+   }
+  ]
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "key": "1c9e5ec2c9b9ac86330a",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:24:29",
+ "seconds": 16.8,
+ "attempt": 1,
+ "meta": {
+  "pair": "L014",
+  "project": "TW-STABLE – Stable machining of thin-walled titanium housings"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: TW-STABLE – Stable machining of thin-walled titanium housings\nProject in the AMENDED claim: TW-STABLE – Stable machining of thin-walled titanium housings\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO13: (1) Tap-test and cutting trials between 12 June 2023 and 20 September 2023 (22 test cuts) established that fixed modulation could not cover the full wall height.\nO14: (2) Between 9 October 2023 and 14 December 2023 a feedback routine was developed that detects chatter and adjusts modulation amplitude and frequency; detection time was reduced to 14 ms. (3) Drive tracking was shown to be acceptable at ±10% and 1.5 Hz.\nO15: (4) Closed-loop trials from 8 January 2024 and validation on 20 housings (26 February 2024 to 28 March 2024) achieved Ra 1.2 µm, wall tolerance held on 17 of 20 parts, and a removal rate of 6.1 cm³/min (a 74% increase).\nNEW sentences not present unchanged in the original:\nN12: Between 12 June 2023 and 20 September 2023, 22 test cuts showed fixed modulation could not cover the wall height.\nN13: From 9 October 2023 to 14 December 2023 a feedback routine was built that cut detection time from 41 ms to 14 ms. Drive tests in November 2023 fixed limits at ±10% and 1.5 Hz.\nN14: Closed-loop trials began on 8 January 2024, and validation on 20 housings (26 February 2024 to 28 March 2024) achieved Ra 1.2 µm, wall tolerance on 17 of 20 parts and 6.1 cm³/min (a 74% gain), with no extra tool wear.",
+ "usage": {
+  "completion_tokens": 3109,
+  "prompt_tokens": 1389,
+  "total_tokens": 4498,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2549
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 621
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O13\"],\"new\":[\"N12\"],\"label\":\"reworded\",\"old_quote\":\"Tap-test and cutting trials between 12 June 2023 and 20 September 2023 (22 test cuts) established that fixed modulation could not cover the full wall height.\",\"new_quote\":\"Between 12 June 2023 and 20 September 2023, 22 test cuts showed fixed modulation could not cover the wall height.\",\"note\":\"Same dates and 22 test cuts; 'Tap-test' reference dropped.\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[\"O14\"],\"new\":[\"N13\"],\"label\":\"strengthened\",\"old_quote\":\"Between 9 October 2023 and 14 December 2023 a feedback routine was developed that detects chatter and adjusts modulation amplitude and frequency; detection time was reduced to 14 ms.\",\"new_quote\":\"From 9 October 2023 to 14 December 2023 a feedback routine was built that cut detection time from 41 ms to 14 ms.\",\"note\":\"Adds 41 ms baseline; routine description shortened.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O14\"],\"new\":[\"N13\"],\"label\":\"reworded\",\"old_quote\":\"Drive tracking was shown to be acceptable at ±10% and 1.5 Hz.\",\"new_quote\":\"Drive tests in November 2023 fixed limits at ±10% and 1.5 Hz.\",\"note\":\"Adds November 2023 date for drive tests; limits unchanged.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O15\"],\"new\":[\"N14\"],\"label\":\"strengthened\",\"old_quote\":\"Closed-loop trials from 8 January 2024 and validation on 20 housings (26 February 2024 to 28 March 2024) achieved Ra 1.2 µm, wall tolerance held on 17 of 20 parts, and a removal rate of 6.1 cm³/min (a 74% increase).\",\"new_quote\":\"Closed-loop trials began on 8 January 2024, and validation on 20 housings (26 February 2024 to 28 March 2024) achieved Ra 1.2 µm, wall tolerance on 17 of 20 parts and 6.1 cm³/min (a 74% gain), with no extra tool wear.\",\"note\":\"Adds no extra tool wear to validation result.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "reworded",
+    "old_quote": "Tap-test and cutting trials between 12 June 2023 and 20 September 2023 (22 test cuts) established that fixed modulation could not cover the full wall height.",
+    "new_quote": "Between 12 June 2023 and 20 September 2023, 22 test cuts showed fixed modulation could not cover the wall height.",
+    "note": "Same dates and 22 test cuts; 'Tap-test' reference dropped.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [
+     "N13"
+    ],
+    "label": "strengthened",
+    "old_quote": "Between 9 October 2023 and 14 December 2023 a feedback routine was developed that detects chatter and adjusts modulation amplitude and frequency; detection time was reduced to 14 ms.",
+    "new_quote": "From 9 October 2023 to 14 December 2023 a feedback routine was built that cut detection time from 41 ms to 14 ms.",
+    "note": "Adds 41 ms baseline; routine description shortened.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [
+     "N13"
+    ],
+    "label": "reworded",
+    "old_quote": "Drive tracking was shown to be acceptable at ±10% and 1.5 Hz.",
+    "new_quote": "Drive tests in November 2023 fixed limits at ±10% and 1.5 Hz.",
+    "note": "Adds November 2023 date for drive tests; limits unchanged.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O15"
+    ],
+    "new": [
+     "N14"
+    ],
+    "label": "strengthened",
+    "old_quote": "Closed-loop trials from 8 January 2024 and validation on 20 housings (26 February 2024 to 28 March 2024) achieved Ra 1.2 µm, wall tolerance held on 17 of 20 parts, and a removal rate of 6.1 cm³/min (a 74% increase).",
+    "new_quote": "Closed-loop trials began on 8 January 2024, and validation on 20 housings (26 February 2024 to 28 March 2024) achieved Ra 1.2 µm, wall tolerance on 17 of 20 parts and 6.1 cm³/min (a 74% gain), with no extra tool wear.",
+    "note": "Adds no extra tool wear to validation result.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   }
+  ]
+ }
+}

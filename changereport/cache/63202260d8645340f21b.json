@@ -1,0 +1,214 @@
+{
+ "key": "63202260d8645340f21b",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:31:46",
+ "seconds": 15.5,
+ "attempt": 1,
+ "meta": {
+  "pair": "N074",
+  "project": "Adaptive Spoken Language Assessment Engine"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Adaptive Spoken Language Assessment Engine\nProject in the AMENDED claim: Adaptive Spoken Language Assessment Engine\n\n### field_science_technology (Field of science or technology)\nOLD sentences not present unchanged in the amended text:\nO1: Computer science, specifically speech recognition and machine learning for automated language assessment\nNEW sentences not present unchanged in the original:\nN1: Computer science — speech recognition and machine learning applied to automated language assessment\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO2: At the start of the period the Asteria platform assessed written work through a rules-based marking engine.\nO3: Spoken assessment relied on a third-party cloud speech-to-text service, which the team measured in May 2023 on a sample of 420 recorded pupil responses aged 6 to 11; word error rate was approximately 19% in quiet conditions and 27% in typical classroom noise.\nO4: Marking of pronunciation and fluency was manual.\nO5: Published work on adult read-speech recognition did not transfer well to children's speech, and no suitable UK-accented, child-specific acoustic model was commercially available.\nO6: A scoping study completed in June 2023 identified domain adaptation of acoustic models and automatic prosodic scoring as the two areas requiring experimental work.\nO7: The team had experience of Python, PyTorch and cloud infrastructure but had not previously trained speech models on children's audio.\nNEW sentences not present unchanged in the original:\nN2: Position at the outset.\nN3: When the period began, the Asteria platform marked written work using a rules-based engine, while spoken assessment depended on a third-party cloud speech-to-text service.\nN4: That service was benchmarked by the team in May 2023 against a sample of 420 recorded pupil responses from children aged 6 to 11, returning a word error rate of approximately 19% in quiet conditions and 27% under typical classroom noise; pronunciation and fluency were still marked by hand.\nN5: Published work on adult read-speech recognition did not transfer reliably to children's speech, and no UK-accented, child-specific acoustic model was commercially available.\nN6: A scoping study concluded in June 2023 identified two areas requiring experimental work: domain adaptation of acoustic models and automatic prosodic scoring.\nN7: The team was fluent in Python, PyTorch and cloud infrastructure but had no prior experience of training speech models on children's audio.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO8: The project sought to establish whether an in-house speech assessment engine could score spoken reading and repetition tasks for primary-age pupils with accuracy comparable to a human examiner.\nO9: The advance sought was measurable: reduce word error rate on the internal classroom test set from the 27% baseline to below 12%; produce automatic scores for pronunciation, fluency and prosody that correlated with two independent human examiners at a coefficient of at least 0.80; and return a score within 1.8 seconds of a response being submitted so that assessment could run within a lesson.\nO10: This required moving beyond the vendor API to a model adapted to children's speech and UK regional accents, and a scoring layer calibrated against examiner judgements rather than fixed thresholds.\nO11: Success would be judged on held-out pupil recordings not used in training.\nNEW sentences not present unchanged in the original:\nN8: Objective and success criteria.\nN9: The project set out to establish whether an in-house speech assessment engine could score spoken reading and repetition tasks for primary-age pupils at an accuracy comparable to a human examiner.\nN10: The advance sought was measurable on three fronts: reduce word error rate on the internal classroom test set from the 27% baseline to below 12%; generate automatic scores for pronunciation, fluency and prosody that correlated with two independent human examiners at a coefficient of at least 0.80; and return a score within 1.8 seconds of a response being submitted, so that assessment could run inside a lesson.\nN11: Delivering this meant moving beyond the vendor API to a model adapted to children's speech and UK regional accents, together with a scoring layer calibrated against examiner judgements rather than fixed thresholds.\nN12: Performance would be judged on held-out pupil recordings not used in training.",
+ "usage": {
+  "completion_tokens": 3794,
+  "prompt_tokens": 1876,
+  "total_tokens": 5670,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2311
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1108
+ },
+ "raw_content": "{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"reworded\", \"old_quote\": \"Computer science, specifically speech recognition and machine learning for automated language assessment\", \"new_quote\": \"Computer science — speech recognition and machine learning applied to automated language assessment\", \"note\": \"Punctuation reworked; same field description\", \"tags\": [], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N2\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"Position at the outset.\", \"note\": \"Adds a section heading\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O2\"], \"new\": [\"N3\"], \"label\": \"reworded\", \"old_quote\": \"At the start of the period the Asteria platform assessed written work through a rules-based marking engine.\", \"new_quote\": \"When the period began, the Asteria platform marked written work using a rules-based engine, while spoken assessment depended on a third-party cloud speech-to-text service.\", \"note\": \"Same baseline; cloud speech-to-text clause consolidated into this sentence\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O3\"], \"new\": [\"N4\"], \"label\": \"reworded\", \"old_quote\": \"Spoken assessment relied on a third-party cloud speech-to-text service, which the team measured in May 2023 on a sample of 420 recorded pupil responses aged 6 to 11; word error rate was approximately 19% in quiet conditions and 27% in typical classroom noise.\", \"new_quote\": \"That service was benchmarked by the team in May 2023 against a sample of 420 recorded pupil responses from children aged 6 to 11, returning a word error rate of approximately 19% in quiet conditions and 27% under typical classroom noise; pronunciation and fluency were still marked by hand.\", \"note\": \"Same benchmark date, sample and error rates, restructured\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O4\"], \"new\": [\"N4\"], \"label\": \"reworded\", \"old_quote\": \"Marking of pronunciation and fluency was manual.\", \"new_quote\": \"pronunciation and fluency were still marked by hand\", \"note\": \"Manual marking restated as marked by hand\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O5\"], \"new\": [\"N5\"], \"label\": \"reworded\", \"old_quote\": \"Published work on adult read-speech recognition did not transfer well to children's speech, and no suitable UK-accented, child-specific acoustic model was commercially available.\", \"new_quote\": \"Published work on adult read-speech recognition did not transfer reliably to children's speech, and no UK-accented, child-specific acoustic model was commercially available.\", \"note\": \"Well replaced by reliably; same point\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O6\"], \"new\": [\"N6\"], \"label\": \"reworded\", \"old_quote\": \"A scoping study completed in June 2023 identified domain adaptation of acoustic models and automatic prosodic scoring as the two areas requiring experimental work.\", \"new_quote\": \"A scoping study concluded in June 2023 identified two areas requiring experimental work: domain adaptation of acoustic models and automatic prosodic scoring.\", \"note\": \"Same study, date and two areas; list reordered\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O7\"], \"new\": [\"N7\"], \"label\": \"reworded\", \"old_quote\": \"The team had experience of Python, PyTorch and cloud infrastructure but had not previously trained speech models on children's audio.\", \"new_quote\": \"The team was fluent in Python, PyTorch and cloud infrastructure but had no prior experience of training speech models on children's audio.\", \"note\": \"Same skills and same gap, reworded\", \"tags\": [], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N8\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"Objective and success criteria.\", \"note\": \"Adds a section heading\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O8\"], \"new\": [\"N9\"], \"label\": \"reworded\", \"old_quote\": \"The project sought to establish whether an in-house speech assessment engine could score spoken reading and repetition tasks for primary-age pupils with accuracy comparable to a human examiner.\", \"new_quote\": \"The project set out to establish whether an in-house speech assessment engine could score spoken reading and repetition tasks for primary-age pupils at an accuracy comparable to a human examiner.\", \"note\": \"Same aim and comparator, wording changed\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O9\"], \"new\": [\"N10\"], \"label\": \"reworded\", \"old_quote\": \"The advance sought was measurable: reduce word error rate on the internal classroom test set from the 27% baseline to below 12%; produce automatic scores for pronunciation, fluency and prosody that correlated with two independent human examiners at a coefficient of at least 0.80; and return a score within 1.8 seconds of a response being submitted so that assessment could run within a lesson.\", \"new_quote\": \"The advance sought was measurable on three fronts: reduce word error rate on the internal classroom test set from the 27% baseline to below 12%; generate automatic scores for pronunciation, fluency and prosody that correlated with two independent human examiners at a coefficient of at least 0.80; and return a score within 1.8 seconds of a response being submitted, so that assessment could run inside a lesson.\", \"note\": \"Identical targets; minor wording and punctuation changes\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O10\"], \"new\": [\"N11\"], \"label\": \"reworded\", \"old_quote\": \"This required moving beyond the vendor API to a model adapted to children's speech and UK regional accents, and a scoring layer calibrated against examiner judgements rather than fixed thresholds.\", \"new_quote\": \"Delivering this meant moving beyond the vendor API to a model adapted to children's speech and UK regional accents, together with a scoring layer calibrated against examiner judgements rather than fixed thresholds.\", \"note\": \"Same technical requirement, connective wording changed\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O11\"], \"new\": [\"N12\"], \"label\": \"reworded\", \"old_quote\": \"Success would be judged on held-out pupil recordings not used in training.\", \"new_quote\": \"Performance would be judged on held-out pupil recordings not used in training.\", \"note\": \"Success replaced by performance; same evaluation basis\", \"tags\": [], \"cost_categories\": []}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "Computer science, specifically speech recognition and machine learning for automated language assessment",
+    "new_quote": "Computer science — speech recognition and machine learning applied to automated language assessment",
+    "note": "Punctuation reworked; same field description",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N2"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Position at the outset.",
+    "note": "Adds a section heading",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "At the start of the period the Asteria platform assessed written work through a rules-based marking engine.",
+    "new_quote": "When the period began, the Asteria platform marked written work using a rules-based engine, while spoken assessment depended on a third-party cloud speech-to-text service.",
+    "note": "Same baseline; cloud speech-to-text clause consolidated into this sentence",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "Spoken assessment relied on a third-party cloud speech-to-text service, which the team measured in May 2023 on a sample of 420 recorded pupil responses aged 6 to 11; word error rate was approximately 19% in quiet conditions and 27% in typical classroom noise.",
+    "new_quote": "That service was benchmarked by the team in May 2023 against a sample of 420 recorded pupil responses from children aged 6 to 11, returning a word error rate of approximately 19% in quiet conditions and 27% under typical classroom noise; pronunciation and fluency were still marked by hand.",
+    "note": "Same benchmark date, sample and error rates, restructured",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "Marking of pronunciation and fluency was manual.",
+    "new_quote": "pronunciation and fluency were still marked by hand",
+    "note": "Manual marking restated as marked by hand",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "Published work on adult read-speech recognition did not transfer well to children's speech, and no suitable UK-accented, child-specific acoustic model was commercially available.",
+    "new_quote": "Published work on adult read-speech recognition did not transfer reliably to children's speech, and no UK-accented, child-specific acoustic model was commercially available.",
+    "note": "Well replaced by reliably; same point",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "reworded",
+    "old_quote": "A scoping study completed in June 2023 identified domain adaptation of acoustic models and automatic prosodic scoring as the two areas requiring experimental work.",
+    "new_quote": "A scoping study concluded in June 2023 identified two areas requiring experimental work: domain adaptation of acoustic models and automatic prosodic scoring.",
+    "note": "Same study, date and two areas; list reordered",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "The team had experience of Python, PyTorch and cloud infrastructure but had not previously trained speech models on children's audio.",
+    "new_quote": "The team was fluent in Python, PyTorch and cloud infrastructure but had no prior experience of training speech models on children's audio.",
+    "note": "Same skills and same gap, reworded",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N8"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Objective and success criteria.",
+    "note": "Adds a section heading",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "reworded",
+    "old_quote": "The project sought to establish whether an in-house speech assessment engine could score spoken reading and repetition tasks for primary-age pupils with accuracy comparable to a human examiner.",
+    "new_quote": "The project set out to establish whether an in-house speech assessment engine could score spoken reading and repetition tasks for primary-age pupils at an accuracy comparable to a human examiner.",
+    "note": "Same aim and comparator, wording changed",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "reworded",
+    "old_quote": "The advance sought was measurable: reduce word error rate on the internal classroom test set from the 27% baseline to below 12%; produce automatic scores for pronunciation, fluency and prosody that correlated with two independent human examiners at a coefficient of at least 0.80; and return a score within 1.8 seconds of a response being submitted so that assessment could run within a lesson.",
+    "new_quote": "The advance sought was measurable on three fronts: reduce word error rate on the internal classroom test set from the 27% baseline to below 12%; generate automatic scores for pronunciation, fluency and prosody that correlated with two independent human examiners at a coefficient of at least 0.80; and return a score within 1.8 seconds of a response being submitted, so that assessment could run inside a lesson.",
+    "note": "Identical targets; minor wording and punctuation changes",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "reworded",
+    "old_quote": "This required moving beyond the vendor API to a model adapted to children's speech and UK regional accents, and a scoring layer calibrated against examiner judgements rather than fixed thresholds.",
+    "new_quote": "Delivering this meant moving beyond the vendor API to a model adapted to children's speech and UK regional accents, together with a scoring layer calibrated against examiner judgements rather than fixed thresholds.",
+    "note": "Same technical requirement, connective wording changed",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "reworded",
+    "old_quote": "Success would be judged on held-out pupil recordings not used in training.",
+    "new_quote": "Performance would be judged on held-out pupil recordings not used in training.",
+    "note": "Success replaced by performance; same evaluation basis",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

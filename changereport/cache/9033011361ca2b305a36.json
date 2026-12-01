@@ -1,0 +1,194 @@
+{
+ "key": "9033011361ca2b305a36",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:32:39",
+ "seconds": 37.5,
+ "attempt": 1,
+ "meta": {
+  "pair": "N079",
+  "project": "Low-cement permeation grout for same-day underpinning in made ground"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Low-cement grout for underpinning in made ground\nProject in the AMENDED claim: Low-cement permeation grout for same-day underpinning in made ground\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO1: At 5 December 2023 we reviewed BS EN 12715, BS 8500 and CIRIA C574 against our made-ground underpinning sites.\nO2: Published Portland-cement permeation grouts at 0.55 water/cement ratio reached 32 MPa at 28 days but showed 4% bleed and 0.08% shrinkage at 7 days; 50% GGBS blends fell below 0.5 MPa at 18 hours and would not penetrate 2–6 mm voids at 1.5 m head.\nO3: Our site records from a 2022 basement in made ground showed 12% grout take refusal and 8 mm settlement.\nO4: No published mix data covered 60% GGBS with limestone fines at the gradations we proposed, and the existing method required 24 hours before load.\nO5: We set the baseline as a conventional OPC grout with a two-stage injection and a 24-hour waiting period.\nNEW sentences not present unchanged in the original:\nN1: The starting position was set on 5 December 2023 by BS EN 12715, BS 8500 and CIRIA C574, read against our made-ground underpinning records.\nN2: Published Portland-cement permeation grouts at 0.55 water/cement reached 32 MPa at 28 days, but showed 4% bleed and 0.08% shrinkage at 7 days.\nN3: A 50% GGBS blend fell below 0.5 MPa at 18 hours and would not penetrate 2–6 mm voids under a 1.5 m head.\nN4: Our earlier basement site in made ground had recorded 12% grout-take refusal and 8 mm settlement.\nN5: No published mix data covered 60% GGBS with limestone fines at the gradations proposed, and the established method required 24 hours before load.\nN6: That method, a conventional OPC grout placed by two-stage injection, could reach 28-day strength but gave no basis for same-day load transfer or controlled bleed at high replacement.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO6: We sought a low-carbon grout that would achieve at least 1.5 MPa at 18 hours, 30 MPa at 28 days, bleed below 0.5% and stable permeation through 2–6 mm voids at 1.5 m head, using at least 60% GGBS and limestone fines.\nO7: The measurable capability gap was early strength at high replacement: published blends either gained strength too slowly for same-day underpinning or became too thixotropic to penetrate.\nO8: We set the proof point as a 4 m column test in made ground with a 1.5 m head and an 18-hour load check.\nO9: The advance would allow the same underpinning sequence to proceed without a 24-hour wait while lowering embodied carbon in the grout.\nNEW sentences not present unchanged in the original:\nN7: The aim was a low-carbon grout reaching at least 1.5 MPa at 18 hours and 30 MPa at 28 days, with bleed below 0.5%, stable permeation through 2–6 mm voids at 1.5 m head, and at least 60% GGBS plus limestone fines.\nN8: The measurable gap was early strength at high replacement: published blends either gained strength too slowly for same-day underpinning or became too thixotropic to penetrate.\nN9: The proof point was a 4 m column in made ground under a 1.5 m head, with an 18-hour load check and a 28-day core strength check.\nN10: The advance would let the same underpinning sequence proceed without the 24-hour wait while lowering embodied carbon.\nN11: Success also required no filter cake at the void entrance and no shrinkage crack above 0.05 mm.",
+ "usage": {
+  "completion_tokens": 7843,
+  "prompt_tokens": 1873,
+  "total_tokens": 9716,
+  "completion_tokens_details": {
+   "reasoning_tokens": 6451
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1105
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\"],\"new\":[\"N1\"],\"label\":\"reworded\",\"old_quote\":\"At 5 December 2023 we reviewed BS EN 12715, BS 8500 and CIRIA C574 against our made-ground underpinning sites.\",\"new_quote\":\"The starting position was set on 5 December 2023 by BS EN 12715, BS 8500 and CIRIA C574, read against our made-ground underpinning records.\",\"note\":\"Date and standards same; records replace sites as reference.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N2\"],\"label\":\"reworded\",\"old_quote\":\"Published Portland-cement permeation grouts at 0.55 water/cement ratio reached 32 MPa at 28 days but showed 4% bleed and 0.08% shrinkage at 7 days\",\"new_quote\":\"Published Portland-cement permeation grouts at 0.55 water/cement reached 32 MPa at 28 days, but showed 4% bleed and 0.08% shrinkage at 7 days.\",\"note\":\"Drops 'ratio' and adds comma; same published grout data.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N3\"],\"label\":\"reworded\",\"old_quote\":\"50% GGBS blends fell below 0.5 MPa at 18 hours and would not penetrate 2–6 mm voids at 1.5 m head.\",\"new_quote\":\"A 50% GGBS blend fell below 0.5 MPa at 18 hours and would not penetrate 2–6 mm voids under a 1.5 m head.\",\"note\":\"Same blend performance; singular blend and 'under a head' wording.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N4\"],\"label\":\"weakened\",\"old_quote\":\"Our site records from a 2022 basement in made ground showed 12% grout take refusal and 8 mm settlement.\",\"new_quote\":\"Our earlier basement site in made ground had recorded 12% grout-take refusal and 8 mm settlement.\",\"note\":\"Drops 2022 date and site records; same measured refusal and settlement.\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N5\"],\"label\":\"reworded\",\"old_quote\":\"No published mix data covered 60% GGBS with limestone fines at the gradations we proposed, and the existing method required 24 hours before load.\",\"new_quote\":\"No published mix data covered 60% GGBS with limestone fines at the gradations proposed, and the established method required 24 hours before load.\",\"note\":\"Removes 'we'; 'existing' becomes 'established'; same facts.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N6\"],\"label\":\"strengthened\",\"old_quote\":\"We set the baseline as a conventional OPC grout with a two-stage injection and a 24-hour waiting period.\",\"new_quote\":\"That method, a conventional OPC grout placed by two-stage injection, could reach 28-day strength but gave no basis for same-day load transfer or controlled bleed at high replacement.\",\"note\":\"Adds baseline could reach 28-day strength but gave no same-day load/bleed basis.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[\"N7\"],\"label\":\"reworded\",\"old_quote\":\"We sought a low-carbon grout that would achieve at least 1.5 MPa at 18 hours, 30 MPa at 28 days, bleed below 0.5% and stable permeation through 2–6 mm voids at 1.5 m head, using at least 60% GGBS and limestone fines.\",\"new_quote\":\"The aim was a low-carbon grout reaching at least 1.5 MPa at 18 hours and 30 MPa at 28 days, with bleed below 0.5%, stable permeation through 2–6 mm voids at 1.5 m head, and at least 60% GGBS plus limestone fines.\",\"note\":\"Same targets and mix composition; 'we sought' becomes 'the aim was'.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N8\"],\"label\":\"reworded\",\"old_quote\":\"The measurable capability gap was early strength at high replacement: published blends either gained strength too slowly for same-day underpinning or became too thixotropic to penetrate.\",\"new_quote\":\"The measurable gap was early strength at high replacement: published blends either gained strength too slowly for same-day underpinning or became too thixotropic to penetrate.\",\"note\":\"Drops 'capability' before gap; same technical gap.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[\"N9\"],\"label\":\"strengthened\",\"old_quote\":\"We set the proof point as a 4 m column test in made ground with a 1.5 m head and an 18-hour load check.\",\"new_quote\":\"The proof point was a 4 m column in made ground under a 1.5 m head, with an 18-hour load check and a 28-day core strength check.\",\"note\":\"Adds 28-day core strength check to proof point.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N10\"],\"label\":\"reworded\",\"old_quote\":\"The advance would allow the same underpinning sequence to proceed without a 24-hour wait while lowering embodied carbon in the grout.\",\"new_quote\":\"The advance would let the same underpinning sequence proceed without the 24-hour wait while lowering embodied carbon.\",\"note\":\"Same advance; 'allow'/'let' and article changes.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N11\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"Success also required no filter cake at the void entrance and no shrinkage crack above 0.05 mm.\",\"note\":\"Adds success criteria: no filter cake and shrinkage crack ≤0.05 mm.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "At 5 December 2023 we reviewed BS EN 12715, BS 8500 and CIRIA C574 against our made-ground underpinning sites.",
+    "new_quote": "The starting position was set on 5 December 2023 by BS EN 12715, BS 8500 and CIRIA C574, read against our made-ground underpinning records.",
+    "note": "Date and standards same; records replace sites as reference.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "Published Portland-cement permeation grouts at 0.55 water/cement ratio reached 32 MPa at 28 days but showed 4% bleed and 0.08% shrinkage at 7 days",
+    "new_quote": "Published Portland-cement permeation grouts at 0.55 water/cement reached 32 MPa at 28 days, but showed 4% bleed and 0.08% shrinkage at 7 days.",
+    "note": "Drops 'ratio' and adds comma; same published grout data.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "50% GGBS blends fell below 0.5 MPa at 18 hours and would not penetrate 2–6 mm voids at 1.5 m head.",
+    "new_quote": "A 50% GGBS blend fell below 0.5 MPa at 18 hours and would not penetrate 2–6 mm voids under a 1.5 m head.",
+    "note": "Same blend performance; singular blend and 'under a head' wording.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "weakened",
+    "old_quote": "Our site records from a 2022 basement in made ground showed 12% grout take refusal and 8 mm settlement.",
+    "new_quote": "Our earlier basement site in made ground had recorded 12% grout-take refusal and 8 mm settlement.",
+    "note": "Drops 2022 date and site records; same measured refusal and settlement.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "No published mix data covered 60% GGBS with limestone fines at the gradations we proposed, and the existing method required 24 hours before load.",
+    "new_quote": "No published mix data covered 60% GGBS with limestone fines at the gradations proposed, and the established method required 24 hours before load.",
+    "note": "Removes 'we'; 'existing' becomes 'established'; same facts.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "strengthened",
+    "old_quote": "We set the baseline as a conventional OPC grout with a two-stage injection and a 24-hour waiting period.",
+    "new_quote": "That method, a conventional OPC grout placed by two-stage injection, could reach 28-day strength but gave no basis for same-day load transfer or controlled bleed at high replacement.",
+    "note": "Adds baseline could reach 28-day strength but gave no same-day load/bleed basis.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "We sought a low-carbon grout that would achieve at least 1.5 MPa at 18 hours, 30 MPa at 28 days, bleed below 0.5% and stable permeation through 2–6 mm voids at 1.5 m head, using at least 60% GGBS and limestone fines.",
+    "new_quote": "The aim was a low-carbon grout reaching at least 1.5 MPa at 18 hours and 30 MPa at 28 days, with bleed below 0.5%, stable permeation through 2–6 mm voids at 1.5 m head, and at least 60% GGBS plus limestone fines.",
+    "note": "Same targets and mix composition; 'we sought' becomes 'the aim was'.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "The measurable capability gap was early strength at high replacement: published blends either gained strength too slowly for same-day underpinning or became too thixotropic to penetrate.",
+    "new_quote": "The measurable gap was early strength at high replacement: published blends either gained strength too slowly for same-day underpinning or became too thixotropic to penetrate.",
+    "note": "Drops 'capability' before gap; same technical gap.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "strengthened",
+    "old_quote": "We set the proof point as a 4 m column test in made ground with a 1.5 m head and an 18-hour load check.",
+    "new_quote": "The proof point was a 4 m column in made ground under a 1.5 m head, with an 18-hour load check and a 28-day core strength check.",
+    "note": "Adds 28-day core strength check to proof point.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "reworded",
+    "old_quote": "The advance would allow the same underpinning sequence to proceed without a 24-hour wait while lowering embodied carbon in the grout.",
+    "new_quote": "The advance would let the same underpinning sequence proceed without the 24-hour wait while lowering embodied carbon.",
+    "note": "Same advance; 'allow'/'let' and article changes.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N11"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Success also required no filter cake at the void entrance and no shrinkage crack above 0.05 mm.",
+    "note": "Adds success criteria: no filter cake and shrinkage crack ≤0.05 mm.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   }
+  ]
+ }
+}

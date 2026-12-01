@@ -1,0 +1,244 @@
+{
+ "key": "ac326e56fb7c19ce31bf",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:33:42",
+ "seconds": 33.2,
+ "attempt": 1,
+ "meta": {
+  "pair": "N086",
+  "project": "Clause-level obligation extraction and regulatory drift detection"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Clause-level obligation extraction and regulatory drift detection\nProject in the AMENDED claim: Clause-level obligation extraction and regulatory drift detection\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO1: At 1 February 2024 our contract review tooling (product code LXB-2) relied on a curated library of 340 regex and keyword clause patterns with a BM25 retrieval layer.\nO2: Measured against our internal gold set of 1,200 clauses drawn from 180 executed agreements, it scored F1 0.71 on clause identification but only 0.58 on obligation attributes (obligor, action, trigger, deadline, governing law), and 0.44 on conditional obligations.\nO3: We had also trialled a hosted large-language-model endpoint (Northgate Meridian API v3) in a sandbox: attribute F1 rose to 0.83, but re-running identical inputs at temperature 0 changed the extracted attribute in 12.4% of clauses, and span-level citation precision was 0.64, meaning roughly a third of citations could not be located in the source text.\nO4: Published encoder baselines we reproduced (RoBERTa-base fine-tuned on the LEDGAR clause taxonomy, and a ContractNLI-style entailment classifier) gave 0.79 clause F1 and 0.67 entailment accuracy respectively, both below the 0.90 we needed for unattended review; neither produced character-level provenance.\nO5: No method we could find gave a per-clause drift signal with a bounded false-positive rate.\nNEW sentences not present unchanged in the original:\nN1: At 1 February 2024 our contract review tooling (LXB-2) used a curated library of 340 regex and keyword clause patterns with a BM25 retrieval layer.\nN2: On our internal gold set of 1,200 clauses from 180 executed agreements it scored F1 0.71 for clause identification, 0.58 for obligation attributes (obligor, action, trigger, deadline, governing law) and 0.44 for conditional obligations.\nN3: A sandbox trial of a hosted large-language-model endpoint (Northgate Meridian API v3) raised attribute F1 to 0.83, but identical inputs at temperature 0 changed the extracted attribute in 12.4% of clauses; span-level citation precision was 0.64, so roughly a third of citations could not be located in the source text.\nN4: Reproduced published encoder baselines (RoBERTa-base fine-tuned on the LEDGAR clause taxonomy; a ContractNLI-style entailment classifier) gave 0.79 clause F1 and 0.67 entailment accuracy, both below the 0.90 required for unattended review, and neither produced character-level provenance.\nN5: We found no method that gave a per-clause drift signal with a bounded false-positive rate.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO6: We set out to deliver a measurable capability step over the 1 February 2024 baseline: a span-grounded extraction pipeline reaching at least 0.90 F1 on obligation attributes across both house-template and third-party paper, with no more than 0.5% of extracted attributes unsupported by a character-level citation, run-to-run variation of 1% or less at fixed seed, and p95 latency of 900 ms or less for a 40-page agreement on a 4-vCPU node.\nO7: Beyond extraction, we sought a drift detector that would raise a typed change event when a counterparty's obligation set moved relative to the previous executed version, at recall of at least 0.85 with no more than 0.10 false positives per clause per quarter, and that would explain each event by reference to the two source spans.\nO8: The capability gap was therefore not accuracy in isolation but the combination of determinism, provenance and a calibrated change signal, a combination none of the reproduced baselines approached, and which had to hold on conditional and cross-referenced obligations where our existing pattern library scored 0.44 F1.\nNEW sentences not present unchanged in the original:\nN6: We sought a measurable step over the 1 February 2024 baseline: a span-grounded extraction pipeline at 0.90 F1 or better on obligation attributes across house-template and third-party paper; no more than 0.5% of extracted attributes unsupported by a character-level citation; run-to-run variation of 1% or less at fixed seed; and p95 latency of 900 ms or less for a 40-page agreement on a 4-vCPU node.\nN7: Beyond extraction, we sought a drift detector that raises a typed change event when a counterparty's obligation set moves against the previous executed version, at recall of 0.85 or better with no more than 0.10 false positives per clause per quarter, explaining each event by the two source spans.\nN8: The gap was not accuracy alone but the combination of determinism, provenance and a calibrated change signal, which none of the reproduced baselines approached and which had to hold on conditional and cross-referenced obligations where the pattern library scored 0.44 F1.\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO9: Three things were not resolvable from published work.\nO10: First, whether constraining the decoder with a grammar over our clause schema would suppress unsupported spans without collapsing recall on conditional obligations; the published work we could reproduce reported schema-constrained generation but not its interaction with nested conditions, and we could not predict from first principles whether the loss would be recoverable.\nO11: Second, whether a verifier that required every attribute to map to a source span could be made sensitive enough to catch fabricated attributes at a false-rejection rate low enough for production; there is no accepted calibration method for that trade-off, so it had to be measured.\nO12: Third, whether drift could be detected without re-embedding the whole corpus each time, which was the only approach the literature described and which we could not afford to run.\nO13: The threshold at which a clause difference should count as material, a change of obligor versus a rewording, is a judgement we could not source externally and had to establish empirically against annotated version pairs.\nNEW sentences not present unchanged in the original:\nN9: Whether a decoder constrained by a grammar over our clause schema would suppress unsupported spans without collapsing recall on conditional obligations.\nN10: Published work we could reproduce reported schema-constrained generation but not its interaction with nested conditions, and we could not predict whether the loss would be recoverable.\nN11: Whether a verifier requiring every attribute to map to a source span could be sensitive enough to catch fabricated attributes at a false-rejection rate low enough for production.\nN12: No accepted calibration method exists for that trade-off, so it had to be measured.\nN13: Whether drift could be detected without re-embedding the whole corpus each time, the only approach the literature described and one we could not afford to run.\nN14: The threshold at which a clause difference counts as material — a change of obligor versus a rewording — is a judgement we could not source externally and had to establish empirically against annotated version pairs.",
+ "usage": {
+  "completion_tokens": 7973,
+  "prompt_tokens": 2515,
+  "total_tokens": 10488,
+  "completion_tokens_details": {
+   "reasoning_tokens": 5798
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1747
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\"],\"new\":[\"N1\"],\"label\":\"reworded\",\"old_quote\":\"At 1 February 2024 our contract review tooling (product code LXB-2) relied on a curated library of 340 regex and keyword clause patterns with a BM25 retrieval layer.\",\"new_quote\":\"At 1 February 2024 our contract review tooling (LXB-2) used a curated library of 340 regex and keyword clause patterns with a BM25 retrieval layer.\",\"note\":\"Minor wording change; same baseline tooling and pattern library.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N2\"],\"label\":\"reworded\",\"old_quote\":\"Measured against our internal gold set of 1,200 clauses drawn from 180 executed agreements, it scored F1 0.71 on clause identification but only 0.58 on obligation attributes (obligor, action, trigger, deadline, governing law), and 0.44 on conditional obligations.\",\"new_quote\":\"On our internal gold set of 1,200 clauses from 180 executed agreements it scored F1 0.71 for clause identification, 0.58 for obligation attributes (obligor, action, trigger, deadline, governing law) and 0.44 for conditional obligations.\",\"note\":\"Metrics and gold-set facts unchanged; sentence rephrased.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N3\"],\"label\":\"reworded\",\"old_quote\":\"We had also trialled a hosted large-language-model endpoint (Northgate Meridian API v3) in a sandbox: attribute F1 rose to 0.83, but re-running identical inputs at temperature 0 changed the extracted attribute in 12.4% of clauses, and span-level citation precision was 0.64, meaning roughly a third of citations could not be located in the source text.\",\"new_quote\":\"A sandbox trial of a hosted large-language-model endpoint (Northgate Meridian API v3) raised attribute F1 to 0.83, but identical inputs at temperature 0 changed the extracted attribute in 12.4% of clauses; span-level citation precision was 0.64, so roughly a third of citations could not be located in the source text.\",\"note\":\"Sandbox trial and metrics unchanged; wording rephrased.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N4\"],\"label\":\"reworded\",\"old_quote\":\"Published encoder baselines we reproduced (RoBERTa-base fine-tuned on the LEDGAR clause taxonomy, and a ContractNLI-style entailment classifier) gave 0.79 clause F1 and 0.67 entailment accuracy respectively, both below the 0.90 we needed for unattended review; neither produced character-level provenance.\",\"new_quote\":\"Reproduced published encoder baselines (RoBERTa-base fine-tuned on the LEDGAR clause taxonomy; a ContractNLI-style entailment classifier) gave 0.79 clause F1 and 0.67 entailment accuracy, both below the 0.90 required for unattended review, and neither produced character-level provenance.\",\"note\":\"Encoder baseline results unchanged; grammar and wording adjusted.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N5\"],\"label\":\"reworded\",\"old_quote\":\"No method we could find gave a per-clause drift signal with a bounded false-positive rate.\",\"new_quote\":\"We found no method that gave a per-clause drift signal with a bounded false-positive rate.\",\"note\":\"Same finding about no drift method located; wording reordered.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[\"N6\"],\"label\":\"reworded\",\"old_quote\":\"We set out to deliver a measurable capability step over the 1 February 2024 baseline: a span-grounded extraction pipeline reaching at least 0.90 F1 on obligation attributes across both house-template and third-party paper, with no more than 0.5% of extracted attributes unsupported by a character-level citation, run-to-run variation of 1% or less at fixed seed, and p95 latency of 900 ms or less for a 40-page agreement on a 4-vCPU node.\",\"new_quote\":\"We sought a measurable step over the 1 February 2024 baseline: a span-grounded extraction pipeline at 0.90 F1 or better on obligation attributes across house-template and third-party paper; no more than 0.5% of extracted attributes unsupported by a character-level citation; run-to-run variation of 1% or less at fixed seed; and p95 latency of 900 ms or less for a 40-page agreement on a 4-vCPU node.\",\"note\":\"Target metrics unchanged; objective wording rephrased.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N7\"],\"label\":\"reworded\",\"old_quote\":\"Beyond extraction, we sought a drift detector that would raise a typed change event when a counterparty's obligation set moved relative to the previous executed version, at recall of at least 0.85 with no more than 0.10 false positives per clause per quarter, and that would explain each event by reference to the two source spans.\",\"new_quote\":\"Beyond extraction, we sought a drift detector that raises a typed change event when a counterparty's obligation set moves against the previous executed version, at recall of 0.85 or better with no more than 0.10 false positives per clause per quarter, explaining each event by the two source spans.\",\"note\":\"Drift-detector targets unchanged; wording rephrased.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[\"N8\"],\"label\":\"reworded\",\"old_quote\":\"The capability gap was therefore not accuracy in isolation but the combination of determinism, provenance and a calibrated change signal, a combination none of the reproduced baselines approached, and which had to hold on conditional and cross-referenced obligations where our existing pattern library scored 0.44 F1.\",\"new_quote\":\"The gap was not accuracy alone but the combination of determinism, provenance and a calibrated change signal, which none of the reproduced baselines approached and which had to hold on conditional and cross-referenced obligations where the pattern library scored 0.44 F1.\",\"note\":\"Gap characterization and 0.44 F1 point unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[],\"label\":\"removed\",\"old_quote\":\"Three things were not resolvable from published work.\",\"new_quote\":\"\",\"note\":\"Opening sentence about three unresolvable things is removed.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O10\"],\"new\":[\"N9\"],\"label\":\"reworded\",\"old_quote\":\"whether constraining the decoder with a grammar over our clause schema would suppress unsupported spans without collapsing recall on conditional obligations\",\"new_quote\":\"Whether a decoder constrained by a grammar over our clause schema would suppress unsupported spans without collapsing recall on conditional obligations.\",\"note\":\"First uncertainty rephrased; technical question unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O10\"],\"new\":[\"N10\"],\"label\":\"reworded\",\"old_quote\":\"the published work we could reproduce reported schema-constrained generation but not its interaction with nested conditions, and we could not predict from first principles whether the loss would be recoverable.\",\"new_quote\":\"Published work we could reproduce reported schema-constrained generation but not its interaction with nested conditions, and we could not predict whether the loss would be recoverable.\",\"note\":\"Supporting rationale rephrased; drops 'from first principles' phrasing.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O11\"],\"new\":[\"N11\"],\"label\":\"reworded\",\"old_quote\":\"whether a verifier that required every attribute to map to a source span could be made sensitive enough to catch fabricated attributes at a false-rejection rate low enough for production\",\"new_quote\":\"Whether a verifier requiring every attribute to map to a source span could be sensitive enough to catch fabricated attributes at a false-rejection rate low enough for production.\",\"note\":\"Second uncertainty rephrased; verifier requirement unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O11\"],\"new\":[\"N12\"],\"label\":\"reworded\",\"old_quote\":\"there is no accepted calibration method for that trade-off, so it had to be measured.\",\"new_quote\":\"No accepted calibration method exists for that trade-off, so it had to be measured.\",\"note\":\"Calibration-method point rephrased; meaning unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O12\"],\"new\":[\"N13\"],\"label\":\"reworded\",\"old_quote\":\"Third, whether drift could be detected without re-embedding the whole corpus each time, which was the only approach the literature described and which we could not afford to run.\",\"new_quote\":\"Whether drift could be detected without re-embedding the whole corpus each time, the only approach the literature described and one we could not afford to run.\",\"note\":\"Third uncertainty rephrased; drift-detection constraint unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O13\"],\"new\":[\"N14\"],\"label\":\"reworded\",\"old_quote\":\"The threshold at which a clause difference should count as material, a change of obligor versus a rewording, is a judgement we could not source externally and had to establish empirically against annotated version pairs.\",\"new_quote\":\"The threshold at which a clause difference counts as material — a change of obligor versus a rewording — is a judgement we could not source externally and had to establish empirically against annotated version pairs.\",\"note\":\"Threshold/judgement statement rephrased; meaning unchanged.\",\"tags\":[],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "At 1 February 2024 our contract review tooling (product code LXB-2) relied on a curated library of 340 regex and keyword clause patterns with a BM25 retrieval layer.",
+    "new_quote": "At 1 February 2024 our contract review tooling (LXB-2) used a curated library of 340 regex and keyword clause patterns with a BM25 retrieval layer.",
+    "note": "Minor wording change; same baseline tooling and pattern library.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "Measured against our internal gold set of 1,200 clauses drawn from 180 executed agreements, it scored F1 0.71 on clause identification but only 0.58 on obligation attributes (obligor, action, trigger, deadline, governing law), and 0.44 on conditional obligations.",
+    "new_quote": "On our internal gold set of 1,200 clauses from 180 executed agreements it scored F1 0.71 for clause identification, 0.58 for obligation attributes (obligor, action, trigger, deadline, governing law) and 0.44 for conditional obligations.",
+    "note": "Metrics and gold-set facts unchanged; sentence rephrased.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "We had also trialled a hosted large-language-model endpoint (Northgate Meridian API v3) in a sandbox: attribute F1 rose to 0.83, but re-running identical inputs at temperature 0 changed the extracted attribute in 12.4% of clauses, and span-level citation precision was 0.64, meaning roughly a third of citations could not be located in the source text.",
+    "new_quote": "A sandbox trial of a hosted large-language-model endpoint (Northgate Meridian API v3) raised attribute F1 to 0.83, but identical inputs at temperature 0 changed the extracted attribute in 12.4% of clauses; span-level citation precision was 0.64, so roughly a third of citations could not be located in the source text.",
+    "note": "Sandbox trial and metrics unchanged; wording rephrased.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "Published encoder baselines we reproduced (RoBERTa-base fine-tuned on the LEDGAR clause taxonomy, and a ContractNLI-style entailment classifier) gave 0.79 clause F1 and 0.67 entailment accuracy respectively, both below the 0.90 we needed for unattended review; neither produced character-level provenance.",
+    "new_quote": "Reproduced published encoder baselines (RoBERTa-base fine-tuned on the LEDGAR clause taxonomy; a ContractNLI-style entailment classifier) gave 0.79 clause F1 and 0.67 entailment accuracy, both below the 0.90 required for unattended review, and neither produced character-level provenance.",
+    "note": "Encoder baseline results unchanged; grammar and wording adjusted.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "No method we could find gave a per-clause drift signal with a bounded false-positive rate.",
+    "new_quote": "We found no method that gave a per-clause drift signal with a bounded false-positive rate.",
+    "note": "Same finding about no drift method located; wording reordered.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "reworded",
+    "old_quote": "We set out to deliver a measurable capability step over the 1 February 2024 baseline: a span-grounded extraction pipeline reaching at least 0.90 F1 on obligation attributes across both house-template and third-party paper, with no more than 0.5% of extracted attributes unsupported by a character-level citation, run-to-run variation of 1% or less at fixed seed, and p95 latency of 900 ms or less for a 40-page agreement on a 4-vCPU node.",
+    "new_quote": "We sought a measurable step over the 1 February 2024 baseline: a span-grounded extraction pipeline at 0.90 F1 or better on obligation attributes across house-template and third-party paper; no more than 0.5% of extracted attributes unsupported by a character-level citation; run-to-run variation of 1% or less at fixed seed; and p95 latency of 900 ms or less for a 40-page agreement on a 4-vCPU node.",
+    "note": "Target metrics unchanged; objective wording rephrased.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "Beyond extraction, we sought a drift detector that would raise a typed change event when a counterparty's obligation set moved relative to the previous executed version, at recall of at least 0.85 with no more than 0.10 false positives per clause per quarter, and that would explain each event by reference to the two source spans.",
+    "new_quote": "Beyond extraction, we sought a drift detector that raises a typed change event when a counterparty's obligation set moves against the previous executed version, at recall of 0.85 or better with no more than 0.10 false positives per clause per quarter, explaining each event by the two source spans.",
+    "note": "Drift-detector targets unchanged; wording rephrased.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "The capability gap was therefore not accuracy in isolation but the combination of determinism, provenance and a calibrated change signal, a combination none of the reproduced baselines approached, and which had to hold on conditional and cross-referenced obligations where our existing pattern library scored 0.44 F1.",
+    "new_quote": "The gap was not accuracy alone but the combination of determinism, provenance and a calibrated change signal, which none of the reproduced baselines approached and which had to hold on conditional and cross-referenced obligations where the pattern library scored 0.44 F1.",
+    "note": "Gap characterization and 0.44 F1 point unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [],
+    "label": "removed",
+    "old_quote": "Three things were not resolvable from published work.",
+    "new_quote": "",
+    "note": "Opening sentence about three unresolvable things is removed.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "reworded",
+    "old_quote": "whether constraining the decoder with a grammar over our clause schema would suppress unsupported spans without collapsing recall on conditional obligations",
+    "new_quote": "Whether a decoder constrained by a grammar over our clause schema would suppress unsupported spans without collapsing recall on conditional obligations.",
+    "note": "First uncertainty rephrased; technical question unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "reworded",
+    "old_quote": "the published work we could reproduce reported schema-constrained generation but not its interaction with nested conditions, and we could not predict from first principles whether the loss would be recoverable.",
+    "new_quote": "Published work we could reproduce reported schema-constrained generation but not its interaction with nested conditions, and we could not predict whether the loss would be recoverable.",
+    "note": "Supporting rationale rephrased; drops 'from first principles' phrasing.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "reworded",
+    "old_quote": "whether a verifier that required every attribute to map to a source span could be made sensitive enough to catch fabricated attributes at a false-rejection rate low enough for production",
+    "new_quote": "Whether a verifier requiring every attribute to map to a source span could be sensitive enough to catch fabricated attributes at a false-rejection rate low enough for production.",
+    "note": "Second uncertainty rephrased; verifier requirement unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "reworded",
+    "old_quote": "there is no accepted calibration method for that trade-off, so it had to be measured.",
+    "new_quote": "No accepted calibration method exists for that trade-off, so it had to be measured.",
+    "note": "Calibration-method point rephrased; meaning unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N13"
+    ],
+    "label": "reworded",
+    "old_quote": "Third, whether drift could be detected without re-embedding the whole corpus each time, which was the only approach the literature described and which we could not afford to run.",
+    "new_quote": "Whether drift could be detected without re-embedding the whole corpus each time, the only approach the literature described and one we could not afford to run.",
+    "note": "Third uncertainty rephrased; drift-detection constraint unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N14"
+    ],
+    "label": "reworded",
+    "old_quote": "The threshold at which a clause difference should count as material, a change of obligor versus a rewording, is a judgement we could not source externally and had to establish empirically against annotated version pairs.",
+    "new_quote": "The threshold at which a clause difference counts as material — a change of obligor versus a rewording — is a judgement we could not source externally and had to establish empirically against annotated version pairs.",
+    "note": "Threshold/judgement statement rephrased; meaning unchanged.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

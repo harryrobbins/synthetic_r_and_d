@@ -1,0 +1,218 @@
+{
+ "key": "5a64512d56ec1658250f",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:35:18",
+ "seconds": 47.2,
+ "attempt": 1,
+ "meta": {
+  "pair": "N091",
+  "project": "Query routing for retrieval-augmented long-document assistants"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Query routing for retrieval-augmented long-document assistants\nProject in the AMENDED claim: Query routing for retrieval-augmented long-document assistants\n\n### field_science_technology (Field of science or technology)\nOLD sentences not present unchanged in the amended text:\nO1: Computer science – retrieval routing and context selection for language-model assistants\nNEW sentences not present unchanged in the original:\nN1: Computer science – query routing and context selection for retrieval-augmented language-model assistants\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO2: In April 2023 the baseline combined BM25 with a 768-dimension bi-encoder and top-5 passage concatenation.\nO3: On our 1,200-question internal benchmark, recall@10 was 0.62, answer exact match 31%, unsupported-answer rate 18% and p95 latency 1.9 s on an 8-vCPU worker.\nO4: The corpus mixed tables, clauses and prose across 42,000 chunks, with 7:1 imbalance between prose and table questions.\nO5: Published hybrid-retrieval results, including benchmark studies, showed dense–sparse gains varying by query type; published reranking work reported 4–9 point recall gains but at 2–3× latency.\nO6: No published method gave a reliable routing rule for our mix, so we treated the baseline as a measured starting point rather than a deployable design.\nNEW sentences not present unchanged in the original:\nN2: When the work began in April 2023, the baseline against which progress was to be measured combined BM25 with a 768-dimension bi-encoder and the concatenation of the top five passages.\nN3: Measured on our internal benchmark of 1,200 questions, recall@10 stood at 0.62, answer exact match at 31%, the unsupported-answer rate at 18% and p95 latency at 1.9 s on an eight-vCPU worker.\nN4: The corpus from which retrieval drew comprised 42,000 chunks spanning tables, clauses and prose, with a 7:1 imbalance between prose and table questions.\nN5: Published hybrid-retrieval studies, including benchmark comparisons, indicated that dense–sparse gains vary materially with query type, while published reranking work reported recall improvements of 4–9 points at 2–3× latency.\nN6: No published method offered a routing rule on which we could rely for a corpus of this composition, and we therefore treated the baseline as a measured starting point rather than as a deployable design.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO7: We sought a learned query router that selected sparse, dense or cascade retrieval per query and allocated a fixed 4,096-token context window without exceeding 800 ms p95.\nO8: The measurable gap was recall@10 ≥0.78, exact match ≥45%, unsupported-answer rate ≤8% and no more than 2% drop on table-heavy queries compared with the April baseline.\nO9: That capability did not exist in our stack and could not be bought as a configuration change; the advance required new routing logic, a shard-aware candidate set and a calibrated threshold trained on our own query distribution.\nNEW sentences not present unchanged in the original:\nN7: We sought to develop a learned query router that would select sparse, dense or cascade retrieval on a per-query basis and allocate a fixed 4,096-token context window without exceeding 800 ms at p95.\nN8: The capability gap was to be demonstrated against measurable thresholds: recall@10 of at least 0.78, exact match of at least 45%, an unsupported-answer rate of no more than 8%, and a deterioration of no more than 2% on table-heavy queries relative to the April baseline.\nN9: That capability did not exist within our stack and could not be procured as a configuration change; securing the advance required new routing logic, a shard-aware candidate set and a calibrated threshold trained on our own query distribution.\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO10: It was uncertain whether a lightweight classifier could separate table-heavy from prose queries before retrieval, because our labelled query set had only 1,200 examples and class imbalance 7:1.\nO11: Published work gave no rule for when cascade retrieval saves latency without losing recall on short legal-style questions.\nO12: We could not predict whether routing errors would compound with re-ranking or whether a 4,096-token window would truncate evidence in multi-clause documents.\nO13: A further unknown was whether shard-aware pruning would preserve rare intents when the index was split by document family; the interaction between sharding and dense recall had not been characterised on our corpus.\nNEW sentences not present unchanged in the original:\nN10: It could not be assumed that a lightweight classifier would separate table-heavy from prose queries ahead of retrieval, since our labelled query set contained only 1,200 examples and displayed a 7:1 class imbalance.\nN11: The published literature offered no rule indicating when cascade retrieval would save latency without sacrificing recall on short legal-style questions.\nN12: Nor was it possible to predict whether routing errors would compound once re-ranking was applied, or whether a 4,096-token window would truncate the evidence required in multi-clause documents.\nN13: A further question, unresolved in the published work, was whether shard-aware pruning would preserve rare intents once the index was partitioned by document family; the interaction between sharding and dense recall had not been characterised on a corpus of our kind.",
+ "usage": {
+  "completion_tokens": 9377,
+  "prompt_tokens": 2175,
+  "total_tokens": 11552,
+  "completion_tokens_details": {
+   "reasoning_tokens": 7682
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1407
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\"],\"new\":[\"N1\"],\"label\":\"reworded\",\"old_quote\":\"Computer science – retrieval routing and context selection for language-model assistants\",\"new_quote\":\"Computer science – query routing and context selection for retrieval-augmented language-model assistants\",\"note\":\"Field rephrased as query routing for retrieval-augmented assistants.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N2\"],\"label\":\"strengthened\",\"old_quote\":\"In April 2023 the baseline combined BM25 with a 768-dimension bi-encoder and top-5 passage concatenation.\",\"new_quote\":\"When the work began in April 2023, the baseline against which progress was to be measured combined BM25 with a 768-dimension bi-encoder and the concatenation of the top five passages.\",\"note\":\"Adds that baseline was the progress measurement reference.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N3\"],\"label\":\"reworded\",\"old_quote\":\"On our 1,200-question internal benchmark, recall@10 was 0.62, answer exact match 31%, unsupported-answer rate 18% and p95 latency 1.9 s on an 8-vCPU worker.\",\"new_quote\":\"Measured on our internal benchmark of 1,200 questions, recall@10 stood at 0.62, answer exact match at 31%, the unsupported-answer rate at 18% and p95 latency at 1.9 s on an eight-vCPU worker.\",\"note\":\"Reworded; benchmark metrics and figures unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N4\"],\"label\":\"reworded\",\"old_quote\":\"The corpus mixed tables, clauses and prose across 42,000 chunks, with 7:1 imbalance between prose and table questions.\",\"new_quote\":\"The corpus from which retrieval drew comprised 42,000 chunks spanning tables, clauses and prose, with a 7:1 imbalance between prose and table questions.\",\"note\":\"Reworded; corpus size, composition and imbalance unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N5\"],\"label\":\"strengthened\",\"old_quote\":\"Published hybrid-retrieval results, including benchmark studies, showed dense–sparse gains varying by query type; published reranking work reported 4–9 point recall gains but at 2–3× latency.\",\"new_quote\":\"Published hybrid-retrieval studies, including benchmark comparisons, indicated that dense–sparse gains vary materially with query type, while published reranking work reported recall improvements of 4–9 points at 2–3× latency.\",\"note\":\"Adds that dense–sparse gains vary materially.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[\"N6\"],\"label\":\"reworded\",\"old_quote\":\"No published method gave a reliable routing rule for our mix, so we treated the baseline as a measured starting point rather than a deployable design.\",\"new_quote\":\"No published method offered a routing rule on which we could rely for a corpus of this composition, and we therefore treated the baseline as a measured starting point rather than as a deployable design.\",\"note\":\"Reworded; no published routing rule and baseline framing unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N7\"],\"label\":\"reworded\",\"old_quote\":\"We sought a learned query router that selected sparse, dense or cascade retrieval per query and allocated a fixed 4,096-token context window without exceeding 800 ms p95.\",\"new_quote\":\"We sought to develop a learned query router that would select sparse, dense or cascade retrieval on a per-query basis and allocate a fixed 4,096-token context window without exceeding 800 ms at p95.\",\"note\":\"Reworded; router aims, token window and latency target unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[\"N8\"],\"label\":\"strengthened\",\"old_quote\":\"The measurable gap was recall@10 ≥0.78, exact match ≥45%, unsupported-answer rate ≤8% and no more than 2% drop on table-heavy queries compared with the April baseline.\",\"new_quote\":\"The capability gap was to be demonstrated against measurable thresholds: recall@10 of at least 0.78, exact match of at least 45%, an unsupported-answer rate of no more than 8%, and a deterioration of no more than 2% on table-heavy queries relative to the April baseline.\",\"note\":\"Frames thresholds as a capability gap to be demonstrated.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N9\"],\"label\":\"reworded\",\"old_quote\":\"That capability did not exist in our stack and could not be bought as a configuration change; the advance required new routing logic, a shard-aware candidate set and a calibrated threshold trained on our own query distribution.\",\"new_quote\":\"That capability did not exist within our stack and could not be procured as a configuration change; securing the advance required new routing logic, a shard-aware candidate set and a calibrated threshold trained on our own query distribution.\",\"note\":\"Reworded; capability gap and required new components unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O10\"],\"new\":[\"N10\"],\"label\":\"reworded\",\"old_quote\":\"It was uncertain whether a lightweight classifier could separate table-heavy from prose queries before retrieval, because our labelled query set had only 1,200 examples and class imbalance 7:1.\",\"new_quote\":\"It could not be assumed that a lightweight classifier would separate table-heavy from prose queries ahead of retrieval, since our labelled query set contained only 1,200 examples and displayed a 7:1 class imbalance.\",\"note\":\"Reworded; classifier uncertainty, examples and imbalance unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O11\"],\"new\":[\"N11\"],\"label\":\"reworded\",\"old_quote\":\"Published work gave no rule for when cascade retrieval saves latency without losing recall on short legal-style questions.\",\"new_quote\":\"The published literature offered no rule indicating when cascade retrieval would save latency without sacrificing recall on short legal-style questions.\",\"note\":\"Reworded; literature gap on cascade latency and recall unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O12\"],\"new\":[\"N12\"],\"label\":\"reworded\",\"old_quote\":\"We could not predict whether routing errors would compound with re-ranking or whether a 4,096-token window would truncate evidence in multi-clause documents.\",\"new_quote\":\"Nor was it possible to predict whether routing errors would compound once re-ranking was applied, or whether a 4,096-token window would truncate the evidence required in multi-clause documents.\",\"note\":\"Reworded; routing-error and truncation uncertainties unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O13\"],\"new\":[\"N13\"],\"label\":\"strengthened\",\"old_quote\":\"A further unknown was whether shard-aware pruning would preserve rare intents when the index was split by document family; the interaction between sharding and dense recall had not been characterised on our corpus.\",\"new_quote\":\"A further question, unresolved in the published work, was whether shard-aware pruning would preserve rare intents once the index was partitioned by document family; the interaction between sharding and dense recall had not been characterised on a corpus of our kind.\",\"note\":\"Adds literature gap and broadens corpus characterization.\",\"tags\":[],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "Computer science – retrieval routing and context selection for language-model assistants",
+    "new_quote": "Computer science – query routing and context selection for retrieval-augmented language-model assistants",
+    "note": "Field rephrased as query routing for retrieval-augmented assistants.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "strengthened",
+    "old_quote": "In April 2023 the baseline combined BM25 with a 768-dimension bi-encoder and top-5 passage concatenation.",
+    "new_quote": "When the work began in April 2023, the baseline against which progress was to be measured combined BM25 with a 768-dimension bi-encoder and the concatenation of the top five passages.",
+    "note": "Adds that baseline was the progress measurement reference.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "On our 1,200-question internal benchmark, recall@10 was 0.62, answer exact match 31%, unsupported-answer rate 18% and p95 latency 1.9 s on an 8-vCPU worker.",
+    "new_quote": "Measured on our internal benchmark of 1,200 questions, recall@10 stood at 0.62, answer exact match at 31%, the unsupported-answer rate at 18% and p95 latency at 1.9 s on an eight-vCPU worker.",
+    "note": "Reworded; benchmark metrics and figures unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "The corpus mixed tables, clauses and prose across 42,000 chunks, with 7:1 imbalance between prose and table questions.",
+    "new_quote": "The corpus from which retrieval drew comprised 42,000 chunks spanning tables, clauses and prose, with a 7:1 imbalance between prose and table questions.",
+    "note": "Reworded; corpus size, composition and imbalance unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "strengthened",
+    "old_quote": "Published hybrid-retrieval results, including benchmark studies, showed dense–sparse gains varying by query type; published reranking work reported 4–9 point recall gains but at 2–3× latency.",
+    "new_quote": "Published hybrid-retrieval studies, including benchmark comparisons, indicated that dense–sparse gains vary materially with query type, while published reranking work reported recall improvements of 4–9 points at 2–3× latency.",
+    "note": "Adds that dense–sparse gains vary materially.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "reworded",
+    "old_quote": "No published method gave a reliable routing rule for our mix, so we treated the baseline as a measured starting point rather than a deployable design.",
+    "new_quote": "No published method offered a routing rule on which we could rely for a corpus of this composition, and we therefore treated the baseline as a measured starting point rather than as a deployable design.",
+    "note": "Reworded; no published routing rule and baseline framing unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "We sought a learned query router that selected sparse, dense or cascade retrieval per query and allocated a fixed 4,096-token context window without exceeding 800 ms p95.",
+    "new_quote": "We sought to develop a learned query router that would select sparse, dense or cascade retrieval on a per-query basis and allocate a fixed 4,096-token context window without exceeding 800 ms at p95.",
+    "note": "Reworded; router aims, token window and latency target unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "strengthened",
+    "old_quote": "The measurable gap was recall@10 ≥0.78, exact match ≥45%, unsupported-answer rate ≤8% and no more than 2% drop on table-heavy queries compared with the April baseline.",
+    "new_quote": "The capability gap was to be demonstrated against measurable thresholds: recall@10 of at least 0.78, exact match of at least 45%, an unsupported-answer rate of no more than 8%, and a deterioration of no more than 2% on table-heavy queries relative to the April baseline.",
+    "note": "Frames thresholds as a capability gap to be demonstrated.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "reworded",
+    "old_quote": "That capability did not exist in our stack and could not be bought as a configuration change; the advance required new routing logic, a shard-aware candidate set and a calibrated threshold trained on our own query distribution.",
+    "new_quote": "That capability did not exist within our stack and could not be procured as a configuration change; securing the advance required new routing logic, a shard-aware candidate set and a calibrated threshold trained on our own query distribution.",
+    "note": "Reworded; capability gap and required new components unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "reworded",
+    "old_quote": "It was uncertain whether a lightweight classifier could separate table-heavy from prose queries before retrieval, because our labelled query set had only 1,200 examples and class imbalance 7:1.",
+    "new_quote": "It could not be assumed that a lightweight classifier would separate table-heavy from prose queries ahead of retrieval, since our labelled query set contained only 1,200 examples and displayed a 7:1 class imbalance.",
+    "note": "Reworded; classifier uncertainty, examples and imbalance unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "reworded",
+    "old_quote": "Published work gave no rule for when cascade retrieval saves latency without losing recall on short legal-style questions.",
+    "new_quote": "The published literature offered no rule indicating when cascade retrieval would save latency without sacrificing recall on short legal-style questions.",
+    "note": "Reworded; literature gap on cascade latency and recall unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "reworded",
+    "old_quote": "We could not predict whether routing errors would compound with re-ranking or whether a 4,096-token window would truncate evidence in multi-clause documents.",
+    "new_quote": "Nor was it possible to predict whether routing errors would compound once re-ranking was applied, or whether a 4,096-token window would truncate the evidence required in multi-clause documents.",
+    "note": "Reworded; routing-error and truncation uncertainties unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N13"
+    ],
+    "label": "strengthened",
+    "old_quote": "A further unknown was whether shard-aware pruning would preserve rare intents when the index was split by document family; the interaction between sharding and dense recall had not been characterised on our corpus.",
+    "new_quote": "A further question, unresolved in the published work, was whether shard-aware pruning would preserve rare intents once the index was partitioned by document family; the interaction between sharding and dense recall had not been characterised on a corpus of our kind.",
+    "note": "Adds literature gap and broadens corpus characterization.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

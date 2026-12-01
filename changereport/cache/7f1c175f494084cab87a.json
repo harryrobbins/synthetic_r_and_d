@@ -1,0 +1,176 @@
+{
+ "key": "7f1c175f494084cab87a",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:38:10",
+ "seconds": 11.6,
+ "attempt": 1,
+ "meta": {
+  "pair": "L007v3",
+  "project": "CAIRN, replicated clinical-state layer for intermittently connected hospital sites"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: CAIRN, replicated clinical-state layer for intermittently connected hospital sites\nProject in the AMENDED claim: CAIRN, replicated clinical-state layer for intermittently connected hospital sites\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO10: (1) Whether exclusive allocation of named beds could be made partition-tolerant using pre-allocated reservation ranges while keeping utilisation above 90% of the bed pool; published escrow schemes did not address named, heterogeneous resources.\nO11: (2) Whether delta-state CRDT metadata could be garbage-collected safely when sites are down for hours and causal stability cannot be established; initial prototypes grew state at 38 MB per site per day.\nO12: (3) Whether hybrid logical clocks could provide a usable causal ordering with ward-device skew up to ±4.2 s without violating the escalation-monotonicity invariant.\nO13: (4) Whether anti-entropy reconciliation could meet the 10 s rejoin target on constrained hospital links (2 Mbit/s uplink at some community sites).\nNEW sentences not present unchanged in the original:\nN13: (1) Whether exclusive allocation of named beds could be made partition-tolerant using pre-allocated reservation ranges while keeping utilisation above 90% of the bed pool.\nN14: Published escrow schemes did not address named, heterogeneous resources.\nN15: (2) Whether delta-state CRDT metadata could be garbage-collected safely when sites are down for hours and causal stability cannot be established; early prototypes grew state at 38 MB per site per day.\nN16: (3) Whether hybrid logical clocks could give a usable causal ordering with ward-device skew up to ±4.2 s without violating the escalation-monotonicity invariant.\nN17: (4) Whether anti-entropy reconciliation could meet the 10 s rejoin target on constrained hospital links, such as the 2 Mbit/s uplink at some community sites.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO14: Uncertainty 1 was resolved on 21 February 2025 by a two-level reservation scheme (site quota ranges with lease-based recall), model-checked in TLA+ (2.1 billion states, no violation) and then run for 400 fault-injection hours with zero double allocations after the fix, against 0.7% of runs before it.\nO15: Uncertainty 2 was resolved on 27 March 2025 with a causal-stability-free garbage collector using epoch fences, reducing growth to 6.4 MB per site per day.\nO16: Uncertainty 3 was resolved on 16 May 2025 by bounding clock influence to a skew-tolerant tie-break only.\nO17: Uncertainty 4 was resolved on 18 July 2025 with Merkle-range anti-entropy; 99th percentile rejoin was 7.8 s at 40 sites.\nNEW sentences not present unchanged in the original:\nN18: Uncertainty 1 was resolved on 21 February 2025 by a two-level reservation scheme (site quota ranges with lease-based recall).\nN19: It was model-checked in TLA+ (2.1 billion states, no violation), then run for 400 fault-injection hours; after the fix there were zero double allocations, against 0.7% of runs before it.\nN20: Uncertainty 2 was resolved on 27 March 2025 with a causal-stability-free garbage collector using epoch fences, which reduced growth to 6.4 MB per site per day.\nN21: Uncertainty 3 was resolved on 16 May 2025 by letting clock influence reach only a skew-tolerant tie-break.\nN22: Uncertainty 4 was resolved on 18 July 2025 with Merkle-range anti-entropy, giving a 99th percentile rejoin of 7.8 s at 40 sites.",
+ "usage": {
+  "completion_tokens": 2738,
+  "prompt_tokens": 1792,
+  "total_tokens": 4530,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1555
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 1024
+  },
+  "prompt_cache_hit_tokens": 1024,
+  "prompt_cache_miss_tokens": 768
+ },
+ "raw_content": "{\"items\": [{\"old\": [\"O10\"], \"new\": [\"N13\"], \"label\": \"reworded\", \"old_quote\": \"(1) Whether exclusive allocation of named beds could be made partition-tolerant using pre-allocated reservation ranges while keeping utilisation above 90% of the bed pool; published escrow schemes did not address named, heterogeneous resources.\", \"new_quote\": \"(1) Whether exclusive allocation of named beds could be made partition-tolerant using pre-allocated reservation ranges while keeping utilisation above 90% of the bed pool.\", \"note\": \"Uncertainty 1 split into two sentences; wording otherwise unchanged.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O10\"], \"new\": [\"N14\"], \"label\": \"reworded\", \"old_quote\": \"published escrow schemes did not address named, heterogeneous resources.\", \"new_quote\": \"Published escrow schemes did not address named, heterogeneous resources.\", \"note\": \"Same statement now stands as its own sentence.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O11\"], \"new\": [\"N15\"], \"label\": \"reworded\", \"old_quote\": \"initial prototypes grew state at 38 MB per site per day.\", \"new_quote\": \"early prototypes grew state at 38 MB per site per day.\", \"note\": \"\\\"Initial prototypes\\\" becomes \\\"early prototypes\\\"; figures unchanged.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O12\"], \"new\": [\"N16\"], \"label\": \"reworded\", \"old_quote\": \"Whether hybrid logical clocks could provide a usable causal ordering with ward-device skew up to ±4.2 s without violating the escalation-monotonicity invariant.\", \"new_quote\": \"Whether hybrid logical clocks could give a usable causal ordering with ward-device skew up to ±4.2 s without violating the escalation-monotonicity invariant.\", \"note\": \"\\\"Provide\\\" replaced by \\\"give\\\"; meaning identical.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O13\"], \"new\": [\"N17\"], \"label\": \"reworded\", \"old_quote\": \"Whether anti-entropy reconciliation could meet the 10 s rejoin target on constrained hospital links (2 Mbit/s uplink at some community sites).\", \"new_quote\": \"Whether anti-entropy reconciliation could meet the 10 s rejoin target on constrained hospital links, such as the 2 Mbit/s uplink at some community sites.\", \"note\": \"Bracketed uplink detail rephrased as \\\"such as\\\"; same link speed.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O14\"], \"new\": [\"N18\"], \"label\": \"reworded\", \"old_quote\": \"Uncertainty 1 was resolved on 21 February 2025 by a two-level reservation scheme (site quota ranges with lease-based recall), model-checked in TLA+ (2.1 billion states, no violation) and then run for 400 fault-injection hours with zero double allocations after the fix, against 0.7% of runs before it.\", \"new_quote\": \"Uncertainty 1 was resolved on 21 February 2025 by a two-level reservation scheme (site quota ranges with lease-based recall).\", \"note\": \"Resolution sentence split; scheme and date unchanged.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O14\"], \"new\": [\"N19\"], \"label\": \"reworded\", \"old_quote\": \"model-checked in TLA+ (2.1 billion states, no violation) and then run for 400 fault-injection hours with zero double allocations after the fix, against 0.7% of runs before it.\", \"new_quote\": \"It was model-checked in TLA+ (2.1 billion states, no violation), then run for 400 fault-injection hours; after the fix there were zero double allocations, against 0.7% of runs before it.\", \"note\": \"Verification details move into a separate sentence; all figures unchanged.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O15\"], \"new\": [\"N20\"], \"label\": \"reworded\", \"old_quote\": \"reducing growth to 6.4 MB per site per day.\", \"new_quote\": \"which reduced growth to 6.4 MB per site per day.\", \"note\": \"Participle replaced by \\\"which\\\" clause; same measurement.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O16\"], \"new\": [\"N21\"], \"label\": \"reworded\", \"old_quote\": \"by bounding clock influence to a skew-tolerant tie-break only.\", \"new_quote\": \"by letting clock influence reach only a skew-tolerant tie-break.\", \"note\": \"Same limiting of clock influence, rephrased.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O17\"], \"new\": [\"N22\"], \"label\": \"reworded\", \"old_quote\": \"with Merkle-range anti-entropy; 99th percentile rejoin was 7.8 s at 40 sites.\", \"new_quote\": \"with Merkle-range anti-entropy, giving a 99th percentile rejoin of 7.8 s at 40 sites.\", \"note\": \"Result recast as a \\\"giving\\\" clause; figures unchanged.\", \"tags\": [], \"cost_categories\": []}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N13"
+    ],
+    "label": "reworded",
+    "old_quote": "(1) Whether exclusive allocation of named beds could be made partition-tolerant using pre-allocated reservation ranges while keeping utilisation above 90% of the bed pool; published escrow schemes did not address named, heterogeneous resources.",
+    "new_quote": "(1) Whether exclusive allocation of named beds could be made partition-tolerant using pre-allocated reservation ranges while keeping utilisation above 90% of the bed pool.",
+    "note": "Uncertainty 1 split into two sentences; wording otherwise unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N14"
+    ],
+    "label": "reworded",
+    "old_quote": "published escrow schemes did not address named, heterogeneous resources.",
+    "new_quote": "Published escrow schemes did not address named, heterogeneous resources.",
+    "note": "Same statement now stands as its own sentence.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N15"
+    ],
+    "label": "reworded",
+    "old_quote": "initial prototypes grew state at 38 MB per site per day.",
+    "new_quote": "early prototypes grew state at 38 MB per site per day.",
+    "note": "\"Initial prototypes\" becomes \"early prototypes\"; figures unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N16"
+    ],
+    "label": "reworded",
+    "old_quote": "Whether hybrid logical clocks could provide a usable causal ordering with ward-device skew up to ±4.2 s without violating the escalation-monotonicity invariant.",
+    "new_quote": "Whether hybrid logical clocks could give a usable causal ordering with ward-device skew up to ±4.2 s without violating the escalation-monotonicity invariant.",
+    "note": "\"Provide\" replaced by \"give\"; meaning identical.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N17"
+    ],
+    "label": "reworded",
+    "old_quote": "Whether anti-entropy reconciliation could meet the 10 s rejoin target on constrained hospital links (2 Mbit/s uplink at some community sites).",
+    "new_quote": "Whether anti-entropy reconciliation could meet the 10 s rejoin target on constrained hospital links, such as the 2 Mbit/s uplink at some community sites.",
+    "note": "Bracketed uplink detail rephrased as \"such as\"; same link speed.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [
+     "N18"
+    ],
+    "label": "reworded",
+    "old_quote": "Uncertainty 1 was resolved on 21 February 2025 by a two-level reservation scheme (site quota ranges with lease-based recall), model-checked in TLA+ (2.1 billion states, no violation) and then run for 400 fault-injection hours with zero double allocations after the fix, against 0.7% of runs before it.",
+    "new_quote": "Uncertainty 1 was resolved on 21 February 2025 by a two-level reservation scheme (site quota ranges with lease-based recall).",
+    "note": "Resolution sentence split; scheme and date unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [
+     "N19"
+    ],
+    "label": "reworded",
+    "old_quote": "model-checked in TLA+ (2.1 billion states, no violation) and then run for 400 fault-injection hours with zero double allocations after the fix, against 0.7% of runs before it.",
+    "new_quote": "It was model-checked in TLA+ (2.1 billion states, no violation), then run for 400 fault-injection hours; after the fix there were zero double allocations, against 0.7% of runs before it.",
+    "note": "Verification details move into a separate sentence; all figures unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O15"
+    ],
+    "new": [
+     "N20"
+    ],
+    "label": "reworded",
+    "old_quote": "reducing growth to 6.4 MB per site per day.",
+    "new_quote": "which reduced growth to 6.4 MB per site per day.",
+    "note": "Participle replaced by \"which\" clause; same measurement.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O16"
+    ],
+    "new": [
+     "N21"
+    ],
+    "label": "reworded",
+    "old_quote": "by bounding clock influence to a skew-tolerant tie-break only.",
+    "new_quote": "by letting clock influence reach only a skew-tolerant tie-break.",
+    "note": "Same limiting of clock influence, rephrased.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O17"
+    ],
+    "new": [
+     "N22"
+    ],
+    "label": "reworded",
+    "old_quote": "with Merkle-range anti-entropy; 99th percentile rejoin was 7.8 s at 40 sites.",
+    "new_quote": "with Merkle-range anti-entropy, giving a 99th percentile rejoin of 7.8 s at 40 sites.",
+    "note": "Result recast as a \"giving\" clause; figures unchanged.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

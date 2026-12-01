@@ -1,0 +1,177 @@
+{
+ "key": "ce1d139c7dbaa0939ab5",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:26:56",
+ "seconds": 72.7,
+ "attempt": 1,
+ "meta": {
+  "pair": "L015",
+  "project": "COLDSPINE – bespoke lightweight structural pack enclosure with integrated cooling and propagation barriers"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: COLDSPINE – lightweight structural pack enclosure with integrated cooling and propagation barriers\nProject in the AMENDED claim: COLDSPINE – bespoke lightweight structural pack enclosure with integrated cooling and propagation barriers\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO11: Hot-plate and three-cell tests in February 2025 showed an aerogel barrier propagating at 6 minutes and a mica-intumescent laminate at 11 minutes; a mica, ceramic-fibre and phase-change laminate reached 24 minutes at module level in May 2025.\nO12: Cold-plate variants were modelled in December 2024 and tested from January 2025, reaching a 3.4 K spread and 38 kPa by March 2025.\nO13: Adhesive A1 failed by creep at 900 cycles; a bonded and clinched joint passed 3,000 cycles on coupons in April 2025.\nO14: Pack-level forced-runaway campaigns at an accredited laboratory in Germany in June and August 2025 first showed propagation by a vent path at 17 minutes, and after redesign of the vent duct, no propagation at 31 minutes.\nO15: Final mass was 40.3 kg and spread 2.8 K (September 2025); design freeze on 17 October 2025.\nNEW sentences not present unchanged in the original:\nN11: Hot-plate and three-cell testing in February 2025 showed aerogel propagating at 6 minutes and a mica-intumescent laminate at 11; a mica, ceramic-fibre and phase-change laminate (B3) achieved 24 minutes at module level in May 2025.\nN12: Cold plate C2 reached 3.4 K and 38 kPa by March 2025, improved by a manifold baffle and larger plate contact area.\nN13: A bonded and clinched joint passed 3,000 cycles on coupons in April 2025.\nN14: The final prototype pack passed thermal cycling and vibration and delivered a 2.8 K spread and 40.3 kg in September to October 2025; design freeze followed on 17 October 2025.\nN15: Mass fell 27% against the incumbent and pressure drop was 37 kPa, so every element of the advance was met.",
+ "usage": {
+  "completion_tokens": 14218,
+  "prompt_tokens": 1469,
+  "total_tokens": 15687,
+  "completion_tokens_details": {
+   "reasoning_tokens": 13197
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 701
+ },
+ "raw_content": "{\"items\": [{\"old\": [\"O11\"], \"new\": [\"N11\"], \"label\": \"reworded\", \"old_quote\": \"Hot-plate and three-cell tests in February 2025 showed an aerogel barrier propagating at 6 minutes and a mica-intumescent laminate at 11 minutes; a mica, ceramic-fibre and phase-change laminate reached 24 minutes at module level in May 2025.\", \"new_quote\": \"Hot-plate and three-cell testing in February 2025 showed aerogel propagating at 6 minutes and a mica-intumescent laminate at 11; a mica, ceramic-fibre and phase-change laminate (B3) achieved 24 minutes at module level in May 2025.\", \"note\": \"Same test results; names laminate B3 and shortens '11 minutes'.\", \"tags\": [\"new_fact\"], \"cost_categories\": [\"consumables\"]}, {\"old\": [\"O12\"], \"new\": [], \"label\": \"removed\", \"old_quote\": \"Cold-plate variants were modelled in December 2024 and tested from January 2025\", \"new_quote\": \"\", \"note\": \"Removes December 2024 modelling and January 2025 testing of cold-plate variants.\", \"tags\": [], \"cost_categories\": [\"staffing_costs\"]}, {\"old\": [\"O12\"], \"new\": [\"N12\"], \"label\": \"reworded\", \"old_quote\": \"reaching a 3.4 K spread and 38 kPa by March 2025.\", \"new_quote\": \"Cold plate C2 reached 3.4 K and 38 kPa by March 2025, improved by a manifold baffle and larger plate contact area.\", \"note\": \"Same 3.4 K/38 kPa result; names C2 and adds manifold baffle/contact area.\", \"tags\": [\"new_fact\"], \"cost_categories\": [\"consumables\"]}, {\"old\": [\"O13\"], \"new\": [], \"label\": \"removed\", \"old_quote\": \"Adhesive A1 failed by creep at 900 cycles;\", \"new_quote\": \"\", \"note\": \"Removes result that Adhesive A1 failed by creep at 900 cycles.\", \"tags\": [], \"cost_categories\": [\"consumables\"]}, {\"old\": [\"O13\"], \"new\": [\"N13\"], \"label\": \"reworded\", \"old_quote\": \"a bonded and clinched joint passed 3,000 cycles on coupons in April 2025.\", \"new_quote\": \"A bonded and clinched joint passed 3,000 cycles on coupons in April 2025.\", \"note\": \"Same bonded/clinched joint result and April 2025 date.\", \"tags\": [], \"cost_categories\": [\"consumables\"]}, {\"old\": [\"O14\"], \"new\": [], \"label\": \"removed\", \"old_quote\": \"Pack-level forced-runaway campaigns at an accredited laboratory in Germany in June and August 2025 first showed propagation by a vent path at 17 minutes, and after redesign of the vent duct, no propagation at 31 minutes.\", \"new_quote\": \"\", \"note\": \"Removes pack-level forced-runaway lab campaigns and vent-duct redesign results.\", \"tags\": [], \"cost_categories\": [\"contracted_out_rd\"]}, {\"old\": [\"O15\"], \"new\": [\"N14\"], \"label\": \"strengthened\", \"old_quote\": \"Final mass was 40.3 kg and spread 2.8 K (September 2025);\", \"new_quote\": \"The final prototype pack passed thermal cycling and vibration and delivered a 2.8 K spread and 40.3 kg in September to October 2025;\", \"note\": \"Adds passed thermal cycling/vibration and extends date to September–October 2025.\", \"tags\": [\"new_fact\"], \"cost_categories\": [\"consumables\"]}, {\"old\": [\"O15\"], \"new\": [\"N14\"], \"label\": \"reworded\", \"old_quote\": \"design freeze on 17 October 2025.\", \"new_quote\": \"design freeze followed on 17 October 2025.\", \"note\": \"Design-freeze date unchanged; wording only.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N15\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"Mass fell 27% against the incumbent and pressure drop was 37 kPa, so every element of the advance was met.\", \"note\": \"Adds 27% mass reduction, 37 kPa pressure drop, and claim all advance elements met.\", \"tags\": [\"new_fact\", \"eligibility_vocabulary\"], \"cost_categories\": []}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "reworded",
+    "old_quote": "Hot-plate and three-cell tests in February 2025 showed an aerogel barrier propagating at 6 minutes and a mica-intumescent laminate at 11 minutes; a mica, ceramic-fibre and phase-change laminate reached 24 minutes at module level in May 2025.",
+    "new_quote": "Hot-plate and three-cell testing in February 2025 showed aerogel propagating at 6 minutes and a mica-intumescent laminate at 11; a mica, ceramic-fibre and phase-change laminate (B3) achieved 24 minutes at module level in May 2025.",
+    "note": "Same test results; names laminate B3 and shortens '11 minutes'.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "consumables"
+    ]
+   },
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [],
+    "label": "removed",
+    "old_quote": "Cold-plate variants were modelled in December 2024 and tested from January 2025",
+    "new_quote": "",
+    "note": "Removes December 2024 modelling and January 2025 testing of cold-plate variants.",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "reworded",
+    "old_quote": "reaching a 3.4 K spread and 38 kPa by March 2025.",
+    "new_quote": "Cold plate C2 reached 3.4 K and 38 kPa by March 2025, improved by a manifold baffle and larger plate contact area.",
+    "note": "Same 3.4 K/38 kPa result; names C2 and adds manifold baffle/contact area.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "consumables"
+    ]
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [],
+    "label": "removed",
+    "old_quote": "Adhesive A1 failed by creep at 900 cycles;",
+    "new_quote": "",
+    "note": "Removes result that Adhesive A1 failed by creep at 900 cycles.",
+    "tags": [],
+    "cost_categories": [
+     "consumables"
+    ]
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N13"
+    ],
+    "label": "reworded",
+    "old_quote": "a bonded and clinched joint passed 3,000 cycles on coupons in April 2025.",
+    "new_quote": "A bonded and clinched joint passed 3,000 cycles on coupons in April 2025.",
+    "note": "Same bonded/clinched joint result and April 2025 date.",
+    "tags": [],
+    "cost_categories": [
+     "consumables"
+    ]
+   },
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [],
+    "label": "removed",
+    "old_quote": "Pack-level forced-runaway campaigns at an accredited laboratory in Germany in June and August 2025 first showed propagation by a vent path at 17 minutes, and after redesign of the vent duct, no propagation at 31 minutes.",
+    "new_quote": "",
+    "note": "Removes pack-level forced-runaway lab campaigns and vent-duct redesign results.",
+    "tags": [],
+    "cost_categories": [
+     "contracted_out_rd"
+    ]
+   },
+   {
+    "old": [
+     "O15"
+    ],
+    "new": [
+     "N14"
+    ],
+    "label": "strengthened",
+    "old_quote": "Final mass was 40.3 kg and spread 2.8 K (September 2025);",
+    "new_quote": "The final prototype pack passed thermal cycling and vibration and delivered a 2.8 K spread and 40.3 kg in September to October 2025;",
+    "note": "Adds passed thermal cycling/vibration and extends date to September–October 2025.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "consumables"
+    ]
+   },
+   {
+    "old": [
+     "O15"
+    ],
+    "new": [
+     "N14"
+    ],
+    "label": "reworded",
+    "old_quote": "design freeze on 17 October 2025.",
+    "new_quote": "design freeze followed on 17 October 2025.",
+    "note": "Design-freeze date unchanged; wording only.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N15"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Mass fell 27% against the incumbent and pressure drop was 37 kPa, so every element of the advance was met.",
+    "note": "Adds 27% mass reduction, 37 kPa pressure drop, and claim all advance elements met.",
+    "tags": [
+     "new_fact",
+     "eligibility_vocabulary"
+    ],
+    "cost_categories": []
+   }
+  ]
+ }
+}

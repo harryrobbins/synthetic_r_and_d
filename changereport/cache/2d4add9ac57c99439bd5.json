@@ -1,0 +1,369 @@
+{
+ "key": "2d4add9ac57c99439bd5",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:30:31",
+ "seconds": 49.3,
+ "attempt": 1,
+ "meta": {
+  "pair": "N064",
+  "project": "Bespoke SOC 2 and ISO 27001 compliance automation tooling"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: (none - this project is new in the amended claim)\nProject in the AMENDED claim: Bespoke SOC 2 and ISO 27001 compliance automation tooling\n\n### field_science_technology (Field of science or technology)\nOLD: (none)\nNEW sentences not present unchanged in the original:\nN1: Compliance automation: control mapping, AI-assisted evidence classification and audit workflow orchestration for SOC 2 and ISO 27001\n\n### knowledge_at_start (Knowledge at the start)\nOLD: (none)\nNEW sentences not present unchanged in the original:\nN2: At the outset in December 2024 our compliance programme for SOC 2 Type II and ISO 27001:2022 was managed through a patchwork of spreadsheets and shared drives.\nN3: We had a control set of 138 controls across nine departments; evidence collection consumed an average of 6.5 hours per control per quarter, and our internal readiness review found that 41 of the 138 controls lacked repeatable evidence trails.\nN4: The existing commercial GRC platforms we evaluated assumed a cloud-native estate and required extensive configuration; none mapped cleanly to the bespoke mix of Kubernetes workloads, legacy PostgreSQL clusters and third-party payment processors that underpins Ravenscroft.\nN5: We had no measurement of how much of the evidence lifecycle could be automated for our organisation, nor of the integration effort required to connect a compliance engine to our identity provider, cloud control planes and ticketing systems.\nN6: Applying known techniques — policy-as-code checks, API polling and evidence hashing — was understood, but the end-to-end workflow had not been assembled.\n\n### advance_sought (Advance sought)\nOLD: (none)\nNEW sentences not present unchanged in the original:\nN7: The advance sought was a bespoke compliance automation platform that would cut manual evidence collection for our SOC 2 and ISO 27001 programmes by at least 70%, provide continuous control monitoring across 12 internal and third-party systems, and generate auditor-ready evidence packs in under 10 minutes for any 90-day audit window.\nN8: The platform was to map 138 controls to automated checks, maintain an immutable evidence ledger, and expose a self-service dashboard for control owners across nine departments, with proprietary AI-assisted evidence classification to reduce manual tagging.\nN9: Against the December 2024 baseline this represented a step change from quarterly spreadsheet-driven evidence gathering to continuous, API-driven attestation, with a target of fewer than 2 hours of compliance engineer time per week for routine evidence maintenance.\nN10: A further requirement was that the tooling integrate with our existing identity provider, cloud control planes, ticketing systems and payment processor APIs without disrupting production workflows, and that it support both SOC 2 Type II and ISO 27001:2022 reporting from a single control library.\n\n### uncertainties (Uncertainties)\nOLD: (none)\nNEW sentences not present unchanged in the original:\nN11: We could not determine how readily control owners across nine departments would adopt the self-service dashboard, nor whether the bespoke evidence workflows would fit the existing operational rhythms of engineering, finance and people teams.\nN12: The integration effort required to connect the compliance engine to 12 heterogeneous systems — including a legacy PostgreSQL cluster, two ticketing platforms and three payment processor APIs — was not predictable from vendor documentation, and the sequencing of those integrations against the SOC 2 audit window remained uncertain.\nN13: It was also unresolved whether the tooling could be delivered and stabilised within the time and budget available before the ISO 27001 surveillance audit, and whether the commercial packaging of the platform would appeal to mid-market fintech clients beyond our own use.\nN14: Applying known policy-as-code and API-polling techniques to our environment raised questions of configuration effort and ongoing maintenance, which we addressed through a dedicated integration workstream.\nN15: Whether the bespoke platform could be achieved within time and budget was, at the outset, an open question.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD: (none)\nNEW sentences not present unchanged in the original:\nN16: Between January and October 2025 we ran four development increments.\nN17: The first, from 13 January to 28 February 2025, built a control-mapping prototype covering 46 of the 138 controls and tested it with six control owners; feedback led to a redesigned evidence-capture form and a simplified approval flow.\nN18: The second increment, from 17 March to 30 May 2025, integrated the engine with our identity provider and cloud control planes, reaching 62 automated checks and exposing gaps in role-based access that we resolved through a bespoke policy layer.\nN19: A third increment, from 16 June to 22 August 2025, connected two ticketing platforms and one payment processor API, and piloted the self-service dashboard with 22 users across four departments; dashboard task completion averaged 4.1 minutes against a target of 5 minutes.\nN20: The fourth increment, from 8 September to 31 October 2025, added the evidence ledger and auditor export, producing a complete SOC 2 evidence pack for a 90-day window in 8 minutes 20 seconds.\nN21: R&D stopped on 31 October 2025; hardening, documentation and staged rollout from November 2025 were routine engineering.",
+ "usage": {
+  "completion_tokens": 10049,
+  "prompt_tokens": 2082,
+  "total_tokens": 12131,
+  "completion_tokens_details": {
+   "reasoning_tokens": 7804
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1314
+ },
+ "raw_content": "{\"items\":[{\"old\":[],\"new\":[\"N1\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"Compliance automation: control mapping, AI-assisted evidence classification and audit workflow orchestration for SOC 2 and ISO 27001\",\"note\":\"Adds compliance automation field covering control mapping, AI evidence classification and audit workflow orchestration.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N2\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"At the outset in December 2024 our compliance programme for SOC 2 Type II and ISO 27001:2022 was managed through a patchwork of spreadsheets and shared drives.\",\"note\":\"Adds December 2024 baseline: compliance managed through spreadsheets and shared drives.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N3\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"We had a control set of 138 controls across nine departments; evidence collection consumed an average of 6.5 hours per control per quarter, and our internal readiness review found that 41 of the 138 controls lacked repeatable evidence trails.\",\"note\":\"Adds 138 controls, nine departments, 6.5 hours per control quarterly, and 41 lacking evidence trails.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[],\"new\":[\"N4\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The existing commercial GRC platforms we evaluated assumed a cloud-native estate and required extensive configuration; none mapped cleanly to the bespoke mix of Kubernetes workloads, legacy PostgreSQL clusters and third-party payment processors that underpins Ravenscroft.\",\"note\":\"Adds evaluation of commercial GRC platforms and mismatch with bespoke infrastructure.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"software\",\"cloud_computing\"]},{\"old\":[],\"new\":[\"N5\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"We had no measurement of how much of the evidence lifecycle could be automated for our organisation, nor of the integration effort required to connect a compliance engine to our identity provider, cloud control planes and ticketing systems.\",\"note\":\"Adds uncertainty over automatable evidence lifecycle and integration effort.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[],\"new\":[\"N6\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"Applying known techniques — policy-as-code checks, API polling and evidence hashing — was understood, but the end-to-end workflow had not been assembled.\",\"note\":\"Adds that known techniques were understood but end-to-end workflow not assembled.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N7\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The advance sought was a bespoke compliance automation platform that would cut manual evidence collection for our SOC 2 and ISO 27001 programmes by at least 70%, provide continuous control monitoring across 12 internal and third-party systems, and generate auditor-ready evidence packs in under 10 minutes for any 90-day audit window.\",\"note\":\"Adds target: cut manual evidence collection 70%, monitor 12 systems, generate packs under 10 minutes.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[],\"new\":[\"N8\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The platform was to map 138 controls to automated checks, maintain an immutable evidence ledger, and expose a self-service dashboard for control owners across nine departments, with proprietary AI-assisted evidence classification to reduce manual tagging.\",\"note\":\"Adds platform requirements: map 138 controls, immutable ledger, dashboard, AI classification.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[],\"new\":[\"N9\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"Against the December 2024 baseline this represented a step change from quarterly spreadsheet-driven evidence gathering to continuous, API-driven attestation, with a target of fewer than 2 hours of compliance engineer time per week for routine evidence maintenance.\",\"note\":\"Adds step-change baseline and target under two hours compliance engineer time weekly.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[],\"new\":[\"N10\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"A further requirement was that the tooling integrate with our existing identity provider, cloud control planes, ticketing systems and payment processor APIs without disrupting production workflows, and that it support both SOC 2 Type II and ISO 27001:2022 reporting from a single control library.\",\"note\":\"Adds integration requirements and single control library for SOC 2 and ISO 27001.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"software\",\"cloud_computing\"]},{\"old\":[],\"new\":[\"N11\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"We could not determine how readily control owners across nine departments would adopt the self-service dashboard, nor whether the bespoke evidence workflows would fit the existing operational rhythms of engineering, finance and people teams.\",\"note\":\"Adds adoption uncertainty across nine departments and fit with operational rhythms.\",\"tags\":[\"new_fact\",\"uncertainty_reframed\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N12\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The integration effort required to connect the compliance engine to 12 heterogeneous systems — including a legacy PostgreSQL cluster, two ticketing platforms and three payment processor APIs — was not predictable from vendor documentation, and the sequencing of those integrations against the SOC 2 audit window remained uncertain.\",\"note\":\"Adds unpredictable integration effort across 12 systems and sequencing uncertainty.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[],\"new\":[\"N13\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"It was also unresolved whether the tooling could be delivered and stabilised within the time and budget available before the ISO 27001 surveillance audit, and whether the commercial packaging of the platform would appeal to mid-market fintech clients beyond our own use.\",\"note\":\"Adds timing/budget uncertainty and commercial appeal to mid-market fintech clients.\",\"tags\":[\"uncertainty_reframed\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N14\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"Applying known policy-as-code and API-polling techniques to our environment raised questions of configuration effort and ongoing maintenance, which we addressed through a dedicated integration workstream.\",\"note\":\"Adds configuration and maintenance questions addressed through dedicated integration workstream.\",\"tags\":[\"new_fact\",\"routine_work\",\"uncertainty_reframed\"],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[],\"new\":[\"N15\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"Whether the bespoke platform could be achieved within time and budget was, at the outset, an open question.\",\"note\":\"Adds open question whether platform achievable within time and budget.\",\"tags\":[\"uncertainty_reframed\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N16\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"Between January and October 2025 we ran four development increments.\",\"note\":\"Adds four development increments between January and October 2025.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[],\"new\":[\"N17\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The first, from 13 January to 28 February 2025, built a control-mapping prototype covering 46 of the 138 controls and tested it with six control owners; feedback led to a redesigned evidence-capture form and a simplified approval flow.\",\"note\":\"Adds first increment dates, 46-control prototype, six control owners, and redesign.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[],\"new\":[\"N18\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The second increment, from 17 March to 30 May 2025, integrated the engine with our identity provider and cloud control planes, reaching 62 automated checks and exposing gaps in role-based access that we resolved through a bespoke policy layer.\",\"note\":\"Adds second increment dates, identity/cloud integration, 62 checks, and policy layer.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"staffing_costs\",\"cloud_computing\"]},{\"old\":[],\"new\":[\"N19\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"A third increment, from 16 June to 22 August 2025, connected two ticketing platforms and one payment processor API, and piloted the self-service dashboard with 22 users across four departments; dashboard task completion averaged 4.1 minutes against a target of 5 minutes.\",\"note\":\"Adds third increment dates, ticketing/payment integrations, 22-user pilot, 4.1-minute completion.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"staffing_costs\",\"software\"]},{\"old\":[],\"new\":[\"N20\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The fourth increment, from 8 September to 31 October 2025, added the evidence ledger and auditor export, producing a complete SOC 2 evidence pack for a 90-day window in 8 minutes 20 seconds.\",\"note\":\"Adds fourth increment dates, evidence ledger, auditor export, 8-minute 20-second pack.\",\"tags\":[\"new_fact\"],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[],\"new\":[\"N21\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"R&D stopped on 31 October 2025; hardening, documentation and staged rollout from November 2025 were routine engineering.\",\"note\":\"Adds R&D stop date and excludes hardening, documentation and staged rollout as routine engineering.\",\"tags\":[\"new_fact\",\"boundary_tightened\",\"routine_work\"],\"cost_categories\":[\"staffing_costs\"]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [],
+    "new": [
+     "N1"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Compliance automation: control mapping, AI-assisted evidence classification and audit workflow orchestration for SOC 2 and ISO 27001",
+    "note": "Adds compliance automation field covering control mapping, AI evidence classification and audit workflow orchestration.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N2"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "At the outset in December 2024 our compliance programme for SOC 2 Type II and ISO 27001:2022 was managed through a patchwork of spreadsheets and shared drives.",
+    "note": "Adds December 2024 baseline: compliance managed through spreadsheets and shared drives.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N3"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "We had a control set of 138 controls across nine departments; evidence collection consumed an average of 6.5 hours per control per quarter, and our internal readiness review found that 41 of the 138 controls lacked repeatable evidence trails.",
+    "note": "Adds 138 controls, nine departments, 6.5 hours per control quarterly, and 41 lacking evidence trails.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N4"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The existing commercial GRC platforms we evaluated assumed a cloud-native estate and required extensive configuration; none mapped cleanly to the bespoke mix of Kubernetes workloads, legacy PostgreSQL clusters and third-party payment processors that underpins Ravenscroft.",
+    "note": "Adds evaluation of commercial GRC platforms and mismatch with bespoke infrastructure.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "software",
+     "cloud_computing"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N5"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "We had no measurement of how much of the evidence lifecycle could be automated for our organisation, nor of the integration effort required to connect a compliance engine to our identity provider, cloud control planes and ticketing systems.",
+    "note": "Adds uncertainty over automatable evidence lifecycle and integration effort.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N6"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Applying known techniques — policy-as-code checks, API polling and evidence hashing — was understood, but the end-to-end workflow had not been assembled.",
+    "note": "Adds that known techniques were understood but end-to-end workflow not assembled.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N7"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The advance sought was a bespoke compliance automation platform that would cut manual evidence collection for our SOC 2 and ISO 27001 programmes by at least 70%, provide continuous control monitoring across 12 internal and third-party systems, and generate auditor-ready evidence packs in under 10 minutes for any 90-day audit window.",
+    "note": "Adds target: cut manual evidence collection 70%, monitor 12 systems, generate packs under 10 minutes.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N8"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The platform was to map 138 controls to automated checks, maintain an immutable evidence ledger, and expose a self-service dashboard for control owners across nine departments, with proprietary AI-assisted evidence classification to reduce manual tagging.",
+    "note": "Adds platform requirements: map 138 controls, immutable ledger, dashboard, AI classification.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N9"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Against the December 2024 baseline this represented a step change from quarterly spreadsheet-driven evidence gathering to continuous, API-driven attestation, with a target of fewer than 2 hours of compliance engineer time per week for routine evidence maintenance.",
+    "note": "Adds step-change baseline and target under two hours compliance engineer time weekly.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N10"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "A further requirement was that the tooling integrate with our existing identity provider, cloud control planes, ticketing systems and payment processor APIs without disrupting production workflows, and that it support both SOC 2 Type II and ISO 27001:2022 reporting from a single control library.",
+    "note": "Adds integration requirements and single control library for SOC 2 and ISO 27001.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "software",
+     "cloud_computing"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N11"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "We could not determine how readily control owners across nine departments would adopt the self-service dashboard, nor whether the bespoke evidence workflows would fit the existing operational rhythms of engineering, finance and people teams.",
+    "note": "Adds adoption uncertainty across nine departments and fit with operational rhythms.",
+    "tags": [
+     "new_fact",
+     "uncertainty_reframed"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N12"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The integration effort required to connect the compliance engine to 12 heterogeneous systems — including a legacy PostgreSQL cluster, two ticketing platforms and three payment processor APIs — was not predictable from vendor documentation, and the sequencing of those integrations against the SOC 2 audit window remained uncertain.",
+    "note": "Adds unpredictable integration effort across 12 systems and sequencing uncertainty.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N13"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "It was also unresolved whether the tooling could be delivered and stabilised within the time and budget available before the ISO 27001 surveillance audit, and whether the commercial packaging of the platform would appeal to mid-market fintech clients beyond our own use.",
+    "note": "Adds timing/budget uncertainty and commercial appeal to mid-market fintech clients.",
+    "tags": [
+     "uncertainty_reframed"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N14"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Applying known policy-as-code and API-polling techniques to our environment raised questions of configuration effort and ongoing maintenance, which we addressed through a dedicated integration workstream.",
+    "note": "Adds configuration and maintenance questions addressed through dedicated integration workstream.",
+    "tags": [
+     "new_fact",
+     "routine_work",
+     "uncertainty_reframed"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N15"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Whether the bespoke platform could be achieved within time and budget was, at the outset, an open question.",
+    "note": "Adds open question whether platform achievable within time and budget.",
+    "tags": [
+     "uncertainty_reframed"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N16"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Between January and October 2025 we ran four development increments.",
+    "note": "Adds four development increments between January and October 2025.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N17"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The first, from 13 January to 28 February 2025, built a control-mapping prototype covering 46 of the 138 controls and tested it with six control owners; feedback led to a redesigned evidence-capture form and a simplified approval flow.",
+    "note": "Adds first increment dates, 46-control prototype, six control owners, and redesign.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N18"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The second increment, from 17 March to 30 May 2025, integrated the engine with our identity provider and cloud control planes, reaching 62 automated checks and exposing gaps in role-based access that we resolved through a bespoke policy layer.",
+    "note": "Adds second increment dates, identity/cloud integration, 62 checks, and policy layer.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "staffing_costs",
+     "cloud_computing"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N19"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "A third increment, from 16 June to 22 August 2025, connected two ticketing platforms and one payment processor API, and piloted the self-service dashboard with 22 users across four departments; dashboard task completion averaged 4.1 minutes against a target of 5 minutes.",
+    "note": "Adds third increment dates, ticketing/payment integrations, 22-user pilot, 4.1-minute completion.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "staffing_costs",
+     "software"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N20"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The fourth increment, from 8 September to 31 October 2025, added the evidence ledger and auditor export, producing a complete SOC 2 evidence pack for a 90-day window in 8 minutes 20 seconds.",
+    "note": "Adds fourth increment dates, evidence ledger, auditor export, 8-minute 20-second pack.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [],
+    "new": [
+     "N21"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "R&D stopped on 31 October 2025; hardening, documentation and staged rollout from November 2025 were routine engineering.",
+    "note": "Adds R&D stop date and excludes hardening, documentation and staged rollout as routine engineering.",
+    "tags": [
+     "new_fact",
+     "boundary_tightened",
+     "routine_work"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   }
+  ]
+ }
+}

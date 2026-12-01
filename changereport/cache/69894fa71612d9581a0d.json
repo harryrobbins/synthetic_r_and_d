@@ -1,0 +1,329 @@
+{
+ "key": "69894fa71612d9581a0d",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:32:44",
+ "seconds": 62.8,
+ "attempt": 2,
+ "meta": {
+  "pair": "N069",
+  "project": "Distortion control in thin-wall additive manufactured metering housings"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 24000,
+  "reasoning_effort": "low"
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Distortion control in thin-wall laser powder bed fusion housings\nProject in the AMENDED claim: Distortion control in thin-wall additive manufactured metering housings\n\n### field_science_technology (Field of science or technology)\nOLD sentences not present unchanged in the amended text:\nO1: Additive manufacturing process physics: laser powder bed fusion, residual stress, melt-pool monitoring and dimensional metrology\nNEW sentences not present unchanged in the original:\nN1: Additive manufacturing, laser powder bed fusion, residual stress control and precision metrology\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO2: At the outset in November 2024, Corranvale's metering housings were machined from 316L stainless bar on a sliding-head lathe, with a practical minimum wall of 3.2 mm to avoid chatter and spring passes.\nO3: In September 2024 we commissioned a benchmark build from a contract LPBF bureau (0.8 mm walls, 20 µm layer, 316L powder to ASTM F3184); coordinate measurement gave 0.42 mm out-of-roundness and 0.09 mm bore taper over 38 mm, against our 0.05 mm bore tolerance.\nO4: Published guidance (ISO/ASTM 52911-1:2019 and the NIST additive manufacturing metrology roadmap) sets out how residual stress scales with wall thickness and scan vector length, but the data available to us covered walls of 1 mm and above; the melt-pool stability regime at 0.6 mm was not characterised.\nO5: Our own thermal model, calibrated on the 0.8 mm trial, over-predicted distortion by a factor of about 1.7, so it could not be used to specify process parameters.\nO6: The bore tolerance had to be held as-built because a subsequent boring operation would reintroduce the cost the project was intended to remove.\nNEW sentences not present unchanged in the original:\nN2: At the start of the project in late 2024, Corranvale's sealed metering housings were produced by conventional machining from stainless bar, which imposed a practical minimum wall thickness and a cost structure the business needed to move away from.\nN3: Additive manufacturing was identified as the route to a thinner-walled, lighter housing, but no solution existed in the industry for housings of this geometry at the wall thickness we required; published guidance and supplier data stopped well short of our target, and initial trial parts from an external build service showed levels of ovality and bore taper far outside what the bore could accept.\nN4: The bore had to be produced as-built, because any subsequent machining would have removed the commercial benefit the project was created to capture.\nN5: Our existing modelling tools were not calibrated for the thin-wall regime, so we could not specify a process window with confidence.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO7: To establish a validated LPBF process route producing 316L metering housings with 0.6 mm as-built walls, out-of-roundness no greater than 0.05 mm, bore straightness no greater than 0.03 mm over 40 mm and surface roughness Ra no greater than 6 µm, at a build rate of at least 15 cm³/h, without hot isostatic pressing and without post-machining of the bore.\nO8: The capability gap against the November 2024 baseline was therefore a reduction in ovality from 0.42 mm to 0.05 mm and in taper from 0.09 mm to 0.03 mm, achieved at a wall thickness 25% below the thinnest wall for which we held measured data and 81% below the machined design wall.\nO9: The advance was to be demonstrated by a capability study of 30 housings from three builds, measured on a coordinate measuring machine to ISO 10360-2, with the process parameters and monitoring thresholds documented in a controlled process specification.\nO10: Success also required the in-process monitoring signal to flag builds that would fall outside tolerance, with no false accepts across the study.\nNEW sentences not present unchanged in the original:\nN6: The project set out to establish an end-to-end additive manufacturing route for thin-walled metering housings, delivering a step-change in as-built dimensional capability so that the bore could be used without post-machining.\nN7: The goal was a robust, repeatable process producing walls significantly thinner than the machined design, with roundness, straightness and surface finish held within the tolerances required by the valve assembly, at a build rate suitable for production.\nN8: The advance was to be proven through a capability study across multiple builds, supported by a controlled process specification and an in-process monitoring approach that would flag non-conforming builds before they reached downstream operations.\nN9: A further objective was to embed the know-how so that the process could be transferred to a production machine and run routinely by the manufacturing team.\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO11: Three uncertainties could not be resolved from published sources or from our own bench work in November 2024.\nO12: First, whether the residual stress generated in a 0.6 mm wall could be held below the level at which ovality exceeds 0.05 mm by scan-strategy and build-orientation changes alone; the published stress models are calibrated on bulk sections, and the correction factors for a 0.6 mm wall in this geometry were unknown.\nO13: Second, whether the melt pool at 0.6 mm wall thickness would remain stable at the 20 µm layer thickness needed for surface finish, or whether a reduced layer thickness would be required, changing the thermal cycle.\nO14: Third, whether the coaxial melt-pool monitoring signal we intended to use could discriminate between conforming and distorted builds; the vendor's published detection limits were for porosity, not distortion, and no correlation data existed for this alloy and geometry.\nO15: A competent professional could not have predicted the outcome because each factor interacts with the others, and the combination had not been reported in the literature we could access.\nNEW sentences not present unchanged in the original:\nN10: At the outset it was not known whether the residual stress generated in very thin walls could be controlled to the level the bore tolerance demanded, or whether distortion would remain inherent to the process at that wall thickness.\nN11: It was also uncertain whether the melt pool would remain stable at the layer thickness needed for the required surface finish, or whether a different layer thickness would be needed, which would in turn alter the thermal cycle.\nN12: A third question was whether the monitoring data available from the machine could be used to discriminate reliably between conforming and non-conforming builds, since the supplier's own detection capability was aimed at porosity rather than distortion.\nN13: Alongside these technical questions, the team needed to establish whether the process could be made economic at production volumes and whether the required skills and equipment could be brought together within the programme timescales.",
+ "usage": {
+  "completion_tokens": 13230,
+  "prompt_tokens": 2457,
+  "total_tokens": 15687,
+  "completion_tokens_details": {
+   "reasoning_tokens": 10728
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1689
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\"],\"new\":[\"N1\"],\"label\":\"weakened\",\"old_quote\":\"Additive manufacturing process physics: laser powder bed fusion, residual stress, melt-pool monitoring and dimensional metrology\",\"new_quote\":\"Additive manufacturing, laser powder bed fusion, residual stress control and precision metrology\",\"note\":\"Field description drops process-physics and melt-pool monitoring detail\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N2\"],\"label\":\"weakened\",\"old_quote\":\"At the outset in November 2024, Corranvale's metering housings were machined from 316L stainless bar on a sliding-head lathe, with a practical minimum wall of 3.2 mm to avoid chatter and spring passes.\",\"new_quote\":\"At the start of the project in late 2024, Corranvale's sealed metering housings were produced by conventional machining from stainless bar, which imposed a practical minimum wall thickness and a cost structure the business needed to move away from.\",\"note\":\"Baseline date, alloy, lathe and 3.2 mm wall limit become generic\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N2\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"which imposed a practical minimum wall thickness and a cost structure the business needed to move away from\",\"note\":\"Adds commercial cost-structure motivation for the project\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N3\"],\"label\":\"weakened\",\"old_quote\":\"In September 2024 we commissioned a benchmark build from a contract LPBF bureau (0.8 mm walls, 20 µm layer, 316L powder to ASTM F3184); coordinate measurement gave 0.42 mm out-of-roundness and 0.09 mm bore taper over 38 mm, against our 0.05 mm bore tolerance.\",\"new_quote\":\"initial trial parts from an external build service showed levels of ovality and bore taper far outside what the bore could accept\",\"note\":\"Benchmark build details and measured ovality/taper values removed\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N3\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"no solution existed in the industry for housings of this geometry at the wall thickness we required\",\"note\":\"Adds claim that no industry solution existed at required wall thickness\",\"tags\":[\"scope_broadened\"],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N3\"],\"label\":\"weakened\",\"old_quote\":\"Published guidance (ISO/ASTM 52911-1:2019 and the NIST additive manufacturing metrology roadmap) sets out how residual stress scales with wall thickness and scan vector length, but the data available to us covered walls of 1 mm and above; the melt-pool stability regime at 0.6 mm was not characterised.\",\"new_quote\":\"published guidance and supplier data stopped well short of our target\",\"note\":\"Named guidance and 1 mm data limit replaced by generic supplier-data gap\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N5\"],\"label\":\"weakened\",\"old_quote\":\"Our own thermal model, calibrated on the 0.8 mm trial, over-predicted distortion by a factor of about 1.7, so it could not be used to specify process parameters.\",\"new_quote\":\"Our existing modelling tools were not calibrated for the thin-wall regime, so we could not specify a process window with confidence.\",\"note\":\"Model over-prediction factor removed; says tools not calibrated\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[\"N4\"],\"label\":\"reworded\",\"old_quote\":\"The bore tolerance had to be held as-built because a subsequent boring operation would reintroduce the cost the project was intended to remove.\",\"new_quote\":\"The bore had to be produced as-built, because any subsequent machining would have removed the commercial benefit the project was created to capture.\",\"note\":\"Same as-built bore rationale, wording changed\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N6\"],\"label\":\"weakened\",\"old_quote\":\"To establish a validated LPBF process route producing 316L metering housings with 0.6 mm as-built walls, out-of-roundness no greater than 0.05 mm, bore straightness no greater than 0.03 mm over 40 mm and surface roughness Ra no greater than 6 µm, at a build rate of at least 15 cm³/h, without hot isostatic pressing and without post-machining of the bore.\",\"new_quote\":\"The project set out to establish an end-to-end additive manufacturing route for thin-walled metering housings, delivering a step-change in as-built dimensional capability so that the bore could be used without post-machining.\",\"note\":\"Specific validated LPBF route and no-post-machining target become generic end-to-end route\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N7\"],\"label\":\"weakened\",\"old_quote\":\"To establish a validated LPBF process route producing 316L metering housings with 0.6 mm as-built walls, out-of-roundness no greater than 0.05 mm, bore straightness no greater than 0.03 mm over 40 mm and surface roughness Ra no greater than 6 µm, at a build rate of at least 15 cm³/h, without hot isostatic pressing and without post-machining of the bore.\",\"new_quote\":\"The goal was a robust, repeatable process producing walls significantly thinner than the machined design, with roundness, straightness and surface finish held within the tolerances required by the valve assembly, at a build rate suitable for production.\",\"note\":\"Numeric wall, tolerance and build-rate targets replaced by qualitative required/suitable\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[\"N7\"],\"label\":\"weakened\",\"old_quote\":\"The capability gap against the November 2024 baseline was therefore a reduction in ovality from 0.42 mm to 0.05 mm and in taper from 0.09 mm to 0.03 mm, achieved at a wall thickness 25% below the thinnest wall for which we held measured data and 81% below the machined design wall.\",\"new_quote\":\"producing walls significantly thinner than the machined design\",\"note\":\"Measured baseline gap and wall-reduction percentages removed\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N8\"],\"label\":\"weakened\",\"old_quote\":\"The advance was to be demonstrated by a capability study of 30 housings from three builds, measured on a coordinate measuring machine to ISO 10360-2, with the process parameters and monitoring thresholds documented in a controlled process specification.\",\"new_quote\":\"The advance was to be proven through a capability study across multiple builds, supported by a controlled process specification and an in-process monitoring approach that would flag non-conforming builds before they reached downstream operations.\",\"note\":\"30 housings, three builds and CMM standard become 'multiple builds'\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[\"O10\"],\"new\":[\"N8\"],\"label\":\"weakened\",\"old_quote\":\"Success also required the in-process monitoring signal to flag builds that would fall outside tolerance, with no false accepts across the study.\",\"new_quote\":\"an in-process monitoring approach that would flag non-conforming builds before they reached downstream operations\",\"note\":\"Drops no-false-accepts requirement; monitoring only flags non-conforming builds\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N9\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"A further objective was to embed the know-how so that the process could be transferred to a production machine and run routinely by the manufacturing team.\",\"note\":\"Adds know-how transfer and routine production running\",\"tags\":[\"routine_work\"],\"cost_categories\":[]},{\"old\":[\"O11\"],\"new\":[\"N10\",\"N11\",\"N12\",\"N13\"],\"label\":\"strengthened\",\"old_quote\":\"Three uncertainties could not be resolved from published sources or from our own bench work in November 2024.\",\"new_quote\":\"Alongside these technical questions, the team needed to establish whether the process could be made economic at production volumes and whether the required skills and equipment could be brought together within the programme timescales.\",\"note\":\"Three unresolved uncertainties become technical questions plus economic and resourcing uncertainties\",\"tags\":[\"uncertainty_reframed\",\"scope_broadened\"],\"cost_categories\":[]},{\"old\":[\"O12\"],\"new\":[\"N10\"],\"label\":\"weakened\",\"old_quote\":\"First, whether the residual stress generated in a 0.6 mm wall could be held below the level at which ovality exceeds 0.05 mm by scan-strategy and build-orientation changes alone; the published stress models are calibrated on bulk sections, and the correction factors for a 0.6 mm wall in this geometry were unknown.\",\"new_quote\":\"At the outset it was not known whether the residual stress generated in very thin walls could be controlled to the level the bore tolerance demanded, or whether distortion would remain inherent to the process at that wall thickness.\",\"note\":\"0.6 mm wall, 0.05 mm ovality and scan-strategy detail removed\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[\"O13\"],\"new\":[\"N11\"],\"label\":\"weakened\",\"old_quote\":\"Second, whether the melt pool at 0.6 mm wall thickness would remain stable at the 20 µm layer thickness needed for surface finish, or whether a reduced layer thickness would be required, changing the thermal cycle.\",\"new_quote\":\"It was also uncertain whether the melt pool would remain stable at the layer thickness needed for the required surface finish, or whether a different layer thickness would be needed, which would in turn alter the thermal cycle.\",\"note\":\"0.6 mm wall and 20 µm layer specifics removed\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[\"O14\"],\"new\":[\"N12\"],\"label\":\"weakened\",\"old_quote\":\"Third, whether the coaxial melt-pool monitoring signal we intended to use could discriminate between conforming and distorted builds; the vendor's published detection limits were for porosity, not distortion, and no correlation data existed for this alloy and geometry.\",\"new_quote\":\"A third question was whether the monitoring data available from the machine could be used to discriminate reliably between conforming and non-conforming builds, since the supplier's own detection capability was aimed at porosity rather than distortion.\",\"note\":\"Coaxial signal, vendor limits and correlation-data detail removed\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[\"O15\"],\"new\":[],\"label\":\"removed\",\"old_quote\":\"A competent professional could not have predicted the outcome because each factor interacts with the others, and the combination had not been reported in the literature we could access.\",\"new_quote\":\"\",\"note\":\"Competent-professional/literature rationale removed\",\"tags\":[],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "weakened",
+    "old_quote": "Additive manufacturing process physics: laser powder bed fusion, residual stress, melt-pool monitoring and dimensional metrology",
+    "new_quote": "Additive manufacturing, laser powder bed fusion, residual stress control and precision metrology",
+    "note": "Field description drops process-physics and melt-pool monitoring detail",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "weakened",
+    "old_quote": "At the outset in November 2024, Corranvale's metering housings were machined from 316L stainless bar on a sliding-head lathe, with a practical minimum wall of 3.2 mm to avoid chatter and spring passes.",
+    "new_quote": "At the start of the project in late 2024, Corranvale's sealed metering housings were produced by conventional machining from stainless bar, which imposed a practical minimum wall thickness and a cost structure the business needed to move away from.",
+    "note": "Baseline date, alloy, lathe and 3.2 mm wall limit become generic",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N2"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "which imposed a practical minimum wall thickness and a cost structure the business needed to move away from",
+    "note": "Adds commercial cost-structure motivation for the project",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "weakened",
+    "old_quote": "In September 2024 we commissioned a benchmark build from a contract LPBF bureau (0.8 mm walls, 20 µm layer, 316L powder to ASTM F3184); coordinate measurement gave 0.42 mm out-of-roundness and 0.09 mm bore taper over 38 mm, against our 0.05 mm bore tolerance.",
+    "new_quote": "initial trial parts from an external build service showed levels of ovality and bore taper far outside what the bore could accept",
+    "note": "Benchmark build details and measured ovality/taper values removed",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N3"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "no solution existed in the industry for housings of this geometry at the wall thickness we required",
+    "note": "Adds claim that no industry solution existed at required wall thickness",
+    "tags": [
+     "scope_broadened"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "weakened",
+    "old_quote": "Published guidance (ISO/ASTM 52911-1:2019 and the NIST additive manufacturing metrology roadmap) sets out how residual stress scales with wall thickness and scan vector length, but the data available to us covered walls of 1 mm and above; the melt-pool stability regime at 0.6 mm was not characterised.",
+    "new_quote": "published guidance and supplier data stopped well short of our target",
+    "note": "Named guidance and 1 mm data limit replaced by generic supplier-data gap",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "weakened",
+    "old_quote": "Our own thermal model, calibrated on the 0.8 mm trial, over-predicted distortion by a factor of about 1.7, so it could not be used to specify process parameters.",
+    "new_quote": "Our existing modelling tools were not calibrated for the thin-wall regime, so we could not specify a process window with confidence.",
+    "note": "Model over-prediction factor removed; says tools not calibrated",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "The bore tolerance had to be held as-built because a subsequent boring operation would reintroduce the cost the project was intended to remove.",
+    "new_quote": "The bore had to be produced as-built, because any subsequent machining would have removed the commercial benefit the project was created to capture.",
+    "note": "Same as-built bore rationale, wording changed",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "weakened",
+    "old_quote": "To establish a validated LPBF process route producing 316L metering housings with 0.6 mm as-built walls, out-of-roundness no greater than 0.05 mm, bore straightness no greater than 0.03 mm over 40 mm and surface roughness Ra no greater than 6 µm, at a build rate of at least 15 cm³/h, without hot isostatic pressing and without post-machining of the bore.",
+    "new_quote": "The project set out to establish an end-to-end additive manufacturing route for thin-walled metering housings, delivering a step-change in as-built dimensional capability so that the bore could be used without post-machining.",
+    "note": "Specific validated LPBF route and no-post-machining target become generic end-to-end route",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "weakened",
+    "old_quote": "To establish a validated LPBF process route producing 316L metering housings with 0.6 mm as-built walls, out-of-roundness no greater than 0.05 mm, bore straightness no greater than 0.03 mm over 40 mm and surface roughness Ra no greater than 6 µm, at a build rate of at least 15 cm³/h, without hot isostatic pressing and without post-machining of the bore.",
+    "new_quote": "The goal was a robust, repeatable process producing walls significantly thinner than the machined design, with roundness, straightness and surface finish held within the tolerances required by the valve assembly, at a build rate suitable for production.",
+    "note": "Numeric wall, tolerance and build-rate targets replaced by qualitative required/suitable",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "weakened",
+    "old_quote": "The capability gap against the November 2024 baseline was therefore a reduction in ovality from 0.42 mm to 0.05 mm and in taper from 0.09 mm to 0.03 mm, achieved at a wall thickness 25% below the thinnest wall for which we held measured data and 81% below the machined design wall.",
+    "new_quote": "producing walls significantly thinner than the machined design",
+    "note": "Measured baseline gap and wall-reduction percentages removed",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "weakened",
+    "old_quote": "The advance was to be demonstrated by a capability study of 30 housings from three builds, measured on a coordinate measuring machine to ISO 10360-2, with the process parameters and monitoring thresholds documented in a controlled process specification.",
+    "new_quote": "The advance was to be proven through a capability study across multiple builds, supported by a controlled process specification and an in-process monitoring approach that would flag non-conforming builds before they reached downstream operations.",
+    "note": "30 housings, three builds and CMM standard become 'multiple builds'",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "weakened",
+    "old_quote": "Success also required the in-process monitoring signal to flag builds that would fall outside tolerance, with no false accepts across the study.",
+    "new_quote": "an in-process monitoring approach that would flag non-conforming builds before they reached downstream operations",
+    "note": "Drops no-false-accepts requirement; monitoring only flags non-conforming builds",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N9"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "A further objective was to embed the know-how so that the process could be transferred to a production machine and run routinely by the manufacturing team.",
+    "note": "Adds know-how transfer and routine production running",
+    "tags": [
+     "routine_work"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N10",
+     "N11",
+     "N12",
+     "N13"
+    ],
+    "label": "strengthened",
+    "old_quote": "Three uncertainties could not be resolved from published sources or from our own bench work in November 2024.",
+    "new_quote": "Alongside these technical questions, the team needed to establish whether the process could be made economic at production volumes and whether the required skills and equipment could be brought together within the programme timescales.",
+    "note": "Three unresolved uncertainties become technical questions plus economic and resourcing uncertainties",
+    "tags": [
+     "uncertainty_reframed",
+     "scope_broadened"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "weakened",
+    "old_quote": "First, whether the residual stress generated in a 0.6 mm wall could be held below the level at which ovality exceeds 0.05 mm by scan-strategy and build-orientation changes alone; the published stress models are calibrated on bulk sections, and the correction factors for a 0.6 mm wall in this geometry were unknown.",
+    "new_quote": "At the outset it was not known whether the residual stress generated in very thin walls could be controlled to the level the bore tolerance demanded, or whether distortion would remain inherent to the process at that wall thickness.",
+    "note": "0.6 mm wall, 0.05 mm ovality and scan-strategy detail removed",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "weakened",
+    "old_quote": "Second, whether the melt pool at 0.6 mm wall thickness would remain stable at the 20 µm layer thickness needed for surface finish, or whether a reduced layer thickness would be required, changing the thermal cycle.",
+    "new_quote": "It was also uncertain whether the melt pool would remain stable at the layer thickness needed for the required surface finish, or whether a different layer thickness would be needed, which would in turn alter the thermal cycle.",
+    "note": "0.6 mm wall and 20 µm layer specifics removed",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "weakened",
+    "old_quote": "Third, whether the coaxial melt-pool monitoring signal we intended to use could discriminate between conforming and distorted builds; the vendor's published detection limits were for porosity, not distortion, and no correlation data existed for this alloy and geometry.",
+    "new_quote": "A third question was whether the monitoring data available from the machine could be used to discriminate reliably between conforming and non-conforming builds, since the supplier's own detection capability was aimed at porosity rather than distortion.",
+    "note": "Coaxial signal, vendor limits and correlation-data detail removed",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O15"
+    ],
+    "new": [],
+    "label": "removed",
+    "old_quote": "A competent professional could not have predicted the outcome because each factor interacts with the others, and the combination had not been reported in the literature we could access.",
+    "new_quote": "",
+    "note": "Competent-professional/literature rationale removed",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

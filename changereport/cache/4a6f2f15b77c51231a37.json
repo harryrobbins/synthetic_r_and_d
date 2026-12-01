@@ -1,0 +1,170 @@
+{
+ "key": "4a6f2f15b77c51231a37",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:33:08",
+ "seconds": 7.1,
+ "attempt": 1,
+ "meta": {
+  "pair": "N084",
+  "project": "Access-aware retrieval and provenance for LLM assistants"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Access-aware retrieval and provenance for LLM assistants\nProject in the AMENDED claim: Access-aware retrieval and provenance for LLM assistants\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO11: It was uncertain how to bind document-level access control labels to vector embeddings without rebuilding the index for every permission change.\nO12: We did not know whether a query-time policy service could evaluate entitlements for hundreds of candidate chunks within the response-time budget, or whether caching would create stale-permission windows.\nO13: The design of tamper-evident provenance for chunks was also unresolved: hashing every chunk at ingestion might be feasible, but verifying a retrieved passage against a signed manifest at query time raised questions about key management and latency.\nO14: Finally, we could not readily determine whether prompt-injection detection could be made precise enough to block policy-override attempts without rejecting legitimate questions.\nO15: These uncertainties required prototypes and adversarial testing.\nNEW sentences not present unchanged in the original:\nN11: It was uncertain how document-level access control labels could be bound to vector embeddings without rebuilding the index each time permissions changed.\nN12: We did not know whether a query-time policy service could evaluate entitlements for hundreds of candidate chunks within the response-time budget, or whether caching would open stale-permission windows.\nN13: How to design tamper-evident provenance for chunks was also unresolved: hashing every chunk at ingestion looked feasible, but verifying a retrieved passage against a signed manifest at query time raised questions of key management and latency.\nN14: Nor could we readily determine whether prompt-injection detection could be made precise enough to block policy-override attempts without rejecting legitimate questions.\nN15: These uncertainties required prototypes and adversarial testing to resolve.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO16: A first prototype in November 2024 used a sidecar policy service that filtered chunks after vector search; it failed because retrieved snippets had already entered the prompt assembly path and latency exceeded the budget.\nO17: January 2025 brought a cache invalidation scheme and a pre-retrieval entitlement lookup; red-team exposures fell to 2 of 200.\nO18: A February 2025 attempt to detect prompt injection with a classifier produced false positives on legitimate multi-part questions, so we combined instruction-pattern checks with provenance mismatch signals.\nO19: By March 2025 the expanded red-team set produced zero cross-tenant exposures and 198 of 200 passages carried complete provenance.\nNEW sentences not present unchanged in the original:\nN16: A first prototype in November 2024 used a sidecar policy service to filter chunks after vector search; it failed because retrieved snippets had already entered the prompt assembly path, and latency ran over budget.\nN17: January 2025 brought a cache invalidation scheme and a pre-retrieval entitlement lookup, and red-team exposures fell to 2 of 200.\nN18: A February 2025 attempt to detect prompt injection with a classifier flagged legitimate multi-part questions, so we combined instruction-pattern checks with provenance mismatch signals.\nN19: By March 2025 the expanded red-team set gave zero cross-tenant exposures and 198 of 200 passages carried complete provenance.",
+ "usage": {
+  "completion_tokens": 1636,
+  "prompt_tokens": 1657,
+  "total_tokens": 3293,
+  "completion_tokens_details": {
+   "reasoning_tokens": 539
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 889
+ },
+ "raw_content": "{\"items\": [{\"old\": [\"O11\"], \"new\": [\"N11\"], \"label\": \"reworded\", \"old_quote\": \"It was uncertain how to bind document-level access control labels to vector embeddings without rebuilding the index for every permission change.\", \"new_quote\": \"It was uncertain how document-level access control labels could be bound to vector embeddings without rebuilding the index each time permissions changed.\", \"note\": \"Same uncertainty about binding access labels to embeddings, passive rephrasing\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O12\"], \"new\": [\"N12\"], \"label\": \"reworded\", \"old_quote\": \"We did not know whether a query-time policy service could evaluate entitlements for hundreds of candidate chunks within the response-time budget, or whether caching would create stale-permission windows.\", \"new_quote\": \"We did not know whether a query-time policy service could evaluate entitlements for hundreds of candidate chunks within the response-time budget, or whether caching would open stale-permission windows.\", \"note\": \"Same query-time entitlement and caching uncertainty; \\\"create\\\" becomes \\\"open\\\"\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O13\"], \"new\": [\"N13\"], \"label\": \"reworded\", \"old_quote\": \"The design of tamper-evident provenance for chunks was also unresolved: hashing every chunk at ingestion might be feasible, but verifying a retrieved passage against a signed manifest at query time raised questions about key management and latency.\", \"new_quote\": \"How to design tamper-evident provenance for chunks was also unresolved: hashing every chunk at ingestion looked feasible, but verifying a retrieved passage against a signed manifest at query time raised questions of key management and latency.\", \"note\": \"Same provenance/key-management uncertainty, rephrased wording only\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O14\"], \"new\": [\"N14\"], \"label\": \"reworded\", \"old_quote\": \"Finally, we could not readily determine whether prompt-injection detection could be made precise enough\", \"new_quote\": \"Nor could we readily determine whether prompt-injection detection could be made precise enough\", \"note\": \"Same prompt-injection detection uncertainty; connective changed from \\\"Finally\\\" to \\\"Nor\\\"\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O15\"], \"new\": [\"N15\"], \"label\": \"reworded\", \"old_quote\": \"These uncertainties required prototypes and adversarial testing.\", \"new_quote\": \"These uncertainties required prototypes and adversarial testing to resolve.\", \"note\": \"Adds \\\"to resolve\\\"; same statement about prototypes and adversarial testing\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O16\"], \"new\": [\"N16\"], \"label\": \"reworded\", \"old_quote\": \"it failed because retrieved snippets had already entered the prompt assembly path and latency exceeded the budget.\", \"new_quote\": \"it failed because retrieved snippets had already entered the prompt assembly path, and latency ran over budget.\", \"note\": \"Same November 2024 prototype failure; \\\"latency exceeded the budget\\\" becomes \\\"latency ran over budget\\\"\", \"tags\": [], \"cost_categories\": [\"staffing_costs\"]}, {\"old\": [\"O17\"], \"new\": [\"N17\"], \"label\": \"reworded\", \"old_quote\": \"January 2025 brought a cache invalidation scheme and a pre-retrieval entitlement lookup; red-team exposures fell to 2 of 200.\", \"new_quote\": \"January 2025 brought a cache invalidation scheme and a pre-retrieval entitlement lookup, and red-team exposures fell to 2 of 200.\", \"note\": \"Same January 2025 work and same 2 of 200 result; punctuation only\", \"tags\": [], \"cost_categories\": [\"staffing_costs\"]}, {\"old\": [\"O18\"], \"new\": [\"N18\"], \"label\": \"reworded\", \"old_quote\": \"A February 2025 attempt to detect prompt injection with a classifier produced false positives on legitimate multi-part questions, so we combined instruction-pattern checks with provenance mismatch signals.\", \"new_quote\": \"A February 2025 attempt to detect prompt injection with a classifier flagged legitimate multi-part questions, so we combined instruction-pattern checks with provenance mismatch signals.\", \"note\": \"Same classifier false-positive problem and remedy; \\\"produced false positives on\\\" becomes \\\"flagged\\\"\", \"tags\": [], \"cost_categories\": [\"staffing_costs\"]}, {\"old\": [\"O19\"], \"new\": [\"N19\"], \"label\": \"reworded\", \"old_quote\": \"By March 2025 the expanded red-team set produced zero cross-tenant exposures and 198 of 200 passages carried complete provenance.\", \"new_quote\": \"By March 2025 the expanded red-team set gave zero cross-tenant exposures and 198 of 200 passages carried complete provenance.\", \"note\": \"Same March 2025 results; \\\"produced\\\" becomes \\\"gave\\\"\", \"tags\": [], \"cost_categories\": [\"staffing_costs\"]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "reworded",
+    "old_quote": "It was uncertain how to bind document-level access control labels to vector embeddings without rebuilding the index for every permission change.",
+    "new_quote": "It was uncertain how document-level access control labels could be bound to vector embeddings without rebuilding the index each time permissions changed.",
+    "note": "Same uncertainty about binding access labels to embeddings, passive rephrasing",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "reworded",
+    "old_quote": "We did not know whether a query-time policy service could evaluate entitlements for hundreds of candidate chunks within the response-time budget, or whether caching would create stale-permission windows.",
+    "new_quote": "We did not know whether a query-time policy service could evaluate entitlements for hundreds of candidate chunks within the response-time budget, or whether caching would open stale-permission windows.",
+    "note": "Same query-time entitlement and caching uncertainty; \"create\" becomes \"open\"",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N13"
+    ],
+    "label": "reworded",
+    "old_quote": "The design of tamper-evident provenance for chunks was also unresolved: hashing every chunk at ingestion might be feasible, but verifying a retrieved passage against a signed manifest at query time raised questions about key management and latency.",
+    "new_quote": "How to design tamper-evident provenance for chunks was also unresolved: hashing every chunk at ingestion looked feasible, but verifying a retrieved passage against a signed manifest at query time raised questions of key management and latency.",
+    "note": "Same provenance/key-management uncertainty, rephrased wording only",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [
+     "N14"
+    ],
+    "label": "reworded",
+    "old_quote": "Finally, we could not readily determine whether prompt-injection detection could be made precise enough",
+    "new_quote": "Nor could we readily determine whether prompt-injection detection could be made precise enough",
+    "note": "Same prompt-injection detection uncertainty; connective changed from \"Finally\" to \"Nor\"",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O15"
+    ],
+    "new": [
+     "N15"
+    ],
+    "label": "reworded",
+    "old_quote": "These uncertainties required prototypes and adversarial testing.",
+    "new_quote": "These uncertainties required prototypes and adversarial testing to resolve.",
+    "note": "Adds \"to resolve\"; same statement about prototypes and adversarial testing",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O16"
+    ],
+    "new": [
+     "N16"
+    ],
+    "label": "reworded",
+    "old_quote": "it failed because retrieved snippets had already entered the prompt assembly path and latency exceeded the budget.",
+    "new_quote": "it failed because retrieved snippets had already entered the prompt assembly path, and latency ran over budget.",
+    "note": "Same November 2024 prototype failure; \"latency exceeded the budget\" becomes \"latency ran over budget\"",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O17"
+    ],
+    "new": [
+     "N17"
+    ],
+    "label": "reworded",
+    "old_quote": "January 2025 brought a cache invalidation scheme and a pre-retrieval entitlement lookup; red-team exposures fell to 2 of 200.",
+    "new_quote": "January 2025 brought a cache invalidation scheme and a pre-retrieval entitlement lookup, and red-team exposures fell to 2 of 200.",
+    "note": "Same January 2025 work and same 2 of 200 result; punctuation only",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O18"
+    ],
+    "new": [
+     "N18"
+    ],
+    "label": "reworded",
+    "old_quote": "A February 2025 attempt to detect prompt injection with a classifier produced false positives on legitimate multi-part questions, so we combined instruction-pattern checks with provenance mismatch signals.",
+    "new_quote": "A February 2025 attempt to detect prompt injection with a classifier flagged legitimate multi-part questions, so we combined instruction-pattern checks with provenance mismatch signals.",
+    "note": "Same classifier false-positive problem and remedy; \"produced false positives on\" becomes \"flagged\"",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O19"
+    ],
+    "new": [
+     "N19"
+    ],
+    "label": "reworded",
+    "old_quote": "By March 2025 the expanded red-team set produced zero cross-tenant exposures and 198 of 200 passages carried complete provenance.",
+    "new_quote": "By March 2025 the expanded red-team set gave zero cross-tenant exposures and 198 of 200 passages carried complete provenance.",
+    "note": "Same March 2025 results; \"produced\" becomes \"gave\"",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   }
+  ]
+ }
+}

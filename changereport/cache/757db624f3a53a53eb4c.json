@@ -1,0 +1,161 @@
+{
+ "key": "757db624f3a53a53eb4c",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:05:14",
+ "seconds": 21.2,
+ "attempt": 1,
+ "meta": {
+  "pair": "N051",
+  "project": "Development of the TerraBase modular low-carbon foundation system"
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Development of the TerraBase modular low-carbon foundation system\nProject in the AMENDED claim: Development of the TerraBase modular low-carbon foundation system\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO1: At the start of the project the organisation identified that traditional raft and strip foundations are slow to install, carbon-intensive and disruptive on constrained sites.\nO2: The company had not previously developed a proprietary foundation product of this kind, and the project represented a new area of technical activity for the organisation.\nO3: Existing supplier literature and standard details were reviewed, but these did not provide a ready-made route to the performance we wanted.\nNEW sentences not present unchanged in the original:\nN1: At the outset of the project the organisation identified that traditional raft and strip foundations are slow to install, carbon-intensive and disruptive on constrained sites.\nN2: The company had not previously developed a proprietary foundation product of this kind; the project represented a new area of technical activity for the organisation.\nN3: Existing supplier literature and standard details were reviewed in June and July 2024, but these did not provide a ready-made route to the performance we wanted.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO4: The team aimed to develop a standardised platform that could be delivered to site and installed in a fraction of the time taken by traditional methods.\nO5: The system was to be AI-powered in its configuration, allowing rapid design for each project.\nNEW sentences not present unchanged in the original:\nN4: The aim was a standardised platform that could be delivered to site and installed in a fraction of the time taken by traditional methods.\nN5: Configuration of the system was to be AI-powered, allowing rapid design for each project.\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO6: It was not known whether the configuration software would be straightforward for the design team to use.\nNEW sentences not present unchanged in the original:\nN6: It was not known whether the design team would find the configuration software straightforward to use.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO7: The project ran throughout the accounting period and was organised into workstreams covering concept design, mix development, structural testing and pilot installation.\nO8: Structural analysis and physical testing were used to refine the platform geometry and connection details.\nO9: Further refinement continued to the end of the period as the team worked towards a market-ready system.\nNEW sentences not present unchanged in the original:\nN7: Running from June 2024 throughout the accounting period, the project was organised into workstreams covering concept design, mix development, structural testing and pilot installation.\nN8: Platform geometry and connection details were refined through structural analysis and physical testing.\nN9: Refinement continued until the end of the period as the team worked towards a market-ready system.",
+ "usage": {
+  "completion_tokens": 3860,
+  "prompt_tokens": 1596,
+  "total_tokens": 5456,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2921
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1596
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\"],\"new\":[\"N1\"],\"label\":\"reworded\",\"old_quote\":\"At the start of the project the organisation identified that traditional raft and strip foundations are slow to install, carbon-intensive and disruptive on constrained sites.\",\"new_quote\":\"At the outset of the project the organisation identified that traditional raft and strip foundations are slow to install, carbon-intensive and disruptive on constrained sites.\",\"note\":\"Replaces 'At the start' with 'At the outset'; no factual change.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N2\"],\"label\":\"reworded\",\"old_quote\":\"The company had not previously developed a proprietary foundation product of this kind, and the project represented a new area of technical activity for the organisation.\",\"new_quote\":\"The company had not previously developed a proprietary foundation product of this kind; the project represented a new area of technical activity for the organisation.\",\"note\":\"Replaces comma and 'and' with semicolon; no factual change.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N3\"],\"label\":\"strengthened\",\"old_quote\":\"Existing supplier literature and standard details were reviewed, but these did not provide a ready-made route to the performance we wanted.\",\"new_quote\":\"Existing supplier literature and standard details were reviewed in June and July 2024, but these did not provide a ready-made route to the performance we wanted.\",\"note\":\"Adds that literature and standard details were reviewed in June and July 2024.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N4\"],\"label\":\"reworded\",\"old_quote\":\"The team aimed to develop a standardised platform that could be delivered to site and installed in a fraction of the time taken by traditional methods.\",\"new_quote\":\"The aim was a standardised platform that could be delivered to site and installed in a fraction of the time taken by traditional methods.\",\"note\":\"Rephrases aim as 'The aim was'; no factual change.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N5\"],\"label\":\"reworded\",\"old_quote\":\"The system was to be AI-powered in its configuration, allowing rapid design for each project.\",\"new_quote\":\"Configuration of the system was to be AI-powered, allowing rapid design for each project.\",\"note\":\"Reorders words about AI-powered configuration; no factual change.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[\"N6\"],\"label\":\"reworded\",\"old_quote\":\"It was not known whether the configuration software would be straightforward for the design team to use.\",\"new_quote\":\"It was not known whether the design team would find the configuration software straightforward to use.\",\"note\":\"Reorders uncertainty about design team using software; no factual change.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N7\"],\"label\":\"strengthened\",\"old_quote\":\"The project ran throughout the accounting period and was organised into workstreams covering concept design, mix development, structural testing and pilot installation.\",\"new_quote\":\"Running from June 2024 throughout the accounting period, the project was organised into workstreams covering concept design, mix development, structural testing and pilot installation.\",\"note\":\"Adds project start date of June 2024.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[\"N8\"],\"label\":\"reworded\",\"old_quote\":\"Structural analysis and physical testing were used to refine the platform geometry and connection details.\",\"new_quote\":\"Platform geometry and connection details were refined through structural analysis and physical testing.\",\"note\":\"Converts active to passive voice; no factual change.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N9\"],\"label\":\"reworded\",\"old_quote\":\"Further refinement continued to the end of the period as the team worked towards a market-ready system.\",\"new_quote\":\"Refinement continued until the end of the period as the team worked towards a market-ready system.\",\"note\":\"Minor wording change; no factual change.\",\"tags\":[],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "At the start of the project the organisation identified that traditional raft and strip foundations are slow to install, carbon-intensive and disruptive on constrained sites.",
+    "new_quote": "At the outset of the project the organisation identified that traditional raft and strip foundations are slow to install, carbon-intensive and disruptive on constrained sites.",
+    "note": "Replaces 'At the start' with 'At the outset'; no factual change.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "The company had not previously developed a proprietary foundation product of this kind, and the project represented a new area of technical activity for the organisation.",
+    "new_quote": "The company had not previously developed a proprietary foundation product of this kind; the project represented a new area of technical activity for the organisation.",
+    "note": "Replaces comma and 'and' with semicolon; no factual change.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "strengthened",
+    "old_quote": "Existing supplier literature and standard details were reviewed, but these did not provide a ready-made route to the performance we wanted.",
+    "new_quote": "Existing supplier literature and standard details were reviewed in June and July 2024, but these did not provide a ready-made route to the performance we wanted.",
+    "note": "Adds that literature and standard details were reviewed in June and July 2024.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "The team aimed to develop a standardised platform that could be delivered to site and installed in a fraction of the time taken by traditional methods.",
+    "new_quote": "The aim was a standardised platform that could be delivered to site and installed in a fraction of the time taken by traditional methods.",
+    "note": "Rephrases aim as 'The aim was'; no factual change.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "The system was to be AI-powered in its configuration, allowing rapid design for each project.",
+    "new_quote": "Configuration of the system was to be AI-powered, allowing rapid design for each project.",
+    "note": "Reorders words about AI-powered configuration; no factual change.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "reworded",
+    "old_quote": "It was not known whether the configuration software would be straightforward for the design team to use.",
+    "new_quote": "It was not known whether the design team would find the configuration software straightforward to use.",
+    "note": "Reorders uncertainty about design team using software; no factual change.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "strengthened",
+    "old_quote": "The project ran throughout the accounting period and was organised into workstreams covering concept design, mix development, structural testing and pilot installation.",
+    "new_quote": "Running from June 2024 throughout the accounting period, the project was organised into workstreams covering concept design, mix development, structural testing and pilot installation.",
+    "note": "Adds project start date of June 2024.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "Structural analysis and physical testing were used to refine the platform geometry and connection details.",
+    "new_quote": "Platform geometry and connection details were refined through structural analysis and physical testing.",
+    "note": "Converts active to passive voice; no factual change.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "reworded",
+    "old_quote": "Further refinement continued to the end of the period as the team worked towards a market-ready system.",
+    "new_quote": "Refinement continued until the end of the period as the team worked towards a market-ready system.",
+    "note": "Minor wording change; no factual change.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

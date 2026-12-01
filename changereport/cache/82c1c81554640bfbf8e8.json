@@ -1,0 +1,206 @@
+{
+ "key": "82c1c81554640bfbf8e8",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:32:31",
+ "seconds": 36.4,
+ "attempt": 1,
+ "meta": {
+  "pair": "N079",
+  "project": "Retrofit heat-pump manifold with passive low-differential balancing"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Low-temperature retrofit heat-pump distribution manifold\nProject in the AMENDED claim: Retrofit heat-pump manifold with passive low-differential balancing\n\n### field_science_technology (Field of science or technology)\nOLD sentences not present unchanged in the amended text:\nO1: Building services engineering; hydronic heating, heat-pump integration and low-temperature distribution.\nNEW sentences not present unchanged in the original:\nN1: Building services engineering; hydronic heating, heat-pump integration and low-temperature distribution control.\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO2: At 12 January 2024 we reviewed BS EN 1264-3, CIBSE Guide B and published performance data from Ventherm Ltd for fixed-balancing manifolds.\nO3: The published data showed that ±1.5 K room-by-room control was achievable only with 55 °C flow and a 20 kPa design differential; at 40 °C flow the bypass recirculation raised return temperature by 8–10 K on a four-radiator test rig.\nO4: Our own site logs from a 1970s semi-detached retrofit showed 3.2 K spread across six radiators when the heat pump was set to 40 °C. No published manifold data covered 40 °C flow, a 3 kPa differential and six unequal loops.\nO5: We therefore treated the existing hydraulic balance method as the baseline: fixed orifice valves, manual balancing and a single temperature sensor.\nNEW sentences not present unchanged in the original:\nN2: The baseline was established on 12 January 2024 from BS EN 1264-3, CIBSE Guide B and Ventherm Ltd’s published manifold curves.\nN3: Those sources showed that a fixed-orifice manifold could achieve ±1.5 K room control only with 55 °C flow and a 20 kPa design differential.\nN4: At 40 °C flow, bypass recirculation raised return temperature by 8–10 K on a four-radiator test rig.\nN5: Our retrofit logs from a 1970s semi-detached house recorded a 3.2 K spread over six radiators with the heat pump set to 40 °C. No published curve addressed 40 °C flow, a 3 kPa available differential and six loops of unequal length.\nN6: The existing method therefore comprised fixed orifices, manual commissioning and one supply-temperature sensor; it could balance a high-differential system but had no demonstrated basis for stable room control or low pump demand in a retrofit.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO6: We sought a manifold and control capability that would hold room temperature within ±0.8 K across six unequal radiators at 40 °C flow, 3 kPa available differential and a 5 K design drop, without powered actuators on every branch.\nO7: The target was also to keep flow noise below 25 dB(A) at 1 m and to reduce pump electrical demand by at least 25% against the fixed-balancing baseline at the same heat output.\nO8: The measurable gap was the combination of low differential, low flow temperature and six-loop imbalance; published methods either required 20 kPa or accepted ±2 K.\nO9: We set the proof point as a 14-day stable test in our own test bay with no manual rebalancing.\nNEW sentences not present unchanged in the original:\nN7: The objective was a manifold and control arrangement that would keep each of six unequal radiators within ±0.8 K at 40 °C flow, 3 kPa available differential and a 5 K design drop, without fitting a powered actuator to every branch.\nN8: We also set targets of flow noise below 25 dB(A) at 1 m and at least 25% lower pump electrical demand than the fixed-balance baseline at equal heat output.\nN9: The capability gap was the simultaneous combination of low differential, low flow temperature and six-loop imbalance: published approaches either required about 20 kPa or accepted ±2 K.\nN10: The proof point was a 14-day test-bay run with no manual rebalancing, using one passive cartridge family across all six branch sizes.\nN11: The advance would be demonstrated only if that run held the temperature band and the noise and pump-demand targets.",
+ "usage": {
+  "completion_tokens": 7789,
+  "prompt_tokens": 1890,
+  "total_tokens": 9679,
+  "completion_tokens_details": {
+   "reasoning_tokens": 6387
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1122
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\"],\"new\":[\"N1\"],\"label\":\"reworded\",\"old_quote\":\"Building services engineering; hydronic heating, heat-pump integration and low-temperature distribution.\",\"new_quote\":\"Building services engineering; hydronic heating, heat-pump integration and low-temperature distribution control.\",\"note\":\"Adds 'control' to the field descriptor.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N2\"],\"label\":\"reworded\",\"old_quote\":\"At 12 January 2024 we reviewed BS EN 1264-3, CIBSE Guide B and published performance data from Ventherm Ltd for fixed-balancing manifolds.\",\"new_quote\":\"The baseline was established on 12 January 2024 from BS EN 1264-3, CIBSE Guide B and Ventherm Ltd’s published manifold curves.\",\"note\":\"Restates baseline date and sources; wording changed.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N3\"],\"label\":\"reworded\",\"old_quote\":\"The published data showed that ±1.5 K room-by-room control was achievable only with 55 °C flow and a 20 kPa design differential\",\"new_quote\":\"Those sources showed that a fixed-orifice manifold could achieve ±1.5 K room control only with 55 °C flow and a 20 kPa design differential.\",\"note\":\"Specifies fixed-orifice manifold and splits first finding.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N4\"],\"label\":\"reworded\",\"old_quote\":\"at 40 °C flow the bypass recirculation raised return temperature by 8–10 K on a four-radiator test rig\",\"new_quote\":\"At 40 °C flow, bypass recirculation raised return temperature by 8–10 K on a four-radiator test rig.\",\"note\":\"Separates the 40 °C bypass recirculation measurement.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N5\"],\"label\":\"reworded\",\"old_quote\":\"Our own site logs from a 1970s semi-detached retrofit showed 3.2 K spread across six radiators when the heat pump was set to 40 °C.\",\"new_quote\":\"Our retrofit logs from a 1970s semi-detached house recorded a 3.2 K spread over six radiators with the heat pump set to 40 °C.\",\"note\":\"Site-log evidence restated; 'retrofit' becomes 'house'.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N5\"],\"label\":\"reworded\",\"old_quote\":\"No published manifold data covered 40 °C flow, a 3 kPa differential and six unequal loops.\",\"new_quote\":\"No published curve addressed 40 °C flow, a 3 kPa available differential and six loops of unequal length.\",\"note\":\"Published-data gap restated; adds 'available' and loop length.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N6\"],\"label\":\"strengthened\",\"old_quote\":\"We therefore treated the existing hydraulic balance method as the baseline: fixed orifice valves, manual balancing and a single temperature sensor.\",\"new_quote\":\"The existing method therefore comprised fixed orifices, manual commissioning and one supply-temperature sensor; it could balance a high-differential system but had no demonstrated basis for stable room control or low pump demand in a retrofit.\",\"note\":\"Adds supply-temperature sensor and lack of demonstrated stable control.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[\"N7\"],\"label\":\"reworded\",\"old_quote\":\"We sought a manifold and control capability that would hold room temperature within ±0.8 K across six unequal radiators at 40 °C flow, 3 kPa available differential and a 5 K design drop, without powered actuators on every branch.\",\"new_quote\":\"The objective was a manifold and control arrangement that would keep each of six unequal radiators within ±0.8 K at 40 °C flow, 3 kPa available differential and a 5 K design drop, without fitting a powered actuator to every branch.\",\"note\":\"Same objective and constraints, reworded.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N8\"],\"label\":\"reworded\",\"old_quote\":\"The target was also to keep flow noise below 25 dB(A) at 1 m and to reduce pump electrical demand by at least 25% against the fixed-balancing baseline at the same heat output.\",\"new_quote\":\"We also set targets of flow noise below 25 dB(A) at 1 m and at least 25% lower pump electrical demand than the fixed-balance baseline at equal heat output.\",\"note\":\"Same noise and pump-demand targets, reworded.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[\"N9\"],\"label\":\"reworded\",\"old_quote\":\"The measurable gap was the combination of low differential, low flow temperature and six-loop imbalance; published methods either required 20 kPa or accepted ±2 K.\",\"new_quote\":\"The capability gap was the simultaneous combination of low differential, low flow temperature and six-loop imbalance: published approaches either required about 20 kPa or accepted ±2 K.\",\"note\":\"Same capability gap; adds 'simultaneous' and 'about'.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N10\"],\"label\":\"strengthened\",\"old_quote\":\"We set the proof point as a 14-day stable test in our own test bay with no manual rebalancing.\",\"new_quote\":\"The proof point was a 14-day test-bay run with no manual rebalancing, using one passive cartridge family across all six branch sizes.\",\"note\":\"Adds passive cartridge family across all six branch sizes.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N11\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The advance would be demonstrated only if that run held the temperature band and the noise and pump-demand targets.\",\"note\":\"Adds explicit success condition for temperature, noise and pump demand.\",\"tags\":[],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "Building services engineering; hydronic heating, heat-pump integration and low-temperature distribution.",
+    "new_quote": "Building services engineering; hydronic heating, heat-pump integration and low-temperature distribution control.",
+    "note": "Adds 'control' to the field descriptor.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "At 12 January 2024 we reviewed BS EN 1264-3, CIBSE Guide B and published performance data from Ventherm Ltd for fixed-balancing manifolds.",
+    "new_quote": "The baseline was established on 12 January 2024 from BS EN 1264-3, CIBSE Guide B and Ventherm Ltd’s published manifold curves.",
+    "note": "Restates baseline date and sources; wording changed.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "The published data showed that ±1.5 K room-by-room control was achievable only with 55 °C flow and a 20 kPa design differential",
+    "new_quote": "Those sources showed that a fixed-orifice manifold could achieve ±1.5 K room control only with 55 °C flow and a 20 kPa design differential.",
+    "note": "Specifies fixed-orifice manifold and splits first finding.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "at 40 °C flow the bypass recirculation raised return temperature by 8–10 K on a four-radiator test rig",
+    "new_quote": "At 40 °C flow, bypass recirculation raised return temperature by 8–10 K on a four-radiator test rig.",
+    "note": "Separates the 40 °C bypass recirculation measurement.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "Our own site logs from a 1970s semi-detached retrofit showed 3.2 K spread across six radiators when the heat pump was set to 40 °C.",
+    "new_quote": "Our retrofit logs from a 1970s semi-detached house recorded a 3.2 K spread over six radiators with the heat pump set to 40 °C.",
+    "note": "Site-log evidence restated; 'retrofit' becomes 'house'.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "No published manifold data covered 40 °C flow, a 3 kPa differential and six unequal loops.",
+    "new_quote": "No published curve addressed 40 °C flow, a 3 kPa available differential and six loops of unequal length.",
+    "note": "Published-data gap restated; adds 'available' and loop length.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "strengthened",
+    "old_quote": "We therefore treated the existing hydraulic balance method as the baseline: fixed orifice valves, manual balancing and a single temperature sensor.",
+    "new_quote": "The existing method therefore comprised fixed orifices, manual commissioning and one supply-temperature sensor; it could balance a high-differential system but had no demonstrated basis for stable room control or low pump demand in a retrofit.",
+    "note": "Adds supply-temperature sensor and lack of demonstrated stable control.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "We sought a manifold and control capability that would hold room temperature within ±0.8 K across six unequal radiators at 40 °C flow, 3 kPa available differential and a 5 K design drop, without powered actuators on every branch.",
+    "new_quote": "The objective was a manifold and control arrangement that would keep each of six unequal radiators within ±0.8 K at 40 °C flow, 3 kPa available differential and a 5 K design drop, without fitting a powered actuator to every branch.",
+    "note": "Same objective and constraints, reworded.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "The target was also to keep flow noise below 25 dB(A) at 1 m and to reduce pump electrical demand by at least 25% against the fixed-balancing baseline at the same heat output.",
+    "new_quote": "We also set targets of flow noise below 25 dB(A) at 1 m and at least 25% lower pump electrical demand than the fixed-balance baseline at equal heat output.",
+    "note": "Same noise and pump-demand targets, reworded.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "reworded",
+    "old_quote": "The measurable gap was the combination of low differential, low flow temperature and six-loop imbalance; published methods either required 20 kPa or accepted ±2 K.",
+    "new_quote": "The capability gap was the simultaneous combination of low differential, low flow temperature and six-loop imbalance: published approaches either required about 20 kPa or accepted ±2 K.",
+    "note": "Same capability gap; adds 'simultaneous' and 'about'.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "strengthened",
+    "old_quote": "We set the proof point as a 14-day stable test in our own test bay with no manual rebalancing.",
+    "new_quote": "The proof point was a 14-day test-bay run with no manual rebalancing, using one passive cartridge family across all six branch sizes.",
+    "note": "Adds passive cartridge family across all six branch sizes.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N11"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The advance would be demonstrated only if that run held the temperature band and the noise and pump-demand targets.",
+    "note": "Adds explicit success condition for temperature, noise and pump demand.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

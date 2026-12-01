@@ -1,0 +1,242 @@
+{
+ "key": "4e2d54061da57995e998",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:25:49",
+ "seconds": 94.9,
+ "attempt": 1,
+ "meta": {
+  "pair": "L014",
+  "project": "CLAD-AL – Laser-clad wear-resistant coatings on aluminium bores"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: CLAD-AL – Laser-clad wear-resistant coatings on aluminium bores\nProject in the AMENDED claim: CLAD-AL – Laser-clad wear-resistant coatings on aluminium bores\n\n### field_science_technology (Field of science or technology)\nOLD sentences not present unchanged in the amended text:\nO1: Materials science (surface engineering and laser metallurgy).\nNEW sentences not present unchanged in the original:\nN1: Materials science (advanced surface engineering and laser metallurgy).\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO2: (1) Laser cladding is established on steel substrates.\nO3: (2) Aluminium alloys are difficult substrates because of high reflectivity, high thermal conductivity and a melting range (about 580–650 °C) far below that of iron- and nickel-based clad powders.\nO4: (3) Published work on aluminium uses aluminium-silicon based claddings, which are soft, or cold-spray coatings, which have limited bond strength.\nO5: (4) Anodising and hard anodising give about 400 HV on 6082 but crack and spall under point loading.\nO6: The company's existing option for wear-resistant bores was a steel sleeve, which adds weight and wall thickness.\nNEW sentences not present unchanged in the original:\nN2: Laser cladding is mature on steel but remains a frontier challenge on aluminium: the substrate reflects the beam, conducts heat away rapidly and melts at about 580–650 °C, far below iron- and nickel-based clad powders, which promotes excessive dilution, cracking and brittle Al-Fe and Al-Ni intermetallics.\nN3: Published aluminium claddings use soft aluminium-silicon powders (about 150 HV) or cold spray with limited bond strength.\nN4: Hard anodising reaches about 400 HV on 6082 but cracked under point loading in the customer's test.\nN5: The company's existing alternative, a pressed-in steel sleeve, adds weight and wall thickness.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO7: A direct laser-cladded coating of 0.8–1.2 mm on the bore of 6082-T6 aluminium parts (60 mm bore, 4 mm wall) with (1) hardness of at least 450 HV0.5, (2) dilution below 10%, (3) no through-thickness cracks, (4) substrate softening confined to less than 3 mm from the interface, and (5) bore roundness change below 0.05 mm.\nO8: The advance is the process route (powder choice, bond layer, laser power profile and path strategy), not the cladding equipment.\nNEW sentences not present unchanged in the original:\nN6: A direct, bespoke laser-clad layer of 0.8–1.2 mm on the bore of 6082-T6 parts (60 mm bore, 4 mm wall) with hardness of at least 450 HV0.5, dilution under 10%, no through-thickness cracks, substrate softening limited to 3 mm from the interface and bore roundness change below 0.05 mm.\nN7: The advance is the proprietary process route: powder selection, bond layer, power profile and path strategy.\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO9: (1) Whether a metallurgical bond could be formed between iron- or nickel-based powders and aluminium without a continuous brittle Al-Fe or Al-Ni intermetallic layer.\nO10: (2) Whether dilution below 10% could be held on a substrate that conducts heat away rapidly.\nO11: (3) Whether cracking in the clad layer could be avoided given the mismatch in thermal expansion.\nO12: (4) Whether distortion of a 4 mm wall bore could be kept within the roundness limit.\nO13: None of these could be settled from the literature for this alloy and geometry.\nNEW sentences not present unchanged in the original:\nN8: (1) Whether a metallurgical bond could form without a continuous brittle intermetallic layer.\nN9: (2) Whether dilution under 10% could be held on a rapidly conducting substrate.\nN10: (3) Whether cracking could be avoided given the thermal expansion mismatch.\nN11: (4) Whether a 4 mm wall bore could stay within the roundness limit.\nN12: It was also uncertain whether a viable route could be reached within the time and budget the customer's programme allowed.",
+ "usage": {
+  "completion_tokens": 12619,
+  "prompt_tokens": 1935,
+  "total_tokens": 14554,
+  "completion_tokens_details": {
+   "reasoning_tokens": 11074
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1167
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\"],\"new\":[\"N1\"],\"label\":\"reworded\",\"old_quote\":\"Materials science (surface engineering and laser metallurgy).\",\"new_quote\":\"Materials science (advanced surface engineering and laser metallurgy).\",\"note\":\"Adds 'advanced' before surface engineering.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N2\"],\"label\":\"reworded\",\"old_quote\":\"Laser cladding is established on steel substrates.\",\"new_quote\":\"Laser cladding is mature on steel\",\"note\":\"Established on steel becomes mature on steel.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N2\"],\"label\":\"strengthened\",\"old_quote\":\"(2) Aluminium alloys are difficult substrates because of high reflectivity, high thermal conductivity and a melting range (about 580–650 °C) far below that of iron- and nickel-based clad powders.\",\"new_quote\":\"the substrate reflects the beam, conducts heat away rapidly and melts at about 580–650 °C, far below iron- and nickel-based clad powders, which promotes excessive dilution, cracking and brittle Al-Fe and Al-Ni intermetallics.\",\"note\":\"Adds mechanisms: excessive dilution, cracking, brittle intermetallics.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N3\"],\"label\":\"strengthened\",\"old_quote\":\"(3) Published work on aluminium uses aluminium-silicon based claddings, which are soft, or cold-spray coatings, which have limited bond strength.\",\"new_quote\":\"Published aluminium claddings use soft aluminium-silicon powders (about 150 HV) or cold spray with limited bond strength.\",\"note\":\"Adds about 150 HV hardness for Al-Si claddings.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N4\"],\"label\":\"reworded\",\"old_quote\":\"(4) Anodising and hard anodising give about 400 HV on 6082 but crack and spall under point loading.\",\"new_quote\":\"Hard anodising reaches about 400 HV on 6082 but cracked under point loading in the customer's test.\",\"note\":\"Specifies hard anodising cracked in customer's test; drops spalling.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[\"N5\"],\"label\":\"reworded\",\"old_quote\":\"The company's existing option for wear-resistant bores was a steel sleeve, which adds weight and wall thickness.\",\"new_quote\":\"The company's existing alternative, a pressed-in steel sleeve, adds weight and wall thickness.\",\"note\":\"Adds that the steel sleeve is pressed-in.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N6\"],\"label\":\"weakened\",\"old_quote\":\"A direct laser-cladded coating of 0.8–1.2 mm on the bore of 6082-T6 aluminium parts (60 mm bore, 4 mm wall) with (1) hardness of at least 450 HV0.5, (2) dilution below 10%, (3) no through-thickness cracks, (4) substrate softening confined to less than 3 mm from the interface, and (5) bore roundness change below 0.05 mm.\",\"new_quote\":\"A direct, bespoke laser-clad layer of 0.8–1.2 mm on the bore of 6082-T6 parts (60 mm bore, 4 mm wall) with hardness of at least 450 HV0.5, dilution under 10%, no through-thickness cracks, substrate softening limited to 3 mm from the interface and bore roundness change below 0.05 mm.\",\"note\":\"Softening limit changes from less than 3 mm to 3 mm; adds 'bespoke'.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[\"N7\"],\"label\":\"strengthened\",\"old_quote\":\"The advance is the process route (powder choice, bond layer, laser power profile and path strategy), not the cladding equipment.\",\"new_quote\":\"The advance is the proprietary process route: powder selection, bond layer, power profile and path strategy.\",\"note\":\"Adds 'proprietary' and drops exclusion of cladding equipment.\",\"tags\":[\"scope_broadened\"],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N8\"],\"label\":\"weakened\",\"old_quote\":\"(1) Whether a metallurgical bond could be formed between iron- or nickel-based powders and aluminium without a continuous brittle Al-Fe or Al-Ni intermetallic layer.\",\"new_quote\":\"(1) Whether a metallurgical bond could form without a continuous brittle intermetallic layer.\",\"note\":\"Drops iron/nickel powders and Al-Fe/Al-Ni intermetallic specifics.\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[\"O10\"],\"new\":[\"N9\"],\"label\":\"reworded\",\"old_quote\":\"(2) Whether dilution below 10% could be held on a substrate that conducts heat away rapidly.\",\"new_quote\":\"(2) Whether dilution under 10% could be held on a rapidly conducting substrate.\",\"note\":\"Below becomes under; heat-conducting substrate reworded.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O11\"],\"new\":[\"N10\"],\"label\":\"reworded\",\"old_quote\":\"(3) Whether cracking in the clad layer could be avoided given the mismatch in thermal expansion.\",\"new_quote\":\"(3) Whether cracking could be avoided given the thermal expansion mismatch.\",\"note\":\"Drops 'in the clad layer'; reorders thermal expansion mismatch.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O12\"],\"new\":[\"N11\"],\"label\":\"reworded\",\"old_quote\":\"(4) Whether distortion of a 4 mm wall bore could be kept within the roundness limit.\",\"new_quote\":\"(4) Whether a 4 mm wall bore could stay within the roundness limit.\",\"note\":\"Drops 'distortion of'; 'kept' becomes 'stay'.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O13\"],\"new\":[],\"label\":\"removed\",\"old_quote\":\"None of these could be settled from the literature for this alloy and geometry.\",\"new_quote\":\"\",\"note\":\"Removes claim that literature could not settle these uncertainties.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N12\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"It was also uncertain whether a viable route could be reached within the time and budget the customer's programme allowed.\",\"note\":\"Adds time and budget uncertainty from customer's programme.\",\"tags\":[\"uncertainty_reframed\"],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "Materials science (surface engineering and laser metallurgy).",
+    "new_quote": "Materials science (advanced surface engineering and laser metallurgy).",
+    "note": "Adds 'advanced' before surface engineering.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "Laser cladding is established on steel substrates.",
+    "new_quote": "Laser cladding is mature on steel",
+    "note": "Established on steel becomes mature on steel.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "strengthened",
+    "old_quote": "(2) Aluminium alloys are difficult substrates because of high reflectivity, high thermal conductivity and a melting range (about 580–650 °C) far below that of iron- and nickel-based clad powders.",
+    "new_quote": "the substrate reflects the beam, conducts heat away rapidly and melts at about 580–650 °C, far below iron- and nickel-based clad powders, which promotes excessive dilution, cracking and brittle Al-Fe and Al-Ni intermetallics.",
+    "note": "Adds mechanisms: excessive dilution, cracking, brittle intermetallics.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "strengthened",
+    "old_quote": "(3) Published work on aluminium uses aluminium-silicon based claddings, which are soft, or cold-spray coatings, which have limited bond strength.",
+    "new_quote": "Published aluminium claddings use soft aluminium-silicon powders (about 150 HV) or cold spray with limited bond strength.",
+    "note": "Adds about 150 HV hardness for Al-Si claddings.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "(4) Anodising and hard anodising give about 400 HV on 6082 but crack and spall under point loading.",
+    "new_quote": "Hard anodising reaches about 400 HV on 6082 but cracked under point loading in the customer's test.",
+    "note": "Specifies hard anodising cracked in customer's test; drops spalling.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "The company's existing option for wear-resistant bores was a steel sleeve, which adds weight and wall thickness.",
+    "new_quote": "The company's existing alternative, a pressed-in steel sleeve, adds weight and wall thickness.",
+    "note": "Adds that the steel sleeve is pressed-in.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "weakened",
+    "old_quote": "A direct laser-cladded coating of 0.8–1.2 mm on the bore of 6082-T6 aluminium parts (60 mm bore, 4 mm wall) with (1) hardness of at least 450 HV0.5, (2) dilution below 10%, (3) no through-thickness cracks, (4) substrate softening confined to less than 3 mm from the interface, and (5) bore roundness change below 0.05 mm.",
+    "new_quote": "A direct, bespoke laser-clad layer of 0.8–1.2 mm on the bore of 6082-T6 parts (60 mm bore, 4 mm wall) with hardness of at least 450 HV0.5, dilution under 10%, no through-thickness cracks, substrate softening limited to 3 mm from the interface and bore roundness change below 0.05 mm.",
+    "note": "Softening limit changes from less than 3 mm to 3 mm; adds 'bespoke'.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "strengthened",
+    "old_quote": "The advance is the process route (powder choice, bond layer, laser power profile and path strategy), not the cladding equipment.",
+    "new_quote": "The advance is the proprietary process route: powder selection, bond layer, power profile and path strategy.",
+    "note": "Adds 'proprietary' and drops exclusion of cladding equipment.",
+    "tags": [
+     "scope_broadened"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "weakened",
+    "old_quote": "(1) Whether a metallurgical bond could be formed between iron- or nickel-based powders and aluminium without a continuous brittle Al-Fe or Al-Ni intermetallic layer.",
+    "new_quote": "(1) Whether a metallurgical bond could form without a continuous brittle intermetallic layer.",
+    "note": "Drops iron/nickel powders and Al-Fe/Al-Ni intermetallic specifics.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "reworded",
+    "old_quote": "(2) Whether dilution below 10% could be held on a substrate that conducts heat away rapidly.",
+    "new_quote": "(2) Whether dilution under 10% could be held on a rapidly conducting substrate.",
+    "note": "Below becomes under; heat-conducting substrate reworded.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "reworded",
+    "old_quote": "(3) Whether cracking in the clad layer could be avoided given the mismatch in thermal expansion.",
+    "new_quote": "(3) Whether cracking could be avoided given the thermal expansion mismatch.",
+    "note": "Drops 'in the clad layer'; reorders thermal expansion mismatch.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "reworded",
+    "old_quote": "(4) Whether distortion of a 4 mm wall bore could be kept within the roundness limit.",
+    "new_quote": "(4) Whether a 4 mm wall bore could stay within the roundness limit.",
+    "note": "Drops 'distortion of'; 'kept' becomes 'stay'.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [],
+    "label": "removed",
+    "old_quote": "None of these could be settled from the literature for this alloy and geometry.",
+    "new_quote": "",
+    "note": "Removes claim that literature could not settle these uncertainties.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N12"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "It was also uncertain whether a viable route could be reached within the time and budget the customer's programme allowed.",
+    "note": "Adds time and budget uncertainty from customer's programme.",
+    "tags": [
+     "uncertainty_reframed"
+    ],
+    "cost_categories": []
+   }
+  ]
+ }
+}

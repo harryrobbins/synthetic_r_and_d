@@ -1,0 +1,232 @@
+{
+ "key": "52807c842e6565a8cc65",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:31:39",
+ "seconds": 11.1,
+ "attempt": 1,
+ "meta": {
+  "pair": "N073",
+  "project": "Adaptive Insider-Threat Detection with Self-Supervised Temporal Graphs"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Adaptive Insider-Threat Detection Using Self-Supervised Temporal Graphs\nProject in the AMENDED claim: Adaptive Insider-Threat Detection with Self-Supervised Temporal Graphs\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO1: Isolation Forest (Liu et al., 2008) achieved F1 0.71 with 18% false positives at a 5% analyst alert budget; One-Class SVM (Schölkopf et al., 2001) achieved F1 0.64 with 27% false positives; a dense autoencoder (Hinton & Salakhutdinov, 2006) achieved F1 0.68.\nO2: Consequently, the state of the art gave no reliable route to high precision at low alert volume for low-prevalence insider threat.\nNEW sentences not present unchanged in the original:\nN1: Isolation Forest (Liu et al., 2008) achieved F1 0.71 with 18% false positives at a 5% analyst alert budget; One-Class SVM (Schölkopf et al., 2001) achieved F1 0.64 with 27% false positives; and a dense autoencoder (Hinton & Salakhutdinov, 2006) achieved F1 0.68.\nN2: The state of the art accordingly gave no reliable route to high precision at low alert volume for low-prevalence insider threat.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO3: The advance sought was a measurable capability gap: raise precision from the 0.71 baseline to at least 0.90 while sustaining recall of at least 0.60 at a 2% analyst alert budget; reduce false positives from 18% to no more than 4%; limit F1 degradation to 5% over a 30-day drift horizon through online adaptation; and hold p95 detection latency below 3 s at 50 million events per day.\nO4: We further sought to bind model state and feature pipelines within a hardware secure enclave with no more than 10% throughput overhead, so that alerts remain attestable.\nO5: Success was defined on a held-out, time-separated corpus with labels adjudicated by two analysts.\nNEW sentences not present unchanged in the original:\nN3: The intended advance was a measurable capability gap: raise precision from the 0.71 baseline to at least 0.90 while sustaining recall of at least 0.60 at a 2% analyst alert budget; reduce false positives from 18% to no more than 4%; limit F1 degradation to 5% over a 30-day drift horizon through online adaptation; and hold p95 detection latency below 3 s at 50 million events per day.\nN4: We also sought to bind model state and feature pipelines within a hardware secure enclave with no more than 10% throughput overhead, so that alerts remain attestable.\nN5: We defined success on a held-out, time-separated corpus whose labels were adjudicated by two analysts.\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO6: Three uncertainties could not be resolved by a competent professional from published methods.\nO7: First, it was unknown whether a self-supervised contrastive objective on unlabelled telemetry could learn representations separating low-prevalence insider threat from benign administrative activity; prior work reports conflicting results under class imbalance, and no benchmark matched our label scarcity.\nO8: Second, conformal prediction offers calibrated alert scores only under exchangeability, so it was uncertain whether it would remain valid under non-exchangeable concept drift in adversarial telemetry.\nO9: Third, it was unknown whether temporal graph attention could scale to 50 million daily events while model state and feature pipelines were bound in a secure enclave; enclave attestation and memory constraints could impose latency penalties not documented for our architecture.\nNEW sentences not present unchanged in the original:\nN6: A competent professional could not resolve three uncertainties from the published methods.\nN7: First, we did not know whether a self-supervised contrastive objective on unlabelled telemetry could learn representations that separate low-prevalence insider threat from benign administrative activity; prior work reports conflicting results under class imbalance, and no benchmark matched our label scarcity.\nN8: Second, conformal prediction offers calibrated alert scores only under exchangeability, so its validity under non-exchangeable concept drift in adversarial telemetry was uncertain.\nN9: Third, it was unknown whether temporal graph attention could scale to 50 million daily events with model state and feature pipelines bound in a secure enclave; enclave attestation and memory constraints could impose latency penalties not documented for our architecture.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO10: Work began in December 2023 with corpus assembly and reproduction of the Isolation Forest baseline.\nO11: In January 2024 we tested hypothesis H1: a contrastive autoencoder would improve separation.\nO12: It failed, yielding F1 0.62 and 22% false positives at the 5% budget.\nO13: February pivoted to temporal graph attention.\nO14: April’s enclave prototype imposed 17% overhead, so May reworked feature hashing and attestation batching.\nNEW sentences not present unchanged in the original:\nN10: We started in December 2023 by assembling the corpus and reproducing the Isolation Forest baseline.\nN11: In January 2024 we tested hypothesis H1, that a contrastive autoencoder would improve separation.\nN12: That approach failed, yielding F1 0.62 and 22% false positives at the 5% budget.\nN13: We pivoted in February to temporal graph attention.\nN14: April’s enclave prototype imposed 17% overhead, so in May we reworked feature hashing and attestation batching.",
+ "usage": {
+  "completion_tokens": 2863,
+  "prompt_tokens": 2218,
+  "total_tokens": 5081,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1074
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1450
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\"],\"new\":[\"N1\"],\"label\":\"reworded\",\"old_quote\":\"Isolation Forest (Liu et al., 2008) achieved F1 0.71 with 18% false positives at a 5% analyst alert budget; One-Class SVM (Schölkopf et al., 2001) achieved F1 0.64 with 27% false positives; a dense autoencoder (Hinton & Salakhutdinov, 2006) achieved F1 0.68.\",\"new_quote\":\"Isolation Forest (Liu et al., 2008) achieved F1 0.71 with 18% false positives at a 5% analyst alert budget; One-Class SVM (Schölkopf et al., 2001) achieved F1 0.64 with 27% false positives; and a dense autoencoder (Hinton & Salakhutdinov, 2006) achieved F1 0.68.\",\"note\":\"Adds a conjunction; baseline metrics unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N2\"],\"label\":\"reworded\",\"old_quote\":\"Consequently, the state of the art gave no reliable route to high precision at low alert volume for low-prevalence insider threat.\",\"new_quote\":\"The state of the art accordingly gave no reliable route to high precision at low alert volume for low-prevalence insider threat.\",\"note\":\"Reworded transition; same conclusion about the state of the art.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N3\"],\"label\":\"reworded\",\"old_quote\":\"The advance sought was a measurable capability gap: raise precision from the 0.71 baseline to at least 0.90 while sustaining recall of at least 0.60 at a 2% analyst alert budget; reduce false positives from 18% to no more than 4%; limit F1 degradation to 5% over a 30-day drift horizon through online adaptation; and hold p95 detection latency below 3 s at 50 million events per day.\",\"new_quote\":\"The intended advance was a measurable capability gap: raise precision from the 0.71 baseline to at least 0.90 while sustaining recall of at least 0.60 at a 2% analyst alert budget; reduce false positives from 18% to no more than 4%; limit F1 degradation to 5% over a 30-day drift horizon through online adaptation; and hold p95 detection latency below 3 s at 50 million events per day.\",\"note\":\"Changes “advance sought” to “intended advance”; targets unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N4\"],\"label\":\"reworded\",\"old_quote\":\"We further sought to bind model state and feature pipelines within a hardware secure enclave with no more than 10% throughput overhead, so that alerts remain attestable.\",\"new_quote\":\"We also sought to bind model state and feature pipelines within a hardware secure enclave with no more than 10% throughput overhead, so that alerts remain attestable.\",\"note\":\"Reworded “further sought” as “also sought”; meaning unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N5\"],\"label\":\"reworded\",\"old_quote\":\"Success was defined on a held-out, time-separated corpus with labels adjudicated by two analysts.\",\"new_quote\":\"We defined success on a held-out, time-separated corpus whose labels were adjudicated by two analysts.\",\"note\":\"Reworded success-definition sentence; evaluation setup unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[\"N6\"],\"label\":\"reworded\",\"old_quote\":\"Three uncertainties could not be resolved by a competent professional from published methods.\",\"new_quote\":\"A competent professional could not resolve three uncertainties from the published methods.\",\"note\":\"Reworded sentence; same three unresolved uncertainties.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N7\"],\"label\":\"reworded\",\"old_quote\":\"First, it was unknown whether a self-supervised contrastive objective on unlabelled telemetry could learn representations separating low-prevalence insider threat from benign administrative activity; prior work reports conflicting results under class imbalance, and no benchmark matched our label scarcity.\",\"new_quote\":\"First, we did not know whether a self-supervised contrastive objective on unlabelled telemetry could learn representations that separate low-prevalence insider threat from benign administrative activity; prior work reports conflicting results under class imbalance, and no benchmark matched our label scarcity.\",\"note\":\"Reworded first uncertainty; technical content unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[\"N8\"],\"label\":\"reworded\",\"old_quote\":\"Second, conformal prediction offers calibrated alert scores only under exchangeability, so it was uncertain whether it would remain valid under non-exchangeable concept drift in adversarial telemetry.\",\"new_quote\":\"Second, conformal prediction offers calibrated alert scores only under exchangeability, so its validity under non-exchangeable concept drift in adversarial telemetry was uncertain.\",\"note\":\"Reworded second uncertainty; same conformal-prediction concern.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N9\"],\"label\":\"reworded\",\"old_quote\":\"Third, it was unknown whether temporal graph attention could scale to 50 million daily events while model state and feature pipelines were bound in a secure enclave; enclave attestation and memory constraints could impose latency penalties not documented for our architecture.\",\"new_quote\":\"Third, it was unknown whether temporal graph attention could scale to 50 million daily events with model state and feature pipelines bound in a secure enclave; enclave attestation and memory constraints could impose latency penalties not documented for our architecture.\",\"note\":\"Reworded third uncertainty; scaling and enclave details unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O10\"],\"new\":[\"N10\"],\"label\":\"reworded\",\"old_quote\":\"Work began in December 2023 with corpus assembly and reproduction of the Isolation Forest baseline.\",\"new_quote\":\"We started in December 2023 by assembling the corpus and reproducing the Isolation Forest baseline.\",\"note\":\"Reworded start-of-work sentence; date and baseline unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O11\"],\"new\":[\"N11\"],\"label\":\"reworded\",\"old_quote\":\"In January 2024 we tested hypothesis H1: a contrastive autoencoder would improve separation.\",\"new_quote\":\"In January 2024 we tested hypothesis H1, that a contrastive autoencoder would improve separation.\",\"note\":\"Punctuation and wording adjusted; hypothesis and date unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O12\"],\"new\":[\"N12\"],\"label\":\"reworded\",\"old_quote\":\"It failed, yielding F1 0.62 and 22% false positives at the 5% budget.\",\"new_quote\":\"That approach failed, yielding F1 0.62 and 22% false positives at the 5% budget.\",\"note\":\"Reworded subject; failure metrics unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O13\"],\"new\":[\"N13\"],\"label\":\"reworded\",\"old_quote\":\"February pivoted to temporal graph attention.\",\"new_quote\":\"We pivoted in February to temporal graph attention.\",\"note\":\"Reworded pivot sentence; month and method unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O14\"],\"new\":[\"N14\"],\"label\":\"reworded\",\"old_quote\":\"April’s enclave prototype imposed 17% overhead, so May reworked feature hashing and attestation batching.\",\"new_quote\":\"April’s enclave prototype imposed 17% overhead, so in May we reworked feature hashing and attestation batching.\",\"note\":\"Reworded sentence; April overhead and May rework unchanged.\",\"tags\":[],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "Isolation Forest (Liu et al., 2008) achieved F1 0.71 with 18% false positives at a 5% analyst alert budget; One-Class SVM (Schölkopf et al., 2001) achieved F1 0.64 with 27% false positives; a dense autoencoder (Hinton & Salakhutdinov, 2006) achieved F1 0.68.",
+    "new_quote": "Isolation Forest (Liu et al., 2008) achieved F1 0.71 with 18% false positives at a 5% analyst alert budget; One-Class SVM (Schölkopf et al., 2001) achieved F1 0.64 with 27% false positives; and a dense autoencoder (Hinton & Salakhutdinov, 2006) achieved F1 0.68.",
+    "note": "Adds a conjunction; baseline metrics unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "Consequently, the state of the art gave no reliable route to high precision at low alert volume for low-prevalence insider threat.",
+    "new_quote": "The state of the art accordingly gave no reliable route to high precision at low alert volume for low-prevalence insider threat.",
+    "note": "Reworded transition; same conclusion about the state of the art.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "The advance sought was a measurable capability gap: raise precision from the 0.71 baseline to at least 0.90 while sustaining recall of at least 0.60 at a 2% analyst alert budget; reduce false positives from 18% to no more than 4%; limit F1 degradation to 5% over a 30-day drift horizon through online adaptation; and hold p95 detection latency below 3 s at 50 million events per day.",
+    "new_quote": "The intended advance was a measurable capability gap: raise precision from the 0.71 baseline to at least 0.90 while sustaining recall of at least 0.60 at a 2% analyst alert budget; reduce false positives from 18% to no more than 4%; limit F1 degradation to 5% over a 30-day drift horizon through online adaptation; and hold p95 detection latency below 3 s at 50 million events per day.",
+    "note": "Changes “advance sought” to “intended advance”; targets unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "We further sought to bind model state and feature pipelines within a hardware secure enclave with no more than 10% throughput overhead, so that alerts remain attestable.",
+    "new_quote": "We also sought to bind model state and feature pipelines within a hardware secure enclave with no more than 10% throughput overhead, so that alerts remain attestable.",
+    "note": "Reworded “further sought” as “also sought”; meaning unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "Success was defined on a held-out, time-separated corpus with labels adjudicated by two analysts.",
+    "new_quote": "We defined success on a held-out, time-separated corpus whose labels were adjudicated by two analysts.",
+    "note": "Reworded success-definition sentence; evaluation setup unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "reworded",
+    "old_quote": "Three uncertainties could not be resolved by a competent professional from published methods.",
+    "new_quote": "A competent professional could not resolve three uncertainties from the published methods.",
+    "note": "Reworded sentence; same three unresolved uncertainties.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "First, it was unknown whether a self-supervised contrastive objective on unlabelled telemetry could learn representations separating low-prevalence insider threat from benign administrative activity; prior work reports conflicting results under class imbalance, and no benchmark matched our label scarcity.",
+    "new_quote": "First, we did not know whether a self-supervised contrastive objective on unlabelled telemetry could learn representations that separate low-prevalence insider threat from benign administrative activity; prior work reports conflicting results under class imbalance, and no benchmark matched our label scarcity.",
+    "note": "Reworded first uncertainty; technical content unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "Second, conformal prediction offers calibrated alert scores only under exchangeability, so it was uncertain whether it would remain valid under non-exchangeable concept drift in adversarial telemetry.",
+    "new_quote": "Second, conformal prediction offers calibrated alert scores only under exchangeability, so its validity under non-exchangeable concept drift in adversarial telemetry was uncertain.",
+    "note": "Reworded second uncertainty; same conformal-prediction concern.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "reworded",
+    "old_quote": "Third, it was unknown whether temporal graph attention could scale to 50 million daily events while model state and feature pipelines were bound in a secure enclave; enclave attestation and memory constraints could impose latency penalties not documented for our architecture.",
+    "new_quote": "Third, it was unknown whether temporal graph attention could scale to 50 million daily events with model state and feature pipelines bound in a secure enclave; enclave attestation and memory constraints could impose latency penalties not documented for our architecture.",
+    "note": "Reworded third uncertainty; scaling and enclave details unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "reworded",
+    "old_quote": "Work began in December 2023 with corpus assembly and reproduction of the Isolation Forest baseline.",
+    "new_quote": "We started in December 2023 by assembling the corpus and reproducing the Isolation Forest baseline.",
+    "note": "Reworded start-of-work sentence; date and baseline unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "reworded",
+    "old_quote": "In January 2024 we tested hypothesis H1: a contrastive autoencoder would improve separation.",
+    "new_quote": "In January 2024 we tested hypothesis H1, that a contrastive autoencoder would improve separation.",
+    "note": "Punctuation and wording adjusted; hypothesis and date unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "reworded",
+    "old_quote": "It failed, yielding F1 0.62 and 22% false positives at the 5% budget.",
+    "new_quote": "That approach failed, yielding F1 0.62 and 22% false positives at the 5% budget.",
+    "note": "Reworded subject; failure metrics unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N13"
+    ],
+    "label": "reworded",
+    "old_quote": "February pivoted to temporal graph attention.",
+    "new_quote": "We pivoted in February to temporal graph attention.",
+    "note": "Reworded pivot sentence; month and method unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [
+     "N14"
+    ],
+    "label": "reworded",
+    "old_quote": "April’s enclave prototype imposed 17% overhead, so May reworked feature hashing and attestation batching.",
+    "new_quote": "April’s enclave prototype imposed 17% overhead, so in May we reworked feature hashing and attestation batching.",
+    "note": "Reworded sentence; April overhead and May rework unchanged.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

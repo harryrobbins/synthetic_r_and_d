@@ -1,0 +1,129 @@
+{
+ "key": "ca6befea3fcd80674316",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:05:04",
+ "seconds": 10.8,
+ "attempt": 1,
+ "meta": {
+  "pair": "N071",
+  "project": "Predictive spoilage modelling for fermented pea protein"
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Predictive spoilage model for fermented pea protein\nProject in the AMENDED claim: Predictive spoilage modelling for fermented pea protein\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO1: Our literature review in October 2024 found no growth data for Bacillus cereus or Leuconostoc mesenteroides in pea-protein fermentate at pH 4.4-5.2 and 4-8 °C; the closest published study (Fennimore et al., 2021) reported model error of ±0.9 log10 over 10 days in soya broth.\nO2: Our own baseline trial in September 2024, using ISO 4833-1 plate counts on 12 spiked samples, gave a spoilage onset prediction error of ±46 hours against observed 4 °C shelf life.\nO3: A competent microbiologist could not resolve which organism dominates spoilage in this matrix because the pea fibre and residual sugars alter both lag phase and organic acid production in ways not captured by existing models.\nNEW sentences not present unchanged in the original:\nN1: Thornbury Fermentation Technologies Ltd is a research-led food and agritech business developing a fermented pea-protein base for chilled plant-based ready meals.\nN2: Our October 2024 literature review found no growth data for Bacillus cereus or Leuconostoc mesenteroides in pea-protein fermentate at pH 4.4-5.2 and 4-8 °C; the closest study (Fennimore et al., 2021) reported model error of ±0.9 log10 over 10 days in soya broth.\nN3: In September 2024 our baseline trial, using ISO 4833-1 plate counts on 12 spiked samples, gave a spoilage onset prediction error of ±46 hours against observed 4 °C shelf life.\nN4: A competent microbiologist could not resolve which organism dominates spoilage in this matrix, because pea fibre and residual sugars alter lag phase and organic acid production in ways existing models do not capture.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO4: To predict spoilage onset in fermented pea-protein base within ±12 hours over 4-8 °C, a capability gap from the ±46-hour baseline, using a model calibrated to three marker organisms: Bacillus cereus, Leuconostoc mesenteroides and Candida sake.\nO5: The model must output a shelf-life estimate from a 48-hour challenge test rather than a 10-day storage trial, and must maintain accuracy across pH 4.4-5.0 and protein concentrations of 4-8% w/w.\nO6: Success is defined as ±12-hour prediction against observed spoilage in 30 independent validation batches at 6 °C.\nNEW sentences not present unchanged in the original:\nN5: To predict spoilage onset in the fermented pea-protein base within ±12 hours over 4-8 °C, a capability gap from the ±46-hour baseline, using a model calibrated to three marker organisms: Bacillus cereus, Leuconostoc mesenteroides and Candida sake.\nN6: The model is required to output a shelf-life estimate from a 48-hour challenge test rather than a 10-day storage trial, and to maintain accuracy across pH 4.4-5.0 and protein concentrations of 4-8% w/w.\nN7: Success is ±12-hour prediction against observed spoilage in 30 independent validation batches at 6 °C.",
+ "usage": {
+  "completion_tokens": 2187,
+  "prompt_tokens": 1715,
+  "total_tokens": 3902,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1194
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1715
+ },
+ "raw_content": "{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N2\"], \"label\": \"reworded\", \"old_quote\": \"Our literature review in October 2024 found no growth data for Bacillus cereus or Leuconostoc mesenteroides in pea-protein fermentate at pH 4.4-5.2 and 4-8 °C; the closest published study (Fennimore et al., 2021) reported model error of ±0.9 log10 over 10 days in soya broth.\", \"new_quote\": \"Our October 2024 literature review found no growth data for Bacillus cereus or Leuconostoc mesenteroides in pea-protein fermentate at pH 4.4-5.2 and 4-8 °C; the closest study (Fennimore et al., 2021) reported model error of ±0.9 log10 over 10 days in soya broth.\", \"note\": \"Word order changed and 'published' dropped; review content and figures identical.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O2\"], \"new\": [\"N3\"], \"label\": \"reworded\", \"old_quote\": \"Our own baseline trial in September 2024, using ISO 4833-1 plate counts on 12 spiked samples, gave a spoilage onset prediction error of ±46 hours against observed 4 °C shelf life.\", \"new_quote\": \"In September 2024 our baseline trial, using ISO 4833-1 plate counts on 12 spiked samples, gave a spoilage onset prediction error of ±46 hours against observed 4 °C shelf life.\", \"note\": \"Sentence opening reordered and 'own' dropped; same trial, method and error figure.\", \"tags\": [], \"cost_categories\": [\"consumables\"]}, {\"old\": [\"O3\"], \"new\": [\"N4\"], \"label\": \"reworded\", \"old_quote\": \"A competent microbiologist could not resolve which organism dominates spoilage in this matrix because the pea fibre and residual sugars alter both lag phase and organic acid production in ways not captured by existing models.\", \"new_quote\": \"A competent microbiologist could not resolve which organism dominates spoilage in this matrix, because pea fibre and residual sugars alter lag phase and organic acid production in ways existing models do not capture.\", \"note\": \"Minor rewording of the same technical uncertainty statement.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O4\"], \"new\": [\"N5\"], \"label\": \"reworded\", \"old_quote\": \"To predict spoilage onset in fermented pea-protein base within ±12 hours over 4-8 °C\", \"new_quote\": \"To predict spoilage onset in the fermented pea-protein base within ±12 hours over 4-8 °C\", \"note\": \"Adds the definite article; target, baseline and marker organisms unchanged.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O5\"], \"new\": [\"N6\"], \"label\": \"reworded\", \"old_quote\": \"The model must output a shelf-life estimate from a 48-hour challenge test rather than a 10-day storage trial, and must maintain accuracy across pH 4.4-5.0 and protein concentrations of 4-8% w/w.\", \"new_quote\": \"The model is required to output a shelf-life estimate from a 48-hour challenge test rather than a 10-day storage trial, and to maintain accuracy across pH 4.4-5.0 and protein concentrations of 4-8% w/w.\", \"note\": \"Rephrased 'must output' as 'is required to output'; requirements unchanged.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O6\"], \"new\": [\"N7\"], \"label\": \"reworded\", \"old_quote\": \"Success is defined as ±12-hour prediction against observed spoilage in 30 independent validation batches at 6 °C.\", \"new_quote\": \"Success is ±12-hour prediction against observed spoilage in 30 independent validation batches at 6 °C.\", \"note\": \"'is defined as' shortened to 'is'; success criterion unchanged.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N1\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"Thornbury Fermentation Technologies Ltd is a research-led food and agritech business developing a fermented pea-protein base for chilled plant-based ready meals.\", \"note\": \"Adds a company background description and product application.\", \"tags\": [], \"cost_categories\": []}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "Our literature review in October 2024 found no growth data for Bacillus cereus or Leuconostoc mesenteroides in pea-protein fermentate at pH 4.4-5.2 and 4-8 °C; the closest published study (Fennimore et al., 2021) reported model error of ±0.9 log10 over 10 days in soya broth.",
+    "new_quote": "Our October 2024 literature review found no growth data for Bacillus cereus or Leuconostoc mesenteroides in pea-protein fermentate at pH 4.4-5.2 and 4-8 °C; the closest study (Fennimore et al., 2021) reported model error of ±0.9 log10 over 10 days in soya broth.",
+    "note": "Word order changed and 'published' dropped; review content and figures identical.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "Our own baseline trial in September 2024, using ISO 4833-1 plate counts on 12 spiked samples, gave a spoilage onset prediction error of ±46 hours against observed 4 °C shelf life.",
+    "new_quote": "In September 2024 our baseline trial, using ISO 4833-1 plate counts on 12 spiked samples, gave a spoilage onset prediction error of ±46 hours against observed 4 °C shelf life.",
+    "note": "Sentence opening reordered and 'own' dropped; same trial, method and error figure.",
+    "tags": [],
+    "cost_categories": [
+     "consumables"
+    ]
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "A competent microbiologist could not resolve which organism dominates spoilage in this matrix because the pea fibre and residual sugars alter both lag phase and organic acid production in ways not captured by existing models.",
+    "new_quote": "A competent microbiologist could not resolve which organism dominates spoilage in this matrix, because pea fibre and residual sugars alter lag phase and organic acid production in ways existing models do not capture.",
+    "note": "Minor rewording of the same technical uncertainty statement.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "To predict spoilage onset in fermented pea-protein base within ±12 hours over 4-8 °C",
+    "new_quote": "To predict spoilage onset in the fermented pea-protein base within ±12 hours over 4-8 °C",
+    "note": "Adds the definite article; target, baseline and marker organisms unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "reworded",
+    "old_quote": "The model must output a shelf-life estimate from a 48-hour challenge test rather than a 10-day storage trial, and must maintain accuracy across pH 4.4-5.0 and protein concentrations of 4-8% w/w.",
+    "new_quote": "The model is required to output a shelf-life estimate from a 48-hour challenge test rather than a 10-day storage trial, and to maintain accuracy across pH 4.4-5.0 and protein concentrations of 4-8% w/w.",
+    "note": "Rephrased 'must output' as 'is required to output'; requirements unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "Success is defined as ±12-hour prediction against observed spoilage in 30 independent validation batches at 6 °C.",
+    "new_quote": "Success is ±12-hour prediction against observed spoilage in 30 independent validation batches at 6 °C.",
+    "note": "'is defined as' shortened to 'is'; success criterion unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N1"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Thornbury Fermentation Technologies Ltd is a research-led food and agritech business developing a fermented pea-protein base for chilled plant-based ready meals.",
+    "note": "Adds a company background description and product application.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

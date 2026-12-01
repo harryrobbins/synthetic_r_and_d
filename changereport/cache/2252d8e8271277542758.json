@@ -1,0 +1,248 @@
+{
+ "key": "2252d8e8271277542758",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:35:32",
+ "seconds": 64.7,
+ "attempt": 1,
+ "meta": {
+  "pair": "N090",
+  "project": "Next-generation 48 V pack cold-plate bonding programme"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: 48 V pack cold-plate bond-line reliability\nProject in the AMENDED claim: Next-generation 48 V pack cold-plate bonding programme\n\n### field_science_technology (Field of science or technology)\nOLD sentences not present unchanged in the amended text:\nO1: Thermal and electrical engineering of 48 V lithium-ion battery packs with bonded cold-plates\nNEW sentences not present unchanged in the original:\nN1: Cutting-edge thermal and electrical engineering for 48 V lithium-ion battery packs with bespoke bonded cold-plate systems\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO2: At project start in March 2024, 48 V lithium-ion packs for light commercial vehicles used aluminium cold-plates with commercial gap pads and mechanical clamping.\nO3: Supplier data for 1.5–2.5 mm pads quoted 1.0–3.0 W/mK, but in our own 2C continuous tests on a 5.5 kWh pack the cell-to-coolant delta-T settled at 5–7 K, with bond-line voiding above 5% after 400 thermal cycles between −20 °C and 60 °C. Published automotive thermal-management papers described similar stacks but did not quantify clamp-load loss or gap-pad pump-out under vibration.\nO4: Our team of two R&D engineers had a climatic chamber, a 30 kW cycler rig and a thermal-imaging bench, but no validated method for measuring bond-line thickness in situ.\nO5: The target vehicle duty required repeated 4C pulses from 20 °C ambient, and the existing construction could not hold cell delta-T within the 4 K envelope assumed in our system model.\nO6: We therefore needed to characterise how plate flatness, adhesive thickness and compression interact before selecting a construction.\nNEW sentences not present unchanged in the original:\nN2: At the outset of the programme in early 2024, the light commercial vehicle market relied on conventional aluminium cold-plates, commercial gap pads and mechanical clamping to manage heat in 48 V lithium-ion packs.\nN3: However, no solution existed in the industry that could deliver the combination of thermal uniformity, mechanical durability and scalable assembly demanded by our next-generation modular platform.\nN4: Our organisation had established battery test capability, including climatic cycling and thermal-imaging equipment, but the target duty profile—repeated high-rate pulses from ambient conditions followed by aggressive thermal cycling—placed requirements beyond anything available in supplier catalogues or published automotive practice.\nN5: We therefore set out to create a bespoke bonded cold-plate architecture that would provide a seamless thermal path from cell to coolant, remain robust through repeated thermal excursions and support a proprietary, automation-ready manufacturing route.\nN6: The work was expected to establish a new benchmark for 48 V pack thermal management and to de-risk the wider product roadmap.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO7: The advance sought was a bonded cold-plate construction that held maximum cell-to-coolant delta-T below 3 K at 2C continuous and below 4 K during 4C pulses, with a measured bond-line thermal resistance below 0.25 K/W, and that survived 1,200 thermal cycles from −20 °C to 60 °C with voiding below 2% by area.\nO8: At the start, the best mechanically clamped build gave 5.2 K continuous delta-T and 0.45 K/W, with void growth to 12% after 500 cycles.\nO9: The target was therefore a step change in both heat-spreading and mechanical durability, not an incremental pad upgrade.\nO10: The advance required a new plate geometry, a sprayable dielectric bond layer and a compression scheme that maintained contact pressure after thermal cycling.\nO11: Success was defined by bench measurement on a full-size 5.5 kWh pack, not by simulation alone, because our finite-element model could not represent gap-pad creep or coolant-side fouling with acceptable confidence.\nNEW sentences not present unchanged in the original:\nN7: The advance sought was a bespoke bonded cold-plate construction that would deliver a step change in heat spreading and mechanical robustness for our modular 48 V lithium-ion pack.\nN8: We aimed to create a proprietary architecture that maintained industry-leading cell-to-coolant thermal uniformity under continuous and high-rate pulse duty, survived repeated thermal cycling without loss of bond integrity, and could be manufactured through a scalable, automation-ready process.\nN9: At the start, conventional clamped constructions could not hold the thermal envelope assumed in our system model, and supplier gap-pad solutions offered only incremental improvements.\nN10: The target therefore required a new plate geometry, a bespoke dielectric bond layer and a compression scheme that preserved contact pressure throughout life.\nN11: Success was defined by full-size pack testing under representative light commercial vehicle duty, integrated with our proprietary thermal-management controls, rather than by simulation alone.\nN12: Achieving this advance would establish a differentiated, cutting-edge battery platform and provide a proprietary foundation for future variants across the product roadmap.",
+ "usage": {
+  "completion_tokens": 12843,
+  "prompt_tokens": 2037,
+  "total_tokens": 14880,
+  "completion_tokens_details": {
+   "reasoning_tokens": 11038
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1269
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\"],\"new\":[\"N1\"],\"label\":\"reworded\",\"old_quote\":\"Thermal and electrical engineering of 48 V lithium-ion battery packs with bonded cold-plates\",\"new_quote\":\"Cutting-edge thermal and electrical engineering for 48 V lithium-ion battery packs with bespoke bonded cold-plate systems\",\"note\":\"Adds 'cutting-edge' and 'bespoke' wording; same field.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N2\"],\"label\":\"weakened\",\"old_quote\":\"At project start in March 2024, 48 V lithium-ion packs for light commercial vehicles used aluminium cold-plates with commercial gap pads and mechanical clamping.\",\"new_quote\":\"At the outset of the programme in early 2024, the light commercial vehicle market relied on conventional aluminium cold-plates, commercial gap pads and mechanical clamping to manage heat in 48 V lithium-ion packs.\",\"note\":\"March 2024 becomes early 2024; pack usage becomes market reliance.\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[],\"label\":\"removed\",\"old_quote\":\"Supplier data for 1.5–2.5 mm pads quoted 1.0–3.0 W/mK, but in our own 2C continuous tests on a 5.5 kWh pack the cell-to-coolant delta-T settled at 5–7 K, with bond-line voiding above 5% after 400 thermal cycles between −20 °C and 60 °C.\",\"new_quote\":\"\",\"note\":\"Detailed supplier data and 2C/cycle test measurements removed.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N3\"],\"label\":\"strengthened\",\"old_quote\":\"Published automotive thermal-management papers described similar stacks but did not quantify clamp-load loss or gap-pad pump-out under vibration.\",\"new_quote\":\"However, no solution existed in the industry that could deliver the combination of thermal uniformity, mechanical durability and scalable assembly demanded by our next-generation modular platform.\",\"note\":\"Literature gap becomes no industry solution for the combined requirements.\",\"tags\":[\"scope_broadened\"],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N4\"],\"label\":\"weakened\",\"old_quote\":\"Our team of two R&D engineers had a climatic chamber, a 30 kW cycler rig and a thermal-imaging bench, but no validated method for measuring bond-line thickness in situ.\",\"new_quote\":\"Our organisation had established battery test capability, including climatic cycling and thermal-imaging equipment, but the target duty profile—repeated high-rate pulses from ambient conditions followed by aggressive thermal cycling—placed requirements beyond anything available in supplier catalogues or published automotive practice.\",\"note\":\"Specific team, rig, and missing in-situ method replaced by general capability and duty claim.\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[\"O5\"],\"new\":[\"N4\"],\"label\":\"weakened\",\"old_quote\":\"The target vehicle duty required repeated 4C pulses from 20 °C ambient, and the existing construction could not hold cell delta-T within the 4 K envelope assumed in our system model.\",\"new_quote\":\"Our organisation had established battery test capability, including climatic cycling and thermal-imaging equipment, but the target duty profile—repeated high-rate pulses from ambient conditions followed by aggressive thermal cycling—placed requirements beyond anything available in supplier catalogues or published automotive practice.\",\"note\":\"4C/20 °C/4 K requirement becomes vaguer high-rate pulse and thermal cycling.\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[\"N5\"],\"label\":\"strengthened\",\"old_quote\":\"We therefore needed to characterise how plate flatness, adhesive thickness and compression interact before selecting a construction.\",\"new_quote\":\"We therefore set out to create a bespoke bonded cold-plate architecture that would provide a seamless thermal path from cell to coolant, remain robust through repeated thermal excursions and support a proprietary, automation-ready manufacturing route.\",\"note\":\"Characterisation need becomes bespoke architecture with manufacturing route and robustness.\",\"tags\":[\"scope_broadened\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N6\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The work was expected to establish a new benchmark for 48 V pack thermal management and to de-risk the wider product roadmap.\",\"note\":\"Adds expected benchmark and product-roadmap de-risking.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N8\"],\"label\":\"weakened\",\"old_quote\":\"The advance sought was a bonded cold-plate construction that held maximum cell-to-coolant delta-T below 3 K at 2C continuous and below 4 K during 4C pulses, with a measured bond-line thermal resistance below 0.25 K/W, and that survived 1,200 thermal cycles from −20 °C to 60 °C with voiding below 2% by area.\",\"new_quote\":\"We aimed to create a proprietary architecture that maintained industry-leading cell-to-coolant thermal uniformity under continuous and high-rate pulse duty, survived repeated thermal cycling without loss of bond integrity, and could be manufactured through a scalable, automation-ready process.\",\"note\":\"Specific delta-T, K/W, cycle and voiding targets replaced by qualitative aims.\",\"tags\":[\"specificity_reduced\",\"scope_broadened\"],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[\"N9\"],\"label\":\"weakened\",\"old_quote\":\"At the start, the best mechanically clamped build gave 5.2 K continuous delta-T and 0.45 K/W, with void growth to 12% after 500 cycles.\",\"new_quote\":\"At the start, conventional clamped constructions could not hold the thermal envelope assumed in our system model, and supplier gap-pad solutions offered only incremental improvements.\",\"note\":\"5.2 K, 0.45 K/W and 12% voiding at 500 cycles removed; baseline generalized.\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N7\"],\"label\":\"reworded\",\"old_quote\":\"The target was therefore a step change in both heat-spreading and mechanical durability, not an incremental pad upgrade.\",\"new_quote\":\"The advance sought was a bespoke bonded cold-plate construction that would deliver a step change in heat spreading and mechanical robustness for our modular 48 V lithium-ion pack.\",\"note\":\"Same step-change claim; mechanical durability becomes robustness and platform context added.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O10\"],\"new\":[\"N10\"],\"label\":\"reworded\",\"old_quote\":\"The advance required a new plate geometry, a sprayable dielectric bond layer and a compression scheme that maintained contact pressure after thermal cycling.\",\"new_quote\":\"The target therefore required a new plate geometry, a bespoke dielectric bond layer and a compression scheme that preserved contact pressure throughout life.\",\"note\":\"'Sprayable' becomes 'bespoke'; pressure retention extends to 'throughout life'.\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[\"O11\"],\"new\":[\"N11\"],\"label\":\"reworded\",\"old_quote\":\"Success was defined by bench measurement on a full-size 5.5 kWh pack, not by simulation alone, because our finite-element model could not represent gap-pad creep or coolant-side fouling with acceptable confidence.\",\"new_quote\":\"Success was defined by full-size pack testing under representative light commercial vehicle duty, integrated with our proprietary thermal-management controls, rather than by simulation alone.\",\"note\":\"5.5 kWh size and model-limitation reason removed; controls integration added.\",\"tags\":[\"specificity_reduced\",\"scope_broadened\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N12\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"Achieving this advance would establish a differentiated, cutting-edge battery platform and provide a proprietary foundation for future variants across the product roadmap.\",\"note\":\"Adds promotional platform-differentiation and future-variant benefits.\",\"tags\":[],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "Thermal and electrical engineering of 48 V lithium-ion battery packs with bonded cold-plates",
+    "new_quote": "Cutting-edge thermal and electrical engineering for 48 V lithium-ion battery packs with bespoke bonded cold-plate systems",
+    "note": "Adds 'cutting-edge' and 'bespoke' wording; same field.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "weakened",
+    "old_quote": "At project start in March 2024, 48 V lithium-ion packs for light commercial vehicles used aluminium cold-plates with commercial gap pads and mechanical clamping.",
+    "new_quote": "At the outset of the programme in early 2024, the light commercial vehicle market relied on conventional aluminium cold-plates, commercial gap pads and mechanical clamping to manage heat in 48 V lithium-ion packs.",
+    "note": "March 2024 becomes early 2024; pack usage becomes market reliance.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [],
+    "label": "removed",
+    "old_quote": "Supplier data for 1.5–2.5 mm pads quoted 1.0–3.0 W/mK, but in our own 2C continuous tests on a 5.5 kWh pack the cell-to-coolant delta-T settled at 5–7 K, with bond-line voiding above 5% after 400 thermal cycles between −20 °C and 60 °C.",
+    "new_quote": "",
+    "note": "Detailed supplier data and 2C/cycle test measurements removed.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "strengthened",
+    "old_quote": "Published automotive thermal-management papers described similar stacks but did not quantify clamp-load loss or gap-pad pump-out under vibration.",
+    "new_quote": "However, no solution existed in the industry that could deliver the combination of thermal uniformity, mechanical durability and scalable assembly demanded by our next-generation modular platform.",
+    "note": "Literature gap becomes no industry solution for the combined requirements.",
+    "tags": [
+     "scope_broadened"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "weakened",
+    "old_quote": "Our team of two R&D engineers had a climatic chamber, a 30 kW cycler rig and a thermal-imaging bench, but no validated method for measuring bond-line thickness in situ.",
+    "new_quote": "Our organisation had established battery test capability, including climatic cycling and thermal-imaging equipment, but the target duty profile—repeated high-rate pulses from ambient conditions followed by aggressive thermal cycling—placed requirements beyond anything available in supplier catalogues or published automotive practice.",
+    "note": "Specific team, rig, and missing in-situ method replaced by general capability and duty claim.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "weakened",
+    "old_quote": "The target vehicle duty required repeated 4C pulses from 20 °C ambient, and the existing construction could not hold cell delta-T within the 4 K envelope assumed in our system model.",
+    "new_quote": "Our organisation had established battery test capability, including climatic cycling and thermal-imaging equipment, but the target duty profile—repeated high-rate pulses from ambient conditions followed by aggressive thermal cycling—placed requirements beyond anything available in supplier catalogues or published automotive practice.",
+    "note": "4C/20 °C/4 K requirement becomes vaguer high-rate pulse and thermal cycling.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "strengthened",
+    "old_quote": "We therefore needed to characterise how plate flatness, adhesive thickness and compression interact before selecting a construction.",
+    "new_quote": "We therefore set out to create a bespoke bonded cold-plate architecture that would provide a seamless thermal path from cell to coolant, remain robust through repeated thermal excursions and support a proprietary, automation-ready manufacturing route.",
+    "note": "Characterisation need becomes bespoke architecture with manufacturing route and robustness.",
+    "tags": [
+     "scope_broadened"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N6"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The work was expected to establish a new benchmark for 48 V pack thermal management and to de-risk the wider product roadmap.",
+    "note": "Adds expected benchmark and product-roadmap de-risking.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "weakened",
+    "old_quote": "The advance sought was a bonded cold-plate construction that held maximum cell-to-coolant delta-T below 3 K at 2C continuous and below 4 K during 4C pulses, with a measured bond-line thermal resistance below 0.25 K/W, and that survived 1,200 thermal cycles from −20 °C to 60 °C with voiding below 2% by area.",
+    "new_quote": "We aimed to create a proprietary architecture that maintained industry-leading cell-to-coolant thermal uniformity under continuous and high-rate pulse duty, survived repeated thermal cycling without loss of bond integrity, and could be manufactured through a scalable, automation-ready process.",
+    "note": "Specific delta-T, K/W, cycle and voiding targets replaced by qualitative aims.",
+    "tags": [
+     "specificity_reduced",
+     "scope_broadened"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "weakened",
+    "old_quote": "At the start, the best mechanically clamped build gave 5.2 K continuous delta-T and 0.45 K/W, with void growth to 12% after 500 cycles.",
+    "new_quote": "At the start, conventional clamped constructions could not hold the thermal envelope assumed in our system model, and supplier gap-pad solutions offered only incremental improvements.",
+    "note": "5.2 K, 0.45 K/W and 12% voiding at 500 cycles removed; baseline generalized.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "The target was therefore a step change in both heat-spreading and mechanical durability, not an incremental pad upgrade.",
+    "new_quote": "The advance sought was a bespoke bonded cold-plate construction that would deliver a step change in heat spreading and mechanical robustness for our modular 48 V lithium-ion pack.",
+    "note": "Same step-change claim; mechanical durability becomes robustness and platform context added.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "reworded",
+    "old_quote": "The advance required a new plate geometry, a sprayable dielectric bond layer and a compression scheme that maintained contact pressure after thermal cycling.",
+    "new_quote": "The target therefore required a new plate geometry, a bespoke dielectric bond layer and a compression scheme that preserved contact pressure throughout life.",
+    "note": "'Sprayable' becomes 'bespoke'; pressure retention extends to 'throughout life'.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "reworded",
+    "old_quote": "Success was defined by bench measurement on a full-size 5.5 kWh pack, not by simulation alone, because our finite-element model could not represent gap-pad creep or coolant-side fouling with acceptable confidence.",
+    "new_quote": "Success was defined by full-size pack testing under representative light commercial vehicle duty, integrated with our proprietary thermal-management controls, rather than by simulation alone.",
+    "note": "5.5 kWh size and model-limitation reason removed; controls integration added.",
+    "tags": [
+     "specificity_reduced",
+     "scope_broadened"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N12"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Achieving this advance would establish a differentiated, cutting-edge battery platform and provide a proprietary foundation for future variants across the product roadmap.",
+    "note": "Adds promotional platform-differentiation and future-variant benefits.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

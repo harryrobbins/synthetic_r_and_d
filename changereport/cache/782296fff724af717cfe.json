@@ -1,0 +1,248 @@
+{
+ "key": "782296fff724af717cfe",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:31:31",
+ "seconds": 63.9,
+ "attempt": 1,
+ "meta": {
+  "pair": "N069",
+  "project": "Adaptive thermal compensation for precision boring of aluminium valve bodies"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Adaptive thermal compensation for precision boring of aluminium valve bodies\nProject in the AMENDED claim: Adaptive thermal compensation for precision boring of aluminium valve bodies\n\n### field_science_technology (Field of science or technology)\nOLD sentences not present unchanged in the amended text:\nO1: Machine tool metrology and thermal error compensation: sensor fusion, lumped-capacitance modelling and closed-loop CNC control\nNEW sentences not present unchanged in the original:\nN1: Machine tool metrology, thermal error compensation, sensor fusion and closed-loop CNC control\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO2: In October and November 2024 we characterised the boring operation that the project addressed.\nO3: Finish boring of 7075-T6 aluminium valve bodies (18 mm bore, 0.012 mm diameter tolerance) on our four-axis horizontal machining centre showed a diameter drift of 42 µm from a cold start to five hours of continuous running, measured with an in-spindle touch probe (Halvane TP-40, calibration traceable to UKAS) and a shop-floor reference ring.\nO4: ISO 230-3:2020 provided the test method but no compensation model.\nO5: Published compensation work we reviewed reported 60–75% reduction in thermal error using lumped-capacitance models driven by spindle speed and coolant temperature, but that data was for steel at 40 mm bore and 0.05 mm tolerance, on machines in temperature-controlled rooms.\nO6: Our shop floor varied between 17 °C and 24 °C across the day, and we had no model relating the machine's ball-screw and spindle growth to the part's thermal state.\nO7: A simple linear warm-up offset, tried in November 2024, reduced drift to 26 µm but could not follow day-to-day variation.\nNEW sentences not present unchanged in the original:\nN2: At the start of the project in late 2024, finish boring of aluminium valve bodies on our horizontal machining centre was subject to diameter drift over the course of a shift as the machine and part warmed through, which required a warm-up period each morning and periodic re-setting during the day.\nN3: Measurements taken with the in-spindle probe against a reference ring confirmed the drift, but no solution existed in the industry that would hold the bore within the tolerance we needed across a full unattended run on a shop floor whose temperature varied considerably through the day.\nN4: Published compensation methods were aimed at larger parts and tightly controlled environments, and our own attempt at a fixed warm-up offset removed only part of the drift and could not cope with day-to-day variation.\nN5: The machine offered limited feedback, so any solution had to work from the sensors we could fit to it.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO8: To develop and validate an adaptive compensation system that holds the 18 mm bore of 7075-T6 valve bodies within ±5 µm of nominal over an eight-hour unattended production run, with shop-floor air temperature swinging between 17 °C and 24 °C, and with no warm-up period beyond the first part.\nO9: Against the October 2024 baseline this was a reduction in diameter drift from 42 µm to a total band of 10 µm, and the removal of the 45-minute warm-up that currently preceded production each morning.\nO10: The advance also required the system to distinguish thermal growth from tool wear, which produced a similar but slower drift in diameter, and to correct without scrapping the part in cut.\nO11: Success was to be demonstrated by a 60-part capability study across five production days, with Cpk of at least 1.67 on bore diameter and no out-of-tolerance parts attributable to thermal drift.\nO12: The compensation model and sensor set were to be documented so that a second machine could be commissioned without repeating the modelling.\nNEW sentences not present unchanged in the original:\nN6: The project set out to develop an adaptive compensation capability that would hold the bore of aluminium valve bodies within a narrow tolerance band across a full unattended production run, on a shop floor with significant temperature variation, and with no warm-up period beyond the first part.\nN7: The advance sought was a step-change in dimensional stability against the prevailing baseline, together with the elimination of the morning warm-up and the manual re-setting that went with it.\nN8: The system also needed to distinguish thermal growth from tool wear, which produces a similar but slower change in bore size, and to correct the machine without scrapping the part in cut.\nN9: Success was to be demonstrated through a capability study over several production days, with the compensation model and sensor set documented well enough for a second machine to be commissioned without repeating the development.",
+ "usage": {
+  "completion_tokens": 13664,
+  "prompt_tokens": 1976,
+  "total_tokens": 15640,
+  "completion_tokens_details": {
+   "reasoning_tokens": 11892
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1208
+ },
+ "raw_content": "{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"weakened\", \"old_quote\": \"Machine tool metrology and thermal error compensation: sensor fusion, lumped-capacitance modelling and closed-loop CNC control\", \"new_quote\": \"Machine tool metrology, thermal error compensation, sensor fusion and closed-loop CNC control\", \"note\": \"Drops lumped-capacitance modelling from the field description.\", \"tags\": [\"specificity_reduced\"], \"cost_categories\": []}, {\"old\": [\"O2\"], \"new\": [\"N2\"], \"label\": \"strengthened\", \"old_quote\": \"In October and November 2024 we characterised the boring operation that the project addressed.\", \"new_quote\": \"At the start of the project in late 2024, finish boring of aluminium valve bodies on our horizontal machining centre was subject to diameter drift over the course of a shift as the machine and part warmed through, which required a warm-up period each morning and periodic re-setting during the day.\", \"note\": \"Adds shift-long drift, morning warm-up and daily re-setting to baseline.\", \"tags\": [\"new_fact\"], \"cost_categories\": []}, {\"old\": [\"O3\"], \"new\": [\"N3\"], \"label\": \"weakened\", \"old_quote\": \"Finish boring of 7075-T6 aluminium valve bodies (18 mm bore, 0.012 mm diameter tolerance) on our four-axis horizontal machining centre showed a diameter drift of 42 µm from a cold start to five hours of continuous running, measured with an in-spindle touch probe (Halvane TP-40, calibration traceable to UKAS) and a shop-floor reference ring.\", \"new_quote\": \"Measurements taken with the in-spindle probe against a reference ring confirmed the drift\", \"note\": \"Drops 42 µm drift, 18 mm bore, 0.012 mm tolerance, 7075-T6 and probe model.\", \"tags\": [\"specificity_reduced\"], \"cost_categories\": []}, {\"old\": [\"O4\"], \"new\": [\"N3\"], \"label\": \"strengthened\", \"old_quote\": \"ISO 230-3:2020 provided the test method but no compensation model.\", \"new_quote\": \"no solution existed in the industry\", \"note\": \"Broadens no compensation model to no industry solution.\", \"tags\": [\"scope_broadened\"], \"cost_categories\": []}, {\"old\": [\"O5\"], \"new\": [\"N4\"], \"label\": \"weakened\", \"old_quote\": \"Published compensation work we reviewed reported 60–75% reduction in thermal error using lumped-capacitance models driven by spindle speed and coolant temperature, but that data was for steel at 40 mm bore and 0.05 mm tolerance, on machines in temperature-controlled rooms.\", \"new_quote\": \"Published compensation methods were aimed at larger parts and tightly controlled environments\", \"note\": \"Replaces 60–75% reduction and steel/40 mm/0.05 mm details with generic wording.\", \"tags\": [\"specificity_reduced\"], \"cost_categories\": []}, {\"old\": [\"O6\"], \"new\": [\"N3\"], \"label\": \"weakened\", \"old_quote\": \"Our shop floor varied between 17 °C and 24 °C across the day\", \"new_quote\": \"on a shop floor whose temperature varied considerably through the day\", \"note\": \"Replaces 17–24 °C range with varied considerably.\", \"tags\": [\"specificity_reduced\"], \"cost_categories\": []}, {\"old\": [\"O6\"], \"new\": [], \"label\": \"removed\", \"old_quote\": \"we had no model relating the machine's ball-screw and spindle growth to the part's thermal state\", \"new_quote\": \"\", \"note\": \"Drops lack of model linking ball-screw/spindle growth to part thermal state.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O7\"], \"new\": [\"N4\"], \"label\": \"weakened\", \"old_quote\": \"A simple linear warm-up offset, tried in November 2024, reduced drift to 26 µm but could not follow day-to-day variation.\", \"new_quote\": \"our own attempt at a fixed warm-up offset removed only part of the drift and could not cope with day-to-day variation\", \"note\": \"Drops November 2024 and 26 µm; remains qualitative.\", \"tags\": [\"specificity_reduced\"], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N5\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"The machine offered limited feedback, so any solution had to work from the sensors we could fit to it.\", \"note\": \"Adds limited machine feedback as a design constraint.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O8\"], \"new\": [\"N6\"], \"label\": \"weakened\", \"old_quote\": \"To develop and validate an adaptive compensation system that holds the 18 mm bore of 7075-T6 valve bodies within ±5 µm of nominal over an eight-hour unattended production run, with shop-floor air temperature swinging between 17 °C and 24 °C, and with no warm-up period beyond the first part.\", \"new_quote\": \"The project set out to develop an adaptive compensation capability that would hold the bore of aluminium valve bodies within a narrow tolerance band across a full unattended production run, on a shop floor with significant temperature variation, and with no warm-up period beyond the first part.\", \"note\": \"Replaces 18 mm, 7075-T6, ±5 µm, eight-hour and 17–24 °C with generic terms.\", \"tags\": [\"specificity_reduced\"], \"cost_categories\": []}, {\"old\": [\"O9\"], \"new\": [\"N7\"], \"label\": \"weakened\", \"old_quote\": \"Against the October 2024 baseline this was a reduction in diameter drift from 42 µm to a total band of 10 µm, and the removal of the 45-minute warm-up that currently preceded production each morning.\", \"new_quote\": \"The advance sought was a step-change in dimensional stability against the prevailing baseline, together with the elimination of the morning warm-up and the manual re-setting that went with it.\", \"note\": \"Drops 42 to 10 µm and 45-minute figures; adds manual re-setting.\", \"tags\": [\"specificity_reduced\"], \"cost_categories\": []}, {\"old\": [\"O10\"], \"new\": [\"N8\"], \"label\": \"reworded\", \"old_quote\": \"The advance also required the system to distinguish thermal growth from tool wear, which produced a similar but slower drift in diameter, and to correct without scrapping the part in cut.\", \"new_quote\": \"The system also needed to distinguish thermal growth from tool wear, which produces a similar but slower change in bore size, and to correct the machine without scrapping the part in cut.\", \"note\": \"Rephrases drift in diameter as change in bore size.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O11\"], \"new\": [\"N9\"], \"label\": \"weakened\", \"old_quote\": \"Success was to be demonstrated by a 60-part capability study across five production days, with Cpk of at least 1.67 on bore diameter and no out-of-tolerance parts attributable to thermal drift.\", \"new_quote\": \"Success was to be demonstrated through a capability study over several production days\", \"note\": \"Drops 60-part, five-day, Cpk 1.67 and no out-of-tolerance-parts criteria.\", \"tags\": [\"specificity_reduced\"], \"cost_categories\": []}, {\"old\": [\"O12\"], \"new\": [\"N9\"], \"label\": \"reworded\", \"old_quote\": \"The compensation model and sensor set were to be documented so that a second machine could be commissioned without repeating the modelling.\", \"new_quote\": \"with the compensation model and sensor set documented well enough for a second machine to be commissioned without repeating the development\", \"note\": \"Rewords documentation requirement; modelling becomes development.\", \"tags\": [], \"cost_categories\": []}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "weakened",
+    "old_quote": "Machine tool metrology and thermal error compensation: sensor fusion, lumped-capacitance modelling and closed-loop CNC control",
+    "new_quote": "Machine tool metrology, thermal error compensation, sensor fusion and closed-loop CNC control",
+    "note": "Drops lumped-capacitance modelling from the field description.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "strengthened",
+    "old_quote": "In October and November 2024 we characterised the boring operation that the project addressed.",
+    "new_quote": "At the start of the project in late 2024, finish boring of aluminium valve bodies on our horizontal machining centre was subject to diameter drift over the course of a shift as the machine and part warmed through, which required a warm-up period each morning and periodic re-setting during the day.",
+    "note": "Adds shift-long drift, morning warm-up and daily re-setting to baseline.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "weakened",
+    "old_quote": "Finish boring of 7075-T6 aluminium valve bodies (18 mm bore, 0.012 mm diameter tolerance) on our four-axis horizontal machining centre showed a diameter drift of 42 µm from a cold start to five hours of continuous running, measured with an in-spindle touch probe (Halvane TP-40, calibration traceable to UKAS) and a shop-floor reference ring.",
+    "new_quote": "Measurements taken with the in-spindle probe against a reference ring confirmed the drift",
+    "note": "Drops 42 µm drift, 18 mm bore, 0.012 mm tolerance, 7075-T6 and probe model.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "strengthened",
+    "old_quote": "ISO 230-3:2020 provided the test method but no compensation model.",
+    "new_quote": "no solution existed in the industry",
+    "note": "Broadens no compensation model to no industry solution.",
+    "tags": [
+     "scope_broadened"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "weakened",
+    "old_quote": "Published compensation work we reviewed reported 60–75% reduction in thermal error using lumped-capacitance models driven by spindle speed and coolant temperature, but that data was for steel at 40 mm bore and 0.05 mm tolerance, on machines in temperature-controlled rooms.",
+    "new_quote": "Published compensation methods were aimed at larger parts and tightly controlled environments",
+    "note": "Replaces 60–75% reduction and steel/40 mm/0.05 mm details with generic wording.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "weakened",
+    "old_quote": "Our shop floor varied between 17 °C and 24 °C across the day",
+    "new_quote": "on a shop floor whose temperature varied considerably through the day",
+    "note": "Replaces 17–24 °C range with varied considerably.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [],
+    "label": "removed",
+    "old_quote": "we had no model relating the machine's ball-screw and spindle growth to the part's thermal state",
+    "new_quote": "",
+    "note": "Drops lack of model linking ball-screw/spindle growth to part thermal state.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "weakened",
+    "old_quote": "A simple linear warm-up offset, tried in November 2024, reduced drift to 26 µm but could not follow day-to-day variation.",
+    "new_quote": "our own attempt at a fixed warm-up offset removed only part of the drift and could not cope with day-to-day variation",
+    "note": "Drops November 2024 and 26 µm; remains qualitative.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N5"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The machine offered limited feedback, so any solution had to work from the sensors we could fit to it.",
+    "note": "Adds limited machine feedback as a design constraint.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "weakened",
+    "old_quote": "To develop and validate an adaptive compensation system that holds the 18 mm bore of 7075-T6 valve bodies within ±5 µm of nominal over an eight-hour unattended production run, with shop-floor air temperature swinging between 17 °C and 24 °C, and with no warm-up period beyond the first part.",
+    "new_quote": "The project set out to develop an adaptive compensation capability that would hold the bore of aluminium valve bodies within a narrow tolerance band across a full unattended production run, on a shop floor with significant temperature variation, and with no warm-up period beyond the first part.",
+    "note": "Replaces 18 mm, 7075-T6, ±5 µm, eight-hour and 17–24 °C with generic terms.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "weakened",
+    "old_quote": "Against the October 2024 baseline this was a reduction in diameter drift from 42 µm to a total band of 10 µm, and the removal of the 45-minute warm-up that currently preceded production each morning.",
+    "new_quote": "The advance sought was a step-change in dimensional stability against the prevailing baseline, together with the elimination of the morning warm-up and the manual re-setting that went with it.",
+    "note": "Drops 42 to 10 µm and 45-minute figures; adds manual re-setting.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "The advance also required the system to distinguish thermal growth from tool wear, which produced a similar but slower drift in diameter, and to correct without scrapping the part in cut.",
+    "new_quote": "The system also needed to distinguish thermal growth from tool wear, which produces a similar but slower change in bore size, and to correct the machine without scrapping the part in cut.",
+    "note": "Rephrases drift in diameter as change in bore size.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "weakened",
+    "old_quote": "Success was to be demonstrated by a 60-part capability study across five production days, with Cpk of at least 1.67 on bore diameter and no out-of-tolerance parts attributable to thermal drift.",
+    "new_quote": "Success was to be demonstrated through a capability study over several production days",
+    "note": "Drops 60-part, five-day, Cpk 1.67 and no out-of-tolerance-parts criteria.",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "reworded",
+    "old_quote": "The compensation model and sensor set were to be documented so that a second machine could be commissioned without repeating the modelling.",
+    "new_quote": "with the compensation model and sensor set documented well enough for a second machine to be commissioned without repeating the development",
+    "note": "Rewords documentation requirement; modelling becomes development.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "key": "3a555b24b3669d7ab31f",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:38:27",
+ "seconds": 19.9,
+ "attempt": 1,
+ "meta": {
+  "pair": "L008v2",
+  "project": "STRATA, residual-stress-aware adaptive machining of thin-walled aerospace casings"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: STRATA, residual-stress-aware adaptive machining of thin-walled aerospace casings\nProject in the AMENDED claim: STRATA, residual-stress-aware adaptive machining of thin-walled aerospace casings\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO12: Work ran from 1 November 2023 to 25 October 2024.\nO13: A baseline of 24 casings (November to December 2023) quantified current performance.\nO14: Contour-method measurement of six blanks (January to February 2024) showed peak hoop stress of 310 MPa and a 2.1-fold lot-to-lot variation.\nO15: Ultrasonic screening (February to March 2024) correlated poorly with the contour data (r-squared 0.41) and was abandoned; a slot-release deflection measurement (March 2024) achieved r-squared 0.83 and 38 MPa RMS error.\nO16: Successive finite element model versions reduced prediction error from 0.094 to 0.026 mm RMS (April to June 2024).\nO17: Chatter in the adaptive loop was resolved by stability-lobe mapping and a spindle-speed modulation schedule (June to July 2024).\nO18: A 40-casing verification batch (August 2024) achieved 85.0% first-pass conformance; recalibration over an extended stress envelope (September 2024) preceded a 60-casing validation batch (October 2024) achieving 93.3% first-pass conformance and 1.7% scrap.\nO19: The uncertainties were resolved by 25 October 2024.\nNEW sentences not present unchanged in the original:\nN13: The work ran from 1 November 2023 until 25 October 2024.\nN14: Baseline runs on 24 casings (November and December 2023) set the current performance level.\nN15: Measuring six blanks with the contour method between January and February 2024 gave peak hoop stress of 310 MPa and a lot-to-lot variation of 2.1 times.\nN16: Ultrasonic screening in February and March 2024 matched the contour data poorly (r-squared 0.41) and was dropped, whereas a slot-release deflection measurement in March 2024 reached r-squared 0.83 with 38 MPa RMS error.\nN17: Each finite element model version cut prediction error, from 0.094 mm RMS down to 0.026 mm RMS, across April to June 2024.\nN18: Stability-lobe mapping and a spindle-speed modulation schedule removed chatter from the adaptive loop in June and July 2024.\nN19: August 2024 brought a 40-casing verification batch at 85.0% first-pass conformance.\nN20: Recalibration across a wider stress envelope followed in September 2024, and then a 60-casing validation batch in October 2024 delivered 93.3% first-pass conformance with 1.7% scrap.\nN21: Every uncertainty had been resolved by 25 October 2024.",
+ "usage": {
+  "completion_tokens": 4156,
+  "prompt_tokens": 1633,
+  "total_tokens": 5789,
+  "completion_tokens_details": {
+   "reasoning_tokens": 3061
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 1152
+  },
+  "prompt_cache_hit_tokens": 1152,
+  "prompt_cache_miss_tokens": 481
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O12\"],\"new\":[\"N13\"],\"label\":\"reworded\",\"old_quote\":\"Work ran from 1 November 2023 to 25 October 2024.\",\"new_quote\":\"The work ran from 1 November 2023 until 25 October 2024.\",\"note\":\"Reworded only; same start and end dates.\",\"tags\":[],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[\"O13\"],\"new\":[\"N14\"],\"label\":\"reworded\",\"old_quote\":\"A baseline of 24 casings (November to December 2023) quantified current performance.\",\"new_quote\":\"Baseline runs on 24 casings (November and December 2023) set the current performance level.\",\"note\":\"Reworded only; same 24-casing baseline and dates.\",\"tags\":[],\"cost_categories\":[\"consumables\",\"staffing_costs\"]},{\"old\":[\"O14\"],\"new\":[\"N15\"],\"label\":\"reworded\",\"old_quote\":\"Contour-method measurement of six blanks (January to February 2024) showed peak hoop stress of 310 MPa and a 2.1-fold lot-to-lot variation.\",\"new_quote\":\"Measuring six blanks with the contour method between January and February 2024 gave peak hoop stress of 310 MPa and a lot-to-lot variation of 2.1 times.\",\"note\":\"Reworded only; same six blanks, stress and variation values.\",\"tags\":[],\"cost_categories\":[\"consumables\",\"staffing_costs\"]},{\"old\":[\"O15\"],\"new\":[\"N16\"],\"label\":\"reworded\",\"old_quote\":\"Ultrasonic screening (February to March 2024) correlated poorly with the contour data (r-squared 0.41) and was abandoned; a slot-release deflection measurement (March 2024) achieved r-squared 0.83 and 38 MPa RMS error.\",\"new_quote\":\"Ultrasonic screening in February and March 2024 matched the contour data poorly (r-squared 0.41) and was dropped, whereas a slot-release deflection measurement in March 2024 reached r-squared 0.83 with 38 MPa RMS error.\",\"note\":\"Reworded only; same correlation and RMS values.\",\"tags\":[],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[\"O16\"],\"new\":[\"N17\"],\"label\":\"reworded\",\"old_quote\":\"Successive finite element model versions reduced prediction error from 0.094 to 0.026 mm RMS (April to June 2024).\",\"new_quote\":\"Each finite element model version cut prediction error, from 0.094 mm RMS down to 0.026 mm RMS, across April to June 2024.\",\"note\":\"Reworded only; same error reduction and dates.\",\"tags\":[],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[\"O17\"],\"new\":[\"N18\"],\"label\":\"reworded\",\"old_quote\":\"Chatter in the adaptive loop was resolved by stability-lobe mapping and a spindle-speed modulation schedule (June to July 2024).\",\"new_quote\":\"Stability-lobe mapping and a spindle-speed modulation schedule removed chatter from the adaptive loop in June and July 2024.\",\"note\":\"Reworded only; same chatter fix and dates.\",\"tags\":[],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[\"O18\"],\"new\":[\"N19\"],\"label\":\"reworded\",\"old_quote\":\"A 40-casing verification batch (August 2024) achieved 85.0% first-pass conformance\",\"new_quote\":\"August 2024 brought a 40-casing verification batch at 85.0% first-pass conformance.\",\"note\":\"Reworded only; same 40-casing verification result.\",\"tags\":[],\"cost_categories\":[\"consumables\",\"staffing_costs\"]},{\"old\":[\"O18\"],\"new\":[\"N20\"],\"label\":\"reworded\",\"old_quote\":\"recalibration over an extended stress envelope (September 2024) preceded a 60-casing validation batch (October 2024) achieving 93.3% first-pass conformance and 1.7% scrap.\",\"new_quote\":\"Recalibration across a wider stress envelope followed in September 2024, and then a 60-casing validation batch in October 2024 delivered 93.3% first-pass conformance with 1.7% scrap.\",\"note\":\"Reworded only; same recalibration and 60-casing validation results.\",\"tags\":[],\"cost_categories\":[\"consumables\",\"staffing_costs\"]},{\"old\":[\"O19\"],\"new\":[\"N21\"],\"label\":\"reworded\",\"old_quote\":\"The uncertainties were resolved by 25 October 2024.\",\"new_quote\":\"Every uncertainty had been resolved by 25 October 2024.\",\"note\":\"Reworded only; same resolution date.\",\"tags\":[],\"cost_categories\":[\"staffing_costs\"]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N13"
+    ],
+    "label": "reworded",
+    "old_quote": "Work ran from 1 November 2023 to 25 October 2024.",
+    "new_quote": "The work ran from 1 November 2023 until 25 October 2024.",
+    "note": "Reworded only; same start and end dates.",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N14"
+    ],
+    "label": "reworded",
+    "old_quote": "A baseline of 24 casings (November to December 2023) quantified current performance.",
+    "new_quote": "Baseline runs on 24 casings (November and December 2023) set the current performance level.",
+    "note": "Reworded only; same 24-casing baseline and dates.",
+    "tags": [],
+    "cost_categories": [
+     "consumables",
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [
+     "N15"
+    ],
+    "label": "reworded",
+    "old_quote": "Contour-method measurement of six blanks (January to February 2024) showed peak hoop stress of 310 MPa and a 2.1-fold lot-to-lot variation.",
+    "new_quote": "Measuring six blanks with the contour method between January and February 2024 gave peak hoop stress of 310 MPa and a lot-to-lot variation of 2.1 times.",
+    "note": "Reworded only; same six blanks, stress and variation values.",
+    "tags": [],
+    "cost_categories": [
+     "consumables",
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O15"
+    ],
+    "new": [
+     "N16"
+    ],
+    "label": "reworded",
+    "old_quote": "Ultrasonic screening (February to March 2024) correlated poorly with the contour data (r-squared 0.41) and was abandoned; a slot-release deflection measurement (March 2024) achieved r-squared 0.83 and 38 MPa RMS error.",
+    "new_quote": "Ultrasonic screening in February and March 2024 matched the contour data poorly (r-squared 0.41) and was dropped, whereas a slot-release deflection measurement in March 2024 reached r-squared 0.83 with 38 MPa RMS error.",
+    "note": "Reworded only; same correlation and RMS values.",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O16"
+    ],
+    "new": [
+     "N17"
+    ],
+    "label": "reworded",
+    "old_quote": "Successive finite element model versions reduced prediction error from 0.094 to 0.026 mm RMS (April to June 2024).",
+    "new_quote": "Each finite element model version cut prediction error, from 0.094 mm RMS down to 0.026 mm RMS, across April to June 2024.",
+    "note": "Reworded only; same error reduction and dates.",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O17"
+    ],
+    "new": [
+     "N18"
+    ],
+    "label": "reworded",
+    "old_quote": "Chatter in the adaptive loop was resolved by stability-lobe mapping and a spindle-speed modulation schedule (June to July 2024).",
+    "new_quote": "Stability-lobe mapping and a spindle-speed modulation schedule removed chatter from the adaptive loop in June and July 2024.",
+    "note": "Reworded only; same chatter fix and dates.",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O18"
+    ],
+    "new": [
+     "N19"
+    ],
+    "label": "reworded",
+    "old_quote": "A 40-casing verification batch (August 2024) achieved 85.0% first-pass conformance",
+    "new_quote": "August 2024 brought a 40-casing verification batch at 85.0% first-pass conformance.",
+    "note": "Reworded only; same 40-casing verification result.",
+    "tags": [],
+    "cost_categories": [
+     "consumables",
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O18"
+    ],
+    "new": [
+     "N20"
+    ],
+    "label": "reworded",
+    "old_quote": "recalibration over an extended stress envelope (September 2024) preceded a 60-casing validation batch (October 2024) achieving 93.3% first-pass conformance and 1.7% scrap.",
+    "new_quote": "Recalibration across a wider stress envelope followed in September 2024, and then a 60-casing validation batch in October 2024 delivered 93.3% first-pass conformance with 1.7% scrap.",
+    "note": "Reworded only; same recalibration and 60-casing validation results.",
+    "tags": [],
+    "cost_categories": [
+     "consumables",
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O19"
+    ],
+    "new": [
+     "N21"
+    ],
+    "label": "reworded",
+    "old_quote": "The uncertainties were resolved by 25 October 2024.",
+    "new_quote": "Every uncertainty had been resolved by 25 October 2024.",
+    "note": "Reworded only; same resolution date.",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   }
+  ]
+ }
+}

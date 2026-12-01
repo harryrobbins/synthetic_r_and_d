@@ -1,0 +1,211 @@
+{
+ "key": "ef83476c3658da0b6d65",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:37:00",
+ "seconds": 46.0,
+ "attempt": 1,
+ "meta": {
+  "pair": "N100",
+  "project": "Mentara Adaptive Engine Distributed Architecture Programme"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Mentara Adaptive Engine Distributed Architecture Programme\nProject in the AMENDED claim: Mentara Adaptive Engine Distributed Architecture Programme\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO1: At the start of the programme in August 2024, the Mentara platform was built around a single-region service model that could not deliver the seamless, personalised experience schools were asking for.\nO2: No solution on the market offered the combination of adaptive learning, automated marking and speech assessment at the scale and responsiveness we needed, so we had to build it ourselves.\nO3: Our existing infrastructure handled modest cohorts but we knew it would not support the cutting-edge, AI-powered personalisation we had planned.\nO4: We had not previously operated a distributed system of this complexity, and the team's knowledge of multi-region orchestration and low-latency model serving was limited at the outset.\nO5: We reviewed the general state of cloud-native practice and formed a view that a bespoke distributed engine was the right direction, giving us a platform we could grow with and a clear route to the innovative learner experience we wanted to bring to market.\nNEW sentences not present unchanged in the original:\nN1: At the outset of the programme in August 2024, the Mentara platform operated on a single-region service model that could not meet the responsiveness and personalisation requirements we had observed in schools.\nN2: A review of the available market offerings indicated no integrated solution combining adaptive learning, automated marking and speech assessment at the scale we envisaged, and we therefore treated the architecture as something we would have to develop in-house.\nN3: Our existing infrastructure coped with modest cohorts, but we judged it inadequate for the planned personalisation and assessment workload.\nN4: The team had limited prior experience of multi-region orchestration and low-latency model serving, and we drew on published practice in cloud-native systems and distributed machine-learning serving to frame an initial design.\nN5: That review supported the view that a purpose-built distributed engine was the appropriate direction and gave us a route to the learner experience we intended to bring to market.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO6: We set out to build a cutting-edge, AI-powered adaptive engine that would scale seamlessly across regions and deliver real-time personalisation and automated feedback to learners.\nO7: The advance we sought was a step change in the responsiveness and reliability of the Mentara platform, moving from a single-region deployment to a resilient distributed architecture capable of serving large cohorts of schools concurrently.\nO8: We wanted the engine to adapt learning pathways dynamically, mark work automatically with high confidence and assess spoken responses, all within a seamless user experience.\nO9: As part of the programme we would stand up production hosting for live customers across multiple regions, treating that operational build-out as a natural extension of the development work and a key way of proving the architecture under real load.\nO10: Delivering this would give us a platform that no competitor could readily match and would open up the larger school groups and multi-academy trusts we had been targeting.\nNEW sentences not present unchanged in the original:\nN6: We set out to establish an adaptive engine that would scale across regions and provide real-time personalisation and automated feedback to learners.\nN7: The advance sought was a step change in responsiveness and reliability, moving from a single-region deployment to a resilient distributed architecture able to serve large cohorts of schools concurrently.\nN8: We intended the engine to adapt learning pathways dynamically, mark work automatically with high confidence and assess spoken responses within a coherent learner experience.\nN9: The programme boundary was the design, implementation and evaluation of the architecture and its components: we would validate behaviour under representative multi-region loads in controlled test environments.\nN10: The programme would conclude once the architecture and its components had been evaluated.\nN11: Deployment into live service and routine operational work were treated as subsequent commercial engineering.\nN12: Delivering the advance would give us a platform that competitors could not readily match and would support our engagement with larger school groups and multi-academy trusts.",
+ "usage": {
+  "completion_tokens": 8931,
+  "prompt_tokens": 1831,
+  "total_tokens": 10762,
+  "completion_tokens_details": {
+   "reasoning_tokens": 7447
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1063
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\"],\"new\":[\"N1\"],\"label\":\"reworded\",\"old_quote\":\"At the start of the programme in August 2024, the Mentara platform was built around a single-region service model that could not deliver the seamless, personalised experience schools were asking for.\",\"new_quote\":\"At the outset of the programme in August 2024, the Mentara platform operated on a single-region service model that could not meet the responsiveness and personalisation requirements we had observed in schools.\",\"note\":\"Same August 2024 start and single-region limitation; wording changed only.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N2\"],\"label\":\"reworded\",\"old_quote\":\"No solution on the market offered the combination of adaptive learning, automated marking and speech assessment at the scale and responsiveness we needed, so we had to build it ourselves.\",\"new_quote\":\"A review of the available market offerings indicated no integrated solution combining adaptive learning, automated marking and speech assessment at the scale we envisaged, and we therefore treated the architecture as something we would have to develop in-house.\",\"note\":\"Market gap and in-house development rephrased; no substantive change.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N3\"],\"label\":\"reworded\",\"old_quote\":\"Our existing infrastructure handled modest cohorts but we knew it would not support the cutting-edge, AI-powered personalisation we had planned.\",\"new_quote\":\"Our existing infrastructure coped with modest cohorts, but we judged it inadequate for the planned personalisation and assessment workload.\",\"note\":\"Infrastructure limitation rephrased, now mentioning personalisation and assessment workload.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N4\"],\"label\":\"strengthened\",\"old_quote\":\"We had not previously operated a distributed system of this complexity, and the team's knowledge of multi-region orchestration and low-latency model serving was limited at the outset.\",\"new_quote\":\"The team had limited prior experience of multi-region orchestration and low-latency model serving, and we drew on published practice in cloud-native systems and distributed machine-learning serving to frame an initial design.\",\"note\":\"Adds review of published cloud-native and ML-serving practice to frame the design.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N5\"],\"label\":\"reworded\",\"old_quote\":\"We reviewed the general state of cloud-native practice and formed a view that a bespoke distributed engine was the right direction, giving us a platform we could grow with and a clear route to the innovative learner experience we wanted to bring to market.\",\"new_quote\":\"That review supported the view that a purpose-built distributed engine was the appropriate direction and gave us a route to the learner experience we intended to bring to market.\",\"note\":\"Review conclusion and route to market rephrased; no substantive change.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[\"N6\"],\"label\":\"weakened\",\"old_quote\":\"We set out to build a cutting-edge, AI-powered adaptive engine that would scale seamlessly across regions and deliver real-time personalisation and automated feedback to learners.\",\"new_quote\":\"We set out to establish an adaptive engine that would scale across regions and provide real-time personalisation and automated feedback to learners.\",\"note\":\"Promotional 'cutting-edge, AI-powered' and 'seamlessly' removed; objective remains.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N7\"],\"label\":\"reworded\",\"old_quote\":\"The advance we sought was a step change in the responsiveness and reliability of the Mentara platform, moving from a single-region deployment to a resilient distributed architecture capable of serving large cohorts of schools concurrently.\",\"new_quote\":\"The advance sought was a step change in responsiveness and reliability, moving from a single-region deployment to a resilient distributed architecture able to serve large cohorts of schools concurrently.\",\"note\":\"Same step-change and distributed architecture objective, rephrased only.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[\"N8\"],\"label\":\"reworded\",\"old_quote\":\"We wanted the engine to adapt learning pathways dynamically, mark work automatically with high confidence and assess spoken responses, all within a seamless user experience.\",\"new_quote\":\"We intended the engine to adapt learning pathways dynamically, mark work automatically with high confidence and assess spoken responses within a coherent learner experience.\",\"note\":\"Same dynamic adaptation, marking and speech assessment aims, rephrased only.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N9\"],\"label\":\"weakened\",\"old_quote\":\"As part of the programme we would stand up production hosting for live customers across multiple regions, treating that operational build-out as a natural extension of the development work and a key way of proving the architecture under real load.\",\"new_quote\":\"The programme boundary was the design, implementation and evaluation of the architecture and its components: we would validate behaviour under representative multi-region loads in controlled test environments.\",\"note\":\"Live production validation is replaced by controlled test-environment validation.\",\"tags\":[\"boundary_tightened\",\"removed_commercial_or_routine\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N10\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"The programme would conclude once the architecture and its components had been evaluated.\",\"note\":\"Adds that the programme concludes once architecture and components are evaluated.\",\"tags\":[\"boundary_tightened\"],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N11\"],\"label\":\"contradicted\",\"old_quote\":\"As part of the programme we would stand up production hosting for live customers across multiple regions, treating that operational build-out as a natural extension of the development work and a key way of proving the architecture under real load.\",\"new_quote\":\"Deployment into live service and routine operational work were treated as subsequent commercial engineering.\",\"note\":\"Live deployment is moved outside the programme as commercial engineering.\",\"tags\":[\"boundary_tightened\",\"removed_commercial_or_routine\",\"contradiction_other\"],\"cost_categories\":[]},{\"old\":[\"O10\"],\"new\":[\"N12\"],\"label\":\"weakened\",\"old_quote\":\"Delivering this would give us a platform that no competitor could readily match and would open up the larger school groups and multi-academy trusts we had been targeting.\",\"new_quote\":\"Delivering the advance would give us a platform that competitors could not readily match and would support our engagement with larger school groups and multi-academy trusts.\",\"note\":\"Market-opening claim softened to supporting engagement with larger groups.\",\"tags\":[],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "At the start of the programme in August 2024, the Mentara platform was built around a single-region service model that could not deliver the seamless, personalised experience schools were asking for.",
+    "new_quote": "At the outset of the programme in August 2024, the Mentara platform operated on a single-region service model that could not meet the responsiveness and personalisation requirements we had observed in schools.",
+    "note": "Same August 2024 start and single-region limitation; wording changed only.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "No solution on the market offered the combination of adaptive learning, automated marking and speech assessment at the scale and responsiveness we needed, so we had to build it ourselves.",
+    "new_quote": "A review of the available market offerings indicated no integrated solution combining adaptive learning, automated marking and speech assessment at the scale we envisaged, and we therefore treated the architecture as something we would have to develop in-house.",
+    "note": "Market gap and in-house development rephrased; no substantive change.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "Our existing infrastructure handled modest cohorts but we knew it would not support the cutting-edge, AI-powered personalisation we had planned.",
+    "new_quote": "Our existing infrastructure coped with modest cohorts, but we judged it inadequate for the planned personalisation and assessment workload.",
+    "note": "Infrastructure limitation rephrased, now mentioning personalisation and assessment workload.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "strengthened",
+    "old_quote": "We had not previously operated a distributed system of this complexity, and the team's knowledge of multi-region orchestration and low-latency model serving was limited at the outset.",
+    "new_quote": "The team had limited prior experience of multi-region orchestration and low-latency model serving, and we drew on published practice in cloud-native systems and distributed machine-learning serving to frame an initial design.",
+    "note": "Adds review of published cloud-native and ML-serving practice to frame the design.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "We reviewed the general state of cloud-native practice and formed a view that a bespoke distributed engine was the right direction, giving us a platform we could grow with and a clear route to the innovative learner experience we wanted to bring to market.",
+    "new_quote": "That review supported the view that a purpose-built distributed engine was the appropriate direction and gave us a route to the learner experience we intended to bring to market.",
+    "note": "Review conclusion and route to market rephrased; no substantive change.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "weakened",
+    "old_quote": "We set out to build a cutting-edge, AI-powered adaptive engine that would scale seamlessly across regions and deliver real-time personalisation and automated feedback to learners.",
+    "new_quote": "We set out to establish an adaptive engine that would scale across regions and provide real-time personalisation and automated feedback to learners.",
+    "note": "Promotional 'cutting-edge, AI-powered' and 'seamlessly' removed; objective remains.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "The advance we sought was a step change in the responsiveness and reliability of the Mentara platform, moving from a single-region deployment to a resilient distributed architecture capable of serving large cohorts of schools concurrently.",
+    "new_quote": "The advance sought was a step change in responsiveness and reliability, moving from a single-region deployment to a resilient distributed architecture able to serve large cohorts of schools concurrently.",
+    "note": "Same step-change and distributed architecture objective, rephrased only.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "We wanted the engine to adapt learning pathways dynamically, mark work automatically with high confidence and assess spoken responses, all within a seamless user experience.",
+    "new_quote": "We intended the engine to adapt learning pathways dynamically, mark work automatically with high confidence and assess spoken responses within a coherent learner experience.",
+    "note": "Same dynamic adaptation, marking and speech assessment aims, rephrased only.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "weakened",
+    "old_quote": "As part of the programme we would stand up production hosting for live customers across multiple regions, treating that operational build-out as a natural extension of the development work and a key way of proving the architecture under real load.",
+    "new_quote": "The programme boundary was the design, implementation and evaluation of the architecture and its components: we would validate behaviour under representative multi-region loads in controlled test environments.",
+    "note": "Live production validation is replaced by controlled test-environment validation.",
+    "tags": [
+     "boundary_tightened",
+     "removed_commercial_or_routine"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N10"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "The programme would conclude once the architecture and its components had been evaluated.",
+    "note": "Adds that the programme concludes once architecture and components are evaluated.",
+    "tags": [
+     "boundary_tightened"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "contradicted",
+    "old_quote": "As part of the programme we would stand up production hosting for live customers across multiple regions, treating that operational build-out as a natural extension of the development work and a key way of proving the architecture under real load.",
+    "new_quote": "Deployment into live service and routine operational work were treated as subsequent commercial engineering.",
+    "note": "Live deployment is moved outside the programme as commercial engineering.",
+    "tags": [
+     "boundary_tightened",
+     "removed_commercial_or_routine",
+     "contradiction_other"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "weakened",
+    "old_quote": "Delivering this would give us a platform that no competitor could readily match and would open up the larger school groups and multi-academy trusts we had been targeting.",
+    "new_quote": "Delivering the advance would give us a platform that competitors could not readily match and would support our engagement with larger school groups and multi-academy trusts.",
+    "note": "Market-opening claim softened to supporting engagement with larger groups.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

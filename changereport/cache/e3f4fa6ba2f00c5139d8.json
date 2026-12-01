@@ -1,0 +1,204 @@
+{
+ "key": "e3f4fa6ba2f00c5139d8",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:30:19",
+ "seconds": 17.4,
+ "attempt": 1,
+ "meta": {
+  "pair": "N068",
+  "project": "Live re-optimisation of multi-drop freight routes"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Live re-optimisation of multi-drop freight routes\nProject in the AMENDED claim: Live re-optimisation of multi-drop freight routes\n\n### field_science_technology (Field of science or technology)\nOLD sentences not present unchanged in the amended text:\nO1: Stochastic vehicle routing, column generation and learning-guided pruning for real-time dispatch\nNEW sentences not present unchanged in the original:\nN1: Stochastic vehicle routing, column generation and learning-guided pruning for live dispatch\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO2: At the start of the project in May 2024 the Wayline platform re-planned each vehicle-day with a Clarke-Wright savings construction followed by 2-opt and or-opt local search, re-solved every 90 seconds.\nO3: On our internal reference set of 1,150 vehicle-days drawn from four regional hauliers the heuristic reached solutions averaging 6.4% above the best-known benchmarks published by Uchoa et al. (2017), and a single solve at 850 drops took 38 seconds on the production node type.\nO4: Live traffic and depot-cutoff events arrived at a median of 16 per hour, so re-optimisation inside the 5-second dispatch window was impossible and planners fell back to manual edits on roughly a third of routes.\nO5: Published exact methods, notably elementary column generation with ng-route relaxation (Martinelli et al., 2014) and the FILO labelling of Pecin et al. (2017), close the gap on benchmark instances but were reported at minutes per solve and required memory that scaled with the label count, which we could not reproduce on our own instance family.\nO6: No published result covered our combination of soft time windows, heterogeneous fleet and driver-hours regulation.\nNEW sentences not present unchanged in the original:\nN2: At the commencement of the project in May 2024, the Wayline platform re-planned each vehicle-day by means of a Clarke-Wright savings construction followed by 2-opt and or-opt local search, with re-solution every 90 seconds.\nN3: On our internal reference set of 1,150 vehicle-days drawn from four regional hauliers, this heuristic produced solutions averaging 6.4% above the best-known benchmarks of Uchoa et al. (2017), and a single solve at 850 drops required 38 seconds on the production node type.\nN4: Live traffic and depot-cutoff events arrived at a median rate of 16 per hour; re-optimisation within the 5-second dispatch window was therefore infeasible, and planners resorted to manual edits on approximately one third of routes.\nN5: Published exact methods — in particular elementary column generation with ng-route relaxation (Martinelli et al., 2014) and the FILO labelling of Pecin et al. (2017) — close the gap on benchmark instances but were reported at minutes per solve and required memory scaling with label count, which we could not reproduce on our own instance family.\nN6: No published result addressed our combination of soft time windows, heterogeneous fleet and driver-hours regulation.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO7: The advance sought was a re-optimisation capability that returned a plan within 4 seconds of a live event, for instances of up to 1,000 drops per vehicle-day, at no more than 2.5% above the best-known solution for that instance, and while respecting driver-hours rules that no benchmark set models.\nO8: This was a step beyond the pre-project 38-second solve and 6.4% gap, and beyond anything we could locate in the literature for instances carrying our constraint set.\nO9: Achieving it required three things we did not have: a pricing procedure whose memory footprint was bounded independently of instance size, a pruning policy able to eliminate label extensions without invalidating the dual bound, and a decomposition that let the solver work incrementally from the previous plan rather than from scratch.\nNEW sentences not present unchanged in the original:\nN7: The advance sought was a re-optimisation capability returning a plan within 4 seconds of a live event, for instances of up to 1,000 drops per vehicle-day, at no more than 2.5% above the best-known solution for that instance, and while observing driver-hours rules that no benchmark set models.\nN8: This constituted a step beyond the pre-project 38-second solve and 6.4% gap, and beyond anything we could locate in the literature for instances carrying our constraint set.\nN9: Its attainment required three elements we did not possess: a pricing procedure whose memory footprint was bounded independently of instance size; a pruning policy capable of eliminating label extensions without invalidating the dual bound; and a decomposition permitting the solver to work incrementally from the previous plan rather than from scratch.\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO10: The published ng-route relaxation bounds memory by restricting which customers may reappear within a label, but that bound is a heuristic and its effect on our instances, where a large share of drops sat within three postcode districts, was unknown; it was plausible that any bound loose enough to preserve the dual would be too loose to control the label count.\nO11: We could not predict whether a learned pruning policy trained on 40,000 historical plans would generalise to a haulier whose customer mix differed materially from the training set, nor whether pruning would break the correctness guarantee the pricing subproblem requires.\nO12: Third, it was unclear whether incremental re-optimisation from a previous plan could be made exact: warm-starting a column-generation master is known to disturb the dual bound, and we did not know whether a repair step could restore it inside the time budget.\nNEW sentences not present unchanged in the original:\nN10: The published ng-route relaxation bounds memory by restricting which customers may reappear within a label, but that bound is heuristic, and its effect on our instances — in which a large share of drops lay within three postcode districts — was unknown; it was plausible that any bound loose enough to preserve the dual would be too loose to control the label count.\nN11: We could not predict whether a learned pruning policy trained on 40,000 historical plans would generalise to a haulier whose customer mix differed materially from the training set, nor whether pruning would break the correctness guarantee required by the pricing subproblem.\nN12: Third, it was unclear whether incremental re-optimisation from a previous plan could be made exact: warm-starting a column-generation master is known to disturb the dual bound, and we did not know whether a repair step could restore it within the time budget.",
+ "usage": {
+  "completion_tokens": 4381,
+  "prompt_tokens": 2388,
+  "total_tokens": 6769,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2509
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1620
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\"],\"new\":[\"N1\"],\"label\":\"reworded\",\"old_quote\":\"Stochastic vehicle routing, column generation and learning-guided pruning for real-time dispatch\",\"new_quote\":\"Stochastic vehicle routing, column generation and learning-guided pruning for live dispatch\",\"note\":\"Real-time changed to live; no factual change.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N2\"],\"label\":\"reworded\",\"old_quote\":\"At the start of the project in May 2024 the Wayline platform re-planned each vehicle-day with a Clarke-Wright savings construction followed by 2-opt and or-opt local search, re-solved every 90 seconds.\",\"new_quote\":\"At the commencement of the project in May 2024, the Wayline platform re-planned each vehicle-day by means of a Clarke-Wright savings construction followed by 2-opt and or-opt local search, with re-solution every 90 seconds.\",\"note\":\"Paraphrased with same May 2024 baseline and 90-second re-solve.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N3\"],\"label\":\"reworded\",\"old_quote\":\"On our internal reference set of 1,150 vehicle-days drawn from four regional hauliers the heuristic reached solutions averaging 6.4% above the best-known benchmarks published by Uchoa et al. (2017), and a single solve at 850 drops took 38 seconds on the production node type.\",\"new_quote\":\"On our internal reference set of 1,150 vehicle-days drawn from four regional hauliers, this heuristic produced solutions averaging 6.4% above the best-known benchmarks of Uchoa et al. (2017), and a single solve at 850 drops required 38 seconds on the production node type.\",\"note\":\"Same benchmark set, 6.4% gap and 38-second solve.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N4\"],\"label\":\"reworded\",\"old_quote\":\"Live traffic and depot-cutoff events arrived at a median of 16 per hour, so re-optimisation inside the 5-second dispatch window was impossible and planners fell back to manual edits on roughly a third of routes.\",\"new_quote\":\"Live traffic and depot-cutoff events arrived at a median rate of 16 per hour; re-optimisation within the 5-second dispatch window was therefore infeasible, and planners resorted to manual edits on approximately one third of routes.\",\"note\":\"Same event rate, 5-second window and manual-edit share.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N5\"],\"label\":\"reworded\",\"old_quote\":\"Published exact methods, notably elementary column generation with ng-route relaxation (Martinelli et al., 2014) and the FILO labelling of Pecin et al. (2017), close the gap on benchmark instances but were reported at minutes per solve and required memory that scaled with the label count, which we could not reproduce on our own instance family.\",\"new_quote\":\"Published exact methods — in particular elementary column generation with ng-route relaxation (Martinelli et al., 2014) and the FILO labelling of Pecin et al. (2017) — close the gap on benchmark instances but were reported at minutes per solve and required memory scaling with label count, which we could not reproduce on our own instance family.\",\"note\":\"Paraphrased with same cited methods and reported limitations.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[\"N6\"],\"label\":\"reworded\",\"old_quote\":\"No published result covered our combination of soft time windows, heterogeneous fleet and driver-hours regulation.\",\"new_quote\":\"No published result addressed our combination of soft time windows, heterogeneous fleet and driver-hours regulation.\",\"note\":\"Covered changed to addressed; same combination of constraints.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N7\"],\"label\":\"reworded\",\"old_quote\":\"The advance sought was a re-optimisation capability that returned a plan within 4 seconds of a live event, for instances of up to 1,000 drops per vehicle-day, at no more than 2.5% above the best-known solution for that instance, and while respecting driver-hours rules that no benchmark set models.\",\"new_quote\":\"The advance sought was a re-optimisation capability returning a plan within 4 seconds of a live event, for instances of up to 1,000 drops per vehicle-day, at no more than 2.5% above the best-known solution for that instance, and while observing driver-hours rules that no benchmark set models.\",\"note\":\"Same 4-second, 1,000-drop and 2.5% targets.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[\"N8\"],\"label\":\"reworded\",\"old_quote\":\"This was a step beyond the pre-project 38-second solve and 6.4% gap, and beyond anything we could locate in the literature for instances carrying our constraint set.\",\"new_quote\":\"This constituted a step beyond the pre-project 38-second solve and 6.4% gap, and beyond anything we could locate in the literature for instances carrying our constraint set.\",\"note\":\"Paraphrased with same comparison to prior gap and literature.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N9\"],\"label\":\"reworded\",\"old_quote\":\"Achieving it required three things we did not have: a pricing procedure whose memory footprint was bounded independently of instance size, a pruning policy able to eliminate label extensions without invalidating the dual bound, and a decomposition that let the solver work incrementally from the previous plan rather than from scratch.\",\"new_quote\":\"Its attainment required three elements we did not possess: a pricing procedure whose memory footprint was bounded independently of instance size; a pruning policy capable of eliminating label extensions without invalidating the dual bound; and a decomposition permitting the solver to work incrementally from the previous plan rather than from scratch.\",\"note\":\"Same three required elements, paraphrased.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O10\"],\"new\":[\"N10\"],\"label\":\"reworded\",\"old_quote\":\"The published ng-route relaxation bounds memory by restricting which customers may reappear within a label, but that bound is a heuristic and its effect on our instances, where a large share of drops sat within three postcode districts, was unknown; it was plausible that any bound loose enough to preserve the dual would be too loose to control the label count.\",\"new_quote\":\"The published ng-route relaxation bounds memory by restricting which customers may reappear within a label, but that bound is heuristic, and its effect on our instances — in which a large share of drops lay within three postcode districts — was unknown; it was plausible that any bound loose enough to preserve the dual would be too loose to control the label count.\",\"note\":\"Paraphrased with same ng-route uncertainty and postcode-district detail.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O11\"],\"new\":[\"N11\"],\"label\":\"reworded\",\"old_quote\":\"We could not predict whether a learned pruning policy trained on 40,000 historical plans would generalise to a haulier whose customer mix differed materially from the training set, nor whether pruning would break the correctness guarantee the pricing subproblem requires.\",\"new_quote\":\"We could not predict whether a learned pruning policy trained on 40,000 historical plans would generalise to a haulier whose customer mix differed materially from the training set, nor whether pruning would break the correctness guarantee required by the pricing subproblem.\",\"note\":\"Same 40,000-plan training concern and correctness uncertainty.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O12\"],\"new\":[\"N12\"],\"label\":\"reworded\",\"old_quote\":\"Third, it was unclear whether incremental re-optimisation from a previous plan could be made exact: warm-starting a column-generation master is known to disturb the dual bound, and we did not know whether a repair step could restore it inside the time budget.\",\"new_quote\":\"Third, it was unclear whether incremental re-optimisation from a previous plan could be made exact: warm-starting a column-generation master is known to disturb the dual bound, and we did not know whether a repair step could restore it inside the time budget.\",\"note\":\"No substantive wording change.\",\"tags\":[],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "Stochastic vehicle routing, column generation and learning-guided pruning for real-time dispatch",
+    "new_quote": "Stochastic vehicle routing, column generation and learning-guided pruning for live dispatch",
+    "note": "Real-time changed to live; no factual change.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "At the start of the project in May 2024 the Wayline platform re-planned each vehicle-day with a Clarke-Wright savings construction followed by 2-opt and or-opt local search, re-solved every 90 seconds.",
+    "new_quote": "At the commencement of the project in May 2024, the Wayline platform re-planned each vehicle-day by means of a Clarke-Wright savings construction followed by 2-opt and or-opt local search, with re-solution every 90 seconds.",
+    "note": "Paraphrased with same May 2024 baseline and 90-second re-solve.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "On our internal reference set of 1,150 vehicle-days drawn from four regional hauliers the heuristic reached solutions averaging 6.4% above the best-known benchmarks published by Uchoa et al. (2017), and a single solve at 850 drops took 38 seconds on the production node type.",
+    "new_quote": "On our internal reference set of 1,150 vehicle-days drawn from four regional hauliers, this heuristic produced solutions averaging 6.4% above the best-known benchmarks of Uchoa et al. (2017), and a single solve at 850 drops required 38 seconds on the production node type.",
+    "note": "Same benchmark set, 6.4% gap and 38-second solve.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "Live traffic and depot-cutoff events arrived at a median of 16 per hour, so re-optimisation inside the 5-second dispatch window was impossible and planners fell back to manual edits on roughly a third of routes.",
+    "new_quote": "Live traffic and depot-cutoff events arrived at a median rate of 16 per hour; re-optimisation within the 5-second dispatch window was therefore infeasible, and planners resorted to manual edits on approximately one third of routes.",
+    "note": "Same event rate, 5-second window and manual-edit share.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "Published exact methods, notably elementary column generation with ng-route relaxation (Martinelli et al., 2014) and the FILO labelling of Pecin et al. (2017), close the gap on benchmark instances but were reported at minutes per solve and required memory that scaled with the label count, which we could not reproduce on our own instance family.",
+    "new_quote": "Published exact methods — in particular elementary column generation with ng-route relaxation (Martinelli et al., 2014) and the FILO labelling of Pecin et al. (2017) — close the gap on benchmark instances but were reported at minutes per solve and required memory scaling with label count, which we could not reproduce on our own instance family.",
+    "note": "Paraphrased with same cited methods and reported limitations.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "reworded",
+    "old_quote": "No published result covered our combination of soft time windows, heterogeneous fleet and driver-hours regulation.",
+    "new_quote": "No published result addressed our combination of soft time windows, heterogeneous fleet and driver-hours regulation.",
+    "note": "Covered changed to addressed; same combination of constraints.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "The advance sought was a re-optimisation capability that returned a plan within 4 seconds of a live event, for instances of up to 1,000 drops per vehicle-day, at no more than 2.5% above the best-known solution for that instance, and while respecting driver-hours rules that no benchmark set models.",
+    "new_quote": "The advance sought was a re-optimisation capability returning a plan within 4 seconds of a live event, for instances of up to 1,000 drops per vehicle-day, at no more than 2.5% above the best-known solution for that instance, and while observing driver-hours rules that no benchmark set models.",
+    "note": "Same 4-second, 1,000-drop and 2.5% targets.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "This was a step beyond the pre-project 38-second solve and 6.4% gap, and beyond anything we could locate in the literature for instances carrying our constraint set.",
+    "new_quote": "This constituted a step beyond the pre-project 38-second solve and 6.4% gap, and beyond anything we could locate in the literature for instances carrying our constraint set.",
+    "note": "Paraphrased with same comparison to prior gap and literature.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "reworded",
+    "old_quote": "Achieving it required three things we did not have: a pricing procedure whose memory footprint was bounded independently of instance size, a pruning policy able to eliminate label extensions without invalidating the dual bound, and a decomposition that let the solver work incrementally from the previous plan rather than from scratch.",
+    "new_quote": "Its attainment required three elements we did not possess: a pricing procedure whose memory footprint was bounded independently of instance size; a pruning policy capable of eliminating label extensions without invalidating the dual bound; and a decomposition permitting the solver to work incrementally from the previous plan rather than from scratch.",
+    "note": "Same three required elements, paraphrased.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "reworded",
+    "old_quote": "The published ng-route relaxation bounds memory by restricting which customers may reappear within a label, but that bound is a heuristic and its effect on our instances, where a large share of drops sat within three postcode districts, was unknown; it was plausible that any bound loose enough to preserve the dual would be too loose to control the label count.",
+    "new_quote": "The published ng-route relaxation bounds memory by restricting which customers may reappear within a label, but that bound is heuristic, and its effect on our instances — in which a large share of drops lay within three postcode districts — was unknown; it was plausible that any bound loose enough to preserve the dual would be too loose to control the label count.",
+    "note": "Paraphrased with same ng-route uncertainty and postcode-district detail.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "reworded",
+    "old_quote": "We could not predict whether a learned pruning policy trained on 40,000 historical plans would generalise to a haulier whose customer mix differed materially from the training set, nor whether pruning would break the correctness guarantee the pricing subproblem requires.",
+    "new_quote": "We could not predict whether a learned pruning policy trained on 40,000 historical plans would generalise to a haulier whose customer mix differed materially from the training set, nor whether pruning would break the correctness guarantee required by the pricing subproblem.",
+    "note": "Same 40,000-plan training concern and correctness uncertainty.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "reworded",
+    "old_quote": "Third, it was unclear whether incremental re-optimisation from a previous plan could be made exact: warm-starting a column-generation master is known to disturb the dual bound, and we did not know whether a repair step could restore it inside the time budget.",
+    "new_quote": "Third, it was unclear whether incremental re-optimisation from a previous plan could be made exact: warm-starting a column-generation master is known to disturb the dual bound, and we did not know whether a repair step could restore it inside the time budget.",
+    "note": "No substantive wording change.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

@@ -1,0 +1,306 @@
+{
+ "key": "1e83e49c37ef42ab6327",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:28:46",
+ "seconds": 106.9,
+ "attempt": 1,
+ "meta": {
+  "pair": "L019",
+  "project": "Project CONCORD, privacy-preserving cross-carrier load consolidation"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Project CONCORD, privacy-preserving cross-carrier load consolidation\nProject in the AMENDED claim: Project CONCORD, privacy-preserving cross-carrier load consolidation\n\n### field_science_technology (Field of science or technology)\nOLD sentences not present unchanged in the amended text:\nO1: Information security: applied cryptography (secure multi-party computation), confidential computing in trusted execution environments, and the measurement of information leakage in optimisation workloads.\nO2: The project also touched combinatorial optimisation under restricted information, which was a means of testing the security results rather than a separate objective.\nNEW sentences not present unchanged in the original:\nN1: Information security.\nN2: Applied cryptography (secure multi-party computation), confidential computing in trusted execution environments, and measurement of information leakage in optimisation workloads.\nN3: Combinatorial optimisation under restricted information was used as the test workload, not as a separate objective.\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO3: At the start of the project, the published state of the art for computing over data held by mutually distrusting parties fell into three families.\nO4: Generic secret-sharing and garbled-circuit frameworks provide strong confidentiality but evaluate every pairwise comparison inside the secure protocol.\nO5: Property-preserving encryption (deterministic and order-preserving schemes) scales but leaks equality and order, which published inference attacks exploit.\nO6: Trusted-broker designs work but require a third party that carriers will not accept.\nO7: The company's own benchmark of a leading open-source MPC framework (TLV-BM-001) took 41 minutes to evaluate shipment compatibility for three parties with 500 shipments each, and scaling is quadratic.\nO8: No published protocol delivered a consolidation plan for several thousand shipments per party within a daily planning window while bounding what each party learns.\nNEW sentences not present unchanged in the original:\nN4: Three families of prior approach, all measured in-house. - Generic MPC (secret sharing, garbled circuits): 41 min for 3 parties x 500 shipments (TLV-BM-001).\nN5: Quadratic.\nN6: Extrapolated to 5,000 shipments each: over 60 hours. - Deterministic and order-preserving encryption: fast, but inference attack recovered 71% of delivery locations to within 1 km (TLV-ATK-001). - Plain enclave solver: 1.4x plaintext runtime, but page-trace attack reconstructed 54% of shipment adjacency (TLV-ATK-003).\nN7: No published protocol met all of: several thousand shipments per party, planning-window runtime, bounded leakage, malicious-party detection.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO9: A protocol and reference implementation allowing three to eight competing carriers, each holding up to 5,000 shipments per planning window, to compute a joint load-consolidation plan in under 20 minutes, with each party learning only its own assignments and a quantified, bounded leakage profile, secure against a malicious participant with abort.\nO10: The advance lay in the combination of leakage-bounded pruning, an access-pattern-oblivious solver in a trusted execution environment and low-overhead active-security checking, which together were expected to move the achievable operating point by roughly two orders of magnitude.\nNEW sentences not present unchanged in the original:\nN8: Reference protocol and implementation for 3 to 8 carriers, up to 5,000 shipments each. - Runtime under 20 min. - Leakage limited to a padded bucket-count function. - Malicious-party detection with abort, overhead under 2x semi-honest. - Plan quality within 5% of plaintext optimum (vehicle kilometres).\nN9: Target is about 200x faster than the generic baseline with none of the leakage of property-preserving encryption.",
+ "usage": {
+  "completion_tokens": 14459,
+  "prompt_tokens": 1784,
+  "total_tokens": 16243,
+  "completion_tokens_details": {
+   "reasoning_tokens": 12772
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1016
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\"],\"new\":[\"N1\"],\"label\":\"reworded\",\"old_quote\":\"Information security: applied cryptography (secure multi-party computation), confidential computing in trusted execution environments, and the measurement of information leakage in optimisation workloads.\",\"new_quote\":\"Information security.\",\"note\":\"Field heading split from technical sub-areas\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O1\"],\"new\":[\"N2\"],\"label\":\"reworded\",\"old_quote\":\"applied cryptography (secure multi-party computation), confidential computing in trusted execution environments, and the measurement of information leakage in optimisation workloads\",\"new_quote\":\"Applied cryptography (secure multi-party computation), confidential computing in trusted execution environments, and measurement of information leakage in optimisation workloads.\",\"note\":\"Technical sub-areas retained with minor article change\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N3\"],\"label\":\"reworded\",\"old_quote\":\"The project also touched combinatorial optimisation under restricted information, which was a means of testing the security results rather than a separate objective.\",\"new_quote\":\"Combinatorial optimisation under restricted information was used as the test workload, not as a separate objective.\",\"note\":\"Combinatorial optimisation restated as test workload, not separate objective\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N4\"],\"label\":\"strengthened\",\"old_quote\":\"At the start of the project, the published state of the art for computing over data held by mutually distrusting parties fell into three families.\",\"new_quote\":\"Three families of prior approach, all measured in-house.\",\"note\":\"States all three prior approaches were measured in-house\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[],\"label\":\"removed\",\"old_quote\":\"Generic secret-sharing and garbled-circuit frameworks provide strong confidentiality but evaluate every pairwise comparison inside the secure protocol.\",\"new_quote\":\"\",\"note\":\"Removes confidentiality and pairwise-comparison characterization of generic MPC\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N6\"],\"label\":\"strengthened\",\"old_quote\":\"Property-preserving encryption (deterministic and order-preserving schemes) scales but leaks equality and order, which published inference attacks exploit.\",\"new_quote\":\"Deterministic and order-preserving encryption: fast, but inference attack recovered 71% of delivery locations to within 1 km (TLV-ATK-001).\",\"note\":\"Adds 71% location recovery at 1 km from named attack\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[],\"label\":\"removed\",\"old_quote\":\"Trusted-broker designs work but require a third party that carriers will not accept.\",\"new_quote\":\"\",\"note\":\"Removes trusted-broker third-party limitation\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N4\"],\"label\":\"reworded\",\"old_quote\":\"The company's own benchmark of a leading open-source MPC framework (TLV-BM-001) took 41 minutes to evaluate shipment compatibility for three parties with 500 shipments each, and scaling is quadratic.\",\"new_quote\":\"Generic MPC (secret sharing, garbled circuits): 41 min for 3 parties x 500 shipments (TLV-BM-001).\",\"note\":\"Benchmark retained; framework generalized to generic MPC\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N5\"],\"label\":\"reworded\",\"old_quote\":\"and scaling is quadratic\",\"new_quote\":\"Quadratic.\",\"note\":\"Quadratic scaling retained as separate statement\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N6\"],\"label\":\"strengthened\",\"old_quote\":\"and scaling is quadratic\",\"new_quote\":\"Extrapolated to 5,000 shipments each: over 60 hours.\",\"note\":\"Adds extrapolated runtime of over 60 hours at 5,000 shipments\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N6\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"Plain enclave solver: 1.4x plaintext runtime, but page-trace attack reconstructed 54% of shipment adjacency (TLV-ATK-003).\",\"note\":\"Adds enclave solver runtime and page-trace attack result\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[\"N7\"],\"label\":\"strengthened\",\"old_quote\":\"No published protocol delivered a consolidation plan for several thousand shipments per party within a daily planning window while bounding what each party learns.\",\"new_quote\":\"No published protocol met all of: several thousand shipments per party, planning-window runtime, bounded leakage, malicious-party detection.\",\"note\":\"Adds malicious-party detection to unmet published-protocol requirements\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N8\"],\"label\":\"reworded\",\"old_quote\":\"A protocol and reference implementation allowing three to eight competing carriers, each holding up to 5,000 shipments per planning window\",\"new_quote\":\"Reference protocol and implementation for 3 to 8 carriers, up to 5,000 shipments each.\",\"note\":\"Carrier and shipment targets restated as bullet points\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N8\"],\"label\":\"reworded\",\"old_quote\":\"to compute a joint load-consolidation plan in under 20 minutes\",\"new_quote\":\"Runtime under 20 min.\",\"note\":\"Runtime target retained; joint-plan wording removed\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N8\"],\"label\":\"strengthened\",\"old_quote\":\"with each party learning only its own assignments and a quantified, bounded leakage profile\",\"new_quote\":\"Leakage limited to a padded bucket-count function.\",\"note\":\"Specifies leakage bound as padded bucket-count function\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N8\"],\"label\":\"strengthened\",\"old_quote\":\"secure against a malicious participant with abort\",\"new_quote\":\"Malicious-party detection with abort, overhead under 2x semi-honest.\",\"note\":\"Adds sub-2x overhead target for malicious-party detection\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N8\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"Plan quality within 5% of plaintext optimum (vehicle kilometres).\",\"note\":\"Adds plan-quality target within 5% of plaintext optimum\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O10\"],\"new\":[],\"label\":\"removed\",\"old_quote\":\"The advance lay in the combination of leakage-bounded pruning, an access-pattern-oblivious solver in a trusted execution environment and low-overhead active-security checking\",\"new_quote\":\"\",\"note\":\"Removes technical-method combination claimed as the advance\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O10\"],\"new\":[\"N9\"],\"label\":\"strengthened\",\"old_quote\":\"which together were expected to move the achievable operating point by roughly two orders of magnitude\",\"new_quote\":\"Target is about 200x faster than generic baseline with none of the leakage of property-preserving encryption.\",\"note\":\"Specifies about 200x versus generic baseline and no PPE leakage\",\"tags\":[\"new_fact\"],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "Information security: applied cryptography (secure multi-party computation), confidential computing in trusted execution environments, and the measurement of information leakage in optimisation workloads.",
+    "new_quote": "Information security.",
+    "note": "Field heading split from technical sub-areas",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "applied cryptography (secure multi-party computation), confidential computing in trusted execution environments, and the measurement of information leakage in optimisation workloads",
+    "new_quote": "Applied cryptography (secure multi-party computation), confidential computing in trusted execution environments, and measurement of information leakage in optimisation workloads.",
+    "note": "Technical sub-areas retained with minor article change",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "The project also touched combinatorial optimisation under restricted information, which was a means of testing the security results rather than a separate objective.",
+    "new_quote": "Combinatorial optimisation under restricted information was used as the test workload, not as a separate objective.",
+    "note": "Combinatorial optimisation restated as test workload, not separate objective",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "strengthened",
+    "old_quote": "At the start of the project, the published state of the art for computing over data held by mutually distrusting parties fell into three families.",
+    "new_quote": "Three families of prior approach, all measured in-house.",
+    "note": "States all three prior approaches were measured in-house",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [],
+    "label": "removed",
+    "old_quote": "Generic secret-sharing and garbled-circuit frameworks provide strong confidentiality but evaluate every pairwise comparison inside the secure protocol.",
+    "new_quote": "",
+    "note": "Removes confidentiality and pairwise-comparison characterization of generic MPC",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "strengthened",
+    "old_quote": "Property-preserving encryption (deterministic and order-preserving schemes) scales but leaks equality and order, which published inference attacks exploit.",
+    "new_quote": "Deterministic and order-preserving encryption: fast, but inference attack recovered 71% of delivery locations to within 1 km (TLV-ATK-001).",
+    "note": "Adds 71% location recovery at 1 km from named attack",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [],
+    "label": "removed",
+    "old_quote": "Trusted-broker designs work but require a third party that carriers will not accept.",
+    "new_quote": "",
+    "note": "Removes trusted-broker third-party limitation",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "The company's own benchmark of a leading open-source MPC framework (TLV-BM-001) took 41 minutes to evaluate shipment compatibility for three parties with 500 shipments each, and scaling is quadratic.",
+    "new_quote": "Generic MPC (secret sharing, garbled circuits): 41 min for 3 parties x 500 shipments (TLV-BM-001).",
+    "note": "Benchmark retained; framework generalized to generic MPC",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "and scaling is quadratic",
+    "new_quote": "Quadratic.",
+    "note": "Quadratic scaling retained as separate statement",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "strengthened",
+    "old_quote": "and scaling is quadratic",
+    "new_quote": "Extrapolated to 5,000 shipments each: over 60 hours.",
+    "note": "Adds extrapolated runtime of over 60 hours at 5,000 shipments",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N6"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Plain enclave solver: 1.4x plaintext runtime, but page-trace attack reconstructed 54% of shipment adjacency (TLV-ATK-003).",
+    "note": "Adds enclave solver runtime and page-trace attack result",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "strengthened",
+    "old_quote": "No published protocol delivered a consolidation plan for several thousand shipments per party within a daily planning window while bounding what each party learns.",
+    "new_quote": "No published protocol met all of: several thousand shipments per party, planning-window runtime, bounded leakage, malicious-party detection.",
+    "note": "Adds malicious-party detection to unmet published-protocol requirements",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "A protocol and reference implementation allowing three to eight competing carriers, each holding up to 5,000 shipments per planning window",
+    "new_quote": "Reference protocol and implementation for 3 to 8 carriers, up to 5,000 shipments each.",
+    "note": "Carrier and shipment targets restated as bullet points",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "to compute a joint load-consolidation plan in under 20 minutes",
+    "new_quote": "Runtime under 20 min.",
+    "note": "Runtime target retained; joint-plan wording removed",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "strengthened",
+    "old_quote": "with each party learning only its own assignments and a quantified, bounded leakage profile",
+    "new_quote": "Leakage limited to a padded bucket-count function.",
+    "note": "Specifies leakage bound as padded bucket-count function",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "strengthened",
+    "old_quote": "secure against a malicious participant with abort",
+    "new_quote": "Malicious-party detection with abort, overhead under 2x semi-honest.",
+    "note": "Adds sub-2x overhead target for malicious-party detection",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N8"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Plan quality within 5% of plaintext optimum (vehicle kilometres).",
+    "note": "Adds plan-quality target within 5% of plaintext optimum",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [],
+    "label": "removed",
+    "old_quote": "The advance lay in the combination of leakage-bounded pruning, an access-pattern-oblivious solver in a trusted execution environment and low-overhead active-security checking",
+    "new_quote": "",
+    "note": "Removes technical-method combination claimed as the advance",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "strengthened",
+    "old_quote": "which together were expected to move the achievable operating point by roughly two orders of magnitude",
+    "new_quote": "Target is about 200x faster than generic baseline with none of the leakage of property-preserving encryption.",
+    "note": "Specifies about 200x versus generic baseline and no PPE leakage",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   }
+  ]
+ }
+}

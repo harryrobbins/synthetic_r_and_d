@@ -1,0 +1,278 @@
+{
+ "key": "921e8abb8b56fc691ff9",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:29:40",
+ "seconds": 39.8,
+ "attempt": 1,
+ "meta": {
+  "pair": "N060",
+  "project": "Chilled plant-protein shelf-life extension programme"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Chilled plant-protein shelf-life extension programme\nProject in the AMENDED claim: Chilled plant-protein shelf-life extension programme\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO10: It was also unclear whether the observed firmness loss was caused principally by starch retrogradation, protein aggregation or phase separation, and consequently whether formulation or process changes would be more effective.\nO11: Our pilot line introduced shear and cooling rates that differed from the bench-scale equipment used in the literature, so the scale-up relationship was itself uncertain.\nO12: Finally, we could not predict whether standard preservative systems would perform consistently in the higher-protein matrix, given that challenge testing at 5°C would need at least 21 days to provide meaningful data.\nNEW sentences not present unchanged in the original:\nN17: 2.\nN18: 3.\nN19: It was also unclear whether firmness loss was caused principally by starch retrogradation, protein aggregation or phase separation, and therefore whether formulation or process changes would be more effective.\nN20: 4.\nN21: Our pilot line introduced shear and cooling rates different from the bench-scale equipment in the literature, so the scale-up relationship was itself uncertain.\nN22: 5.\nN23: We could not predict whether standard preservative systems would perform consistently in the higher-protein matrix, given that challenge testing at 5°C would need at least 21 days for meaningful data.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO13: Between April and December 2024 we ran three formulation screening rounds using a definitive screening design across protein ratio, hydrocolloid type and moisture content.\nO14: Materials and consumables used in the trial batches were consumed in the R&D work, and each batch was assessed for texture, cook loss and water activity at 0, 7, 14 and 21 days.\nO15: The first two rounds produced weak gels at the higher oil level, which we traced to insufficient cooling in the pilot extruder; we modified the die and cooling jacket in August 2024 and repeated the trials.\nO16: By March 2025 we had identified a formulation route meeting the shelf-life and texture targets; the remaining optimisation and factory-scale validation were transferred to routine development.\nNEW sentences not present unchanged in the original:\nN24: Between April and December 2024 the R&D team ran three formulation screening rounds using a definitive screening design across protein ratio, hydrocolloid type and moisture content.\nN25: 2.\nN26: Consumables purchased for this work comprised pea and faba protein isolates, four hydrocolloid blends, oil, packaging film and standard microbiological media; they were consumed in the April to June screening batches, the August die and cooling-jacket repeat trials, the September two-stage holding comparison and the November challenge testing.\nN27: 3.\nN28: Each batch was assessed for texture, cook loss and water activity at 0, 7, 14 and 21 days.\nN29: 4.\nN30: The first two rounds produced weak gels at higher oil level, traced to insufficient cooling in the pilot extruder; we modified the die and cooling jacket in August 2024 and repeated the trials.\nN31: 5.\nN32: 6.\nN33: 7.\nN34: By March 2025 we had identified a formulation route meeting the shelf-life and texture targets; remaining optimisation and factory-scale validation were scheduled outside the R&D programme.",
+ "usage": {
+  "completion_tokens": 8937,
+  "prompt_tokens": 1719,
+  "total_tokens": 10656,
+  "completion_tokens_details": {
+   "reasoning_tokens": 7456
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 951
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O10\"],\"new\":[\"N19\"],\"label\":\"reworded\",\"old_quote\":\"It was also unclear whether the observed firmness loss was caused principally by starch retrogradation, protein aggregation or phase separation, and consequently whether formulation or process changes would be more effective.\",\"new_quote\":\"It was also unclear whether firmness loss was caused principally by starch retrogradation, protein aggregation or phase separation, and therefore whether formulation or process changes would be more effective.\",\"note\":\"Minor wording: drops observed and uses therefore instead of consequently.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O11\"],\"new\":[\"N21\"],\"label\":\"reworded\",\"old_quote\":\"Our pilot line introduced shear and cooling rates that differed from the bench-scale equipment used in the literature, so the scale-up relationship was itself uncertain.\",\"new_quote\":\"Our pilot line introduced shear and cooling rates different from the bench-scale equipment in the literature, so the scale-up relationship was itself uncertain.\",\"note\":\"Minor wording: differed from becomes different from.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O12\"],\"new\":[\"N23\"],\"label\":\"reworded\",\"old_quote\":\"Finally, we could not predict whether standard preservative systems would perform consistently in the higher-protein matrix, given that challenge testing at 5°C would need at least 21 days to provide meaningful data.\",\"new_quote\":\"We could not predict whether standard preservative systems would perform consistently in the higher-protein matrix, given that challenge testing at 5°C would need at least 21 days for meaningful data.\",\"note\":\"Minor wording; drops Finally and to provide.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N17\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"2.\",\"note\":\"Adds list numbering 2.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N18\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"3.\",\"note\":\"Adds list numbering 3.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N20\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"4.\",\"note\":\"Adds list numbering 4.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N22\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"5.\",\"note\":\"Adds list numbering 5.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O13\"],\"new\":[\"N24\"],\"label\":\"reworded\",\"old_quote\":\"Between April and December 2024 we ran three formulation screening rounds using a definitive screening design across protein ratio, hydrocolloid type and moisture content.\",\"new_quote\":\"Between April and December 2024 the R&D team ran three formulation screening rounds using a definitive screening design across protein ratio, hydrocolloid type and moisture content.\",\"note\":\"Changes we to the R&D team; trial details unchanged.\",\"tags\":[],\"cost_categories\":[\"staffing_costs\"]},{\"old\":[\"O14\"],\"new\":[\"N26\"],\"label\":\"strengthened\",\"old_quote\":\"Materials and consumables used in the trial batches were consumed in the R&D work\",\"new_quote\":\"Consumables purchased for this work comprised pea and faba protein isolates, four hydrocolloid blends, oil, packaging film and standard microbiological media; they were consumed in the April to June screening batches, the August die and cooling-jacket repeat trials, the September two-stage holding comparison and the November challenge testing.\",\"note\":\"Itemises consumables and links them to specific trial periods.\",\"tags\":[\"new_fact\",\"scope_broadened\"],\"cost_categories\":[\"consumables\"]},{\"old\":[\"O14\"],\"new\":[\"N28\"],\"label\":\"reworded\",\"old_quote\":\"each batch was assessed for texture, cook loss and water activity at 0, 7, 14 and 21 days\",\"new_quote\":\"Each batch was assessed for texture, cook loss and water activity at 0, 7, 14 and 21 days.\",\"note\":\"Assessment schedule retained.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O15\"],\"new\":[\"N30\"],\"label\":\"reworded\",\"old_quote\":\"The first two rounds produced weak gels at the higher oil level, which we traced to insufficient cooling in the pilot extruder; we modified the die and cooling jacket in August 2024 and repeated the trials.\",\"new_quote\":\"The first two rounds produced weak gels at higher oil level, traced to insufficient cooling in the pilot extruder; we modified the die and cooling jacket in August 2024 and repeated the trials.\",\"note\":\"Minor wording; oil level and traced phrasing adjusted.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N25\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"2.\",\"note\":\"Adds list numbering 2.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N27\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"3.\",\"note\":\"Adds list numbering 3.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N29\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"4.\",\"note\":\"Adds list numbering 4.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N31\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"5.\",\"note\":\"Adds list numbering 5.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N32\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"6.\",\"note\":\"Adds list numbering 6.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N33\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"7.\",\"note\":\"Adds list numbering 7.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O16\"],\"new\":[\"N34\"],\"label\":\"reworded\",\"old_quote\":\"By March 2025 we had identified a formulation route meeting the shelf-life and texture targets; the remaining optimisation and factory-scale validation were transferred to routine development.\",\"new_quote\":\"By March 2025 we had identified a formulation route meeting the shelf-life and texture targets; remaining optimisation and factory-scale validation were scheduled outside the R&D programme.\",\"note\":\"Remaining work now scheduled outside R&D programme, not routine development.\",\"tags\":[\"boundary_tightened\",\"removed_commercial_or_routine\"],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N19"
+    ],
+    "label": "reworded",
+    "old_quote": "It was also unclear whether the observed firmness loss was caused principally by starch retrogradation, protein aggregation or phase separation, and consequently whether formulation or process changes would be more effective.",
+    "new_quote": "It was also unclear whether firmness loss was caused principally by starch retrogradation, protein aggregation or phase separation, and therefore whether formulation or process changes would be more effective.",
+    "note": "Minor wording: drops observed and uses therefore instead of consequently.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N21"
+    ],
+    "label": "reworded",
+    "old_quote": "Our pilot line introduced shear and cooling rates that differed from the bench-scale equipment used in the literature, so the scale-up relationship was itself uncertain.",
+    "new_quote": "Our pilot line introduced shear and cooling rates different from the bench-scale equipment in the literature, so the scale-up relationship was itself uncertain.",
+    "note": "Minor wording: differed from becomes different from.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N23"
+    ],
+    "label": "reworded",
+    "old_quote": "Finally, we could not predict whether standard preservative systems would perform consistently in the higher-protein matrix, given that challenge testing at 5°C would need at least 21 days to provide meaningful data.",
+    "new_quote": "We could not predict whether standard preservative systems would perform consistently in the higher-protein matrix, given that challenge testing at 5°C would need at least 21 days for meaningful data.",
+    "note": "Minor wording; drops Finally and to provide.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N17"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "2.",
+    "note": "Adds list numbering 2.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N18"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "3.",
+    "note": "Adds list numbering 3.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N20"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "4.",
+    "note": "Adds list numbering 4.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N22"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "5.",
+    "note": "Adds list numbering 5.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N24"
+    ],
+    "label": "reworded",
+    "old_quote": "Between April and December 2024 we ran three formulation screening rounds using a definitive screening design across protein ratio, hydrocolloid type and moisture content.",
+    "new_quote": "Between April and December 2024 the R&D team ran three formulation screening rounds using a definitive screening design across protein ratio, hydrocolloid type and moisture content.",
+    "note": "Changes we to the R&D team; trial details unchanged.",
+    "tags": [],
+    "cost_categories": [
+     "staffing_costs"
+    ]
+   },
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [
+     "N26"
+    ],
+    "label": "strengthened",
+    "old_quote": "Materials and consumables used in the trial batches were consumed in the R&D work",
+    "new_quote": "Consumables purchased for this work comprised pea and faba protein isolates, four hydrocolloid blends, oil, packaging film and standard microbiological media; they were consumed in the April to June screening batches, the August die and cooling-jacket repeat trials, the September two-stage holding comparison and the November challenge testing.",
+    "note": "Itemises consumables and links them to specific trial periods.",
+    "tags": [
+     "new_fact",
+     "scope_broadened"
+    ],
+    "cost_categories": [
+     "consumables"
+    ]
+   },
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [
+     "N28"
+    ],
+    "label": "reworded",
+    "old_quote": "each batch was assessed for texture, cook loss and water activity at 0, 7, 14 and 21 days",
+    "new_quote": "Each batch was assessed for texture, cook loss and water activity at 0, 7, 14 and 21 days.",
+    "note": "Assessment schedule retained.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O15"
+    ],
+    "new": [
+     "N30"
+    ],
+    "label": "reworded",
+    "old_quote": "The first two rounds produced weak gels at the higher oil level, which we traced to insufficient cooling in the pilot extruder; we modified the die and cooling jacket in August 2024 and repeated the trials.",
+    "new_quote": "The first two rounds produced weak gels at higher oil level, traced to insufficient cooling in the pilot extruder; we modified the die and cooling jacket in August 2024 and repeated the trials.",
+    "note": "Minor wording; oil level and traced phrasing adjusted.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N25"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "2.",
+    "note": "Adds list numbering 2.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N27"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "3.",
+    "note": "Adds list numbering 3.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N29"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "4.",
+    "note": "Adds list numbering 4.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N31"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "5.",
+    "note": "Adds list numbering 5.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N32"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "6.",
+    "note": "Adds list numbering 6.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N33"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "7.",
+    "note": "Adds list numbering 7.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O16"
+    ],
+    "new": [
+     "N34"
+    ],
+    "label": "reworded",
+    "old_quote": "By March 2025 we had identified a formulation route meeting the shelf-life and texture targets; the remaining optimisation and factory-scale validation were transferred to routine development.",
+    "new_quote": "By March 2025 we had identified a formulation route meeting the shelf-life and texture targets; remaining optimisation and factory-scale validation were scheduled outside the R&D programme.",
+    "note": "Remaining work now scheduled outside R&D programme, not routine development.",
+    "tags": [
+     "boundary_tightened",
+     "removed_commercial_or_routine"
+    ],
+    "cost_categories": []
+   }
+  ]
+ }
+}

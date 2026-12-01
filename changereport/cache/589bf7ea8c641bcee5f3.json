@@ -1,0 +1,215 @@
+{
+ "key": "589bf7ea8c641bcee5f3",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:36:14",
+ "seconds": 42.3,
+ "attempt": 1,
+ "meta": {
+  "pair": "N096",
+  "project": "Anomaly detection engine for encrypted endpoint telemetry"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Encrypted endpoint anomaly detection engine\nProject in the AMENDED claim: Anomaly detection engine for encrypted endpoint telemetry\n\n### field_science_technology (Field of science or technology)\nOLD sentences not present unchanged in the amended text:\nO1: Software engineering and applied machine learning for network cyber security\nNEW sentences not present unchanged in the original:\nN1: Applied machine learning and network traffic analysis for endpoint cyber security\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO2: At the start of the accounting period, on 6 January 2025, Vantrell's detection stack relied on signature rules, static threshold alerts and a supervised malware classifier trained on labelled command-and-control flows.\nO3: Published industry baselines for endpoint detection and response report false-positive rates that scale poorly once more than a few hundred hosts are monitored, and standard flow features lose payload-derived indicators when TLS 1.3 is used.\nO4: Open-source anomaly-detection methods such as isolation forests, robust covariance estimators and autoencoders are well documented, but their published evaluations are mostly on unencrypted benchmark traffic or small host sets.\nO5: Internal measurement on 12 December 2024 over a 60-host lab range showed the existing rule set producing 38 alerts per host per week, with only 11% triaged as genuine.\nO6: The team therefore had a working baseline for supervised classification but no validated method for unsupervised detection of novel beaconing and lateral movement across encrypted sessions.\nNEW sentences not present unchanged in the original:\nN2: At 6 January 2025 Vantrell's endpoint detection stack combined signature rules, static threshold alerts and a supervised malware classifier trained on labelled command-and-control flows.\nN3: Published endpoint detection and response benchmarks describe false-positive rates that degrade sharply beyond a few hundred monitored hosts, and standard flow features discard payload-derived indicators once TLS 1.3 is in use.\nN4: Isolation forests, robust covariance estimators and sequence autoencoders are well documented, but their published evaluations rest largely on unencrypted benchmark traffic or host sets of a few dozen machines.\nN5: On 12 December 2024 the team measured the existing rule set across a 60-host laboratory range: 38 alerts per host per week, of which 11% were triaged as genuine, and no coverage of beaconing confined to encrypted sessions.\nN6: The team held a validated supervised baseline for known families but no method for unsupervised detection of novel beaconing and host-to-host lateral movement across TLS 1.3.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO7: The project sought to establish a measurable capability: detection of novel command-and-control beaconing and host-to-host lateral movement inside TLS 1.3 sessions without payload decryption.\nO8: The target was at least 85% recall on a curated 40-host pilot range, no more than 0.5 false positives per endpoint per day, and a p95 scoring latency below 250 ms for a 5,000-event-per-second stream.\nO9: The detector also had to maintain calibration for at least 30 days without retraining and expose a per-alert evidence bundle that a tier-one analyst could action.\nO10: At the outset no combination of flow metadata, JA4-style fingerprints, certificate attributes and timing features had been shown to meet those limits in Vantrell's environment.\nO11: The advance was therefore a working, calibrated anomaly-detection pipeline for encrypted endpoint telemetry, not a research prototype, with quantified detection and operational thresholds.\nNEW sentences not present unchanged in the original:\nN7: The project pursued a measurable capability: detection of novel command-and-control beaconing and host-to-host lateral movement inside TLS 1.3 sessions without decrypting payloads.\nN8: The quantified targets were at least 85% recall on a curated 40-host pilot range, no more than 0.5 false positives per endpoint per day, and p95 scoring latency under 250 ms on a 5,000-event-per-second stream.\nN9: The detector also had to hold calibration for 30 days without retraining and emit, for every alert, an evidence bundle that a tier-one analyst could action without access to decrypted content.\nN10: No published combination of flow metadata, JA4-style fingerprints, certificate attributes and timing features had been shown to meet those limits on an estate resembling Vantrell's.\nN11: The advance sought was a calibrated, operational detection pipeline for encrypted endpoint telemetry with quantified detection and latency thresholds, rather than a research prototype.",
+ "usage": {
+  "completion_tokens": 8899,
+  "prompt_tokens": 1936,
+  "total_tokens": 10835,
+  "completion_tokens_details": {
+   "reasoning_tokens": 7459
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1168
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\"],\"new\":[\"N1\"],\"label\":\"weakened\",\"old_quote\":\"Software engineering and applied machine learning for network cyber security\",\"new_quote\":\"Applied machine learning and network traffic analysis for endpoint cyber security\",\"note\":\"Field narrowed to endpoint and drops software engineering\",\"tags\":[\"boundary_tightened\"],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N2\"],\"label\":\"reworded\",\"old_quote\":\"At the start of the accounting period, on 6 January 2025, Vantrell's detection stack relied on signature rules, static threshold alerts and a supervised malware classifier trained on labelled command-and-control flows.\",\"new_quote\":\"At 6 January 2025 Vantrell's endpoint detection stack combined signature rules, static threshold alerts and a supervised malware classifier trained on labelled command-and-control flows.\",\"note\":\"Same date and baseline stack, wording condensed\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N3\"],\"label\":\"reworded\",\"old_quote\":\"Published industry baselines for endpoint detection and response report false-positive rates that scale poorly once more than a few hundred hosts are monitored, and standard flow features lose payload-derived indicators when TLS 1.3 is used.\",\"new_quote\":\"Published endpoint detection and response benchmarks describe false-positive rates that degrade sharply beyond a few hundred monitored hosts, and standard flow features discard payload-derived indicators once TLS 1.3 is in use.\",\"note\":\"Same baseline limitations, rephrased\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N4\"],\"label\":\"strengthened\",\"old_quote\":\"Open-source anomaly-detection methods such as isolation forests, robust covariance estimators and autoencoders are well documented, but their published evaluations are mostly on unencrypted benchmark traffic or small host sets.\",\"new_quote\":\"Isolation forests, robust covariance estimators and sequence autoencoders are well documented, but their published evaluations rest largely on unencrypted benchmark traffic or host sets of a few dozen machines.\",\"note\":\"Specifies sequence autoencoders and few-dozen host sets\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N5\"],\"label\":\"strengthened\",\"old_quote\":\"Internal measurement on 12 December 2024 over a 60-host lab range showed the existing rule set producing 38 alerts per host per week, with only 11% triaged as genuine.\",\"new_quote\":\"On 12 December 2024 the team measured the existing rule set across a 60-host laboratory range: 38 alerts per host per week, of which 11% were triaged as genuine, and no coverage of beaconing confined to encrypted sessions.\",\"note\":\"Adds no coverage of beaconing confined to encrypted sessions\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[\"N6\"],\"label\":\"strengthened\",\"old_quote\":\"The team therefore had a working baseline for supervised classification but no validated method for unsupervised detection of novel beaconing and lateral movement across encrypted sessions.\",\"new_quote\":\"The team held a validated supervised baseline for known families but no method for unsupervised detection of novel beaconing and host-to-host lateral movement across TLS 1.3.\",\"note\":\"Baseline now validated; negative claim made absolute for TLS 1.3\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N7\"],\"label\":\"reworded\",\"old_quote\":\"The project sought to establish a measurable capability: detection of novel command-and-control beaconing and host-to-host lateral movement inside TLS 1.3 sessions without payload decryption.\",\"new_quote\":\"The project pursued a measurable capability: detection of novel command-and-control beaconing and host-to-host lateral movement inside TLS 1.3 sessions without decrypting payloads.\",\"note\":\"Same capability, wording changed\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[\"N8\"],\"label\":\"reworded\",\"old_quote\":\"The target was at least 85% recall on a curated 40-host pilot range, no more than 0.5 false positives per endpoint per day, and a p95 scoring latency below 250 ms for a 5,000-event-per-second stream.\",\"new_quote\":\"The quantified targets were at least 85% recall on a curated 40-host pilot range, no more than 0.5 false positives per endpoint per day, and p95 scoring latency under 250 ms on a 5,000-event-per-second stream.\",\"note\":\"Same quantified targets, wording changed\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N9\"],\"label\":\"weakened\",\"old_quote\":\"maintain calibration for at least 30 days without retraining\",\"new_quote\":\"hold calibration for 30 days without retraining\",\"note\":\"Calibration target changes from at least 30 days to 30 days\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N9\"],\"label\":\"strengthened\",\"old_quote\":\"expose a per-alert evidence bundle that a tier-one analyst could action\",\"new_quote\":\"emit, for every alert, an evidence bundle that a tier-one analyst could action without access to decrypted content\",\"note\":\"Adds requirement that evidence be actionable without decrypted content\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O10\"],\"new\":[\"N10\"],\"label\":\"weakened\",\"old_quote\":\"At the outset no combination of flow metadata, JA4-style fingerprints, certificate attributes and timing features had been shown to meet those limits in Vantrell's environment.\",\"new_quote\":\"No published combination of flow metadata, JA4-style fingerprints, certificate attributes and timing features had been shown to meet those limits on an estate resembling Vantrell's.\",\"note\":\"Negative claim limited to published combinations and resembling estate\",\"tags\":[\"specificity_reduced\"],\"cost_categories\":[]},{\"old\":[\"O11\"],\"new\":[\"N11\"],\"label\":\"weakened\",\"old_quote\":\"The advance was therefore a working, calibrated anomaly-detection pipeline for encrypted endpoint telemetry, not a research prototype, with quantified detection and operational thresholds.\",\"new_quote\":\"The advance sought was a calibrated, operational detection pipeline for encrypted endpoint telemetry with quantified detection and latency thresholds, rather than a research prototype.\",\"note\":\"Operational thresholds narrowed to latency; anomaly-detection wording removed\",\"tags\":[\"boundary_tightened\",\"specificity_reduced\"],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "weakened",
+    "old_quote": "Software engineering and applied machine learning for network cyber security",
+    "new_quote": "Applied machine learning and network traffic analysis for endpoint cyber security",
+    "note": "Field narrowed to endpoint and drops software engineering",
+    "tags": [
+     "boundary_tightened"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "At the start of the accounting period, on 6 January 2025, Vantrell's detection stack relied on signature rules, static threshold alerts and a supervised malware classifier trained on labelled command-and-control flows.",
+    "new_quote": "At 6 January 2025 Vantrell's endpoint detection stack combined signature rules, static threshold alerts and a supervised malware classifier trained on labelled command-and-control flows.",
+    "note": "Same date and baseline stack, wording condensed",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "Published industry baselines for endpoint detection and response report false-positive rates that scale poorly once more than a few hundred hosts are monitored, and standard flow features lose payload-derived indicators when TLS 1.3 is used.",
+    "new_quote": "Published endpoint detection and response benchmarks describe false-positive rates that degrade sharply beyond a few hundred monitored hosts, and standard flow features discard payload-derived indicators once TLS 1.3 is in use.",
+    "note": "Same baseline limitations, rephrased",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "strengthened",
+    "old_quote": "Open-source anomaly-detection methods such as isolation forests, robust covariance estimators and autoencoders are well documented, but their published evaluations are mostly on unencrypted benchmark traffic or small host sets.",
+    "new_quote": "Isolation forests, robust covariance estimators and sequence autoencoders are well documented, but their published evaluations rest largely on unencrypted benchmark traffic or host sets of a few dozen machines.",
+    "note": "Specifies sequence autoencoders and few-dozen host sets",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "strengthened",
+    "old_quote": "Internal measurement on 12 December 2024 over a 60-host lab range showed the existing rule set producing 38 alerts per host per week, with only 11% triaged as genuine.",
+    "new_quote": "On 12 December 2024 the team measured the existing rule set across a 60-host laboratory range: 38 alerts per host per week, of which 11% were triaged as genuine, and no coverage of beaconing confined to encrypted sessions.",
+    "note": "Adds no coverage of beaconing confined to encrypted sessions",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "strengthened",
+    "old_quote": "The team therefore had a working baseline for supervised classification but no validated method for unsupervised detection of novel beaconing and lateral movement across encrypted sessions.",
+    "new_quote": "The team held a validated supervised baseline for known families but no method for unsupervised detection of novel beaconing and host-to-host lateral movement across TLS 1.3.",
+    "note": "Baseline now validated; negative claim made absolute for TLS 1.3",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "The project sought to establish a measurable capability: detection of novel command-and-control beaconing and host-to-host lateral movement inside TLS 1.3 sessions without payload decryption.",
+    "new_quote": "The project pursued a measurable capability: detection of novel command-and-control beaconing and host-to-host lateral movement inside TLS 1.3 sessions without decrypting payloads.",
+    "note": "Same capability, wording changed",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "The target was at least 85% recall on a curated 40-host pilot range, no more than 0.5 false positives per endpoint per day, and a p95 scoring latency below 250 ms for a 5,000-event-per-second stream.",
+    "new_quote": "The quantified targets were at least 85% recall on a curated 40-host pilot range, no more than 0.5 false positives per endpoint per day, and p95 scoring latency under 250 ms on a 5,000-event-per-second stream.",
+    "note": "Same quantified targets, wording changed",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "weakened",
+    "old_quote": "maintain calibration for at least 30 days without retraining",
+    "new_quote": "hold calibration for 30 days without retraining",
+    "note": "Calibration target changes from at least 30 days to 30 days",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "strengthened",
+    "old_quote": "expose a per-alert evidence bundle that a tier-one analyst could action",
+    "new_quote": "emit, for every alert, an evidence bundle that a tier-one analyst could action without access to decrypted content",
+    "note": "Adds requirement that evidence be actionable without decrypted content",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "weakened",
+    "old_quote": "At the outset no combination of flow metadata, JA4-style fingerprints, certificate attributes and timing features had been shown to meet those limits in Vantrell's environment.",
+    "new_quote": "No published combination of flow metadata, JA4-style fingerprints, certificate attributes and timing features had been shown to meet those limits on an estate resembling Vantrell's.",
+    "note": "Negative claim limited to published combinations and resembling estate",
+    "tags": [
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "weakened",
+    "old_quote": "The advance was therefore a working, calibrated anomaly-detection pipeline for encrypted endpoint telemetry, not a research prototype, with quantified detection and operational thresholds.",
+    "new_quote": "The advance sought was a calibrated, operational detection pipeline for encrypted endpoint telemetry with quantified detection and latency thresholds, rather than a research prototype.",
+    "note": "Operational thresholds narrowed to latency; anomaly-detection wording removed",
+    "tags": [
+     "boundary_tightened",
+     "specificity_reduced"
+    ],
+    "cost_categories": []
+   }
+  ]
+ }
+}

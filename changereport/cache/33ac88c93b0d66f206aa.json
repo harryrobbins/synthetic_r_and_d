@@ -1,0 +1,232 @@
+{
+ "key": "33ac88c93b0d66f206aa",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:35:54",
+ "seconds": 11.9,
+ "attempt": 1,
+ "meta": {
+  "pair": "N097",
+  "project": "Adaptive Fixturing System for Thin-Wall Aluminium Machining"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Adaptive Fixturing System for Thin-Wall Aluminium Machining\nProject in the AMENDED claim: Adaptive Fixturing System for Thin-Wall Aluminium Machining\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO1: At the start of the project in October 2024, we machined thin-wall aluminium housings with a wall thickness of 2 mm using static fixtures and manual clamps.\nO2: The process suffered from workpiece deflection and chatter, producing a scrap rate of 18% and a cycle time of 45 minutes; wall thickness tolerance was ±0.05 mm and surface finish Ra 3.2 µm.\nO3: Published work on adaptive fixturing is largely aimed at large aerospace structures, and we found no reliable data for small batch sizes of 20 to 50 parts.\nO4: The interaction between clamping force, tool path and part stiffness was not characterised, and we did not know whether the achievable improvement would justify the added complexity.\nNEW sentences not present unchanged in the original:\nN1: At project start in October 2024, we machined 2 mm wall thin-wall aluminium housings using static fixtures and manual clamps.\nN2: The process suffered workpiece deflection and chatter: scrap was 18%, cycle time 45 min; wall thickness tolerance ±0.05 mm and surface finish Ra 3.2 µm.\nN3: Published adaptive-fixturing work is largely aimed at large aerospace structures; we found no reliable data for small batches of 20 to 50 parts.\nN4: The interaction between clamping force, tool path and part stiffness was not characterised, and we did not know whether the achievable improvement would justify added complexity.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO5: We aimed to develop an adaptive fixturing system that would reduce scrap from 18% to below 5%, cut cycle time from 45 minutes to 30 minutes, and achieve a wall thickness tolerance of ±0.03 mm with surface finish Ra 1.6 µm on 2 mm aluminium housings.\nO6: We also sought to demonstrate a repeatable setup that could be used across at least three part variants without manual re-tuning.\nO7: The measurable advance was a stable machining process with vibration amplitude reduced by at least 40% compared with the static fixture baseline, verified on production-representative parts.\nNEW sentences not present unchanged in the original:\nN5: We aimed to develop an adaptive fixturing system that would cut scrap from 18% to below 5%, reduce cycle time from 45 min to 30 min, and achieve wall thickness tolerance ±0.03 mm with surface finish Ra 1.6 µm on 2 mm aluminium housings.\nN6: We also sought to demonstrate a repeatable setup usable across at least three part variants without manual re-tuning.\nN7: The measurable advance was a stable machining process with vibration amplitude reduced by at least 40% versus the static-fixture baseline, verified on production-representative parts.\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO8: The principal uncertainty was whether a closed-loop adaptive fixture could respond quickly enough to suppress chatter in thin-wall aluminium, given actuator latency and sensor noise.\nO9: The dynamic stiffness of the fixture-part system was difficult to model because it changed as material was removed.\nO10: There was also uncertainty about whether the control algorithm could cope with batch-to-batch variation in aluminium temper and residual stress.\nO11: A competent engineer could not readily resolve these points from published literature because most adaptive fixture studies use different part geometries and much larger batch sizes; we needed to build and test a representative rig to establish whether the concept was viable within our production constraints.\nNEW sentences not present unchanged in the original:\nN8: The principal uncertainty was whether a closed-loop adaptive fixture could respond fast enough to suppress chatter in thin-wall aluminium, given actuator latency and sensor noise.\nN9: Fixture–part dynamic stiffness was difficult to model because it changed as material was removed.\nN10: There was also uncertainty over whether the control algorithm could cope with batch-to-batch variation in aluminium temper and residual stress.\nN11: A competent engineer could not readily resolve these points from published literature: most adaptive-fixture studies use different part geometries and much larger batches; we needed a representative rig to establish viability within our production constraints.\n\n### work_to_overcome_uncertainties (Work to overcome the uncertainties)\nOLD sentences not present unchanged in the amended text:\nO12: We redesigned the manifold to reduce pneumatic delay and retuned the control loop with a proportional-integral-derivative scheme, which brought latency below 20 ms. In January 2025, vibration amplitude fell by 35% but scrap remained at 12%.\nO13: A February 2025 trial using three part variants showed that actuator placement needed to follow the tool path; we added two movable actuators.\nO14: By March 2025, scrap reached 4.5% and cycle time 32 minutes.\nNEW sentences not present unchanged in the original:\nN12: We redesigned the manifold to reduce pneumatic delay and retuned the loop with a proportional-integral-derivative scheme, bringing latency below 20 ms. In January 2025, vibration amplitude fell by 35% but scrap remained 12%.\nN13: A February 2025 trial using three part variants showed actuator placement needed to follow the tool path; we added two movable actuators.\nN14: By March 2025, scrap reached 4.5% and cycle time 32 min.",
+ "usage": {
+  "completion_tokens": 2205,
+  "prompt_tokens": 2145,
+  "total_tokens": 4350,
+  "completion_tokens_details": {
+   "reasoning_tokens": 395
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1377
+ },
+ "raw_content": "{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"reworded\", \"old_quote\": \"At the start of the project in October 2024, we machined thin-wall aluminium housings with a wall thickness of 2 mm using static fixtures and manual clamps.\", \"new_quote\": \"At project start in October 2024, we machined 2 mm wall thin-wall aluminium housings using static fixtures and manual clamps.\", \"note\": \"Baseline description reordered and reworded; same October 2024, 2 mm, static fixtures.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O2\"], \"new\": [\"N2\"], \"label\": \"reworded\", \"old_quote\": \"The process suffered from workpiece deflection and chatter, producing a scrap rate of 18% and a cycle time of 45 minutes; wall thickness tolerance was ±0.05 mm and surface finish Ra 3.2 µm.\", \"new_quote\": \"The process suffered workpiece deflection and chatter: scrap was 18%, cycle time 45 min; wall thickness tolerance ±0.05 mm and surface finish Ra 3.2 µm.\", \"note\": \"Same baseline metrics; only punctuation and abbreviation wording changed.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O3\"], \"new\": [\"N3\"], \"label\": \"reworded\", \"old_quote\": \"Published work on adaptive fixturing is largely aimed at large aerospace structures, and we found no reliable data for small batch sizes of 20 to 50 parts.\", \"new_quote\": \"Published adaptive-fixturing work is largely aimed at large aerospace structures; we found no reliable data for small batches of 20 to 50 parts.\", \"note\": \"Literature gap restated with minor wording changes; same 20 to 50 parts.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O4\"], \"new\": [\"N4\"], \"label\": \"reworded\", \"old_quote\": \"The interaction between clamping force, tool path and part stiffness was not characterised, and we did not know whether the achievable improvement would justify the added complexity.\", \"new_quote\": \"The interaction between clamping force, tool path and part stiffness was not characterised, and we did not know whether the achievable improvement would justify added complexity.\", \"note\": \"Same uncharacterised interaction and same open question about complexity.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O5\"], \"new\": [\"N5\"], \"label\": \"reworded\", \"old_quote\": \"We aimed to develop an adaptive fixturing system that would reduce scrap from 18% to below 5%, cut cycle time from 45 minutes to 30 minutes, and achieve a wall thickness tolerance of ±0.03 mm with surface finish Ra 1.6 µm on 2 mm aluminium housings.\", \"new_quote\": \"We aimed to develop an adaptive fixturing system that would cut scrap from 18% to below 5%, reduce cycle time from 45 min to 30 min, and achieve wall thickness tolerance ±0.03 mm with surface finish Ra 1.6 µm on 2 mm aluminium housings.\", \"note\": \"Targets reordered and units abbreviated; all figures unchanged.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O6\"], \"new\": [\"N6\"], \"label\": \"reworded\", \"old_quote\": \"We also sought to demonstrate a repeatable setup that could be used across at least three part variants without manual re-tuning.\", \"new_quote\": \"We also sought to demonstrate a repeatable setup usable across at least three part variants without manual re-tuning.\", \"note\": \"Same repeatable setup goal across three part variants.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O7\"], \"new\": [\"N7\"], \"label\": \"reworded\", \"old_quote\": \"The measurable advance was a stable machining process with vibration amplitude reduced by at least 40% compared with the static fixture baseline, verified on production-representative parts.\", \"new_quote\": \"The measurable advance was a stable machining process with vibration amplitude reduced by at least 40% versus the static-fixture baseline, verified on production-representative parts.\", \"note\": \"Same 40% vibration reduction target; only comparison wording changed.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O8\"], \"new\": [\"N8\"], \"label\": \"reworded\", \"old_quote\": \"The principal uncertainty was whether a closed-loop adaptive fixture could respond quickly enough to suppress chatter in thin-wall aluminium, given actuator latency and sensor noise.\", \"new_quote\": \"The principal uncertainty was whether a closed-loop adaptive fixture could respond fast enough to suppress chatter in thin-wall aluminium, given actuator latency and sensor noise.\", \"note\": \"Identical uncertainty; 'quickly enough' becomes 'fast enough'.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O9\"], \"new\": [\"N9\"], \"label\": \"reworded\", \"old_quote\": \"The dynamic stiffness of the fixture-part system was difficult to model because it changed as material was removed.\", \"new_quote\": \"Fixture–part dynamic stiffness was difficult to model because it changed as material was removed.\", \"note\": \"Same modelling difficulty stated more concisely.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O10\"], \"new\": [\"N10\"], \"label\": \"reworded\", \"old_quote\": \"There was also uncertainty about whether the control algorithm could cope with batch-to-batch variation in aluminium temper and residual stress.\", \"new_quote\": \"There was also uncertainty over whether the control algorithm could cope with batch-to-batch variation in aluminium temper and residual stress.\", \"note\": \"Same uncertainty about temper and residual stress variation.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O11\"], \"new\": [\"N11\"], \"label\": \"reworded\", \"old_quote\": \"A competent engineer could not readily resolve these points from published literature because most adaptive fixture studies use different part geometries and much larger batch sizes; we needed to build and test a representative rig to establish whether the concept was viable within our production constraints.\", \"new_quote\": \"A competent engineer could not readily resolve these points from published literature: most adaptive-fixture studies use different part geometries and much larger batches; we needed a representative rig to establish viability within our production constraints.\", \"note\": \"Same not-readily-deducible argument; only punctuation and phrasing tightened.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O12\"], \"new\": [\"N12\"], \"label\": \"reworded\", \"old_quote\": \"We redesigned the manifold to reduce pneumatic delay and retuned the control loop with a proportional-integral-derivative scheme, which brought latency below 20 ms. In January 2025, vibration amplitude fell by 35% but scrap remained at 12%.\", \"new_quote\": \"We redesigned the manifold to reduce pneumatic delay and retuned the loop with a proportional-integral-derivative scheme, bringing latency below 20 ms. In January 2025, vibration amplitude fell by 35% but scrap remained 12%.\", \"note\": \"Same manifold redesign, sub-20 ms latency and January 2025 results.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O13\"], \"new\": [\"N13\"], \"label\": \"reworded\", \"old_quote\": \"A February 2025 trial using three part variants showed that actuator placement needed to follow the tool path; we added two movable actuators.\", \"new_quote\": \"A February 2025 trial using three part variants showed actuator placement needed to follow the tool path; we added two movable actuators.\", \"note\": \"Same February 2025 trial and two added movable actuators.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O14\"], \"new\": [\"N14\"], \"label\": \"reworded\", \"old_quote\": \"By March 2025, scrap reached 4.5% and cycle time 32 minutes.\", \"new_quote\": \"By March 2025, scrap reached 4.5% and cycle time 32 min.\", \"note\": \"Same March 2025 results; only 'minutes' abbreviated.\", \"tags\": [], \"cost_categories\": []}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "At the start of the project in October 2024, we machined thin-wall aluminium housings with a wall thickness of 2 mm using static fixtures and manual clamps.",
+    "new_quote": "At project start in October 2024, we machined 2 mm wall thin-wall aluminium housings using static fixtures and manual clamps.",
+    "note": "Baseline description reordered and reworded; same October 2024, 2 mm, static fixtures.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "The process suffered from workpiece deflection and chatter, producing a scrap rate of 18% and a cycle time of 45 minutes; wall thickness tolerance was ±0.05 mm and surface finish Ra 3.2 µm.",
+    "new_quote": "The process suffered workpiece deflection and chatter: scrap was 18%, cycle time 45 min; wall thickness tolerance ±0.05 mm and surface finish Ra 3.2 µm.",
+    "note": "Same baseline metrics; only punctuation and abbreviation wording changed.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "Published work on adaptive fixturing is largely aimed at large aerospace structures, and we found no reliable data for small batch sizes of 20 to 50 parts.",
+    "new_quote": "Published adaptive-fixturing work is largely aimed at large aerospace structures; we found no reliable data for small batches of 20 to 50 parts.",
+    "note": "Literature gap restated with minor wording changes; same 20 to 50 parts.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "The interaction between clamping force, tool path and part stiffness was not characterised, and we did not know whether the achievable improvement would justify the added complexity.",
+    "new_quote": "The interaction between clamping force, tool path and part stiffness was not characterised, and we did not know whether the achievable improvement would justify added complexity.",
+    "note": "Same uncharacterised interaction and same open question about complexity.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "We aimed to develop an adaptive fixturing system that would reduce scrap from 18% to below 5%, cut cycle time from 45 minutes to 30 minutes, and achieve a wall thickness tolerance of ±0.03 mm with surface finish Ra 1.6 µm on 2 mm aluminium housings.",
+    "new_quote": "We aimed to develop an adaptive fixturing system that would cut scrap from 18% to below 5%, reduce cycle time from 45 min to 30 min, and achieve wall thickness tolerance ±0.03 mm with surface finish Ra 1.6 µm on 2 mm aluminium housings.",
+    "note": "Targets reordered and units abbreviated; all figures unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "reworded",
+    "old_quote": "We also sought to demonstrate a repeatable setup that could be used across at least three part variants without manual re-tuning.",
+    "new_quote": "We also sought to demonstrate a repeatable setup usable across at least three part variants without manual re-tuning.",
+    "note": "Same repeatable setup goal across three part variants.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "The measurable advance was a stable machining process with vibration amplitude reduced by at least 40% compared with the static fixture baseline, verified on production-representative parts.",
+    "new_quote": "The measurable advance was a stable machining process with vibration amplitude reduced by at least 40% versus the static-fixture baseline, verified on production-representative parts.",
+    "note": "Same 40% vibration reduction target; only comparison wording changed.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "The principal uncertainty was whether a closed-loop adaptive fixture could respond quickly enough to suppress chatter in thin-wall aluminium, given actuator latency and sensor noise.",
+    "new_quote": "The principal uncertainty was whether a closed-loop adaptive fixture could respond fast enough to suppress chatter in thin-wall aluminium, given actuator latency and sensor noise.",
+    "note": "Identical uncertainty; 'quickly enough' becomes 'fast enough'.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "reworded",
+    "old_quote": "The dynamic stiffness of the fixture-part system was difficult to model because it changed as material was removed.",
+    "new_quote": "Fixture–part dynamic stiffness was difficult to model because it changed as material was removed.",
+    "note": "Same modelling difficulty stated more concisely.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "reworded",
+    "old_quote": "There was also uncertainty about whether the control algorithm could cope with batch-to-batch variation in aluminium temper and residual stress.",
+    "new_quote": "There was also uncertainty over whether the control algorithm could cope with batch-to-batch variation in aluminium temper and residual stress.",
+    "note": "Same uncertainty about temper and residual stress variation.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "reworded",
+    "old_quote": "A competent engineer could not readily resolve these points from published literature because most adaptive fixture studies use different part geometries and much larger batch sizes; we needed to build and test a representative rig to establish whether the concept was viable within our production constraints.",
+    "new_quote": "A competent engineer could not readily resolve these points from published literature: most adaptive-fixture studies use different part geometries and much larger batches; we needed a representative rig to establish viability within our production constraints.",
+    "note": "Same not-readily-deducible argument; only punctuation and phrasing tightened.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "reworded",
+    "old_quote": "We redesigned the manifold to reduce pneumatic delay and retuned the control loop with a proportional-integral-derivative scheme, which brought latency below 20 ms. In January 2025, vibration amplitude fell by 35% but scrap remained at 12%.",
+    "new_quote": "We redesigned the manifold to reduce pneumatic delay and retuned the loop with a proportional-integral-derivative scheme, bringing latency below 20 ms. In January 2025, vibration amplitude fell by 35% but scrap remained 12%.",
+    "note": "Same manifold redesign, sub-20 ms latency and January 2025 results.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N13"
+    ],
+    "label": "reworded",
+    "old_quote": "A February 2025 trial using three part variants showed that actuator placement needed to follow the tool path; we added two movable actuators.",
+    "new_quote": "A February 2025 trial using three part variants showed actuator placement needed to follow the tool path; we added two movable actuators.",
+    "note": "Same February 2025 trial and two added movable actuators.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O14"
+    ],
+    "new": [
+     "N14"
+    ],
+    "label": "reworded",
+    "old_quote": "By March 2025, scrap reached 4.5% and cycle time 32 minutes.",
+    "new_quote": "By March 2025, scrap reached 4.5% and cycle time 32 min.",
+    "note": "Same March 2025 results; only 'minutes' abbreviated.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

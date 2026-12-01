@@ -1,0 +1,176 @@
+{
+ "key": "1139e7fb103ed141990e",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:33:10",
+ "seconds": 9.3,
+ "attempt": 1,
+ "meta": {
+  "pair": "N084",
+  "project": "Access-aware retrieval and provenance for LLM assistants"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Access-aware retrieval and provenance for LLM assistants\nProject in the AMENDED claim: Access-aware retrieval and provenance for LLM assistants\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO1: In October 2024 Corvid enforced role-based access at the user interface and API layer, but retrieval ran against a shared vector index containing documents from multiple tenants.\nO2: Permission checks were applied after passages were returned, and audit logs recorded query text but not the provenance of retrieved chunks.\nO3: Our red-team exercise of 50 crafted prompts produced 9 cases where a user received snippets from documents they were not entitled to see, mainly through indirect references and prompt injection.\nO4: The index did not carry document-level access control labels, and embeddings could not be filtered by tenant without a separate lookup.\nO5: The baseline was a functioning assistant with application-level access control whose retrieval layer had no enforceable notion of document entitlement or tamper-evident provenance.\nNEW sentences not present unchanged in the original:\nN1: In October 2024 Corvid applied role-based access control at the user interface and the API layer, but retrieval itself ran against a shared vector index holding documents from several tenants.\nN2: Permission checks happened after passages had been returned, and audit logs captured query text without recording where retrieved chunks had come from.\nN3: A red-team exercise using 50 crafted prompts produced 9 cases in which a user received snippets from documents they were not entitled to see, mostly via indirect references and prompt injection.\nN4: The index carried no document-level access control labels, and embeddings could not be filtered by tenant without a separate lookup.\nN5: The baseline was a working assistant with application-level access control whose retrieval layer had no enforceable notion of document entitlement or tamper-evident provenance.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO6: We sought to move access control into the retrieval path and to attach verifiable provenance to every retrieved passage.\nO7: The target was zero cross-tenant snippet exposures across an expanded red-team set of 200 cases, including prompt-injection attempts, with policy decisions made before passages were returned to the model.\nO8: We also aimed to produce a signed provenance record per chunk that could be checked at query time and retained for audit, and to detect attempts to override retrieval policy through injected instructions.\nO9: Success would be measured by red-team results, policy-decision latency and the proportion of retrieved passages with a complete provenance chain.\nO10: The advance was a security capability embedded in the retrieval architecture rather than an application-layer filter.\nNEW sentences not present unchanged in the original:\nN6: We sought to move access control into the retrieval path itself and to attach verifiable provenance to every passage retrieved.\nN7: The target was zero cross-tenant snippet exposures across an expanded red-team set of 200 cases, prompt-injection attempts included, with policy decisions taken before any passage reached the model.\nN8: We also aimed to produce a signed provenance record for each chunk, checkable at query time and retained for audit, and to detect attempts to override retrieval policy through injected instructions.\nN9: Success would be measured by red-team results, by policy-decision latency, and by the share of retrieved passages carrying a complete provenance chain.\nN10: The advance was a security capability built into the retrieval architecture rather than a filter sitting at the application layer.",
+ "usage": {
+  "completion_tokens": 2327,
+  "prompt_tokens": 1692,
+  "total_tokens": 4019,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1197
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 924
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\"],\"new\":[\"N1\"],\"label\":\"reworded\",\"old_quote\":\"In October 2024 Corvid enforced role-based access at the user interface and API layer, but retrieval ran against a shared vector index containing documents from multiple tenants.\",\"new_quote\":\"In October 2024 Corvid applied role-based access control at the user interface and the API layer, but retrieval itself ran against a shared vector index holding documents from several tenants.\",\"note\":\"Rephrased with the same access-control and shared-index facts.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N2\"],\"label\":\"reworded\",\"old_quote\":\"Permission checks were applied after passages were returned, and audit logs recorded query text but not the provenance of retrieved chunks.\",\"new_quote\":\"Permission checks happened after passages had been returned, and audit logs captured query text without recording where retrieved chunks had come from.\",\"note\":\"Rephrased with the same post-return checks and audit-log limitation.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N3\"],\"label\":\"reworded\",\"old_quote\":\"Our red-team exercise of 50 crafted prompts produced 9 cases where a user received snippets from documents they were not entitled to see, mainly through indirect references and prompt injection.\",\"new_quote\":\"A red-team exercise using 50 crafted prompts produced 9 cases in which a user received snippets from documents they were not entitled to see, mostly via indirect references and prompt injection.\",\"note\":\"Rephrased with the same 50-prompt, 9-case red-team result.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N4\"],\"label\":\"reworded\",\"old_quote\":\"The index did not carry document-level access control labels, and embeddings could not be filtered by tenant without a separate lookup.\",\"new_quote\":\"The index carried no document-level access control labels, and embeddings could not be filtered by tenant without a separate lookup.\",\"note\":\"Rephrased with the same missing labels and filtering limitation.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N5\"],\"label\":\"reworded\",\"old_quote\":\"The baseline was a functioning assistant with application-level access control whose retrieval layer had no enforceable notion of document entitlement or tamper-evident provenance.\",\"new_quote\":\"The baseline was a working assistant with application-level access control whose retrieval layer had no enforceable notion of document entitlement or tamper-evident provenance.\",\"note\":\"Rephrased with the same baseline description.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[\"N6\"],\"label\":\"reworded\",\"old_quote\":\"We sought to move access control into the retrieval path and to attach verifiable provenance to every retrieved passage.\",\"new_quote\":\"We sought to move access control into the retrieval path itself and to attach verifiable provenance to every passage retrieved.\",\"note\":\"Rephrased with the same advance sought.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N7\"],\"label\":\"reworded\",\"old_quote\":\"The target was zero cross-tenant snippet exposures across an expanded red-team set of 200 cases, including prompt-injection attempts, with policy decisions made before passages were returned to the model.\",\"new_quote\":\"The target was zero cross-tenant snippet exposures across an expanded red-team set of 200 cases, prompt-injection attempts included, with policy decisions taken before any passage reached the model.\",\"note\":\"Rephrased with the same 200-case target and policy timing.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[\"N8\"],\"label\":\"reworded\",\"old_quote\":\"We also aimed to produce a signed provenance record per chunk that could be checked at query time and retained for audit, and to detect attempts to override retrieval policy through injected instructions.\",\"new_quote\":\"We also aimed to produce a signed provenance record for each chunk, checkable at query time and retained for audit, and to detect attempts to override retrieval policy through injected instructions.\",\"note\":\"Rephrased with the same provenance and injection-detection aims.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N9\"],\"label\":\"reworded\",\"old_quote\":\"Success would be measured by red-team results, policy-decision latency and the proportion of retrieved passages with a complete provenance chain.\",\"new_quote\":\"Success would be measured by red-team results, by policy-decision latency, and by the share of retrieved passages carrying a complete provenance chain.\",\"note\":\"Rephrased with the same success measures.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O10\"],\"new\":[\"N10\"],\"label\":\"reworded\",\"old_quote\":\"The advance was a security capability embedded in the retrieval architecture rather than an application-layer filter.\",\"new_quote\":\"The advance was a security capability built into the retrieval architecture rather than a filter sitting at the application layer.\",\"note\":\"Rephrased with the same architecture-versus-filter distinction.\",\"tags\":[],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "In October 2024 Corvid enforced role-based access at the user interface and API layer, but retrieval ran against a shared vector index containing documents from multiple tenants.",
+    "new_quote": "In October 2024 Corvid applied role-based access control at the user interface and the API layer, but retrieval itself ran against a shared vector index holding documents from several tenants.",
+    "note": "Rephrased with the same access-control and shared-index facts.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "Permission checks were applied after passages were returned, and audit logs recorded query text but not the provenance of retrieved chunks.",
+    "new_quote": "Permission checks happened after passages had been returned, and audit logs captured query text without recording where retrieved chunks had come from.",
+    "note": "Rephrased with the same post-return checks and audit-log limitation.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "Our red-team exercise of 50 crafted prompts produced 9 cases where a user received snippets from documents they were not entitled to see, mainly through indirect references and prompt injection.",
+    "new_quote": "A red-team exercise using 50 crafted prompts produced 9 cases in which a user received snippets from documents they were not entitled to see, mostly via indirect references and prompt injection.",
+    "note": "Rephrased with the same 50-prompt, 9-case red-team result.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "The index did not carry document-level access control labels, and embeddings could not be filtered by tenant without a separate lookup.",
+    "new_quote": "The index carried no document-level access control labels, and embeddings could not be filtered by tenant without a separate lookup.",
+    "note": "Rephrased with the same missing labels and filtering limitation.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "The baseline was a functioning assistant with application-level access control whose retrieval layer had no enforceable notion of document entitlement or tamper-evident provenance.",
+    "new_quote": "The baseline was a working assistant with application-level access control whose retrieval layer had no enforceable notion of document entitlement or tamper-evident provenance.",
+    "note": "Rephrased with the same baseline description.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "reworded",
+    "old_quote": "We sought to move access control into the retrieval path and to attach verifiable provenance to every retrieved passage.",
+    "new_quote": "We sought to move access control into the retrieval path itself and to attach verifiable provenance to every passage retrieved.",
+    "note": "Rephrased with the same advance sought.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "The target was zero cross-tenant snippet exposures across an expanded red-team set of 200 cases, including prompt-injection attempts, with policy decisions made before passages were returned to the model.",
+    "new_quote": "The target was zero cross-tenant snippet exposures across an expanded red-team set of 200 cases, prompt-injection attempts included, with policy decisions taken before any passage reached the model.",
+    "note": "Rephrased with the same 200-case target and policy timing.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "We also aimed to produce a signed provenance record per chunk that could be checked at query time and retained for audit, and to detect attempts to override retrieval policy through injected instructions.",
+    "new_quote": "We also aimed to produce a signed provenance record for each chunk, checkable at query time and retained for audit, and to detect attempts to override retrieval policy through injected instructions.",
+    "note": "Rephrased with the same provenance and injection-detection aims.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "reworded",
+    "old_quote": "Success would be measured by red-team results, policy-decision latency and the proportion of retrieved passages with a complete provenance chain.",
+    "new_quote": "Success would be measured by red-team results, by policy-decision latency, and by the share of retrieved passages carrying a complete provenance chain.",
+    "note": "Rephrased with the same success measures.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "reworded",
+    "old_quote": "The advance was a security capability embedded in the retrieval architecture rather than an application-layer filter.",
+    "new_quote": "The advance was a security capability built into the retrieval architecture rather than a filter sitting at the application layer.",
+    "note": "Rephrased with the same architecture-versus-filter distinction.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

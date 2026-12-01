@@ -1,0 +1,247 @@
+{
+ "key": "ca6c62af6a56e0b7c021",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:32:39",
+ "seconds": 34.6,
+ "attempt": 1,
+ "meta": {
+  "pair": "N079",
+  "project": "Low-frequency acoustic mounts for rooftop heat pumps on modular roofs"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Rooftop heat-pump acoustic mounting for lightweight modular roofs\nProject in the AMENDED claim: Low-frequency acoustic mounts for rooftop heat pumps on modular roofs\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO1: At 8 January 2024 we reviewed CIBSE Guide B, BS 8233 and published mount data from AcoustiBase Ltd for rooftop heat pumps on lightweight modular roofs.\nO2: The published mounts gave 18 dB insertion loss above 40 Hz but only 6 dB at 31.5 Hz, and one data set showed +4 dB amplification when the mount resonance coincided with a 31.5 Hz roof mode.\nO3: Our modal test on a 1.2 m × 2.4 m cassette showed a first mode at 29 Hz with 3.1% damping.\nO4: No published mount data covered a 25 kg unit on a cassette with that modal frequency and a point-load limit of 1.5 kN.\nO5: We set the baseline as a 60 Shore A elastomer pad with a 10 mm steel spreader plate.\nNEW sentences not present unchanged in the original:\nN1: The baseline was fixed on 8 January 2024 from CIBSE Guide B, BS 8233 and AcoustiBase Ltd’s published mount data for rooftop heat pumps on lightweight modular roofs.\nN2: Those mounts gave 18 dB insertion loss above 40 Hz, but only 6 dB at 31.5 Hz; one data set showed +4 dB amplification where mount resonance met a 31.5 Hz roof mode.\nN3: A modal test on our 1.2 m × 2.4 m cassette gave a first mode at 29 Hz with 3.1% damping.\nN4: No published data covered a 25 kg unit on a cassette of that modal frequency with a 1.5 kN point-load limit.\nN5: The existing arrangement was a 60 Shore A elastomer pad with a 10 mm steel spreader plate.\nN6: It could isolate mid frequencies but had no demonstrated ability to avoid low-frequency amplification or to keep static deflection within the roof’s serviceability limit.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO6: We sought a mounting system that would give at least 15 dB insertion loss from 31.5 Hz to 125 Hz for a 25 kg rooftop heat-pump unit, with static deflection below 8 mm and no roof penetration beyond four M10 fixings.\nO7: The measurable gap was low-frequency isolation without adding a concrete inertia base: published compact mounts either amplified at 31.5 Hz or required more than 40 kg per unit.\nO8: We set the proof point as a 31.5 Hz, 63 Hz and 125 Hz shaker test on the 1.2 m × 2.4 m cassette, plus a 6-week creep check under 25 kg.\nO9: The target also included a maximum structure-borne level of 42 dB(A) in the room below at the heat-pump’s normal operating point.\nNEW sentences not present unchanged in the original:\nN7: The target was at least 15 dB insertion loss from 31.5 Hz to 125 Hz for a 25 kg rooftop heat-pump unit, with static deflection below 8 mm and no roof penetration beyond four M10 fixings.\nN8: The measurable gap was low-frequency isolation without a concrete inertia base: published compact mounts either amplified at 31.5 Hz or needed more than 40 kg per unit.\nN9: The proof point was shaker testing at 31.5 Hz, 63 Hz and 125 Hz on the 1.2 m × 2.4 m cassette, followed by a 6-week creep check under 25 kg.\nN10: We also set a maximum structure-borne level of 42 dB(A) in the room below at the heat pump’s normal operating point.\nN11: Success required the same mount to work at cassette edges and mid-span without site-specific stiffening.\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO10: The uncertainty was whether a compact tuned mount could lower the system resonance below 20 Hz without exceeding the 1.5 kN point load or the 8 mm static deflection limit.\nO11: We could not resolve from published data how a 45 Shore A elastomer would behave when coupled to a 29 Hz roof mode, nor whether a tuned mass inside the mount would drift with temperature.\nO12: The damping of the cassette was measured only at low amplitude and we had no validated model of the elastomer’s creep over a 10-year life.\nO13: We also did not know whether multiple units on the same cassette would couple through the roof and reduce isolation at 31.5 Hz.\nNEW sentences not present unchanged in the original:\nN12: The uncertainty was whether a compact tuned mount could move system resonance below 20 Hz without exceeding the 1.5 kN point load or the 8 mm static deflection limit.\nN13: Published data did not show how a 45 Shore A elastomer would behave when coupled to a 29 Hz roof mode, nor whether a tuned mass inside the mount would drift with temperature.\nN14: Cassette damping had been measured only at low amplitude, and we had no validated model of elastomer creep over a 10-year life.\nN15: We also did not know whether multiple units on one cassette would couple through the roof and reduce isolation at 31.5 Hz, or whether the tuned mass would detune after repeated thermal cycles.",
+ "usage": {
+  "completion_tokens": 7597,
+  "prompt_tokens": 2169,
+  "total_tokens": 9766,
+  "completion_tokens_details": {
+   "reasoning_tokens": 5719
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1401
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\"],\"new\":[\"N1\"],\"label\":\"reworded\",\"old_quote\":\"At 8 January 2024 we reviewed CIBSE Guide B, BS 8233 and published mount data from AcoustiBase Ltd for rooftop heat pumps on lightweight modular roofs.\",\"new_quote\":\"The baseline was fixed on 8 January 2024 from CIBSE Guide B, BS 8233 and AcoustiBase Ltd’s published mount data for rooftop heat pumps on lightweight modular roofs.\",\"note\":\"Date and source list unchanged; wording now says baseline was fixed from them.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N2\"],\"label\":\"reworded\",\"old_quote\":\"The published mounts gave 18 dB insertion loss above 40 Hz but only 6 dB at 31.5 Hz, and one data set showed +4 dB amplification when the mount resonance coincided with a 31.5 Hz roof mode.\",\"new_quote\":\"Those mounts gave 18 dB insertion loss above 40 Hz, but only 6 dB at 31.5 Hz; one data set showed +4 dB amplification where mount resonance met a 31.5 Hz roof mode.\",\"note\":\"Same insertion-loss and amplification figures; minor punctuation and phrasing.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N3\"],\"label\":\"reworded\",\"old_quote\":\"Our modal test on a 1.2 m × 2.4 m cassette showed a first mode at 29 Hz with 3.1% damping.\",\"new_quote\":\"A modal test on our 1.2 m × 2.4 m cassette gave a first mode at 29 Hz with 3.1% damping.\",\"note\":\"Same modal test, dimensions and 29 Hz/3.1% result.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N4\"],\"label\":\"reworded\",\"old_quote\":\"No published mount data covered a 25 kg unit on a cassette with that modal frequency and a point-load limit of 1.5 kN.\",\"new_quote\":\"No published data covered a 25 kg unit on a cassette of that modal frequency with a 1.5 kN point-load limit.\",\"note\":\"Same gap: 25 kg unit, cassette modal frequency, 1.5 kN point-load limit.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N5\"],\"label\":\"reworded\",\"old_quote\":\"We set the baseline as a 60 Shore A elastomer pad with a 10 mm steel spreader plate.\",\"new_quote\":\"The existing arrangement was a 60 Shore A elastomer pad with a 10 mm steel spreader plate.\",\"note\":\"Same baseline construction described as existing arrangement.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N6\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"It could isolate mid frequencies but had no demonstrated ability to avoid low-frequency amplification or to keep static deflection within the roof’s serviceability limit.\",\"note\":\"Adds baseline limitation: mid-frequency isolation but no low-frequency or deflection proof.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[\"N7\"],\"label\":\"reworded\",\"old_quote\":\"We sought a mounting system that would give at least 15 dB insertion loss from 31.5 Hz to 125 Hz for a 25 kg rooftop heat-pump unit, with static deflection below 8 mm and no roof penetration beyond four M10 fixings.\",\"new_quote\":\"The target was at least 15 dB insertion loss from 31.5 Hz to 125 Hz for a 25 kg rooftop heat-pump unit, with static deflection below 8 mm and no roof penetration beyond four M10 fixings.\",\"note\":\"Target unchanged: 15 dB, 31.5–125 Hz, 25 kg, 8 mm deflection, four M10 fixings.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N8\"],\"label\":\"reworded\",\"old_quote\":\"The measurable gap was low-frequency isolation without adding a concrete inertia base: published compact mounts either amplified at 31.5 Hz or required more than 40 kg per unit.\",\"new_quote\":\"The measurable gap was low-frequency isolation without a concrete inertia base: published compact mounts either amplified at 31.5 Hz or needed more than 40 kg per unit.\",\"note\":\"Gap unchanged; 'required' becomes 'needed'.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[\"N9\"],\"label\":\"reworded\",\"old_quote\":\"We set the proof point as a 31.5 Hz, 63 Hz and 125 Hz shaker test on the 1.2 m × 2.4 m cassette, plus a 6-week creep check under 25 kg.\",\"new_quote\":\"The proof point was shaker testing at 31.5 Hz, 63 Hz and 125 Hz on the 1.2 m × 2.4 m cassette, followed by a 6-week creep check under 25 kg.\",\"note\":\"Proof point unchanged: three shaker frequencies and 6-week creep check.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N10\"],\"label\":\"reworded\",\"old_quote\":\"The target also included a maximum structure-borne level of 42 dB(A) in the room below at the heat-pump’s normal operating point.\",\"new_quote\":\"We also set a maximum structure-borne level of 42 dB(A) in the room below at the heat pump’s normal operating point.\",\"note\":\"Same 42 dB(A) structure-borne target.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N11\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"Success required the same mount to work at cassette edges and mid-span without site-specific stiffening.\",\"note\":\"Adds edge and mid-span success condition without site-specific stiffening.\",\"tags\":[\"new_fact\",\"scope_broadened\"],\"cost_categories\":[]},{\"old\":[\"O10\"],\"new\":[\"N12\"],\"label\":\"reworded\",\"old_quote\":\"The uncertainty was whether a compact tuned mount could lower the system resonance below 20 Hz without exceeding the 1.5 kN point load or the 8 mm static deflection limit.\",\"new_quote\":\"The uncertainty was whether a compact tuned mount could move system resonance below 20 Hz without exceeding the 1.5 kN point load or the 8 mm static deflection limit.\",\"note\":\"Uncertainty unchanged: resonance below 20 Hz within load/deflection limits.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O11\"],\"new\":[\"N13\"],\"label\":\"reworded\",\"old_quote\":\"We could not resolve from published data how a 45 Shore A elastomer would behave when coupled to a 29 Hz roof mode, nor whether a tuned mass inside the mount would drift with temperature.\",\"new_quote\":\"Published data did not show how a 45 Shore A elastomer would behave when coupled to a 29 Hz roof mode, nor whether a tuned mass inside the mount would drift with temperature.\",\"note\":\"Same uncertainty on 45 Shore A coupling and tuned-mass thermal drift.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O12\"],\"new\":[\"N14\"],\"label\":\"reworded\",\"old_quote\":\"The damping of the cassette was measured only at low amplitude and we had no validated model of the elastomer’s creep over a 10-year life.\",\"new_quote\":\"Cassette damping had been measured only at low amplitude, and we had no validated model of elastomer creep over a 10-year life.\",\"note\":\"Same low-amplitude damping and unvalidated 10-year creep model.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O13\"],\"new\":[\"N15\"],\"label\":\"strengthened\",\"old_quote\":\"We also did not know whether multiple units on the same cassette would couple through the roof and reduce isolation at 31.5 Hz.\",\"new_quote\":\"We also did not know whether multiple units on one cassette would couple through the roof and reduce isolation at 31.5 Hz, or whether the tuned mass would detune after repeated thermal cycles.\",\"note\":\"Adds tuned-mass detuning after repeated thermal cycles to multi-unit coupling risk.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "At 8 January 2024 we reviewed CIBSE Guide B, BS 8233 and published mount data from AcoustiBase Ltd for rooftop heat pumps on lightweight modular roofs.",
+    "new_quote": "The baseline was fixed on 8 January 2024 from CIBSE Guide B, BS 8233 and AcoustiBase Ltd’s published mount data for rooftop heat pumps on lightweight modular roofs.",
+    "note": "Date and source list unchanged; wording now says baseline was fixed from them.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "The published mounts gave 18 dB insertion loss above 40 Hz but only 6 dB at 31.5 Hz, and one data set showed +4 dB amplification when the mount resonance coincided with a 31.5 Hz roof mode.",
+    "new_quote": "Those mounts gave 18 dB insertion loss above 40 Hz, but only 6 dB at 31.5 Hz; one data set showed +4 dB amplification where mount resonance met a 31.5 Hz roof mode.",
+    "note": "Same insertion-loss and amplification figures; minor punctuation and phrasing.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "Our modal test on a 1.2 m × 2.4 m cassette showed a first mode at 29 Hz with 3.1% damping.",
+    "new_quote": "A modal test on our 1.2 m × 2.4 m cassette gave a first mode at 29 Hz with 3.1% damping.",
+    "note": "Same modal test, dimensions and 29 Hz/3.1% result.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "No published mount data covered a 25 kg unit on a cassette with that modal frequency and a point-load limit of 1.5 kN.",
+    "new_quote": "No published data covered a 25 kg unit on a cassette of that modal frequency with a 1.5 kN point-load limit.",
+    "note": "Same gap: 25 kg unit, cassette modal frequency, 1.5 kN point-load limit.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "We set the baseline as a 60 Shore A elastomer pad with a 10 mm steel spreader plate.",
+    "new_quote": "The existing arrangement was a 60 Shore A elastomer pad with a 10 mm steel spreader plate.",
+    "note": "Same baseline construction described as existing arrangement.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N6"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "It could isolate mid frequencies but had no demonstrated ability to avoid low-frequency amplification or to keep static deflection within the roof’s serviceability limit.",
+    "note": "Adds baseline limitation: mid-frequency isolation but no low-frequency or deflection proof.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "We sought a mounting system that would give at least 15 dB insertion loss from 31.5 Hz to 125 Hz for a 25 kg rooftop heat-pump unit, with static deflection below 8 mm and no roof penetration beyond four M10 fixings.",
+    "new_quote": "The target was at least 15 dB insertion loss from 31.5 Hz to 125 Hz for a 25 kg rooftop heat-pump unit, with static deflection below 8 mm and no roof penetration beyond four M10 fixings.",
+    "note": "Target unchanged: 15 dB, 31.5–125 Hz, 25 kg, 8 mm deflection, four M10 fixings.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "The measurable gap was low-frequency isolation without adding a concrete inertia base: published compact mounts either amplified at 31.5 Hz or required more than 40 kg per unit.",
+    "new_quote": "The measurable gap was low-frequency isolation without a concrete inertia base: published compact mounts either amplified at 31.5 Hz or needed more than 40 kg per unit.",
+    "note": "Gap unchanged; 'required' becomes 'needed'.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "reworded",
+    "old_quote": "We set the proof point as a 31.5 Hz, 63 Hz and 125 Hz shaker test on the 1.2 m × 2.4 m cassette, plus a 6-week creep check under 25 kg.",
+    "new_quote": "The proof point was shaker testing at 31.5 Hz, 63 Hz and 125 Hz on the 1.2 m × 2.4 m cassette, followed by a 6-week creep check under 25 kg.",
+    "note": "Proof point unchanged: three shaker frequencies and 6-week creep check.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "reworded",
+    "old_quote": "The target also included a maximum structure-borne level of 42 dB(A) in the room below at the heat-pump’s normal operating point.",
+    "new_quote": "We also set a maximum structure-borne level of 42 dB(A) in the room below at the heat pump’s normal operating point.",
+    "note": "Same 42 dB(A) structure-borne target.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N11"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "Success required the same mount to work at cassette edges and mid-span without site-specific stiffening.",
+    "note": "Adds edge and mid-span success condition without site-specific stiffening.",
+    "tags": [
+     "new_fact",
+     "scope_broadened"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "reworded",
+    "old_quote": "The uncertainty was whether a compact tuned mount could lower the system resonance below 20 Hz without exceeding the 1.5 kN point load or the 8 mm static deflection limit.",
+    "new_quote": "The uncertainty was whether a compact tuned mount could move system resonance below 20 Hz without exceeding the 1.5 kN point load or the 8 mm static deflection limit.",
+    "note": "Uncertainty unchanged: resonance below 20 Hz within load/deflection limits.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N13"
+    ],
+    "label": "reworded",
+    "old_quote": "We could not resolve from published data how a 45 Shore A elastomer would behave when coupled to a 29 Hz roof mode, nor whether a tuned mass inside the mount would drift with temperature.",
+    "new_quote": "Published data did not show how a 45 Shore A elastomer would behave when coupled to a 29 Hz roof mode, nor whether a tuned mass inside the mount would drift with temperature.",
+    "note": "Same uncertainty on 45 Shore A coupling and tuned-mass thermal drift.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N14"
+    ],
+    "label": "reworded",
+    "old_quote": "The damping of the cassette was measured only at low amplitude and we had no validated model of the elastomer’s creep over a 10-year life.",
+    "new_quote": "Cassette damping had been measured only at low amplitude, and we had no validated model of elastomer creep over a 10-year life.",
+    "note": "Same low-amplitude damping and unvalidated 10-year creep model.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N15"
+    ],
+    "label": "strengthened",
+    "old_quote": "We also did not know whether multiple units on the same cassette would couple through the roof and reduce isolation at 31.5 Hz.",
+    "new_quote": "We also did not know whether multiple units on one cassette would couple through the roof and reduce isolation at 31.5 Hz, or whether the tuned mass would detune after repeated thermal cycles.",
+    "note": "Adds tuned-mass detuning after repeated thermal cycles to multi-unit coupling risk.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   }
+  ]
+ }
+}

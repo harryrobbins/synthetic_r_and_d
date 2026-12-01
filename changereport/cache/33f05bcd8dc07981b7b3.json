@@ -1,0 +1,183 @@
+{
+ "key": "33f05bcd8dc07981b7b3",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:28:35",
+ "seconds": 66.0,
+ "attempt": 1,
+ "meta": {
+  "pair": "N053",
+  "project": "Adaptive machine-learning threat detection platform"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Next-generation AI threat detection platform\nProject in the AMENDED claim: Adaptive machine-learning threat detection platform\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO14: We faced a range of uncertainties throughout the project.\nO15: Technically, it was unclear whether our chosen machine learning approach would generalise across different customer environments and data sets, and whether we could achieve the detection accuracy needed without excessive false positives.\nO16: Commercially, we were unsure whether customers would adopt a new platform from a small supplier, and how quickly we could build a sales pipeline.\nO17: We also had limited prior experience of running large-scale AI training and cloud infrastructure, so there was uncertainty about the time and budget required to reach a production-ready product.\nO18: We were not certain which features would resonate most with users, or how much training and support they would need.\nO19: There was also uncertainty around the best pricing model and go-to-market strategy, and whether we could secure enough pilot customers to validate the product within the accounting period.\nO20: These factors made it difficult to predict how the project would progress and what the final solution would look like.\nNEW sentences not present unchanged in the original:\nN15: At the outset, the principal technical uncertainty was whether an anomaly-detection approach trained on limited and heterogeneous customer telemetry would generalise beyond the initial environments.\nN16: Published methods suggested that unsupervised and semi-supervised models could identify deviations, but it was not clear how they would perform under the noisy, low-label conditions typical of SMEs, nor whether the resulting alert volumes would be operationally acceptable.\nN17: We were also uncertain how best to represent features across different log and network data sources, how to manage concept drift as customer behaviour changed, and whether a feedback loop of analyst labels could improve precision without overfitting.\nN18: A further unresolved question was how to evaluate detection performance when ground-truth labels were sparse and incident data were imbalanced.\nN19: These issues could not be resolved by routine configuration or by selecting an off-the-shelf product; they required controlled experimentation.\nN20: The project therefore carried genuine technical risk in model design, feature extraction, evaluation methodology and the integration of these elements into a usable triage workflow.",
+ "usage": {
+  "completion_tokens": 12553,
+  "prompt_tokens": 1444,
+  "total_tokens": 13997,
+  "completion_tokens_details": {
+   "reasoning_tokens": 11542
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 676
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O14\",\"O20\"],\"new\":[\"N20\"],\"label\":\"strengthened\",\"old_quote\":\"These factors made it difficult to predict how the project would progress and what the final solution would look like.\",\"new_quote\":\"The project therefore carried genuine technical risk in model design, feature extraction, evaluation methodology and the integration of these elements into a usable triage workflow.\",\"note\":\"General uncertainty and prediction difficulty become named genuine technical risk areas.\",\"tags\":[\"eligibility_vocabulary\"],\"cost_categories\":[]},{\"old\":[\"O15\"],\"new\":[\"N15\"],\"label\":\"strengthened\",\"old_quote\":\"Technically, it was unclear whether our chosen machine learning approach would generalise across different customer environments and data sets, and whether we could achieve the detection accuracy needed without excessive false positives.\",\"new_quote\":\"At the outset, the principal technical uncertainty was whether an anomaly-detection approach trained on limited and heterogeneous customer telemetry would generalise beyond the initial environments.\",\"note\":\"Generalisation uncertainty made specific to anomaly detection and limited heterogeneous telemetry.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O15\"],\"new\":[\"N16\"],\"label\":\"strengthened\",\"old_quote\":\"Technically, it was unclear whether our chosen machine learning approach would generalise across different customer environments and data sets, and whether we could achieve the detection accuracy needed without excessive false positives.\",\"new_quote\":\"Published methods suggested that unsupervised and semi-supervised models could identify deviations, but it was not clear how they would perform under the noisy, low-label conditions typical of SMEs, nor whether the resulting alert volumes would be operationally acceptable.\",\"note\":\"Accuracy/false-positive concern becomes noisy low-label SME performance and alert-volume acceptability.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[\"O16\"],\"new\":[],\"label\":\"removed\",\"old_quote\":\"Commercially, we were unsure whether customers would adopt a new platform from a small supplier, and how quickly we could build a sales pipeline.\",\"new_quote\":\"\",\"note\":\"Removes customer adoption and sales-pipeline uncertainty.\",\"tags\":[\"removed_commercial_or_routine\"],\"cost_categories\":[]},{\"old\":[\"O17\"],\"new\":[],\"label\":\"removed\",\"old_quote\":\"We also had limited prior experience of running large-scale AI training and cloud infrastructure, so there was uncertainty about the time and budget required to reach a production-ready product.\",\"new_quote\":\"\",\"note\":\"Removes prior-experience and time/budget uncertainty.\",\"tags\":[\"removed_commercial_or_routine\"],\"cost_categories\":[]},{\"old\":[\"O18\"],\"new\":[],\"label\":\"removed\",\"old_quote\":\"We were not certain which features would resonate most with users, or how much training and support they would need.\",\"new_quote\":\"\",\"note\":\"Removes user feature-reaction and training/support uncertainty.\",\"tags\":[\"removed_commercial_or_routine\"],\"cost_categories\":[]},{\"old\":[\"O19\"],\"new\":[],\"label\":\"removed\",\"old_quote\":\"There was also uncertainty around the best pricing model and go-to-market strategy, and whether we could secure enough pilot customers to validate the product within the accounting period.\",\"new_quote\":\"\",\"note\":\"Removes pricing, go-to-market and pilot-customer uncertainty.\",\"tags\":[\"removed_commercial_or_routine\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N17\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"We were also uncertain how best to represent features across different log and network data sources, how to manage concept drift as customer behaviour changed, and whether a feedback loop of analyst labels could improve precision without overfitting.\",\"note\":\"Adds feature representation, concept drift and analyst-feedback uncertainties.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N18\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"A further unresolved question was how to evaluate detection performance when ground-truth labels were sparse and incident data were imbalanced.\",\"note\":\"Adds evaluation uncertainty from sparse labels and imbalanced incident data.\",\"tags\":[\"new_fact\"],\"cost_categories\":[]},{\"old\":[],\"new\":[\"N19\"],\"label\":\"added\",\"old_quote\":\"\",\"new_quote\":\"These issues could not be resolved by routine configuration or by selecting an off-the-shelf product; they required controlled experimentation.\",\"note\":\"Adds that routine/off-the-shelf work would not resolve issues; controlled experimentation required.\",\"tags\":[\"eligibility_vocabulary\"],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O14",
+     "O20"
+    ],
+    "new": [
+     "N20"
+    ],
+    "label": "strengthened",
+    "old_quote": "These factors made it difficult to predict how the project would progress and what the final solution would look like.",
+    "new_quote": "The project therefore carried genuine technical risk in model design, feature extraction, evaluation methodology and the integration of these elements into a usable triage workflow.",
+    "note": "General uncertainty and prediction difficulty become named genuine technical risk areas.",
+    "tags": [
+     "eligibility_vocabulary"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O15"
+    ],
+    "new": [
+     "N15"
+    ],
+    "label": "strengthened",
+    "old_quote": "Technically, it was unclear whether our chosen machine learning approach would generalise across different customer environments and data sets, and whether we could achieve the detection accuracy needed without excessive false positives.",
+    "new_quote": "At the outset, the principal technical uncertainty was whether an anomaly-detection approach trained on limited and heterogeneous customer telemetry would generalise beyond the initial environments.",
+    "note": "Generalisation uncertainty made specific to anomaly detection and limited heterogeneous telemetry.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O15"
+    ],
+    "new": [
+     "N16"
+    ],
+    "label": "strengthened",
+    "old_quote": "Technically, it was unclear whether our chosen machine learning approach would generalise across different customer environments and data sets, and whether we could achieve the detection accuracy needed without excessive false positives.",
+    "new_quote": "Published methods suggested that unsupervised and semi-supervised models could identify deviations, but it was not clear how they would perform under the noisy, low-label conditions typical of SMEs, nor whether the resulting alert volumes would be operationally acceptable.",
+    "note": "Accuracy/false-positive concern becomes noisy low-label SME performance and alert-volume acceptability.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O16"
+    ],
+    "new": [],
+    "label": "removed",
+    "old_quote": "Commercially, we were unsure whether customers would adopt a new platform from a small supplier, and how quickly we could build a sales pipeline.",
+    "new_quote": "",
+    "note": "Removes customer adoption and sales-pipeline uncertainty.",
+    "tags": [
+     "removed_commercial_or_routine"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O17"
+    ],
+    "new": [],
+    "label": "removed",
+    "old_quote": "We also had limited prior experience of running large-scale AI training and cloud infrastructure, so there was uncertainty about the time and budget required to reach a production-ready product.",
+    "new_quote": "",
+    "note": "Removes prior-experience and time/budget uncertainty.",
+    "tags": [
+     "removed_commercial_or_routine"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O18"
+    ],
+    "new": [],
+    "label": "removed",
+    "old_quote": "We were not certain which features would resonate most with users, or how much training and support they would need.",
+    "new_quote": "",
+    "note": "Removes user feature-reaction and training/support uncertainty.",
+    "tags": [
+     "removed_commercial_or_routine"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O19"
+    ],
+    "new": [],
+    "label": "removed",
+    "old_quote": "There was also uncertainty around the best pricing model and go-to-market strategy, and whether we could secure enough pilot customers to validate the product within the accounting period.",
+    "new_quote": "",
+    "note": "Removes pricing, go-to-market and pilot-customer uncertainty.",
+    "tags": [
+     "removed_commercial_or_routine"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N17"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "We were also uncertain how best to represent features across different log and network data sources, how to manage concept drift as customer behaviour changed, and whether a feedback loop of analyst labels could improve precision without overfitting.",
+    "note": "Adds feature representation, concept drift and analyst-feedback uncertainties.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N18"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "A further unresolved question was how to evaluate detection performance when ground-truth labels were sparse and incident data were imbalanced.",
+    "note": "Adds evaluation uncertainty from sparse labels and imbalanced incident data.",
+    "tags": [
+     "new_fact"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N19"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "These issues could not be resolved by routine configuration or by selecting an off-the-shelf product; they required controlled experimentation.",
+    "note": "Adds that routine/off-the-shelf work would not resolve issues; controlled experimentation required.",
+    "tags": [
+     "eligibility_vocabulary"
+    ],
+    "cost_categories": []
+   }
+  ]
+ }
+}

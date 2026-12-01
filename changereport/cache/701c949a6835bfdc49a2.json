@@ -1,0 +1,218 @@
+{
+ "key": "701c949a6835bfdc49a2",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:37:22",
+ "seconds": 23.4,
+ "attempt": 1,
+ "meta": {
+  "pair": "L003v2",
+  "project": "KEYSTONE"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: KEYSTONE\nProject in the AMENDED claim: KEYSTONE\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO1: At the start of the project the state of the art in streaming data platforms was encryption of data in transit and at rest using envelope encryption with a cloud key management service, together with access control enforced in the query layer.\nO2: Under these arrangements the query engine operates on plaintext, so that any compromise of the engine reveals the data of every tenant.\nO3: Searchable and property-preserving encryption schemes existed in the academic literature, but were understood to leak information under frequency and inference attacks, and no readily available solution existed that could support windowed grouping and joins over encrypted data at streaming speeds.\nO4: Existing platforms did not offer online rotation of tenant keys within a running state store, or a verifiable audit trail that survived partition rebalancing.\nNEW sentences not present unchanged in the original:\nN1: When the project began, streaming data platforms protected data by encrypting it in transit and at rest with envelope encryption, backed by a cloud key management service, and enforced access control in the query layer.\nN2: In that setup the query engine works on plaintext, so compromising the engine exposes every tenant's data.\nN3: Searchable and property-preserving encryption schemes appeared in academic work, yet they were thought to leak under frequency and inference attacks, and no ready-made product could handle windowed grouping and joins over encrypted data at streaming speed.\nN4: Existing platforms also lacked online rotation of tenant keys inside a running state store and a verifiable audit trail that held up through partition rebalancing.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO5: The company sought to achieve an appreciable advance in overall knowledge and capability in the field of information security by creating a novel industry-leading streaming database capability in which tenant data remains encrypted inside the query engine and its state stores.\nO6: The advance sought was the ability to execute windowed aggregation and join operations over encrypted keys, with information leakage that is quantified and bounded, at not less than 60% of plaintext throughput; to rotate tenant keys online with 99th percentile latency below 500 milliseconds; and to maintain a tamper-evident audit log that remains verifiable across partition rebalancing.\nO7: The advance is an advance in the field of information security and not merely an advance for the company.\nNEW sentences not present unchanged in the original:\nN5: The company aimed for a meaningful advance in general knowledge and ability in information security, by building a new, leading-edge streaming database feature in which tenant data stays encrypted inside the query engine and its state stores.\nN6: The goal was to run windowed aggregation and join operations over encrypted keys, with information leakage measured and kept within bounds, at no less than 60% of plaintext throughput; to rotate tenant keys online with a 99th percentile latency under 500 milliseconds; and to keep a tamper-evident audit log verifiable through partition rebalancing.\nN7: The advance lies in information security rather than being a gain for the company alone.\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO8: It was not known at the outset whether leakage from deterministic grouping tags could be bounded to a level resistant to inference attack while keeping joins across adjacent windows possible.\nO9: It was not known whether tag derivation could be made efficient enough to reach the throughput target.\nO10: It was uncertain whether keys could be rotated online in a log-structured state store without stalling processing or leaving segments that could not be decrypted after failure.\nO11: It was uncertain whether a hash-chained audit log could be made verifiable across rebalancing of partition ownership.\nO12: A competent professional in the field could not readily have determined in advance whether the combined capability was achievable.\nO13: These uncertainties could not be resolved by reference to the published literature or to any available product.\nNEW sentences not present unchanged in the original:\nN8: At the outset it was unclear whether leakage from deterministic grouping tags could be held to a level that resists inference attack while still allowing joins between neighbouring windows.\nN9: It was also unknown whether tag derivation could be made quick enough to hit the throughput target.\nN10: Whether keys could be rotated online in a log-structured state store, without stalling processing or leaving segments undecryptable after a failure, was uncertain, as was whether a hash-chained audit log could stay verifiable when partition ownership changed.\nN11: A competent professional could not easily have predicted in advance whether the combined capability could be achieved.\nN12: The published literature and no available product could settle these questions.",
+ "usage": {
+  "completion_tokens": 5551,
+  "prompt_tokens": 1966,
+  "total_tokens": 7517,
+  "completion_tokens_details": {
+   "reasoning_tokens": 4049
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1198
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\"],\"new\":[\"N1\"],\"label\":\"reworded\",\"old_quote\":\"At the start of the project the state of the art in streaming data platforms was encryption of data in transit and at rest using envelope encryption with a cloud key management service, together with access control enforced in the query layer.\",\"new_quote\":\"When the project began, streaming data platforms protected data by encrypting it in transit and at rest with envelope encryption, backed by a cloud key management service, and enforced access control in the query layer.\",\"note\":\"Same baseline wording on encryption and access control.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N2\"],\"label\":\"reworded\",\"old_quote\":\"Under these arrangements the query engine operates on plaintext, so that any compromise of the engine reveals the data of every tenant.\",\"new_quote\":\"In that setup the query engine works on plaintext, so compromising the engine exposes every tenant's data.\",\"note\":\"Same statement about plaintext query engine exposure.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N3\"],\"label\":\"reworded\",\"old_quote\":\"Searchable and property-preserving encryption schemes existed in the academic literature, but were understood to leak information under frequency and inference attacks, and no readily available solution existed that could support windowed grouping and joins over encrypted data at streaming speeds.\",\"new_quote\":\"Searchable and property-preserving encryption schemes appeared in academic work, yet they were thought to leak under frequency and inference attacks, and no ready-made product could handle windowed grouping and joins over encrypted data at streaming speed.\",\"note\":\"Same prior-art limitations reworded.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N4\"],\"label\":\"reworded\",\"old_quote\":\"Existing platforms did not offer online rotation of tenant keys within a running state store, or a verifiable audit trail that survived partition rebalancing.\",\"new_quote\":\"Existing platforms also lacked online rotation of tenant keys inside a running state store and a verifiable audit trail that held up through partition rebalancing.\",\"note\":\"Same missing capabilities reworded.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N5\"],\"label\":\"reworded\",\"old_quote\":\"The company sought to achieve an appreciable advance in overall knowledge and capability in the field of information security by creating a novel industry-leading streaming database capability in which tenant data remains encrypted inside the query engine and its state stores.\",\"new_quote\":\"The company aimed for a meaningful advance in general knowledge and ability in information security, by building a new, leading-edge streaming database feature in which tenant data stays encrypted inside the query engine and its state stores.\",\"note\":\"Same advance sought, reworded.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[\"N6\"],\"label\":\"reworded\",\"old_quote\":\"The advance sought was the ability to execute windowed aggregation and join operations over encrypted keys, with information leakage that is quantified and bounded, at not less than 60% of plaintext throughput; to rotate tenant keys online with 99th percentile latency below 500 milliseconds; and to maintain a tamper-evident audit log that remains verifiable across partition rebalancing.\",\"new_quote\":\"The goal was to run windowed aggregation and join operations over encrypted keys, with information leakage measured and kept within bounds, at no less than 60% of plaintext throughput; to rotate tenant keys online with a 99th percentile latency under 500 milliseconds; and to keep a tamper-evident audit log verifiable through partition rebalancing.\",\"note\":\"Same technical targets and metrics reworded.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N7\"],\"label\":\"reworded\",\"old_quote\":\"The advance is an advance in the field of information security and not merely an advance for the company.\",\"new_quote\":\"The advance lies in information security rather than being a gain for the company alone.\",\"note\":\"Same field-versus-company statement reworded.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[\"N8\"],\"label\":\"reworded\",\"old_quote\":\"It was not known at the outset whether leakage from deterministic grouping tags could be bounded to a level resistant to inference attack while keeping joins across adjacent windows possible.\",\"new_quote\":\"At the outset it was unclear whether leakage from deterministic grouping tags could be held to a level that resists inference attack while still allowing joins between neighbouring windows.\",\"note\":\"Same uncertainty about leakage and joins reworded.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N9\"],\"label\":\"reworded\",\"old_quote\":\"It was not known whether tag derivation could be made efficient enough to reach the throughput target.\",\"new_quote\":\"It was also unknown whether tag derivation could be made quick enough to hit the throughput target.\",\"note\":\"Same uncertainty about tag derivation speed reworded.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O10\"],\"new\":[\"N10\"],\"label\":\"reworded\",\"old_quote\":\"It was uncertain whether keys could be rotated online in a log-structured state store without stalling processing or leaving segments that could not be decrypted after failure.\",\"new_quote\":\"Whether keys could be rotated online in a log-structured state store, without stalling processing or leaving segments undecryptable after a failure, was uncertain\",\"note\":\"Same key-rotation uncertainty; merged with audit-log question.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O11\"],\"new\":[\"N10\"],\"label\":\"reworded\",\"old_quote\":\"It was uncertain whether a hash-chained audit log could be made verifiable across rebalancing of partition ownership.\",\"new_quote\":\"as was whether a hash-chained audit log could stay verifiable when partition ownership changed.\",\"note\":\"Same audit-log uncertainty; merged with key-rotation question.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O12\"],\"new\":[\"N11\"],\"label\":\"reworded\",\"old_quote\":\"A competent professional in the field could not readily have determined in advance whether the combined capability was achievable.\",\"new_quote\":\"A competent professional could not easily have predicted in advance whether the combined capability could be achieved.\",\"note\":\"Same competent-professional point reworded.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O13\"],\"new\":[\"N12\"],\"label\":\"reworded\",\"old_quote\":\"These uncertainties could not be resolved by reference to the published literature or to any available product.\",\"new_quote\":\"The published literature and no available product could settle these questions.\",\"note\":\"Same literature-and-product point reworded.\",\"tags\":[],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "At the start of the project the state of the art in streaming data platforms was encryption of data in transit and at rest using envelope encryption with a cloud key management service, together with access control enforced in the query layer.",
+    "new_quote": "When the project began, streaming data platforms protected data by encrypting it in transit and at rest with envelope encryption, backed by a cloud key management service, and enforced access control in the query layer.",
+    "note": "Same baseline wording on encryption and access control.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "Under these arrangements the query engine operates on plaintext, so that any compromise of the engine reveals the data of every tenant.",
+    "new_quote": "In that setup the query engine works on plaintext, so compromising the engine exposes every tenant's data.",
+    "note": "Same statement about plaintext query engine exposure.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "Searchable and property-preserving encryption schemes existed in the academic literature, but were understood to leak information under frequency and inference attacks, and no readily available solution existed that could support windowed grouping and joins over encrypted data at streaming speeds.",
+    "new_quote": "Searchable and property-preserving encryption schemes appeared in academic work, yet they were thought to leak under frequency and inference attacks, and no ready-made product could handle windowed grouping and joins over encrypted data at streaming speed.",
+    "note": "Same prior-art limitations reworded.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "Existing platforms did not offer online rotation of tenant keys within a running state store, or a verifiable audit trail that survived partition rebalancing.",
+    "new_quote": "Existing platforms also lacked online rotation of tenant keys inside a running state store and a verifiable audit trail that held up through partition rebalancing.",
+    "note": "Same missing capabilities reworded.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "The company sought to achieve an appreciable advance in overall knowledge and capability in the field of information security by creating a novel industry-leading streaming database capability in which tenant data remains encrypted inside the query engine and its state stores.",
+    "new_quote": "The company aimed for a meaningful advance in general knowledge and ability in information security, by building a new, leading-edge streaming database feature in which tenant data stays encrypted inside the query engine and its state stores.",
+    "note": "Same advance sought, reworded.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "reworded",
+    "old_quote": "The advance sought was the ability to execute windowed aggregation and join operations over encrypted keys, with information leakage that is quantified and bounded, at not less than 60% of plaintext throughput; to rotate tenant keys online with 99th percentile latency below 500 milliseconds; and to maintain a tamper-evident audit log that remains verifiable across partition rebalancing.",
+    "new_quote": "The goal was to run windowed aggregation and join operations over encrypted keys, with information leakage measured and kept within bounds, at no less than 60% of plaintext throughput; to rotate tenant keys online with a 99th percentile latency under 500 milliseconds; and to keep a tamper-evident audit log verifiable through partition rebalancing.",
+    "note": "Same technical targets and metrics reworded.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "The advance is an advance in the field of information security and not merely an advance for the company.",
+    "new_quote": "The advance lies in information security rather than being a gain for the company alone.",
+    "note": "Same field-versus-company statement reworded.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "It was not known at the outset whether leakage from deterministic grouping tags could be bounded to a level resistant to inference attack while keeping joins across adjacent windows possible.",
+    "new_quote": "At the outset it was unclear whether leakage from deterministic grouping tags could be held to a level that resists inference attack while still allowing joins between neighbouring windows.",
+    "note": "Same uncertainty about leakage and joins reworded.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "reworded",
+    "old_quote": "It was not known whether tag derivation could be made efficient enough to reach the throughput target.",
+    "new_quote": "It was also unknown whether tag derivation could be made quick enough to hit the throughput target.",
+    "note": "Same uncertainty about tag derivation speed reworded.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "reworded",
+    "old_quote": "It was uncertain whether keys could be rotated online in a log-structured state store without stalling processing or leaving segments that could not be decrypted after failure.",
+    "new_quote": "Whether keys could be rotated online in a log-structured state store, without stalling processing or leaving segments undecryptable after a failure, was uncertain",
+    "note": "Same key-rotation uncertainty; merged with audit-log question.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O11"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "reworded",
+    "old_quote": "It was uncertain whether a hash-chained audit log could be made verifiable across rebalancing of partition ownership.",
+    "new_quote": "as was whether a hash-chained audit log could stay verifiable when partition ownership changed.",
+    "note": "Same audit-log uncertainty; merged with key-rotation question.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O12"
+    ],
+    "new": [
+     "N11"
+    ],
+    "label": "reworded",
+    "old_quote": "A competent professional in the field could not readily have determined in advance whether the combined capability was achievable.",
+    "new_quote": "A competent professional could not easily have predicted in advance whether the combined capability could be achieved.",
+    "note": "Same competent-professional point reworded.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O13"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "reworded",
+    "old_quote": "These uncertainties could not be resolved by reference to the published literature or to any available product.",
+    "new_quote": "The published literature and no available product could settle these questions.",
+    "note": "Same literature-and-product point reworded.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

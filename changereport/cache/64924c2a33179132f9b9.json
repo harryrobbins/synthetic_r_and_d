@@ -1,0 +1,248 @@
+{
+ "key": "64924c2a33179132f9b9",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:29:37",
+ "seconds": 40.0,
+ "attempt": 1,
+ "meta": {
+  "pair": "N060",
+  "project": "Chilled plant-protein shelf-life extension programme"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Chilled plant-protein shelf-life extension programme\nProject in the AMENDED claim: Chilled plant-protein shelf-life extension programme\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO1: At the outset in April 2024, we had evaluated published literature on high-moisture extrusion of pea and faba protein and internal bench trials conducted between January and March 2024.\nO2: Those early trials showed that chilled plant-based pieces formulated with 18% protein and 8% added oil lost approximately 22% of their firmness after 12 days at 5°C, and cook loss increased from 9% to 16% over the same period.\nO3: Published predictive models for protein-polysaccharide gel stability were not directly applicable to our mixed legume system, and supplier guidance on hydrocolloid blends was limited to neutral pH model systems.\nO4: We had a small pilot line capable of 40 kg per hour and standard texture analyser and microbiology methods, but no validated shelf-life model linking formulation, processing temperature and chilled storage.\nO5: The baseline was therefore our existing 12-day product, with a clear gap against the 21-day target required for national retail distribution.\nNEW sentences not present unchanged in the original:\nN1: At the outset in April 2024 we had evaluated published literature on high-moisture extrusion of pea and faba protein and internal bench trials run between January and March 2024.\nN2: 2.\nN3: Those trials showed that chilled plant-based pieces formulated with 18% protein and 8% added oil lost approximately 22% of firmness after 12 days at 5°C; cook loss rose from 9% to 16% over the same period.\nN4: 3.\nN5: Published predictive models for protein-polysaccharide gel stability did not apply directly to our mixed legume system, and supplier guidance on hydrocolloid blends was limited to neutral pH model systems.\nN6: 4.\nN7: We had a pilot line capable of 40 kg per hour plus standard texture analyser and microbiology methods, but no validated shelf-life model linking formulation, processing temperature and chilled storage.\nN8: 5.\nN9: The baseline was therefore our existing 12-day product against the 21-day target required for national retail distribution.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO6: The advance sought was a validated formulation and process route that would allow chilled plant-based pieces to maintain acceptable texture, cook loss and microbiological quality for at least 21 days at 5°C, compared with 12 days achieved in our pre-project baseline.\nO7: We aimed to establish a quantitative relationship between legume protein composition, hydrocolloid addition and high-moisture extrusion parameters, and then use that relationship to select a formulation that retained at least 85% of initial firmness after 21 days and kept cook loss below 12%.\nO8: A further objective was to reduce the rate of lipid oxidation so that hexanal concentration remained below the sensory threshold determined by our internal panel.\nO9: The advance was not the routine reformulation of an existing recipe, but the creation of a predictive basis for chilled shelf-life extension that could be transferred to other legume varieties and production scales.\nNEW sentences not present unchanged in the original:\nN10: The advance sought was a validated formulation and process route allowing chilled plant-based pieces to hold acceptable texture, cook loss and microbiological quality for at least 21 days at 5°C, against the 12-day pre-project baseline.\nN11: 2.\nN12: We aimed to establish a quantitative relationship between legume protein composition, hydrocolloid addition and high-moisture extrusion parameters, and to use it to select a formulation retaining at least 85% of initial firmness after 21 days with cook loss below 12%.\nN13: 3.\nN14: A further objective was to reduce lipid oxidation so that hexanal remained below the sensory threshold set by our internal panel.\nN15: 4.\nN16: The advance was not reformulation of an existing recipe but creation of a predictive basis for chilled shelf-life extension that could transfer to other legume varieties and production scales.",
+ "usage": {
+  "completion_tokens": 5722,
+  "prompt_tokens": 1875,
+  "total_tokens": 7597,
+  "completion_tokens_details": {
+   "reasoning_tokens": 4063
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1107
+ },
+ "raw_content": "{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"reworded\", \"old_quote\": \"At the outset in April 2024, we had evaluated published literature on high-moisture extrusion of pea and faba protein and internal bench trials conducted between January and March 2024.\", \"new_quote\": \"At the outset in April 2024 we had evaluated published literature on high-moisture extrusion of pea and faba protein and internal bench trials run between January and March 2024.\", \"note\": \"Minor wording: 'conducted' becomes 'run'; comma removed.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O2\"], \"new\": [\"N3\"], \"label\": \"reworded\", \"old_quote\": \"Those early trials showed that chilled plant-based pieces formulated with 18% protein and 8% added oil lost approximately 22% of their firmness after 12 days at 5°C, and cook loss increased from 9% to 16% over the same period.\", \"new_quote\": \"Those trials showed that chilled plant-based pieces formulated with 18% protein and 8% added oil lost approximately 22% of firmness after 12 days at 5°C; cook loss rose from 9% to 16% over the same period.\", \"note\": \"Minor wording; same trial findings and measurements.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O3\"], \"new\": [\"N5\"], \"label\": \"reworded\", \"old_quote\": \"Published predictive models for protein-polysaccharide gel stability were not directly applicable to our mixed legume system, and supplier guidance on hydrocolloid blends was limited to neutral pH model systems.\", \"new_quote\": \"Published predictive models for protein-polysaccharide gel stability did not apply directly to our mixed legume system, and supplier guidance on hydrocolloid blends was limited to neutral pH model systems.\", \"note\": \"Minor wording: 'were not directly applicable' becomes 'did not apply directly'.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O4\"], \"new\": [\"N7\"], \"label\": \"reworded\", \"old_quote\": \"We had a small pilot line capable of 40 kg per hour and standard texture analyser and microbiology methods, but no validated shelf-life model linking formulation, processing temperature and chilled storage.\", \"new_quote\": \"We had a pilot line capable of 40 kg per hour plus standard texture analyser and microbiology methods, but no validated shelf-life model linking formulation, processing temperature and chilled storage.\", \"note\": \"Drops 'small'; pilot line capacity and methods unchanged.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O5\"], \"new\": [\"N9\"], \"label\": \"reworded\", \"old_quote\": \"The baseline was therefore our existing 12-day product, with a clear gap against the 21-day target required for national retail distribution.\", \"new_quote\": \"The baseline was therefore our existing 12-day product against the 21-day target required for national retail distribution.\", \"note\": \"Removes explicit 'clear gap' wording; baseline and target retained.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O6\"], \"new\": [\"N10\"], \"label\": \"reworded\", \"old_quote\": \"The advance sought was a validated formulation and process route that would allow chilled plant-based pieces to maintain acceptable texture, cook loss and microbiological quality for at least 21 days at 5°C, compared with 12 days achieved in our pre-project baseline.\", \"new_quote\": \"The advance sought was a validated formulation and process route allowing chilled plant-based pieces to hold acceptable texture, cook loss and microbiological quality for at least 21 days at 5°C, against the 12-day pre-project baseline.\", \"note\": \"Minor rewording; same 21-day target and 12-day baseline.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O7\"], \"new\": [\"N12\"], \"label\": \"reworded\", \"old_quote\": \"We aimed to establish a quantitative relationship between legume protein composition, hydrocolloid addition and high-moisture extrusion parameters, and then use that relationship to select a formulation that retained at least 85% of initial firmness after 21 days and kept cook loss below 12%.\", \"new_quote\": \"We aimed to establish a quantitative relationship between legume protein composition, hydrocolloid addition and high-moisture extrusion parameters, and to use it to select a formulation retaining at least 85% of initial firmness after 21 days with cook loss below 12%.\", \"note\": \"Minor rewording; same quantitative aim and thresholds.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O8\"], \"new\": [\"N14\"], \"label\": \"reworded\", \"old_quote\": \"A further objective was to reduce the rate of lipid oxidation so that hexanal concentration remained below the sensory threshold determined by our internal panel.\", \"new_quote\": \"A further objective was to reduce lipid oxidation so that hexanal remained below the sensory threshold set by our internal panel.\", \"note\": \"Minor wording; same lipid-oxidation and hexanal objective.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [\"O9\"], \"new\": [\"N16\"], \"label\": \"strengthened\", \"old_quote\": \"The advance was not the routine reformulation of an existing recipe, but the creation of a predictive basis for chilled shelf-life extension that could be transferred to other legume varieties and production scales.\", \"new_quote\": \"The advance was not reformulation of an existing recipe but creation of a predictive basis for chilled shelf-life extension that could transfer to other legume varieties and production scales.\", \"note\": \"Removes 'routine', now denies any reformulation, strengthening novelty claim.\", \"tags\": [\"removed_commercial_or_routine\"], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N2\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"2.\", \"note\": \"Adds a section number.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N4\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"3.\", \"note\": \"Adds a section number.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N6\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"4.\", \"note\": \"Adds a section number.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N8\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"5.\", \"note\": \"Adds a section number.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N11\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"2.\", \"note\": \"Adds a section number.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N13\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"3.\", \"note\": \"Adds a section number.\", \"tags\": [], \"cost_categories\": []}, {\"old\": [], \"new\": [\"N15\"], \"label\": \"added\", \"old_quote\": \"\", \"new_quote\": \"4.\", \"note\": \"Adds a section number.\", \"tags\": [], \"cost_categories\": []}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "At the outset in April 2024, we had evaluated published literature on high-moisture extrusion of pea and faba protein and internal bench trials conducted between January and March 2024.",
+    "new_quote": "At the outset in April 2024 we had evaluated published literature on high-moisture extrusion of pea and faba protein and internal bench trials run between January and March 2024.",
+    "note": "Minor wording: 'conducted' becomes 'run'; comma removed.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "Those early trials showed that chilled plant-based pieces formulated with 18% protein and 8% added oil lost approximately 22% of their firmness after 12 days at 5°C, and cook loss increased from 9% to 16% over the same period.",
+    "new_quote": "Those trials showed that chilled plant-based pieces formulated with 18% protein and 8% added oil lost approximately 22% of firmness after 12 days at 5°C; cook loss rose from 9% to 16% over the same period.",
+    "note": "Minor wording; same trial findings and measurements.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "Published predictive models for protein-polysaccharide gel stability were not directly applicable to our mixed legume system, and supplier guidance on hydrocolloid blends was limited to neutral pH model systems.",
+    "new_quote": "Published predictive models for protein-polysaccharide gel stability did not apply directly to our mixed legume system, and supplier guidance on hydrocolloid blends was limited to neutral pH model systems.",
+    "note": "Minor wording: 'were not directly applicable' becomes 'did not apply directly'.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "We had a small pilot line capable of 40 kg per hour and standard texture analyser and microbiology methods, but no validated shelf-life model linking formulation, processing temperature and chilled storage.",
+    "new_quote": "We had a pilot line capable of 40 kg per hour plus standard texture analyser and microbiology methods, but no validated shelf-life model linking formulation, processing temperature and chilled storage.",
+    "note": "Drops 'small'; pilot line capacity and methods unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "reworded",
+    "old_quote": "The baseline was therefore our existing 12-day product, with a clear gap against the 21-day target required for national retail distribution.",
+    "new_quote": "The baseline was therefore our existing 12-day product against the 21-day target required for national retail distribution.",
+    "note": "Removes explicit 'clear gap' wording; baseline and target retained.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "reworded",
+    "old_quote": "The advance sought was a validated formulation and process route that would allow chilled plant-based pieces to maintain acceptable texture, cook loss and microbiological quality for at least 21 days at 5°C, compared with 12 days achieved in our pre-project baseline.",
+    "new_quote": "The advance sought was a validated formulation and process route allowing chilled plant-based pieces to hold acceptable texture, cook loss and microbiological quality for at least 21 days at 5°C, against the 12-day pre-project baseline.",
+    "note": "Minor rewording; same 21-day target and 12-day baseline.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N12"
+    ],
+    "label": "reworded",
+    "old_quote": "We aimed to establish a quantitative relationship between legume protein composition, hydrocolloid addition and high-moisture extrusion parameters, and then use that relationship to select a formulation that retained at least 85% of initial firmness after 21 days and kept cook loss below 12%.",
+    "new_quote": "We aimed to establish a quantitative relationship between legume protein composition, hydrocolloid addition and high-moisture extrusion parameters, and to use it to select a formulation retaining at least 85% of initial firmness after 21 days with cook loss below 12%.",
+    "note": "Minor rewording; same quantitative aim and thresholds.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N14"
+    ],
+    "label": "reworded",
+    "old_quote": "A further objective was to reduce the rate of lipid oxidation so that hexanal concentration remained below the sensory threshold determined by our internal panel.",
+    "new_quote": "A further objective was to reduce lipid oxidation so that hexanal remained below the sensory threshold set by our internal panel.",
+    "note": "Minor wording; same lipid-oxidation and hexanal objective.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N16"
+    ],
+    "label": "strengthened",
+    "old_quote": "The advance was not the routine reformulation of an existing recipe, but the creation of a predictive basis for chilled shelf-life extension that could be transferred to other legume varieties and production scales.",
+    "new_quote": "The advance was not reformulation of an existing recipe but creation of a predictive basis for chilled shelf-life extension that could transfer to other legume varieties and production scales.",
+    "note": "Removes 'routine', now denies any reformulation, strengthening novelty claim.",
+    "tags": [
+     "removed_commercial_or_routine"
+    ],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N2"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "2.",
+    "note": "Adds a section number.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N4"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "3.",
+    "note": "Adds a section number.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N6"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "4.",
+    "note": "Adds a section number.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N8"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "5.",
+    "note": "Adds a section number.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N11"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "2.",
+    "note": "Adds a section number.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N13"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "3.",
+    "note": "Adds a section number.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [],
+    "new": [
+     "N15"
+    ],
+    "label": "added",
+    "old_quote": "",
+    "new_quote": "4.",
+    "note": "Adds a section number.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}

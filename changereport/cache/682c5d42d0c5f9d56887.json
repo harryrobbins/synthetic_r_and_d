@@ -1,0 +1,176 @@
+{
+ "key": "682c5d42d0c5f9d56887",
+ "model": "deepseek/deepseek-v4-flash",
+ "created": "2026-11-30T15:35:18",
+ "seconds": 14.4,
+ "attempt": 1,
+ "meta": {
+  "pair": "N091",
+  "project": "Calibrated evaluation for retrieval-augmented document question answering"
+ },
+ "params": {
+  "model": "deepseek/deepseek-v4-flash",
+  "temperature": 0,
+  "max_tokens": 16000
+ },
+ "system": "You compare two versions of one project description from a UK R&D tax relief claim: the ORIGINAL claim and an AMENDED claim filed later for the same company and period. A tax specialist will use your output to see exactly what the text now says differently.\n\nYou receive, for each of the five answers, only the sentences that are NOT identical between the versions: OLD sentences (O1, O2, ...) that do not appear unchanged in the amended text, and NEW sentences (N1, N2, ...) that do not appear unchanged in the original. Identical sentences have been removed.\n\nSplit the text into atomic factual statements, align OLD with NEW, and return one item per change. Every O and N id must be covered by at least one item. Group sentences only when they express the same statement.\n\nLabels:\n- reworded: same meaning, different words (style, order, synonyms). Use this generously when no fact, claim or scope changed.\n- strengthened: the NEW statement claims more: more specific evidence, a stronger or broader technical claim, more certainty, more work, more people or time, or more R&D framing.\n- weakened: the NEW statement claims less, is vaguer, or narrows the scope.\n- added: a NEW statement with no counterpart in OLD (old ids empty).\n- removed: an OLD statement with no counterpart in NEW (new ids empty).\n- contradicted: OLD and NEW state facts that cannot both be true (different dates, baseline, headcount, measurements, results, sequence of events).\n\nTags (zero or more, only when clearly true):\n- new_fact: adds a concrete, checkable fact (number, date, measurement, named method, tool, material, experiment, result).\n- eligibility_vocabulary: adds R&D-guideline wording (e.g. \"technological uncertainty\", \"advance in science or technology\", \"competent professional\", \"not readily deducible\", \"systematic\", \"appreciable improvement\", \"R&D intensive\") WITHOUT a new concrete fact.\n- uncertainty_reframed: something that was a commercial, cost, timing, market, adoption, resourcing or routine question is now presented as a technological uncertainty.\n- removed_commercial_or_routine: a mention of client or customer funding, sale or commercial use of outputs, production use, routine, standard, off-the-shelf or established practice is removed or softened.\n- boundary_tightened: the text now excludes some work or cost from the R&D, or narrows what counts.\n- scope_broadened: more activities, staff, time or work are now presented as R&D, or the scope is made broader or vaguer.\n- specificity_reduced: concrete detail is replaced with generic or promotional wording.\n- routine_work: the statement describes routine engineering, configuration, integration, compliance, customer-specific tooling, product line extension or commercial work.\n- contradiction_date, contradiction_baseline, contradiction_headcount, contradiction_measurement, contradiction_other: the kind of contradiction (with label contradicted).\n\ncost_categories: which cost lines of the claim the statement bears on, if any: staffing_costs (staff, roles, people's time on R&D), externally_provided_workers (agency or contract staff), contracted_out_rd (subcontractors, universities, external labs or testing houses doing R&D), consumables (materials, prototypes, samples, test batches, reagents, energy, water), software (licences, tools, packages), cloud_computing (compute, hosting, data storage, datasets bought), other_costs.\n\nQuotes are critical and will be checked by exact string matching against the source text:\n- old_quote: copy, character for character, the words from the cited OLD sentence(s) that show the change. A whole sentence is fine. No paraphrase, no ellipsis, no joining of separate sentences, no added quotation marks. Empty string for added.\n- new_quote: the same for the NEW sentence(s). Empty string for removed.\n\nnote: at most 20 words of plain English saying what changed (e.g. \"Adds that 42 trial mixes were tested\", \"Date of first prototype moves from March to May 2024\").\n\nReturn ONLY this JSON object:\n{\"items\": [{\"old\": [\"O1\"], \"new\": [\"N1\"], \"label\": \"...\", \"old_quote\": \"...\", \"new_quote\": \"...\", \"note\": \"...\", \"tags\": [], \"cost_categories\": []}]}",
+ "user": "Project in the ORIGINAL claim: Calibrated evaluation for retrieval-augmented document question answering\nProject in the AMENDED claim: Calibrated evaluation for retrieval-augmented document question answering\n\n### knowledge_at_start (Knowledge at the start)\nOLD sentences not present unchanged in the amended text:\nO1: In April 2023 the baseline evaluator used exact match and BLEU-style overlap on 1,200 question–answer pairs.\nO2: Human agreement on correctness was only κ=0.41, and 18% of accepted answers contained unsupported claims.\nO3: Published LLM-as-judge methods using pairwise preference showed position bias of 6–11% and low agreement on numeric answers; published rubric prompting improved agreement on open text but not on table arithmetic.\nO4: Our documents mixed tables, clauses and prose, and the annotation set came from three annotators with uneven coverage, so no published calibration method gave a confidence interval that held on our data.\nNEW sentences not present unchanged in the original:\nN1: In April 2023 the baseline evaluator relied on exact match and a BLEU-style overlap measure applied to 1,200 question–answer pairs.\nN2: Agreement with human judgement of correctness stood at only κ=0.41, and 18% of accepted answers contained claims unsupported by the cited passages.\nN3: Published LLM-as-judge methods using pairwise preference showed position bias of 6–11% and weak agreement on numeric answers; published rubric prompting improved agreement on open text but not on table arithmetic.\nN4: Our documents mixed tables, clauses and prose, and the annotation set had been produced by three annotators with uneven coverage, with the result that no published calibration method yielded a confidence interval that held on our data.\n\n### advance_sought (Advance sought)\nOLD sentences not present unchanged in the amended text:\nO5: We sought a calibrated evaluator combining human-labelled rubrics, a small language-model judge and a confidence model that flagged unsupported claims.\nO6: The measurable gap was κ≥0.75 against human labels, unsupported-claim recall ≥90%, false-positive rate ≤10% and throughput ≥20 questions/s on CPU.\nO7: Published judge methods did not provide the combination of agreement, throughput and numeric-table reliability that our evaluation workflow needed.\nNEW sentences not present unchanged in the original:\nN5: We sought a calibrated evaluator that would combine human-labelled rubrics, a small language-model judge and a confidence model capable of flagging unsupported claims.\nN6: The measurable gap was defined as κ of at least 0.75 against human labels, unsupported-claim recall of at least 90%, a false-positive rate of no more than 10% and throughput of at least 20 questions/s on CPU.\nN7: The published judge methods did not offer the combination of agreement, throughput and numeric-table reliability that our evaluation workflow demanded.\n\n### uncertainties (Uncertainties)\nOLD sentences not present unchanged in the amended text:\nO8: It was uncertain whether calibration could transfer across document types, because our human labels were clustered by three annotators and 40% of questions required table arithmetic.\nO9: Published judge debiasing methods reduced position bias but not numeric reasoning errors, and we could not predict whether a distilled judge would preserve agreement on rare clauses.\nO10: We also did not know whether throughput on CPU could reach the target without losing the table-aware features that drove agreement.\nNEW sentences not present unchanged in the original:\nN8: It was uncertain whether calibration would transfer across document types, because our human labels were clustered by three annotators and 40% of the questions required table arithmetic.\nN9: Published judge-debiasing methods reduced position bias but did not address numeric reasoning errors, and we could not predict whether a distilled judge would retain agreement on rare clauses.\nN10: Nor did we know whether throughput on CPU could reach the target without sacrificing the table-aware features on which agreement depended.",
+ "usage": {
+  "completion_tokens": 2122,
+  "prompt_tokens": 1794,
+  "total_tokens": 3916,
+  "completion_tokens_details": {
+   "reasoning_tokens": 944
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 1026
+ },
+ "raw_content": "{\"items\":[{\"old\":[\"O1\"],\"new\":[\"N1\"],\"label\":\"reworded\",\"old_quote\":\"In April 2023 the baseline evaluator used exact match and BLEU-style overlap on 1,200 question–answer pairs.\",\"new_quote\":\"In April 2023 the baseline evaluator relied on exact match and a BLEU-style overlap measure applied to 1,200 question–answer pairs.\",\"note\":\"Rephrases baseline evaluator description; facts unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O2\"],\"new\":[\"N2\"],\"label\":\"reworded\",\"old_quote\":\"Human agreement on correctness was only κ=0.41, and 18% of accepted answers contained unsupported claims.\",\"new_quote\":\"Agreement with human judgement of correctness stood at only κ=0.41, and 18% of accepted answers contained claims unsupported by the cited passages.\",\"note\":\"Rephrases agreement finding; κ and 18% unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O3\"],\"new\":[\"N3\"],\"label\":\"reworded\",\"old_quote\":\"Published LLM-as-judge methods using pairwise preference showed position bias of 6–11% and low agreement on numeric answers; published rubric prompting improved agreement on open text but not on table arithmetic.\",\"new_quote\":\"Published LLM-as-judge methods using pairwise preference showed position bias of 6–11% and weak agreement on numeric answers; published rubric prompting improved agreement on open text but not on table arithmetic.\",\"note\":\"Uses weak for low; bias and agreement facts unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O4\"],\"new\":[\"N4\"],\"label\":\"reworded\",\"old_quote\":\"Our documents mixed tables, clauses and prose, and the annotation set came from three annotators with uneven coverage, so no published calibration method gave a confidence interval that held on our data.\",\"new_quote\":\"Our documents mixed tables, clauses and prose, and the annotation set had been produced by three annotators with uneven coverage, with the result that no published calibration method yielded a confidence interval that held on our data.\",\"note\":\"Rephrases annotation-set and calibration point.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O5\"],\"new\":[\"N5\"],\"label\":\"reworded\",\"old_quote\":\"We sought a calibrated evaluator combining human-labelled rubrics, a small language-model judge and a confidence model that flagged unsupported claims.\",\"new_quote\":\"We sought a calibrated evaluator that would combine human-labelled rubrics, a small language-model judge and a confidence model capable of flagging unsupported claims.\",\"note\":\"Rephrases evaluator components and capability.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O6\"],\"new\":[\"N6\"],\"label\":\"reworded\",\"old_quote\":\"The measurable gap was κ≥0.75 against human labels, unsupported-claim recall ≥90%, false-positive rate ≤10% and throughput ≥20 questions/s on CPU.\",\"new_quote\":\"The measurable gap was defined as κ of at least 0.75 against human labels, unsupported-claim recall of at least 90%, a false-positive rate of no more than 10% and throughput of at least 20 questions/s on CPU.\",\"note\":\"Restates thresholds in words; values unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O7\"],\"new\":[\"N7\"],\"label\":\"reworded\",\"old_quote\":\"Published judge methods did not provide the combination of agreement, throughput and numeric-table reliability that our evaluation workflow needed.\",\"new_quote\":\"The published judge methods did not offer the combination of agreement, throughput and numeric-table reliability that our evaluation workflow demanded.\",\"note\":\"Rephrases published-methods gap.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O8\"],\"new\":[\"N8\"],\"label\":\"reworded\",\"old_quote\":\"It was uncertain whether calibration could transfer across document types, because our human labels were clustered by three annotators and 40% of questions required table arithmetic.\",\"new_quote\":\"It was uncertain whether calibration would transfer across document types, because our human labels were clustered by three annotators and 40% of the questions required table arithmetic.\",\"note\":\"Reorders clause; calibration uncertainty unchanged.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O9\"],\"new\":[\"N9\"],\"label\":\"reworded\",\"old_quote\":\"Published judge debiasing methods reduced position bias but not numeric reasoning errors, and we could not predict whether a distilled judge would preserve agreement on rare clauses.\",\"new_quote\":\"Published judge-debiasing methods reduced position bias but did not address numeric reasoning errors, and we could not predict whether a distilled judge would retain agreement on rare clauses.\",\"note\":\"Rephrases debiasing and distilled-judge uncertainty.\",\"tags\":[],\"cost_categories\":[]},{\"old\":[\"O10\"],\"new\":[\"N10\"],\"label\":\"reworded\",\"old_quote\":\"We also did not know whether throughput on CPU could reach the target without losing the table-aware features that drove agreement.\",\"new_quote\":\"Nor did we know whether throughput on CPU could reach the target without sacrificing the table-aware features on which agreement depended.\",\"note\":\"Rephrases throughput and table-aware feature uncertainty.\",\"tags\":[],\"cost_categories\":[]}]}",
+ "result": {
+  "items": [
+   {
+    "old": [
+     "O1"
+    ],
+    "new": [
+     "N1"
+    ],
+    "label": "reworded",
+    "old_quote": "In April 2023 the baseline evaluator used exact match and BLEU-style overlap on 1,200 question–answer pairs.",
+    "new_quote": "In April 2023 the baseline evaluator relied on exact match and a BLEU-style overlap measure applied to 1,200 question–answer pairs.",
+    "note": "Rephrases baseline evaluator description; facts unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O2"
+    ],
+    "new": [
+     "N2"
+    ],
+    "label": "reworded",
+    "old_quote": "Human agreement on correctness was only κ=0.41, and 18% of accepted answers contained unsupported claims.",
+    "new_quote": "Agreement with human judgement of correctness stood at only κ=0.41, and 18% of accepted answers contained claims unsupported by the cited passages.",
+    "note": "Rephrases agreement finding; κ and 18% unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O3"
+    ],
+    "new": [
+     "N3"
+    ],
+    "label": "reworded",
+    "old_quote": "Published LLM-as-judge methods using pairwise preference showed position bias of 6–11% and low agreement on numeric answers; published rubric prompting improved agreement on open text but not on table arithmetic.",
+    "new_quote": "Published LLM-as-judge methods using pairwise preference showed position bias of 6–11% and weak agreement on numeric answers; published rubric prompting improved agreement on open text but not on table arithmetic.",
+    "note": "Uses weak for low; bias and agreement facts unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O4"
+    ],
+    "new": [
+     "N4"
+    ],
+    "label": "reworded",
+    "old_quote": "Our documents mixed tables, clauses and prose, and the annotation set came from three annotators with uneven coverage, so no published calibration method gave a confidence interval that held on our data.",
+    "new_quote": "Our documents mixed tables, clauses and prose, and the annotation set had been produced by three annotators with uneven coverage, with the result that no published calibration method yielded a confidence interval that held on our data.",
+    "note": "Rephrases annotation-set and calibration point.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O5"
+    ],
+    "new": [
+     "N5"
+    ],
+    "label": "reworded",
+    "old_quote": "We sought a calibrated evaluator combining human-labelled rubrics, a small language-model judge and a confidence model that flagged unsupported claims.",
+    "new_quote": "We sought a calibrated evaluator that would combine human-labelled rubrics, a small language-model judge and a confidence model capable of flagging unsupported claims.",
+    "note": "Rephrases evaluator components and capability.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O6"
+    ],
+    "new": [
+     "N6"
+    ],
+    "label": "reworded",
+    "old_quote": "The measurable gap was κ≥0.75 against human labels, unsupported-claim recall ≥90%, false-positive rate ≤10% and throughput ≥20 questions/s on CPU.",
+    "new_quote": "The measurable gap was defined as κ of at least 0.75 against human labels, unsupported-claim recall of at least 90%, a false-positive rate of no more than 10% and throughput of at least 20 questions/s on CPU.",
+    "note": "Restates thresholds in words; values unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O7"
+    ],
+    "new": [
+     "N7"
+    ],
+    "label": "reworded",
+    "old_quote": "Published judge methods did not provide the combination of agreement, throughput and numeric-table reliability that our evaluation workflow needed.",
+    "new_quote": "The published judge methods did not offer the combination of agreement, throughput and numeric-table reliability that our evaluation workflow demanded.",
+    "note": "Rephrases published-methods gap.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O8"
+    ],
+    "new": [
+     "N8"
+    ],
+    "label": "reworded",
+    "old_quote": "It was uncertain whether calibration could transfer across document types, because our human labels were clustered by three annotators and 40% of questions required table arithmetic.",
+    "new_quote": "It was uncertain whether calibration would transfer across document types, because our human labels were clustered by three annotators and 40% of the questions required table arithmetic.",
+    "note": "Reorders clause; calibration uncertainty unchanged.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O9"
+    ],
+    "new": [
+     "N9"
+    ],
+    "label": "reworded",
+    "old_quote": "Published judge debiasing methods reduced position bias but not numeric reasoning errors, and we could not predict whether a distilled judge would preserve agreement on rare clauses.",
+    "new_quote": "Published judge-debiasing methods reduced position bias but did not address numeric reasoning errors, and we could not predict whether a distilled judge would retain agreement on rare clauses.",
+    "note": "Rephrases debiasing and distilled-judge uncertainty.",
+    "tags": [],
+    "cost_categories": []
+   },
+   {
+    "old": [
+     "O10"
+    ],
+    "new": [
+     "N10"
+    ],
+    "label": "reworded",
+    "old_quote": "We also did not know whether throughput on CPU could reach the target without losing the table-aware features that drove agreement.",
+    "new_quote": "Nor did we know whether throughput on CPU could reach the target without sacrificing the table-aware features on which agreement depended.",
+    "note": "Rephrases throughput and table-aware feature uncertainty.",
+    "tags": [],
+    "cost_categories": []
+   }
+  ]
+ }
+}
