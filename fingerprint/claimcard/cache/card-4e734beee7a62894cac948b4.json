@@ -1,0 +1,139 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 43.8,
+ "usage": {
+  "completion_tokens": 8475,
+  "prompt_tokens": 1471,
+  "total_tokens": 9946,
+  "completion_tokens_details": {
+   "reasoning_tokens": 7755
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 831
+ },
+ "user": "## Project name\nBeanSight maturity sensing programme\n\n## Field of science or technology\nAgronomy: use of multispectral imaging plus crop models to judge maturity in field beans\n\n## Knowledge at the start\nWhen the work opened during April 2024, we had already examined publications on pulse multispectral imaging and completed two field campaigns with a hand-held spectrometer during February–March 2024. At our Lincolnshire trial site, those campaigns indicated that NDVI by itself accounted for only roughly 45% of variation in field-bean maturity, while canopy structure confounded readings after the canopy closed. Although a small multispectral drone and a reference laboratory for protein and moisture measurement were available, we had no calibrated model for field-bean protein content or maturity. Current agronomic advice relied on destructive sampling and visual scoring, requiring much labour and giving only weekly resolution. Our baseline—weekly manual sampling plus a generic NDVI threshold—could not schedule harvest inside the three-day window needed to protect protein quality.\n\n## Advance sought\nWe sought a sensing and modelling method at field scale, properly calibrated, that could predict maturity and protein content in field beans no later than five days prior to harvest, with targets of under 1.5 percentage points RMSE for protein and at least 80% accuracy in classifying harvest readiness. The plan was to fuse multispectral imagery with local weather records and canopy height into a model that stayed reliable across two soil types that contrasted and two field-bean cultivars. We wanted a decision-support result enabling harvest to be planned within a three-day window, instead of the uncertainty of seven to ten days associated with visual judgement. Fresh calibration was necessary because existing indices had largely been built for cereals and for other sensor set-ups.\n\n## Scientific or technological uncertainties\nIt was unclear whether the drone’s spectral bands could separate protein from canopy structure and moisture for field beans, since those properties change together as the crop senesces. Vegetation indices from published work had been created for cereals, and we did not know which wavelengths would stay useful if the canopy lodged or clouds interrupted image capture. The link between laboratory protein results and remote-sensing estimates was likely to shift with cultivar and nitrogen timing, and our own-field data were sparse. Frequent UK cloud could prevent the temporal resolution required to warn of harvest five days ahead, and we could not tell whether a simple weather-adjusted model would offset that loss. We also had no evidence that one calibration could move between the two soil types without local adjustment.\n\n## Work done to overcome the uncertainties\nTwo trial fields on contrasting soils were set up during April–September 2024, and two field-bean cultivars were sown in replicated plots. Weekly drone images and reference samples for protein and moisture were collected; five vegetation indices from published work were compared with a partial least squares model that also used extra bands. The initial model, fitted during June 2024, worked poorly on late-season data with protein error exceeding 2.5 percentage points, and we observed improved discrimination when canopy height was added. A simple height proxy from the drone’s digital surface model was therefore introduced, and calibration was repeated in July and August. Because cloud in late July cut the usable imagery, a weather-adjusted interpolation approach was trialled. A model covering both cultivars reached the harvest-window objective on the trial fields by February 2025; validation at grower sites then continued as routine activity.",
+ "raw_content": "{\n  \"domains\": [\n    \"agricultural science\",\n    \"data science and machine learning\"\n  ],\n  \"sub_domain\": \"crop maturity sensing\",\n  \"object_of_study\": \"field bean maturity model\",\n  \"key_concepts\": [\n    \"multispectral imaging\",\n    \"field bean maturity\",\n    \"protein content\",\n    \"partial least squares\",\n    \"vegetation index\",\n    \"canopy height\",\n    \"harvest readiness\",\n    \"weather-adjusted interpolation\"\n  ],\n  \"baseline\": [\n    \"weekly manual sampling\",\n    \"visual maturity scoring\",\n    \"generic ndvi threshold\",\n    \"canopy structure confounds ndvi\",\n    \"no calibrated protein model\"\n  ],\n  \"advances\": [\n    \"pre-harvest maturity prediction\",\n    \"harvest readiness classification\",\n    \"protein content prediction\",\n    \"calibration across cultivar and soil\"\n  ],\n  \"uncertainties\": [\n    \"spectral separation of protein\",\n    \"temporal resolution under cloud\",\n    \"cultivar and nitrogen calibration shift\",\n    \"soil-specific calibration need\",\n    \"weather-adjusted model sufficiency\"\n  ],\n  \"methods_and_activities\": [\n    \"multispectral drone imaging\",\n    \"replicated field plot trial\",\n    \"reference protein and moisture sampling\",\n    \"vegetation index comparison\",\n    \"partial least squares regression\",\n    \"canopy height extraction\",\n    \"weather-adjusted interpolation\",\n    \"grower site validation\"\n  ],\n  \"materials_and_substances\": [\n    \"field bean\",\n    \"field bean cultivar\",\n    \"contrasting soil\",\n    \"multispectral imagery\",\n    \"weather record\",\n    \"canopy height dataset\",\n    \"protein reference dataset\",\n    \"moisture reference dataset\"\n  ],\n  \"equipment_and_tools\": [\n    \"multispectral drone\",\n    \"partial least squares model\",\n    \"vegetation index\",\n    \"digital surface model\",\n    \"hand-held spectrometer\",\n    \"weather-adjusted interpolation model\"\n  ],\n  \"measured_targets\": [\n    {\n      \"metric\": \"protein content rmse\",\n      \"value\": \"<1.5\",\n      \"unit\": \"percentage points\"\n    },\n    {\n      \"metric\": \"harvest readiness accuracy\",\n      \"value\": \"80\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"pre-harvest prediction lead\",\n      \"value\": \"5\",\n      \"unit\": \"days\"\n    },\n    {\n      \"metric\": \"harvest scheduling window\",\n      \"value\": \"3\",\n      \"unit\": \"days\"\n    },\n    {\n      \"metric\": \"ndvi variation explained\",\n      \"value\": \"45\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"initial protein error\",\n      \"value\": \">2.5\",\n      \"unit\": \"percentage points\"\n    },\n    {\n      \"metric\": \"visual judgement uncertainty\",\n      \"value\": \"7-10\",\n      \"unit\": \"days\"\n    }\n  ],\n  \"failures_and_iterations\": [\n    \"initial spectral model underperformance\",\n    \"late-season protein error\",\n    \"canopy height proxy added\",\n    \"repeated calibration\",\n    \"weather-adjusted interpolation trialled\"\n  ],\n  \"outcomes\": [\n    \"harvest-window objective met\",\n    \"model covered both cultivars\",\n    \"canopy height improved discrimination\",\n    \"grower site validation ongoing\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "agricultural science",
+   "data science and machine learning"
+  ],
+  "sub_domain": "crop maturity sensing",
+  "object_of_study": "field bean maturity model",
+  "key_concepts": [
+   "multispectral imaging",
+   "field bean maturity",
+   "protein content",
+   "partial least squares",
+   "vegetation index",
+   "canopy height",
+   "harvest readiness",
+   "weather-adjusted interpolation"
+  ],
+  "baseline": [
+   "weekly manual sampling",
+   "visual maturity scoring",
+   "generic ndvi threshold",
+   "canopy structure confounds ndvi",
+   "no calibrated protein model"
+  ],
+  "advances": [
+   "pre-harvest maturity prediction",
+   "harvest readiness classification",
+   "protein content prediction",
+   "calibration across cultivar and soil"
+  ],
+  "uncertainties": [
+   "spectral separation of protein",
+   "temporal resolution under cloud",
+   "cultivar and nitrogen calibration shift",
+   "soil-specific calibration need",
+   "weather-adjusted model sufficiency"
+  ],
+  "methods_and_activities": [
+   "multispectral drone imaging",
+   "replicated field plot trial",
+   "reference protein and moisture sampling",
+   "vegetation index comparison",
+   "partial least squares regression",
+   "canopy height extraction",
+   "weather-adjusted interpolation",
+   "grower site validation"
+  ],
+  "materials_and_substances": [
+   "field bean",
+   "field bean cultivar",
+   "contrasting soil",
+   "multispectral imagery",
+   "weather record",
+   "canopy height dataset",
+   "protein reference dataset",
+   "moisture reference dataset"
+  ],
+  "equipment_and_tools": [
+   "multispectral drone",
+   "partial least squares model",
+   "vegetation index",
+   "digital surface model",
+   "hand-held spectrometer",
+   "weather-adjusted interpolation model"
+  ],
+  "measured_targets": [
+   {
+    "metric": "protein content rmse",
+    "value": "<1.5",
+    "unit": "percentage points"
+   },
+   {
+    "metric": "harvest readiness accuracy",
+    "value": "80",
+    "unit": "%"
+   },
+   {
+    "metric": "pre-harvest prediction lead",
+    "value": "5",
+    "unit": "days"
+   },
+   {
+    "metric": "harvest scheduling window",
+    "value": "3",
+    "unit": "days"
+   },
+   {
+    "metric": "ndvi variation explained",
+    "value": "45",
+    "unit": "%"
+   },
+   {
+    "metric": "initial protein error",
+    "value": ">2.5",
+    "unit": "percentage points"
+   },
+   {
+    "metric": "visual judgement uncertainty",
+    "value": "7-10",
+    "unit": "days"
+   }
+  ],
+  "failures_and_iterations": [
+   "initial spectral model underperformance",
+   "late-season protein error",
+   "canopy height proxy added",
+   "repeated calibration",
+   "weather-adjusted interpolation trialled"
+  ],
+  "outcomes": [
+   "harvest-window objective met",
+   "model covered both cultivars",
+   "canopy height improved discrimination",
+   "grower site validation ongoing"
+  ]
+ }
+}

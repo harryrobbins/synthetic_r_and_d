@@ -1,0 +1,145 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 36.0,
+ "usage": {
+  "completion_tokens": 6963,
+  "prompt_tokens": 1455,
+  "total_tokens": 8418,
+  "completion_tokens_details": {
+   "reasoning_tokens": 6229
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 815
+ },
+ "user": "## Project name\nHalf-hourly energy baseline forecasting and anomaly attribution\n\n## Field of science or technology\nData science for weather-normalised energy baseline forecasting and automated anomaly attribution\n\n## Knowledge at the start\nThe existing baseline tool fitted a degree-day linear regression per meter, refitted monthly, and achieved a measured MAPE of 18 to 22% at a 24-hour horizon across the managed portfolio. Anomalies were flagged by fixed percentage thresholds against the baseline and reviewed manually by an analyst. Published methods for commercial building load forecasting reported MAPE of 6 to 12% using gradient boosting with sub-hourly weather inputs and complete sub-metering; most of our sites have neither, with 3 to 8% missing intervals and frequent tariff-boundary resets. We had not established whether our data quality would allow those figures to be approached. We also knew that separating equipment faults from occupancy-driven change was the harder problem, and we held no labelled fault history against which to evaluate attribution.\n\n## Advance sought\nThe target was a 24-hour-ahead half-hourly electricity demand forecast achieving MAPE of 10% or better across the managed portfolio, together with a change-point detector that attributes deviations to weather, occupancy or equipment with at least 80% agreement against retrospective engineer review. We further sought a weather normalisation that remained stable across tenancy changes without manual refitting, and a scoring method robust to missing intervals so that buildings with patchy data were not silently excluded from reporting. A final requirement was that the attribution output be explainable to a building manager in one screen, since unexplained flags had previously been ignored in practice.\n\n## Scientific or technological uncertainties\nWe could not determine in advance whether weather forecast error would dominate the achievable error floor, given that we depend on a third-party forecast that updates only four times daily. It was also unclear whether change-point attribution was feasible at our data granularity: with whole-building half-hourly meters and only partial sub-metering, a chiller fault and an occupancy change can produce near-identical signatures. A third uncertainty was model structure: whether a single global model trained across 40-plus meters would outperform per-building models once building-level covariates were included, or whether pooling would smear distinct tariff and plant behaviours. Each of these required backtesting against historical data before a design could be committed to.\n\n## Work done to overcome the uncertainties\nFrom November 2023 to May 2024 we built a feature pipeline over 14 months of historical half-hourly readings, weather reanalysis and tenancy records, and backtested candidate models with a rolling-origin protocol at 24-hour horizons. We compared a regularised degree-day model, gradient-boosted regression with weather and calendar features, and a global sequence model with building embeddings. The global model reduced portfolio MAPE from 20.4% to 11.1% in the first pass; adding tariff-boundary repair and a missing-interval mask brought it to 9.6% on the held-out quarter. For attribution we tested a Bayesian change-point detector against a residual-signature classifier, and settled on the latter after the change-point approach confused plant faults with tenancy changes in two sites. The detector was validated against 63 engineer-reviewed incidents before being moved into the reporting service in May 2024.",
+ "raw_content": "{\n  \"domains\": [\"data science and machine learning\", \"energy and clean technology\"],\n  \"sub_domain\": \"energy load forecasting\",\n  \"object_of_study\": \"energy baseline forecasting system\",\n  \"key_concepts\": [\n    \"half-hourly electricity demand\",\n    \"weather normalisation\",\n    \"anomaly attribution\",\n    \"gradient boosted regression\",\n    \"global sequence model\",\n    \"building embedding\",\n    \"residual-signature classifier\",\n    \"missing-interval mask\"\n  ],\n  \"baseline\": [\n    \"monthly degree-day regression\",\n    \"mape 18 to 22 percent\",\n    \"fixed percentage anomaly threshold\",\n    \"manual anomaly review\",\n    \"missing intervals 3 to 8 percent\"\n  ],\n  \"advances\": [\n    \"mape 10 percent target\",\n    \"attribution agreement above 80 percent\",\n    \"weather normalisation across tenancy change\",\n    \"explainable anomaly attribution\"\n  ],\n  \"uncertainties\": [\n    \"weather forecast error contribution\",\n    \"attribution at half-hourly granularity\",\n    \"chiller fault versus occupancy signature\",\n    \"global model versus per-building model\",\n    \"labelled fault history absence\"\n  ],\n  \"methods_and_activities\": [\n    \"feature pipeline\",\n    \"rolling-origin backtest\",\n    \"gradient boosted regression\",\n    \"global sequence model\",\n    \"building embedding\",\n    \"tariff-boundary repair\",\n    \"missing-interval mask\",\n    \"residual-signature classifier\"\n  ],\n  \"materials_and_substances\": [\n    \"half-hourly electricity reading\",\n    \"weather reanalysis\",\n    \"weather forecast\",\n    \"tenancy record\",\n    \"calendar feature\",\n    \"sub-metering data\",\n    \"engineer-reviewed incident\",\n    \"tariff boundary record\"\n  ],\n  \"equipment_and_tools\": [\n    \"regularised degree-day model\",\n    \"gradient boosted regression\",\n    \"global sequence model\",\n    \"building embedding\",\n    \"bayesian change-point detector\",\n    \"residual-signature classifier\"\n  ],\n  \"measured_targets\": [\n    {\"metric\": \"baseline mape\", \"value\": \"18 to 22\", \"unit\": \"percent\"},\n    {\"metric\": \"target mape\", \"value\": \"10\", \"unit\": \"percent\"},\n    {\"metric\": \"first-pass mape\", \"value\": \"11.1\", \"unit\": \"percent\"},\n    {\"metric\": \"held-out mape\", \"value\": \"9.6\", \"unit\": \"percent\"},\n    {\"metric\": \"forecast horizon\", \"value\": \"24\", \"unit\": \"hour\"},\n    {\"metric\": \"attribution agreement\", \"value\": \"80\", \"unit\": \"percent\"},\n    {\"metric\": \"missing intervals\", \"value\": \"3 to 8\", \"unit\": \"percent\"},\n    {\"metric\": \"engineer-reviewed incidents\", \"value\": \"63\", \"unit\": \"incident\"}\n  ],\n  \"failures_and_iterations\": [\n    \"bayesian change-point detector abandoned\",\n    \"plant fault tenancy confusion\",\n    \"fixed percentage anomaly threshold replaced\",\n    \"tariff-boundary reset repair\",\n    \"missing-interval mask addition\"\n  ],\n  \"outcomes\": [\n    \"portfolio mape 9.6 percent\",\n    \"residual-signature classifier selected\",\n    \"detector validated against engineer review\",\n    \"reporting service integration\",\n    \"tariff-boundary repair improved accuracy\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "data science and machine learning",
+   "energy and clean technology"
+  ],
+  "sub_domain": "energy load forecasting",
+  "object_of_study": "energy baseline forecasting system",
+  "key_concepts": [
+   "half-hourly electricity demand",
+   "weather normalisation",
+   "anomaly attribution",
+   "gradient boosted regression",
+   "global sequence model",
+   "building embedding",
+   "residual-signature classifier",
+   "missing-interval mask"
+  ],
+  "baseline": [
+   "monthly degree-day regression",
+   "mape 18 to 22 percent",
+   "fixed percentage anomaly threshold",
+   "manual anomaly review",
+   "missing intervals 3 to 8 percent"
+  ],
+  "advances": [
+   "mape 10 percent target",
+   "attribution agreement above 80 percent",
+   "weather normalisation across tenancy change",
+   "explainable anomaly attribution"
+  ],
+  "uncertainties": [
+   "weather forecast error contribution",
+   "attribution at half-hourly granularity",
+   "chiller fault versus occupancy signature",
+   "global model versus per-building model",
+   "labelled fault history absence"
+  ],
+  "methods_and_activities": [
+   "feature pipeline",
+   "rolling-origin backtest",
+   "gradient boosted regression",
+   "global sequence model",
+   "building embedding",
+   "tariff-boundary repair",
+   "missing-interval mask",
+   "residual-signature classifier"
+  ],
+  "materials_and_substances": [
+   "half-hourly electricity reading",
+   "weather reanalysis",
+   "weather forecast",
+   "tenancy record",
+   "calendar feature",
+   "sub-metering data",
+   "engineer-reviewed incident",
+   "tariff boundary record"
+  ],
+  "equipment_and_tools": [
+   "regularised degree-day model",
+   "gradient boosted regression",
+   "global sequence model",
+   "building embedding",
+   "bayesian change-point detector",
+   "residual-signature classifier"
+  ],
+  "measured_targets": [
+   {
+    "metric": "baseline mape",
+    "value": "18 to 22",
+    "unit": "percent"
+   },
+   {
+    "metric": "target mape",
+    "value": "10",
+    "unit": "percent"
+   },
+   {
+    "metric": "first-pass mape",
+    "value": "11.1",
+    "unit": "percent"
+   },
+   {
+    "metric": "held-out mape",
+    "value": "9.6",
+    "unit": "percent"
+   },
+   {
+    "metric": "forecast horizon",
+    "value": "24",
+    "unit": "hour"
+   },
+   {
+    "metric": "attribution agreement",
+    "value": "80",
+    "unit": "percent"
+   },
+   {
+    "metric": "missing intervals",
+    "value": "3 to 8",
+    "unit": "percent"
+   },
+   {
+    "metric": "engineer-reviewed incidents",
+    "value": "63",
+    "unit": "incident"
+   }
+  ],
+  "failures_and_iterations": [
+   "bayesian change-point detector abandoned",
+   "plant fault tenancy confusion",
+   "fixed percentage anomaly threshold replaced",
+   "tariff-boundary reset repair",
+   "missing-interval mask addition"
+  ],
+  "outcomes": [
+   "portfolio mape 9.6 percent",
+   "residual-signature classifier selected",
+   "detector validated against engineer review",
+   "reporting service integration",
+   "tariff-boundary repair improved accuracy"
+  ]
+ }
+}

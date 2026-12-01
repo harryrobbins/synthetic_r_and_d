@@ -1,0 +1,124 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 28.0,
+ "usage": {
+  "completion_tokens": 5361,
+  "prompt_tokens": 1388,
+  "total_tokens": 6749,
+  "completion_tokens_details": {
+   "reasoning_tokens": 4958
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 748
+ },
+ "user": "## Project name\nGrid-support inverter control for clustered heat pumps\n\n## Field of science or technology\nElectrical engineering; power electronics and grid-interactive control\n\n## Knowledge at the start\nIn November 2023 we reviewed the behaviour of our existing heat-pump inverter under simulated grid disturbances. The unit used a conventional unity-power-factor control scheme and recovered from a 20% voltage dip in around 120 ms, with no intentional ride-through. Although G99 requirements for small-scale embedded generation were understood in general terms, our product was a load rather than a generator, and the applicable fault ride-through behaviour for a cluster of heat pumps was not well defined in our test data. We had no grid simulator on site and had previously relied on a 3 kW programmable supply, which could not reproduce the impedance and harmonic conditions of a weak network. The baseline was therefore a 120 ms recovery and no controlled reactive power capability.\n\n## Advance sought\nThe project aimed to give the heat-pump controller active grid-support capability, targeting fault ride-through for at least 500 ms, continuous reactive power capability between 0.9 leading and 0.9 lagging power factor, and current total harmonic distortion below 5%. We also sought stable operation at a short-circuit ratio of 2.5, which was beyond the capability of the existing control scheme. The advance was measurable against the November 2023 baseline of 120 ms recovery and unity-power-factor operation. Achieving these targets would allow a cluster of heat pumps to remain connected during network disturbances and to provide reactive support without additional hardware.\n\n## Scientific or technological uncertainties\nThe main uncertainty was how the compressor inverter would interact with grid impedance at low short-circuit ratios, particularly whether the current-limiting strategy would remain stable during a voltage dip. We did not know whether the existing sensorless islanding detection would nuisance-trip under weak-grid conditions or whether the control loop could maintain harmonic performance while providing reactive current. There was also uncertainty around the thermal behaviour of the inverter during repeated ride-through events. These were not questions that could be answered from datasheets or standard test reports, because the combination of a modulating compressor load and a weak network was not covered by the published G99 test regimes available to us.\n\n## Work done to overcome the uncertainties\nBetween December 2023 and March 2024 we designed a new control layer and built a test rig. The rig used a 30 kW bidirectional grid simulator and a 12-channel power analyser, enabling weak-grid conditions down to a short-circuit ratio of 2.5 to be reproduced. We ran 40 fault scenarios and iterated the current-limiting strategy three times. A first attempt in February caused overcurrent trips at 0.8 power factor; a revised feed-forward term resolved this in March. The control design was fixed at the end of March 2024, at which point the R&D phase concluded; routine type-testing and certification preparation began in April 2024 and were not part of the project.",
+ "raw_content": "{\"domains\":[\"electrical and electronic engineering\",\"energy and clean technology\"],\"sub_domain\":\"grid-interactive power electronics\",\"object_of_study\":\"grid-support inverter control\",\"key_concepts\":[\"fault ride-through\",\"reactive power control\",\"current limiting\",\"weak grid\",\"short-circuit ratio\",\"total harmonic distortion\",\"islanding detection\",\"grid impedance\"],\"baseline\":[\"unity power factor control\",\"120 ms voltage dip recovery\",\"no ride-through capability\",\"no reactive power capability\",\"no grid simulator\"],\"advances\":[\"fault ride-through extension\",\"reactive power capability\",\"harmonic distortion reduction\",\"weak-grid stability\"],\"uncertainties\":[\"inverter-grid impedance interaction\",\"current limiting stability\",\"islanding detection nuisance tripping\",\"harmonic performance with reactive current\",\"thermal behaviour during ride-through\"],\"methods_and_activities\":[\"control layer design\",\"test rig construction\",\"fault scenario testing\",\"current limiting iteration\",\"feed-forward term revision\",\"weak-grid emulation\"],\"materials_and_substances\":[],\"equipment_and_tools\":[\"bidirectional grid simulator\",\"12-channel power analyser\",\"programmable power supply\",\"compressor inverter\",\"heat pump controller\"],\"measured_targets\":[{\"metric\":\"fault ride-through duration\",\"value\":\">=500\",\"unit\":\"ms\"},{\"metric\":\"leading power factor\",\"value\":\"0.9\",\"unit\":\"\"},{\"metric\":\"lagging power factor\",\"value\":\"0.9\",\"unit\":\"\"},{\"metric\":\"total harmonic distortion\",\"value\":\"<5\",\"unit\":\"%\"},{\"metric\":\"short-circuit ratio\",\"value\":\"2.5\",\"unit\":\"\"},{\"metric\":\"voltage dip\",\"value\":\"20\",\"unit\":\"%\"},{\"metric\":\"recovery time\",\"value\":\"120\",\"unit\":\"ms\"}],\"failures_and_iterations\":[\"0.8 power factor overcurrent trip\",\"current limiting strategy revised\",\"feed-forward term added\"],\"outcomes\":[\"control design fixed\",\"weak-grid test capability\",\"overcurrent trip resolved\"]}",
+ "result": {
+  "domains": [
+   "electrical and electronic engineering",
+   "energy and clean technology"
+  ],
+  "sub_domain": "grid-interactive power electronics",
+  "object_of_study": "grid-support inverter control",
+  "key_concepts": [
+   "fault ride-through",
+   "reactive power control",
+   "current limiting",
+   "weak grid",
+   "short-circuit ratio",
+   "total harmonic distortion",
+   "islanding detection",
+   "grid impedance"
+  ],
+  "baseline": [
+   "unity power factor control",
+   "120 ms voltage dip recovery",
+   "no ride-through capability",
+   "no reactive power capability",
+   "no grid simulator"
+  ],
+  "advances": [
+   "fault ride-through extension",
+   "reactive power capability",
+   "harmonic distortion reduction",
+   "weak-grid stability"
+  ],
+  "uncertainties": [
+   "inverter-grid impedance interaction",
+   "current limiting stability",
+   "islanding detection nuisance tripping",
+   "harmonic performance with reactive current",
+   "thermal behaviour during ride-through"
+  ],
+  "methods_and_activities": [
+   "control layer design",
+   "test rig construction",
+   "fault scenario testing",
+   "current limiting iteration",
+   "feed-forward term revision",
+   "weak-grid emulation"
+  ],
+  "materials_and_substances": [],
+  "equipment_and_tools": [
+   "bidirectional grid simulator",
+   "12-channel power analyser",
+   "programmable power supply",
+   "compressor inverter",
+   "heat pump controller"
+  ],
+  "measured_targets": [
+   {
+    "metric": "fault ride-through duration",
+    "value": ">=500",
+    "unit": "ms"
+   },
+   {
+    "metric": "leading power factor",
+    "value": "0.9",
+    "unit": ""
+   },
+   {
+    "metric": "lagging power factor",
+    "value": "0.9",
+    "unit": ""
+   },
+   {
+    "metric": "total harmonic distortion",
+    "value": "<5",
+    "unit": "%"
+   },
+   {
+    "metric": "short-circuit ratio",
+    "value": "2.5",
+    "unit": ""
+   },
+   {
+    "metric": "voltage dip",
+    "value": "20",
+    "unit": "%"
+   },
+   {
+    "metric": "recovery time",
+    "value": "120",
+    "unit": "ms"
+   }
+  ],
+  "failures_and_iterations": [
+   "0.8 power factor overcurrent trip",
+   "current limiting strategy revised",
+   "feed-forward term added"
+  ],
+  "outcomes": [
+   "control design fixed",
+   "weak-grid test capability",
+   "overcurrent trip resolved"
+  ]
+ }
+}

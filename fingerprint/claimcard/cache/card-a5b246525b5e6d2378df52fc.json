@@ -1,0 +1,144 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 53.9,
+ "usage": {
+  "completion_tokens": 6976,
+  "prompt_tokens": 1792,
+  "total_tokens": 8768,
+  "completion_tokens_details": {
+   "reasoning_tokens": 6218
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 1152
+ },
+ "user": "## Project name\nLive heat-error correction for fine boring of aluminium actuator blocks\n\n## Field of science or technology\nMachine-tool metrology and correction of heat-induced error: combining sensor data, lumped-capacitance thermal models, and CNC feedback control.\n\n## Knowledge at the start\nThe boring step targeted by this work was studied during October and November 2024. On a four-axis horizontal machining centre, finish boring 7075-T6 aluminium actuator blocks with an 18 mm bore and 0.012 mm diameter allowance showed a 42 µm diameter shift between a cold start and five hours of uninterrupted running. That figure came from an in-spindle touch probe (Nerida TS-90, UKAS-traceable calibration) checked against a reference ring on the shop floor. ISO 230-3:2020 supplied a test method, but it gave no compensation model. Compensation papers we examined claimed a 60–75% thermal-error reduction with lumped-capacitance models using spindle speed and coolant temperature; those results, however, were for steel, a 40 mm bore, 0.05 mm tolerance, and machines housed in temperature-controlled rooms. Our unit saw air temperatures move between 17 °C and 24 °C during a day, and we lacked any model linking ball-screw growth and spindle growth to the part's thermal condition. A linear warm-up correction trialled in November 2024 brought drift down to 26 µm, yet it failed to track daily changes.\n\n## Advance sought\nThe objective was a self-adjusting correction system, developed and proven to keep an 18 mm bore in 7075-T6 actuator blocks inside a ±5 µm band around nominal through an unmanned eight-hour production run, while air on the shop floor moved from 17 °C to 24 °C and only the first part was allowed to act as warm-up. Against October 2024, diameter drift had to fall from 42 µm to a 10 µm total band, and the 45-minute morning warm-up had to disappear. The system also needed to tell thermal growth apart from tool wear, which causes a similar but slower diameter change, and to apply correction without scrapping a part while it was being cut. Validation would be a capability trial on 60 parts across five days of production, requiring Cpk no lower than 1.67 for bore diameter and no parts outside tolerance because of heat drift. The model and sensor arrangement also had to be documented so that another machine could be commissioned without repeating the modelling.\n\n## Scientific or technological uncertainties\nThree issues remained open after the literature review and the November 2024 trials. The first was how much of the measured drift came from spindle growth, how much from ball-screw growth, and how much from expansion of the workpiece; for this machine and part those shares were unknown, and published models treated the spindle as dominant, while our 26 µm linear-offset trial indicated that this was not the full explanation. The second was whether a cheap sensor array — coolant temperature, thermocouples on spindle bearings, and one air-temperature probe — would provide enough observability to predict drift within ±3 µm, or whether linear-scale feedback would be necessary; prior sensor-fusion studies used scale feedback, which our machine does not have. The third was whether tool wear could be distinguished from heat drift when both cause bore diameter to change slowly. Without experiment a skilled engineer could not settle these points, because the thermal behaviour depends on this machine's structure, its duty cycle, and the airflow inside our plant, none of which generic models represent.\n\n## Work done to overcome the uncertainties\nTesting began on 13 January 2025 with a 12-hour instrumented run. Every 90 seconds we recorded bore diameter, coolant temperature, and readings from 24 thermocouples fixed to the machine structure. The record showed the ball-screw caused about 60% of the drift and the spindle only 25%, which contradicted the published assumption. A model built on that assumption on 3 February 2025 cut drift only to 31 µm. We next tried a lumped-capacitance model with separate time constants for screw and spindle; on 26 February 2025 it reached 18 µm, but it became unstable when the shop doors opened because the air-temperature step was read as a false spindle event. A first-order filter on air temperature, added on 19 March 2025, made the model stable at 14 µm. Another trial on 8 April 2025 confused tool wear with heat drift and overshot by 22 µm; we separated the two by introducing a spindle-load signal and a cut-by-cut regression, which was validated on 21 May 2025. The final capability run on 17 July 2025 held ±4.6 µm across 60 parts. Development closed on 25 July 2025, after which the compensation became a normal production setting.",
+ "raw_content": "{\n  \"domains\": [\n    \"manufacturing and process engineering\",\n    \"mechanical engineering\"\n  ],\n  \"sub_domain\": \"machine tool metrology\",\n  \"object_of_study\": \"thermal error compensation system\",\n  \"key_concepts\": [\n    \"thermal error compensation\",\n    \"lumped capacitance model\",\n    \"bore diameter drift\",\n    \"ball screw growth\",\n    \"spindle growth\",\n    \"sensor fusion\",\n    \"cnc feedback control\",\n    \"tool wear discrimination\"\n  ],\n  \"baseline\": [\n    \"iso 230-3 test method\",\n    \"no compensation model\",\n    \"lumped capacitance compensation\",\n    \"linear warm-up correction\",\n    \"42 µm diameter drift\"\n  ],\n  \"advances\": [\n    \"self-adjusting thermal correction\",\n    \"bore diameter within ±5 µm\",\n    \"tool wear separation\",\n    \"reusable commissioning procedure\"\n  ],\n  \"uncertainties\": [\n    \"spindle ball-screw workpiece drift share\",\n    \"sensor array observability\",\n    \"drift prediction within ±3 µm\",\n    \"tool wear versus thermal drift\",\n    \"linear-scale feedback necessity\"\n  ],\n  \"methods_and_activities\": [\n    \"instrumented machining run\",\n    \"thermocouple measurement\",\n    \"lumped capacitance modelling\",\n    \"first-order filtering\",\n    \"cut-by-cut regression\",\n    \"spindle load measurement\",\n    \"cnc feedback correction\",\n    \"capability trial\"\n  ],\n  \"materials_and_substances\": [\n    \"7075-t6 aluminium alloy\",\n    \"coolant\",\n    \"air\",\n    \"thermocouple data\",\n    \"bore diameter data\",\n    \"spindle load signal\"\n  ],\n  \"equipment_and_tools\": [\n    \"four-axis horizontal machining centre\",\n    \"in-spindle touch probe\",\n    \"reference ring\",\n    \"thermocouple\",\n    \"coolant temperature sensor\",\n    \"air temperature probe\",\n    \"spindle load sensor\",\n    \"cnc controller\"\n  ],\n  \"measured_targets\": [\n    {\n      \"metric\": \"bore diameter band\",\n      \"value\": \"±4.6\",\n      \"unit\": \"µm\"\n    },\n    {\n      \"metric\": \"bore diameter tolerance\",\n      \"value\": \"±5\",\n      \"unit\": \"µm\"\n    },\n    {\n      \"metric\": \"diameter drift\",\n      \"value\": \"42\",\n      \"unit\": \"µm\"\n    },\n    {\n      \"metric\": \"diameter drift target\",\n      \"value\": \"10\",\n      \"unit\": \"µm\"\n    },\n    {\n      \"metric\": \"process capability index\",\n      \"value\": \"1.67\",\n      \"unit\": \"\"\n    },\n    {\n      \"metric\": \"warm-up time\",\n      \"value\": \"45\",\n      \"unit\": \"minute\"\n    },\n    {\n      \"metric\": \"drift prediction accuracy\",\n      \"value\": \"±3\",\n      \"unit\": \"µm\"\n    },\n    {\n      \"metric\": \"air temperature range\",\n      \"value\": \"17-24\",\n      \"unit\": \"°c\"\n    }\n  ],\n  \"failures_and_iterations\": [\n    \"linear warm-up correction\",\n    \"spindle-dominant model\",\n    \"unfiltered air-temperature input\",\n    \"tool wear misclassification\"\n  ],\n  \"outcomes\": [\n    \"±4.6 µm bore diameter band\",\n    \"60-part capability run\",\n    \"ball-screw dominant thermal drift\",\n    \"spindle-load tool-wear separation\",\n    \"compensation as production setting\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "manufacturing and process engineering",
+   "mechanical engineering"
+  ],
+  "sub_domain": "machine tool metrology",
+  "object_of_study": "thermal error compensation system",
+  "key_concepts": [
+   "thermal error compensation",
+   "lumped capacitance model",
+   "bore diameter drift",
+   "ball screw growth",
+   "spindle growth",
+   "sensor fusion",
+   "cnc feedback control",
+   "tool wear discrimination"
+  ],
+  "baseline": [
+   "iso 230-3 test method",
+   "no compensation model",
+   "lumped capacitance compensation",
+   "linear warm-up correction",
+   "42 µm diameter drift"
+  ],
+  "advances": [
+   "self-adjusting thermal correction",
+   "bore diameter within ±5 µm",
+   "tool wear separation",
+   "reusable commissioning procedure"
+  ],
+  "uncertainties": [
+   "spindle ball-screw workpiece drift share",
+   "sensor array observability",
+   "drift prediction within ±3 µm",
+   "tool wear versus thermal drift",
+   "linear-scale feedback necessity"
+  ],
+  "methods_and_activities": [
+   "instrumented machining run",
+   "thermocouple measurement",
+   "lumped capacitance modelling",
+   "first-order filtering",
+   "cut-by-cut regression",
+   "spindle load measurement",
+   "cnc feedback correction",
+   "capability trial"
+  ],
+  "materials_and_substances": [
+   "7075-t6 aluminium alloy",
+   "coolant",
+   "air",
+   "thermocouple data",
+   "bore diameter data",
+   "spindle load signal"
+  ],
+  "equipment_and_tools": [
+   "four-axis horizontal machining centre",
+   "in-spindle touch probe",
+   "reference ring",
+   "thermocouple",
+   "coolant temperature sensor",
+   "air temperature probe",
+   "spindle load sensor",
+   "cnc controller"
+  ],
+  "measured_targets": [
+   {
+    "metric": "bore diameter band",
+    "value": "±4.6",
+    "unit": "µm"
+   },
+   {
+    "metric": "bore diameter tolerance",
+    "value": "±5",
+    "unit": "µm"
+   },
+   {
+    "metric": "diameter drift",
+    "value": "42",
+    "unit": "µm"
+   },
+   {
+    "metric": "diameter drift target",
+    "value": "10",
+    "unit": "µm"
+   },
+   {
+    "metric": "process capability index",
+    "value": "1.67",
+    "unit": ""
+   },
+   {
+    "metric": "warm-up time",
+    "value": "45",
+    "unit": "minute"
+   },
+   {
+    "metric": "drift prediction accuracy",
+    "value": "±3",
+    "unit": "µm"
+   },
+   {
+    "metric": "air temperature range",
+    "value": "17-24",
+    "unit": "°c"
+   }
+  ],
+  "failures_and_iterations": [
+   "linear warm-up correction",
+   "spindle-dominant model",
+   "unfiltered air-temperature input",
+   "tool wear misclassification"
+  ],
+  "outcomes": [
+   "±4.6 µm bore diameter band",
+   "60-part capability run",
+   "ball-screw dominant thermal drift",
+   "spindle-load tool-wear separation",
+   "compensation as production setting"
+  ]
+ }
+}

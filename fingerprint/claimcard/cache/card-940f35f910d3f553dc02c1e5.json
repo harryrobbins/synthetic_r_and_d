@@ -1,0 +1,148 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 39.5,
+ "usage": {
+  "completion_tokens": 7701,
+  "prompt_tokens": 1793,
+  "total_tokens": 9494,
+  "completion_tokens_details": {
+   "reasoning_tokens": 6896
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 1153
+ },
+ "user": "## Project name\nSelf-adjusting thaw cycle management for FrostLine F2 cold-weather heat pump\n\n## Field of science or technology\nControl-system development for heat pumps, sensing on the refrigerant circuit, and scheduling of reverse-cycle thaw cycles\n\n## Knowledge at the start\nOn 1 March 2024, our engineers examined EN 14825:2022, BS EN 14511-3:2018 and the defrost logic already fitted to the FrostLine F2. That starting logic had a 7-minute reverse-cycle thaw triggered when the coil dropped under −8 °C, plus a 45-minute cap between events. Our 2023 bench records showed capacity dropping by 18–23% between those thaws at 2 °C dry-bulb and 1 °C wet-bulb, with a 14% seasonal defrost energy surcharge at 87% relative humidity. Literature correlations for frost growth on louvered fins had been built from dry-coil data; they omitted the draining, wet behaviour expected in UK retrofit installations. No humidity signal, no forecast of when frosting began, and no adaptive finish were present in the old controller; after the reversing valve changed state it simply waited for a fixed delay. Resources available were a calibrated psychrometric chamber, a 2023 reference set covering 38 thaw cycles, and two FrostLine F2 test rigs. The unresolved point was whether inexpensive sensors could forecast the start of frosting and end each thaw sooner while leaving no lingering ice.\n\n## Advance sought\nWe aimed to create control software that reduced the seasonal defrost energy surcharge at 2 °C and 87% relative humidity from 14% to under 7%, maintained 95% of rated heating output between thaw events, and kept flow-temperature variation within 0.5 K. When work began, no off-the-shelf controller in the FrostLine F2 bracket merged humidity sensing, coil-temperature rate of change and adaptive finish; the quantified gap was forecasting frost 3–5 minutes sooner and completing a reverse-cycle thaw in no more than 3 minutes with under 2% frost residue. Our pass/fail thresholds were: a minimum of 90% correct thaw activations across 100 cycles, a maximum of two spurious activations in any 24-hour period, and no compressor shutdown at −5 °C outdoor temperature. This was a defined control law to be proven on the two instrumented rigs and later carried over to the FrostLine F4 platform, rather than a broad product upgrade. A successful outcome meant a reproducible test result, not a commercial assertion.\n\n## Scientific or technological uncertainties\nThree engineering questions remained unresolved at the beginning. The first was whether a thermistor attached to the fin surface, together with a heated capacitive humidity element, could foresee frosting 3–5 minutes ahead of coil saturation. The old logic used return-air temperature alone, and literature correlations treated fins as dry; wet fins at 6–8 °C and 70–80% relative humidity might therefore produce false alarms. Second, would a 3-minute reverse-cycle thaw eliminate lingering ice without moving oil or tripping the compressor? The maker's 7-minute cycle existed to safeguard the compressor, and short-cycle behaviour at low outdoor temperature was undocumented. Third, could the software tell coil frost apart from ice in the drain pan while recovering? Pan ice looks like a cold coil and might provoke repeated thaw cycles. None of these was a market or commercial risk: chamber access and a certification path already existed. The sensor physics and the rule for ending a thaw, however, had to be settled empirically.\n\n## Work done to overcome the uncertainties\nActivity began on 4 March 2024. Hypothesis Q1, that coil-to-air ΔT by itself would forecast frost, was rejected in May: at 6 °C and 70% relative humidity it caused six spurious thaws within 10 hours. We moved to Q2, which added humidity and dT/dt. The June chamber trial reached 82% correct forecasting at 2 °C and 87% relative humidity, yet still produced three false activations in 10 hours. During August a wind-tunnel apparatus spanning −2 °C to 8 °C was constructed; a 2.5-minute reverse cycle left 12% residual frost. Introducing a 30-second pause with the compressor switched off before reversal brought residue under 2% by 12 September. The October field test failed because condensation formed on the humidity sensor at 0 °C, generating nine false activations; on 4 November a heated capacitive element replaced it. By January 2025 the algorithm combined a 45-second pause, a 3-minute reverse cycle and adaptive termination. Research and development ended on 14 February 2025 after the pass criteria were satisfied over 112 cycles; standard integration, certification work and transfer to FrostLine F4 started on 17 February 2025.",
+ "raw_content": "{\n  \"domains\": [\"mechanical engineering\", \"energy and clean technology\"],\n  \"sub_domain\": \"heat pump defrost control\",\n  \"object_of_study\": \"heat pump defrost controller\",\n  \"key_concepts\": [\n    \"reverse-cycle defrost\",\n    \"adaptive defrost termination\",\n    \"frost forecasting\",\n    \"humidity sensing\",\n    \"coil temperature derivative\",\n    \"compressor short-cycle protection\",\n    \"drain pan ice detection\",\n    \"flow temperature stability\"\n  ],\n  \"baseline\": [\n    \"fixed 7-minute reverse-cycle defrost\",\n    \"45-minute defrost interval cap\",\n    \"return-air temperature control\",\n    \"dry-fin frost correlation\",\n    \"14% defrost energy surcharge\"\n  ],\n  \"advances\": [\n    \"defrost energy surcharge under 7%\",\n    \"frost prediction 3-5 minutes ahead\",\n    \"reverse-cycle thaw under 3 minutes\",\n    \"residual frost under 2%\"\n  ],\n  \"uncertainties\": [\n    \"sensor-based frost forecasting\",\n    \"wet-fin false alarm\",\n    \"short-cycle compressor and oil risk\",\n    \"drain pan ice discrimination\",\n    \"humidity sensor condensation\"\n  ],\n  \"methods_and_activities\": [\n    \"psychrometric chamber trial\",\n    \"wind tunnel test\",\n    \"field test\",\n    \"reverse-cycle defrost experiment\",\n    \"compressor-off pause test\",\n    \"heated humidity sensor substitution\",\n    \"adaptive termination algorithm development\",\n    \"cycle validation\"\n  ],\n  \"materials_and_substances\": [\n    \"frost\",\n    \"ice\",\n    \"condensate\",\n    \"refrigerant\",\n    \"compressor oil\",\n    \"reference defrost cycle dataset\",\n    \"psychrometric test data\",\n    \"field test data\"\n  ],\n  \"equipment_and_tools\": [\n    \"psychrometric chamber\",\n    \"wind tunnel\",\n    \"instrumented heat pump rig\",\n    \"fin thermistor\",\n    \"heated capacitive humidity sensor\",\n    \"reversing valve\",\n    \"compressor\",\n    \"adaptive defrost algorithm\"\n  ],\n  \"measured_targets\": [\n    {\n      \"metric\": \"seasonal defrost energy surcharge\",\n      \"value\": \"under 7\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"frost prediction lead time\",\n      \"value\": \"3-5\",\n      \"unit\": \"minutes\"\n    },\n    {\n      \"metric\": \"reverse-cycle thaw duration\",\n      \"value\": \"3\",\n      \"unit\": \"minutes\"\n    },\n    {\n      \"metric\": \"residual frost\",\n      \"value\": \"2\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"rated heating output\",\n      \"value\": \"95\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"flow temperature variation\",\n      \"value\": \"0.5\",\n      \"unit\": \"k\"\n    },\n    {\n      \"metric\": \"correct thaw activations\",\n      \"value\": \"90\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"spurious activations\",\n      \"value\": \"2\",\n      \"unit\": \"per 24 hours\"\n    }\n  ],\n  \"failures_and_iterations\": [\n    \"coil-air temperature difference only rejected\",\n    \"humidity and temperature derivative added\",\n    \"12% frost after 2.5-minute cycle\",\n    \"unheated humidity sensor condensation\",\n    \"heated humidity sensor adopted\",\n    \"compressor-off pause added\"\n  ],\n  \"outcomes\": [\n    \"pass criteria met over 112 cycles\",\n    \"residual frost under 2%\",\n    \"heated sensor eliminated condensation faults\",\n    \"adaptive defrost termination validated\",\n    \"compressor shutdown avoided at -5 c\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "mechanical engineering",
+   "energy and clean technology"
+  ],
+  "sub_domain": "heat pump defrost control",
+  "object_of_study": "heat pump defrost controller",
+  "key_concepts": [
+   "reverse-cycle defrost",
+   "adaptive defrost termination",
+   "frost forecasting",
+   "humidity sensing",
+   "coil temperature derivative",
+   "compressor short-cycle protection",
+   "drain pan ice detection",
+   "flow temperature stability"
+  ],
+  "baseline": [
+   "fixed 7-minute reverse-cycle defrost",
+   "45-minute defrost interval cap",
+   "return-air temperature control",
+   "dry-fin frost correlation",
+   "14% defrost energy surcharge"
+  ],
+  "advances": [
+   "defrost energy surcharge under 7%",
+   "frost prediction 3-5 minutes ahead",
+   "reverse-cycle thaw under 3 minutes",
+   "residual frost under 2%"
+  ],
+  "uncertainties": [
+   "sensor-based frost forecasting",
+   "wet-fin false alarm",
+   "short-cycle compressor and oil risk",
+   "drain pan ice discrimination",
+   "humidity sensor condensation"
+  ],
+  "methods_and_activities": [
+   "psychrometric chamber trial",
+   "wind tunnel test",
+   "field test",
+   "reverse-cycle defrost experiment",
+   "compressor-off pause test",
+   "heated humidity sensor substitution",
+   "adaptive termination algorithm development",
+   "cycle validation"
+  ],
+  "materials_and_substances": [
+   "frost",
+   "ice",
+   "condensate",
+   "refrigerant",
+   "compressor oil",
+   "reference defrost cycle dataset",
+   "psychrometric test data",
+   "field test data"
+  ],
+  "equipment_and_tools": [
+   "psychrometric chamber",
+   "wind tunnel",
+   "instrumented heat pump rig",
+   "fin thermistor",
+   "heated capacitive humidity sensor",
+   "reversing valve",
+   "compressor",
+   "adaptive defrost algorithm"
+  ],
+  "measured_targets": [
+   {
+    "metric": "seasonal defrost energy surcharge",
+    "value": "under 7",
+    "unit": "%"
+   },
+   {
+    "metric": "frost prediction lead time",
+    "value": "3-5",
+    "unit": "minutes"
+   },
+   {
+    "metric": "reverse-cycle thaw duration",
+    "value": "3",
+    "unit": "minutes"
+   },
+   {
+    "metric": "residual frost",
+    "value": "2",
+    "unit": "%"
+   },
+   {
+    "metric": "rated heating output",
+    "value": "95",
+    "unit": "%"
+   },
+   {
+    "metric": "flow temperature variation",
+    "value": "0.5",
+    "unit": "k"
+   },
+   {
+    "metric": "correct thaw activations",
+    "value": "90",
+    "unit": "%"
+   },
+   {
+    "metric": "spurious activations",
+    "value": "2",
+    "unit": "per 24 hours"
+   }
+  ],
+  "failures_and_iterations": [
+   "coil-air temperature difference only rejected",
+   "humidity and temperature derivative added",
+   "12% frost after 2.5-minute cycle",
+   "unheated humidity sensor condensation",
+   "heated humidity sensor adopted",
+   "compressor-off pause added"
+  ],
+  "outcomes": [
+   "pass criteria met over 112 cycles",
+   "residual frost under 2%",
+   "heated sensor eliminated condensation faults",
+   "adaptive defrost termination validated",
+   "compressor shutdown avoided at -5 c"
+  ]
+ }
+}

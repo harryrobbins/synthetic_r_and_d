@@ -1,0 +1,142 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 49.4,
+ "usage": {
+  "completion_tokens": 6539,
+  "prompt_tokens": 1398,
+  "total_tokens": 7937,
+  "completion_tokens_details": {
+   "reasoning_tokens": 5825
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 758
+ },
+ "user": "## Project name\nCalibrated evaluation for retrieval-augmented document question answering\n\n## Field of science or technology\nData science – evaluation and calibration of retrieval-augmented answers\n\n## Knowledge at the start\nIn April 2023 the baseline evaluator relied on exact match and a BLEU-style overlap measure applied to 1,200 question–answer pairs. Agreement with human judgement of correctness stood at only κ=0.41, and 18% of accepted answers contained claims unsupported by the cited passages. Published LLM-as-judge methods using pairwise preference showed position bias of 6–11% and weak agreement on numeric answers; published rubric prompting improved agreement on open text but not on table arithmetic. Our documents mixed tables, clauses and prose, and the annotation set had been produced by three annotators with uneven coverage, with the result that no published calibration method yielded a confidence interval that held on our data.\n\n## Advance sought\nWe sought a calibrated evaluator that would combine human-labelled rubrics, a small language-model judge and a confidence model capable of flagging unsupported claims. The measurable gap was defined as κ of at least 0.75 against human labels, unsupported-claim recall of at least 90%, a false-positive rate of no more than 10% and throughput of at least 20 questions/s on CPU. This was not a prompt change: the advance required table-aware features, an abstention policy and a calibration layer trained on our own annotation set. The published judge methods did not offer the combination of agreement, throughput and numeric-table reliability that our evaluation workflow demanded.\n\n## Scientific or technological uncertainties\nIt was uncertain whether calibration would transfer across document types, because our human labels were clustered by three annotators and 40% of the questions required table arithmetic. Published judge-debiasing methods reduced position bias but did not address numeric reasoning errors, and we could not predict whether a distilled judge would retain agreement on rare clauses. The interaction between abstention, confidence thresholds and unsupported-claim detection had not been characterised. Nor did we know whether throughput on CPU could reach the target without sacrificing the table-aware features on which agreement depended.\n\n## Work done to overcome the uncertainties\nThe hypothesis was that a distilled judge with table-aware features and an abstention policy would outperform pairwise prompting on both agreement and throughput. A pairwise judge built in June 2023 displayed 9% position bias and κ=0.52. Rubric prompting, introduced in September, raised κ to 0.61 but unsupported-claim recall fell to 68%. A two-model ensemble with abstention, trialled in December, reached κ=0.71 but throughput of only 4 questions/s. In March 2024 a distilled 1.1-billion-parameter judge with table-aware features achieved κ=0.78, 91% unsupported-claim recall and 22 questions/s on CPU. R&D stopped on 18 April 2024; dashboarding, sampling checks and routine monitoring followed.",
+ "raw_content": "{\n  \"domains\": [\"data science and machine learning\"],\n  \"sub_domain\": \"retrieval-augmented answer evaluation\",\n  \"object_of_study\": \"calibrated answer evaluator\",\n  \"key_concepts\": [\n    \"retrieval-augmented question answering\",\n    \"answer correctness evaluation\",\n    \"judge calibration\",\n    \"human label agreement\",\n    \"unsupported claim detection\",\n    \"table-aware feature\",\n    \"abstention policy\",\n    \"distilled language model judge\"\n  ],\n  \"baseline\": [\n    \"exact match evaluation\",\n    \"bleu-style overlap measure\",\n    \"pairwise language model judge\",\n    \"human agreement kappa 0.41\",\n    \"unsupported answer rate 18%\"\n  ],\n  \"advances\": [\n    \"human agreement kappa 0.75\",\n    \"unsupported-claim recall 90%\",\n    \"false-positive rate 10%\",\n    \"cpu throughput 20 questions/s\"\n  ],\n  \"uncertainties\": [\n    \"calibration transfer across document type\",\n    \"rare clause judge agreement\",\n    \"numeric reasoning judge error\",\n    \"abstention and confidence threshold interaction\",\n    \"cpu throughput with table-aware feature\"\n  ],\n  \"methods_and_activities\": [\n    \"human annotation\",\n    \"pairwise language model judging\",\n    \"rubric prompting\",\n    \"two-model ensembling\",\n    \"abstention policy\",\n    \"model distillation\",\n    \"table-aware feature engineering\",\n    \"calibration layer training\"\n  ],\n  \"materials_and_substances\": [\n    \"question-answer pair\",\n    \"human label\",\n    \"document passage\",\n    \"table\",\n    \"prose text\",\n    \"annotation set\",\n    \"rubric\",\n    \"numeric answer\"\n  ],\n  \"equipment_and_tools\": [\n    \"language model judge\",\n    \"distilled 1.1-billion-parameter judge\",\n    \"pairwise preference judge\",\n    \"two-model ensemble\",\n    \"confidence model\",\n    \"calibration layer\",\n    \"cpu inference\"\n  ],\n  \"measured_targets\": [\n    {\"metric\": \"minimum human agreement kappa\", \"value\": \"0.75\", \"unit\": \"\"},\n    {\"metric\": \"minimum unsupported-claim recall\", \"value\": \"90\", \"unit\": \"%\"},\n    {\"metric\": \"maximum false-positive rate\", \"value\": \"10\", \"unit\": \"%\"},\n    {\"metric\": \"minimum cpu throughput\", \"value\": \"20\", \"unit\": \"questions/s\"},\n    {\"metric\": \"achieved human agreement kappa\", \"value\": \"0.78\", \"unit\": \"\"},\n    {\"metric\": \"achieved unsupported-claim recall\", \"value\": \"91\", \"unit\": \"%\"},\n    {\"metric\": \"achieved cpu throughput\", \"value\": \"22\", \"unit\": \"questions/s\"},\n    {\"metric\": \"baseline human agreement kappa\", \"value\": \"0.41\", \"unit\": \"\"}\n  ],\n  \"failures_and_iterations\": [\n    \"pairwise preference judge abandoned\",\n    \"rubric prompting revised\",\n    \"two-model ensemble abandoned\"\n  ],\n  \"outcomes\": [\n    \"human agreement kappa 0.78\",\n    \"unsupported-claim recall 91%\",\n    \"cpu throughput 22 questions/s\",\n    \"table-aware distilled judge\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "data science and machine learning"
+  ],
+  "sub_domain": "retrieval-augmented answer evaluation",
+  "object_of_study": "calibrated answer evaluator",
+  "key_concepts": [
+   "retrieval-augmented question answering",
+   "answer correctness evaluation",
+   "judge calibration",
+   "human label agreement",
+   "unsupported claim detection",
+   "table-aware feature",
+   "abstention policy",
+   "distilled language model judge"
+  ],
+  "baseline": [
+   "exact match evaluation",
+   "bleu-style overlap measure",
+   "pairwise language model judge",
+   "human agreement kappa 0.41",
+   "unsupported answer rate 18%"
+  ],
+  "advances": [
+   "human agreement kappa 0.75",
+   "unsupported-claim recall 90%",
+   "false-positive rate 10%",
+   "cpu throughput 20 questions/s"
+  ],
+  "uncertainties": [
+   "calibration transfer across document type",
+   "rare clause judge agreement",
+   "numeric reasoning judge error",
+   "abstention and confidence threshold interaction",
+   "cpu throughput with table-aware feature"
+  ],
+  "methods_and_activities": [
+   "human annotation",
+   "pairwise language model judging",
+   "rubric prompting",
+   "two-model ensembling",
+   "abstention policy",
+   "model distillation",
+   "table-aware feature engineering",
+   "calibration layer training"
+  ],
+  "materials_and_substances": [
+   "question-answer pair",
+   "human label",
+   "document passage",
+   "table",
+   "prose text",
+   "annotation set",
+   "rubric",
+   "numeric answer"
+  ],
+  "equipment_and_tools": [
+   "language model judge",
+   "distilled 1.1-billion-parameter judge",
+   "pairwise preference judge",
+   "two-model ensemble",
+   "confidence model",
+   "calibration layer",
+   "cpu inference"
+  ],
+  "measured_targets": [
+   {
+    "metric": "minimum human agreement kappa",
+    "value": "0.75",
+    "unit": ""
+   },
+   {
+    "metric": "minimum unsupported-claim recall",
+    "value": "90",
+    "unit": "%"
+   },
+   {
+    "metric": "maximum false-positive rate",
+    "value": "10",
+    "unit": "%"
+   },
+   {
+    "metric": "minimum cpu throughput",
+    "value": "20",
+    "unit": "questions/s"
+   },
+   {
+    "metric": "achieved human agreement kappa",
+    "value": "0.78",
+    "unit": ""
+   },
+   {
+    "metric": "achieved unsupported-claim recall",
+    "value": "91",
+    "unit": "%"
+   },
+   {
+    "metric": "achieved cpu throughput",
+    "value": "22",
+    "unit": "questions/s"
+   },
+   {
+    "metric": "baseline human agreement kappa",
+    "value": "0.41",
+    "unit": ""
+   }
+  ],
+  "failures_and_iterations": [
+   "pairwise preference judge abandoned",
+   "rubric prompting revised",
+   "two-model ensemble abandoned"
+  ],
+  "outcomes": [
+   "human agreement kappa 0.78",
+   "unsupported-claim recall 91%",
+   "cpu throughput 22 questions/s",
+   "table-aware distilled judge"
+  ]
+ }
+}

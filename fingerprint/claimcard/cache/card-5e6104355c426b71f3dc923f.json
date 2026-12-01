@@ -1,0 +1,142 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 46.4,
+ "usage": {
+  "completion_tokens": 9139,
+  "prompt_tokens": 1492,
+  "total_tokens": 10631,
+  "completion_tokens_details": {
+   "reasoning_tokens": 8383
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 852
+ },
+ "user": "## Project name\nAdaptive Fixturing System for Thin-Wall Aluminium Machining\n\n## Field of science or technology\nMechanical engineering: fixture design, machining dynamics and vibration control for thin-wall components\n\n## Knowledge at the start\nAt the start of the project in October 2024, we machined thin-wall aluminium housings with a wall thickness of 2 mm using static fixtures and manual clamps. The process suffered from workpiece deflection and chatter, producing a scrap rate of 18% and a cycle time of 45 minutes; wall thickness tolerance was ±0.05 mm and surface finish Ra 3.2 µm. Published work on adaptive fixturing is largely aimed at large aerospace structures, and we found no reliable data for small batch sizes of 20 to 50 parts. A competent mechanical engineer could not readily predict whether a low-cost pneumatic adaptive fixture with closed-loop force control would stabilise our specific geometry. The interaction between clamping force, tool path and part stiffness was not characterised, and we did not know whether the achievable improvement would justify the added complexity.\n\n## Advance sought\nWe aimed to develop an adaptive fixturing system that would reduce scrap from 18% to below 5%, cut cycle time from 45 minutes to 30 minutes, and achieve a wall thickness tolerance of ±0.03 mm with surface finish Ra 1.6 µm on 2 mm aluminium housings. The system would use pneumatic actuators and piezoelectric sensors to adjust clamping force in real time during machining. We also sought to demonstrate a repeatable setup that could be used across at least three part variants without manual re-tuning. The measurable advance was a stable machining process with vibration amplitude reduced by at least 40% compared with the static fixture baseline, verified on production-representative parts.\n\n## Scientific or technological uncertainties\nThe principal uncertainty was whether a closed-loop adaptive fixture could respond quickly enough to suppress chatter in thin-wall aluminium, given actuator latency and sensor noise. We did not know the optimal number and placement of actuators, nor how clamping force should vary with tool position and spindle speed. The dynamic stiffness of the fixture-part system was difficult to model because it changed as material was removed. There was also uncertainty about whether the control algorithm could cope with batch-to-batch variation in aluminium temper and residual stress. A competent engineer could not readily resolve these points from published literature because most adaptive fixture studies use different part geometries and much larger batch sizes; we needed to build and test a representative rig to establish whether the concept was viable within our production constraints.\n\n## Work done to overcome the uncertainties\nWork started in October 2024 with a test rig representing a production housing, fitted with eight pneumatic actuators and four piezoelectric sensors. The first control trial in November 2024 failed because actuator lag of about 60 ms caused the controller to amplify chatter rather than suppress it. We redesigned the manifold to reduce pneumatic delay and retuned the control loop with a proportional-integral-derivative scheme, which brought latency below 20 ms. In January 2025, vibration amplitude fell by 35% but scrap remained at 12%. A February 2025 trial using three part variants showed that actuator placement needed to follow the tool path; we added two movable actuators. By March 2025, scrap reached 4.5% and cycle time 32 minutes. The design was frozen in April 2025 and implemented on two machining centres; R&D stopped in May 2025 when the process was handed to production.",
+ "raw_content": "{\n  \"domains\": [\"mechanical engineering\", \"manufacturing and process engineering\"],\n  \"sub_domain\": \"fixture design\",\n  \"object_of_study\": \"adaptive fixturing system\",\n  \"key_concepts\": [\n    \"thin-wall aluminium machining\",\n    \"adaptive fixture\",\n    \"closed-loop force control\",\n    \"piezoelectric sensor\",\n    \"pneumatic actuator\",\n    \"chatter suppression\",\n    \"vibration control\",\n    \"machining dynamics\"\n  ],\n  \"baseline\": [\n    \"static fixture\",\n    \"manual clamp\",\n    \"workpiece deflection\",\n    \"chatter\",\n    \"scrap rate 18 percent\"\n  ],\n  \"advances\": [\n    \"scrap below 5 percent\",\n    \"30 minute cycle time\",\n    \"wall thickness tolerance 0.03 mm\",\n    \"vibration reduction 40 percent\"\n  ],\n  \"uncertainties\": [\n    \"actuator latency versus chatter suppression\",\n    \"optimal actuator number and placement\",\n    \"clamping force schedule\",\n    \"dynamic stiffness during material removal\",\n    \"batch variation in aluminium temper\"\n  ],\n  \"methods_and_activities\": [\n    \"test rig construction\",\n    \"closed-loop control tuning\",\n    \"proportional integral derivative control\",\n    \"manifold redesign\",\n    \"vibration measurement\",\n    \"machining trial\",\n    \"actuator placement adjustment\",\n    \"multi-variant testing\"\n  ],\n  \"materials_and_substances\": [\n    \"aluminium\",\n    \"thin-wall aluminium\",\n    \"aluminium temper\"\n  ],\n  \"equipment_and_tools\": [\n    \"test rig\",\n    \"pneumatic actuator\",\n    \"piezoelectric sensor\",\n    \"movable actuator\",\n    \"pneumatic manifold\",\n    \"machining centre\",\n    \"proportional integral derivative controller\"\n  ],\n  \"measured_targets\": [\n    {\n      \"metric\": \"wall thickness\",\n      \"value\": \"2\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"metric\": \"wall thickness tolerance\",\n      \"value\": \"±0.05 to ±0.03\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"metric\": \"surface roughness\",\n      \"value\": \"3.2 to 1.6\",\n      \"unit\": \"µm\"\n    },\n    {\n      \"metric\": \"scrap rate\",\n      \"value\": \"18 to 4.5\",\n      \"unit\": \"percent\"\n    },\n    {\n      \"metric\": \"cycle time\",\n      \"value\": \"45 to 32\",\n      \"unit\": \"minute\"\n    },\n    {\n      \"metric\": \"vibration amplitude reduction\",\n      \"value\": \"35 to 40\",\n      \"unit\": \"percent\"\n    },\n    {\n      \"metric\": \"actuator latency\",\n      \"value\": \"60 to below 20\",\n      \"unit\": \"ms\"\n    },\n    {\n      \"metric\": \"batch size\",\n      \"value\": \"20 to 50\",\n      \"unit\": \"part\"\n    }\n  ],\n  \"failures_and_iterations\": [\n    \"initial control trial failure\",\n    \"actuator lag 60 ms\",\n    \"manifold redesign\",\n    \"fixed actuator placement abandoned\",\n    \"control loop retuning\",\n    \"scrap at 12 percent\"\n  ],\n  \"outcomes\": [\n    \"latency below 20 ms\",\n    \"scrap rate 4.5 percent\",\n    \"cycle time 32 minutes\",\n    \"vibration amplitude reduction 35 percent\",\n    \"production implementation\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "mechanical engineering",
+   "manufacturing and process engineering"
+  ],
+  "sub_domain": "fixture design",
+  "object_of_study": "adaptive fixturing system",
+  "key_concepts": [
+   "thin-wall aluminium machining",
+   "adaptive fixture",
+   "closed-loop force control",
+   "piezoelectric sensor",
+   "pneumatic actuator",
+   "chatter suppression",
+   "vibration control",
+   "machining dynamics"
+  ],
+  "baseline": [
+   "static fixture",
+   "manual clamp",
+   "workpiece deflection",
+   "chatter",
+   "scrap rate 18 percent"
+  ],
+  "advances": [
+   "scrap below 5 percent",
+   "30 minute cycle time",
+   "wall thickness tolerance 0.03 mm",
+   "vibration reduction 40 percent"
+  ],
+  "uncertainties": [
+   "actuator latency versus chatter suppression",
+   "optimal actuator number and placement",
+   "clamping force schedule",
+   "dynamic stiffness during material removal",
+   "batch variation in aluminium temper"
+  ],
+  "methods_and_activities": [
+   "test rig construction",
+   "closed-loop control tuning",
+   "proportional integral derivative control",
+   "manifold redesign",
+   "vibration measurement",
+   "machining trial",
+   "actuator placement adjustment",
+   "multi-variant testing"
+  ],
+  "materials_and_substances": [
+   "aluminium",
+   "thin-wall aluminium",
+   "aluminium temper"
+  ],
+  "equipment_and_tools": [
+   "test rig",
+   "pneumatic actuator",
+   "piezoelectric sensor",
+   "movable actuator",
+   "pneumatic manifold",
+   "machining centre",
+   "proportional integral derivative controller"
+  ],
+  "measured_targets": [
+   {
+    "metric": "wall thickness",
+    "value": "2",
+    "unit": "mm"
+   },
+   {
+    "metric": "wall thickness tolerance",
+    "value": "±0.05 to ±0.03",
+    "unit": "mm"
+   },
+   {
+    "metric": "surface roughness",
+    "value": "3.2 to 1.6",
+    "unit": "µm"
+   },
+   {
+    "metric": "scrap rate",
+    "value": "18 to 4.5",
+    "unit": "percent"
+   },
+   {
+    "metric": "cycle time",
+    "value": "45 to 32",
+    "unit": "minute"
+   },
+   {
+    "metric": "vibration amplitude reduction",
+    "value": "35 to 40",
+    "unit": "percent"
+   },
+   {
+    "metric": "actuator latency",
+    "value": "60 to below 20",
+    "unit": "ms"
+   },
+   {
+    "metric": "batch size",
+    "value": "20 to 50",
+    "unit": "part"
+   }
+  ],
+  "failures_and_iterations": [
+   "initial control trial failure",
+   "actuator lag 60 ms",
+   "manifold redesign",
+   "fixed actuator placement abandoned",
+   "control loop retuning",
+   "scrap at 12 percent"
+  ],
+  "outcomes": [
+   "latency below 20 ms",
+   "scrap rate 4.5 percent",
+   "cycle time 32 minutes",
+   "vibration amplitude reduction 35 percent",
+   "production implementation"
+  ]
+ }
+}

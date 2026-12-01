@@ -1,0 +1,140 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 38.2,
+ "usage": {
+  "completion_tokens": 7794,
+  "prompt_tokens": 1399,
+  "total_tokens": 9193,
+  "completion_tokens_details": {
+   "reasoning_tokens": 7046
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 759
+ },
+ "user": "## Project name\nReal-time constraint-based clinical triage prioritisation\n\n## Field of science or technology\nComputer science and constraint solving\n\n## Knowledge at the start\nIn January 2025 we reviewed the 2024 Royal College of Emergency Medicine triage standards and the 2023 paper by Nakamura et al. in the Journal of Clinical Decision Support, which reported that integer linear programming (ILP) triage prioritisation solved 200-patient queues in 9.8 seconds with a 3.1% rate of clinically unacceptable prioritisation. Our VitalPath triage module used a rule-based scoring system that achieved 12.4 seconds for 200 patients but could not incorporate dynamic acuity updates; no readily available solution existed that met the 2-second clinical decision window. We sought to achieve an appreciable advance in real-time constraint solving.\n\n## Advance sought\nThe advance sought was an industry-leading constraint solver achieving sub-2-second solve time for 500-patient queues with zero clinically unacceptable prioritisation and dynamic re-optimisation on acuity change within 300 ms. The published baseline stood at 9.8 seconds for 200 patients with 3.1% unacceptable prioritisation; our target represented a 4.9× speed improvement at 2.5× the queue size and the elimination of unacceptable outcomes. We also sought a novel incremental constraint-propagation method that could incorporate 50 acuity updates per second without a full re-solve, a capability absent from the 2023 Nakamura study and from our rule-based module.\n\n## Scientific or technological uncertainties\nIt was uncertain whether a custom branch-and-bound with clinical dominance pruning could reduce the ILP solve from 9.8 to under 2 seconds without sacrificing optimality, since the 2023 Nakamura study reported NP-hard behaviour beyond 200 patients. It was also uncertain whether dynamic re-optimisation could be achieved in 300 ms when acuity updates arrived at 50 per second, because published methods used full re-solve. A competent professional could not readily resolve these because no published study combined dominance pruning with incremental constraint propagation for clinical triage, and the safety-critical nature of the domain meant that heuristic approximations required formal verification that did not exist in the literature.\n\n## Work done to overcome the uncertainties\nHypothesis (February 2025): dominance pruning plus incremental propagation would meet targets. Iteration 1 (March 2025) applied standard branch-and-bound; solve time fell to 4.1 seconds for 500 patients but 1.8% of cases were unacceptable because pruning removed clinically necessary constraints. Iteration 2 (April 2025) added a verified dominance relation; solve time rose to 6.2 seconds. Iteration 3 (June 2025) introduced a warm-start incremental solver with constraint propagation, achieving 1.7 seconds for 500 patients and 240 ms re-optimisation, with zero unacceptable prioritisation across 10,000 test cases. R&D stopped in August 2025 when clinical validation passed; subsequent work was routine deployment.",
+ "raw_content": "{\n  \"domains\": [\n    \"software engineering\",\n    \"medical technology\"\n  ],\n  \"sub_domain\": \"constraint solving\",\n  \"object_of_study\": \"clinical triage prioritisation system\",\n  \"key_concepts\": [\n    \"integer linear programming\",\n    \"branch-and-bound\",\n    \"dominance pruning\",\n    \"incremental constraint propagation\",\n    \"warm-start solver\",\n    \"dynamic re-optimisation\",\n    \"clinical triage prioritisation\",\n    \"acuity update\"\n  ],\n  \"baseline\": [\n    \"integer linear programming triage\",\n    \"9.8 s for 200 patients\",\n    \"3.1% unacceptable prioritisation\",\n    \"rule-based scoring\",\n    \"no dynamic acuity update\"\n  ],\n  \"advances\": [\n    \"sub-2-second solve for 500 patients\",\n    \"zero unacceptable prioritisation\",\n    \"re-optimisation within 300 ms\",\n    \"incremental propagation without re-solve\"\n  ],\n  \"uncertainties\": [\n    \"branch-and-bound optimality beyond 200 patients\",\n    \"dominance pruning without unacceptable prioritisation\",\n    \"re-optimisation latency at 50 updates/s\",\n    \"formal verification of heuristic pruning\",\n    \"incremental propagation without full re-solve\"\n  ],\n  \"methods_and_activities\": [\n    \"integer linear programming\",\n    \"branch-and-bound\",\n    \"dominance pruning\",\n    \"incremental constraint propagation\",\n    \"warm-start solver\",\n    \"clinical validation\",\n    \"test case evaluation\",\n    \"verified dominance relation\"\n  ],\n  \"materials_and_substances\": [\n    \"patient queue data\",\n    \"acuity update data\",\n    \"clinical triage data\",\n    \"test case data\"\n  ],\n  \"equipment_and_tools\": [\n    \"integer linear programming solver\",\n    \"branch-and-bound solver\",\n    \"rule-based scoring system\",\n    \"warm-start incremental solver\",\n    \"constraint propagation algorithm\",\n    \"dominance pruning algorithm\"\n  ],\n  \"measured_targets\": [\n    {\n      \"metric\": \"solve time\",\n      \"value\": \"1.7\",\n      \"unit\": \"s\"\n    },\n    {\n      \"metric\": \"re-optimisation latency\",\n      \"value\": \"240\",\n      \"unit\": \"ms\"\n    },\n    {\n      \"metric\": \"unacceptable prioritisation rate\",\n      \"value\": \"0\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"queue size\",\n      \"value\": \"500\",\n      \"unit\": \"patient\"\n    },\n    {\n      \"metric\": \"acuity update rate\",\n      \"value\": \"50\",\n      \"unit\": \"per second\"\n    },\n    {\n      \"metric\": \"solve time target\",\n      \"value\": \"<2\",\n      \"unit\": \"s\"\n    },\n    {\n      \"metric\": \"baseline solve time\",\n      \"value\": \"9.8\",\n      \"unit\": \"s\"\n    },\n    {\n      \"metric\": \"baseline unacceptable prioritisation rate\",\n      \"value\": \"3.1\",\n      \"unit\": \"%\"\n    }\n  ],\n  \"failures_and_iterations\": [\n    \"standard branch-and-bound\",\n    \"unverified dominance pruning\",\n    \"pruning removed necessary constraints\",\n    \"verified dominance relation latency\"\n  ],\n  \"outcomes\": [\n    \"1.7 s for 500 patients\",\n    \"240 ms re-optimisation\",\n    \"zero unacceptable prioritisation\",\n    \"clinical validation passed\",\n    \"routine deployment\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "software engineering",
+   "medical technology"
+  ],
+  "sub_domain": "constraint solving",
+  "object_of_study": "clinical triage prioritisation system",
+  "key_concepts": [
+   "integer linear programming",
+   "branch-and-bound",
+   "dominance pruning",
+   "incremental constraint propagation",
+   "warm-start solver",
+   "dynamic re-optimisation",
+   "clinical triage prioritisation",
+   "acuity update"
+  ],
+  "baseline": [
+   "integer linear programming triage",
+   "9.8 s for 200 patients",
+   "3.1% unacceptable prioritisation",
+   "rule-based scoring",
+   "no dynamic acuity update"
+  ],
+  "advances": [
+   "sub-2-second solve for 500 patients",
+   "zero unacceptable prioritisation",
+   "re-optimisation within 300 ms",
+   "incremental propagation without re-solve"
+  ],
+  "uncertainties": [
+   "branch-and-bound optimality beyond 200 patients",
+   "dominance pruning without unacceptable prioritisation",
+   "re-optimisation latency at 50 updates/s",
+   "formal verification of heuristic pruning",
+   "incremental propagation without full re-solve"
+  ],
+  "methods_and_activities": [
+   "integer linear programming",
+   "branch-and-bound",
+   "dominance pruning",
+   "incremental constraint propagation",
+   "warm-start solver",
+   "clinical validation",
+   "test case evaluation",
+   "verified dominance relation"
+  ],
+  "materials_and_substances": [
+   "patient queue data",
+   "acuity update data",
+   "clinical triage data",
+   "test case data"
+  ],
+  "equipment_and_tools": [
+   "integer linear programming solver",
+   "branch-and-bound solver",
+   "rule-based scoring system",
+   "warm-start incremental solver",
+   "constraint propagation algorithm",
+   "dominance pruning algorithm"
+  ],
+  "measured_targets": [
+   {
+    "metric": "solve time",
+    "value": "1.7",
+    "unit": "s"
+   },
+   {
+    "metric": "re-optimisation latency",
+    "value": "240",
+    "unit": "ms"
+   },
+   {
+    "metric": "unacceptable prioritisation rate",
+    "value": "0",
+    "unit": "%"
+   },
+   {
+    "metric": "queue size",
+    "value": "500",
+    "unit": "patient"
+   },
+   {
+    "metric": "acuity update rate",
+    "value": "50",
+    "unit": "per second"
+   },
+   {
+    "metric": "solve time target",
+    "value": "<2",
+    "unit": "s"
+   },
+   {
+    "metric": "baseline solve time",
+    "value": "9.8",
+    "unit": "s"
+   },
+   {
+    "metric": "baseline unacceptable prioritisation rate",
+    "value": "3.1",
+    "unit": "%"
+   }
+  ],
+  "failures_and_iterations": [
+   "standard branch-and-bound",
+   "unverified dominance pruning",
+   "pruning removed necessary constraints",
+   "verified dominance relation latency"
+  ],
+  "outcomes": [
+   "1.7 s for 500 patients",
+   "240 ms re-optimisation",
+   "zero unacceptable prioritisation",
+   "clinical validation passed",
+   "routine deployment"
+  ]
+ }
+}

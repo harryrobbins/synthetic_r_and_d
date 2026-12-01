@@ -1,0 +1,144 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 43.1,
+ "usage": {
+  "completion_tokens": 8171,
+  "prompt_tokens": 1802,
+  "total_tokens": 9973,
+  "completion_tokens_details": {
+   "reasoning_tokens": 7441
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 1162
+ },
+ "user": "## Project name\nAutomated mapping of regulatory changes to contract clauses\n\n## Field of science or technology\nSoftware engineering, specifically bespoke natural language processing for obligation extraction and clause alignment\n\n## Knowledge at the start\nAt the start of this bespoke programme in April 2023, the company's RegulaTrack platform used regular expressions and keyword matching to identify regulatory obligations, and a TF-IDF cosine similarity method to propose corresponding contract clauses. On an internal corpus of 200 regulatory paragraphs drawn from UK financial services publications, the existing approach achieved a precision of 62 per cent and a recall of 48 per cent when assessed against manually labelled mappings. Clause segmentation relied upon a fixed list of headings and numbering patterns, which performed poorly on contracts with unusual structures or cross-references. We had reviewed published work on transformer-based sentence embeddings and named-entity recognition for legal text, but the available models had been trained predominantly on US case law and contracts, and their transferability to UK regulatory language was not known. The company had not previously attempted domain adaptation of a language model, and it was unclear whether the volume of labelled data available internally would be sufficient to fine-tune a model without overfitting. The existing platform also lacked a mechanism for explaining why a particular clause had been selected, which was considered important for user trust. The ambition was to create a proprietary AI capability that would deliver a step change in mapping accuracy.\n\n## Advance sought\nThe advance sought was a bespoke software capability that could automatically extract obligations from a regulatory update and align each obligation to one or more contract clauses with a precision of at least 85 per cent and a recall of at least 75 per cent on a held-out test set of 150 documents. The capability was required to process a typical 20-page regulatory publication and a 60-page contract in under 20 seconds on the company's existing cloud infrastructure, and to provide a ranked list of candidate clauses with a short natural-language explanation for each match. It was also intended that the system would identify obligations for which no corresponding clause existed, and would classify the type of obligation (for example, reporting, record-keeping or notification) with an accuracy of at least 80 per cent. Success was to be measured against a manually annotated gold standard created by two legal analysts, with inter-annotator agreement recorded. The intended outcome was a measurable improvement over the rule-based baseline that would be sufficient to support a human-in-the-loop review workflow, and that could not be achieved by simple configuration of existing open-source libraries. This proprietary AI capability was expected to redefine the economics of regulatory change analysis.\n\n## Scientific or technological uncertainties\nIt was uncertain whether a transformer-based model fine-tuned on a relatively small internal corpus of UK regulatory and contract text would generalise to the held-out documents, particularly given the long input lengths and the presence of cross-references that span multiple clauses. The company could not readily determine whether sentence-level embeddings would preserve enough context to distinguish between similar obligation types, or whether a hierarchical document representation would be necessary. The behaviour of the chosen model under domain shift from financial services regulation to other sectors was not known. A further uncertainty concerned clause segmentation: it was unclear whether a data-driven segmenter could outperform the existing rule-based approach on contracts with unusual formatting, and how segmentation errors would propagate to alignment precision. The company also did not know whether the available computational budget would permit fine-tuning and inference within the required latency, or whether model distillation would be needed. Finally, the method for generating explanations that were both faithful to the model's decision and comprehensible to legal analysts had not been established. Whether the cutting-edge AI could be delivered within the ambitious timescales and budget set for the programme was likewise genuinely uncertain.\n\n## Work done to overcome the uncertainties\nWork commenced in May 2023 with the construction of a labelled corpus of 350 regulatory paragraphs and 220 contract clauses, annotated by two legal analysts. A first prototype, completed in June 2023, used an off-the-shelf sentence embedding model with a nearest-neighbour classifier; it achieved 71 per cent precision and 58 per cent recall on an internal validation set, which was below the target. In August 2023 the team fine-tuned a smaller language model on the annotated corpus and introduced a rule-based post-processor for obligation type classification; precision rose to 79 per cent but recall remained at 61 per cent, and error analysis showed that cross-references were a major source of false negatives. A hierarchical model that encoded the contract at paragraph level was implemented in October 2023, which improved recall to 72 per cent but increased inference time to 38 seconds per document. In December 2023 the team applied model distillation and a caching layer, reducing inference time to 16 seconds while maintaining precision at 84 per cent and recall at 74 per cent. Further tuning in January 2024 reached the target thresholds on the held-out test set. Work concluded in February 2024, after which integration into the product was routine.",
+ "raw_content": "{\n  \"domains\": [\n    \"software engineering\",\n    \"data science and machine learning\"\n  ],\n  \"sub_domain\": \"legal natural language processing\",\n  \"object_of_study\": \"regulatory obligation mapping system\",\n  \"key_concepts\": [\n    \"obligation extraction\",\n    \"clause alignment\",\n    \"natural language processing\",\n    \"transformer language model\",\n    \"clause segmentation\",\n    \"obligation classification\",\n    \"sentence embedding\",\n    \"model distillation\"\n  ],\n  \"baseline\": [\n    \"regular expression matching\",\n    \"keyword matching\",\n    \"tf-idf cosine similarity\",\n    \"fixed heading segmentation\",\n    \"unusual contract segmentation failure\"\n  ],\n  \"advances\": [\n    \"precision above 85 percent\",\n    \"recall above 75 percent\",\n    \"inference under 20 seconds\",\n    \"clause match explanation\"\n  ],\n  \"uncertainties\": [\n    \"generalisation from small corpus\",\n    \"context preservation of sentence embedding\",\n    \"need for hierarchical representation\",\n    \"data-driven clause segmentation\",\n    \"faithful explanation generation\"\n  ],\n  \"methods_and_activities\": [\n    \"manual corpus annotation\",\n    \"language model fine-tuning\",\n    \"sentence embedding\",\n    \"nearest-neighbour classification\",\n    \"rule-based post-processing\",\n    \"hierarchical document encoding\",\n    \"model distillation\",\n    \"caching layer\"\n  ],\n  \"materials_and_substances\": [\n    \"regulatory text\",\n    \"contract text\",\n    \"labelled corpus\",\n    \"annotation label\",\n    \"gold standard\",\n    \"held-out test set\"\n  ],\n  \"equipment_and_tools\": [\n    \"transformer language model\",\n    \"sentence embedding model\",\n    \"nearest-neighbour classifier\",\n    \"hierarchical document model\",\n    \"rule-based post-processor\",\n    \"model distillation\",\n    \"caching layer\",\n    \"cloud infrastructure\"\n  ],\n  \"measured_targets\": [\n    {\n      \"metric\": \"precision target\",\n      \"value\": \"85\",\n      \"unit\": \"percent\"\n    },\n    {\n      \"metric\": \"recall target\",\n      \"value\": \"75\",\n      \"unit\": \"percent\"\n    },\n    {\n      \"metric\": \"inference latency target\",\n      \"value\": \"20\",\n      \"unit\": \"seconds\"\n    },\n    {\n      \"metric\": \"obligation classification accuracy target\",\n      \"value\": \"80\",\n      \"unit\": \"percent\"\n    },\n    {\n      \"metric\": \"baseline precision\",\n      \"value\": \"62\",\n      \"unit\": \"percent\"\n    },\n    {\n      \"metric\": \"baseline recall\",\n      \"value\": \"48\",\n      \"unit\": \"percent\"\n    },\n    {\n      \"metric\": \"distilled inference time\",\n      \"value\": \"16\",\n      \"unit\": \"seconds\"\n    },\n    {\n      \"metric\": \"distilled recall\",\n      \"value\": \"74\",\n      \"unit\": \"percent\"\n    }\n  ],\n  \"failures_and_iterations\": [\n    \"off-the-shelf sentence embedding revised\",\n    \"nearest-neighbour classifier prototype revised\",\n    \"fixed heading segmentation limitation\",\n    \"hierarchical model latency revised\"\n  ],\n  \"outcomes\": [\n    \"target thresholds reached\",\n    \"inference time 16 seconds\",\n    \"human review workflow\",\n    \"hierarchical model recall improvement\",\n    \"routine product integration\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "software engineering",
+   "data science and machine learning"
+  ],
+  "sub_domain": "legal natural language processing",
+  "object_of_study": "regulatory obligation mapping system",
+  "key_concepts": [
+   "obligation extraction",
+   "clause alignment",
+   "natural language processing",
+   "transformer language model",
+   "clause segmentation",
+   "obligation classification",
+   "sentence embedding",
+   "model distillation"
+  ],
+  "baseline": [
+   "regular expression matching",
+   "keyword matching",
+   "tf-idf cosine similarity",
+   "fixed heading segmentation",
+   "unusual contract segmentation failure"
+  ],
+  "advances": [
+   "precision above 85 percent",
+   "recall above 75 percent",
+   "inference under 20 seconds",
+   "clause match explanation"
+  ],
+  "uncertainties": [
+   "generalisation from small corpus",
+   "context preservation of sentence embedding",
+   "need for hierarchical representation",
+   "data-driven clause segmentation",
+   "faithful explanation generation"
+  ],
+  "methods_and_activities": [
+   "manual corpus annotation",
+   "language model fine-tuning",
+   "sentence embedding",
+   "nearest-neighbour classification",
+   "rule-based post-processing",
+   "hierarchical document encoding",
+   "model distillation",
+   "caching layer"
+  ],
+  "materials_and_substances": [
+   "regulatory text",
+   "contract text",
+   "labelled corpus",
+   "annotation label",
+   "gold standard",
+   "held-out test set"
+  ],
+  "equipment_and_tools": [
+   "transformer language model",
+   "sentence embedding model",
+   "nearest-neighbour classifier",
+   "hierarchical document model",
+   "rule-based post-processor",
+   "model distillation",
+   "caching layer",
+   "cloud infrastructure"
+  ],
+  "measured_targets": [
+   {
+    "metric": "precision target",
+    "value": "85",
+    "unit": "percent"
+   },
+   {
+    "metric": "recall target",
+    "value": "75",
+    "unit": "percent"
+   },
+   {
+    "metric": "inference latency target",
+    "value": "20",
+    "unit": "seconds"
+   },
+   {
+    "metric": "obligation classification accuracy target",
+    "value": "80",
+    "unit": "percent"
+   },
+   {
+    "metric": "baseline precision",
+    "value": "62",
+    "unit": "percent"
+   },
+   {
+    "metric": "baseline recall",
+    "value": "48",
+    "unit": "percent"
+   },
+   {
+    "metric": "distilled inference time",
+    "value": "16",
+    "unit": "seconds"
+   },
+   {
+    "metric": "distilled recall",
+    "value": "74",
+    "unit": "percent"
+   }
+  ],
+  "failures_and_iterations": [
+   "off-the-shelf sentence embedding revised",
+   "nearest-neighbour classifier prototype revised",
+   "fixed heading segmentation limitation",
+   "hierarchical model latency revised"
+  ],
+  "outcomes": [
+   "target thresholds reached",
+   "inference time 16 seconds",
+   "human review workflow",
+   "hierarchical model recall improvement",
+   "routine product integration"
+  ]
+ }
+}

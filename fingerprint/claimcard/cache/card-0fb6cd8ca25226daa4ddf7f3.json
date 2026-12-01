@@ -1,0 +1,142 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 2,
+ "seconds": 30.8,
+ "usage": {
+  "completion_tokens": 5897,
+  "prompt_tokens": 1663,
+  "total_tokens": 7560,
+  "completion_tokens_details": {
+   "reasoning_tokens": 5162
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 1408
+  },
+  "prompt_cache_hit_tokens": 1408,
+  "prompt_cache_miss_tokens": 255
+ },
+ "user": "## Project name\nAdaptive Query Acceleration for a Multi-Modal Stream Lakehouse\n\n## Field of science or technology\nDistributed query processing and streaming data platforms\n\n## Knowledge at the start\nAt the outset of the project on 4 March 2024, the team's knowledge drew on published benchmarks for open-source stream processors and distributed SQL engines, together with the company's own operational experience of the Helios Stream Lakehouse. The industry position was that separate streaming and batch query paths were normally maintained, with materialised views refreshed on fixed intervals. Published methods for incremental view maintenance indicated that join-heavy workloads could be supported, but the measured limits in multi-modal pipelines were less clear: typical open-source configurations achieved end-to-end latency in the low seconds at sustained rates of tens of thousands of events per second, and query planning costs grew sharply when semi-structured payloads were combined with relational joins. The team had characterised baseline behaviour in a controlled test harness during February 2024 and understood that state size, checkpoint intervals and data-skew handling were dominant factors. The existing Helios components provided a known starting point for comparing any advance.\n\n## Advance sought\nThe advance sought was a unified acceleration layer within Helios that could serve concurrent streaming and historical queries over the same lakehouse tables without duplicating data or maintaining separate engine configurations. Success was defined as a measurable capability gap against the March 2024 baseline: p95 end-to-end latency of 300 ms or better for a mixed workload of 80,000 events per second, with relational joins and semi-structured filters, while sustaining 20 concurrent analytical queries and recovering state within 90 seconds after a planned node failure. The team also sought to reduce planning overhead for multi-modal queries so that ad-hoc analytical queries returned within two seconds over a 5 TB table. The advance was not a routine tuning exercise; it required new mechanisms for state partitioning, adaptive query planning and consistency across streaming and batch views. The intended outcome was a demonstrable prototype that could be benchmarked against the baseline harness and then handed to product engineering for hardening.\n\n## Scientific or technological uncertainties\nSeveral technical uncertainties could not be resolved from published literature or the company's prior work. First, it was unclear whether a single state backend could maintain the low-latency guarantees required for streaming joins while also supporting the snapshot isolation needed by long-running analytical queries; the interaction between checkpoint barriers and query planning under skew had not been characterised for multi-modal pipelines. Second, the team did not know whether adaptive partitioning could keep planning costs bounded when semi-structured payloads varied widely in schema, because existing cost models assumed more regular relational statistics. Third, the failure-recovery behaviour of a combined streaming and batch view was uncertain: it was not clear how much state would need to be rebuilt after a node loss, nor whether recovery could meet the 90-second target without over-provisioning. Fourth, the team could not predict whether the chosen approach would preserve correctness when late-arriving events updated historical aggregates. These uncertainties required experimentation because the boundaries between stable and unstable configurations were not documented for this combination of workloads.\n\n## Work done to overcome the uncertainties\nThe team addressed the uncertainties through a structured programme of hypothesis-driven experiments. The first hypothesis, tested from 8 April to 17 May 2024, was that a partitioned state backend with barrier-aligned checkpoints would allow streaming and analytical queries to share state without excessive contention. Early runs failed to meet the 300 ms p95 target under skew, reaching 1.4 seconds at 60,000 events per second, so the team redesigned the partitioner and introduced a sketch-based skew detector. A second iteration from 3 June to 26 July 2024 tested adaptive query planning against schema-variable payloads; this produced unstable plans when the semi-structured columns changed cardinality, and the team added a bounded statistics cache. Failure-recovery trials from 5 August to 20 September 2024 showed that a full rebuild took 210 seconds, prompting incremental snapshotting and reducing recovery to 84 seconds in the final trials. Materials and consumables used up in trials were used in the R&D work. By 25 October 2024 the prototype met the target latency and recovery criteria on the benchmark harness. R&D stopped at that point; subsequent work was routine performance hardening and product integration.",
+ "raw_content": "{\n  \"domains\": [\"software engineering\"],\n  \"sub_domain\": \"distributed query processing\",\n  \"object_of_study\": \"query acceleration layer\",\n  \"key_concepts\": [\n    \"stream processing\",\n    \"batch query\",\n    \"incremental view maintenance\",\n    \"state partitioning\",\n    \"adaptive query planning\",\n    \"semi-structured data\",\n    \"checkpoint barrier\",\n    \"snapshot isolation\"\n  ],\n  \"baseline\": [\n    \"separate stream and batch path\",\n    \"fixed-interval materialised view\",\n    \"low-second latency\",\n    \"query planning cost growth\"\n  ],\n  \"advances\": [\n    \"shared streaming and batch state\",\n    \"p95 latency under 300 ms\",\n    \"bounded planning cost\",\n    \"state recovery within 90 seconds\"\n  ],\n  \"uncertainties\": [\n    \"state backend with snapshot isolation\",\n    \"checkpoint barrier and planning interaction\",\n    \"planning cost under variable schema\",\n    \"state rebuild after node loss\",\n    \"late-event aggregate correctness\"\n  ],\n  \"methods_and_activities\": [\n    \"hypothesis-driven experiment\",\n    \"partitioned state backend\",\n    \"barrier-aligned checkpoint\",\n    \"sketch-based skew detection\",\n    \"adaptive query planning\",\n    \"bounded statistics cache\",\n    \"incremental snapshotting\",\n    \"failure-recovery trial\"\n  ],\n  \"materials_and_substances\": [\n    \"event stream\",\n    \"semi-structured payload\",\n    \"relational table\",\n    \"historical aggregate\",\n    \"lakehouse table\"\n  ],\n  \"equipment_and_tools\": [\n    \"distributed sql engine\",\n    \"stream processor\",\n    \"state backend\",\n    \"adaptive query planner\",\n    \"sketch-based skew detector\",\n    \"statistics cache\",\n    \"benchmark harness\",\n    \"controlled test harness\"\n  ],\n  \"measured_targets\": [\n    {\n      \"metric\": \"p95 end-to-end latency\",\n      \"value\": \"300\",\n      \"unit\": \"ms\"\n    },\n    {\n      \"metric\": \"event throughput\",\n      \"value\": \"80,000\",\n      \"unit\": \"events per second\"\n    },\n    {\n      \"metric\": \"concurrent analytical query\",\n      \"value\": \"20\",\n      \"unit\": \"count\"\n    },\n    {\n      \"metric\": \"state recovery time\",\n      \"value\": \"90\",\n      \"unit\": \"s\"\n    },\n    {\n      \"metric\": \"ad-hoc query response\",\n      \"value\": \"2\",\n      \"unit\": \"s\"\n    },\n    {\n      \"metric\": \"table size\",\n      \"value\": \"5\",\n      \"unit\": \"tb\"\n    },\n    {\n      \"metric\": \"baseline p95 latency\",\n      \"value\": \"1.4\",\n      \"unit\": \"s\"\n    },\n    {\n      \"metric\": \"baseline event throughput\",\n      \"value\": \"60,000\",\n      \"unit\": \"events per second\"\n    }\n  ],\n  \"failures_and_iterations\": [\n    \"initial partitioner under skew\",\n    \"sketch-based skew detector added\",\n    \"adaptive planner without statistics cache\",\n    \"bounded statistics cache added\",\n    \"full state rebuild abandoned\",\n    \"incremental snapshotting adopted\"\n  ],\n  \"outcomes\": [\n    \"prototype met latency target\",\n    \"prototype met recovery target\",\n    \"recovery reduced to 84 seconds\",\n    \"prototype ready for hardening\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "software engineering"
+  ],
+  "sub_domain": "distributed query processing",
+  "object_of_study": "query acceleration layer",
+  "key_concepts": [
+   "stream processing",
+   "batch query",
+   "incremental view maintenance",
+   "state partitioning",
+   "adaptive query planning",
+   "semi-structured data",
+   "checkpoint barrier",
+   "snapshot isolation"
+  ],
+  "baseline": [
+   "separate stream and batch path",
+   "fixed-interval materialised view",
+   "low-second latency",
+   "query planning cost growth"
+  ],
+  "advances": [
+   "shared streaming and batch state",
+   "p95 latency under 300 ms",
+   "bounded planning cost",
+   "state recovery within 90 seconds"
+  ],
+  "uncertainties": [
+   "state backend with snapshot isolation",
+   "checkpoint barrier and planning interaction",
+   "planning cost under variable schema",
+   "state rebuild after node loss",
+   "late-event aggregate correctness"
+  ],
+  "methods_and_activities": [
+   "hypothesis-driven experiment",
+   "partitioned state backend",
+   "barrier-aligned checkpoint",
+   "sketch-based skew detection",
+   "adaptive query planning",
+   "bounded statistics cache",
+   "incremental snapshotting",
+   "failure-recovery trial"
+  ],
+  "materials_and_substances": [
+   "event stream",
+   "semi-structured payload",
+   "relational table",
+   "historical aggregate",
+   "lakehouse table"
+  ],
+  "equipment_and_tools": [
+   "distributed sql engine",
+   "stream processor",
+   "state backend",
+   "adaptive query planner",
+   "sketch-based skew detector",
+   "statistics cache",
+   "benchmark harness",
+   "controlled test harness"
+  ],
+  "measured_targets": [
+   {
+    "metric": "p95 end-to-end latency",
+    "value": "300",
+    "unit": "ms"
+   },
+   {
+    "metric": "event throughput",
+    "value": "80,000",
+    "unit": "events per second"
+   },
+   {
+    "metric": "concurrent analytical query",
+    "value": "20",
+    "unit": "count"
+   },
+   {
+    "metric": "state recovery time",
+    "value": "90",
+    "unit": "s"
+   },
+   {
+    "metric": "ad-hoc query response",
+    "value": "2",
+    "unit": "s"
+   },
+   {
+    "metric": "table size",
+    "value": "5",
+    "unit": "tb"
+   },
+   {
+    "metric": "baseline p95 latency",
+    "value": "1.4",
+    "unit": "s"
+   },
+   {
+    "metric": "baseline event throughput",
+    "value": "60,000",
+    "unit": "events per second"
+   }
+  ],
+  "failures_and_iterations": [
+   "initial partitioner under skew",
+   "sketch-based skew detector added",
+   "adaptive planner without statistics cache",
+   "bounded statistics cache added",
+   "full state rebuild abandoned",
+   "incremental snapshotting adopted"
+  ],
+  "outcomes": [
+   "prototype met latency target",
+   "prototype met recovery target",
+   "recovery reduced to 84 seconds",
+   "prototype ready for hardening"
+  ]
+ }
+}

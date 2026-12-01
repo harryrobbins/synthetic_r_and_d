@@ -1,0 +1,143 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 35.4,
+ "usage": {
+  "completion_tokens": 6937,
+  "prompt_tokens": 1743,
+  "total_tokens": 8680,
+  "completion_tokens_details": {
+   "reasoning_tokens": 6163
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 1103
+ },
+ "user": "## Project name\nDeterministic replay ledger for multi-rail payment reconciliation\n\n## Field of science or technology\nDistributed systems: deterministic replay, log compaction and consensus protocol engineering for bespoke financial ledger reconciliation\n\n## Knowledge at the start\nAt the outset in November 2024 our cutting-edge Ravenscroft platform was processing approximately 1,850 messages per second per shard across three payment rails, with p99 settlement lag of 4.2 seconds measured on our internal benchmark harness over a 14-day replay of production traffic. The architecture relied on Kafka 3.6 transactional producers for exactly-once delivery and PostgreSQL advisory locks for posting serialisation. Jepsen's 2023 analysis of Kafka transactions had documented loss of exactly-once guarantees under broker fencing during network partitions, and our own fault-injection runs reproduced duplicate postings at 0.014%. Raft, as described by Ongaro and Ousterhout (2014), requires a leader round trip before commit; in our us-east rig this added 9 ms, against a 5 ms budget for same-day Faster Payments reconciliation windows. ISO 20022 pacs.008 volumes from our two largest clients showed peak fan-in of five rails. We had no measurement of how log compaction interacts with deterministic replay checkpoints at these rates, and no published benchmark had composed these mechanisms.\n\n## Advance sought\nThe advance sought was a bespoke reconciliation engine capable of sustaining 12,000 messages per second per shard across five payment rails with p99 settlement lag at or below 1.0 second, and reconstructing an identical ledger state from a compacted log after any single-node failure in under 900 milliseconds, with zero duplicate postings across a 200-run fault-injection suite. Against the November 2024 baseline this represents a 6.5-fold throughput gain, a fourfold reduction in settlement lag and the elimination of the 0.014% duplicate-posting rate we had measured. Determinism was defined operationally: two replays of the same 30-day message window, one from a full log and one from a checkpoint-truncated log, must produce byte-identical posting sequences and identical balance aggregates at every 60-second boundary. A further requirement was that recovery from loss of the consensus leader not stall reconciliation of in-flight Faster Payments batches, which our existing advisory-lock design could not guarantee.\n\n## Scientific or technological uncertainties\nWe could not establish, from published literature or from any vendor's documentation, how Raft log compaction interacts with deterministic replay checkpoints at message rates above roughly 2,000 per second. Component benchmarks exist, including Kafka throughput figures, Raft commit-latency studies and CRDT convergence proofs, but no published work composes them with the tail behaviour of idempotency-key deduplication under cross-region clock skew, which is precisely where our duplicate postings arose. It was also unresolved whether a CRDT-based balance aggregation could converge fast enough to serve reconciliation queries while still satisfying the evidence-retention expectations our clients' auditors apply to Faster Payments postings; the convergence bound for an increment-only counter under our key distribution was not derivable analytically, because our idempotency keys are client-supplied and their collision behaviour is not stationary. Finally, the safe checkpoint interval, being the point at which compaction cost and replay cost cross, depends on the rail mix and could not be predicted without measurement. Whether the bespoke engine could be achieved within time and budget remained, at the outset, an open question.\n\n## Work done to overcome the uncertainties\nWe tested three hypotheses between January and October 2025. H1 held that shard-local replay from a compacted Raft log with Merkle checkpoints every 5,000 entries would let a restarted node rebuild state without full replay. Fault injection on 14 February 2025 falsified it: compaction raced the snapshot barrier and 3 of 200 runs diverged. H2, a two-tier design separating Raft ordering from a per-shard sequencer, reached 4,100 messages per second by 30 May 2025, better than baseline but well short of target. H3, from 11 July 2025, abandoned per-shard sequencers for pipelined commit with adaptive batching and a monotonic idempotency-key window. This reached 9,600 messages per second on 4 September 2025 and 12,400 with p99 lag of 0.8 seconds on 17 October 2025, with zero divergence across 200 fault-injection runs. R&D stopped on 31 October 2025. Hardening, documentation and staged rollout from November 2025 were routine engineering.",
+ "raw_content": "{\n  \"domains\": [\n    \"software engineering\"\n  ],\n  \"sub_domain\": \"distributed systems\",\n  \"object_of_study\": \"payment reconciliation engine\",\n  \"key_concepts\": [\n    \"deterministic replay\",\n    \"log compaction\",\n    \"raft consensus\",\n    \"idempotency key\",\n    \"exactly-once delivery\",\n    \"payment reconciliation\",\n    \"fault injection\",\n    \"crdt counter\"\n  ],\n  \"baseline\": [\n    \"transactional producer exactly-once\",\n    \"advisory-lock posting serialisation\",\n    \"raft commit latency 9 ms\",\n    \"p99 settlement lag 4.2 s\",\n    \"duplicate posting rate 0.014%\"\n  ],\n  \"advances\": [\n    \"throughput above 1,850 per shard\",\n    \"p99 lag under 1 s\",\n    \"deterministic replay from compacted log\",\n    \"zero duplicate postings\"\n  ],\n  \"uncertainties\": [\n    \"compaction interaction with replay checkpoints\",\n    \"idempotency deduplication under clock skew\",\n    \"crdt convergence for balance queries\",\n    \"safe checkpoint interval\",\n    \"counter convergence bound\"\n  ],\n  \"methods_and_activities\": [\n    \"fault injection\",\n    \"production traffic replay\",\n    \"hash checkpointing\",\n    \"pipelined commit\",\n    \"adaptive batching\",\n    \"monotonic idempotency window\",\n    \"crdt balance aggregation\",\n    \"benchmark harness\"\n  ],\n  \"materials_and_substances\": [\n    \"compacted log\",\n    \"payment message\",\n    \"idempotency key\",\n    \"ledger state\",\n    \"balance aggregate\",\n    \"production traffic\"\n  ],\n  \"equipment_and_tools\": [\n    \"raft consensus\",\n    \"crdt counter\",\n    \"benchmark harness\",\n    \"fault-injection suite\",\n    \"transactional producer\",\n    \"advisory lock\",\n    \"log compaction\",\n    \"checkpoint replay\"\n  ],\n  \"measured_targets\": [\n    {\n      \"metric\": \"throughput\",\n      \"value\": \"12,000\",\n      \"unit\": \"messages per second per shard\"\n    },\n    {\n      \"metric\": \"p99 settlement lag\",\n      \"value\": \"1.0\",\n      \"unit\": \"s\"\n    },\n    {\n      \"metric\": \"ledger reconstruction time\",\n      \"value\": \"900\",\n      \"unit\": \"ms\"\n    },\n    {\n      \"metric\": \"duplicate posting rate\",\n      \"value\": \"0\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"raft commit latency\",\n      \"value\": \"9\",\n      \"unit\": \"ms\"\n    },\n    {\n      \"metric\": \"commit latency budget\",\n      \"value\": \"5\",\n      \"unit\": \"ms\"\n    },\n    {\n      \"metric\": \"fault-injection runs\",\n      \"value\": \"200\",\n      \"unit\": \"runs\"\n    },\n    {\n      \"metric\": \"checkpoint interval\",\n      \"value\": \"5,000\",\n      \"unit\": \"entries\"\n    }\n  ],\n  \"failures_and_iterations\": [\n    \"shard-local replay abandoned\",\n    \"compaction snapshot race\",\n    \"two-tier sequencer design\",\n    \"per-shard sequencer abandoned\"\n  ],\n  \"outcomes\": [\n    \"throughput 12,400 per shard\",\n    \"p99 settlement lag 0.8 s\",\n    \"zero duplicate postings\",\n    \"zero divergence over 200 runs\",\n    \"compacted-log replay determinism\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "software engineering"
+  ],
+  "sub_domain": "distributed systems",
+  "object_of_study": "payment reconciliation engine",
+  "key_concepts": [
+   "deterministic replay",
+   "log compaction",
+   "raft consensus",
+   "idempotency key",
+   "exactly-once delivery",
+   "payment reconciliation",
+   "fault injection",
+   "crdt counter"
+  ],
+  "baseline": [
+   "transactional producer exactly-once",
+   "advisory-lock posting serialisation",
+   "raft commit latency 9 ms",
+   "p99 settlement lag 4.2 s",
+   "duplicate posting rate 0.014%"
+  ],
+  "advances": [
+   "throughput above 1,850 per shard",
+   "p99 lag under 1 s",
+   "deterministic replay from compacted log",
+   "zero duplicate postings"
+  ],
+  "uncertainties": [
+   "compaction interaction with replay checkpoints",
+   "idempotency deduplication under clock skew",
+   "crdt convergence for balance queries",
+   "safe checkpoint interval",
+   "counter convergence bound"
+  ],
+  "methods_and_activities": [
+   "fault injection",
+   "production traffic replay",
+   "hash checkpointing",
+   "pipelined commit",
+   "adaptive batching",
+   "monotonic idempotency window",
+   "crdt balance aggregation",
+   "benchmark harness"
+  ],
+  "materials_and_substances": [
+   "compacted log",
+   "payment message",
+   "idempotency key",
+   "ledger state",
+   "balance aggregate",
+   "production traffic"
+  ],
+  "equipment_and_tools": [
+   "raft consensus",
+   "crdt counter",
+   "benchmark harness",
+   "fault-injection suite",
+   "transactional producer",
+   "advisory lock",
+   "log compaction",
+   "checkpoint replay"
+  ],
+  "measured_targets": [
+   {
+    "metric": "throughput",
+    "value": "12,000",
+    "unit": "messages per second per shard"
+   },
+   {
+    "metric": "p99 settlement lag",
+    "value": "1.0",
+    "unit": "s"
+   },
+   {
+    "metric": "ledger reconstruction time",
+    "value": "900",
+    "unit": "ms"
+   },
+   {
+    "metric": "duplicate posting rate",
+    "value": "0",
+    "unit": "%"
+   },
+   {
+    "metric": "raft commit latency",
+    "value": "9",
+    "unit": "ms"
+   },
+   {
+    "metric": "commit latency budget",
+    "value": "5",
+    "unit": "ms"
+   },
+   {
+    "metric": "fault-injection runs",
+    "value": "200",
+    "unit": "runs"
+   },
+   {
+    "metric": "checkpoint interval",
+    "value": "5,000",
+    "unit": "entries"
+   }
+  ],
+  "failures_and_iterations": [
+   "shard-local replay abandoned",
+   "compaction snapshot race",
+   "two-tier sequencer design",
+   "per-shard sequencer abandoned"
+  ],
+  "outcomes": [
+   "throughput 12,400 per shard",
+   "p99 settlement lag 0.8 s",
+   "zero duplicate postings",
+   "zero divergence over 200 runs",
+   "compacted-log replay determinism"
+  ]
+ }
+}

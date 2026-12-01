@@ -1,0 +1,143 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 56.2,
+ "usage": {
+  "completion_tokens": 10814,
+  "prompt_tokens": 1422,
+  "total_tokens": 12236,
+  "completion_tokens_details": {
+   "reasoning_tokens": 10023
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 782
+ },
+ "user": "## Project name\nClosed-loop melt-pool control for hybrid additive manufacturing\n\n## Field of science or technology\nManufacturing engineering: additive manufacturing, melt-pool monitoring and closed-loop process control\n\n## Knowledge at the start\nAt the outset in September 2024 we reviewed published coaxial monitoring studies for laser powder bed fusion. These reported detection of porosity above 0.3 mm equivalent defect size, but the methods logged melt-pool intensity and left laser power and scan speed adjustment to the operator. Commercial systems we assessed sampled at up to 20 kHz but did not provide closed-loop control. Our own pre-project trials on 316L coupons in August 2024 showed 1.8-2.4% porosity when scan speed was held constant across a 180 mm build plate, with the worst zone at the gas-flow edge. We had a 1 kW hybrid additive-subtractive machine and a coaxial pyrometer, but no validated model linking melt-pool area to local thermal gradient, and no controller architecture that could act within the layer time of 25 seconds.\n\n## Advance sought\nThe advance sought was a closed-loop control capability that maintained melt-pool area within ±8% of set point across a 180 mm build and reduced as-built porosity below 0.6% in 316L coupons without operator intervention. This required integrating a coaxial pyrometer and high-speed camera with an FPGA controller on our hybrid machine, developing a reduced-order thermal model for layer-by-layer adjustment of laser power and scan speed, and demonstrating a repeatable build across three plates. Success was defined by coupon porosity, melt-pool area stability, and controller latency below 200 microseconds, measured against the August 2024 baseline.\n\n## Scientific or technological uncertainties\nWe could not readily predict whether melt-pool emissions would give sufficient signal-to-noise ratio under varying powder condition and shield-gas flow; whether a control latency below 200 microseconds could be achieved with our FPGA and camera link; or whether the thermal model would remain valid when the build changed from solid to lattice regions. The coupling between local absorptivity, plume attenuation and sensor drift was not resolved by published work, and we did not know whether a single control law could cover scan speeds from 400 to 1,200 mm/s. These were technical uncertainties requiring experiment rather than commercial judgement.\n\n## Work done to overcome the uncertainties\nWe designed a coaxial sensor mount and FPGA controller between October and November 2024, then built a reduced-order thermal model in December 2024. From January to March 2025 we ran 36 coupon builds on 316L, varying laser power from 180 to 260 W and scan speed from 400 to 1,200 mm/s. Early trials showed sensor drift at the gas-flow edge, so we added a reference photodiode and re-calibrated before each layer. A second iteration in April 2025 introduced gain scheduling for lattice regions. Full-plate trials in May and June 2025 demonstrated the control law across three 180 mm plates; the work stopped when the controller met the porosity and latency targets and was handed to process engineering for routine parameter setting.",
+ "raw_content": "{\n  \"domains\": [\n    \"manufacturing and process engineering\",\n    \"electrical and electronic engineering\"\n  ],\n  \"sub_domain\": \"melt-pool process control\",\n  \"object_of_study\": \"closed-loop melt-pool control system\",\n  \"key_concepts\": [\n    \"laser powder bed fusion\",\n    \"melt-pool monitoring\",\n    \"closed-loop control\",\n    \"coaxial pyrometry\",\n    \"high-speed imaging\",\n    \"fpga controller\",\n    \"reduced-order thermal model\",\n    \"laser parameter adjustment\"\n  ],\n  \"baseline\": [\n    \"open-loop melt-pool monitoring\",\n    \"manual parameter adjustment\",\n    \"constant scan speed\",\n    \"porosity 1.8-2.4%\",\n    \"no validated thermal model\"\n  ],\n  \"advances\": [\n    \"melt-pool area within ±8%\",\n    \"porosity below 0.6%\",\n    \"controller latency below 200 microseconds\",\n    \"operator-free closed-loop control\"\n  ],\n  \"uncertainties\": [\n    \"melt-pool signal-to-noise ratio\",\n    \"control latency below 200 microseconds\",\n    \"lattice-region thermal model validity\",\n    \"absorptivity and plume coupling\",\n    \"single control law validity\"\n  ],\n  \"methods_and_activities\": [\n    \"coaxial sensor mount design\",\n    \"fpga controller design\",\n    \"reduced-order thermal modelling\",\n    \"coupon build trial\",\n    \"parameter sweep\",\n    \"reference photodiode calibration\",\n    \"gain scheduling\",\n    \"full-plate validation\"\n  ],\n  \"materials_and_substances\": [\n    \"316l stainless steel\",\n    \"metal powder\",\n    \"shield gas\",\n    \"melt-pool intensity data\",\n    \"high-speed image data\"\n  ],\n  \"equipment_and_tools\": [\n    \"hybrid additive-subtractive machine\",\n    \"coaxial pyrometer\",\n    \"high-speed camera\",\n    \"fpga controller\",\n    \"reference photodiode\",\n    \"reduced-order thermal model\",\n    \"gain-scheduled controller\",\n    \"control law\"\n  ],\n  \"measured_targets\": [\n    {\n      \"metric\": \"melt-pool area deviation\",\n      \"value\": \"±8\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"coupon porosity\",\n      \"value\": \"<0.6\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"controller latency\",\n      \"value\": \"<200\",\n      \"unit\": \"microsecond\"\n    },\n    {\n      \"metric\": \"build plate size\",\n      \"value\": \"180\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"metric\": \"scan speed\",\n      \"value\": \"400-1,200\",\n      \"unit\": \"mm/s\"\n    },\n    {\n      \"metric\": \"laser power\",\n      \"value\": \"180-260\",\n      \"unit\": \"w\"\n    },\n    {\n      \"metric\": \"layer time\",\n      \"value\": \"25\",\n      \"unit\": \"s\"\n    },\n    {\n      \"metric\": \"baseline porosity\",\n      \"value\": \"1.8-2.4\",\n      \"unit\": \"%\"\n    }\n  ],\n  \"failures_and_iterations\": [\n    \"sensor drift at gas-flow edge\",\n    \"reference photodiode addition\",\n    \"pre-layer recalibration\",\n    \"lattice-region gain scheduling\"\n  ],\n  \"outcomes\": [\n    \"closed-loop control demonstration\",\n    \"melt-pool area within ±8%\",\n    \"porosity below 0.6%\",\n    \"controller latency below 200 microseconds\",\n    \"three-plate repeatability\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "manufacturing and process engineering",
+   "electrical and electronic engineering"
+  ],
+  "sub_domain": "melt-pool process control",
+  "object_of_study": "closed-loop melt-pool control system",
+  "key_concepts": [
+   "laser powder bed fusion",
+   "melt-pool monitoring",
+   "closed-loop control",
+   "coaxial pyrometry",
+   "high-speed imaging",
+   "fpga controller",
+   "reduced-order thermal model",
+   "laser parameter adjustment"
+  ],
+  "baseline": [
+   "open-loop melt-pool monitoring",
+   "manual parameter adjustment",
+   "constant scan speed",
+   "porosity 1.8-2.4%",
+   "no validated thermal model"
+  ],
+  "advances": [
+   "melt-pool area within ±8%",
+   "porosity below 0.6%",
+   "controller latency below 200 microseconds",
+   "operator-free closed-loop control"
+  ],
+  "uncertainties": [
+   "melt-pool signal-to-noise ratio",
+   "control latency below 200 microseconds",
+   "lattice-region thermal model validity",
+   "absorptivity and plume coupling",
+   "single control law validity"
+  ],
+  "methods_and_activities": [
+   "coaxial sensor mount design",
+   "fpga controller design",
+   "reduced-order thermal modelling",
+   "coupon build trial",
+   "parameter sweep",
+   "reference photodiode calibration",
+   "gain scheduling",
+   "full-plate validation"
+  ],
+  "materials_and_substances": [
+   "316l stainless steel",
+   "metal powder",
+   "shield gas",
+   "melt-pool intensity data",
+   "high-speed image data"
+  ],
+  "equipment_and_tools": [
+   "hybrid additive-subtractive machine",
+   "coaxial pyrometer",
+   "high-speed camera",
+   "fpga controller",
+   "reference photodiode",
+   "reduced-order thermal model",
+   "gain-scheduled controller",
+   "control law"
+  ],
+  "measured_targets": [
+   {
+    "metric": "melt-pool area deviation",
+    "value": "±8",
+    "unit": "%"
+   },
+   {
+    "metric": "coupon porosity",
+    "value": "<0.6",
+    "unit": "%"
+   },
+   {
+    "metric": "controller latency",
+    "value": "<200",
+    "unit": "microsecond"
+   },
+   {
+    "metric": "build plate size",
+    "value": "180",
+    "unit": "mm"
+   },
+   {
+    "metric": "scan speed",
+    "value": "400-1,200",
+    "unit": "mm/s"
+   },
+   {
+    "metric": "laser power",
+    "value": "180-260",
+    "unit": "w"
+   },
+   {
+    "metric": "layer time",
+    "value": "25",
+    "unit": "s"
+   },
+   {
+    "metric": "baseline porosity",
+    "value": "1.8-2.4",
+    "unit": "%"
+   }
+  ],
+  "failures_and_iterations": [
+   "sensor drift at gas-flow edge",
+   "reference photodiode addition",
+   "pre-layer recalibration",
+   "lattice-region gain scheduling"
+  ],
+  "outcomes": [
+   "closed-loop control demonstration",
+   "melt-pool area within ±8%",
+   "porosity below 0.6%",
+   "controller latency below 200 microseconds",
+   "three-plate repeatability"
+  ]
+ }
+}

@@ -1,0 +1,138 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 48.0,
+ "usage": {
+  "completion_tokens": 9679,
+  "prompt_tokens": 1461,
+  "total_tokens": 11140,
+  "completion_tokens_details": {
+   "reasoning_tokens": 9007
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 821
+ },
+ "user": "## Project name\nAccess-aware retrieval and provenance for LLM assistants\n\n## Field of science or technology\nInformation security: retrieval authorisation, data provenance and prompt-injection resistance\n\n## Knowledge at the start\nIn October 2024 Corvid enforced role-based access at the user interface and API layer, but retrieval ran against a shared vector index containing documents from multiple tenants. Permission checks were applied after passages were returned, and audit logs recorded query text but not the provenance of retrieved chunks. Our red-team exercise of 50 crafted prompts produced 9 cases where a user received snippets from documents they were not entitled to see, mainly through indirect references and prompt injection. The index did not carry document-level access control labels, and embeddings could not be filtered by tenant without a separate lookup. The baseline was a functioning assistant with application-level access control whose retrieval layer had no enforceable notion of document entitlement or tamper-evident provenance.\n\n## Advance sought\nWe sought to move access control into the retrieval path and to attach verifiable provenance to every retrieved passage. The target was zero cross-tenant snippet exposures across an expanded red-team set of 200 cases, including prompt-injection attempts, with policy decisions made before passages were returned to the model. We also aimed to produce a signed provenance record per chunk that could be checked at query time and retained for audit, and to detect attempts to override retrieval policy through injected instructions. Success would be measured by red-team results, policy-decision latency and the proportion of retrieved passages with a complete provenance chain. The advance was a security capability embedded in the retrieval architecture rather than an application-layer filter.\n\n## Scientific or technological uncertainties\nIt was uncertain how to bind document-level access control labels to vector embeddings without rebuilding the index for every permission change. We did not know whether a query-time policy service could evaluate entitlements for hundreds of candidate chunks within the response-time budget, or whether caching would create stale-permission windows. The design of tamper-evident provenance for chunks was also unresolved: hashing every chunk at ingestion might be feasible, but verifying a retrieved passage against a signed manifest at query time raised questions about key management and latency. Finally, we could not readily determine whether prompt-injection detection could be made precise enough to block policy-override attempts without rejecting legitimate questions. These uncertainties required prototypes and adversarial testing.\n\n## Work done to overcome the uncertainties\nIn October 2024 we produced a threat model and extended the red-team corpus to 200 cases. A first prototype in November 2024 used a sidecar policy service that filtered chunks after vector search; it failed because retrieved snippets had already entered the prompt assembly path and latency exceeded the budget. In December 2024 we moved to query-time ACL filtering with signed chunk metadata, but a permission-change test exposed stale cached decisions. January 2025 brought a cache invalidation scheme and a pre-retrieval entitlement lookup; red-team exposures fell to 2 of 200. A February 2025 attempt to detect prompt injection with a classifier produced false positives on legitimate multi-part questions, so we combined instruction-pattern checks with provenance mismatch signals. By March 2025 the expanded red-team set produced zero cross-tenant exposures and 198 of 200 passages carried complete provenance. R&D ended in April 2025 when the policy service and audit format were fixed for routine engineering.",
+ "raw_content": "{\n  \"domains\": [\"cybersecurity\", \"data science and machine learning\"],\n  \"sub_domain\": \"retrieval access control\",\n  \"object_of_study\": \"retrieval authorisation system\",\n  \"key_concepts\": [\n    \"retrieval authorisation\",\n    \"document-level entitlement\",\n    \"chunk provenance\",\n    \"prompt injection\",\n    \"vector embedding\",\n    \"pre-retrieval policy enforcement\",\n    \"tamper-evident manifest\",\n    \"audit logging\"\n  ],\n  \"baseline\": [\n    \"application-level access control\",\n    \"shared multi-tenant vector index\",\n    \"post-retrieval permission filtering\",\n    \"query-text-only audit logging\",\n    \"cross-tenant snippet exposure\"\n  ],\n  \"advances\": [\n    \"zero cross-tenant snippet exposure\",\n    \"pre-retrieval policy decision\",\n    \"complete chunk provenance chain\",\n    \"prompt-injection override detection\"\n  ],\n  \"uncertainties\": [\n    \"access-label embedding binding\",\n    \"query-time entitlement latency\",\n    \"stale permission cache window\",\n    \"signed provenance verification\",\n    \"prompt-injection detection precision\"\n  ],\n  \"methods_and_activities\": [\n    \"threat modelling\",\n    \"red-team testing\",\n    \"query-time access control filtering\",\n    \"signed chunk metadata\",\n    \"cache invalidation\",\n    \"pre-retrieval entitlement lookup\",\n    \"instruction-pattern matching\",\n    \"provenance mismatch detection\"\n  ],\n  \"materials_and_substances\": [\n    \"red-team prompt corpus\",\n    \"vector embedding\",\n    \"document access label\",\n    \"signed chunk manifest\",\n    \"audit log\",\n    \"multi-tenant document set\"\n  ],\n  \"equipment_and_tools\": [\n    \"vector index\",\n    \"policy service\",\n    \"classifier\",\n    \"cache\",\n    \"retrieval pipeline\",\n    \"provenance verifier\",\n    \"audit format\"\n  ],\n  \"measured_targets\": [\n    {\"metric\": \"cross-tenant exposure count\", \"value\": \"zero\", \"unit\": \"case\"},\n    {\"metric\": \"red-team case count\", \"value\": \"200\", \"unit\": \"case\"},\n    {\"metric\": \"baseline exposure count\", \"value\": \"9\", \"unit\": \"case\"},\n    {\"metric\": \"post-filter exposure count\", \"value\": \"2\", \"unit\": \"case\"},\n    {\"metric\": \"provenance-complete passage count\", \"value\": \"198\", \"unit\": \"passage\"},\n    {\"metric\": \"policy decision latency\", \"value\": \"\", \"unit\": \"\"},\n    {\"metric\": \"provenance chain completeness\", \"value\": \"\", \"unit\": \"\"}\n  ],\n  \"failures_and_iterations\": [\n    \"sidecar policy filtering abandoned\",\n    \"post-retrieval filtering latency\",\n    \"stale permission cache\",\n    \"prompt-injection classifier false positive\"\n  ],\n  \"outcomes\": [\n    \"zero exposure on expanded set\",\n    \"198 passage provenance completion\",\n    \"policy enforcement in retrieval path\",\n    \"signed audit provenance format\",\n    \"combined instruction and provenance check\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "cybersecurity",
+   "data science and machine learning"
+  ],
+  "sub_domain": "retrieval access control",
+  "object_of_study": "retrieval authorisation system",
+  "key_concepts": [
+   "retrieval authorisation",
+   "document-level entitlement",
+   "chunk provenance",
+   "prompt injection",
+   "vector embedding",
+   "pre-retrieval policy enforcement",
+   "tamper-evident manifest",
+   "audit logging"
+  ],
+  "baseline": [
+   "application-level access control",
+   "shared multi-tenant vector index",
+   "post-retrieval permission filtering",
+   "query-text-only audit logging",
+   "cross-tenant snippet exposure"
+  ],
+  "advances": [
+   "zero cross-tenant snippet exposure",
+   "pre-retrieval policy decision",
+   "complete chunk provenance chain",
+   "prompt-injection override detection"
+  ],
+  "uncertainties": [
+   "access-label embedding binding",
+   "query-time entitlement latency",
+   "stale permission cache window",
+   "signed provenance verification",
+   "prompt-injection detection precision"
+  ],
+  "methods_and_activities": [
+   "threat modelling",
+   "red-team testing",
+   "query-time access control filtering",
+   "signed chunk metadata",
+   "cache invalidation",
+   "pre-retrieval entitlement lookup",
+   "instruction-pattern matching",
+   "provenance mismatch detection"
+  ],
+  "materials_and_substances": [
+   "red-team prompt corpus",
+   "vector embedding",
+   "document access label",
+   "signed chunk manifest",
+   "audit log",
+   "multi-tenant document set"
+  ],
+  "equipment_and_tools": [
+   "vector index",
+   "policy service",
+   "classifier",
+   "cache",
+   "retrieval pipeline",
+   "provenance verifier",
+   "audit format"
+  ],
+  "measured_targets": [
+   {
+    "metric": "cross-tenant exposure count",
+    "value": "zero",
+    "unit": "case"
+   },
+   {
+    "metric": "red-team case count",
+    "value": "200",
+    "unit": "case"
+   },
+   {
+    "metric": "baseline exposure count",
+    "value": "9",
+    "unit": "case"
+   },
+   {
+    "metric": "post-filter exposure count",
+    "value": "2",
+    "unit": "case"
+   },
+   {
+    "metric": "provenance-complete passage count",
+    "value": "198",
+    "unit": "passage"
+   },
+   {
+    "metric": "policy decision latency",
+    "value": "",
+    "unit": ""
+   },
+   {
+    "metric": "provenance chain completeness",
+    "value": "",
+    "unit": ""
+   }
+  ],
+  "failures_and_iterations": [
+   "sidecar policy filtering abandoned",
+   "post-retrieval filtering latency",
+   "stale permission cache",
+   "prompt-injection classifier false positive"
+  ],
+  "outcomes": [
+   "zero exposure on expanded set",
+   "198 passage provenance completion",
+   "policy enforcement in retrieval path",
+   "signed audit provenance format",
+   "combined instruction and provenance check"
+  ]
+ }
+}

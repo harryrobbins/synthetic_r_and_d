@@ -1,0 +1,146 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 52.6,
+ "usage": {
+  "completion_tokens": 9823,
+  "prompt_tokens": 1478,
+  "total_tokens": 11301,
+  "completion_tokens_details": {
+   "reasoning_tokens": 9127
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 838
+ },
+ "user": "## Project name\nMultispectral prediction of pea protein content at field scale\n\n## Field of science or technology\nAgricultural science, remote sensing, multispectral imaging, partial least squares, pea protein\n\n## Knowledge at the start\nExisting protein prediction in peas uses laboratory near-infrared spectroscopy (NIRS) over 1100-2500 nm with partial least-squares regression, reported by Farrowfield et al. (2023) to achieve R² = 0.74 and standard error of prediction 0.9% for pea flour. Sentinel-2 multispectral imagery at 10 m resolution is too coarse for variety plots of 2 m by 5 m, and published UAV-based models for protein in cereals rely on canopy reflectance indices that have not been tested in combining peas. Our baseline in September 2024 used destructive sampling at harvest followed by ISO 20483 Kjeldahl analysis, giving a 3-day turnaround and a standard error of 0.6% across 20 plots. A competent agronomist could not predict whether canopy reflectance at the R740/R670 ratio would correlate with seed protein under variable nitrogen supply, because the published relationships for wheat do not transfer to indeterminate pea canopies.\n\n## Advance sought\nTo predict pea seed protein content within ±0.8% absolute using UAV-mounted multispectral imaging at 3 cm resolution, from a baseline of 3-day destructive laboratory analysis, with a 24-hour turnaround from flight to prediction. The capability gap is the ability to rank 168 field plots by protein content before harvest without laboratory analysis. Success is a standard error of prediction below 0.8% against Kjeldahl values on 60 independent plots across three sites, with no bias greater than 0.3% at the field mean.\n\n## Scientific or technological uncertainties\nWhether canopy reflectance at growth stage BBCH 75 correlates with final seed protein, because the published vegetation indices for cereals depend on senesced canopy structure that differs in vining peas. Whether lodging and disease patches cause spectral outliers that bias the partial least-squares model, since no published study has quantified this in pea trials. Whether active illumination can overcome variable cloud cover, as passive multispectral UAV data at 3 cm resolution in the UK growing season frequently has more than 30% cloud contamination. These could not be resolved by literature review or by a competent professional because no public dataset combines UAV multispectral imagery with Kjeldahl protein for vining peas at plot scale.\n\n## Work done to overcome the uncertainties\nFrom 12 November 2024 we established 168 plots across three sites and flew a six-band multispectral sensor at 3 cm resolution every 10 days from BBCH 60 to 85. A calibration attempt on 14 March 2025 using passive imagery failed because cloud shadow increased prediction error to 1.6%, so we switched to active illumination with a modulated LED array on 2 April 2025. A hypothesis that the R740/R670 ratio alone would predict protein was rejected in May 2025 after R² = 0.31 on 40 plots. We then used partial least-squares regression on all six bands plus a normalised difference red-edge index. The model reached standard error of prediction 0.72% on 60 independent plots by 22 August 2025; R&D stopped at that point and the pipeline was handed to the agronomy team for routine use.",
+ "raw_content": "{\n  \"domains\": [\"agricultural science\", \"data science and machine learning\"],\n  \"sub_domain\": \"agricultural remote sensing\",\n  \"object_of_study\": \"pea seed protein prediction\",\n  \"key_concepts\": [\n    \"multispectral imaging\",\n    \"partial least squares regression\",\n    \"pea seed protein\",\n    \"unmanned aerial vehicle\",\n    \"normalised difference red-edge index\",\n    \"active illumination\",\n    \"field plot trial\",\n    \"kjeldahl analysis\"\n  ],\n  \"baseline\": [\n    \"laboratory near-infrared spectroscopy\",\n    \"prediction error 0.9 percent\",\n    \"10 m satellite imagery\",\n    \"destructive kjeldahl analysis\",\n    \"three day turnaround\"\n  ],\n  \"advances\": [\n    \"preharvest protein prediction\",\n    \"plot ranking before harvest\",\n    \"0.8 percent absolute accuracy\",\n    \"24 hour turnaround\"\n  ],\n  \"uncertainties\": [\n    \"canopy reflectance protein correlation\",\n    \"lodging spectral outlier\",\n    \"disease spectral outlier\",\n    \"cloud contamination above 30 percent\",\n    \"active illumination cloud cover\"\n  ],\n  \"methods_and_activities\": [\n    \"plot establishment\",\n    \"multispectral flight campaign\",\n    \"multivariate regression\",\n    \"red-edge index calculation\",\n    \"modulated illumination\",\n    \"reference protein analysis\",\n    \"held-out plot validation\",\n    \"passive imagery calibration\"\n  ],\n  \"materials_and_substances\": [\n    \"pea seed\",\n    \"vining pea canopy\",\n    \"pea flour\",\n    \"canopy reflectance\",\n    \"protein reference data\",\n    \"six band imagery\",\n    \"field trial data\"\n  ],\n  \"equipment_and_tools\": [\n    \"six band multispectral sensor\",\n    \"aerial platform\",\n    \"modulated led array\",\n    \"partial least squares model\",\n    \"red-edge index\",\n    \"near-infrared spectrometer\",\n    \"satellite multispectral sensor\",\n    \"illumination control system\"\n  ],\n  \"measured_targets\": [\n    {\"metric\": \"prediction standard error\", \"value\": \"0.72\", \"unit\": \"percent\"},\n    {\"metric\": \"spatial resolution\", \"value\": \"3\", \"unit\": \"cm\"},\n    {\"metric\": \"bias at field mean\", \"value\": \"0.3\", \"unit\": \"percent\"},\n    {\"metric\": \"prediction turnaround\", \"value\": \"24\", \"unit\": \"hour\"},\n    {\"metric\": \"prediction r squared\", \"value\": \"0.31\", \"unit\": \"\"},\n    {\"metric\": \"cloud contamination\", \"value\": \"30\", \"unit\": \"percent\"},\n    {\"metric\": \"plot count\", \"value\": \"168\", \"unit\": \"\"},\n    {\"metric\": \"flight interval\", \"value\": \"10\", \"unit\": \"day\"}\n  ],\n  \"failures_and_iterations\": [\n    \"passive imaging attempt\",\n    \"cloud shadow error\",\n    \"single index rejection\",\n    \"active illumination switch\",\n    \"six band model adoption\"\n  ],\n  \"outcomes\": [\n    \"prediction error 0.72 percent\",\n    \"independent validation result\",\n    \"preharvest plot ranking\",\n    \"routine agronomy pipeline\",\n    \"field scale protein prediction\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "agricultural science",
+   "data science and machine learning"
+  ],
+  "sub_domain": "agricultural remote sensing",
+  "object_of_study": "pea seed protein prediction",
+  "key_concepts": [
+   "multispectral imaging",
+   "partial least squares regression",
+   "pea seed protein",
+   "unmanned aerial vehicle",
+   "normalised difference red-edge index",
+   "active illumination",
+   "field plot trial",
+   "kjeldahl analysis"
+  ],
+  "baseline": [
+   "laboratory near-infrared spectroscopy",
+   "prediction error 0.9 percent",
+   "10 m satellite imagery",
+   "destructive kjeldahl analysis",
+   "three day turnaround"
+  ],
+  "advances": [
+   "preharvest protein prediction",
+   "plot ranking before harvest",
+   "0.8 percent absolute accuracy",
+   "24 hour turnaround"
+  ],
+  "uncertainties": [
+   "canopy reflectance protein correlation",
+   "lodging spectral outlier",
+   "disease spectral outlier",
+   "cloud contamination above 30 percent",
+   "active illumination cloud cover"
+  ],
+  "methods_and_activities": [
+   "plot establishment",
+   "multispectral flight campaign",
+   "multivariate regression",
+   "red-edge index calculation",
+   "modulated illumination",
+   "reference protein analysis",
+   "held-out plot validation",
+   "passive imagery calibration"
+  ],
+  "materials_and_substances": [
+   "pea seed",
+   "vining pea canopy",
+   "pea flour",
+   "canopy reflectance",
+   "protein reference data",
+   "six band imagery",
+   "field trial data"
+  ],
+  "equipment_and_tools": [
+   "six band multispectral sensor",
+   "aerial platform",
+   "modulated led array",
+   "partial least squares model",
+   "red-edge index",
+   "near-infrared spectrometer",
+   "satellite multispectral sensor",
+   "illumination control system"
+  ],
+  "measured_targets": [
+   {
+    "metric": "prediction standard error",
+    "value": "0.72",
+    "unit": "percent"
+   },
+   {
+    "metric": "spatial resolution",
+    "value": "3",
+    "unit": "cm"
+   },
+   {
+    "metric": "bias at field mean",
+    "value": "0.3",
+    "unit": "percent"
+   },
+   {
+    "metric": "prediction turnaround",
+    "value": "24",
+    "unit": "hour"
+   },
+   {
+    "metric": "prediction r squared",
+    "value": "0.31",
+    "unit": ""
+   },
+   {
+    "metric": "cloud contamination",
+    "value": "30",
+    "unit": "percent"
+   },
+   {
+    "metric": "plot count",
+    "value": "168",
+    "unit": ""
+   },
+   {
+    "metric": "flight interval",
+    "value": "10",
+    "unit": "day"
+   }
+  ],
+  "failures_and_iterations": [
+   "passive imaging attempt",
+   "cloud shadow error",
+   "single index rejection",
+   "active illumination switch",
+   "six band model adoption"
+  ],
+  "outcomes": [
+   "prediction error 0.72 percent",
+   "independent validation result",
+   "preharvest plot ranking",
+   "routine agronomy pipeline",
+   "field scale protein prediction"
+  ]
+ }
+}

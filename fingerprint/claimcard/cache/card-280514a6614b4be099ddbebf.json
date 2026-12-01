@@ -1,0 +1,146 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 37.0,
+ "usage": {
+  "completion_tokens": 6937,
+  "prompt_tokens": 1540,
+  "total_tokens": 8477,
+  "completion_tokens_details": {
+   "reasoning_tokens": 6206
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 900
+ },
+ "user": "## Project name\nCustomer-specific commissioning tooling for HX5 manifold variants\n\n## Field of science or technology\nControl parameter mapping, commissioning workflow design and heat pump test rig instrumentation\n\n## Knowledge at the start\nAt 6 May 2024 the team had the standard HX5 controller, its 14-parameter service interface and the published commissioning procedure for the HX5 manifold kit. Brackenwell Mechanical had asked for a factory-set variant that would let their engineers commission a low-temperature manifold without a laptop. We had the controller source, the CAN parameter dictionary and two HX5 units on the bench under project FTS-2405. The team had not built a handheld configuration tool before, and the customer’s commissioning sequence was only partly documented. We needed to establish the parameter map, the tool’s menu structure and the handover procedure. The starting point was the existing HX5 firmware and the standard CAN message set; the work was to package that known configuration into a tool that the customer’s installation teams could use on site.\n\n## Advance sought\nThe advance sought was a handheld commissioning tool and a parameter-mapping method that would let a two-person installation team set up an HX5 manifold variant in under 30 minutes, against the 90 minutes taken with the laptop service tool, and with no call-back to Fenwick. We set acceptance criteria: the tool had to cover all 14 parameters, hold a customer-specific default set and produce a signed commissioning record. The tool also had to work with the existing HX5 controller firmware without a firmware change. Success would be a trial with Brackenwell on three sites and a documented parameter map that could be reused for other manifold customers. The target was a practical commissioning workflow, not a new control algorithm.\n\n## Scientific or technological uncertainties\nWe could not readily predict how the customer’s engineers would use the tool on site. The main uncertainty was usability: whether a four-button handheld with a two-line display could present 14 parameters without confusing the installer, and whether the menu order we chose would match Brackenwell’s commissioning sequence. A second uncertainty was integration effort: the customer’s manifold controller used a proprietary CAN message set, and we did not know how much work it would take to map it to the HX5 parameter dictionary, nor whether the mapping could be done without a firmware change. Third, we were unsure about timescales because Brackenwell wanted the tool for their autumn programme and our own engineering team had not scheduled the work. There was also a commercial question about whether the tool should be offered as a chargeable accessory or bundled with the manifold kit, and whether the customer would accept the 30-minute target.\n\n## Work done to overcome the uncertainties\nWork started 6 May 2024 under project FTS-2405. The first handheld prototype was built by 3 June using a four-button enclosure and the existing CAN dictionary. A usability trial on 8 July with two Brackenwell engineers found that the menu order did not match their commissioning sequence; we reordered the parameters and added a quick-start page by 26 July. The CAN mapping took longer than planned: the proprietary message set required a translation layer, which was completed on 30 August without a firmware change. A three-site trial ran from 14 October. Two sites met the 30-minute target; the third took 45 minutes because the installer could not find the signed-record step, so we simplified the display on 4 November. Brackenwell accepted the tool on 6 December 2024. R&D stopped on 6 December 2024; routine production tooling and the customer handover pack began on 9 December 2024.",
+ "raw_content": "{\n  \"domains\": [\n    \"energy and clean technology\",\n    \"electrical and electronic engineering\"\n  ],\n  \"sub_domain\": \"heat pump commissioning\",\n  \"object_of_study\": \"handheld commissioning tool\",\n  \"key_concepts\": [\n    \"control parameter mapping\",\n    \"handheld configuration tool\",\n    \"commissioning workflow\",\n    \"can message translation\",\n    \"menu navigation\",\n    \"signed commissioning record\",\n    \"default parameter set\",\n    \"heat pump manifold\"\n  ],\n  \"baseline\": [\n    \"laptop service tool\",\n    \"90 minute commissioning time\",\n    \"14 parameter service interface\",\n    \"partly documented commissioning sequence\",\n    \"proprietary can message set\"\n  ],\n  \"advances\": [\n    \"under 30 minute commissioning\",\n    \"all parameter coverage\",\n    \"customer specific default set\",\n    \"signed commissioning record\"\n  ],\n  \"uncertainties\": [\n    \"usability of four button interface\",\n    \"menu order for commissioning sequence\",\n    \"can message mapping effort\",\n    \"firmware free can mapping\",\n    \"signed record step discoverability\"\n  ],\n  \"methods_and_activities\": [\n    \"handheld prototype build\",\n    \"usability trial\",\n    \"parameter reordering\",\n    \"quick start page addition\",\n    \"can translation layer\",\n    \"three site trial\",\n    \"display simplification\",\n    \"parameter mapping\"\n  ],\n  \"materials_and_substances\": [\n    \"can parameter dictionary\",\n    \"proprietary can message set\",\n    \"parameter map\",\n    \"default parameter set\",\n    \"commissioning record\",\n    \"controller firmware\",\n    \"manifold kit\"\n  ],\n  \"equipment_and_tools\": [\n    \"four button handheld\",\n    \"two line display\",\n    \"can bus interface\",\n    \"laptop service tool\",\n    \"heat pump test rig\",\n    \"controller\",\n    \"translation layer\",\n    \"bench unit\"\n  ],\n  \"measured_targets\": [\n    {\n      \"metric\": \"commissioning time\",\n      \"value\": \"under 30\",\n      \"unit\": \"minutes\"\n    },\n    {\n      \"metric\": \"parameter coverage\",\n      \"value\": \"14\",\n      \"unit\": \"parameters\"\n    },\n    {\n      \"metric\": \"baseline commissioning time\",\n      \"value\": \"90\",\n      \"unit\": \"minutes\"\n    },\n    {\n      \"metric\": \"trial site count\",\n      \"value\": \"3\",\n      \"unit\": \"sites\"\n    },\n    {\n      \"metric\": \"outlier commissioning time\",\n      \"value\": \"45\",\n      \"unit\": \"minutes\"\n    },\n    {\n      \"metric\": \"installation team size\",\n      \"value\": \"two\",\n      \"unit\": \"people\"\n    },\n    {\n      \"metric\": \"display lines\",\n      \"value\": \"two\",\n      \"unit\": \"lines\"\n    },\n    {\n      \"metric\": \"button count\",\n      \"value\": \"four\",\n      \"unit\": \"buttons\"\n    }\n  ],\n  \"failures_and_iterations\": [\n    \"initial menu order abandoned\",\n    \"quick start page added\",\n    \"can translation layer required\",\n    \"signed record step missed\",\n    \"display simplified\"\n  ],\n  \"outcomes\": [\n    \"handheld commissioning tool accepted\",\n    \"two site target met\",\n    \"signed commissioning record produced\",\n    \"no firmware change required\",\n    \"reusable parameter map documented\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "energy and clean technology",
+   "electrical and electronic engineering"
+  ],
+  "sub_domain": "heat pump commissioning",
+  "object_of_study": "handheld commissioning tool",
+  "key_concepts": [
+   "control parameter mapping",
+   "handheld configuration tool",
+   "commissioning workflow",
+   "can message translation",
+   "menu navigation",
+   "signed commissioning record",
+   "default parameter set",
+   "heat pump manifold"
+  ],
+  "baseline": [
+   "laptop service tool",
+   "90 minute commissioning time",
+   "14 parameter service interface",
+   "partly documented commissioning sequence",
+   "proprietary can message set"
+  ],
+  "advances": [
+   "under 30 minute commissioning",
+   "all parameter coverage",
+   "customer specific default set",
+   "signed commissioning record"
+  ],
+  "uncertainties": [
+   "usability of four button interface",
+   "menu order for commissioning sequence",
+   "can message mapping effort",
+   "firmware free can mapping",
+   "signed record step discoverability"
+  ],
+  "methods_and_activities": [
+   "handheld prototype build",
+   "usability trial",
+   "parameter reordering",
+   "quick start page addition",
+   "can translation layer",
+   "three site trial",
+   "display simplification",
+   "parameter mapping"
+  ],
+  "materials_and_substances": [
+   "can parameter dictionary",
+   "proprietary can message set",
+   "parameter map",
+   "default parameter set",
+   "commissioning record",
+   "controller firmware",
+   "manifold kit"
+  ],
+  "equipment_and_tools": [
+   "four button handheld",
+   "two line display",
+   "can bus interface",
+   "laptop service tool",
+   "heat pump test rig",
+   "controller",
+   "translation layer",
+   "bench unit"
+  ],
+  "measured_targets": [
+   {
+    "metric": "commissioning time",
+    "value": "under 30",
+    "unit": "minutes"
+   },
+   {
+    "metric": "parameter coverage",
+    "value": "14",
+    "unit": "parameters"
+   },
+   {
+    "metric": "baseline commissioning time",
+    "value": "90",
+    "unit": "minutes"
+   },
+   {
+    "metric": "trial site count",
+    "value": "3",
+    "unit": "sites"
+   },
+   {
+    "metric": "outlier commissioning time",
+    "value": "45",
+    "unit": "minutes"
+   },
+   {
+    "metric": "installation team size",
+    "value": "two",
+    "unit": "people"
+   },
+   {
+    "metric": "display lines",
+    "value": "two",
+    "unit": "lines"
+   },
+   {
+    "metric": "button count",
+    "value": "four",
+    "unit": "buttons"
+   }
+  ],
+  "failures_and_iterations": [
+   "initial menu order abandoned",
+   "quick start page added",
+   "can translation layer required",
+   "signed record step missed",
+   "display simplified"
+  ],
+  "outcomes": [
+   "handheld commissioning tool accepted",
+   "two site target met",
+   "signed commissioning record produced",
+   "no firmware change required",
+   "reusable parameter map documented"
+  ]
+ }
+}

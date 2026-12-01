@@ -1,0 +1,136 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 57.5,
+ "usage": {
+  "completion_tokens": 7608,
+  "prompt_tokens": 1746,
+  "total_tokens": 9354,
+  "completion_tokens_details": {
+   "reasoning_tokens": 6871
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 978
+ },
+ "user": "## Project name\nGaN traction inverter for 800V light commercial e-axle\n\n## Field of science or technology\nElectrical engineering: high-frequency GaN inverter switching, gate drive and EMI control\n\n## Knowledge at the start\nOn 5 August 2024, Tarnwell's 800 V e-axle used a 10 kHz silicon IGBT inverter with a measured efficiency of 94.5% at 30 kW and a junction-to-case thermal resistance of 0.42 K/W. The published datasheet for the candidate 650 V/60 A GaN HEMT specified a 100 V/ns maximum slew rate and a 20 ns dead-time limit, but these figures were for a clamped inductive load at 25 °C; no data existed for the e-axle's 800 V bus, 40 kHz switching and 125 °C coolant. The existing gate driver had a fixed 10 Ω turn-on resistance and no active Miller clamp. Tarnwell's 2023 road test of an IGBT baseline recorded a 2.1% efficiency loss attributable to switching at 30 kW, but the loss breakdown at 40 kHz with GaN was not known. IEC 61800-3 Ed.3 set conducted-emission limits that the proposed switching frequency could approach, and the company had no validated model for the parasitic capacitance of its e-axle housing.\n\n## Advance sought\nThe advance sought was a traction inverter that switched at 40 kHz with 98.2% efficiency at 30 kW, a 30% reduction in switching loss against the IGBT baseline, and conducted emissions below the IEC 61800-3 Class A limit with 6 dB margin. The measured baseline on 5 August 2024 was 94.5% efficiency and 2.1 percentage points of switching loss at 30 kW, with no stable operation above 12 kHz. The project also targeted a dead-time of 15 ns without shoot-through across −20 to 125 °C and a gate-drive propagation delay matched to ±2 ns between phases. These were measurable capability gaps: efficiency was to be measured by a calibrated power analyser, emissions by a pre-compliance EMI receiver in a shielded chamber, and thermal performance by a 12-channel fibre-optic probe. The end point was a bench-validated gate-drive and layout, not a production inverter.\n\n## Scientific or technological uncertainties\nIt was uncertain whether the GaN HEMT could switch at 40 kHz without the e-axle housing's parasitic capacitance causing conducted emissions above the Class A limit, because the published datasheet's 100 V/ns figure assumed a 25 °C clamped load and did not include the housing's 180 pF common-mode path. It was also unknown whether a 15 ns dead-time could be held across temperature without shoot-through, since the device's threshold voltage drifted by 0.8 V over the target range and the existing gate driver had no active clamp. A third uncertainty was whether the efficiency gain at 30 kW would survive the 125 °C coolant condition, as the GaN dynamic on-resistance was specified only at 25 °C and 100 °C. These could not be resolved from the datasheet or by calculation: the parasitic extraction required a calibrated vector network analyser measurement on the actual housing, and the dead-time margin required a temperature-swept double-pulse test.\n\n## Work done to overcome the uncertainties\nWork started on 12 August 2024 with a double-pulse test rig; the first GaN half-bridge failed on 19 August 2024 through shoot-through at 18 ns dead-time and 125 °C, confirming the threshold-drift hypothesis. A gate driver with active Miller clamping and 3 ns propagation matching was built on 2 September 2024. A second failure occurred on 16 September 2024 when 40 kHz switching produced 72 dBµV of conducted emissions at 150 kHz, 12 dB above the Class A limit; the hypothesis that a split DC-link and a 4 nF common-mode choke would attenuate the path was tested on 30 September 2024 and reduced emissions to 54 dBµV. The team then measured dynamic on-resistance across temperature and found a 14% increase at 125 °C, requiring a revised dead-time schedule. Bench validation ran from 21 October to 15 November 2024. R&D stopped on 22 November 2024 when the inverter achieved 98.1% efficiency at 30 kW, 15 ns dead-time across temperature and 6.4 dB emission margin; subsequent calibration and harness design were routine.",
+ "raw_content": "{\n  \"domains\": [\n    \"electrical and electronic engineering\",\n    \"automotive and transport engineering\"\n  ],\n  \"sub_domain\": \"gan power electronics\",\n  \"object_of_study\": \"gan traction inverter\",\n  \"key_concepts\": [\n    \"gan hemt\",\n    \"traction inverter\",\n    \"high-frequency switching\",\n    \"gate drive\",\n    \"active miller clamp\",\n    \"conducted emission\",\n    \"parasitic capacitance\",\n    \"dead-time control\"\n  ],\n  \"baseline\": [\n    \"10 khz silicon igbt inverter\",\n    \"94.5% efficiency at 30 kw\",\n    \"2.1 percentage point switching loss\",\n    \"no active miller clamp\",\n    \"unstable above 12 khz\"\n  ],\n  \"advances\": [\n    \"40 khz switching\",\n    \"98.2% efficiency at 30 kw\",\n    \"class a emission margin\",\n    \"15 ns dead-time across temperature\"\n  ],\n  \"uncertainties\": [\n    \"parasitic capacitance effect on emission\",\n    \"dead-time margin over temperature\",\n    \"threshold voltage drift over temperature\",\n    \"efficiency at 125 c coolant\",\n    \"dynamic on-resistance at 125 c\"\n  ],\n  \"methods_and_activities\": [\n    \"double-pulse test\",\n    \"active miller clamping\",\n    \"parasitic capacitance extraction\",\n    \"vector network analyser measurement\",\n    \"dynamic on-resistance measurement\",\n    \"temperature sweep\",\n    \"emi pre-compliance test\",\n    \"bench validation\"\n  ],\n  \"materials_and_substances\": [\n    \"gallium nitride\",\n    \"silicon\",\n    \"coolant\"\n  ],\n  \"equipment_and_tools\": [\n    \"double-pulse test rig\",\n    \"power analyser\",\n    \"emi receiver\",\n    \"shielded chamber\",\n    \"fibre-optic probe\",\n    \"vector network analyser\",\n    \"gate driver\",\n    \"gan half-bridge\"\n  ],\n  \"measured_targets\": [\n    {\n      \"metric\": \"switching frequency\",\n      \"value\": \"40\",\n      \"unit\": \"khz\"\n    },\n    {\n      \"metric\": \"efficiency at 30 kw\",\n      \"value\": \"98.2\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"switching loss reduction\",\n      \"value\": \"30\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"conducted emission margin\",\n      \"value\": \"6\",\n      \"unit\": \"db\"\n    },\n    {\n      \"metric\": \"dead-time\",\n      \"value\": \"15\",\n      \"unit\": \"ns\"\n    },\n    {\n      \"metric\": \"propagation delay matching\",\n      \"value\": \"±2\",\n      \"unit\": \"ns\"\n    },\n    {\n      \"metric\": \"operating temperature range\",\n      \"value\": \"−20 to 125\",\n      \"unit\": \"°c\"\n    }\n  ],\n  \"failures_and_iterations\": [\n    \"18 ns dead-time shoot-through\",\n    \"72 dbµv conducted emission\",\n    \"split dc-link with common-mode choke\",\n    \"fixed dead-time schedule revised\"\n  ],\n  \"outcomes\": [\n    \"98.1% efficiency at 30 kw\",\n    \"15 ns dead-time across temperature\",\n    \"6.4 db emission margin\",\n    \"bench-validated gate drive and layout\",\n    \"14% dynamic on-resistance increase\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "electrical and electronic engineering",
+   "automotive and transport engineering"
+  ],
+  "sub_domain": "gan power electronics",
+  "object_of_study": "gan traction inverter",
+  "key_concepts": [
+   "gan hemt",
+   "traction inverter",
+   "high-frequency switching",
+   "gate drive",
+   "active miller clamp",
+   "conducted emission",
+   "parasitic capacitance",
+   "dead-time control"
+  ],
+  "baseline": [
+   "10 khz silicon igbt inverter",
+   "94.5% efficiency at 30 kw",
+   "2.1 percentage point switching loss",
+   "no active miller clamp",
+   "unstable above 12 khz"
+  ],
+  "advances": [
+   "40 khz switching",
+   "98.2% efficiency at 30 kw",
+   "class a emission margin",
+   "15 ns dead-time across temperature"
+  ],
+  "uncertainties": [
+   "parasitic capacitance effect on emission",
+   "dead-time margin over temperature",
+   "threshold voltage drift over temperature",
+   "efficiency at 125 c coolant",
+   "dynamic on-resistance at 125 c"
+  ],
+  "methods_and_activities": [
+   "double-pulse test",
+   "active miller clamping",
+   "parasitic capacitance extraction",
+   "vector network analyser measurement",
+   "dynamic on-resistance measurement",
+   "temperature sweep",
+   "emi pre-compliance test",
+   "bench validation"
+  ],
+  "materials_and_substances": [
+   "gallium nitride",
+   "silicon",
+   "coolant"
+  ],
+  "equipment_and_tools": [
+   "double-pulse test rig",
+   "power analyser",
+   "emi receiver",
+   "shielded chamber",
+   "fibre-optic probe",
+   "vector network analyser",
+   "gate driver",
+   "gan half-bridge"
+  ],
+  "measured_targets": [
+   {
+    "metric": "switching frequency",
+    "value": "40",
+    "unit": "khz"
+   },
+   {
+    "metric": "efficiency at 30 kw",
+    "value": "98.2",
+    "unit": "%"
+   },
+   {
+    "metric": "switching loss reduction",
+    "value": "30",
+    "unit": "%"
+   },
+   {
+    "metric": "conducted emission margin",
+    "value": "6",
+    "unit": "db"
+   },
+   {
+    "metric": "dead-time",
+    "value": "15",
+    "unit": "ns"
+   },
+   {
+    "metric": "propagation delay matching",
+    "value": "±2",
+    "unit": "ns"
+   },
+   {
+    "metric": "operating temperature range",
+    "value": "−20 to 125",
+    "unit": "°c"
+   }
+  ],
+  "failures_and_iterations": [
+   "18 ns dead-time shoot-through",
+   "72 dbµv conducted emission",
+   "split dc-link with common-mode choke",
+   "fixed dead-time schedule revised"
+  ],
+  "outcomes": [
+   "98.1% efficiency at 30 kw",
+   "15 ns dead-time across temperature",
+   "6.4 db emission margin",
+   "bench-validated gate drive and layout",
+   "14% dynamic on-resistance increase"
+  ]
+ }
+}

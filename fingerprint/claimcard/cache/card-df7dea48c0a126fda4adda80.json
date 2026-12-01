@@ -1,0 +1,145 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 71.6,
+ "usage": {
+  "completion_tokens": 9330,
+  "prompt_tokens": 1717,
+  "total_tokens": 11047,
+  "completion_tokens_details": {
+   "reasoning_tokens": 8563
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 1077
+ },
+ "user": "## Project name\nEvent-triggered replanning for multi-stop haulage\n\n## Field of science or technology\nReal-time dispatch using probabilistic route optimisation, column-generation methods and pruning steered by machine learning\n\n## Knowledge at the start\nAt the May 2024 outset, the PathWeaver platform, run by CargoNexus, rebuilt each vehicle-day using Clarke-Wright savings construction, then 2-opt and or-opt local search, with a fresh solve every 90 seconds. On an internal benchmark of 1,150 vehicle-days supplied by four regional hauliers, those heuristics produced routes that averaged 6.4% worse than the best recorded results of Uchoa and co-authors (2017); one run covering 850 drops consumed 38 seconds on the live server class. Traffic updates and depot deadline events arrived at a median rate of 16 each hour, so replanning within the five-second dispatch interval could not be done, and planners made hand adjustments on about one route in three. Exact algorithms in the literature—especially elementary column-generation methods using ng-route relaxation (Martinelli and colleagues, 2014) and the FILO labelling of Pecin and colleagues (2017)—narrow the gap on standard test cases, yet were reported to need several minutes per run and storage growing with the number of labels, which we failed to replicate on our own case family. We found no publication addressing the triple of soft time windows, a mixed fleet and driver-hours regulation that we used.\n\n## Advance sought\nThe target was a replanning capability that could produce a schedule no later than four seconds after a live event, for cases reaching 1,000 drops in one vehicle-day, within 2.5% of the best recorded result for that case, while obeying working-time limits absent from any standard test suite. This represented progress over the 38-second run and 6.4% gap seen before the project, and ahead of what the literature offered for our constraint mix. Three missing elements were needed: a pricing routine whose storage stayed capped regardless of case size; a pruning rule that removed label extensions while keeping the dual bound valid; and a decomposition allowing incremental work from an earlier plan instead of a restart. Measurement was to use 300 held-out vehicle-days from two hauliers excluded from development, with the same four-second limit on the live server class.\n\n## Scientific or technological uncertainties\nWe were unsure whether label-setting with memory limits could function at all. In the literature, ng-route relaxation restricts storage by limiting which customers can occur again inside one label, but that limit is not exact; its impact on our cases, where many drops clustered inside three postal areas, was unknown, and we thought a limit permissive enough to keep the dual might be too permissive for label numbers. Nor could we forecast whether a machine-learned pruning rule fitted on 40,000 past plans would transfer to a carrier with a substantially different customer profile, or whether pruning might violate the correctness condition needed by the pricing subproblem. Third, we were unsure if exact incremental replanning from an earlier schedule was achievable: restarting a column-generation master from a warm start is known to unsettle the dual bound, and it was unknown if a repair phase could recover that bound within the allowed time.\n\n## Work done to overcome the uncertainties\nDevelopment opened in May 2024 with a column-generation pilot that used elementary labelling on a subset of 120 vehicle-days. By July 2024, at 600 drops, labels passed four million and the pilot ran out of memory; we therefore dropped elementary labelling and reworked the pricing subproblem using an ng-route relaxation of neighbourhood size 12, calibrated so the dual remained intact on our case mix. A gradient-boosted classifier for pruning, built on label attributes, arrived in September 2024; label expansions fell by 71%, yet the bound became invalid in nine of forty test cases, so its use was limited to removing only labels that a stored reduced-cost cutoff proved were dominated. Between October 2024 and January 2025 we built an incremental decomposition whose dual-repair stage re-solved a restricted master only over altered columns; the initial design did not converge when a case had over 15 live events, and a bounded-iteration repair replaced it in December 2024. The held-out evaluation satisfied both the four-second and 2.5% goals by February 2025, ending R&D; March and April 2025 were given to hardening for production and tuning parameters.",
+ "raw_content": "{\n  \"domains\": [\"software engineering\", \"data science and machine learning\"],\n  \"sub_domain\": \"vehicle routing optimisation\",\n  \"object_of_study\": \"event-triggered route replanning\",\n  \"key_concepts\": [\n    \"column generation\",\n    \"ng-route relaxation\",\n    \"label-setting\",\n    \"dual bound\",\n    \"incremental decomposition\",\n    \"machine-learned pruning\",\n    \"soft time window\",\n    \"driver hours regulation\"\n  ],\n  \"baseline\": [\n    \"savings construction heuristic\",\n    \"2-opt local search\",\n    \"90-second full solve\",\n    \"6.4% optimality gap\",\n    \"38-second 850-drop solve\"\n  ],\n  \"advances\": [\n    \"four-second event-triggered replan\",\n    \"1000-drop vehicle-day\",\n    \"2.5% optimality gap\",\n    \"working-time constraint compliance\"\n  ],\n  \"uncertainties\": [\n    \"bounded-memory label-setting feasibility\",\n    \"ng-route relaxation effect on clustered drops\",\n    \"machine-learned pruning transfer to new customer profile\",\n    \"machine-learned pruning dual bound validity\",\n    \"dual bound recovery in incremental repair\"\n  ],\n  \"methods_and_activities\": [\n    \"column generation\",\n    \"elementary labelling\",\n    \"ng-route relaxation\",\n    \"gradient boosted classifier training\",\n    \"label pruning\",\n    \"incremental decomposition\",\n    \"bounded-iteration dual repair\",\n    \"held-out evaluation\"\n  ],\n  \"materials_and_substances\": [\n    \"vehicle-day benchmark\",\n    \"held-out vehicle-day\",\n    \"historical plan\",\n    \"label attribute\",\n    \"traffic event\",\n    \"depot deadline event\",\n    \"customer profile\"\n  ],\n  \"equipment_and_tools\": [\n    \"column-generation solver\",\n    \"label-setting algorithm\",\n    \"ng-route relaxation\",\n    \"gradient boosted classifier\",\n    \"restricted master problem\",\n    \"pricing subproblem\",\n    \"live server\"\n  ],\n  \"measured_targets\": [\n    {\n      \"metric\": \"replan latency\",\n      \"value\": \"4\",\n      \"unit\": \"second\"\n    },\n    {\n      \"metric\": \"case size\",\n      \"value\": \"1000\",\n      \"unit\": \"drop\"\n    },\n    {\n      \"metric\": \"optimality gap\",\n      \"value\": \"2.5\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"baseline solve time\",\n      \"value\": \"38\",\n      \"unit\": \"second\"\n    },\n    {\n      \"metric\": \"baseline optimality gap\",\n      \"value\": \"6.4\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"label expansion reduction\",\n      \"value\": \"71\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"event rate\",\n      \"value\": \"16\",\n      \"unit\": \"per hour\"\n    },\n    {\n      \"metric\": \"dispatch interval\",\n      \"value\": \"5\",\n      \"unit\": \"second\"\n    }\n  ],\n  \"failures_and_iterations\": [\n    \"elementary labelling abandoned\",\n    \"unrestricted machine-learned pruning abandoned\",\n    \"pruning limited to dominated label\",\n    \"initial incremental decomposition abandoned\",\n    \"bounded-iteration repair adopted\"\n  ],\n  \"outcomes\": [\n    \"four-second replan achieved\",\n    \"2.5% optimality gap achieved\",\n    \"held-out evaluation passed\",\n    \"ng-route relaxation validated\",\n    \"bounded-iteration dual repair converged\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "software engineering",
+   "data science and machine learning"
+  ],
+  "sub_domain": "vehicle routing optimisation",
+  "object_of_study": "event-triggered route replanning",
+  "key_concepts": [
+   "column generation",
+   "ng-route relaxation",
+   "label-setting",
+   "dual bound",
+   "incremental decomposition",
+   "machine-learned pruning",
+   "soft time window",
+   "driver hours regulation"
+  ],
+  "baseline": [
+   "savings construction heuristic",
+   "2-opt local search",
+   "90-second full solve",
+   "6.4% optimality gap",
+   "38-second 850-drop solve"
+  ],
+  "advances": [
+   "four-second event-triggered replan",
+   "1000-drop vehicle-day",
+   "2.5% optimality gap",
+   "working-time constraint compliance"
+  ],
+  "uncertainties": [
+   "bounded-memory label-setting feasibility",
+   "ng-route relaxation effect on clustered drops",
+   "machine-learned pruning transfer to new customer profile",
+   "machine-learned pruning dual bound validity",
+   "dual bound recovery in incremental repair"
+  ],
+  "methods_and_activities": [
+   "column generation",
+   "elementary labelling",
+   "ng-route relaxation",
+   "gradient boosted classifier training",
+   "label pruning",
+   "incremental decomposition",
+   "bounded-iteration dual repair",
+   "held-out evaluation"
+  ],
+  "materials_and_substances": [
+   "vehicle-day benchmark",
+   "held-out vehicle-day",
+   "historical plan",
+   "label attribute",
+   "traffic event",
+   "depot deadline event",
+   "customer profile"
+  ],
+  "equipment_and_tools": [
+   "column-generation solver",
+   "label-setting algorithm",
+   "ng-route relaxation",
+   "gradient boosted classifier",
+   "restricted master problem",
+   "pricing subproblem",
+   "live server"
+  ],
+  "measured_targets": [
+   {
+    "metric": "replan latency",
+    "value": "4",
+    "unit": "second"
+   },
+   {
+    "metric": "case size",
+    "value": "1000",
+    "unit": "drop"
+   },
+   {
+    "metric": "optimality gap",
+    "value": "2.5",
+    "unit": "%"
+   },
+   {
+    "metric": "baseline solve time",
+    "value": "38",
+    "unit": "second"
+   },
+   {
+    "metric": "baseline optimality gap",
+    "value": "6.4",
+    "unit": "%"
+   },
+   {
+    "metric": "label expansion reduction",
+    "value": "71",
+    "unit": "%"
+   },
+   {
+    "metric": "event rate",
+    "value": "16",
+    "unit": "per hour"
+   },
+   {
+    "metric": "dispatch interval",
+    "value": "5",
+    "unit": "second"
+   }
+  ],
+  "failures_and_iterations": [
+   "elementary labelling abandoned",
+   "unrestricted machine-learned pruning abandoned",
+   "pruning limited to dominated label",
+   "initial incremental decomposition abandoned",
+   "bounded-iteration repair adopted"
+  ],
+  "outcomes": [
+   "four-second replan achieved",
+   "2.5% optimality gap achieved",
+   "held-out evaluation passed",
+   "ng-route relaxation validated",
+   "bounded-iteration dual repair converged"
+  ]
+ }
+}

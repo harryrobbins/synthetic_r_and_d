@@ -1,0 +1,137 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 44.5,
+ "usage": {
+  "completion_tokens": 8293,
+  "prompt_tokens": 1633,
+  "total_tokens": 9926,
+  "completion_tokens_details": {
+   "reasoning_tokens": 7835
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 993
+ },
+ "user": "## Project name\nBrindlewick Halo AI Energy Optimisation Programme\n\n## Field of science or technology\nComputer science, machine learning and IoT sensor fusion applied to commercial building energy management\n\n## Knowledge at the start\nAt the commencement of the programme in December 2024, the team held a working prototype of a building telemetry dashboard and had gained experience integrating Modbus and MQTT sensors across a small portfolio. The commercial building energy management market was dominated by rule-based BMS scheduling and static setpoints. Published building-services guidance described general control strategies but offered no open, validated method for combining occupancy, weather and sub-metered energy data within a single optimisation loop. Vendor platforms examined in the literature and in practice employed proprietary algorithms and typically reported single-digit to low-double-digit savings in controlled pilots; their data models were, however, closed and not transferable to our estate. We had not previously constructed a closed-loop recommender capable of operating across mixed HVAC plant, nor had we fused high-frequency sensor streams with billing-grade meter data at portfolio scale. The baseline therefore comprised manual schedules, monthly reporting and a bespoke dashboard, with no demonstrated route to automated, room-level optimisation.\n\n## Advance sought\nThe advance sought was a validated closed-loop optimisation capability that ingested live building telemetry, fused sensor streams with machine-learning models and generated HVAC control recommendations reducing energy use by 18–25% against the December 2024 baseline while maintaining predicted mean vote (PMV) comfort within ±0.5. The capability had to operate across at least three plant archetypes—variable air volume, fan coil and radiator systems—and support 500 concurrent building gateways with sub-minute data latency. The objective was to demonstrate the optimisation method under controlled validation, including learning from operator feedback without destabilising plant; automated fault detection, tariff-aware scheduling and a customer-facing savings dashboard formed part of the technical roadmap. Success was to be assessed by measured energy reduction, comfort compliance, gateway uptime above 99.5% and a reduction in manual commissioning effort. This represented a substantial advance beyond static schedules and dashboard-only analytics, requiring new models, data pipelines and validation tooling to be developed together. The programme ended at validation of the optimisation loop; routine monitoring, customer onboarding and commercial deployment lay outside the R&D boundary.\n\n## Scientific or technological uncertainties\nA central uncertainty was whether the sensor-fusion and machine-learning approach could deliver the targeted energy savings without compromising occupant comfort across the varied plant in scope. It was unclear whether low-cost IoT sensors would provide sufficient data quality, or whether missing and drifting readings would necessitate a more expensive metering upgrade. We did not know whether a single model could generalise across variable air volume, fan coil and radiator systems, or whether each archetype would require separate training and commissioning. There was further uncertainty as to whether the platform could be realised within the time and budget set by the product roadmap and external commitments. Finally, we were unsure how operators would respond to automated recommendations and whether the feedback loop could be rendered safe and predictable in real buildings. Each of these questions bore directly on the feasibility of a validated closed-loop optimisation method, as distinct from a dashboard-only analytical tool.\n\n## Work done to overcome the uncertainties\nThe work began in January 2025 with the hypothesis that a gradient-boosted model using occupancy, weather and sub-metered electricity would outperform static schedules. The first fusion prototype, tested in March 2025 on two pilot buildings, failed to beat the baseline because sensor timestamps drifted and occupancy counts were noisy. We rebuilt the ingestion layer with a time-alignment service and added Kalman filtering for temperature and CO2 streams; a second iteration in June 2025 achieved 12% savings on one site but only 4% on another, indicating poor generalisation. The model was then decomposed into plant-specific feature sets and a safety envelope was introduced to constrain setpoint changes. In September 2025 a third iteration reached 19% savings across three archetypes with PMV within ±0.4. The programme concluded in October 2025 when the optimisation loop was validated as stable; subsequent routine monitoring, customer onboarding and commercial deployment were outside the R&D boundary.",
+ "raw_content": "{\"domains\":[\"energy and clean technology\",\"data science and machine learning\"],\"sub_domain\":\"hvac control optimisation\",\"object_of_study\":\"hvac optimisation system\",\"key_concepts\":[\"closed-loop hvac control\",\"sensor fusion\",\"gradient boosted tree\",\"kalman filter\",\"predicted mean vote\",\"building energy management\",\"iot telemetry\",\"plant archetype generalisation\"],\"baseline\":[\"rule-based bms scheduling\",\"static setpoint\",\"manual schedule\",\"monthly reporting\",\"dashboard-only analytics\"],\"advances\":[\"closed-loop hvac optimisation\",\"energy reduction against baseline\",\"pmv comfort compliance\",\"cross-archetype generalisation\"],\"uncertainties\":[\"sensor data quality\",\"model generalisation across plant archetype\",\"operator feedback loop safety\",\"metering upgrade necessity\",\"gateway latency at scale\"],\"methods_and_activities\":[\"sensor fusion\",\"gradient boosting\",\"kalman filter\",\"time alignment\",\"data ingestion\",\"plant-specific feature engineering\",\"safety envelope constraint\",\"closed-loop validation\"],\"materials_and_substances\":[\"building telemetry\",\"occupancy data\",\"weather data\",\"sub-metered electricity\",\"billing-grade meter data\",\"temperature stream\",\"co2 stream\",\"hvac plant data\"],\"equipment_and_tools\":[\"mqtt sensor\",\"modbus sensor\",\"building gateway\",\"telemetry dashboard\",\"bms\",\"iot sensor\",\"hvac plant\"],\"measured_targets\":[{\"metric\":\"energy reduction\",\"value\":\"18–25\",\"unit\":\"%\"},{\"metric\":\"pmv\",\"value\":\"±0.5\",\"unit\":\"\"},{\"metric\":\"minimum gateway uptime\",\"value\":\"99.5\",\"unit\":\"%\"},{\"metric\":\"concurrent building gateway\",\"value\":\"500\",\"unit\":\"\"},{\"metric\":\"sub-minute data latency\",\"value\":\"\",\"unit\":\"minute\"},{\"metric\":\"plant archetype count\",\"value\":\">=3\",\"unit\":\"\"}],\"failures_and_iterations\":[\"first fusion prototype failure\",\"sensor timestamp drift\",\"noisy occupancy count\",\"single model approach revised\",\"plant-specific feature set\",\"setpoint safety envelope\"],\"outcomes\":[\"closed-loop optimisation validation\",\"stable optimisation loop\",\"19% energy saving\",\"pmv compliance ±0.4\",\"three-archetype plant support\"]}",
+ "result": {
+  "domains": [
+   "energy and clean technology",
+   "data science and machine learning"
+  ],
+  "sub_domain": "hvac control optimisation",
+  "object_of_study": "hvac optimisation system",
+  "key_concepts": [
+   "closed-loop hvac control",
+   "sensor fusion",
+   "gradient boosted tree",
+   "kalman filter",
+   "predicted mean vote",
+   "building energy management",
+   "iot telemetry",
+   "plant archetype generalisation"
+  ],
+  "baseline": [
+   "rule-based bms scheduling",
+   "static setpoint",
+   "manual schedule",
+   "monthly reporting",
+   "dashboard-only analytics"
+  ],
+  "advances": [
+   "closed-loop hvac optimisation",
+   "energy reduction against baseline",
+   "pmv comfort compliance",
+   "cross-archetype generalisation"
+  ],
+  "uncertainties": [
+   "sensor data quality",
+   "model generalisation across plant archetype",
+   "operator feedback loop safety",
+   "metering upgrade necessity",
+   "gateway latency at scale"
+  ],
+  "methods_and_activities": [
+   "sensor fusion",
+   "gradient boosting",
+   "kalman filter",
+   "time alignment",
+   "data ingestion",
+   "plant-specific feature engineering",
+   "safety envelope constraint",
+   "closed-loop validation"
+  ],
+  "materials_and_substances": [
+   "building telemetry",
+   "occupancy data",
+   "weather data",
+   "sub-metered electricity",
+   "billing-grade meter data",
+   "temperature stream",
+   "co2 stream",
+   "hvac plant data"
+  ],
+  "equipment_and_tools": [
+   "mqtt sensor",
+   "modbus sensor",
+   "building gateway",
+   "telemetry dashboard",
+   "bms",
+   "iot sensor",
+   "hvac plant"
+  ],
+  "measured_targets": [
+   {
+    "metric": "energy reduction",
+    "value": "18–25",
+    "unit": "%"
+   },
+   {
+    "metric": "pmv",
+    "value": "±0.5",
+    "unit": ""
+   },
+   {
+    "metric": "minimum gateway uptime",
+    "value": "99.5",
+    "unit": "%"
+   },
+   {
+    "metric": "concurrent building gateway",
+    "value": "500",
+    "unit": ""
+   },
+   {
+    "metric": "sub-minute data latency",
+    "value": "",
+    "unit": "minute"
+   },
+   {
+    "metric": "plant archetype count",
+    "value": ">=3",
+    "unit": ""
+   }
+  ],
+  "failures_and_iterations": [
+   "first fusion prototype failure",
+   "sensor timestamp drift",
+   "noisy occupancy count",
+   "single model approach revised",
+   "plant-specific feature set",
+   "setpoint safety envelope"
+  ],
+  "outcomes": [
+   "closed-loop optimisation validation",
+   "stable optimisation loop",
+   "19% energy saving",
+   "pmv compliance ±0.4",
+   "three-archetype plant support"
+  ]
+ }
+}

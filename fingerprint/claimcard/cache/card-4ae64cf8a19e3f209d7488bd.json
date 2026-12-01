@@ -1,0 +1,144 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 2,
+ "seconds": 35.3,
+ "usage": {
+  "completion_tokens": 6359,
+  "prompt_tokens": 1688,
+  "total_tokens": 8047,
+  "completion_tokens_details": {
+   "reasoning_tokens": 5640
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 152
+ },
+ "user": "## Project name\nTamper-evident audit ledger for multi-tenant regulatory monitoring\n\n## Field of science or technology\nInformation security, specifically tamper-evident audit logging and tenant isolation in cloud software\n\n## Knowledge at the start\nAt the commencement of the project in May 2023, the company's RegulaTrack platform relied upon conventional database audit tables and role-based access controls to record user and system activity. We had reviewed published approaches to tamper-evident logging, including hash-chained records and write-once-read-many storage, and had tested a prototype hash chain that verified approximately 10,000 events in 4.2 seconds on a single tenant. This performance was considered unlikely to scale to the event volumes anticipated for multi-tenant operation, and the existing design did not permit an independent auditor to verify the completeness of a tenant's log without access to the platform's internal database. Published work on Merkle trees and cryptographic accumulators suggested possible alternatives, but their behaviour under concurrent writes, tenant-specific encryption keys and retention periods of several years had not been established for our context. We also lacked a reliable method for proving that no events had been omitted between checkpoints, and it was unclear whether standard cloud key-management services could support the required rotation frequency without invalidating historical proofs.\n\n## Advance sought\nThe advance sought was a tamper-evident audit mechanism that would allow an independent third party to verify the integrity and completeness of at least 500,000 regulatory events per tenant within 30 seconds, while preserving tenant-specific encryption keys and supporting key rotation at least every 90 days. The mechanism was required to operate without degrading normal write throughput by more than 15 per cent under a concurrent load of 50 events per second, and to retain verifiable proofs for a period of seven years. In addition, the company sought a method by which a tenant could export a compact proof bundle that an external auditor could validate using open-source tooling and a published verification procedure, without relying on the company's own systems. Success was to be measured against a defined test harness that simulated out-of-order event arrival, partial tenant deletion and key compromise scenarios. The intended outcome was a capability that did not exist in the platform at the start of the project and that could not be achieved by straightforward configuration of existing database audit features.\n\n## Scientific or technological uncertainties\nIt was uncertain whether a Merkle-tree structure could be maintained efficiently when events arrive out of order and across multiple application services, since the published algorithms generally assume an append-only, single-writer stream. The overhead of per-tenant encryption and key rotation on write latency was not predictable from first principles, and it was unclear whether a key rotation could be performed without invalidating previously issued proofs or requiring a full re-computation. The company also could not readily determine whether cryptographic accumulators would provide acceptable proof sizes for retention periods of seven years, or whether their verification would remain practical for an external auditor using commodity hardware. A further uncertainty concerned the treatment of deleted or redacted events: it was not known how to preserve completeness proofs while satisfying data minimisation requirements. Finally, the interaction between the proposed verification service and the platform's existing role-based access controls had not been characterised, and it was unclear whether independent verification could be achieved without exposing tenant metadata.\n\n## Work done to overcome the uncertainties\nWork began in June 2023 with a review of hash-chain and Merkle-tree designs, followed by the construction of a benchmark harness that simulated 20 tenants and 50 events per second. A first prototype using a single global hash chain per tenant was completed in July 2023 but failed to meet the verification-time target when events arrived out of order, because the chain required serialisation. In August 2023 the team implemented a Merkle tree over fixed-size event batches, which reduced verification time to 18 seconds for 500,000 events but produced large proofs when a tenant's events spanned many batches. A second iteration in October 2023 introduced a compact accumulator for batch roots and a separate index for redacted events; this design met the 30-second target in isolation but caused a 22 per cent degradation in write throughput under concurrent load. In December 2023 the team separated the audit write path from the verification path using an asynchronous queue and a dedicated proof service, which recovered throughput while preserving the verification target. Testing concluded in February 2024, at which point the design was documented and handed to the engineering team for routine integration.",
+ "raw_content": "{\n  \"domains\": [\"cybersecurity\", \"software engineering\"],\n  \"sub_domain\": \"tamper-evident logging\",\n  \"object_of_study\": \"multi-tenant audit log\",\n  \"key_concepts\": [\n    \"tamper-evident logging\",\n    \"merkle tree\",\n    \"cryptographic accumulator\",\n    \"hash chain\",\n    \"tenant-specific encryption\",\n    \"key rotation\",\n    \"completeness proof\",\n    \"tenant isolation\"\n  ],\n  \"baseline\": [\n    \"database audit table\",\n    \"role-based access control\",\n    \"hash-chained record\",\n    \"single-tenant hash chain\",\n    \"no omission proof\"\n  ],\n  \"advances\": [\n    \"independent completeness verification\",\n    \"proof validity across key rotation\",\n    \"write throughput under concurrent load\",\n    \"external proof bundle\"\n  ],\n  \"uncertainties\": [\n    \"out-of-order merkle tree maintenance\",\n    \"write latency of tenant-specific encryption\",\n    \"key rotation without proof invalidation\",\n    \"long-retention accumulator proof size\",\n    \"completeness proof for redacted events\"\n  ],\n  \"methods_and_activities\": [\n    \"hash chain prototype\",\n    \"merkle tree batching\",\n    \"cryptographic accumulator\",\n    \"redaction index\",\n    \"asynchronous queue\",\n    \"dedicated proof service\",\n    \"benchmark harness\",\n    \"scenario test harness\"\n  ],\n  \"materials_and_substances\": [\n    \"audit event\",\n    \"cryptographic key\",\n    \"event batch\",\n    \"tenant metadata\",\n    \"redacted event\",\n    \"proof bundle\"\n  ],\n  \"equipment_and_tools\": [\n    \"benchmark harness\",\n    \"hash chain\",\n    \"merkle tree\",\n    \"cryptographic accumulator\",\n    \"asynchronous queue\",\n    \"proof service\",\n    \"cloud key-management service\",\n    \"open-source verification tooling\"\n  ],\n  \"measured_targets\": [\n    {\n      \"metric\": \"verification time\",\n      \"value\": \"30\",\n      \"unit\": \"second\"\n    },\n    {\n      \"metric\": \"events per tenant\",\n      \"value\": \"500000\",\n      \"unit\": \"event\"\n    },\n    {\n      \"metric\": \"key rotation interval\",\n      \"value\": \"90\",\n      \"unit\": \"day\"\n    },\n    {\n      \"metric\": \"write throughput degradation\",\n      \"value\": \"15\",\n      \"unit\": \"per cent\"\n    },\n    {\n      \"metric\": \"concurrent event rate\",\n      \"value\": \"50\",\n      \"unit\": \"event per second\"\n    },\n    {\n      \"metric\": \"proof retention\",\n      \"value\": \"7\",\n      \"unit\": \"year\"\n    },\n    {\n      \"metric\": \"merkle verification time\",\n      \"value\": \"18\",\n      \"unit\": \"second\"\n    },\n    {\n      \"metric\": \"measured write degradation\",\n      \"value\": \"22\",\n      \"unit\": \"per cent\"\n    }\n  ],\n  \"failures_and_iterations\": [\n    \"global hash chain abandoned\",\n    \"fixed-size batch merkle tree revised\",\n    \"compact accumulator revised\",\n    \"single audit write path revised\"\n  ],\n  \"outcomes\": [\n    \"verification target met\",\n    \"write throughput recovered\",\n    \"proof service design\",\n    \"design documented\",\n    \"engineering handover\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "cybersecurity",
+   "software engineering"
+  ],
+  "sub_domain": "tamper-evident logging",
+  "object_of_study": "multi-tenant audit log",
+  "key_concepts": [
+   "tamper-evident logging",
+   "merkle tree",
+   "cryptographic accumulator",
+   "hash chain",
+   "tenant-specific encryption",
+   "key rotation",
+   "completeness proof",
+   "tenant isolation"
+  ],
+  "baseline": [
+   "database audit table",
+   "role-based access control",
+   "hash-chained record",
+   "single-tenant hash chain",
+   "no omission proof"
+  ],
+  "advances": [
+   "independent completeness verification",
+   "proof validity across key rotation",
+   "write throughput under concurrent load",
+   "external proof bundle"
+  ],
+  "uncertainties": [
+   "out-of-order merkle tree maintenance",
+   "write latency of tenant-specific encryption",
+   "key rotation without proof invalidation",
+   "long-retention accumulator proof size",
+   "completeness proof for redacted events"
+  ],
+  "methods_and_activities": [
+   "hash chain prototype",
+   "merkle tree batching",
+   "cryptographic accumulator",
+   "redaction index",
+   "asynchronous queue",
+   "dedicated proof service",
+   "benchmark harness",
+   "scenario test harness"
+  ],
+  "materials_and_substances": [
+   "audit event",
+   "cryptographic key",
+   "event batch",
+   "tenant metadata",
+   "redacted event",
+   "proof bundle"
+  ],
+  "equipment_and_tools": [
+   "benchmark harness",
+   "hash chain",
+   "merkle tree",
+   "cryptographic accumulator",
+   "asynchronous queue",
+   "proof service",
+   "cloud key-management service",
+   "open-source verification tooling"
+  ],
+  "measured_targets": [
+   {
+    "metric": "verification time",
+    "value": "30",
+    "unit": "second"
+   },
+   {
+    "metric": "events per tenant",
+    "value": "500000",
+    "unit": "event"
+   },
+   {
+    "metric": "key rotation interval",
+    "value": "90",
+    "unit": "day"
+   },
+   {
+    "metric": "write throughput degradation",
+    "value": "15",
+    "unit": "per cent"
+   },
+   {
+    "metric": "concurrent event rate",
+    "value": "50",
+    "unit": "event per second"
+   },
+   {
+    "metric": "proof retention",
+    "value": "7",
+    "unit": "year"
+   },
+   {
+    "metric": "merkle verification time",
+    "value": "18",
+    "unit": "second"
+   },
+   {
+    "metric": "measured write degradation",
+    "value": "22",
+    "unit": "per cent"
+   }
+  ],
+  "failures_and_iterations": [
+   "global hash chain abandoned",
+   "fixed-size batch merkle tree revised",
+   "compact accumulator revised",
+   "single audit write path revised"
+  ],
+  "outcomes": [
+   "verification target met",
+   "write throughput recovered",
+   "proof service design",
+   "design documented",
+   "engineering handover"
+  ]
+ }
+}

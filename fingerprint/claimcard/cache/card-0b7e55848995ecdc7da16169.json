@@ -1,0 +1,139 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 48.7,
+ "usage": {
+  "completion_tokens": 9786,
+  "prompt_tokens": 1416,
+  "total_tokens": 11202,
+  "completion_tokens_details": {
+   "reasoning_tokens": 9296
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 776
+ },
+ "user": "## Project name\nQuery routing for retrieval-augmented long-document assistants\n\n## Field of science or technology\nComputer science – retrieval routing and context selection for language-model assistants\n\n## Knowledge at the start\nIn April 2023 the baseline combined BM25 with a 768-dimension bi-encoder and top-5 passage concatenation. On our 1,200-question internal benchmark, recall@10 was 0.62, answer exact match 31%, unsupported-answer rate 18% and p95 latency 1.9 s on an 8-vCPU worker. The corpus mixed tables, clauses and prose across 42,000 chunks, with 7:1 imbalance between prose and table questions. Published hybrid-retrieval results, including benchmark studies, showed dense–sparse gains varying by query type; published reranking work reported 4–9 point recall gains but at 2–3× latency. No published method gave a reliable routing rule for our mix, so we treated the baseline as a measured starting point rather than a deployable design.\n\n## Advance sought\nWe sought a learned query router that selected sparse, dense or cascade retrieval per query and allocated a fixed 4,096-token context window without exceeding 800 ms p95. The measurable gap was recall@10 ≥0.78, exact match ≥45%, unsupported-answer rate ≤8% and no more than 2% drop on table-heavy queries compared with the April baseline. That capability did not exist in our stack and could not be bought as a configuration change; the advance required new routing logic, a shard-aware candidate set and a calibrated threshold trained on our own query distribution.\n\n## Scientific or technological uncertainties\nIt was uncertain whether a lightweight classifier could separate table-heavy from prose queries before retrieval, because our labelled query set had only 1,200 examples and class imbalance 7:1. Published work gave no rule for when cascade retrieval saves latency without losing recall on short legal-style questions. We could not predict whether routing errors would compound with re-ranking or whether a 4,096-token window would truncate evidence in multi-clause documents. A further unknown was whether shard-aware pruning would preserve rare intents when the index was split by document family; the interaction between sharding and dense recall had not been characterised on our corpus.\n\n## Work done to overcome the uncertainties\nHypothesis: a two-stage router using query length and entity density would beat a single hybrid index. In June 2023 the first classifier collapsed rare table intents and recall fell to 0.58. In August a cascade reached 0.69 recall at 2.4 s p95, failing latency. In October a shard-aware pruning pass recovered recall to 0.74 but lost 5% on tables. In January 2024 we replaced the classifier with a three-feature rule plus calibrated threshold, reaching 0.79 recall and 780 ms p95 on the hold-out set. R&D stopped on 16 February 2024; subsequent index tuning, load testing and deployment were routine engineering.",
+ "raw_content": "{\"domains\":[\"data science and machine learning\",\"software engineering\"],\"sub_domain\":\"information retrieval\",\"object_of_study\":\"query routing system\",\"key_concepts\":[\"query routing\",\"hybrid retrieval\",\"cascade retrieval\",\"context window allocation\",\"shard-aware pruning\",\"threshold calibration\",\"reranking\",\"query classification\"],\"baseline\":[\"bm25 with bi-encoder\",\"top-5 passage concatenation\",\"recall@10 of 0.62\",\"unsupported-answer rate 18%\",\"p95 latency 1.9 s\"],\"advances\":[\"learned query routing\",\"fixed context allocation\",\"table-query recall retention\",\"cascade latency reduction\"],\"uncertainties\":[\"table-heavy query separability\",\"cascade latency on short questions\",\"routing error compounding with reranking\",\"evidence truncation in multi-clause documents\",\"rare-intent retention under shard-aware pruning\"],\"methods_and_activities\":[\"query classification\",\"cascade retrieval\",\"shard-aware pruning\",\"three-feature rule\",\"threshold calibration\",\"hold-out evaluation\",\"benchmark evaluation\",\"latency measurement\"],\"materials_and_substances\":[\"document corpus\",\"passage chunks\",\"labelled query set\",\"benchmark questions\",\"table questions\",\"prose questions\",\"multi-clause documents\"],\"equipment_and_tools\":[\"bm25\",\"bi-encoder\",\"query classifier\",\"reranker\",\"hybrid index\",\"three-feature rule\",\"calibrated threshold\",\"8-vcpu worker\"],\"measured_targets\":[{\"metric\":\"recall@10\",\"value\":\"0.78\",\"unit\":\"\"},{\"metric\":\"exact match\",\"value\":\"45\",\"unit\":\"%\"},{\"metric\":\"unsupported-answer rate\",\"value\":\"8\",\"unit\":\"%\"},{\"metric\":\"p95 latency\",\"value\":\"800\",\"unit\":\"ms\"},{\"metric\":\"table-query drop\",\"value\":\"2\",\"unit\":\"%\"},{\"metric\":\"achieved recall@10\",\"value\":\"0.79\",\"unit\":\"\"},{\"metric\":\"achieved p95 latency\",\"value\":\"780\",\"unit\":\"ms\"}],\"failures_and_iterations\":[\"rare table intent collapse\",\"cascade latency target missed\",\"shard-aware pruning table recall loss\",\"classifier replaced by three-feature rule\"],\"outcomes\":[\"recall@10 of 0.79\",\"p95 latency of 780 ms\",\"three-feature rule adoption\",\"calibrated threshold on query distribution\"]}",
+ "result": {
+  "domains": [
+   "data science and machine learning",
+   "software engineering"
+  ],
+  "sub_domain": "information retrieval",
+  "object_of_study": "query routing system",
+  "key_concepts": [
+   "query routing",
+   "hybrid retrieval",
+   "cascade retrieval",
+   "context window allocation",
+   "shard-aware pruning",
+   "threshold calibration",
+   "reranking",
+   "query classification"
+  ],
+  "baseline": [
+   "bm25 with bi-encoder",
+   "top-5 passage concatenation",
+   "recall@10 of 0.62",
+   "unsupported-answer rate 18%",
+   "p95 latency 1.9 s"
+  ],
+  "advances": [
+   "learned query routing",
+   "fixed context allocation",
+   "table-query recall retention",
+   "cascade latency reduction"
+  ],
+  "uncertainties": [
+   "table-heavy query separability",
+   "cascade latency on short questions",
+   "routing error compounding with reranking",
+   "evidence truncation in multi-clause documents",
+   "rare-intent retention under shard-aware pruning"
+  ],
+  "methods_and_activities": [
+   "query classification",
+   "cascade retrieval",
+   "shard-aware pruning",
+   "three-feature rule",
+   "threshold calibration",
+   "hold-out evaluation",
+   "benchmark evaluation",
+   "latency measurement"
+  ],
+  "materials_and_substances": [
+   "document corpus",
+   "passage chunks",
+   "labelled query set",
+   "benchmark questions",
+   "table questions",
+   "prose questions",
+   "multi-clause documents"
+  ],
+  "equipment_and_tools": [
+   "bm25",
+   "bi-encoder",
+   "query classifier",
+   "reranker",
+   "hybrid index",
+   "three-feature rule",
+   "calibrated threshold",
+   "8-vcpu worker"
+  ],
+  "measured_targets": [
+   {
+    "metric": "recall@10",
+    "value": "0.78",
+    "unit": ""
+   },
+   {
+    "metric": "exact match",
+    "value": "45",
+    "unit": "%"
+   },
+   {
+    "metric": "unsupported-answer rate",
+    "value": "8",
+    "unit": "%"
+   },
+   {
+    "metric": "p95 latency",
+    "value": "800",
+    "unit": "ms"
+   },
+   {
+    "metric": "table-query drop",
+    "value": "2",
+    "unit": "%"
+   },
+   {
+    "metric": "achieved recall@10",
+    "value": "0.79",
+    "unit": ""
+   },
+   {
+    "metric": "achieved p95 latency",
+    "value": "780",
+    "unit": "ms"
+   }
+  ],
+  "failures_and_iterations": [
+   "rare table intent collapse",
+   "cascade latency target missed",
+   "shard-aware pruning table recall loss",
+   "classifier replaced by three-feature rule"
+  ],
+  "outcomes": [
+   "recall@10 of 0.79",
+   "p95 latency of 780 ms",
+   "three-feature rule adoption",
+   "calibrated threshold on query distribution"
+  ]
+ }
+}

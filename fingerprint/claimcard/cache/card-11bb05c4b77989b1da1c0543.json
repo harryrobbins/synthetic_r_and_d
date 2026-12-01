@@ -1,0 +1,126 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 1.0,
+ "run_tag": "r3",
+ "attempt": 1,
+ "seconds": 47.9,
+ "usage": {
+  "completion_tokens": 9719,
+  "prompt_tokens": 1394,
+  "total_tokens": 11113,
+  "completion_tokens_details": {
+   "reasoning_tokens": 9057
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 1152
+  },
+  "prompt_cache_hit_tokens": 1152,
+  "prompt_cache_miss_tokens": 242
+ },
+ "user": "## Project name\nProject Polaris, lane-level demand forecasting\n\n## Field of science or technology\nComputer science and artificial intelligence, specifically machine learning applied to time-series forecasting and hierarchical statistical reconciliation.\n\n## Knowledge at the start\nExisting forecasting approaches assume dense, stationary demand signals. At lane level under 8% of O-D pairs show enough weekly volume to support conventional models, so that published methods based on seasonal decomposition, exponential smoothing and autoregression produce forecasts that are unusable for the sparse majority of lanes. Prior to the programme, the company's own baseline was a set of statistical models run on the sparse lanes, with mean absolute percentage error exceeding 40% on lanes carrying fewer than four loads in a typical week. On dense lanes the same models performed acceptably, so the difficulty lies in the sparse population rather than in the general form of the models. Sparse-lane forecasts were either discarded in favour of fixed capacity allocations or produced at a level of accuracy that gave planners no useful information.\n\n## Advance sought\nAn advance in the reliability of freight demand forecasts on sparse origin-destination lanes. The advance comprises two elements: a hierarchical reconciliation procedure that allows a sparse lane to borrow statistical strength from the corridors, regions and shipper groups that contain it, while keeping forecasts at every level consistent; and a cold-start method that produces forecasts for a new shipper with no history, using the behaviour of shippers with similar profiles. Neither element is achieved by published methods in the form needed for lane-level freight demand, where series are sparse, physically constrained and spatially structured.\n\n## Scientific or technological uncertainties\nAt the outset the company could not determine: whether a hierarchical reconciliation could be made stable on lanes with fewer than four observations per week, or whether the adjustment would produce negative volumes; whether a temporal fusion architecture could be trained to produce calibrated intervals on lane-level demand, given that the tails of the distribution are poorly sampled on sparse lanes; and whether a cold-start approach could generalise from established shippers to new shippers without leaking information across accounts or introducing systematic bias into the forecasts for the new shipper's lanes. None of these questions could be answered from published knowledge or from the company's existing tools.\n\n## Work done to overcome the uncertainties\nReconciliation stability was resolved in the second and third quarters of the period, through a sequence of controlled experiments on held-out lanes. A constrained reconciliation variant, which enforces non-negativity within the adjustment, reduced constraint violations on sparse lanes to a level that the company regarded as acceptable. Calibration of intervals was resolved in the second quarter, by means of a quantile calibration layer fitted on a separate calibration set. The cold-start method was resolved in the second and third quarters after a leakage check failed and the normalisation step was redesigned. The method was validated in the final quarter against a holdout of shippers onboarded during the period, with their first ninety days withheld from training. Outcomes and the evaluation standard are recorded in section 5.2.9 of the technical narrative.",
+ "raw_content": "{\n  \"domains\": [\n    \"data science and machine learning\",\n    \"automotive and transport engineering\"\n  ],\n  \"sub_domain\": \"sparse time-series forecasting\",\n  \"object_of_study\": \"freight demand forecasting model\",\n  \"key_concepts\": [\n    \"hierarchical reconciliation\",\n    \"sparse time series\",\n    \"cold-start forecasting\",\n    \"temporal fusion architecture\",\n    \"quantile calibration\",\n    \"non-negativity constraint\",\n    \"origin-destination lane\",\n    \"shipper profile similarity\"\n  ],\n  \"baseline\": [\n    \"seasonal decomposition\",\n    \"exponential smoothing\",\n    \"autoregression\",\n    \"dense stationary demand assumption\",\n    \"forecast error above 40 percent\"\n  ],\n  \"advances\": [\n    \"reliable sparse-lane demand forecast\",\n    \"consistent hierarchical forecast\",\n    \"cold-start shipper forecasting\",\n    \"similar-profile shipper generalisation\"\n  ],\n  \"uncertainties\": [\n    \"sparse-lane reconciliation stability\",\n    \"negative volume after adjustment\",\n    \"sparse-lane interval calibration\",\n    \"cross-shipper cold-start leakage\",\n    \"new-shipper forecast bias\"\n  ],\n  \"methods_and_activities\": [\n    \"constrained reconciliation\",\n    \"non-negativity enforcement\",\n    \"quantile calibration layer\",\n    \"separate calibration set\",\n    \"leakage check\",\n    \"normalisation redesign\",\n    \"held-out lane experiment\",\n    \"shipper holdout validation\"\n  ],\n  \"materials_and_substances\": [\n    \"origin-destination demand series\",\n    \"weekly load count\",\n    \"shipper profile data\",\n    \"held-out lane data\",\n    \"calibration data\",\n    \"shipper holdout data\"\n  ],\n  \"equipment_and_tools\": [\n    \"temporal fusion architecture\",\n    \"hierarchical reconciliation\",\n    \"quantile calibration layer\",\n    \"seasonal decomposition\",\n    \"exponential smoothing\",\n    \"autoregression\",\n    \"non-negativity constraint\"\n  ],\n  \"measured_targets\": [\n    {\n      \"metric\": \"sparse lane share\",\n      \"value\": \"under 8\",\n      \"unit\": \"percent\"\n    },\n    {\n      \"metric\": \"mean absolute percentage error\",\n      \"value\": \"above 40\",\n      \"unit\": \"percent\"\n    },\n    {\n      \"metric\": \"weekly load count\",\n      \"value\": \"fewer than four\",\n      \"unit\": \"loads\"\n    },\n    {\n      \"metric\": \"weekly observation count\",\n      \"value\": \"fewer than four\",\n      \"unit\": \"observations\"\n    },\n    {\n      \"metric\": \"shipper holdout period\",\n      \"value\": \"90\",\n      \"unit\": \"days\"\n    }\n  ],\n  \"failures_and_iterations\": [\n    \"leakage check failure\",\n    \"normalisation redesign\",\n    \"reconciliation constraint violation\"\n  ],\n  \"outcomes\": [\n    \"reduced reconciliation constraint violation\",\n    \"calibrated forecast interval\",\n    \"validated cold-start forecasting\",\n    \"similar-profile shipper generalisation\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "data science and machine learning",
+   "automotive and transport engineering"
+  ],
+  "sub_domain": "sparse time-series forecasting",
+  "object_of_study": "freight demand forecasting model",
+  "key_concepts": [
+   "hierarchical reconciliation",
+   "sparse time series",
+   "cold-start forecasting",
+   "temporal fusion architecture",
+   "quantile calibration",
+   "non-negativity constraint",
+   "origin-destination lane",
+   "shipper profile similarity"
+  ],
+  "baseline": [
+   "seasonal decomposition",
+   "exponential smoothing",
+   "autoregression",
+   "dense stationary demand assumption",
+   "forecast error above 40 percent"
+  ],
+  "advances": [
+   "reliable sparse-lane demand forecast",
+   "consistent hierarchical forecast",
+   "cold-start shipper forecasting",
+   "similar-profile shipper generalisation"
+  ],
+  "uncertainties": [
+   "sparse-lane reconciliation stability",
+   "negative volume after adjustment",
+   "sparse-lane interval calibration",
+   "cross-shipper cold-start leakage",
+   "new-shipper forecast bias"
+  ],
+  "methods_and_activities": [
+   "constrained reconciliation",
+   "non-negativity enforcement",
+   "quantile calibration layer",
+   "separate calibration set",
+   "leakage check",
+   "normalisation redesign",
+   "held-out lane experiment",
+   "shipper holdout validation"
+  ],
+  "materials_and_substances": [
+   "origin-destination demand series",
+   "weekly load count",
+   "shipper profile data",
+   "held-out lane data",
+   "calibration data",
+   "shipper holdout data"
+  ],
+  "equipment_and_tools": [
+   "temporal fusion architecture",
+   "hierarchical reconciliation",
+   "quantile calibration layer",
+   "seasonal decomposition",
+   "exponential smoothing",
+   "autoregression",
+   "non-negativity constraint"
+  ],
+  "measured_targets": [
+   {
+    "metric": "sparse lane share",
+    "value": "under 8",
+    "unit": "percent"
+   },
+   {
+    "metric": "mean absolute percentage error",
+    "value": "above 40",
+    "unit": "percent"
+   },
+   {
+    "metric": "weekly load count",
+    "value": "fewer than four",
+    "unit": "loads"
+   },
+   {
+    "metric": "weekly observation count",
+    "value": "fewer than four",
+    "unit": "observations"
+   },
+   {
+    "metric": "shipper holdout period",
+    "value": "90",
+    "unit": "days"
+   }
+  ],
+  "failures_and_iterations": [
+   "leakage check failure",
+   "normalisation redesign",
+   "reconciliation constraint violation"
+  ],
+  "outcomes": [
+   "reduced reconciliation constraint violation",
+   "calibrated forecast interval",
+   "validated cold-start forecasting",
+   "similar-profile shipper generalisation"
+  ]
+ }
+}

@@ -1,0 +1,143 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 36.6,
+ "usage": {
+  "completion_tokens": 7142,
+  "prompt_tokens": 1723,
+  "total_tokens": 8865,
+  "completion_tokens_details": {
+   "reasoning_tokens": 6364
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 1083
+ },
+ "user": "## Project name\nDynamic multi-drop route optimisation under stochastic service windows\n\n## Field of science or technology\nOperations research and machine learning for stochastic vehicle routing and dispatch optimisation\n\n## Knowledge at the start\nAt the outset of the project on 8 May 2023, the state of the art we assessed comprised Solomon benchmark-tuned adaptive large neighbourhood search and an open-source guided local search solver, whose published results for 100-customer vehicle-routing problems with time windows typically report optimality gaps in the low single-digit percentages but assume known, deterministic travel times and hard service windows. Our own replay of 1,148 historical multi-drop jobs from January to March 2023 using a deterministic guided local search baseline with fixed fifteen-minute service windows achieved 78.4% on-time arrival and required manual dispatcher intervention on 31.2% of routes. Published stochastic vehicle-routing work that we reviewed in April 2023 reported expected-tardiness improvements of 17–23% over deterministic adaptive large neighbourhood search, but those results were obtained on smaller instances and did not report dispatcher intervention rates or planning latency for routes of 120 stops. We therefore regarded the published evidence as insufficient to establish what performance could be achieved on our own operational data.\n\n## Advance sought\nThe advance sought was a dispatch capability that could plan multi-drop routes against stochastic service windows and travel-time distributions while holding on-time arrival above 94% on a held-out set of at least 2,500 historical jobs, without dispatcher intervention on more than 5% of routes, and producing plans within 90 seconds for 120-stop routes on commodity cloud hardware. At the outset, no combination of adaptive large neighbourhood search, scenario-based stochastic programming and learned duration models in our assessment had demonstrated those thresholds on our data. The nearest published stochastic vehicle-routing results improved expected tardiness by 17–23% over deterministic adaptive large neighbourhood search but did not report intervention rates or 120-stop latency. The gap was therefore both algorithmic and operational: it concerned converting distributional travel-time forecasts into route decisions that remained stable under real-time re-planning, rather than merely improving a deterministic route objective.\n\n## Scientific or technological uncertainties\nAt the outset, it was uncertain whether learned travel-time quantiles could be embedded within an adaptive large neighbourhood search destroy-and-repair loop without destroying the method’s convergence properties, because the published stochastic vehicle-routing literature generally assumes known probability distributions rather than quantile forecasts trained on sparse historical traces. It was likewise unresolved whether a scenario-based stochastic programme could meet the 90-second target at 120 stops, since the computational complexity of scenario generation grows with the number of service-window constraints and no published benchmark reported latency at that scale. A further uncertainty concerned non-stationarity: it could not be determined from the literature whether a model calibrated on January–March 2023 dispatch data would retain calibration under the summer parcel-volume shift, or whether the resulting route plans would become unstable and require more, rather than less, dispatcher intervention. Finally, we did not know whether a hybrid objective combining expected tardiness and route stability would trade away too much travel distance to be operationally acceptable.\n\n## Work done to overcome the uncertainties\nWork began on 15 May 2023 with a hypothesis that quantile regression forests trained on fourteen weeks of GPS and depot scan data could supply tenth, fiftieth and ninetieth percentile travel times for each arc. The first prototype, completed on 30 June 2023, embedded those quantiles in a scenario-based adaptive large neighbourhood search; it failed the 120-stop latency target, taking 410 seconds, and produced route instability on 18.7% of re-plans. In August 2023 we replaced full scenario enumeration with a sample-average approximation using thirty-two scenarios and a warm start from the deterministic solver, which reduced median plan time to 74 seconds but still breached the intervention threshold at 9.4%. A September 2023 attempt to add a stability penalty to the adaptive large neighbourhood search objective reduced intervention to 5.8% but increased distance by 12.1%, which we judged operationally unacceptable. Between October 2023 and January 2024 we iterated on a two-stage stochastic programme with learned quantiles and a rolling-horizon repair heuristic; the February 2024 evaluation on 2,612 held-out jobs achieved 94.6% on-time arrival, 4.2% intervention and 86 seconds for 120 stops. R&D stopped on 29 February 2024; the remaining work was routine engineering to integrate the chosen configuration into the production dispatch service.",
+ "raw_content": "{\n  \"domains\": [\n    \"data science and machine learning\",\n    \"software engineering\"\n  ],\n  \"sub_domain\": \"stochastic vehicle routing\",\n  \"object_of_study\": \"dispatch route optimisation\",\n  \"key_concepts\": [\n    \"stochastic vehicle routing\",\n    \"adaptive large neighbourhood search\",\n    \"quantile regression forest\",\n    \"two-stage stochastic programming\",\n    \"sample-average approximation\",\n    \"rolling-horizon repair\",\n    \"route stability\",\n    \"travel-time quantile\"\n  ],\n  \"baseline\": [\n    \"deterministic guided local search\",\n    \"fixed fifteen-minute service window\",\n    \"deterministic travel time\",\n    \"on-time arrival 78.4%\",\n    \"manual dispatcher intervention 31.2% routes\"\n  ],\n  \"advances\": [\n    \"on-time arrival above 94%\",\n    \"dispatcher intervention under 5% routes\",\n    \"120-stop plan under 90 seconds\",\n    \"stable re-planning under stochastic windows\"\n  ],\n  \"uncertainties\": [\n    \"quantile embedding convergence\",\n    \"120-stop scenario latency\",\n    \"calibration under seasonal volume shift\",\n    \"route stability under non-stationarity\",\n    \"stability penalty distance trade-off\"\n  ],\n  \"methods_and_activities\": [\n    \"quantile regression forest\",\n    \"scenario-based adaptive large neighbourhood search\",\n    \"sample-average approximation\",\n    \"two-stage stochastic programming\",\n    \"rolling-horizon repair heuristic\",\n    \"warm start deterministic solver\",\n    \"historical job replay\",\n    \"held-out evaluation\"\n  ],\n  \"materials_and_substances\": [\n    \"vehicle location trace\",\n    \"depot scan record\",\n    \"historical job record\",\n    \"travel-time quantile\",\n    \"service-window distribution\",\n    \"held-out job set\"\n  ],\n  \"equipment_and_tools\": [\n    \"adaptive large neighbourhood search\",\n    \"guided local search\",\n    \"quantile regression forest\",\n    \"two-stage stochastic programme\",\n    \"rolling-horizon repair heuristic\",\n    \"deterministic solver\",\n    \"commodity cloud hardware\"\n  ],\n  \"measured_targets\": [\n    {\n      \"metric\": \"on-time arrival\",\n      \"value\": \"94.6\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"dispatcher intervention\",\n      \"value\": \"4.2\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"120-stop plan time\",\n      \"value\": \"86\",\n      \"unit\": \"seconds\"\n    },\n    {\n      \"metric\": \"held-out job count\",\n      \"value\": \"2,612\",\n      \"unit\": \"jobs\"\n    },\n    {\n      \"metric\": \"on-time arrival target\",\n      \"value\": \"94\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"dispatcher intervention target\",\n      \"value\": \"5\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"plan time target\",\n      \"value\": \"90\",\n      \"unit\": \"seconds\"\n    },\n    {\n      \"metric\": \"route distance increase\",\n      \"value\": \"12.1\",\n      \"unit\": \"%\"\n    }\n  ],\n  \"failures_and_iterations\": [\n    \"full scenario enumeration abandoned\",\n    \"stability penalty abandoned\",\n    \"initial scenario search revised\",\n    \"sample-average approximation revised\"\n  ],\n  \"outcomes\": [\n    \"94.6% on-time arrival achieved\",\n    \"4.2% dispatcher intervention achieved\",\n    \"86-second 120-stop planning achieved\",\n    \"2,612 held-out job evaluation passed\",\n    \"production integration routine engineering\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "data science and machine learning",
+   "software engineering"
+  ],
+  "sub_domain": "stochastic vehicle routing",
+  "object_of_study": "dispatch route optimisation",
+  "key_concepts": [
+   "stochastic vehicle routing",
+   "adaptive large neighbourhood search",
+   "quantile regression forest",
+   "two-stage stochastic programming",
+   "sample-average approximation",
+   "rolling-horizon repair",
+   "route stability",
+   "travel-time quantile"
+  ],
+  "baseline": [
+   "deterministic guided local search",
+   "fixed fifteen-minute service window",
+   "deterministic travel time",
+   "on-time arrival 78.4%",
+   "manual dispatcher intervention 31.2% routes"
+  ],
+  "advances": [
+   "on-time arrival above 94%",
+   "dispatcher intervention under 5% routes",
+   "120-stop plan under 90 seconds",
+   "stable re-planning under stochastic windows"
+  ],
+  "uncertainties": [
+   "quantile embedding convergence",
+   "120-stop scenario latency",
+   "calibration under seasonal volume shift",
+   "route stability under non-stationarity",
+   "stability penalty distance trade-off"
+  ],
+  "methods_and_activities": [
+   "quantile regression forest",
+   "scenario-based adaptive large neighbourhood search",
+   "sample-average approximation",
+   "two-stage stochastic programming",
+   "rolling-horizon repair heuristic",
+   "warm start deterministic solver",
+   "historical job replay",
+   "held-out evaluation"
+  ],
+  "materials_and_substances": [
+   "vehicle location trace",
+   "depot scan record",
+   "historical job record",
+   "travel-time quantile",
+   "service-window distribution",
+   "held-out job set"
+  ],
+  "equipment_and_tools": [
+   "adaptive large neighbourhood search",
+   "guided local search",
+   "quantile regression forest",
+   "two-stage stochastic programme",
+   "rolling-horizon repair heuristic",
+   "deterministic solver",
+   "commodity cloud hardware"
+  ],
+  "measured_targets": [
+   {
+    "metric": "on-time arrival",
+    "value": "94.6",
+    "unit": "%"
+   },
+   {
+    "metric": "dispatcher intervention",
+    "value": "4.2",
+    "unit": "%"
+   },
+   {
+    "metric": "120-stop plan time",
+    "value": "86",
+    "unit": "seconds"
+   },
+   {
+    "metric": "held-out job count",
+    "value": "2,612",
+    "unit": "jobs"
+   },
+   {
+    "metric": "on-time arrival target",
+    "value": "94",
+    "unit": "%"
+   },
+   {
+    "metric": "dispatcher intervention target",
+    "value": "5",
+    "unit": "%"
+   },
+   {
+    "metric": "plan time target",
+    "value": "90",
+    "unit": "seconds"
+   },
+   {
+    "metric": "route distance increase",
+    "value": "12.1",
+    "unit": "%"
+   }
+  ],
+  "failures_and_iterations": [
+   "full scenario enumeration abandoned",
+   "stability penalty abandoned",
+   "initial scenario search revised",
+   "sample-average approximation revised"
+  ],
+  "outcomes": [
+   "94.6% on-time arrival achieved",
+   "4.2% dispatcher intervention achieved",
+   "86-second 120-stop planning achieved",
+   "2,612 held-out job evaluation passed",
+   "production integration routine engineering"
+  ]
+ }
+}

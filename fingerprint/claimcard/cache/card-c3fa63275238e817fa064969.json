@@ -1,0 +1,134 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 28.3,
+ "usage": {
+  "completion_tokens": 5826,
+  "prompt_tokens": 1664,
+  "total_tokens": 7490,
+  "completion_tokens_details": {
+   "reasoning_tokens": 5101
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 1024
+ },
+ "user": "## Project name\nKey-enforced separation for shared load visibility\n\n## Field of science or technology\nAttribute-based encryption under ciphertext policies, with keys derived per record, for shipment records shared across tenants\n\n## Knowledge at the start\nAn internal red-team test in April 2024 demonstrated that one stolen service credential gave plaintext for all tenants represented in a shared query batch, since separation rested on software, not cryptographic enforcement. At the September 2024 start, CargoNexus separated haulier records by filtering rows in the application tier, supported by envelope-style encryption: every tenant's data key sat in VaultRidge KMS, while the routing service decrypted that key per request and kept it in memory for as long as the connection stayed open. Documented cryptographic multi-tenant designs, in particular ciphertext-policy attribute-based encryption (Bethencourt and colleagues, 2007) and key hierarchies derived within managed envelope systems, existed but had not been shown at our volume. Reported pairing operations took 40 to 90 milliseconds on commodity processors, and the provider limited key-service calls per record to 1,200 each second, whereas our busiest load reached about 9,000 shipment-state writes per second. Encrypting separately per tenant did not solve shared visibility, in which rival hauliers needed to view each other's loads while rates and consignee identities stayed hidden.\n\n## Advance sought\nThe target was a data layer whose separation came from cryptography instead of program logic, so that an actor with all application credentials still could not read any record outside its rights; the overhead had to allow the existing peak of 9,000 shipment-state writes per second while policy checks stayed below 30 milliseconds at the ninety-fifth percentile. This exceeded the earlier state, in which a single unwrapped key in service memory provided separation, and surpassed reported attribute-based encryption numbers, which were tenfold to hundredfold slower for each operation and needed a pairing on every decryption. The missing capability had three parts: deriving record keys from the tenant root once per request, not once per record; a policy encoding small enough for routine evaluation without pairing; and a withdrawal mechanism that avoided re-encrypting the whole corpus each time a carrier's rights changed.\n\n## Scientific or technological uncertainties\nWe were unable to determine beforehand if withdrawal could be handled below linear cost. Every design tying ciphertext to a policy attribute set has to cope with removal of a carrier's rights; existing constructions either re-encrypted the records concerned or relied on a key authority, and breaking that authority would recreate the very single point of failure we sought to eliminate. It was also unknown if a two-tier approach—pairing-based policy keys for infrequent cross-tenant access and symmetric derivation for the usual same-tenant access—could be proved to compose without leakage via the common derivation route; construction was our only means of testing that property. Nor was it clear whether policy checks could remain below 30 milliseconds without keeping decrypted policy data in memory, which would bring back the exposure being eliminated. A further question was whether the tenant root could stay outside the application tier without an HSM, since we ran none.\n\n## Work done to overcome the uncertainties\nDevelopment started in September 2024 with a pilot that applied a pairing-based ciphertext-policy scheme across a policy lattice covering tenant, role and shipment corridor. By November 2024 the pilot worked correctly, but decrypting each record took 210 milliseconds on our server class; we therefore shifted the usual path to symmetric derivation—a hash-based key tree rooted in the tenant key—keeping the pairing route only for grants between tenants. A December 2024 effort to manage withdrawal through epoch keys broke down when a carrier running 14 sessions at once triggered a rotation storm; in January 2025 we dropped that approach and used per-grant tagging of ciphertext plus a revocation list consulted during derivation, so withdrawal became an append operation. In February 2025 a chosen-ciphertext test of our own showed the composition failing, leading us to rebuild the derivation boundary using domain-separated keys. The design achieved the 30-millisecond and 9,000-write objectives in March 2025 on a replay of live traffic, so R&D ended; April 2025 was spent on migration tooling and written documentation.",
+ "raw_content": "{\n  \"domains\": [\n    \"cybersecurity\",\n    \"software engineering\"\n  ],\n  \"sub_domain\": \"attribute-based encryption\",\n  \"object_of_study\": \"multi-tenant data layer\",\n  \"key_concepts\": [\n    \"ciphertext-policy attribute-based encryption\",\n    \"tenant isolation\",\n    \"key derivation\",\n    \"symmetric derivation\",\n    \"pairing-based cryptography\",\n    \"key hierarchy\",\n    \"revocation list\",\n    \"domain-separated key\"\n  ],\n  \"baseline\": [\n    \"application-level row filtering\",\n    \"envelope encryption in service memory\",\n    \"ciphertext-policy attribute-based encryption\",\n    \"pairing latency 40-90 ms\",\n    \"key-service limit 1,200 per second\"\n  ],\n  \"advances\": [\n    \"cryptographic tenant separation\",\n    \"record key derivation per request\",\n    \"policy check below 30 ms\",\n    \"sublinear rights withdrawal\"\n  ],\n  \"uncertainties\": [\n    \"withdrawal below linear cost\",\n    \"composition without leakage\",\n    \"policy latency without memory exposure\",\n    \"tenant root without hsm\",\n    \"pairing-free policy encoding\"\n  ],\n  \"methods_and_activities\": [\n    \"policy lattice\",\n    \"symmetric key derivation\",\n    \"hash-based key tree\",\n    \"per-grant ciphertext tagging\",\n    \"revocation list consultation\",\n    \"domain-separated key derivation\",\n    \"chosen-ciphertext test\",\n    \"live traffic replay\"\n  ],\n  \"materials_and_substances\": [\n    \"shipment record\",\n    \"tenant policy attribute\",\n    \"ciphertext\",\n    \"tenant root key\",\n    \"revocation list\",\n    \"grant tag\",\n    \"live traffic dataset\"\n  ],\n  \"equipment_and_tools\": [\n    \"ciphertext-policy attribute-based encryption\",\n    \"pairing-based cryptography\",\n    \"symmetric key derivation\",\n    \"hash-based key tree\",\n    \"key management service\",\n    \"revocation list\"\n  ],\n  \"measured_targets\": [\n    {\n      \"metric\": \"policy check latency\",\n      \"value\": \"30\",\n      \"unit\": \"ms p95\"\n    },\n    {\n      \"metric\": \"shipment-state write throughput\",\n      \"value\": \"9,000\",\n      \"unit\": \"writes per second\"\n    },\n    {\n      \"metric\": \"pairing operation latency\",\n      \"value\": \"40-90\",\n      \"unit\": \"ms\"\n    },\n    {\n      \"metric\": \"record decrypt latency\",\n      \"value\": \"210\",\n      \"unit\": \"ms\"\n    },\n    {\n      \"metric\": \"key-service call limit\",\n      \"value\": \"1,200\",\n      \"unit\": \"calls per second\"\n    },\n    {\n      \"metric\": \"concurrent sessions\",\n      \"value\": \"14\",\n      \"unit\": \"sessions\"\n    }\n  ],\n  \"failures_and_iterations\": [\n    \"pairing-based per-record decryption abandoned\",\n    \"epoch key withdrawal abandoned\",\n    \"derivation boundary rebuilt\",\n    \"composition failed chosen-ciphertext test\",\n    \"rotation storm from concurrent sessions\"\n  ],\n  \"outcomes\": [\n    \"cryptographic tenant separation\",\n    \"policy check under 30 ms\",\n    \"throughput 9,000 writes per second\",\n    \"append-only rights withdrawal\",\n    \"pairing-free routine access\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "cybersecurity",
+   "software engineering"
+  ],
+  "sub_domain": "attribute-based encryption",
+  "object_of_study": "multi-tenant data layer",
+  "key_concepts": [
+   "ciphertext-policy attribute-based encryption",
+   "tenant isolation",
+   "key derivation",
+   "symmetric derivation",
+   "pairing-based cryptography",
+   "key hierarchy",
+   "revocation list",
+   "domain-separated key"
+  ],
+  "baseline": [
+   "application-level row filtering",
+   "envelope encryption in service memory",
+   "ciphertext-policy attribute-based encryption",
+   "pairing latency 40-90 ms",
+   "key-service limit 1,200 per second"
+  ],
+  "advances": [
+   "cryptographic tenant separation",
+   "record key derivation per request",
+   "policy check below 30 ms",
+   "sublinear rights withdrawal"
+  ],
+  "uncertainties": [
+   "withdrawal below linear cost",
+   "composition without leakage",
+   "policy latency without memory exposure",
+   "tenant root without hsm",
+   "pairing-free policy encoding"
+  ],
+  "methods_and_activities": [
+   "policy lattice",
+   "symmetric key derivation",
+   "hash-based key tree",
+   "per-grant ciphertext tagging",
+   "revocation list consultation",
+   "domain-separated key derivation",
+   "chosen-ciphertext test",
+   "live traffic replay"
+  ],
+  "materials_and_substances": [
+   "shipment record",
+   "tenant policy attribute",
+   "ciphertext",
+   "tenant root key",
+   "revocation list",
+   "grant tag",
+   "live traffic dataset"
+  ],
+  "equipment_and_tools": [
+   "ciphertext-policy attribute-based encryption",
+   "pairing-based cryptography",
+   "symmetric key derivation",
+   "hash-based key tree",
+   "key management service",
+   "revocation list"
+  ],
+  "measured_targets": [
+   {
+    "metric": "policy check latency",
+    "value": "30",
+    "unit": "ms p95"
+   },
+   {
+    "metric": "shipment-state write throughput",
+    "value": "9,000",
+    "unit": "writes per second"
+   },
+   {
+    "metric": "pairing operation latency",
+    "value": "40-90",
+    "unit": "ms"
+   },
+   {
+    "metric": "record decrypt latency",
+    "value": "210",
+    "unit": "ms"
+   },
+   {
+    "metric": "key-service call limit",
+    "value": "1,200",
+    "unit": "calls per second"
+   },
+   {
+    "metric": "concurrent sessions",
+    "value": "14",
+    "unit": "sessions"
+   }
+  ],
+  "failures_and_iterations": [
+   "pairing-based per-record decryption abandoned",
+   "epoch key withdrawal abandoned",
+   "derivation boundary rebuilt",
+   "composition failed chosen-ciphertext test",
+   "rotation storm from concurrent sessions"
+  ],
+  "outcomes": [
+   "cryptographic tenant separation",
+   "policy check under 30 ms",
+   "throughput 9,000 writes per second",
+   "append-only rights withdrawal",
+   "pairing-free routine access"
+  ]
+ }
+}

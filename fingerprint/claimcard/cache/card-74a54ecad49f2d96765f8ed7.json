@@ -1,0 +1,99 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 42.3,
+ "usage": {
+  "completion_tokens": 7593,
+  "prompt_tokens": 1167,
+  "total_tokens": 8760,
+  "completion_tokens_details": {
+   "reasoning_tokens": 7132
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 527
+ },
+ "user": "## Project name\nProject Weft\n\n## Field of science or technology\nComputer science: distributed systems and data management, specifically event-sourced deterministic reconciliation.\n\n## Knowledge at the start\nThe established baseline for bank-to-ledger reconciliation is rule-based matching on amount, date and reference, with fuzzy tolerances and a manual exceptions queue. Such systems are order-dependent: the same bank and ledger events can yield different matches depending on arrival order. Re-issued bank transactions with changed identifiers are usually treated as new items, which creates duplicates or orphaned matches. Event sourcing and CRDT-style merge techniques are well documented, but no known approach at the start of the project gave a deterministic, replayable match result when upstream feeds re-issue transactions with mutated identifiers and partially settled splits, at the throughput and latency that LedgerLoom requires.\n\n## Advance sought\nA reconciliation engine whose output is a deterministic function of the set of events received, independent of arrival order and duplication, with every match traceable to its derivation. The advance has three elements: lineage-aware merge semantics that tolerate identifier mutation without losing audit history; a two-phase match protocol that uses compensating events rather than in-place updates; and sustained throughput of approximately 50,000 events per second with p99 commit latency under 200 milliseconds.\n\n## Scientific or technological uncertainties\n(1) Whether a deterministic merge function exists that preserves auditability when identifiers are mutated after the fact. (2) Whether probabilistic candidate scoring can complete inside the commit path within the latency budget.\n\n## Work done to overcome the uncertainties\nUncertainty 1 was resolved through a replay harness, property-based tests and three rejected designs, with determinism confirmed on 13 December 2024. Uncertainty 2 was resolved through benchmark runs on 15 July, 18 September and 14 October 2024. Evidence references are given in Section 5 and indexed in Section 7.",
+ "raw_content": "{\n  \"domains\": [\"software engineering\"],\n  \"sub_domain\": \"event-sourced reconciliation\",\n  \"object_of_study\": \"reconciliation engine\",\n  \"key_concepts\": [\n    \"deterministic reconciliation\",\n    \"event sourcing\",\n    \"lineage-aware merge\",\n    \"compensating event\",\n    \"two-phase match protocol\",\n    \"identifier mutation\",\n    \"probabilistic candidate scoring\",\n    \"audit trail\"\n  ],\n  \"baseline\": [\n    \"rule-based matching\",\n    \"fuzzy matching tolerance\",\n    \"manual exception queue\",\n    \"arrival-order dependence\",\n    \"duplicate on identifier mutation\"\n  ],\n  \"advances\": [\n    \"order-independent match determinism\",\n    \"traceable match derivation\",\n    \"audit history under identifier mutation\",\n    \"sustained event throughput\"\n  ],\n  \"uncertainties\": [\n    \"deterministic merge under identifier mutation\",\n    \"audit preservation in merge\",\n    \"probabilistic scoring inside commit path\",\n    \"candidate scoring latency budget\"\n  ],\n  \"methods_and_activities\": [\n    \"event replay\",\n    \"property-based testing\",\n    \"benchmark run\",\n    \"design iteration\",\n    \"determinism verification\"\n  ],\n  \"materials_and_substances\": [\n    \"bank transaction event\",\n    \"ledger event\",\n    \"event stream\",\n    \"transaction identifier\",\n    \"partially settled split\"\n  ],\n  \"equipment_and_tools\": [\n    \"replay harness\",\n    \"benchmark rig\",\n    \"property-based test framework\",\n    \"probabilistic candidate scoring\"\n  ],\n  \"measured_targets\": [\n    {\n      \"metric\": \"event throughput\",\n      \"value\": \"50,000\",\n      \"unit\": \"events per second\"\n    },\n    {\n      \"metric\": \"maximum p99 commit latency\",\n      \"value\": \"200\",\n      \"unit\": \"milliseconds\"\n    }\n  ],\n  \"failures_and_iterations\": [\n    \"rejected design iteration\"\n  ],\n  \"outcomes\": [\n    \"replay determinism\",\n    \"deterministic merge function\",\n    \"probabilistic scoring inside commit path\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "software engineering"
+  ],
+  "sub_domain": "event-sourced reconciliation",
+  "object_of_study": "reconciliation engine",
+  "key_concepts": [
+   "deterministic reconciliation",
+   "event sourcing",
+   "lineage-aware merge",
+   "compensating event",
+   "two-phase match protocol",
+   "identifier mutation",
+   "probabilistic candidate scoring",
+   "audit trail"
+  ],
+  "baseline": [
+   "rule-based matching",
+   "fuzzy matching tolerance",
+   "manual exception queue",
+   "arrival-order dependence",
+   "duplicate on identifier mutation"
+  ],
+  "advances": [
+   "order-independent match determinism",
+   "traceable match derivation",
+   "audit history under identifier mutation",
+   "sustained event throughput"
+  ],
+  "uncertainties": [
+   "deterministic merge under identifier mutation",
+   "audit preservation in merge",
+   "probabilistic scoring inside commit path",
+   "candidate scoring latency budget"
+  ],
+  "methods_and_activities": [
+   "event replay",
+   "property-based testing",
+   "benchmark run",
+   "design iteration",
+   "determinism verification"
+  ],
+  "materials_and_substances": [
+   "bank transaction event",
+   "ledger event",
+   "event stream",
+   "transaction identifier",
+   "partially settled split"
+  ],
+  "equipment_and_tools": [
+   "replay harness",
+   "benchmark rig",
+   "property-based test framework",
+   "probabilistic candidate scoring"
+  ],
+  "measured_targets": [
+   {
+    "metric": "event throughput",
+    "value": "50,000",
+    "unit": "events per second"
+   },
+   {
+    "metric": "maximum p99 commit latency",
+    "value": "200",
+    "unit": "milliseconds"
+   }
+  ],
+  "failures_and_iterations": [
+   "rejected design iteration"
+  ],
+  "outcomes": [
+   "replay determinism",
+   "deterministic merge function",
+   "probabilistic scoring inside commit path"
+  ]
+ }
+}

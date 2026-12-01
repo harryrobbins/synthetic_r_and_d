@@ -1,0 +1,128 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 34.3,
+ "usage": {
+  "completion_tokens": 6489,
+  "prompt_tokens": 1725,
+  "total_tokens": 8214,
+  "completion_tokens_details": {
+   "reasoning_tokens": 5872
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 189
+ },
+ "user": "## Project name\nAdaptive Streaming Query Engine for Schema-Drifting Lakehouse Tables\n\n## Field of science or technology\nDistributed query execution, streaming database internals and lakehouse transaction management.\n\n## Knowledge at the start\nAt commencement on 14 August 2023, the team relied on published watermarking methods, specifically the watermark alignment heuristics in Flink 1.17 and the Akidau et al. 2015 watermark model, which in our pre-project benchmark of 12 September 2023 produced a late-event rate of 2.7% at 40,000 events per second under partition skew of 4:1. Additive schema changes were handled by full table rewrites, measured at 18 minutes for a 2.1 TB table on our reference cluster. The published state-of-the-art therefore bounded throughput and imposed operational downtime whenever a source schema advanced. We had no internal method that combined lineage-aware watermarks with incremental schema reconciliation, and the literature we reviewed did not report a measured technique for maintaining snapshot isolation across both simultaneously. The baseline benchmark and its instrumentation were documented in our engineering notebook on 12 September 2023, and the same cluster configuration was retained for comparability throughout the project.\n\n## Advance sought\nThe advance sought was a measurable capability gap: to sustain a late-event rate below 0.1% at 65,000 events per second with partition skew up to 10:1, while handling additive schema changes in under 90 seconds without a full table rewrite and without weakening snapshot isolation. At baseline the corresponding figures were 2.7% late events at 40,000 events per second, 18 minutes per rewrite and no safe incremental path. The target required a new coordination protocol that could propagate schema lineage into the watermark generator and bound coordinator state across multi-hour ingestion. Success was defined by a repeatable benchmark on the retained cluster, comparing late-event rate, rewrite latency and isolation violations against the September 2023 baseline; the advance would be demonstrated only if all three thresholds were met together. We did not seek to improve raw scan throughput, which was already adequate for the product roadmap, but to remove the correctness and availability constraint that prevented customers from running continuously evolving streams against shared lakehouse tables.\n\n## Scientific or technological uncertainties\nThe principal uncertainties concerned whether a lineage-aware watermark could preserve exactly-once semantics when partition skew exceeded 8:1, since the interaction between skew, watermark propagation and snapshot visibility had not been characterised in published work; whether incremental schema reconciliation could avoid full rewrites without allowing readers to observe a partially applied schema; and whether the coordinator's state could be bounded under 72 hours of continuous ingestion without degrading late-event detection. A competent professional could not readily resolve these by routine experiment because each depended on the others: improving skew tolerance changed the visibility window, and tightening visibility increased coordinator state. The published methods we reviewed either assumed bounded skew or required quiescent periods for schema change, neither of which matched our customers' continuous ingestion patterns. We therefore framed three hypotheses to be tested together: that lineage could be encoded as a monotonic version vector, that schema changes could be applied in a shadow catalogue with atomic promotion, and that coordinator state could be compacted using watermark-anchored deltas.\n\n## Work done to overcome the uncertainties\nWork began on 21 August 2023 with a prototype that encoded lineage as a version vector; its first integration test on 3 November 2023 failed at 6:1 skew, where readers observed a schema version ahead of the watermark and produced 0.8% duplicate aggregates. We replaced the vector with a watermark-anchored delta log on 17 November 2023, which reduced duplicates to 0.12% but increased coordinator state beyond the 72-hour bound. A shadow-catalogue promotion mechanism was added on 8 December 2023 and passed isolation tests at 8:1 skew, yet the 65,000 events per second target was missed on 19 January 2024 because delta compaction ran on the critical path. Moving compaction to an asynchronous worker on 2 February 2024 recovered throughput to 61,000 events per second; a further scheduler change on 28 February 2024 reached 66,400 events per second with a late-event rate of 0.07% and schema-change latency of 71 seconds. The director's remuneration for the period, with dividends treated as salary for project costing, was allocated to the coordination workstream. R&D stopped on 22 March 2024 when the retained benchmark met all three thresholds; subsequent hardening, documentation and release engineering were routine.",
+ "raw_content": "{\n  \"domains\": [\"software engineering\"],\n  \"sub_domain\": \"streaming database systems\",\n  \"object_of_study\": \"streaming query engine\",\n  \"key_concepts\": [\n    \"watermark generation\",\n    \"schema lineage\",\n    \"schema drift\",\n    \"incremental schema reconciliation\",\n    \"snapshot isolation\",\n    \"exactly-once semantics\",\n    \"partition skew\",\n    \"coordinator state compaction\"\n  ],\n  \"baseline\": [\n    \"watermark alignment heuristic\",\n    \"late-event rate 2.7 percent\",\n    \"full table rewrite\",\n    \"rewrite latency 18 minutes\",\n    \"no incremental schema reconciliation\"\n  ],\n  \"advances\": [\n    \"late-event rate below 0.1 percent\",\n    \"throughput 65000 events per second\",\n    \"schema change under 90 seconds\",\n    \"snapshot isolation without rewrite\"\n  ],\n  \"uncertainties\": [\n    \"exactly-once semantics under 8:1 skew\",\n    \"partial schema visibility\",\n    \"coordinator state under continuous ingestion\",\n    \"late-event detection under compaction\",\n    \"watermark propagation under partition skew\"\n  ],\n  \"methods_and_activities\": [\n    \"version vector prototype\",\n    \"integration testing\",\n    \"watermark-anchored delta log\",\n    \"shadow-catalogue promotion\",\n    \"asynchronous compaction\",\n    \"scheduler tuning\",\n    \"isolation testing\",\n    \"repeatable benchmark\"\n  ],\n  \"materials_and_substances\": [\n    \"event stream\",\n    \"schema version\",\n    \"watermark metadata\",\n    \"delta log\",\n    \"catalogue metadata\",\n    \"lakehouse table\"\n  ],\n  \"equipment_and_tools\": [\n    \"reference cluster\",\n    \"benchmark instrumentation\",\n    \"watermark generator\",\n    \"coordinator\",\n    \"scheduler\",\n    \"asynchronous worker\",\n    \"shadow catalogue\"\n  ],\n  \"measured_targets\": [\n    {\"metric\": \"late-event rate\", \"value\": \"0.1\", \"unit\": \"percent\"},\n    {\"metric\": \"throughput\", \"value\": \"65000\", \"unit\": \"events per second\"},\n    {\"metric\": \"schema-change latency\", \"value\": \"90\", \"unit\": \"seconds\"},\n    {\"metric\": \"partition skew\", \"value\": \"10:1\", \"unit\": \"\"},\n    {\"metric\": \"coordinator state duration\", \"value\": \"72\", \"unit\": \"hours\"}\n  ],\n  \"failures_and_iterations\": [\n    \"version vector abandoned\",\n    \"delta log state growth\",\n    \"critical-path compaction abandoned\",\n    \"throughput shortfall\",\n    \"scheduler revised\"\n  ],\n  \"outcomes\": [\n    \"late-event rate 0.07 percent\",\n    \"throughput 66400 events per second\",\n    \"schema-change latency 71 seconds\",\n    \"snapshot isolation maintained\",\n    \"all thresholds met\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "software engineering"
+  ],
+  "sub_domain": "streaming database systems",
+  "object_of_study": "streaming query engine",
+  "key_concepts": [
+   "watermark generation",
+   "schema lineage",
+   "schema drift",
+   "incremental schema reconciliation",
+   "snapshot isolation",
+   "exactly-once semantics",
+   "partition skew",
+   "coordinator state compaction"
+  ],
+  "baseline": [
+   "watermark alignment heuristic",
+   "late-event rate 2.7 percent",
+   "full table rewrite",
+   "rewrite latency 18 minutes",
+   "no incremental schema reconciliation"
+  ],
+  "advances": [
+   "late-event rate below 0.1 percent",
+   "throughput 65000 events per second",
+   "schema change under 90 seconds",
+   "snapshot isolation without rewrite"
+  ],
+  "uncertainties": [
+   "exactly-once semantics under 8:1 skew",
+   "partial schema visibility",
+   "coordinator state under continuous ingestion",
+   "late-event detection under compaction",
+   "watermark propagation under partition skew"
+  ],
+  "methods_and_activities": [
+   "version vector prototype",
+   "integration testing",
+   "watermark-anchored delta log",
+   "shadow-catalogue promotion",
+   "asynchronous compaction",
+   "scheduler tuning",
+   "isolation testing",
+   "repeatable benchmark"
+  ],
+  "materials_and_substances": [
+   "event stream",
+   "schema version",
+   "watermark metadata",
+   "delta log",
+   "catalogue metadata",
+   "lakehouse table"
+  ],
+  "equipment_and_tools": [
+   "reference cluster",
+   "benchmark instrumentation",
+   "watermark generator",
+   "coordinator",
+   "scheduler",
+   "asynchronous worker",
+   "shadow catalogue"
+  ],
+  "measured_targets": [
+   {
+    "metric": "late-event rate",
+    "value": "0.1",
+    "unit": "percent"
+   },
+   {
+    "metric": "throughput",
+    "value": "65000",
+    "unit": "events per second"
+   },
+   {
+    "metric": "schema-change latency",
+    "value": "90",
+    "unit": "seconds"
+   },
+   {
+    "metric": "partition skew",
+    "value": "10:1",
+    "unit": ""
+   },
+   {
+    "metric": "coordinator state duration",
+    "value": "72",
+    "unit": "hours"
+   }
+  ],
+  "failures_and_iterations": [
+   "version vector abandoned",
+   "delta log state growth",
+   "critical-path compaction abandoned",
+   "throughput shortfall",
+   "scheduler revised"
+  ],
+  "outcomes": [
+   "late-event rate 0.07 percent",
+   "throughput 66400 events per second",
+   "schema-change latency 71 seconds",
+   "snapshot isolation maintained",
+   "all thresholds met"
+  ]
+ }
+}

@@ -1,0 +1,145 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 39.9,
+ "usage": {
+  "completion_tokens": 7700,
+  "prompt_tokens": 1457,
+  "total_tokens": 9157,
+  "completion_tokens_details": {
+   "reasoning_tokens": 6926
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 817
+ },
+ "user": "## Project name\nProprietary closed-loop HVAC setpoint optimisation with comfort constraint enforcement\n\n## Field of science or technology\nMachine learning for model-predictive HVAC setpoint optimisation with comfort constraint enforcement\n\n## Knowledge at the start\nSites ran rule-based time schedules with fixed setpoints and no closed-loop optimisation. Published work on model-predictive control for commercial buildings reports savings of 10 to 25%, but typically assumes detailed building models, full BMS write access and dense comfort sensing, none of which we had. Our sites yield 6 to 10 weeks of telemetry per zone at the point of model fitting, have no zone-level gas metering, and measure comfort through a small number of room sensors. We had not established whether a resistance-capacitance network model identified from that data would be accurate enough to drive setpoints safely, nor whether comfort violations could be detected with sufficient confidence from the available sensor set. The team had forecasting experience but had not closed a control loop on live plant.\n\n## Advance sought\nThe advance sought was a closed-loop setpoint recommendation service delivering at least a 12% reduction in gas consumption against the weather-normalised baseline while keeping predicted mean vote within plus or minus 0.5 of neutral, and operating unsupervised for at least 8 consecutive weeks without manual retuning. We further required automatic fallback to the existing schedule whenever model uncertainty exceeded a defined threshold, and a pre-deployment shadow mode in which recommendations were logged but not applied. The end point was to be a service that a building manager could enable per zone with a defensible comfort guarantee, not a research demonstrator.\n\n## Scientific or technological uncertainties\nThe first uncertainty was identifiability: whether thermal models could be fitted per zone from 6 to 10 weeks of data with the excitation available under normal operation, or whether we would need to inject setpoint perturbations that carry comfort risk. The second was the validity of our comfort proxy: with one sensor per 80 to 120 square metres, we could not be sure that a model-satisfied constraint corresponded to actual occupant comfort, particularly in zones with stratified air. The third was stability under forecast error, since the optimiser consumes a weather forecast that is revised four times daily and could oscillate between competing setpoint plans. We also could not establish in advance whether savings measured in shoulder months would persist through a heating season, or whether the target could be achieved within the time and budget set for the programme.\n\n## Work done to overcome the uncertainties\nFrom February to June 2024 we identified resistance-capacitance models per zone using grey-box parameter estimation and validated them against held-out weeks, rejecting 9 of 34 zones where prediction error exceeded 1.2 degrees Celsius at a 4-hour horizon. We ran a six-week shadow-mode trial at two sites, comparing recommended setpoints against the live schedule and logging predicted comfort. Shadow results showed a 14% modelled gas reduction but a cluster of comfort violations in south-facing zones; we added a solar gain term and a persistence check requiring two consecutive agreeing optimiser runs before a recommendation was issued. A supervised closed-loop trial then ran for nine weeks at the same two sites with engineer approval per change. The loop was left running under operations supervision in June 2024, with further tuning treated as routine commissioning.",
+ "raw_content": "{\n  \"domains\": [\n    \"energy and clean technology\",\n    \"data science and machine learning\"\n  ],\n  \"sub_domain\": \"building energy optimisation\",\n  \"object_of_study\": \"closed-loop hvac control service\",\n  \"key_concepts\": [\n    \"model predictive control\",\n    \"hvac setpoint optimisation\",\n    \"resistance-capacitance model\",\n    \"grey-box parameter estimation\",\n    \"comfort constraint enforcement\",\n    \"predicted mean vote\",\n    \"weather-normalised baseline\",\n    \"automatic fallback\"\n  ],\n  \"baseline\": [\n    \"rule-based time schedule\",\n    \"fixed setpoint\",\n    \"no closed-loop optimisation\",\n    \"limited zone telemetry\",\n    \"sparse comfort sensing\"\n  ],\n  \"advances\": [\n    \"closed-loop setpoint recommendation\",\n    \"gas consumption reduction\",\n    \"comfort constraint enforcement\",\n    \"automatic fallback under model uncertainty\"\n  ],\n  \"uncertainties\": [\n    \"thermal model identifiability\",\n    \"comfort proxy validity\",\n    \"optimiser stability under forecast error\",\n    \"seasonal persistence of savings\",\n    \"model accuracy at four-hour horizon\"\n  ],\n  \"methods_and_activities\": [\n    \"resistance-capacitance model identification\",\n    \"grey-box parameter estimation\",\n    \"held-out validation\",\n    \"shadow-mode trial\",\n    \"supervised closed-loop trial\",\n    \"solar gain modelling\",\n    \"persistence check\",\n    \"weather normalisation\"\n  ],\n  \"materials_and_substances\": [\n    \"zone telemetry\",\n    \"weather forecast\",\n    \"room sensor data\",\n    \"gas consumption data\",\n    \"comfort sensor data\",\n    \"setpoint schedule\"\n  ],\n  \"equipment_and_tools\": [\n    \"resistance-capacitance network\",\n    \"grey-box model\",\n    \"model predictive control optimiser\",\n    \"predicted mean vote model\",\n    \"weather forecast service\",\n    \"building management system\",\n    \"room temperature sensor\"\n  ],\n  \"measured_targets\": [\n    {\n      \"metric\": \"gas consumption reduction\",\n      \"value\": \"12\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"predicted mean vote tolerance\",\n      \"value\": \"0.5\",\n      \"unit\": \"\"\n    },\n    {\n      \"metric\": \"consecutive unsupervised operation\",\n      \"value\": \"8\",\n      \"unit\": \"week\"\n    },\n    {\n      \"metric\": \"four-hour prediction error\",\n      \"value\": \"1.2\",\n      \"unit\": \"°c\"\n    },\n    {\n      \"metric\": \"zone telemetry\",\n      \"value\": \"6-10\",\n      \"unit\": \"week\"\n    },\n    {\n      \"metric\": \"room sensor area\",\n      \"value\": \"80-120\",\n      \"unit\": \"m²\"\n    },\n    {\n      \"metric\": \"modelled gas reduction\",\n      \"value\": \"14\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"closed-loop trial duration\",\n      \"value\": \"9\",\n      \"unit\": \"week\"\n    }\n  ],\n  \"failures_and_iterations\": [\n    \"resistance-capacitance model without solar gain\",\n    \"single-run setpoint recommendation abandoned\",\n    \"comfort violation in south-facing zone\",\n    \"nine of thirty-four zones rejected\",\n    \"manual approval per setpoint change\",\n    \"manual retuning as routine commissioning\"\n  ],\n  \"outcomes\": [\n    \"14% modelled gas reduction\",\n    \"nine-week supervised closed-loop trial\",\n    \"operations-supervised closed-loop operation\",\n    \"solar gain term added\",\n    \"persistence check added\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "energy and clean technology",
+   "data science and machine learning"
+  ],
+  "sub_domain": "building energy optimisation",
+  "object_of_study": "closed-loop hvac control service",
+  "key_concepts": [
+   "model predictive control",
+   "hvac setpoint optimisation",
+   "resistance-capacitance model",
+   "grey-box parameter estimation",
+   "comfort constraint enforcement",
+   "predicted mean vote",
+   "weather-normalised baseline",
+   "automatic fallback"
+  ],
+  "baseline": [
+   "rule-based time schedule",
+   "fixed setpoint",
+   "no closed-loop optimisation",
+   "limited zone telemetry",
+   "sparse comfort sensing"
+  ],
+  "advances": [
+   "closed-loop setpoint recommendation",
+   "gas consumption reduction",
+   "comfort constraint enforcement",
+   "automatic fallback under model uncertainty"
+  ],
+  "uncertainties": [
+   "thermal model identifiability",
+   "comfort proxy validity",
+   "optimiser stability under forecast error",
+   "seasonal persistence of savings",
+   "model accuracy at four-hour horizon"
+  ],
+  "methods_and_activities": [
+   "resistance-capacitance model identification",
+   "grey-box parameter estimation",
+   "held-out validation",
+   "shadow-mode trial",
+   "supervised closed-loop trial",
+   "solar gain modelling",
+   "persistence check",
+   "weather normalisation"
+  ],
+  "materials_and_substances": [
+   "zone telemetry",
+   "weather forecast",
+   "room sensor data",
+   "gas consumption data",
+   "comfort sensor data",
+   "setpoint schedule"
+  ],
+  "equipment_and_tools": [
+   "resistance-capacitance network",
+   "grey-box model",
+   "model predictive control optimiser",
+   "predicted mean vote model",
+   "weather forecast service",
+   "building management system",
+   "room temperature sensor"
+  ],
+  "measured_targets": [
+   {
+    "metric": "gas consumption reduction",
+    "value": "12",
+    "unit": "%"
+   },
+   {
+    "metric": "predicted mean vote tolerance",
+    "value": "0.5",
+    "unit": ""
+   },
+   {
+    "metric": "consecutive unsupervised operation",
+    "value": "8",
+    "unit": "week"
+   },
+   {
+    "metric": "four-hour prediction error",
+    "value": "1.2",
+    "unit": "°c"
+   },
+   {
+    "metric": "zone telemetry",
+    "value": "6-10",
+    "unit": "week"
+   },
+   {
+    "metric": "room sensor area",
+    "value": "80-120",
+    "unit": "m²"
+   },
+   {
+    "metric": "modelled gas reduction",
+    "value": "14",
+    "unit": "%"
+   },
+   {
+    "metric": "closed-loop trial duration",
+    "value": "9",
+    "unit": "week"
+   }
+  ],
+  "failures_and_iterations": [
+   "resistance-capacitance model without solar gain",
+   "single-run setpoint recommendation abandoned",
+   "comfort violation in south-facing zone",
+   "nine of thirty-four zones rejected",
+   "manual approval per setpoint change",
+   "manual retuning as routine commissioning"
+  ],
+  "outcomes": [
+   "14% modelled gas reduction",
+   "nine-week supervised closed-loop trial",
+   "operations-supervised closed-loop operation",
+   "solar gain term added",
+   "persistence check added"
+  ]
+ }
+}

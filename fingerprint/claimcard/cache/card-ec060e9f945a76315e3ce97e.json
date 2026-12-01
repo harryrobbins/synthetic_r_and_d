@@ -1,0 +1,147 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 79.9,
+ "usage": {
+  "completion_tokens": 15028,
+  "prompt_tokens": 1788,
+  "total_tokens": 16816,
+  "completion_tokens_details": {
+   "reasoning_tokens": 14294
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 1280
+  },
+  "prompt_cache_hit_tokens": 1280,
+  "prompt_cache_miss_tokens": 508
+ },
+ "user": "## Project name\nBattery pack sensing and state-estimation controller for utility vehicles\n\n## Field of science or technology\nBattery state estimation, pack sensing and embedded control engineering\n\n## Knowledge at the start\nAt January 2025, the baseline battery management system on the VX1 pack used 12 cell-group voltage taps, four thermistors and a 10 s state-of-charge update, with an estimated ±6% SOC error over a 20-80% window at 25 °C. The vehicle duty cycle included repeated 15 minute DC fast-charge sessions and 40 kW discharge peaks, and the existing estimator drifted by up to 9% after three partial charges because it relied on open-circuit-voltage correction. We knew coulomb counting, extended Kalman filtering and simple equivalent-circuit models, but the pack used large-format 105 Ah LFP cells with a flat voltage plateau, which made voltage-based correction unreliable. Published estimators were mostly validated on NMC cells or at constant temperature, and we had no validated parameter set for our 48 kWh pack between -10 °C and +45 °C. The uncertainty was not whether a better estimator could be built, but whether a low-cost controller with 12-bit ADC and 100 ms sampling could achieve the target accuracy without full cell-level sensing.\n\n## Advance sought\nThe advance sought was a pack-level state estimator that held state-of-charge error within ±3% over a 10-90% window across -10 °C, +25 °C and +45 °C, and detected a 2 °C cell-group temperature imbalance within 60 seconds, using the existing 12 voltage taps and four thermistors. At start, the baseline error was ±6% at 25 °C and up to 9% after partial charging, with no validated detection of cell-group imbalance. The target was a measurable capability gap: roughly halve the SOC error and add early imbalance detection without adding cell-level harnesses or a more expensive ADC. We also sought a 100 ms estimator update that could run on the existing 32-bit controller with less than 35% CPU load. Success would be evidenced by a 20-cycle vehicle duty profile and a 15 minute fast-charge profile, with reference SOC from a calibrated 0.05% shunt and cell-level laboratory logging.\n\n## Scientific or technological uncertainties\nThe main uncertainty was whether the flat LFP voltage plateau would allow the estimator to correct coulomb-counting drift without a full open-circuit rest. The existing 12-bit ADC gave 8 mV resolution across a 60 V tap, which was close to the cell-group voltage change over 10% SOC, and the 100 ms sampling could alias the 20 kHz switching ripple from the traction inverter. We could not readily resolve how much of the observed drift came from current-sensor bias, temperature-dependent cell resistance or incomplete charge acceptance at -10 °C, because the effects overlapped in the 20-cycle profile. A further uncertainty was whether a 2 °C imbalance could be separated from normal 1.5 °C thermal gradients in the pack under 40 kW discharge. Published equivalent-circuit methods did not provide validated parameter bounds for our 105 Ah LFP cells, and the low-cost controller had limited memory for a full electrochemical model. The team also needed to establish whether the estimator would remain stable after a sensor tap failure, and whether the proprietary AI-assisted calibration layer could be completed within the time and budget available.\n\n## Work done to overcome the uncertainties\nWork in January 2025 built a 16-channel cell-group logging rig and a 0.05% reference shunt on a 48 kWh pack, then ran a 20-cycle duty profile at -10 °C, +25 °C and +45 °C. The first hypothesis, a two-RC equivalent-circuit model with fixed parameters, reduced SOC error to ±4.8% at 25 °C but failed at -10 °C with a 7.2% error on 11 February 2025. A second iteration added temperature-dependent resistance and a coulomb-counting bias observer, reaching ±4.1% by 7 March 2025; a partial-charge test still showed 5.3% error because the voltage plateau gave no useful correction. We then introduced a 60 s charge-acceptance probe and a cell-group imbalance detector. The first full controller build on 23 April 2025 detected a 2.5 °C imbalance but false-triggered during 40 kW discharge. A revised gradient threshold and 30 s persistence window, tuned through our proprietary AI-assisted calibration routine, passed in the June 2025 build, with ±2.8% SOC error and 2 °C detection in 45 seconds. R&D stopped in July 2025 when the estimator parameters and detector thresholds were frozen; production calibration and EMC testing followed.",
+ "raw_content": "{\n  \"domains\": [\"electrical and electronic engineering\", \"energy and clean technology\"],\n  \"sub_domain\": \"battery state estimation\",\n  \"object_of_study\": \"battery pack state estimator\",\n  \"key_concepts\": [\n    \"state of charge estimation\",\n    \"equivalent circuit model\",\n    \"cell group imbalance detection\",\n    \"coulomb counting\",\n    \"coulomb-counting bias observer\",\n    \"temperature dependent resistance\",\n    \"charge acceptance probe\",\n    \"embedded control\"\n  ],\n  \"baseline\": [\n    \"open-circuit-voltage correction drift\",\n    \"soc error 6 percent\",\n    \"partial-charge drift 9 percent\",\n    \"flat lfp voltage plateau\",\n    \"no cell-group imbalance detection\"\n  ],\n  \"advances\": [\n    \"soc error within 3 percent\",\n    \"soc accuracy across temperature\",\n    \"imbalance detection within 60 s\",\n    \"estimator update 100 ms\"\n  ],\n  \"uncertainties\": [\n    \"flat plateau correction without rest\",\n    \"adc resolution versus soc change\",\n    \"drift source separation\",\n    \"imbalance separation from thermal gradient\",\n    \"sensor tap failure stability\"\n  ],\n  \"methods_and_activities\": [\n    \"equivalent-circuit modelling\",\n    \"duty profile cycling\",\n    \"fast-charge profile testing\",\n    \"reference shunt measurement\",\n    \"temperature-dependent resistance modelling\",\n    \"coulomb-counting bias estimation\",\n    \"charge-acceptance probe\",\n    \"imbalance threshold tuning\"\n  ],\n  \"materials_and_substances\": [\n    \"lfp cell\",\n    \"battery pack\",\n    \"cell-group voltage data\",\n    \"thermistor data\",\n    \"current-sensor data\",\n    \"duty-cycle profile\",\n    \"fast-charge profile\",\n    \"cell-group temperature data\"\n  ],\n  \"equipment_and_tools\": [\n    \"16-channel logging rig\",\n    \"reference shunt\",\n    \"12-bit adc\",\n    \"32-bit controller\",\n    \"two-rc equivalent-circuit model\",\n    \"bias observer\",\n    \"imbalance detector\",\n    \"automated calibration routine\"\n  ],\n  \"measured_targets\": [\n    {\"metric\": \"target soc error\", \"value\": \"3\", \"unit\": \"percent\"},\n    {\"metric\": \"soc window\", \"value\": \"10-90\", \"unit\": \"percent\"},\n    {\"metric\": \"temperature range\", \"value\": \"-10 to 45\", \"unit\": \"c\"},\n    {\"metric\": \"cell-group temperature imbalance\", \"value\": \"2\", \"unit\": \"c\"},\n    {\"metric\": \"target detection time\", \"value\": \"60\", \"unit\": \"s\"},\n    {\"metric\": \"estimator update\", \"value\": \"100\", \"unit\": \"ms\"},\n    {\"metric\": \"cpu load\", \"value\": \"35\", \"unit\": \"percent\"},\n    {\"metric\": \"reference shunt accuracy\", \"value\": \"0.05\", \"unit\": \"percent\"}\n  ],\n  \"failures_and_iterations\": [\n    \"fixed-parameter two-rc model abandoned\",\n    \"open-circuit-voltage correction abandoned\",\n    \"fixed gradient threshold abandoned\",\n    \"gradient threshold revision\",\n    \"persistence window addition\"\n  ],\n  \"outcomes\": [\n    \"soc error 2.8 percent\",\n    \"imbalance detection in 45 s\",\n    \"estimator parameters frozen\",\n    \"detector thresholds frozen\",\n    \"production calibration followed\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "electrical and electronic engineering",
+   "energy and clean technology"
+  ],
+  "sub_domain": "battery state estimation",
+  "object_of_study": "battery pack state estimator",
+  "key_concepts": [
+   "state of charge estimation",
+   "equivalent circuit model",
+   "cell group imbalance detection",
+   "coulomb counting",
+   "coulomb-counting bias observer",
+   "temperature dependent resistance",
+   "charge acceptance probe",
+   "embedded control"
+  ],
+  "baseline": [
+   "open-circuit-voltage correction drift",
+   "soc error 6 percent",
+   "partial-charge drift 9 percent",
+   "flat lfp voltage plateau",
+   "no cell-group imbalance detection"
+  ],
+  "advances": [
+   "soc error within 3 percent",
+   "soc accuracy across temperature",
+   "imbalance detection within 60 s",
+   "estimator update 100 ms"
+  ],
+  "uncertainties": [
+   "flat plateau correction without rest",
+   "adc resolution versus soc change",
+   "drift source separation",
+   "imbalance separation from thermal gradient",
+   "sensor tap failure stability"
+  ],
+  "methods_and_activities": [
+   "equivalent-circuit modelling",
+   "duty profile cycling",
+   "fast-charge profile testing",
+   "reference shunt measurement",
+   "temperature-dependent resistance modelling",
+   "coulomb-counting bias estimation",
+   "charge-acceptance probe",
+   "imbalance threshold tuning"
+  ],
+  "materials_and_substances": [
+   "lfp cell",
+   "battery pack",
+   "cell-group voltage data",
+   "thermistor data",
+   "current-sensor data",
+   "duty-cycle profile",
+   "fast-charge profile",
+   "cell-group temperature data"
+  ],
+  "equipment_and_tools": [
+   "16-channel logging rig",
+   "reference shunt",
+   "12-bit adc",
+   "32-bit controller",
+   "two-rc equivalent-circuit model",
+   "bias observer",
+   "imbalance detector",
+   "automated calibration routine"
+  ],
+  "measured_targets": [
+   {
+    "metric": "target soc error",
+    "value": "3",
+    "unit": "percent"
+   },
+   {
+    "metric": "soc window",
+    "value": "10-90",
+    "unit": "percent"
+   },
+   {
+    "metric": "temperature range",
+    "value": "-10 to 45",
+    "unit": "c"
+   },
+   {
+    "metric": "cell-group temperature imbalance",
+    "value": "2",
+    "unit": "c"
+   },
+   {
+    "metric": "target detection time",
+    "value": "60",
+    "unit": "s"
+   },
+   {
+    "metric": "estimator update",
+    "value": "100",
+    "unit": "ms"
+   },
+   {
+    "metric": "cpu load",
+    "value": "35",
+    "unit": "percent"
+   },
+   {
+    "metric": "reference shunt accuracy",
+    "value": "0.05",
+    "unit": "percent"
+   }
+  ],
+  "failures_and_iterations": [
+   "fixed-parameter two-rc model abandoned",
+   "open-circuit-voltage correction abandoned",
+   "fixed gradient threshold abandoned",
+   "gradient threshold revision",
+   "persistence window addition"
+  ],
+  "outcomes": [
+   "soc error 2.8 percent",
+   "imbalance detection in 45 s",
+   "estimator parameters frozen",
+   "detector thresholds frozen",
+   "production calibration followed"
+  ]
+ }
+}

@@ -1,0 +1,145 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 40.4,
+ "usage": {
+  "completion_tokens": 8310,
+  "prompt_tokens": 1516,
+  "total_tokens": 9826,
+  "completion_tokens_details": {
+   "reasoning_tokens": 7560
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 876
+ },
+ "user": "## Project name\nMulti-zone occupancy inference from fused environmental sensor telemetry\n\n## Field of science or technology\nMachine learning for occupancy inference from fused environmental sensor telemetry\n\n## Knowledge at the start\nAt the start of the work the Vantage platform inferred occupancy from fixed CO2 thresholds (800 ppm sustained for 10 minutes), which produced frequent false positives in meeting rooms and missed low-occupancy periods entirely. Published work on environmental-sensor occupancy detection reported F1 scores in the 0.70 to 0.82 range, predominantly on single-zone residential datasets with 1-minute sampling. We had no evidence those results transferred to multi-zone commercial offices polled at 5-minute intervals through a BMS, with mixed HVAC strategies and no per-zone CO2 sensor in roughly a third of zones. The binding constraint was ground truth: reliable labels required door-counter and PIR data we had not previously integrated. The team had built gradient-boosted classifiers before, but not sequence models over multi-week windows.\n\n## Advance sought\nThe advance sought was a per-zone occupancy probability at 15-minute resolution achieving F1 of at least 0.90 and a false-positive rate no higher than 15% over a 24-hour horizon, evaluated on buildings entirely held out of training and using only sensors already installed on site. A secondary target was graceful degradation in zones without CO2, relying on temperature, humidity, PIR and door events. We also wanted calibrated probabilities so that downstream HVAC control could apply explicit confidence thresholds rather than a single hard cut-off. Alongside the model, we sought a labelling pipeline that reduced manual annotation effort from roughly one hour per zone-week to under ten minutes, so that models could be retrained per site without analyst intervention.\n\n## Scientific or technological uncertainties\nThree uncertainties could not be resolved from the literature or from our existing data before the work began. First, CO2 transport lag measured between 8 and 22 minutes in our pilot zones, depending on air-change rate, might impose a hard ceiling on detecting short vacancies and make the F1 target unattainable in high-ventilation zones. Second, it was unclear whether sequence models trained on two buildings would generalise to buildings of different vintage and occupancy pattern, or whether per-building fine-tuning would be required, and if so how much labelled data that would consume. Third, the PIR and door-counter labels we intended to use as ground truth were themselves of uncertain reliability, given known undercounting on door counters in high-traffic lobbies. We could not determine the achievable ceiling without building the labelled dataset and measuring it.\n\n## Work done to overcome the uncertainties\nBetween July and October 2023 we instrumented three pilot sites (two offices and one mixed-use building) with reference-grade CO2 and PIR loggers and integrated door-counter exports, producing a labelled dataset of 41 zone-weeks at 1-minute resolution, downsampled to 5 minutes for modelling. We compared gradient-boosted trees on engineered features against a temporal convolutional network and a compact transformer over 6-hour windows, using leave-one-building-out cross-validation. A first version reached F1 0.86, with false positives clustering in zones where air-change rate exceeded 6 per hour; we added an explicit ventilation-lag feature and reweighted training toward short vacancies. A second iteration added per-zone isotonic calibration. Development stopped in March 2024 once held-out F1 was stable across all three buildings and the residual error traced to sensor placement, which we treated as a deployment constraint rather than an open research question.",
+ "raw_content": "{\n  \"domains\": [\n    \"data science and machine learning\"\n  ],\n  \"sub_domain\": \"building occupancy inference\",\n  \"object_of_study\": \"occupancy inference model\",\n  \"key_concepts\": [\n    \"environmental sensor fusion\",\n    \"occupancy probability\",\n    \"co2 transport lag\",\n    \"temporal convolutional network\",\n    \"transformer\",\n    \"gradient boosted tree\",\n    \"isotonic calibration\",\n    \"leave-one-building-out cross-validation\"\n  ],\n  \"baseline\": [\n    \"fixed co2 threshold\",\n    \"false positives in meeting rooms\",\n    \"missed low occupancy\",\n    \"single-zone residential dataset\",\n    \"missing per-zone co2\"\n  ],\n  \"advances\": [\n    \"15-minute occupancy probability\",\n    \"minimum f1 0.90\",\n    \"maximum false-positive rate 15%\",\n    \"graceful degradation without co2\"\n  ],\n  \"uncertainties\": [\n    \"co2 transport lag ceiling\",\n    \"short vacancy detectability\",\n    \"generalisation across building vintage\",\n    \"per-building fine-tuning data need\",\n    \"ground truth label reliability\"\n  ],\n  \"methods_and_activities\": [\n    \"sensor instrumentation\",\n    \"door-counter integration\",\n    \"gradient boosted tree\",\n    \"temporal convolutional network\",\n    \"transformer\",\n    \"leave-one-building-out cross-validation\",\n    \"ventilation-lag feature\",\n    \"isotonic calibration\"\n  ],\n  \"materials_and_substances\": [\n    \"environmental sensor telemetry\",\n    \"co2 concentration\",\n    \"temperature\",\n    \"humidity\",\n    \"pir data\",\n    \"door-counter data\",\n    \"labelled occupancy dataset\",\n    \"zone-week data\"\n  ],\n  \"equipment_and_tools\": [\n    \"co2 logger\",\n    \"pir logger\",\n    \"door counter\",\n    \"bms\",\n    \"gradient boosted tree\",\n    \"temporal convolutional network\",\n    \"transformer\",\n    \"isotonic calibration\"\n  ],\n  \"measured_targets\": [\n    {\n      \"metric\": \"minimum f1\",\n      \"value\": \"0.90\",\n      \"unit\": \"\"\n    },\n    {\n      \"metric\": \"maximum false-positive rate\",\n      \"value\": \"15\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"occupancy resolution\",\n      \"value\": \"15\",\n      \"unit\": \"minutes\"\n    },\n    {\n      \"metric\": \"co2 transport lag\",\n      \"value\": \"8-22\",\n      \"unit\": \"minutes\"\n    },\n    {\n      \"metric\": \"annotation effort\",\n      \"value\": \"<10\",\n      \"unit\": \"minutes per zone-week\"\n    },\n    {\n      \"metric\": \"dataset size\",\n      \"value\": \"41\",\n      \"unit\": \"zone-weeks\"\n    },\n    {\n      \"metric\": \"sampling interval\",\n      \"value\": \"5\",\n      \"unit\": \"minutes\"\n    },\n    {\n      \"metric\": \"window length\",\n      \"value\": \"6\",\n      \"unit\": \"hours\"\n    }\n  ],\n  \"failures_and_iterations\": [\n    \"first model f1 0.86\",\n    \"high air-change false positives\",\n    \"ventilation-lag feature\",\n    \"training reweighting\",\n    \"per-zone isotonic calibration\"\n  ],\n  \"outcomes\": [\n    \"stable held-out f1\",\n    \"residual error from sensor placement\",\n    \"sensor placement as deployment constraint\",\n    \"per-zone probability calibration\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "data science and machine learning"
+  ],
+  "sub_domain": "building occupancy inference",
+  "object_of_study": "occupancy inference model",
+  "key_concepts": [
+   "environmental sensor fusion",
+   "occupancy probability",
+   "co2 transport lag",
+   "temporal convolutional network",
+   "transformer",
+   "gradient boosted tree",
+   "isotonic calibration",
+   "leave-one-building-out cross-validation"
+  ],
+  "baseline": [
+   "fixed co2 threshold",
+   "false positives in meeting rooms",
+   "missed low occupancy",
+   "single-zone residential dataset",
+   "missing per-zone co2"
+  ],
+  "advances": [
+   "15-minute occupancy probability",
+   "minimum f1 0.90",
+   "maximum false-positive rate 15%",
+   "graceful degradation without co2"
+  ],
+  "uncertainties": [
+   "co2 transport lag ceiling",
+   "short vacancy detectability",
+   "generalisation across building vintage",
+   "per-building fine-tuning data need",
+   "ground truth label reliability"
+  ],
+  "methods_and_activities": [
+   "sensor instrumentation",
+   "door-counter integration",
+   "gradient boosted tree",
+   "temporal convolutional network",
+   "transformer",
+   "leave-one-building-out cross-validation",
+   "ventilation-lag feature",
+   "isotonic calibration"
+  ],
+  "materials_and_substances": [
+   "environmental sensor telemetry",
+   "co2 concentration",
+   "temperature",
+   "humidity",
+   "pir data",
+   "door-counter data",
+   "labelled occupancy dataset",
+   "zone-week data"
+  ],
+  "equipment_and_tools": [
+   "co2 logger",
+   "pir logger",
+   "door counter",
+   "bms",
+   "gradient boosted tree",
+   "temporal convolutional network",
+   "transformer",
+   "isotonic calibration"
+  ],
+  "measured_targets": [
+   {
+    "metric": "minimum f1",
+    "value": "0.90",
+    "unit": ""
+   },
+   {
+    "metric": "maximum false-positive rate",
+    "value": "15",
+    "unit": "%"
+   },
+   {
+    "metric": "occupancy resolution",
+    "value": "15",
+    "unit": "minutes"
+   },
+   {
+    "metric": "co2 transport lag",
+    "value": "8-22",
+    "unit": "minutes"
+   },
+   {
+    "metric": "annotation effort",
+    "value": "<10",
+    "unit": "minutes per zone-week"
+   },
+   {
+    "metric": "dataset size",
+    "value": "41",
+    "unit": "zone-weeks"
+   },
+   {
+    "metric": "sampling interval",
+    "value": "5",
+    "unit": "minutes"
+   },
+   {
+    "metric": "window length",
+    "value": "6",
+    "unit": "hours"
+   }
+  ],
+  "failures_and_iterations": [
+   "first model f1 0.86",
+   "high air-change false positives",
+   "ventilation-lag feature",
+   "training reweighting",
+   "per-zone isotonic calibration"
+  ],
+  "outcomes": [
+   "stable held-out f1",
+   "residual error from sensor placement",
+   "sensor placement as deployment constraint",
+   "per-zone probability calibration"
+  ]
+ }
+}

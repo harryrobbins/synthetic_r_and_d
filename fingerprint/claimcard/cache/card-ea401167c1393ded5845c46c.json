@@ -1,0 +1,141 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 33.1,
+ "usage": {
+  "completion_tokens": 6426,
+  "prompt_tokens": 1434,
+  "total_tokens": 7860,
+  "completion_tokens_details": {
+   "reasoning_tokens": 5704
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 794
+ },
+ "user": "## Project name\nGrounded retrieval for long technical documents\n\n## Field of science or technology\nSoftware engineering: retrieval-augmented document understanding and evaluation methods\n\n## Knowledge at the start\nAt the start of the period in October 2024, Corvid used fixed 512-token chunking, an off-the-shelf dense embedding index and top-k retrieval with no reranking. On our internal benchmark of 240 technical questions drawn from engineering manuals, recall@10 was 0.61, exact-answer accuracy 0.54 and citation precision 0.63. The approach split tables, equations and multi-page procedures at arbitrary boundaries, and the evaluation set did not separate retrieval failure from answer-generation failure. We had also observed that documents with dense cross-references produced plausible but unsupported answers. The baseline was therefore a working assistant whose retrieval quality on long, structured documents was limited and whose failure modes were not well characterised.\n\n## Advance sought\nWe sought to establish a retrieval and evaluation capability that could answer questions over long technical documents with measured grounding. The target was recall@10 of at least 0.85 and citation precision of at least 0.85 on an expanded benchmark of 400 questions, including tables and procedures, while keeping median end-to-end response time below 3 seconds. We also aimed to separate retrieval metrics from answer-generation metrics so that improvements could be attributed, and to introduce a repeatable evaluation harness that scored groundedness against source passages. The advance would be demonstrated by a configuration that met those thresholds on held-out documents and by an evaluation method that could be rerun as the corpus changed.\n\n## Scientific or technological uncertainties\nIt was not readily apparent which chunking strategy would preserve table and procedure structure without fragmenting context. We did not know whether a hybrid of dense and learned sparse retrieval would improve recall enough to justify the additional latency, or whether a cross-encoder reranker could be applied within the response-time budget. The relationship between retrieval recall and answer groundedness was also uncertain: higher recall might introduce distractors that reduced citation precision. We lacked a reliable automatic measure of groundedness and could not assume that lexical overlap with source text indicated correct attribution. These were technical uncertainties that could only be resolved by building candidate pipelines, measuring them on the benchmark and comparing failure cases.\n\n## Work done to overcome the uncertainties\nIn November 2024 we built a layout-aware parser and a benchmark harness that recorded retrieved passages and citations. A first hybrid retriever in December 2024 improved recall on prose but failed on tables because cell text was detached from headers. In January 2025 we introduced table-aware chunking and a passage-level reranker; latency rose above the budget, so we tested smaller rerankers and caching. A February 2025 attempt to score groundedness with an off-the-shelf entailment model disagreed with human labels on 18 of 80 cases, and we replaced it with a passage-attribution check plus human review. By March 2025 the selected configuration reached recall@10 of 0.87 and citation precision 0.86 on the held-out set. R&D stopped in April 2025 when the configuration and harness were frozen for routine deployment.",
+ "raw_content": "{\n  \"domains\": [\"software engineering\", \"data science and machine learning\"],\n  \"sub_domain\": \"retrieval-augmented document understanding\",\n  \"object_of_study\": \"retrieval-augmented question answering\",\n  \"key_concepts\": [\n    \"hybrid retrieval\",\n    \"table-aware chunking\",\n    \"cross-encoder reranking\",\n    \"groundedness evaluation\",\n    \"layout-aware parsing\",\n    \"citation precision\",\n    \"dense retrieval\",\n    \"learned sparse retrieval\"\n  ],\n  \"baseline\": [\n    \"fixed 512-token chunking\",\n    \"dense embedding index\",\n    \"top-k retrieval without reranking\",\n    \"recall@10 0.61\",\n    \"citation precision 0.63\"\n  ],\n  \"advances\": [\n    \"grounded answers on structured documents\",\n    \"table and procedure structure preservation\",\n    \"separate retrieval and generation metrics\",\n    \"sub-3-second response with reranking\"\n  ],\n  \"uncertainties\": [\n    \"chunking strategy for table structure\",\n    \"latency cost of hybrid retrieval\",\n    \"cross-encoder reranking within response budget\",\n    \"recall versus citation precision trade-off\",\n    \"automatic groundedness measurement\"\n  ],\n  \"methods_and_activities\": [\n    \"layout-aware parsing\",\n    \"benchmark harness\",\n    \"hybrid retrieval\",\n    \"table-aware chunking\",\n    \"passage-level reranking\",\n    \"reranker size reduction\",\n    \"caching\",\n    \"passage-attribution check\"\n  ],\n  \"materials_and_substances\": [\n    \"technical document\",\n    \"engineering manual\",\n    \"benchmark question\",\n    \"table\",\n    \"equation\",\n    \"multi-page procedure\",\n    \"source passage\",\n    \"citation\"\n  ],\n  \"equipment_and_tools\": [\n    \"dense embedding index\",\n    \"learned sparse retriever\",\n    \"cross-encoder reranker\",\n    \"entailment model\",\n    \"cache\",\n    \"layout-aware parser\",\n    \"benchmark harness\",\n    \"smaller reranker\"\n  ],\n  \"measured_targets\": [\n    {\"metric\": \"recall@10\", \"value\": \"0.87\", \"unit\": \"\"},\n    {\"metric\": \"citation precision\", \"value\": \"0.86\", \"unit\": \"\"},\n    {\"metric\": \"median response time\", \"value\": \"3\", \"unit\": \"s\"},\n    {\"metric\": \"benchmark size\", \"value\": \"400\", \"unit\": \"question\"},\n    {\"metric\": \"baseline recall@10\", \"value\": \"0.61\", \"unit\": \"\"},\n    {\"metric\": \"baseline citation precision\", \"value\": \"0.63\", \"unit\": \"\"},\n    {\"metric\": \"exact-answer accuracy\", \"value\": \"0.54\", \"unit\": \"\"}\n  ],\n  \"failures_and_iterations\": [\n    \"table-unaware hybrid retrieval abandoned\",\n    \"full-size reranker abandoned for latency\",\n    \"entailment model groundedness scoring abandoned\",\n    \"fixed 512-token chunking revised\"\n  ],\n  \"outcomes\": [\n    \"held-out recall@10 0.87\",\n    \"held-out citation precision 0.86\",\n    \"repeatable groundedness evaluation harness\",\n    \"attributable retrieval and generation metrics\",\n    \"configuration frozen for deployment\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "software engineering",
+   "data science and machine learning"
+  ],
+  "sub_domain": "retrieval-augmented document understanding",
+  "object_of_study": "retrieval-augmented question answering",
+  "key_concepts": [
+   "hybrid retrieval",
+   "table-aware chunking",
+   "cross-encoder reranking",
+   "groundedness evaluation",
+   "layout-aware parsing",
+   "citation precision",
+   "dense retrieval",
+   "learned sparse retrieval"
+  ],
+  "baseline": [
+   "fixed 512-token chunking",
+   "dense embedding index",
+   "top-k retrieval without reranking",
+   "recall@10 0.61",
+   "citation precision 0.63"
+  ],
+  "advances": [
+   "grounded answers on structured documents",
+   "table and procedure structure preservation",
+   "separate retrieval and generation metrics",
+   "sub-3-second response with reranking"
+  ],
+  "uncertainties": [
+   "chunking strategy for table structure",
+   "latency cost of hybrid retrieval",
+   "cross-encoder reranking within response budget",
+   "recall versus citation precision trade-off",
+   "automatic groundedness measurement"
+  ],
+  "methods_and_activities": [
+   "layout-aware parsing",
+   "benchmark harness",
+   "hybrid retrieval",
+   "table-aware chunking",
+   "passage-level reranking",
+   "reranker size reduction",
+   "caching",
+   "passage-attribution check"
+  ],
+  "materials_and_substances": [
+   "technical document",
+   "engineering manual",
+   "benchmark question",
+   "table",
+   "equation",
+   "multi-page procedure",
+   "source passage",
+   "citation"
+  ],
+  "equipment_and_tools": [
+   "dense embedding index",
+   "learned sparse retriever",
+   "cross-encoder reranker",
+   "entailment model",
+   "cache",
+   "layout-aware parser",
+   "benchmark harness",
+   "smaller reranker"
+  ],
+  "measured_targets": [
+   {
+    "metric": "recall@10",
+    "value": "0.87",
+    "unit": ""
+   },
+   {
+    "metric": "citation precision",
+    "value": "0.86",
+    "unit": ""
+   },
+   {
+    "metric": "median response time",
+    "value": "3",
+    "unit": "s"
+   },
+   {
+    "metric": "benchmark size",
+    "value": "400",
+    "unit": "question"
+   },
+   {
+    "metric": "baseline recall@10",
+    "value": "0.61",
+    "unit": ""
+   },
+   {
+    "metric": "baseline citation precision",
+    "value": "0.63",
+    "unit": ""
+   },
+   {
+    "metric": "exact-answer accuracy",
+    "value": "0.54",
+    "unit": ""
+   }
+  ],
+  "failures_and_iterations": [
+   "table-unaware hybrid retrieval abandoned",
+   "full-size reranker abandoned for latency",
+   "entailment model groundedness scoring abandoned",
+   "fixed 512-token chunking revised"
+  ],
+  "outcomes": [
+   "held-out recall@10 0.87",
+   "held-out citation precision 0.86",
+   "repeatable groundedness evaluation harness",
+   "attributable retrieval and generation metrics",
+   "configuration frozen for deployment"
+  ]
+ }
+}

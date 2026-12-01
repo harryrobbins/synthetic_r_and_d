@@ -1,0 +1,145 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 46.9,
+ "usage": {
+  "completion_tokens": 9336,
+  "prompt_tokens": 1697,
+  "total_tokens": 11033,
+  "completion_tokens_details": {
+   "reasoning_tokens": 8599
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 929
+ },
+ "user": "## Project name\nAdaptive thermal control for 48V hybrid battery packs\n\n## Field of science or technology\nElectrical engineering: reduced-order thermal modelling and active cell balancing for lithium-ion packs\n\n## Knowledge at the start\nAt the outset on 4 December 2023, Tarnwell's 48V pack used passive air cooling and a vendor-supplied equivalent-circuit model (ECM) for 21700 NMC cells. The published ECM parameters in the cell datasheet were characterised over 0–40 °C and quoted a ±3% terminal-voltage prediction error; Tarnwell's bench data from 14 December 2023 showed that error rising to 9.1% at 55 °C, together with a pack-level thermal spread of 11.2 °C at 160 A discharge in a 35 °C chamber. IEC 62619:2022 and the cell maker's derating curve specify a 45 °C maximum sustained cell temperature but give no pack-level gradient limit. The existing BMS sampled cell voltages at 10 Hz and balanced passively at 80 mA, so neither the thermal state nor cell-to-cell imbalance could be observed with the fidelity needed for a 3C pulsed duty cycle. The team had no validated method to identify cell resistance drift online or to predict gradient under transient load, and the available literature addressed cylindrical cells in series strings rather than the parallel-series topology used here.\n\n## Advance sought\nThe project sought a measurable capability gap: a pack that maintained a cell-to-cell thermal gradient of no more than 4 °C at 3C discharge in 45 °C ambient, with state-of-charge (SOC) estimation error ≤2% across −10 to 55 °C and active balancing at 2 A per parallel string. This compared with the 11.2 °C gradient and 9.1% ECM voltage error measured on 14 December 2023. The advance required a reduced-order thermal model coupled to an online parameter estimator, a bidirectional active-balancing circuit, and a control law that scheduled coolant flow and balancing current without exciting unobservable modes. Success was defined against a validation matrix of 36 pulsed-load profiles and three cell-ageing states, with gradient, SOC error and balancing time as the acceptance metrics. The intended end point was a bench-validated control algorithm and circuit topology, not a production ECU.\n\n## Scientific or technological uncertainties\nIt was uncertain whether a reduced-order thermal model with fewer than 12 states could capture the cell-to-cell gradient under 3C pulsed loads, because the published ECM data were measured under continuous DC and the cell maker's thermal impedance curve had been characterised only for a single cell in free air. It was also unknown whether 2 A active balancing would inject common-mode noise above the BMS measurement floor; the existing 10 Hz sampling and 80 mA passive balancing gave no evidence either way. A third uncertainty was whether online resistance identification could remain observable when coolant flow and balancing current were actuated simultaneously, since the estimator would see coupled thermal and electrical dynamics. No published study covered this parallel-series topology with pulsed duty and active balancing, and the team could not resolve these points by calculation or by reference to the cell datasheet; they required designed experiments on the pack calorimeter.\n\n## Work done to overcome the uncertainties\nWork began with a 12-state thermal model built on 18 December 2023; its first prediction under-predicted the measured gradient by 4.8 °C at 180 A, so the team added a cell-to-cell conduction term and refitted against 22 thermocouple channels. A first active-balancing prototype failed on 22 January 2024 when 2 A switching produced 46 mV of common-mode noise, corrupting cell-voltage readings; the hypothesis that a common-mode choke and 1 kHz phase-shifted PWM would suppress this was tested on 5 February 2024 and reduced noise to 9 mV. A second failure occurred on 12 March 2024 when the online estimator diverged during simultaneous coolant-step and balancing events; the team separated the actuation timescales and introduced a recursive least-squares forgetting factor of 0.995. Validation across 36 profiles ran from 15 April to 7 June 2024. R&D stopped on 28 June 2024 when the pack achieved a 3.9 °C gradient and 1.7% SOC error; subsequent calibration and ECU integration were routine engineering.",
+ "raw_content": "{\n  \"domains\": [\"electrical and electronic engineering\", \"energy and clean technology\"],\n  \"sub_domain\": \"battery thermal management\",\n  \"object_of_study\": \"lithium-ion battery pack\",\n  \"key_concepts\": [\n    \"reduced-order thermal model\",\n    \"active cell balancing\",\n    \"online resistance identification\",\n    \"state-of-charge estimation\",\n    \"thermal gradient\",\n    \"equivalent-circuit model\",\n    \"pulsed load\",\n    \"parallel-series topology\"\n  ],\n  \"baseline\": [\n    \"passive air cooling\",\n    \"equivalent-circuit model\",\n    \"terminal-voltage error 9.1%\",\n    \"thermal spread 11.2 c\",\n    \"passive balancing 80 ma\"\n  ],\n  \"advances\": [\n    \"thermal gradient below 4 c\",\n    \"soc error below 2%\",\n    \"active balancing 2 a\",\n    \"online resistance identification\"\n  ],\n  \"uncertainties\": [\n    \"12-state gradient capture\",\n    \"common-mode noise at 2 a\",\n    \"online resistance observability\",\n    \"coupled thermal-electrical dynamics\",\n    \"pulsed-load gradient prediction\"\n  ],\n  \"methods_and_activities\": [\n    \"reduced-order thermal modelling\",\n    \"thermocouple measurement\",\n    \"cell-to-cell conduction modelling\",\n    \"recursive least-squares\",\n    \"phase-shifted pwm\",\n    \"pulsed-load profile validation\",\n    \"ageing-state testing\",\n    \"pack calorimetry\"\n  ],\n  \"materials_and_substances\": [\n    \"21700 nmc cell\",\n    \"lithium-ion\",\n    \"coolant\",\n    \"pulsed-load profile\",\n    \"ageing-state dataset\",\n    \"thermocouple dataset\"\n  ],\n  \"equipment_and_tools\": [\n    \"reduced-order thermal model\",\n    \"equivalent-circuit model\",\n    \"pack calorimeter\",\n    \"thermocouple\",\n    \"battery management system\",\n    \"active-balancing circuit\",\n    \"common-mode choke\",\n    \"recursive least-squares estimator\"\n  ],\n  \"measured_targets\": [\n    {\"metric\": \"cell thermal gradient\", \"value\": \"3.9\", \"unit\": \"c\"},\n    {\"metric\": \"soc estimation error\", \"value\": \"1.7\", \"unit\": \"%\"},\n    {\"metric\": \"active balancing current\", \"value\": \"2\", \"unit\": \"a\"},\n    {\"metric\": \"terminal-voltage prediction error\", \"value\": \"9.1\", \"unit\": \"%\"},\n    {\"metric\": \"pack thermal spread\", \"value\": \"11.2\", \"unit\": \"c\"},\n    {\"metric\": \"cell voltage sampling rate\", \"value\": \"10\", \"unit\": \"hz\"},\n    {\"metric\": \"passive balancing current\", \"value\": \"80\", \"unit\": \"ma\"},\n    {\"metric\": \"pulsed-load profile count\", \"value\": \"36\", \"unit\": \"\"}\n  ],\n  \"failures_and_iterations\": [\n    \"12-state model underprediction\",\n    \"cell-to-cell conduction term added\",\n    \"common-mode switching noise\",\n    \"phase-shifted pwm\",\n    \"estimator divergence under simultaneous actuation\",\n    \"separated actuation timescales\"\n  ],\n  \"outcomes\": [\n    \"bench-validated control algorithm\",\n    \"bench-validated circuit topology\",\n    \"3.9 c thermal gradient\",\n    \"1.7% soc error\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "electrical and electronic engineering",
+   "energy and clean technology"
+  ],
+  "sub_domain": "battery thermal management",
+  "object_of_study": "lithium-ion battery pack",
+  "key_concepts": [
+   "reduced-order thermal model",
+   "active cell balancing",
+   "online resistance identification",
+   "state-of-charge estimation",
+   "thermal gradient",
+   "equivalent-circuit model",
+   "pulsed load",
+   "parallel-series topology"
+  ],
+  "baseline": [
+   "passive air cooling",
+   "equivalent-circuit model",
+   "terminal-voltage error 9.1%",
+   "thermal spread 11.2 c",
+   "passive balancing 80 ma"
+  ],
+  "advances": [
+   "thermal gradient below 4 c",
+   "soc error below 2%",
+   "active balancing 2 a",
+   "online resistance identification"
+  ],
+  "uncertainties": [
+   "12-state gradient capture",
+   "common-mode noise at 2 a",
+   "online resistance observability",
+   "coupled thermal-electrical dynamics",
+   "pulsed-load gradient prediction"
+  ],
+  "methods_and_activities": [
+   "reduced-order thermal modelling",
+   "thermocouple measurement",
+   "cell-to-cell conduction modelling",
+   "recursive least-squares",
+   "phase-shifted pwm",
+   "pulsed-load profile validation",
+   "ageing-state testing",
+   "pack calorimetry"
+  ],
+  "materials_and_substances": [
+   "21700 nmc cell",
+   "lithium-ion",
+   "coolant",
+   "pulsed-load profile",
+   "ageing-state dataset",
+   "thermocouple dataset"
+  ],
+  "equipment_and_tools": [
+   "reduced-order thermal model",
+   "equivalent-circuit model",
+   "pack calorimeter",
+   "thermocouple",
+   "battery management system",
+   "active-balancing circuit",
+   "common-mode choke",
+   "recursive least-squares estimator"
+  ],
+  "measured_targets": [
+   {
+    "metric": "cell thermal gradient",
+    "value": "3.9",
+    "unit": "c"
+   },
+   {
+    "metric": "soc estimation error",
+    "value": "1.7",
+    "unit": "%"
+   },
+   {
+    "metric": "active balancing current",
+    "value": "2",
+    "unit": "a"
+   },
+   {
+    "metric": "terminal-voltage prediction error",
+    "value": "9.1",
+    "unit": "%"
+   },
+   {
+    "metric": "pack thermal spread",
+    "value": "11.2",
+    "unit": "c"
+   },
+   {
+    "metric": "cell voltage sampling rate",
+    "value": "10",
+    "unit": "hz"
+   },
+   {
+    "metric": "passive balancing current",
+    "value": "80",
+    "unit": "ma"
+   },
+   {
+    "metric": "pulsed-load profile count",
+    "value": "36",
+    "unit": ""
+   }
+  ],
+  "failures_and_iterations": [
+   "12-state model underprediction",
+   "cell-to-cell conduction term added",
+   "common-mode switching noise",
+   "phase-shifted pwm",
+   "estimator divergence under simultaneous actuation",
+   "separated actuation timescales"
+  ],
+  "outcomes": [
+   "bench-validated control algorithm",
+   "bench-validated circuit topology",
+   "3.9 c thermal gradient",
+   "1.7% soc error"
+  ]
+ }
+}

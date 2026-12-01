@@ -1,0 +1,146 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 1.0,
+ "run_tag": "r3",
+ "attempt": 1,
+ "seconds": 54.8,
+ "usage": {
+  "completion_tokens": 7640,
+  "prompt_tokens": 1959,
+  "total_tokens": 9599,
+  "completion_tokens_details": {
+   "reasoning_tokens": 6871
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 1792
+  },
+  "prompt_cache_hit_tokens": 1792,
+  "prompt_cache_miss_tokens": 167
+ },
+ "user": "## Project name\nClosed-loop melt-pool monitoring for thin-wall conformal cooling channels\n\n## Field of science or technology\nMechanical engineering — laser powder bed fusion process monitoring, thermographic sensing and closed-loop control\n\n## Knowledge at the start\nAt the commencement of the project on 3 June 2024, the state of the art in in-process monitoring for laser powder bed fusion (LPBF) was defined by published thermographic methods conforming to ASTM E1933, which report temperature measurement accuracy of approximately ±2% but a spatial resolution no finer than 100 µm at scan speeds above 0.8 m·s⁻¹, and by acoustic-emission classification techniques reported in NDT&E International (2021) achieving 85% accuracy for lack-of-fusion porosity on coupon-scale builds, with accuracy degrading markedly on production-scale geometries. The company's own capability at that date was limited to post-build computed tomography (CT) inspection at 25 µm voxel resolution, which resolved porosity above 100 µm but imposed a 36-hour inspection lead time per insert and offered no opportunity for correction during the build. The company had no in-house melt-pool monitoring, no reduced-order thermal model suitable for layer-time computation, and no means of adjusting laser parameters within a build. The specific behaviour of the commercial LPBF system's OEM pyrometer at scan speeds above 1.0 m·s⁻¹ on 0.4 mm wall sections of the proprietary tool steel under development was undocumented in the literature and unavailable from the machine supplier.\n\n## Advance sought\nThe advance sought was a closed-loop, in-process monitoring and parameter-correction capability for LPBF of conformal cooling channels with wall thicknesses of 0.4 mm, achieving a detection sensitivity for lack-of-fusion porosity of 80 µm or greater at a scan speed of 1.2 m·s⁻¹ and a layer time not exceeding 45 seconds for a 200 mm tall insert. The target was to classify and correct porosity in real time with a detection rate of at least 92% and a false-positive rate no greater than 8%, reducing the post-build porosity area fraction from a baseline of 0.8% to 0.1% or less without introducing keyhole porosity or geometric distortion exceeding 50 µm. No published method at the project's commencement demonstrated closed-loop correction at these wall thicknesses and speeds; the gap between the 100 µm resolution limit of thermographic methods and the 80 µm target, combined with the requirement to act within the layer time, defined the capability that did not exist. Success was to be evidenced by CT comparison of corrected and uncorrected builds of the same geometry, with the corrected builds meeting the porosity and dimensional criteria across three consecutive builds.\n\n## Scientific or technological uncertainties\nThe principal uncertainty was whether the melt-pool radiance signal, sampled by the OEM pyrometer at 10 kHz and by an added coaxial photodiode at 50 kHz, contained sufficient information to discriminate lack-of-fusion porosity of 80 µm at 1.2 m·s⁻¹, given that published signal-to-noise analyses for comparable sensors had been performed only at speeds below 0.9 m·s⁻¹ and on walls of 1 mm or greater. It could not readily be determined, without experiment, whether the plume and spatter obscuration at the higher speed would saturate the photodiode or whether the thermal signature of a lack-of-fusion defect would remain distinguishable from the background variation caused by the stochastic powder bed. A second uncertainty concerned whether a reduced-order thermo-mechanical model could be inverted within the 45-second layer time on the available computing hardware, since published finite-element inversions of comparable fidelity required several minutes per layer. It was also unknown whether the correction strategy—local reduction of volumetric energy density—could avoid transitioning into keyhole mode in 0.4 mm walls, where the process window is narrow, and whether repeated corrections would accumulate residual stress beyond the 50 µm distortion limit.\n\n## Work done to overcome the uncertainties\nWork began on 10 June 2024 with H1: that a coaxial photodiode at 50 kHz would detect lack-of-fusion porosity through an 8% drop in mean radiance. Bench builds of 20×20×10 mm coupons with seeded 100 µm pores showed a 2.1% drop (SD 1.4%); H1 was rejected on 19 July 2024. Hypothesis H2, that a wavelet-transform feature would improve discrimination, was tested from 22 July to 16 August 2024 and achieved 76% accuracy on 40 coupons, below the 92% target. Hypothesis H3 introduced a two-colour pyrometer with a 60 µm spot, which on 9 September 2024 recorded an SNR of 14:1 at 1.2 m·s⁻¹ and detected 90 µm pores at 88%. A reduced-order model using a moving-source analytic solution, developed between 30 September and 8 November 2024, exceeded the layer time by a factor of 2.3. A look-up-table surrogate trained on 1,200 simulated layers and implemented from 11 November to 6 December 2024 reduced inversion to 28 seconds. A correction trial on 13 January 2025 produced keyhole porosity in 3 of 12 samples; energy reduction was limited to 12% and a dwell-time adjustment added. Three corrected builds on 17–28 March 2025 achieved 94% detection, 6% false positives and a porosity area fraction of 0.07%, with distortion of 31 µm. R&D ceased on 28 March 2025; subsequent work was routine qualification and production commissioning.",
+ "raw_content": "{\n  \"domains\": [\"mechanical engineering\", \"manufacturing and process engineering\"],\n  \"sub_domain\": \"laser powder bed fusion\",\n  \"object_of_study\": \"conformal cooling channel\",\n  \"key_concepts\": [\n    \"laser powder bed fusion\",\n    \"melt-pool monitoring\",\n    \"closed-loop control\",\n    \"thermographic sensing\",\n    \"lack-of-fusion porosity\",\n    \"two-colour pyrometry\",\n    \"reduced-order thermal model\",\n    \"look-up-table surrogate\"\n  ],\n  \"baseline\": [\n    \"thermographic monitoring\",\n    \"100 µm resolution limit\",\n    \"acoustic emission classification\",\n    \"post-build computed tomography\",\n    \"36-hour inspection lead time\"\n  ],\n  \"advances\": [\n    \"80 µm porosity detection\",\n    \"real-time porosity correction\",\n    \"45-second layer time\",\n    \"0.1% porosity area fraction\"\n  ],\n  \"uncertainties\": [\n    \"radiance signal sufficiency\",\n    \"plume and spatter saturation\",\n    \"defect signature versus powder variation\",\n    \"model inversion within 45 seconds\",\n    \"keyhole transition under energy reduction\"\n  ],\n  \"methods_and_activities\": [\n    \"bench coupon build\",\n    \"seeded porosity\",\n    \"wavelet-transform feature extraction\",\n    \"two-colour pyrometry\",\n    \"moving-source analytic model\",\n    \"look-up-table surrogate\",\n    \"corrected build trial\",\n    \"computed tomography comparison\"\n  ],\n  \"materials_and_substances\": [\n    \"tool steel\",\n    \"metal powder\",\n    \"melt pool\",\n    \"radiance signal\",\n    \"simulated layer dataset\",\n    \"computed tomography data\"\n  ],\n  \"equipment_and_tools\": [\n    \"coaxial photodiode\",\n    \"pyrometer\",\n    \"two-colour pyrometer\",\n    \"computed tomography\",\n    \"wavelet transform\",\n    \"reduced-order thermal model\",\n    \"look-up-table surrogate\",\n    \"laser powder bed fusion system\"\n  ],\n  \"measured_targets\": [\n    {\n      \"metric\": \"porosity detection sensitivity\",\n      \"value\": \"80\",\n      \"unit\": \"µm\"\n    },\n    {\n      \"metric\": \"scan speed\",\n      \"value\": \"1.2\",\n      \"unit\": \"m·s⁻¹\"\n    },\n    {\n      \"metric\": \"layer time\",\n      \"value\": \"45\",\n      \"unit\": \"s\"\n    },\n    {\n      \"metric\": \"detection rate\",\n      \"value\": \"92\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"false-positive rate\",\n      \"value\": \"8\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"porosity area fraction\",\n      \"value\": \"0.1\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"distortion\",\n      \"value\": \"50\",\n      \"unit\": \"µm\"\n    },\n    {\n      \"metric\": \"signal-to-noise ratio\",\n      \"value\": \"14:1\",\n      \"unit\": \"\"\n    }\n  ],\n  \"failures_and_iterations\": [\n    \"radiance drop criterion rejected\",\n    \"wavelet transform rejected\",\n    \"moving-source model too slow\",\n    \"keyhole porosity from energy reduction\",\n    \"energy reduction limited to 12%\",\n    \"dwell-time adjustment added\"\n  ],\n  \"outcomes\": [\n    \"closed-loop correction validated\",\n    \"94% detection rate\",\n    \"6% false-positive rate\",\n    \"0.07% porosity area fraction\",\n    \"31 µm distortion\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "mechanical engineering",
+   "manufacturing and process engineering"
+  ],
+  "sub_domain": "laser powder bed fusion",
+  "object_of_study": "conformal cooling channel",
+  "key_concepts": [
+   "laser powder bed fusion",
+   "melt-pool monitoring",
+   "closed-loop control",
+   "thermographic sensing",
+   "lack-of-fusion porosity",
+   "two-colour pyrometry",
+   "reduced-order thermal model",
+   "look-up-table surrogate"
+  ],
+  "baseline": [
+   "thermographic monitoring",
+   "100 µm resolution limit",
+   "acoustic emission classification",
+   "post-build computed tomography",
+   "36-hour inspection lead time"
+  ],
+  "advances": [
+   "80 µm porosity detection",
+   "real-time porosity correction",
+   "45-second layer time",
+   "0.1% porosity area fraction"
+  ],
+  "uncertainties": [
+   "radiance signal sufficiency",
+   "plume and spatter saturation",
+   "defect signature versus powder variation",
+   "model inversion within 45 seconds",
+   "keyhole transition under energy reduction"
+  ],
+  "methods_and_activities": [
+   "bench coupon build",
+   "seeded porosity",
+   "wavelet-transform feature extraction",
+   "two-colour pyrometry",
+   "moving-source analytic model",
+   "look-up-table surrogate",
+   "corrected build trial",
+   "computed tomography comparison"
+  ],
+  "materials_and_substances": [
+   "tool steel",
+   "metal powder",
+   "melt pool",
+   "radiance signal",
+   "simulated layer dataset",
+   "computed tomography data"
+  ],
+  "equipment_and_tools": [
+   "coaxial photodiode",
+   "pyrometer",
+   "two-colour pyrometer",
+   "computed tomography",
+   "wavelet transform",
+   "reduced-order thermal model",
+   "look-up-table surrogate",
+   "laser powder bed fusion system"
+  ],
+  "measured_targets": [
+   {
+    "metric": "porosity detection sensitivity",
+    "value": "80",
+    "unit": "µm"
+   },
+   {
+    "metric": "scan speed",
+    "value": "1.2",
+    "unit": "m·s⁻¹"
+   },
+   {
+    "metric": "layer time",
+    "value": "45",
+    "unit": "s"
+   },
+   {
+    "metric": "detection rate",
+    "value": "92",
+    "unit": "%"
+   },
+   {
+    "metric": "false-positive rate",
+    "value": "8",
+    "unit": "%"
+   },
+   {
+    "metric": "porosity area fraction",
+    "value": "0.1",
+    "unit": "%"
+   },
+   {
+    "metric": "distortion",
+    "value": "50",
+    "unit": "µm"
+   },
+   {
+    "metric": "signal-to-noise ratio",
+    "value": "14:1",
+    "unit": ""
+   }
+  ],
+  "failures_and_iterations": [
+   "radiance drop criterion rejected",
+   "wavelet transform rejected",
+   "moving-source model too slow",
+   "keyhole porosity from energy reduction",
+   "energy reduction limited to 12%",
+   "dwell-time adjustment added"
+  ],
+  "outcomes": [
+   "closed-loop correction validated",
+   "94% detection rate",
+   "6% false-positive rate",
+   "0.07% porosity area fraction",
+   "31 µm distortion"
+  ]
+ }
+}

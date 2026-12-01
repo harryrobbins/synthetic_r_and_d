@@ -1,0 +1,145 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 59.8,
+ "usage": {
+  "completion_tokens": 12644,
+  "prompt_tokens": 1695,
+  "total_tokens": 14339,
+  "completion_tokens_details": {
+   "reasoning_tokens": 11911
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 1055
+ },
+ "user": "## Project name\nStatistical Trust Grading for Continuous Shared-Table Ingestion Flows\n\n## Field of science or technology\nApplied statistics; unsupervised identification of outliers; probabilistic modelling of signals that indicate data quality.\n\n## Knowledge at the start\nThe effort opened on 5 September 2023. Our reference setup used the published RuleCheck 2.0 constraint checker, ExpectGuard 0.18 expectation suites, and a statistical process-control chart already present in our monitoring stack. For a representative incremental load of 9.4 million rows from tables held by three customers, that starting point marked 14.2% of valid records as anomalies and caught real distribution shifts after 47 minutes on average. Published approaches presumed fairly stationary baselines or labelled feedback; our incremental flows had neither, because seasonal load behaviour and upstream schema drift generated false alarms. We lacked a calibrated severity measure able to separate harmless seasonal movement from a true quality failure, and the papers we reviewed reported no validated way to merge constraint breaches with unsupervised drift detection at sub-minute latency. The sample of 9.4 million rows, the 47-minute latency figure and the baseline were logged on 5 September 2023 and kept fixed for comparison.\n\n## Advance sought\nThe target gain was measurable: on the fixed sample of 9.4 million rows, cut false positives from 14.2% to less than 2.5%; find true distribution shifts within 30 seconds over 25 simultaneous streams; and emit a calibrated severity value that a steward could trust without examining raw distributions. The starting point gave 47-minute detection, no severity calibration, and a false-alarm level that made alerts impractical for customers. Success called for a probabilistic model merging constraint breaches, unsupervised drift evidence and seasonal context without labels, plus an inference route that stayed within 30 seconds without losing sensitivity. We stated the gain against the benchmark from September 2023, reusing the three tables and the same injected shift scenarios; the target stood only if false positives, latency and calibration all improved on that fixed test. Replacing current constraint libraries was not our aim; we wanted a calibrated scoring layer above them.\n\n## Scientific or technological uncertainties\nThree hypotheses carried the main risk. Could a hierarchical Bayesian model tell a true distribution shift from seasonal load behaviour when labels were few or missing? The posterior would hinge on the seasonal prior, and for most customer streams no ground truth existed. Could approximate inference hold the 30-second budget across 25 simultaneous streams while retaining the tail behaviour that separated real failures from benign drift? Could a severity value calibrated on the fixed sample transfer to streams of different cardinality and refresh cadence? Routine testing could not settle these, since the seasonal prior and the inference approximation pulled against each other: a tighter prior lowered false alarms but hid genuine shifts, while a looser prior met latency only by losing sensitivity. Drift detectors in the published work either presumed a stationary baseline, needed labels, or reported only batch-latency results. We therefore set three linked hypotheses: learn a hierarchical seasonal prior for each stream; use variational inference with a bounded tail sample to fit the latency budget; calibrate severity from a held-out mix of injected and observed shifts.\n\n## Work done to overcome the uncertainties\nWork opened on 12 September 2023 with a hierarchical seasonal prior fitted stream by stream. The first evaluation, on 27 October 2023, cut false positives to 8.9% but missed 31% of injected shifts, because the prior absorbed real level changes. On 15 November 2023 we substituted a dynamic mixture; sensitivity returned, but detection time rose to 96 seconds. A variational inference route with a bounded tail sample was added on 11 December 2023 and reached 41 seconds at 12 simultaneous streams; when scaled to 25 streams on 22 January 2024 it exceeded budget at 63 seconds. Placing the tail sample in a precomputed sketch on 9 February 2024 reduced latency to 28 seconds and false positives to 3.1%, still over target. A calibration layer trained on a held-out mix of injected and observed shifts was introduced on 8 March 2024; it brought false positives to 2.2% and yielded a severity value with 0.86 concordance against steward triage. The R&D phase ended on 5 April 2024 when the fixed test set met the false-positive, latency and calibration limits; later integration, documentation and release hardening were routine.",
+ "raw_content": "{\n  \"domains\": [\"data science and machine learning\"],\n  \"sub_domain\": \"data quality monitoring\",\n  \"object_of_study\": \"calibrated severity scoring layer\",\n  \"key_concepts\": [\n    \"hierarchical bayesian model\",\n    \"seasonal prior\",\n    \"variational inference\",\n    \"distribution shift\",\n    \"false positive rate\",\n    \"severity calibration\",\n    \"constraint breach\",\n    \"unsupervised drift detection\"\n  ],\n  \"baseline\": [\n    \"constraint checker\",\n    \"expectation suite\",\n    \"statistical process-control chart\",\n    \"false positive rate 14.2%\",\n    \"detection latency 47 minutes\"\n  ],\n  \"advances\": [\n    \"false positive rate under 2.5%\",\n    \"detection latency under 30 seconds\",\n    \"severity calibration without raw distribution\",\n    \"25-stream inference\"\n  ],\n  \"uncertainties\": [\n    \"seasonal load versus distribution shift\",\n    \"labelled ground truth availability\",\n    \"25-stream inference latency\",\n    \"tail behaviour under bounded sampling\",\n    \"severity transfer across stream cardinality\"\n  ],\n  \"methods_and_activities\": [\n    \"hierarchical seasonal prior fitting\",\n    \"dynamic mixture\",\n    \"variational inference\",\n    \"bounded tail sampling\",\n    \"precomputed sketch\",\n    \"calibration layer training\",\n    \"injected shift scenario\",\n    \"fixed test set\"\n  ],\n  \"materials_and_substances\": [\n    \"tabular data\",\n    \"streaming data\",\n    \"incremental load\",\n    \"seasonal load data\",\n    \"constraint breach signal\",\n    \"injected shift data\",\n    \"held-out data\"\n  ],\n  \"equipment_and_tools\": [\n    \"constraint checker\",\n    \"expectation suite\",\n    \"statistical process-control chart\",\n    \"bayesian model\",\n    \"approximate inference\",\n    \"dynamic mixture\",\n    \"precomputed sketch\",\n    \"calibration layer\"\n  ],\n  \"measured_targets\": [\n    {\"metric\": \"target false positive rate\", \"value\": \"<2.5\", \"unit\": \"%\"},\n    {\"metric\": \"final false positive rate\", \"value\": \"2.2\", \"unit\": \"%\"},\n    {\"metric\": \"target detection latency\", \"value\": \"30\", \"unit\": \"seconds\"},\n    {\"metric\": \"final detection latency\", \"value\": \"28\", \"unit\": \"seconds\"},\n    {\"metric\": \"simultaneous stream count\", \"value\": \"25\", \"unit\": \"streams\"},\n    {\"metric\": \"severity concordance\", \"value\": \"0.86\", \"unit\": \"\"},\n    {\"metric\": \"sample size\", \"value\": \"9.4\", \"unit\": \"million rows\"},\n    {\"metric\": \"baseline false positive rate\", \"value\": \"14.2\", \"unit\": \"%\"}\n  ],\n  \"failures_and_iterations\": [\n    \"seasonal prior absorbed level change\",\n    \"injected shift miss rate 31%\",\n    \"dynamic mixture latency 96 seconds\",\n    \"variational inference exceeded latency budget\",\n    \"tail sample false positive 3.1%\"\n  ],\n  \"outcomes\": [\n    \"false positive rate 2.2%\",\n    \"detection latency 28 seconds\",\n    \"severity concordance 0.86\",\n    \"calibrated severity scoring layer\",\n    \"fixed test target met\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "data science and machine learning"
+  ],
+  "sub_domain": "data quality monitoring",
+  "object_of_study": "calibrated severity scoring layer",
+  "key_concepts": [
+   "hierarchical bayesian model",
+   "seasonal prior",
+   "variational inference",
+   "distribution shift",
+   "false positive rate",
+   "severity calibration",
+   "constraint breach",
+   "unsupervised drift detection"
+  ],
+  "baseline": [
+   "constraint checker",
+   "expectation suite",
+   "statistical process-control chart",
+   "false positive rate 14.2%",
+   "detection latency 47 minutes"
+  ],
+  "advances": [
+   "false positive rate under 2.5%",
+   "detection latency under 30 seconds",
+   "severity calibration without raw distribution",
+   "25-stream inference"
+  ],
+  "uncertainties": [
+   "seasonal load versus distribution shift",
+   "labelled ground truth availability",
+   "25-stream inference latency",
+   "tail behaviour under bounded sampling",
+   "severity transfer across stream cardinality"
+  ],
+  "methods_and_activities": [
+   "hierarchical seasonal prior fitting",
+   "dynamic mixture",
+   "variational inference",
+   "bounded tail sampling",
+   "precomputed sketch",
+   "calibration layer training",
+   "injected shift scenario",
+   "fixed test set"
+  ],
+  "materials_and_substances": [
+   "tabular data",
+   "streaming data",
+   "incremental load",
+   "seasonal load data",
+   "constraint breach signal",
+   "injected shift data",
+   "held-out data"
+  ],
+  "equipment_and_tools": [
+   "constraint checker",
+   "expectation suite",
+   "statistical process-control chart",
+   "bayesian model",
+   "approximate inference",
+   "dynamic mixture",
+   "precomputed sketch",
+   "calibration layer"
+  ],
+  "measured_targets": [
+   {
+    "metric": "target false positive rate",
+    "value": "<2.5",
+    "unit": "%"
+   },
+   {
+    "metric": "final false positive rate",
+    "value": "2.2",
+    "unit": "%"
+   },
+   {
+    "metric": "target detection latency",
+    "value": "30",
+    "unit": "seconds"
+   },
+   {
+    "metric": "final detection latency",
+    "value": "28",
+    "unit": "seconds"
+   },
+   {
+    "metric": "simultaneous stream count",
+    "value": "25",
+    "unit": "streams"
+   },
+   {
+    "metric": "severity concordance",
+    "value": "0.86",
+    "unit": ""
+   },
+   {
+    "metric": "sample size",
+    "value": "9.4",
+    "unit": "million rows"
+   },
+   {
+    "metric": "baseline false positive rate",
+    "value": "14.2",
+    "unit": "%"
+   }
+  ],
+  "failures_and_iterations": [
+   "seasonal prior absorbed level change",
+   "injected shift miss rate 31%",
+   "dynamic mixture latency 96 seconds",
+   "variational inference exceeded latency budget",
+   "tail sample false positive 3.1%"
+  ],
+  "outcomes": [
+   "false positive rate 2.2%",
+   "detection latency 28 seconds",
+   "severity concordance 0.86",
+   "calibrated severity scoring layer",
+   "fixed test target met"
+  ]
+ }
+}

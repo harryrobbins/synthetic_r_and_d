@@ -1,0 +1,110 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 46.1,
+ "usage": {
+  "completion_tokens": 8788,
+  "prompt_tokens": 1493,
+  "total_tokens": 10281,
+  "completion_tokens_details": {
+   "reasoning_tokens": 8245
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 853
+ },
+ "user": "## Project name\nAdaptive item sequencing engine\n\n## Field of science or technology\nComputer science, specifically constraint-based item sequencing and deterministic scheduling for adaptive learning.\n\n## Knowledge at the start\nAt the outset of the project in January 2024, the platform selected practice items through deterministic rules and teacher-set difficulty bands. Those rules had been reviewed in December 2023 and drew on classical item response theory and straightforward constraint programming. Pilot logs from November 2023 showed that the existing engine selected an item outside the teacher's intended difficulty band in 14% of transitions and had a median generation time of 240 ms on a mid-range school tablet. It could handle only two simultaneous constraints — difficulty and curriculum topic — before falling back to a fixed order; adding item exposure, reading age and teacher locks caused conflicts that the rules could not resolve. The team therefore recognised that a different sequencing approach was required to support mixed-ability classes without teacher intervention, and no readily available solution existed.\n\n## Advance sought\nThe project sought to achieve an appreciable advance: a sequencing engine that could satisfy at least twelve simultaneous pedagogical constraints and select the next item in under 80 ms median on the target tablet, while selecting an out-of-band item in fewer than 3% of transitions. It also needed deterministic replay so that teachers and auditors could reproduce any sequence from the same inputs. The capability gap was measurable against the November 2023 baseline of 14% out-of-band and 240 ms. The project aimed to demonstrate the engine in two school pilots by September 2024 and to show that teacher locks, curriculum coverage and item exposure could be balanced without starvation. Success was defined as meeting all thresholds in lab benchmarks and in at least one live classroom pilot, with no increase in teacher override rates. This was a novel capability for the platform.\n\n## Scientific or technological uncertainties\nIt was uncertain whether a constraint solver could meet the 80 ms target on low-cost school tablets, because the search space grows with the number of active constraints and the size of the item bank. It was also unclear whether teacher locks and curriculum coverage could be reconciled without starving some topics or repeatedly exposing the same items; the interaction between exposure control and lock constraints had not been characterised. A third uncertainty was whether deterministic replay could be preserved when the solver used local search, since tie-breaking and time-based cut-offs could make results non-reproducible. Finally, the team did not know whether a hybrid greedy and local-search approach would generalise across subjects and year groups, or whether it would need per-subject tuning that would undermine the claimed capability. These were genuine technical uncertainties at the frontier of the platform.\n\n## Work done to overcome the uncertainties\nThe team built a Python prototype in February 2024 and benchmarked it against the November 2023 logs. The first solver met the constraint count but missed the latency target at 210 ms, so the team moved to a hybrid greedy and local-search design in March. An April trial failed when teacher locks caused topic starvation; the team introduced a two-phase allocation with lock quotas. In May, deterministic replay failed because local search used a random seed that was not logged; the seed was captured and replay was verified. By July the prototype met the 80 ms and 3% thresholds on the target tablet in lab tests. Two school pilots in September 2024 confirmed the thresholds on live classes. R&D stopped in October 2024 when the engine met the success criteria and the remaining work was configuration and routine tuning.",
+ "raw_content": "{\n  \"domains\": [\"software engineering\"],\n  \"sub_domain\": \"constraint-based sequencing\",\n  \"object_of_study\": \"item sequencing engine\",\n  \"key_concepts\": [\n    \"constraint programming\",\n    \"local search\",\n    \"greedy algorithm\",\n    \"deterministic replay\",\n    \"item sequencing\",\n    \"adaptive learning\",\n    \"item exposure control\",\n    \"curriculum coverage\"\n  ],\n  \"baseline\": [\n    \"deterministic rule-based selection\",\n    \"two-constraint ceiling\",\n    \"fixed order fallback\",\n    \"median generation time 240 ms\",\n    \"out-of-band transition rate 14%\"\n  ],\n  \"advances\": [\n    \"twelve-constraint capacity\",\n    \"sub-80 ms median generation\",\n    \"sub-3% out-of-band rate\",\n    \"deterministic sequence replay\"\n  ],\n  \"uncertainties\": [\n    \"constraint solver latency on tablet\",\n    \"topic starvation under teacher lock\",\n    \"exposure control lock interaction\",\n    \"deterministic replay with local search\",\n    \"cross-subject year group generalisation\"\n  ],\n  \"methods_and_activities\": [\n    \"software prototype\",\n    \"benchmarking against pilot log\",\n    \"hybrid greedy local search\",\n    \"two-phase allocation\",\n    \"lock quota allocation\",\n    \"random seed logging\",\n    \"deterministic replay verification\",\n    \"school pilot\"\n  ],\n  \"materials_and_substances\": [\n    \"pilot log\",\n    \"item bank\"\n  ],\n  \"equipment_and_tools\": [\n    \"constraint solver\",\n    \"local search\",\n    \"greedy algorithm\",\n    \"school tablet\",\n    \"item response theory\"\n  ],\n  \"measured_targets\": [\n    {\n      \"metric\": \"active constraint count\",\n      \"value\": \"12\",\n      \"unit\": \"\"\n    },\n    {\n      \"metric\": \"median generation time\",\n      \"value\": \"80\",\n      \"unit\": \"ms\"\n    },\n    {\n      \"metric\": \"out-of-band transition rate\",\n      \"value\": \"3\",\n      \"unit\": \"%\"\n    }\n  ],\n  \"failures_and_iterations\": [\n    \"initial solver latency 210 ms\",\n    \"lock-induced topic starvation\",\n    \"unlogged random seed\"\n  ],\n  \"outcomes\": [\n    \"twelve-constraint capacity met\",\n    \"sub-80 ms median generation\",\n    \"sub-3% out-of-band rate\",\n    \"deterministic replay verified\",\n    \"school pilot confirmation\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "software engineering"
+  ],
+  "sub_domain": "constraint-based sequencing",
+  "object_of_study": "item sequencing engine",
+  "key_concepts": [
+   "constraint programming",
+   "local search",
+   "greedy algorithm",
+   "deterministic replay",
+   "item sequencing",
+   "adaptive learning",
+   "item exposure control",
+   "curriculum coverage"
+  ],
+  "baseline": [
+   "deterministic rule-based selection",
+   "two-constraint ceiling",
+   "fixed order fallback",
+   "median generation time 240 ms",
+   "out-of-band transition rate 14%"
+  ],
+  "advances": [
+   "twelve-constraint capacity",
+   "sub-80 ms median generation",
+   "sub-3% out-of-band rate",
+   "deterministic sequence replay"
+  ],
+  "uncertainties": [
+   "constraint solver latency on tablet",
+   "topic starvation under teacher lock",
+   "exposure control lock interaction",
+   "deterministic replay with local search",
+   "cross-subject year group generalisation"
+  ],
+  "methods_and_activities": [
+   "software prototype",
+   "benchmarking against pilot log",
+   "hybrid greedy local search",
+   "two-phase allocation",
+   "lock quota allocation",
+   "random seed logging",
+   "deterministic replay verification",
+   "school pilot"
+  ],
+  "materials_and_substances": [
+   "pilot log",
+   "item bank"
+  ],
+  "equipment_and_tools": [
+   "constraint solver",
+   "local search",
+   "greedy algorithm",
+   "school tablet",
+   "item response theory"
+  ],
+  "measured_targets": [
+   {
+    "metric": "active constraint count",
+    "value": "12",
+    "unit": ""
+   },
+   {
+    "metric": "median generation time",
+    "value": "80",
+    "unit": "ms"
+   },
+   {
+    "metric": "out-of-band transition rate",
+    "value": "3",
+    "unit": "%"
+   }
+  ],
+  "failures_and_iterations": [
+   "initial solver latency 210 ms",
+   "lock-induced topic starvation",
+   "unlogged random seed"
+  ],
+  "outcomes": [
+   "twelve-constraint capacity met",
+   "sub-80 ms median generation",
+   "sub-3% out-of-band rate",
+   "deterministic replay verified",
+   "school pilot confirmation"
+  ]
+ }
+}

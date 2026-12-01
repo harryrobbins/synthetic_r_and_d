@@ -1,0 +1,146 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 31.3,
+ "usage": {
+  "completion_tokens": 6415,
+  "prompt_tokens": 1527,
+  "total_tokens": 7942,
+  "completion_tokens_details": {
+   "reasoning_tokens": 5635
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 896
+  },
+  "prompt_cache_hit_tokens": 896,
+  "prompt_cache_miss_tokens": 631
+ },
+ "user": "## Project name\nDeterministic edge gateway for legacy BMS protocol ingest\n\n## Field of science or technology\nSoftware engineering for lossless edge ingest and reconciliation of legacy building management protocols\n\n## Knowledge at the start\nThe Vantage platform polled Modbus RTU and BACnet/IP points at 60-second intervals through a single on-site server. Network outages lost data outright and required manual backfill from building logs, and timestamp ordering after a reconnect was unreliable. The vendor gateways we evaluated buffered for 2 to 4 hours and reordered readings on reconnect without indicating that they had done so. Our target was 5-second polling across up to 400 points per site, with store-and-forward for at least 72 hours on ARM-class hardware limited to 512 MB of RAM. Industrial IoT practice uses message brokers and convergent replicated data types for this class of problem, but we had no measured evidence on memory bounds under our point counts, on BACnet device behaviour under concurrent polling, or on whether exactly-once semantics could be achieved across MQTT QoS 1 reconnects without a persistent local ledger. The team had not previously built firmware-class software.\n\n## Advance sought\nWe sought a bespoke gateway design delivering deterministic 5-second polling across 400 points, zero-loss store-and-forward for 72 hours, ingest latency at the 99th percentile of 1 second or less, and bounded memory within 512 MB under worst-case buffering. A further requirement was correct reconciliation of out-of-order readings arriving from two or more gateways covering overlapping points, without operator intervention. We also wanted an auditable local ledger that allowed an operator to prove that no readings had been dropped during an outage, since this had been raised repeatedly by building managers. The advance was to be demonstrated on production-representative hardware at two live sites rather than in a laboratory harness.\n\n## Scientific or technological uncertainties\nThe first uncertainty was protocol behaviour under concurrency: whether BACnet devices from different manufacturers would sustain 5-second polling across 400 points without missed responses or firmware resets, and what back-off strategy would be needed when they did not. The second was memory. Buffering 400 points at 5-second intervals for 72 hours implies roughly 20.7 million samples, and it was unclear whether compression and chunked persistence could keep this within 512 MB while leaving headroom for the protocol stacks. The third was delivery semantics: whether exactly-once could be guaranteed across MQTT reconnects without a durable ledger, and if a ledger was required, whether its write amplification would exceed the endurance of the flash storage on the target hardware. Whether any of this could be achieved within the time and budget committed was unproven until prototypes were run on target hardware.\n\n## Work done to overcome the uncertainties\nBetween January and June 2024 we built prototype gateways on a Raspberry Pi 4 and an industrial ARM board with 512 MB RAM and ran them against two live sites alongside the existing server. We fuzz-tested network partitions from 30 seconds to 96 hours using a network emulator, and replayed captured Modbus and BACnet traffic to reproduce device-level timeouts. An initial design using an in-memory ring buffer lost 0.4% of samples across a simulated 48-hour partition; we replaced it with chunked, compressed segment files and a write-ahead ledger, which held zero loss at 72 hours and 78% memory utilisation. Concurrent polling exposed firmware resets on two of the eleven device models tested, which we addressed with per-model pacing profiles. The gateway was handed to product engineering in June 2024 for hardening.",
+ "raw_content": "{\n  \"domains\": [\n    \"software engineering\",\n    \"telecommunications and networking\"\n  ],\n  \"sub_domain\": \"edge data ingestion\",\n  \"object_of_study\": \"edge gateway\",\n  \"key_concepts\": [\n    \"deterministic polling\",\n    \"store-and-forward buffering\",\n    \"exactly-once delivery\",\n    \"out-of-order reconciliation\",\n    \"modbus rtu\",\n    \"bacnet/ip\",\n    \"mqtt\",\n    \"write-ahead ledger\"\n  ],\n  \"baseline\": [\n    \"single on-site server\",\n    \"60-second polling interval\",\n    \"vendor gateway 2-4 hour buffer\",\n    \"manual backfill from building log\",\n    \"unreliable timestamp ordering after reconnect\"\n  ],\n  \"advances\": [\n    \"400-point 5-second polling\",\n    \"zero-loss 72-hour store-and-forward\",\n    \"bounded memory within 512 mb\",\n    \"out-of-order multi-gateway reconciliation\"\n  ],\n  \"uncertainties\": [\n    \"bacnet concurrency stability\",\n    \"buffering memory bound\",\n    \"mqtt exactly-once delivery\",\n    \"ledger flash endurance\",\n    \"device back-off strategy\"\n  ],\n  \"methods_and_activities\": [\n    \"network partition fuzz testing\",\n    \"modbus bacnet traffic replay\",\n    \"concurrent polling trial\",\n    \"chunked compressed segment persistence\",\n    \"write-ahead ledger\",\n    \"per-model pacing profile\",\n    \"arm hardware prototyping\",\n    \"two-site live deployment\"\n  ],\n  \"materials_and_substances\": [\n    \"modbus rtu readings\",\n    \"bacnet/ip point data\",\n    \"network partition traces\",\n    \"captured protocol traffic\",\n    \"building log data\",\n    \"point reading samples\"\n  ],\n  \"equipment_and_tools\": [\n    \"arm single-board computer\",\n    \"industrial arm board\",\n    \"network emulator\",\n    \"message broker\",\n    \"mqtt\",\n    \"ring buffer\",\n    \"compressed segment file\",\n    \"write-ahead ledger\"\n  ],\n  \"measured_targets\": [\n    {\n      \"metric\": \"polling interval\",\n      \"value\": \"5\",\n      \"unit\": \"second\"\n    },\n    {\n      \"metric\": \"point count\",\n      \"value\": \"400\",\n      \"unit\": \"points\"\n    },\n    {\n      \"metric\": \"store-and-forward duration\",\n      \"value\": \"72\",\n      \"unit\": \"hour\"\n    },\n    {\n      \"metric\": \"99th percentile ingest latency\",\n      \"value\": \"1\",\n      \"unit\": \"second\"\n    },\n    {\n      \"metric\": \"memory bound\",\n      \"value\": \"512\",\n      \"unit\": \"mb\"\n    },\n    {\n      \"metric\": \"memory utilisation\",\n      \"value\": \"78\",\n      \"unit\": \"percent\"\n    },\n    {\n      \"metric\": \"sample loss\",\n      \"value\": \"0\",\n      \"unit\": \"percent\"\n    },\n    {\n      \"metric\": \"buffered sample count\",\n      \"value\": \"20.7 million\",\n      \"unit\": \"samples\"\n    }\n  ],\n  \"failures_and_iterations\": [\n    \"in-memory ring buffer abandoned\",\n    \"firmware resets in device models\",\n    \"device timeouts under concurrent polling\",\n    \"vendor gateway reordering on reconnect\",\n    \"chunked segment persistence adopted\",\n    \"per-model pacing profile introduced\"\n  ],\n  \"outcomes\": [\n    \"zero loss at 72 hours\",\n    \"78 percent memory utilisation\",\n    \"per-model pacing profiles\",\n    \"two live site trials\",\n    \"product engineering handover\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "software engineering",
+   "telecommunications and networking"
+  ],
+  "sub_domain": "edge data ingestion",
+  "object_of_study": "edge gateway",
+  "key_concepts": [
+   "deterministic polling",
+   "store-and-forward buffering",
+   "exactly-once delivery",
+   "out-of-order reconciliation",
+   "modbus rtu",
+   "bacnet/ip",
+   "mqtt",
+   "write-ahead ledger"
+  ],
+  "baseline": [
+   "single on-site server",
+   "60-second polling interval",
+   "vendor gateway 2-4 hour buffer",
+   "manual backfill from building log",
+   "unreliable timestamp ordering after reconnect"
+  ],
+  "advances": [
+   "400-point 5-second polling",
+   "zero-loss 72-hour store-and-forward",
+   "bounded memory within 512 mb",
+   "out-of-order multi-gateway reconciliation"
+  ],
+  "uncertainties": [
+   "bacnet concurrency stability",
+   "buffering memory bound",
+   "mqtt exactly-once delivery",
+   "ledger flash endurance",
+   "device back-off strategy"
+  ],
+  "methods_and_activities": [
+   "network partition fuzz testing",
+   "modbus bacnet traffic replay",
+   "concurrent polling trial",
+   "chunked compressed segment persistence",
+   "write-ahead ledger",
+   "per-model pacing profile",
+   "arm hardware prototyping",
+   "two-site live deployment"
+  ],
+  "materials_and_substances": [
+   "modbus rtu readings",
+   "bacnet/ip point data",
+   "network partition traces",
+   "captured protocol traffic",
+   "building log data",
+   "point reading samples"
+  ],
+  "equipment_and_tools": [
+   "arm single-board computer",
+   "industrial arm board",
+   "network emulator",
+   "message broker",
+   "mqtt",
+   "ring buffer",
+   "compressed segment file",
+   "write-ahead ledger"
+  ],
+  "measured_targets": [
+   {
+    "metric": "polling interval",
+    "value": "5",
+    "unit": "second"
+   },
+   {
+    "metric": "point count",
+    "value": "400",
+    "unit": "points"
+   },
+   {
+    "metric": "store-and-forward duration",
+    "value": "72",
+    "unit": "hour"
+   },
+   {
+    "metric": "99th percentile ingest latency",
+    "value": "1",
+    "unit": "second"
+   },
+   {
+    "metric": "memory bound",
+    "value": "512",
+    "unit": "mb"
+   },
+   {
+    "metric": "memory utilisation",
+    "value": "78",
+    "unit": "percent"
+   },
+   {
+    "metric": "sample loss",
+    "value": "0",
+    "unit": "percent"
+   },
+   {
+    "metric": "buffered sample count",
+    "value": "20.7 million",
+    "unit": "samples"
+   }
+  ],
+  "failures_and_iterations": [
+   "in-memory ring buffer abandoned",
+   "firmware resets in device models",
+   "device timeouts under concurrent polling",
+   "vendor gateway reordering on reconnect",
+   "chunked segment persistence adopted",
+   "per-model pacing profile introduced"
+  ],
+  "outcomes": [
+   "zero loss at 72 hours",
+   "78 percent memory utilisation",
+   "per-model pacing profiles",
+   "two live site trials",
+   "product engineering handover"
+  ]
+ }
+}

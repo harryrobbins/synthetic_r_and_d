@@ -1,0 +1,137 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 37.5,
+ "usage": {
+  "completion_tokens": 4986,
+  "prompt_tokens": 1532,
+  "total_tokens": 6518,
+  "completion_tokens_details": {
+   "reasoning_tokens": 4246
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 892
+ },
+ "user": "## Project name\nQuery routing for retrieval-augmented long-document assistants\n\n## Field of science or technology\nComputer science – query routing and context selection for retrieval-augmented language-model assistants\n\n## Knowledge at the start\nWhen the work began in April 2023, the baseline against which progress was to be measured combined BM25 with a 768-dimension bi-encoder and the concatenation of the top five passages. Measured on our internal benchmark of 1,200 questions, recall@10 stood at 0.62, answer exact match at 31%, the unsupported-answer rate at 18% and p95 latency at 1.9 s on an eight-vCPU worker. The corpus from which retrieval drew comprised 42,000 chunks spanning tables, clauses and prose, with a 7:1 imbalance between prose and table questions. Published hybrid-retrieval studies, including benchmark comparisons, indicated that dense–sparse gains vary materially with query type, while published reranking work reported recall improvements of 4–9 points at 2–3× latency. No published method offered a routing rule on which we could rely for a corpus of this composition, and we therefore treated the baseline as a measured starting point rather than as a deployable design.\n\n## Advance sought\nWe sought to develop a learned query router that would select sparse, dense or cascade retrieval on a per-query basis and allocate a fixed 4,096-token context window without exceeding 800 ms at p95. The capability gap was to be demonstrated against measurable thresholds: recall@10 of at least 0.78, exact match of at least 45%, an unsupported-answer rate of no more than 8%, and a deterioration of no more than 2% on table-heavy queries relative to the April baseline. That capability did not exist within our stack and could not be procured as a configuration change; securing the advance required new routing logic, a shard-aware candidate set and a calibrated threshold trained on our own query distribution.\n\n## Scientific or technological uncertainties\nIt could not be assumed that a lightweight classifier would separate table-heavy from prose queries ahead of retrieval, since our labelled query set contained only 1,200 examples and displayed a 7:1 class imbalance. The published literature offered no rule indicating when cascade retrieval would save latency without sacrificing recall on short legal-style questions. Nor was it possible to predict whether routing errors would compound once re-ranking was applied, or whether a 4,096-token window would truncate the evidence required in multi-clause documents. A further question, unresolved in the published work, was whether shard-aware pruning would preserve rare intents once the index was partitioned by document family; the interaction between sharding and dense recall had not been characterised on a corpus of our kind.\n\n## Work done to overcome the uncertainties\nThe hypothesis we adopted was that a two-stage router drawing on query length and entity density would outperform a single hybrid index. The first classifier, built in June 2023, collapsed rare table intents and recall fell to 0.58. A cascade design trialled in August reached 0.69 recall but at 2.4 s p95, which failed the latency requirement. A shard-aware pruning pass introduced in October recovered recall to 0.74 at the cost of 5% on tables. In January 2024 the classifier was replaced by a three-feature rule with a calibrated threshold, which delivered 0.79 recall and 780 ms p95 on the hold-out set. R&D ceased on 16 February 2024; the index tuning, load testing and deployment that followed were routine engineering.",
+ "raw_content": "{\n  \"domains\": [\n    \"data science and machine learning\",\n    \"software engineering\"\n  ],\n  \"sub_domain\": \"query routing\",\n  \"object_of_study\": \"learned query router\",\n  \"key_concepts\": [\n    \"query routing\",\n    \"retrieval-augmented generation\",\n    \"hybrid retrieval\",\n    \"cascade retrieval\",\n    \"context window allocation\",\n    \"shard-aware pruning\",\n    \"calibrated threshold\",\n    \"reranking\"\n  ],\n  \"baseline\": [\n    \"bm25 with bi-encoder\",\n    \"fixed top-five passage context\",\n    \"recall@10 0.62\",\n    \"unsupported-answer rate 18%\",\n    \"p95 latency 1.9 s\"\n  ],\n  \"advances\": [\n    \"per-query retrieval routing\",\n    \"p95 latency under 800 ms\",\n    \"recall@10 at least 0.78\",\n    \"unsupported-answer rate under 8%\"\n  ],\n  \"uncertainties\": [\n    \"classifier separation under class imbalance\",\n    \"cascade latency-recall trade-off\",\n    \"routing error compounding with reranking\",\n    \"context truncation in multi-clause document\",\n    \"shard-aware pruning effect on rare intent\"\n  ],\n  \"methods_and_activities\": [\n    \"two-stage query routing\",\n    \"three-feature routing rule\",\n    \"calibrated threshold\",\n    \"cascade retrieval\",\n    \"shard-aware pruning\",\n    \"hold-out validation\",\n    \"load testing\",\n    \"index tuning\"\n  ],\n  \"materials_and_substances\": [\n    \"document chunk corpus\",\n    \"labelled query set\",\n    \"table question\",\n    \"prose question\",\n    \"query distribution\",\n    \"multi-clause document\"\n  ],\n  \"equipment_and_tools\": [\n    \"bm25 index\",\n    \"768-dimension bi-encoder\",\n    \"query classifier\",\n    \"reranking model\",\n    \"sharded index\",\n    \"eight-vcpu worker\"\n  ],\n  \"measured_targets\": [\n    {\n      \"metric\": \"recall@10 target\",\n      \"value\": \"0.78\",\n      \"unit\": \"\"\n    },\n    {\n      \"metric\": \"recall@10 achieved\",\n      \"value\": \"0.79\",\n      \"unit\": \"\"\n    },\n    {\n      \"metric\": \"exact match target\",\n      \"value\": \"45\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"unsupported-answer target\",\n      \"value\": \"8\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"p95 latency target\",\n      \"value\": \"800\",\n      \"unit\": \"ms\"\n    },\n    {\n      \"metric\": \"p95 latency achieved\",\n      \"value\": \"780\",\n      \"unit\": \"ms\"\n    },\n    {\n      \"metric\": \"table degradation limit\",\n      \"value\": \"2\",\n      \"unit\": \"%\"\n    }\n  ],\n  \"failures_and_iterations\": [\n    \"single-stage classifier abandoned\",\n    \"rare table intent collapse\",\n    \"cascade retrieval latency failure\",\n    \"shard-aware pruning table recall loss\",\n    \"classifier replaced by three-feature rule\"\n  ],\n  \"outcomes\": [\n    \"three-feature router with calibrated threshold\",\n    \"recall@10 0.79\",\n    \"p95 latency 780 ms\",\n    \"shard-aware pruning recovered recall\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "data science and machine learning",
+   "software engineering"
+  ],
+  "sub_domain": "query routing",
+  "object_of_study": "learned query router",
+  "key_concepts": [
+   "query routing",
+   "retrieval-augmented generation",
+   "hybrid retrieval",
+   "cascade retrieval",
+   "context window allocation",
+   "shard-aware pruning",
+   "calibrated threshold",
+   "reranking"
+  ],
+  "baseline": [
+   "bm25 with bi-encoder",
+   "fixed top-five passage context",
+   "recall@10 0.62",
+   "unsupported-answer rate 18%",
+   "p95 latency 1.9 s"
+  ],
+  "advances": [
+   "per-query retrieval routing",
+   "p95 latency under 800 ms",
+   "recall@10 at least 0.78",
+   "unsupported-answer rate under 8%"
+  ],
+  "uncertainties": [
+   "classifier separation under class imbalance",
+   "cascade latency-recall trade-off",
+   "routing error compounding with reranking",
+   "context truncation in multi-clause document",
+   "shard-aware pruning effect on rare intent"
+  ],
+  "methods_and_activities": [
+   "two-stage query routing",
+   "three-feature routing rule",
+   "calibrated threshold",
+   "cascade retrieval",
+   "shard-aware pruning",
+   "hold-out validation",
+   "load testing",
+   "index tuning"
+  ],
+  "materials_and_substances": [
+   "document chunk corpus",
+   "labelled query set",
+   "table question",
+   "prose question",
+   "query distribution",
+   "multi-clause document"
+  ],
+  "equipment_and_tools": [
+   "bm25 index",
+   "768-dimension bi-encoder",
+   "query classifier",
+   "reranking model",
+   "sharded index",
+   "eight-vcpu worker"
+  ],
+  "measured_targets": [
+   {
+    "metric": "recall@10 target",
+    "value": "0.78",
+    "unit": ""
+   },
+   {
+    "metric": "recall@10 achieved",
+    "value": "0.79",
+    "unit": ""
+   },
+   {
+    "metric": "exact match target",
+    "value": "45",
+    "unit": "%"
+   },
+   {
+    "metric": "unsupported-answer target",
+    "value": "8",
+    "unit": "%"
+   },
+   {
+    "metric": "p95 latency target",
+    "value": "800",
+    "unit": "ms"
+   },
+   {
+    "metric": "p95 latency achieved",
+    "value": "780",
+    "unit": "ms"
+   },
+   {
+    "metric": "table degradation limit",
+    "value": "2",
+    "unit": "%"
+   }
+  ],
+  "failures_and_iterations": [
+   "single-stage classifier abandoned",
+   "rare table intent collapse",
+   "cascade retrieval latency failure",
+   "shard-aware pruning table recall loss",
+   "classifier replaced by three-feature rule"
+  ],
+  "outcomes": [
+   "three-feature router with calibrated threshold",
+   "recall@10 0.79",
+   "p95 latency 780 ms",
+   "shard-aware pruning recovered recall"
+  ]
+ }
+}

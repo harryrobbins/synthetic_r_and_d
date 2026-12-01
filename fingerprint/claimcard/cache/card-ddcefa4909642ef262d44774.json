@@ -1,0 +1,140 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 51.2,
+ "usage": {
+  "completion_tokens": 10042,
+  "prompt_tokens": 1574,
+  "total_tokens": 11616,
+  "completion_tokens_details": {
+   "reasoning_tokens": 9262
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 934
+ },
+ "user": "## Project name\nAdaptive Spoken Language Assessment Engine\n\n## Field of science or technology\nComputer science, specifically speech recognition and machine learning for automated language assessment\n\n## Knowledge at the start\nAt the start of the period the Asteria platform assessed written work through a rules-based marking engine. Spoken assessment relied on a third-party cloud speech-to-text service, which the team measured in May 2023 on a sample of 420 recorded pupil responses aged 6 to 11; word error rate was approximately 19% in quiet conditions and 27% in typical classroom noise. Marking of pronunciation and fluency was manual. Published work on adult read-speech recognition did not transfer well to children's speech, and no suitable UK-accented, child-specific acoustic model was commercially available. A scoping study completed in June 2023 identified domain adaptation of acoustic models and automatic prosodic scoring as the two areas requiring experimental work. The team had experience of Python, PyTorch and cloud infrastructure but had not previously trained speech models on children's audio.\n\n## Advance sought\nThe project sought to establish whether an in-house speech assessment engine could score spoken reading and repetition tasks for primary-age pupils with accuracy comparable to a human examiner. The advance sought was measurable: reduce word error rate on the internal classroom test set from the 27% baseline to below 12%; produce automatic scores for pronunciation, fluency and prosody that correlated with two independent human examiners at a coefficient of at least 0.80; and return a score within 1.8 seconds of a response being submitted so that assessment could run within a lesson. This required moving beyond the vendor API to a model adapted to children's speech and UK regional accents, and a scoring layer calibrated against examiner judgements rather than fixed thresholds. Success would be judged on held-out pupil recordings not used in training.\n\n## Scientific or technological uncertainties\nIt was uncertain whether a model trained on the limited labelled corpus the team could assemble would generalise to unseen schools, accents and recording equipment. The team did not know whether self-supervised pretraining on unlabelled classroom audio would improve accuracy enough to justify the compute, or whether fine-tuning an existing open model would be sufficient. The relationship between acoustic features and examiner judgements of fluency was not well understood: it was unclear which prosodic measures would remain stable across age groups and accents, and how to calibrate a continuous score to the examiner scale without overfitting to the small number of human-rated samples. It was also uncertain whether the latency target could be met with a larger acoustic model while keeping inference within the platform's existing cloud environment. These questions could not be resolved by reference to published benchmarks, which are dominated by adult read speech.\n\n## Work done to overcome the uncertainties\n1. June to August 2023: assembled and annotated a corpus of 6,400 pupil responses from partner schools, with double marking by two examiners on a 2,000-response subset to establish inter-rater reliability.\n2. September to October 2023: fine-tuned an open acoustic model; first evaluation in October gave a 16% word error rate, short of target, with errors concentrated on connected speech and non-standard pronunciations.\n3. November 2023 to January 2024: introduced speed and noise perturbation and accent-stratified sampling; word error rate fell to 12.4% by January. A trial of self-supervised pretraining on 90 hours of unlabelled audio did not improve results and was discontinued.\n4. February to March 2024: replaced fixed prosody thresholds with a calibrated regression layer trained against examiner scores; correlation reached 0.83 on held-out data in March.\n5. April 2024: optimised inference, reducing median scoring latency to 1.6 seconds. The experimental programme closed on 30 April 2024; integration and monitoring were then routine engineering.",
+ "raw_content": "{\n  \"domains\": [\n    \"data science and machine learning\",\n    \"computer vision and signal processing\"\n  ],\n  \"sub_domain\": \"automatic speech assessment\",\n  \"object_of_study\": \"speech assessment system\",\n  \"key_concepts\": [\n    \"child speech recognition\",\n    \"acoustic model adaptation\",\n    \"automatic pronunciation scoring\",\n    \"prosodic fluency scoring\",\n    \"score calibration\",\n    \"accent-stratified sampling\",\n    \"self-supervised pretraining\",\n    \"low-latency inference\"\n  ],\n  \"baseline\": [\n    \"cloud speech-to-text service\",\n    \"classroom word error rate 27%\",\n    \"quiet word error rate 19%\",\n    \"manual pronunciation and fluency marking\",\n    \"adult read-speech acoustic model\"\n  ],\n  \"advances\": [\n    \"word error rate below 12%\",\n    \"examiner correlation at least 0.80\",\n    \"scoring latency within 1.8 seconds\",\n    \"automatic speech scoring\"\n  ],\n  \"uncertainties\": [\n    \"generalisation across school and accent\",\n    \"benefit of self-supervised pretraining\",\n    \"prosodic measure stability\",\n    \"calibration without examiner overfitting\",\n    \"latency with larger acoustic model\"\n  ],\n  \"methods_and_activities\": [\n    \"corpus construction\",\n    \"double marking and inter-rater reliability\",\n    \"acoustic model fine-tuning\",\n    \"speed and noise perturbation\",\n    \"accent-stratified sampling\",\n    \"self-supervised pretraining\",\n    \"calibrated regression\",\n    \"inference optimisation\"\n  ],\n  \"materials_and_substances\": [\n    \"child speech corpus\",\n    \"classroom audio recording\",\n    \"examiner score\",\n    \"held-out pupil recording\",\n    \"unlabelled classroom audio\"\n  ],\n  \"equipment_and_tools\": [\n    \"open acoustic model\",\n    \"calibrated regression layer\",\n    \"deep learning framework\",\n    \"cloud infrastructure\",\n    \"speech-to-text service\"\n  ],\n  \"measured_targets\": [\n    {\n      \"metric\": \"word error rate target\",\n      \"value\": \"12\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"examiner correlation target\",\n      \"value\": \"0.80\",\n      \"unit\": \"\"\n    },\n    {\n      \"metric\": \"scoring latency target\",\n      \"value\": \"1.8\",\n      \"unit\": \"s\"\n    },\n    {\n      \"metric\": \"word error rate achieved\",\n      \"value\": \"12.4\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"examiner correlation achieved\",\n      \"value\": \"0.83\",\n      \"unit\": \"\"\n    },\n    {\n      \"metric\": \"median scoring latency\",\n      \"value\": \"1.6\",\n      \"unit\": \"s\"\n    },\n    {\n      \"metric\": \"classroom word error rate\",\n      \"value\": \"27\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"quiet word error rate\",\n      \"value\": \"19\",\n      \"unit\": \"%\"\n    }\n  ],\n  \"failures_and_iterations\": [\n    \"fixed prosody threshold abandoned\",\n    \"self-supervised pretraining discontinued\",\n    \"initial acoustic model revised\",\n    \"cloud speech-to-text service replaced\"\n  ],\n  \"outcomes\": [\n    \"word error rate 12.4%\",\n    \"examiner correlation 0.83\",\n    \"median scoring latency 1.6 s\",\n    \"automatic prosodic scoring\",\n    \"self-supervised pretraining no benefit\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "data science and machine learning",
+   "computer vision and signal processing"
+  ],
+  "sub_domain": "automatic speech assessment",
+  "object_of_study": "speech assessment system",
+  "key_concepts": [
+   "child speech recognition",
+   "acoustic model adaptation",
+   "automatic pronunciation scoring",
+   "prosodic fluency scoring",
+   "score calibration",
+   "accent-stratified sampling",
+   "self-supervised pretraining",
+   "low-latency inference"
+  ],
+  "baseline": [
+   "cloud speech-to-text service",
+   "classroom word error rate 27%",
+   "quiet word error rate 19%",
+   "manual pronunciation and fluency marking",
+   "adult read-speech acoustic model"
+  ],
+  "advances": [
+   "word error rate below 12%",
+   "examiner correlation at least 0.80",
+   "scoring latency within 1.8 seconds",
+   "automatic speech scoring"
+  ],
+  "uncertainties": [
+   "generalisation across school and accent",
+   "benefit of self-supervised pretraining",
+   "prosodic measure stability",
+   "calibration without examiner overfitting",
+   "latency with larger acoustic model"
+  ],
+  "methods_and_activities": [
+   "corpus construction",
+   "double marking and inter-rater reliability",
+   "acoustic model fine-tuning",
+   "speed and noise perturbation",
+   "accent-stratified sampling",
+   "self-supervised pretraining",
+   "calibrated regression",
+   "inference optimisation"
+  ],
+  "materials_and_substances": [
+   "child speech corpus",
+   "classroom audio recording",
+   "examiner score",
+   "held-out pupil recording",
+   "unlabelled classroom audio"
+  ],
+  "equipment_and_tools": [
+   "open acoustic model",
+   "calibrated regression layer",
+   "deep learning framework",
+   "cloud infrastructure",
+   "speech-to-text service"
+  ],
+  "measured_targets": [
+   {
+    "metric": "word error rate target",
+    "value": "12",
+    "unit": "%"
+   },
+   {
+    "metric": "examiner correlation target",
+    "value": "0.80",
+    "unit": ""
+   },
+   {
+    "metric": "scoring latency target",
+    "value": "1.8",
+    "unit": "s"
+   },
+   {
+    "metric": "word error rate achieved",
+    "value": "12.4",
+    "unit": "%"
+   },
+   {
+    "metric": "examiner correlation achieved",
+    "value": "0.83",
+    "unit": ""
+   },
+   {
+    "metric": "median scoring latency",
+    "value": "1.6",
+    "unit": "s"
+   },
+   {
+    "metric": "classroom word error rate",
+    "value": "27",
+    "unit": "%"
+   },
+   {
+    "metric": "quiet word error rate",
+    "value": "19",
+    "unit": "%"
+   }
+  ],
+  "failures_and_iterations": [
+   "fixed prosody threshold abandoned",
+   "self-supervised pretraining discontinued",
+   "initial acoustic model revised",
+   "cloud speech-to-text service replaced"
+  ],
+  "outcomes": [
+   "word error rate 12.4%",
+   "examiner correlation 0.83",
+   "median scoring latency 1.6 s",
+   "automatic prosodic scoring",
+   "self-supervised pretraining no benefit"
+  ]
+ }
+}

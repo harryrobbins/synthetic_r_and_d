@@ -1,0 +1,147 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 44.6,
+ "usage": {
+  "completion_tokens": 9257,
+  "prompt_tokens": 1587,
+  "total_tokens": 10844,
+  "completion_tokens_details": {
+   "reasoning_tokens": 8540
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 947
+ },
+ "user": "## Project name\nEncrypted endpoint anomaly detection engine\n\n## Field of science or technology\nSoftware engineering and applied machine learning for network cyber security\n\n## Knowledge at the start\nAt the start of the accounting period, on 6 January 2025, Vantrell's detection stack relied on signature rules, static threshold alerts and a supervised malware classifier trained on labelled command-and-control flows. Published industry baselines for endpoint detection and response report false-positive rates that scale poorly once more than a few hundred hosts are monitored, and standard flow features lose payload-derived indicators when TLS 1.3 is used. Open-source anomaly-detection methods such as isolation forests, robust covariance estimators and autoencoders are well documented, but their published evaluations are mostly on unencrypted benchmark traffic or small host sets. Internal measurement on 12 December 2024 over a 60-host lab range showed the existing rule set producing 38 alerts per host per week, with only 11% triaged as genuine. The team therefore had a working baseline for supervised classification but no validated method for unsupervised detection of novel beaconing and lateral movement across encrypted sessions.\n\n## Advance sought\nThe project sought to establish a measurable capability: detection of novel command-and-control beaconing and host-to-host lateral movement inside TLS 1.3 sessions without payload decryption. The target was at least 85% recall on a curated 40-host pilot range, no more than 0.5 false positives per endpoint per day, and a p95 scoring latency below 250 ms for a 5,000-event-per-second stream. The detector also had to maintain calibration for at least 30 days without retraining and expose a per-alert evidence bundle that a tier-one analyst could action. At the outset no combination of flow metadata, JA4-style fingerprints, certificate attributes and timing features had been shown to meet those limits in Vantrell's environment. The advance was therefore a working, calibrated anomaly-detection pipeline for encrypted endpoint telemetry, not a research prototype, with quantified detection and operational thresholds.\n\n## Scientific or technological uncertainties\nIt was uncertain whether flow-level features retained enough discriminating signal once TLS 1.3 padding, connection multiplexing and CDN fronting were present. Published work gave conflicting results, and Vantrell had no labelled corpus of novel attacks on which to estimate achievable recall. It was also unknown whether a single unsupervised model could generalise across Windows, Linux and container endpoints without per-platform tuning; the company's earlier supervised classifier had required separate feature sets for each. A third uncertainty was operational calibration: whether drift in benign traffic would push false positives beyond the pilot threshold within a 30-day window, and whether the evidence bundle could be produced without storing payload content. These questions could not be resolved by literature review or vendor comparison because the relevant traffic mix and endpoint estate were specific to Vantrell's pilot customers.\n\n## Work done to overcome the uncertainties\nWork began on 20 January 2025 with capture of benign and red-team traffic from a 40-host range, producing 2.3 million labelled flows by 14 March. The team built a feature store covering flow timing, packet-size distributions, TLS fingerprints and certificate metadata, then compared isolation forest, robust covariance and a sequence autoencoder. The first autoencoder, trained on 18 March, collapsed to a trivial threshold and missed 62% of beaconing cases; root-cause analysis showed the loss function was dominated by bulk transfer sessions. A revised contrastive objective on 22 April improved recall to 71% but produced 2.1 false positives per endpoint per day. From 9 June the team added per-platform normalisation and a drift monitor, reaching 86% recall and 0.4 false positives per endpoint per day on 18 August. A 30-day shadow pilot ran from 2 September to 1 October. R&D stopped on 17 October 2025; subsequent work was routine hardening, UI integration and documentation.",
+ "raw_content": "{\n  \"domains\": [\"cybersecurity\", \"data science and machine learning\"],\n  \"sub_domain\": \"encrypted endpoint anomaly detection\",\n  \"object_of_study\": \"encrypted endpoint anomaly detector\",\n  \"key_concepts\": [\n    \"unsupervised anomaly detection\",\n    \"encrypted traffic analysis\",\n    \"command-and-control beaconing\",\n    \"lateral movement detection\",\n    \"flow metadata\",\n    \"sequence autoencoder\",\n    \"contrastive learning\",\n    \"drift monitoring\"\n  ],\n  \"baseline\": [\n    \"signature rules\",\n    \"static threshold alerts\",\n    \"supervised malware classifier\",\n    \"38 alerts per host weekly\",\n    \"11 percent genuine alerts\"\n  ],\n  \"advances\": [\n    \"encrypted beaconing detection\",\n    \"encrypted lateral movement detection\",\n    \"low false positive rate\",\n    \"30-day calibration without retraining\"\n  ],\n  \"uncertainties\": [\n    \"tls 1.3 feature discriminability\",\n    \"recall without labelled novel attacks\",\n    \"cross-platform model generalisation\",\n    \"benign drift calibration\",\n    \"payload-free evidence bundle\"\n  ],\n  \"methods_and_activities\": [\n    \"traffic capture\",\n    \"feature extraction\",\n    \"isolation forest comparison\",\n    \"robust covariance estimation\",\n    \"sequence autoencoder\",\n    \"contrastive training\",\n    \"per-platform normalisation\",\n    \"drift monitoring\"\n  ],\n  \"materials_and_substances\": [\n    \"network flow data\",\n    \"tls fingerprint data\",\n    \"certificate metadata\",\n    \"endpoint telemetry\",\n    \"benign traffic\",\n    \"red-team traffic\",\n    \"labelled flow dataset\",\n    \"packet-size distribution\"\n  ],\n  \"equipment_and_tools\": [\n    \"isolation forest\",\n    \"robust covariance estimator\",\n    \"sequence autoencoder\",\n    \"contrastive loss\",\n    \"feature store\",\n    \"drift monitor\",\n    \"scoring pipeline\",\n    \"pilot host range\"\n  ],\n  \"measured_targets\": [\n    {\"metric\": \"recall\", \"value\": \"85\", \"unit\": \"%\"},\n    {\"metric\": \"false positive rate\", \"value\": \"0.5\", \"unit\": \"per endpoint per day\"},\n    {\"metric\": \"p95 scoring latency\", \"value\": \"250\", \"unit\": \"ms\"},\n    {\"metric\": \"event throughput\", \"value\": \"5,000\", \"unit\": \"events per second\"},\n    {\"metric\": \"calibration window\", \"value\": \"30\", \"unit\": \"days\"},\n    {\"metric\": \"achieved recall\", \"value\": \"86\", \"unit\": \"%\"},\n    {\"metric\": \"achieved false positive rate\", \"value\": \"0.4\", \"unit\": \"per endpoint per day\"},\n    {\"metric\": \"baseline alert rate\", \"value\": \"38\", \"unit\": \"alerts per host weekly\"}\n  ],\n  \"failures_and_iterations\": [\n    \"initial autoencoder threshold collapse\",\n    \"bulk-transfer loss dominance\",\n    \"contrastive objective revision\",\n    \"per-platform normalisation added\",\n    \"drift monitor added\"\n  ],\n  \"outcomes\": [\n    \"86 percent recall\",\n    \"0.4 daily false positive rate\",\n    \"30-day shadow pilot\",\n    \"calibrated encrypted traffic detector\",\n    \"routine hardening\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "cybersecurity",
+   "data science and machine learning"
+  ],
+  "sub_domain": "encrypted endpoint anomaly detection",
+  "object_of_study": "encrypted endpoint anomaly detector",
+  "key_concepts": [
+   "unsupervised anomaly detection",
+   "encrypted traffic analysis",
+   "command-and-control beaconing",
+   "lateral movement detection",
+   "flow metadata",
+   "sequence autoencoder",
+   "contrastive learning",
+   "drift monitoring"
+  ],
+  "baseline": [
+   "signature rules",
+   "static threshold alerts",
+   "supervised malware classifier",
+   "38 alerts per host weekly",
+   "11 percent genuine alerts"
+  ],
+  "advances": [
+   "encrypted beaconing detection",
+   "encrypted lateral movement detection",
+   "low false positive rate",
+   "30-day calibration without retraining"
+  ],
+  "uncertainties": [
+   "tls 1.3 feature discriminability",
+   "recall without labelled novel attacks",
+   "cross-platform model generalisation",
+   "benign drift calibration",
+   "payload-free evidence bundle"
+  ],
+  "methods_and_activities": [
+   "traffic capture",
+   "feature extraction",
+   "isolation forest comparison",
+   "robust covariance estimation",
+   "sequence autoencoder",
+   "contrastive training",
+   "per-platform normalisation",
+   "drift monitoring"
+  ],
+  "materials_and_substances": [
+   "network flow data",
+   "tls fingerprint data",
+   "certificate metadata",
+   "endpoint telemetry",
+   "benign traffic",
+   "red-team traffic",
+   "labelled flow dataset",
+   "packet-size distribution"
+  ],
+  "equipment_and_tools": [
+   "isolation forest",
+   "robust covariance estimator",
+   "sequence autoencoder",
+   "contrastive loss",
+   "feature store",
+   "drift monitor",
+   "scoring pipeline",
+   "pilot host range"
+  ],
+  "measured_targets": [
+   {
+    "metric": "recall",
+    "value": "85",
+    "unit": "%"
+   },
+   {
+    "metric": "false positive rate",
+    "value": "0.5",
+    "unit": "per endpoint per day"
+   },
+   {
+    "metric": "p95 scoring latency",
+    "value": "250",
+    "unit": "ms"
+   },
+   {
+    "metric": "event throughput",
+    "value": "5,000",
+    "unit": "events per second"
+   },
+   {
+    "metric": "calibration window",
+    "value": "30",
+    "unit": "days"
+   },
+   {
+    "metric": "achieved recall",
+    "value": "86",
+    "unit": "%"
+   },
+   {
+    "metric": "achieved false positive rate",
+    "value": "0.4",
+    "unit": "per endpoint per day"
+   },
+   {
+    "metric": "baseline alert rate",
+    "value": "38",
+    "unit": "alerts per host weekly"
+   }
+  ],
+  "failures_and_iterations": [
+   "initial autoencoder threshold collapse",
+   "bulk-transfer loss dominance",
+   "contrastive objective revision",
+   "per-platform normalisation added",
+   "drift monitor added"
+  ],
+  "outcomes": [
+   "86 percent recall",
+   "0.4 daily false positive rate",
+   "30-day shadow pilot",
+   "calibrated encrypted traffic detector",
+   "routine hardening"
+  ]
+ }
+}

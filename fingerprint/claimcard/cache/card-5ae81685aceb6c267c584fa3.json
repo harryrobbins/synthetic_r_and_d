@@ -1,0 +1,143 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 54.7,
+ "usage": {
+  "completion_tokens": 12172,
+  "prompt_tokens": 1453,
+  "total_tokens": 13625,
+  "completion_tokens_details": {
+   "reasoning_tokens": 11365
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 813
+ },
+ "user": "## Project name\nQuantisation pipeline for on-premise LLM assistant deployment\n\n## Field of science or technology\nSoftware engineering – model compression and deployment pipeline for LLM assistants\n\n## Knowledge at the start\nAt the start of the work in May 2023 the deployment ran an FP16 seven-billion-parameter model on a single 24 GB GPU, delivering p95 first-token latency of 1.4 s, throughput of 9 tokens/s and a memory footprint of 22 GB. Published 4-bit quantisation methods, including GPTQ-style group quantisation, reported perplexity increases of 0.2–0.5 on generic text. Applied to our support set of 2,000 questions, naive round-to-nearest quantisation produced a 6.8% fall in exact match and degraded numeric table answers by 12%. Published mixed-precision recipes assumed that activation outliers could be predicted on a per-layer basis, whereas our prompts varied widely; no published recipe addressed on-premise deployment within a memory budget of this kind.\n\n## Advance sought\nWe sought a 4-bit quantisation and deployment pipeline that would preserve answer accuracy while fitting a seven-billion-parameter assistant within a 10 GB memory budget. The advance was defined against measurable thresholds: an exact-match drop of no more than 1.5%, a numeric-table accuracy drop of no more than 3%, p95 first-token latency of no more than 700 ms and memory of no more than 10 GB across the 2,000-question support set. Achieving it required a new mixed-precision allocation and an outlier-preservation method, since off-the-shelf quantisation and standard serving configurations delivered either acceptable memory or acceptable accuracy but not both. No published configuration met that combination on our hardware.\n\n## Scientific or technological uncertainties\nIt was uncertain whether mixed-precision per-layer allocation would preserve rare technical terms, given that activation outliers varied by layer and by prompt type within our evaluation. The published sensitivity metrics had been measured on generic text, whereas our support set contained product codes, dates and numeric tables that were underrepresented in the calibration data. We could not predict whether a 3-bit/4-bit mix would relieve memory pressure without a larger accuracy penalty, or whether outlier-channel preservation would interact adversely with continuous batching. The serving stack's behaviour under quantised kernel fallbacks was likewise unknown, with the consequence that latency might change non-linearly with batch size.\n\n## Work done to overcome the uncertainties\nThe hypothesis was that layer-wise sensitivity combined with outlier-channel preservation would permit a mixed 3-bit/4-bit model within the memory budget. Round-to-nearest, trialled in June 2023, lost 9.1% in exact match. GPTQ-style group quantisation, adopted in August, recovered the loss to 3.2% but left memory at 13 GB. Layer-wise sensitivity pruning attempted in November failed on numeric tables, exact match falling by 8%. In January 2024 a mixed 3-bit/4-bit allocation with outlier-channel preservation reached a 1.1% drop, 9.1 GB of memory and 680 ms p95 first-token latency. R&D stopped on 8 February 2024; packaging, CI integration and release testing were routine.",
+ "raw_content": "{\n  \"domains\": [\n    \"software engineering\",\n    \"data science and machine learning\"\n  ],\n  \"sub_domain\": \"model quantisation\",\n  \"object_of_study\": \"quantised llm deployment pipeline\",\n  \"key_concepts\": [\n    \"4-bit quantisation\",\n    \"mixed-precision allocation\",\n    \"outlier-channel preservation\",\n    \"layer-wise sensitivity\",\n    \"gptq group quantisation\",\n    \"continuous batching\",\n    \"first-token latency\",\n    \"memory footprint\"\n  ],\n  \"baseline\": [\n    \"fp16 model deployment\",\n    \"22 gb memory footprint\",\n    \"gptq group quantisation\",\n    \"perplexity increase 0.2–0.5\",\n    \"round-to-nearest exact-match drop 6.8%\"\n  ],\n  \"advances\": [\n    \"exact-match drop under 1.5%\",\n    \"numeric-table accuracy drop under 3%\",\n    \"first-token latency under 700 ms\",\n    \"memory under 10 gb\"\n  ],\n  \"uncertainties\": [\n    \"rare technical term preservation\",\n    \"prompt-dependent activation outlier variability\",\n    \"3-bit/4-bit memory-accuracy trade-off\",\n    \"outlier preservation with continuous batching\",\n    \"quantised kernel fallback latency\"\n  ],\n  \"methods_and_activities\": [\n    \"round-to-nearest quantisation\",\n    \"gptq group quantisation\",\n    \"layer-wise sensitivity pruning\",\n    \"mixed 3-bit/4-bit allocation\",\n    \"outlier-channel preservation\",\n    \"support-set benchmarking\",\n    \"p95 latency measurement\",\n    \"memory profiling\"\n  ],\n  \"materials_and_substances\": [\n    \"question support set\",\n    \"numeric table data\",\n    \"product code data\",\n    \"date data\",\n    \"calibration data\",\n    \"generic text\"\n  ],\n  \"equipment_and_tools\": [\n    \"24 gb gpu\",\n    \"seven-billion-parameter model\",\n    \"serving stack\",\n    \"quantised kernel\",\n    \"gptq algorithm\",\n    \"round-to-nearest algorithm\",\n    \"continuous batching\"\n  ],\n  \"measured_targets\": [\n    {\n      \"metric\": \"exact-match drop\",\n      \"value\": \"1.1\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"numeric-table accuracy drop\",\n      \"value\": \"3\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"p95 first-token latency\",\n      \"value\": \"680\",\n      \"unit\": \"ms\"\n    },\n    {\n      \"metric\": \"memory footprint\",\n      \"value\": \"9.1\",\n      \"unit\": \"gb\"\n    },\n    {\n      \"metric\": \"throughput\",\n      \"value\": \"9\",\n      \"unit\": \"tokens/s\"\n    },\n    {\n      \"metric\": \"perplexity increase\",\n      \"value\": \"0.2–0.5\",\n      \"unit\": \"\"\n    },\n    {\n      \"metric\": \"support set size\",\n      \"value\": \"2,000\",\n      \"unit\": \"questions\"\n    },\n    {\n      \"metric\": \"memory budget\",\n      \"value\": \"10\",\n      \"unit\": \"gb\"\n    }\n  ],\n  \"failures_and_iterations\": [\n    \"round-to-nearest quantisation abandoned\",\n    \"gptq group quantisation revised\",\n    \"layer-wise sensitivity pruning abandoned\",\n    \"per-layer outlier prediction abandoned\"\n  ],\n  \"outcomes\": [\n    \"exact-match drop 1.1%\",\n    \"memory footprint 9.1 gb\",\n    \"p95 first-token latency 680 ms\",\n    \"mixed 3-bit/4-bit allocation\",\n    \"outlier-channel preservation\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "software engineering",
+   "data science and machine learning"
+  ],
+  "sub_domain": "model quantisation",
+  "object_of_study": "quantised llm deployment pipeline",
+  "key_concepts": [
+   "4-bit quantisation",
+   "mixed-precision allocation",
+   "outlier-channel preservation",
+   "layer-wise sensitivity",
+   "gptq group quantisation",
+   "continuous batching",
+   "first-token latency",
+   "memory footprint"
+  ],
+  "baseline": [
+   "fp16 model deployment",
+   "22 gb memory footprint",
+   "gptq group quantisation",
+   "perplexity increase 0.2–0.5",
+   "round-to-nearest exact-match drop 6.8%"
+  ],
+  "advances": [
+   "exact-match drop under 1.5%",
+   "numeric-table accuracy drop under 3%",
+   "first-token latency under 700 ms",
+   "memory under 10 gb"
+  ],
+  "uncertainties": [
+   "rare technical term preservation",
+   "prompt-dependent activation outlier variability",
+   "3-bit/4-bit memory-accuracy trade-off",
+   "outlier preservation with continuous batching",
+   "quantised kernel fallback latency"
+  ],
+  "methods_and_activities": [
+   "round-to-nearest quantisation",
+   "gptq group quantisation",
+   "layer-wise sensitivity pruning",
+   "mixed 3-bit/4-bit allocation",
+   "outlier-channel preservation",
+   "support-set benchmarking",
+   "p95 latency measurement",
+   "memory profiling"
+  ],
+  "materials_and_substances": [
+   "question support set",
+   "numeric table data",
+   "product code data",
+   "date data",
+   "calibration data",
+   "generic text"
+  ],
+  "equipment_and_tools": [
+   "24 gb gpu",
+   "seven-billion-parameter model",
+   "serving stack",
+   "quantised kernel",
+   "gptq algorithm",
+   "round-to-nearest algorithm",
+   "continuous batching"
+  ],
+  "measured_targets": [
+   {
+    "metric": "exact-match drop",
+    "value": "1.1",
+    "unit": "%"
+   },
+   {
+    "metric": "numeric-table accuracy drop",
+    "value": "3",
+    "unit": "%"
+   },
+   {
+    "metric": "p95 first-token latency",
+    "value": "680",
+    "unit": "ms"
+   },
+   {
+    "metric": "memory footprint",
+    "value": "9.1",
+    "unit": "gb"
+   },
+   {
+    "metric": "throughput",
+    "value": "9",
+    "unit": "tokens/s"
+   },
+   {
+    "metric": "perplexity increase",
+    "value": "0.2–0.5",
+    "unit": ""
+   },
+   {
+    "metric": "support set size",
+    "value": "2,000",
+    "unit": "questions"
+   },
+   {
+    "metric": "memory budget",
+    "value": "10",
+    "unit": "gb"
+   }
+  ],
+  "failures_and_iterations": [
+   "round-to-nearest quantisation abandoned",
+   "gptq group quantisation revised",
+   "layer-wise sensitivity pruning abandoned",
+   "per-layer outlier prediction abandoned"
+  ],
+  "outcomes": [
+   "exact-match drop 1.1%",
+   "memory footprint 9.1 gb",
+   "p95 first-token latency 680 ms",
+   "mixed 3-bit/4-bit allocation",
+   "outlier-channel preservation"
+  ]
+ }
+}

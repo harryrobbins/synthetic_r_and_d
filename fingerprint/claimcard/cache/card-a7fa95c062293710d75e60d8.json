@@ -1,0 +1,146 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 2,
+ "seconds": 24.8,
+ "usage": {
+  "completion_tokens": 4703,
+  "prompt_tokens": 1726,
+  "total_tokens": 6429,
+  "completion_tokens_details": {
+   "reasoning_tokens": 3982
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 190
+ },
+ "user": "## Project name\nProbabilistic Data Quality Scoring for Incremental Lakehouse Pipelines\n\n## Field of science or technology\nData science, statistical anomaly detection and probabilistic data quality modelling.\n\n## Knowledge at the start\nAt commencement on 5 September 2023, our reference implementation used Deequ 2.0 constraint verification and Great Expectations 0.18 expectation suites, as published, and a statistical process-control chart from our existing monitoring stack. On a representative incremental load of 9.4 million rows drawn from three customer lakehouse tables, that baseline flagged 14.2% of valid records as anomalies and detected genuine distribution shifts with a mean latency of 47 minutes. The published methods assumed reasonably stationary baselines or labelled feedback, neither of which was available in our incremental pipelines, where seasonal load patterns and upstream schema drift produced false positives. We had no calibrated severity score that could distinguish a benign seasonal shift from a genuine data quality failure, and the literature we reviewed did not report a validated method for combining constraint violations with unsupervised drift detection at sub-minute latency. The baseline benchmark, including the 9.4 million-row sample and the 47-minute latency measurement, was recorded on 5 September 2023 and retained for comparability.\n\n## Advance sought\nThe advance sought was a measurable capability gap: to reduce the false-positive rate from 14.2% to below 2.5% on the retained 9.4 million-row sample while detecting genuine distribution shifts within 30 seconds across 25 concurrent streams, and to output a calibrated severity score that a data steward could act on without inspecting raw distributions. The baseline offered 47-minute detection latency, no severity calibration and a false-positive rate that made alerting impractical for customers. Success required a probabilistic model that could combine constraint violations, unsupervised drift signals and seasonal context without labelled feedback, and an inference path that could meet the 30-second budget without dropping sensitivity. We defined the advance against the September 2023 benchmark, using the same three lakehouse tables and the same injected shift scenarios; the target would be met only if false positives, detection latency and severity calibration all improved together on that retained test. We did not seek to replace existing constraint libraries, but to add a calibrated scoring layer that could sit above them.\n\n## Scientific or technological uncertainties\nThe principal uncertainties concerned whether a hierarchical Bayesian model could separate genuine distribution shift from seasonal load patterns when labels were scarce or absent, since the posterior would be sensitive to the choice of seasonal prior and we had no ground truth for most customer streams; whether approximate inference could meet the 30-second latency budget across 25 concurrent streams without discarding the tail behaviour that distinguished real failures from benign drift; and whether a severity score calibrated on the retained sample would transfer to streams with different cardinality and update cadence. A competent professional could not readily resolve these by routine experiment because the model's seasonal prior and the inference approximation interacted: a tighter prior improved false positives but suppressed genuine shifts, while a looser prior met latency only by dropping sensitivity. Published drift detectors we reviewed either assumed a stationary baseline, required labelled feedback, or reported results only at batch latency. We therefore framed three hypotheses: that a hierarchical seasonal prior could be learned per stream, that variational inference with a bounded tail sample could meet the latency budget, and that severity could be calibrated using a held-out mixture of injected and observed shifts.\n\n## Work done to overcome the uncertainties\nWork began on 12 September 2023 with a hierarchical seasonal prior fitted per stream; the first evaluation on 27 October 2023 reduced false positives to 8.9% but missed 31% of injected shifts because the prior absorbed genuine level changes. We replaced the prior with a dynamic mixture on 15 November 2023, which recovered sensitivity but pushed detection latency to 96 seconds. A variational inference path with a bounded tail sample was introduced on 11 December 2023 and met 41 seconds at 12 concurrent streams; scaling to 25 streams on 22 January 2024 exceeded the budget at 63 seconds. Moving the tail sample to a precomputed sketch on 9 February 2024 brought latency to 28 seconds and false positives to 3.1%, still above target. A calibration layer trained on a held-out mixture of injected and observed shifts was added on 8 March 2024, reducing false positives to 2.2% and producing a severity score with 0.86 concordance against steward triage. R&D stopped on 5 April 2024 when the retained benchmark met the false-positive, latency and calibration thresholds; subsequent integration, documentation and release hardening were routine.",
+ "raw_content": "{\n  \"domains\": [\"data science and machine learning\", \"software engineering\"],\n  \"sub_domain\": \"data quality monitoring\",\n  \"object_of_study\": \"data quality scoring model\",\n  \"key_concepts\": [\n    \"probabilistic data quality scoring\",\n    \"hierarchical bayesian model\",\n    \"unsupervised drift detection\",\n    \"seasonal prior\",\n    \"variational inference\",\n    \"severity calibration\",\n    \"constraint violation\",\n    \"incremental lakehouse pipeline\"\n  ],\n  \"baseline\": [\n    \"constraint verification\",\n    \"expectation suite\",\n    \"statistical process-control chart\",\n    \"false-positive rate 14.2 percent\",\n    \"detection latency 47 minutes\"\n  ],\n  \"advances\": [\n    \"false-positive rate under 2.5 percent\",\n    \"30-second detection latency\",\n    \"25 concurrent stream support\",\n    \"calibrated severity score\"\n  ],\n  \"uncertainties\": [\n    \"seasonal shift separation\",\n    \"seasonal prior sensitivity\",\n    \"approximate inference latency\",\n    \"tail behaviour retention\",\n    \"severity calibration transfer\"\n  ],\n  \"methods_and_activities\": [\n    \"hierarchical seasonal prior\",\n    \"dynamic mixture\",\n    \"variational inference\",\n    \"bounded tail sample\",\n    \"precomputed sketch\",\n    \"severity calibration\",\n    \"shift injection\",\n    \"held-out mixture\"\n  ],\n  \"materials_and_substances\": [\n    \"lakehouse table\",\n    \"incremental load data\",\n    \"injected shift scenario\",\n    \"observed shift data\",\n    \"held-out mixture\",\n    \"seasonal load pattern\",\n    \"constraint violation data\",\n    \"schema drift\"\n  ],\n  \"equipment_and_tools\": [\n    \"hierarchical bayesian model\",\n    \"variational inference\",\n    \"precomputed sketch\",\n    \"calibration layer\",\n    \"statistical process-control chart\",\n    \"constraint verification library\",\n    \"expectation suite framework\",\n    \"drift detector\"\n  ],\n  \"measured_targets\": [\n    {\"metric\": \"false-positive rate baseline\", \"value\": \"14.2\", \"unit\": \"%\"},\n    {\"metric\": \"false-positive rate target\", \"value\": \"2.5\", \"unit\": \"%\"},\n    {\"metric\": \"false-positive rate achieved\", \"value\": \"2.2\", \"unit\": \"%\"},\n    {\"metric\": \"detection latency baseline\", \"value\": \"47\", \"unit\": \"minutes\"},\n    {\"metric\": \"detection latency target\", \"value\": \"30\", \"unit\": \"seconds\"},\n    {\"metric\": \"detection latency achieved\", \"value\": \"28\", \"unit\": \"seconds\"},\n    {\"metric\": \"concurrent streams\", \"value\": \"25\", \"unit\": \"streams\"},\n    {\"metric\": \"severity concordance\", \"value\": \"0.86\", \"unit\": \"\"}\n  ],\n  \"failures_and_iterations\": [\n    \"hierarchical seasonal prior revision\",\n    \"dynamic mixture latency overrun\",\n    \"bounded tail sample scaling limit\",\n    \"precomputed sketch above target\"\n  ],\n  \"outcomes\": [\n    \"false-positive rate 2.2 percent\",\n    \"detection latency 28 seconds\",\n    \"25 concurrent streams\",\n    \"severity concordance 0.86\",\n    \"calibrated severity score\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "data science and machine learning",
+   "software engineering"
+  ],
+  "sub_domain": "data quality monitoring",
+  "object_of_study": "data quality scoring model",
+  "key_concepts": [
+   "probabilistic data quality scoring",
+   "hierarchical bayesian model",
+   "unsupervised drift detection",
+   "seasonal prior",
+   "variational inference",
+   "severity calibration",
+   "constraint violation",
+   "incremental lakehouse pipeline"
+  ],
+  "baseline": [
+   "constraint verification",
+   "expectation suite",
+   "statistical process-control chart",
+   "false-positive rate 14.2 percent",
+   "detection latency 47 minutes"
+  ],
+  "advances": [
+   "false-positive rate under 2.5 percent",
+   "30-second detection latency",
+   "25 concurrent stream support",
+   "calibrated severity score"
+  ],
+  "uncertainties": [
+   "seasonal shift separation",
+   "seasonal prior sensitivity",
+   "approximate inference latency",
+   "tail behaviour retention",
+   "severity calibration transfer"
+  ],
+  "methods_and_activities": [
+   "hierarchical seasonal prior",
+   "dynamic mixture",
+   "variational inference",
+   "bounded tail sample",
+   "precomputed sketch",
+   "severity calibration",
+   "shift injection",
+   "held-out mixture"
+  ],
+  "materials_and_substances": [
+   "lakehouse table",
+   "incremental load data",
+   "injected shift scenario",
+   "observed shift data",
+   "held-out mixture",
+   "seasonal load pattern",
+   "constraint violation data",
+   "schema drift"
+  ],
+  "equipment_and_tools": [
+   "hierarchical bayesian model",
+   "variational inference",
+   "precomputed sketch",
+   "calibration layer",
+   "statistical process-control chart",
+   "constraint verification library",
+   "expectation suite framework",
+   "drift detector"
+  ],
+  "measured_targets": [
+   {
+    "metric": "false-positive rate baseline",
+    "value": "14.2",
+    "unit": "%"
+   },
+   {
+    "metric": "false-positive rate target",
+    "value": "2.5",
+    "unit": "%"
+   },
+   {
+    "metric": "false-positive rate achieved",
+    "value": "2.2",
+    "unit": "%"
+   },
+   {
+    "metric": "detection latency baseline",
+    "value": "47",
+    "unit": "minutes"
+   },
+   {
+    "metric": "detection latency target",
+    "value": "30",
+    "unit": "seconds"
+   },
+   {
+    "metric": "detection latency achieved",
+    "value": "28",
+    "unit": "seconds"
+   },
+   {
+    "metric": "concurrent streams",
+    "value": "25",
+    "unit": "streams"
+   },
+   {
+    "metric": "severity concordance",
+    "value": "0.86",
+    "unit": ""
+   }
+  ],
+  "failures_and_iterations": [
+   "hierarchical seasonal prior revision",
+   "dynamic mixture latency overrun",
+   "bounded tail sample scaling limit",
+   "precomputed sketch above target"
+  ],
+  "outcomes": [
+   "false-positive rate 2.2 percent",
+   "detection latency 28 seconds",
+   "25 concurrent streams",
+   "severity concordance 0.86",
+   "calibrated severity score"
+  ]
+ }
+}

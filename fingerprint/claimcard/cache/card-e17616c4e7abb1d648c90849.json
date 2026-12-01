@@ -1,0 +1,142 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 36.4,
+ "usage": {
+  "completion_tokens": 6864,
+  "prompt_tokens": 1675,
+  "total_tokens": 8539,
+  "completion_tokens_details": {
+   "reasoning_tokens": 6212
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 1035
+ },
+ "user": "## Project name\nMachine-assisted linking of rule updates to agreement provisions\n\n## Field of science or technology\nSoftware engineering, particularly natural-language processing for duty extraction and provision matching\n\n## Knowledge at the start\nWhen this work began in April 2023, Aldercrest's PolicyLoom product relied on regular expressions and keyword rules to find regulatory duties, and on TF-IDF cosine similarity to suggest matching contract clauses. Against manually labelled mappings on an internal set of 200 regulatory paragraphs from United Kingdom financial-services publications, the old method reached 62 per cent precision and 48 per cent recall. Clause splitting used a fixed catalogue of headings and numbering patterns, and it did badly on agreements with atypical structures or cross-references. We had reviewed published research on transformer sentence embeddings and named-entity recognition for legal wording, but the models available had mostly been trained on United States case law and agreements, so their ability to transfer to UK regulatory text was unknown. Aldercrest had never before attempted domain adaptation of a language model, and we could not tell whether the internally labelled volume would be enough for fine-tuning without overfitting. PolicyLoom also had no way to explain why a clause had been chosen, which mattered for user confidence.\n\n## Advance sought\nThe intended gain was a software function able to pull duties from a regulatory update and link each duty to one or more agreement clauses, reaching at least 85 per cent precision and at least 75 per cent recall on a held-out set of 150 documents. It had to handle a normal 20-page regulatory publication plus a 60-page contract in less than 20 seconds on Aldercrest's current cloud estate, and to return a ranked list of possible clauses with a brief natural-language reason for every match. The system was also meant to flag duties with no matching clause and to label duty type - for example reporting, record-keeping or notification - with at least 80 per cent accuracy. Success would be assessed against a manually annotated gold standard produced by two legal analysts, with inter-annotator agreement recorded. The expected result was a measurable gain over the rule-based baseline sufficient for a workflow in which a human reviews the output, and one that merely configuring existing open-source libraries could not produce.\n\n## Scientific or technological uncertainties\nWe were unsure whether a transformer model fine-tuned on a fairly small internal collection of UK regulatory and contract text would transfer to the held-out documents, especially with long inputs and cross-references spanning several clauses. Aldercrest could not easily establish whether sentence-level embeddings would retain enough context to separate similar duty types, or whether a hierarchical document representation would be required. How the selected model would behave when moved from financial-services regulation to other sectors was also unknown. Clause splitting raised another concern: it was unclear whether a data-driven splitter could beat the existing rule-based method on unusually formatted agreements, and how splitting mistakes would affect alignment precision. We also did not know whether the available computing budget would allow fine-tuning and inference within the required latency, or whether model distillation would be necessary. Finally, no method had been settled for explanations that were both faithful to the model's decision and understandable to legal analysts.\n\n## Work done to overcome the uncertainties\nActivities began in May 2023 by assembling a labelled corpus of 350 regulatory paragraphs and 220 contract clauses, annotated by two legal analysts. A June 2023 first prototype paired an off-the-shelf sentence-embedding model with a nearest-neighbour classifier; on an internal validation set it scored 71 per cent precision and 58 per cent recall, short of the target. In August 2023 the team fine-tuned a smaller language model on the annotated corpus and added a rule-based post-processor for duty-type classification; precision improved to 79 per cent, but recall stayed at 61 per cent, and error review identified cross-references as a leading cause of missed matches. An October 2023 hierarchical model encoded each agreement at paragraph level, lifting recall to 72 per cent while raising inference to 38 seconds per document. In December 2023 model distillation and a caching layer brought inference down to 16 seconds, with precision held at 84 per cent and recall at 74 per cent. Additional tuning in January 2024 met the target thresholds on the held-out set. The effort closed in February 2024, and product integration afterwards was routine.",
+ "raw_content": "{\n  \"domains\": [\"software engineering\", \"data science and machine learning\"],\n  \"sub_domain\": \"natural language processing\",\n  \"object_of_study\": \"legal text matching system\",\n  \"key_concepts\": [\n    \"duty extraction\",\n    \"clause matching\",\n    \"sentence embedding\",\n    \"transformer model\",\n    \"hierarchical document representation\",\n    \"model distillation\",\n    \"clause splitting\",\n    \"duty-type classification\"\n  ],\n  \"baseline\": [\n    \"regular expression matching\",\n    \"keyword rules\",\n    \"tf-idf cosine similarity\",\n    \"fixed heading catalogue\",\n    \"62 percent precision\"\n  ],\n  \"advances\": [\n    \"85 percent mapping precision\",\n    \"75 percent mapping recall\",\n    \"20 second processing latency\",\n    \"explainable clause ranking\"\n  ],\n  \"uncertainties\": [\n    \"transfer to held-out text\",\n    \"sentence embedding context retention\",\n    \"hierarchical representation necessity\",\n    \"data-driven clause splitting performance\",\n    \"faithful explanation method\"\n  ],\n  \"methods_and_activities\": [\n    \"corpus annotation\",\n    \"sentence embedding\",\n    \"nearest-neighbour classification\",\n    \"model fine-tuning\",\n    \"rule-based post-processing\",\n    \"hierarchical document encoding\",\n    \"model distillation\",\n    \"caching layer\"\n  ],\n  \"materials_and_substances\": [\n    \"regulatory paragraph\",\n    \"contract clause\",\n    \"labelled corpus\",\n    \"held-out document\",\n    \"manual annotation\",\n    \"legal text\"\n  ],\n  \"equipment_and_tools\": [\n    \"transformer model\",\n    \"sentence-embedding model\",\n    \"nearest-neighbour classifier\",\n    \"language model\",\n    \"rule-based post-processor\",\n    \"cloud compute\"\n  ],\n  \"measured_targets\": [\n    {\"metric\": \"baseline mapping precision\", \"value\": \"62\", \"unit\": \"percent\"},\n    {\"metric\": \"baseline mapping recall\", \"value\": \"48\", \"unit\": \"percent\"},\n    {\"metric\": \"target mapping precision\", \"value\": \"85\", \"unit\": \"percent\"},\n    {\"metric\": \"target mapping recall\", \"value\": \"75\", \"unit\": \"percent\"},\n    {\"metric\": \"target processing latency\", \"value\": \"20\", \"unit\": \"seconds\"},\n    {\"metric\": \"target duty-type accuracy\", \"value\": \"80\", \"unit\": \"percent\"},\n    {\"metric\": \"distilled mapping precision\", \"value\": \"84\", \"unit\": \"percent\"},\n    {\"metric\": \"distilled mapping recall\", \"value\": \"74\", \"unit\": \"percent\"}\n  ],\n  \"failures_and_iterations\": [\n    \"nearest-neighbour classifier shortfall\",\n    \"rule-based post-processor recall shortfall\",\n    \"hierarchical model latency\",\n    \"cross-reference missed matches\"\n  ],\n  \"outcomes\": [\n    \"target thresholds met\",\n    \"16 second inference\",\n    \"human review workflow\",\n    \"routine product integration\",\n    \"cross-reference error source\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "software engineering",
+   "data science and machine learning"
+  ],
+  "sub_domain": "natural language processing",
+  "object_of_study": "legal text matching system",
+  "key_concepts": [
+   "duty extraction",
+   "clause matching",
+   "sentence embedding",
+   "transformer model",
+   "hierarchical document representation",
+   "model distillation",
+   "clause splitting",
+   "duty-type classification"
+  ],
+  "baseline": [
+   "regular expression matching",
+   "keyword rules",
+   "tf-idf cosine similarity",
+   "fixed heading catalogue",
+   "62 percent precision"
+  ],
+  "advances": [
+   "85 percent mapping precision",
+   "75 percent mapping recall",
+   "20 second processing latency",
+   "explainable clause ranking"
+  ],
+  "uncertainties": [
+   "transfer to held-out text",
+   "sentence embedding context retention",
+   "hierarchical representation necessity",
+   "data-driven clause splitting performance",
+   "faithful explanation method"
+  ],
+  "methods_and_activities": [
+   "corpus annotation",
+   "sentence embedding",
+   "nearest-neighbour classification",
+   "model fine-tuning",
+   "rule-based post-processing",
+   "hierarchical document encoding",
+   "model distillation",
+   "caching layer"
+  ],
+  "materials_and_substances": [
+   "regulatory paragraph",
+   "contract clause",
+   "labelled corpus",
+   "held-out document",
+   "manual annotation",
+   "legal text"
+  ],
+  "equipment_and_tools": [
+   "transformer model",
+   "sentence-embedding model",
+   "nearest-neighbour classifier",
+   "language model",
+   "rule-based post-processor",
+   "cloud compute"
+  ],
+  "measured_targets": [
+   {
+    "metric": "baseline mapping precision",
+    "value": "62",
+    "unit": "percent"
+   },
+   {
+    "metric": "baseline mapping recall",
+    "value": "48",
+    "unit": "percent"
+   },
+   {
+    "metric": "target mapping precision",
+    "value": "85",
+    "unit": "percent"
+   },
+   {
+    "metric": "target mapping recall",
+    "value": "75",
+    "unit": "percent"
+   },
+   {
+    "metric": "target processing latency",
+    "value": "20",
+    "unit": "seconds"
+   },
+   {
+    "metric": "target duty-type accuracy",
+    "value": "80",
+    "unit": "percent"
+   },
+   {
+    "metric": "distilled mapping precision",
+    "value": "84",
+    "unit": "percent"
+   },
+   {
+    "metric": "distilled mapping recall",
+    "value": "74",
+    "unit": "percent"
+   }
+  ],
+  "failures_and_iterations": [
+   "nearest-neighbour classifier shortfall",
+   "rule-based post-processor recall shortfall",
+   "hierarchical model latency",
+   "cross-reference missed matches"
+  ],
+  "outcomes": [
+   "target thresholds met",
+   "16 second inference",
+   "human review workflow",
+   "routine product integration",
+   "cross-reference error source"
+  ]
+ }
+}

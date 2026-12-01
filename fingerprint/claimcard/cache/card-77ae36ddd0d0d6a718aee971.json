@@ -1,0 +1,137 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 39.9,
+ "usage": {
+  "completion_tokens": 7873,
+  "prompt_tokens": 1848,
+  "total_tokens": 9721,
+  "completion_tokens_details": {
+   "reasoning_tokens": 7159
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 1208
+ },
+ "user": "## Project name\nWarp control for slender-wall LPBF dosing sleeves\n\n## Field of science or technology\nProcess physics of additive manufacture: LPBF (laser powder-bed fusion), stress retained after thermal cycling, monitoring of the melt pool, and dimensional inspection.\n\n## Knowledge at the start\nNovember 2024 marked the baseline: Brackenridge produced dosing sleeves by turning 316L stainless bar on a sliding-head lathe; the workable wall minimum was 3.2 mm, set by the need to avoid chatter and spring passes. A benchmark build was ordered in September 2024 from an external LPBF service, using 0.8 mm walls, a 20 µm layer, and 316L powder meeting ASTM F3184. CMM inspection returned 0.42 mm ovality and 0.09 mm taper in the bore across 38 mm, while the bore allowance was 0.05 mm. ISO/ASTM 52911-1:2019 and the NIST roadmap for additive metrology describe how retained stress changes with wall gauge and scan-vector length; even so, the evidence we could get stopped at 1 mm walls, and the melt-pool behaviour at 0.6 mm had not been mapped. A thermal model of ours, fitted to the 0.8 mm trial, overstated warp by roughly 1.7 times, so it could not set process parameters. Since any later boring step would restore the expense the project was meant to remove, the bore allowance had to be met as-built.\n\n## Advance sought\nThe target was a validated LPBF route for 316L dosing sleeves with 0.6 mm walls left as-built. It had to achieve ovality not above 0.05 mm, bore straightness not above 0.03 mm across 40 mm, Ra not above 6 µm, and throughput of at least 15 cm³/h, with neither HIP nor a finishing cut in the bore. Relative to November 2024, this meant reducing ovality from 0.42 mm to 0.05 mm and taper from 0.09 mm to 0.03 mm, using a wall 25% thinner than the smallest gauge for which measured data existed and 81% thinner than the turned design wall. Proof would be a capability trial on 30 sleeves from three builds, all checked on a CMM to ISO 10360-2, with parameters and monitoring limits recorded in a controlled manufacturing specification. Success also demanded that monitoring during the build identify any build likely to miss tolerance, with zero false accepts in the study.\n\n## Scientific or technological uncertainties\nBy November 2024, neither public literature nor our own bench tests settled three open points. One was whether adjusting scan strategy and build orientation alone could keep stress in a 0.6 mm wall low enough that ovality stayed under 0.05 mm; stress models in print had been fitted to thick sections, so the correction needed for this wall gauge and shape was not known. Another was whether the melt pool in a 0.6 mm wall would stay stable at the 20 µm layer height required for finish, or whether a thinner layer would be needed and alter the thermal cycle. The third was whether the coaxial melt-pool signal we planned to use could sort good builds from warped ones; the supplier's quoted sensitivity concerned porosity, not distortion, and no correlation for this alloy and geometry existed. A skilled engineer could not have forecast the result, since these effects act on one another and the particular combination had not appeared in literature available to us.\n\n## Work done to overcome the uncertainties\nOn 2 December 2024 the experimental campaign opened with an experimental-design run on our rebuilt LPBF unit. The rotation between scans was set at 67° or 90°, hatch spacing at 0.09–0.11 mm, and island size was varied. The first build, on 16 December 2024, did not succeed: twelve coupons at 0.6 mm all measured 0.31–0.38 mm ovality, and three lost their top edges. We suspected inadequate overlap between contours; a second build on 14 January 2025 used a 0.12 mm contour offset, which stopped the collapse but left ovality at 0.24 mm. A finite-element thermal model, matched to those builds, forecast that heating the base plate to 200 °C would cut stress by 40%. The build on 27 February 2025 confirmed a fall to 0.14 mm, yet it made powder cake and jammed the recoater on the third day; preheat was therefore limited to 150 °C. Six more builds followed during March and April 2025, with laser power between 180 and 220 W and the length of scan vectors changed. On 22 April 2025 the results reached 0.048 mm ovality and 0.027 mm taper. The monitoring relationship was fixed on 6 June 2025 using 30 measured parts, and the process specification was locked on 18 July 2025. Development ended at that point; from August 2025 builds were normal production against the locked specification.",
+ "raw_content": "{\n  \"domains\": [\"manufacturing and process engineering\", \"materials science\"],\n  \"sub_domain\": \"additive manufacturing process physics\",\n  \"object_of_study\": \"thin-wall stainless steel sleeve\",\n  \"key_concepts\": [\n    \"laser powder-bed fusion\",\n    \"residual stress\",\n    \"distortion control\",\n    \"thin-wall part\",\n    \"melt-pool monitoring\",\n    \"scan strategy\",\n    \"316l stainless steel\",\n    \"coordinate measurement\"\n  ],\n  \"baseline\": [\n    \"turned 316l bar\",\n    \"minimum turned wall 3.2 mm\",\n    \"external lpbf benchmark 0.8 mm\",\n    \"ovality 0.42 mm\",\n    \"taper 0.09 mm\"\n  ],\n  \"advances\": [\n    \"as-built 0.6 mm wall\",\n    \"ovality below 0.05 mm\",\n    \"bore straightness below 0.03 mm\",\n    \"melt-pool monitoring for acceptance\"\n  ],\n  \"uncertainties\": [\n    \"0.6 mm wall stress correction\",\n    \"melt-pool stability at thin layer\",\n    \"layer thickness thermal cycle\",\n    \"melt-pool signal distortion correlation\"\n  ],\n  \"methods_and_activities\": [\n    \"experimental design\",\n    \"powder-bed fusion build\",\n    \"finite-element thermal modelling\",\n    \"coordinate measurement\",\n    \"scan strategy variation\",\n    \"base plate preheating\",\n    \"melt-pool monitoring correlation\",\n    \"process specification lock\"\n  ],\n  \"materials_and_substances\": [\n    \"316l stainless steel powder\",\n    \"316l stainless steel bar\",\n    \"melt-pool optical signal\",\n    \"coordinate measurement data\"\n  ],\n  \"equipment_and_tools\": [\n    \"lpbf machine\",\n    \"coordinate measuring machine\",\n    \"coaxial melt-pool monitor\",\n    \"finite-element thermal model\",\n    \"sliding-head lathe\",\n    \"base plate heater\",\n    \"recoater\"\n  ],\n  \"measured_targets\": [\n    {\"metric\": \"wall thickness\", \"value\": \"0.6\", \"unit\": \"mm\"},\n    {\"metric\": \"ovality\", \"value\": \"0.05\", \"unit\": \"mm\"},\n    {\"metric\": \"bore straightness\", \"value\": \"0.03\", \"unit\": \"mm\"},\n    {\"metric\": \"surface roughness\", \"value\": \"6\", \"unit\": \"µm\"},\n    {\"metric\": \"throughput\", \"value\": \"15\", \"unit\": \"cm³/h\"},\n    {\"metric\": \"layer thickness\", \"value\": \"20\", \"unit\": \"µm\"},\n    {\"metric\": \"false accepts\", \"value\": \"0\", \"unit\": \"\"}\n  ],\n  \"failures_and_iterations\": [\n    \"insufficient contour overlap\",\n    \"top edge collapse\",\n    \"200 c preheat powder cake\",\n    \"recoater jam at 200 c\",\n    \"thermal model overprediction 1.7x\",\n    \"preheat reduced to 150 c\"\n  ],\n  \"outcomes\": [\n    \"ovality 0.048 mm\",\n    \"taper 0.027 mm\",\n    \"as-built 0.6 mm wall\",\n    \"melt-pool monitoring correlation\",\n    \"process specification locked\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "manufacturing and process engineering",
+   "materials science"
+  ],
+  "sub_domain": "additive manufacturing process physics",
+  "object_of_study": "thin-wall stainless steel sleeve",
+  "key_concepts": [
+   "laser powder-bed fusion",
+   "residual stress",
+   "distortion control",
+   "thin-wall part",
+   "melt-pool monitoring",
+   "scan strategy",
+   "316l stainless steel",
+   "coordinate measurement"
+  ],
+  "baseline": [
+   "turned 316l bar",
+   "minimum turned wall 3.2 mm",
+   "external lpbf benchmark 0.8 mm",
+   "ovality 0.42 mm",
+   "taper 0.09 mm"
+  ],
+  "advances": [
+   "as-built 0.6 mm wall",
+   "ovality below 0.05 mm",
+   "bore straightness below 0.03 mm",
+   "melt-pool monitoring for acceptance"
+  ],
+  "uncertainties": [
+   "0.6 mm wall stress correction",
+   "melt-pool stability at thin layer",
+   "layer thickness thermal cycle",
+   "melt-pool signal distortion correlation"
+  ],
+  "methods_and_activities": [
+   "experimental design",
+   "powder-bed fusion build",
+   "finite-element thermal modelling",
+   "coordinate measurement",
+   "scan strategy variation",
+   "base plate preheating",
+   "melt-pool monitoring correlation",
+   "process specification lock"
+  ],
+  "materials_and_substances": [
+   "316l stainless steel powder",
+   "316l stainless steel bar",
+   "melt-pool optical signal",
+   "coordinate measurement data"
+  ],
+  "equipment_and_tools": [
+   "lpbf machine",
+   "coordinate measuring machine",
+   "coaxial melt-pool monitor",
+   "finite-element thermal model",
+   "sliding-head lathe",
+   "base plate heater",
+   "recoater"
+  ],
+  "measured_targets": [
+   {
+    "metric": "wall thickness",
+    "value": "0.6",
+    "unit": "mm"
+   },
+   {
+    "metric": "ovality",
+    "value": "0.05",
+    "unit": "mm"
+   },
+   {
+    "metric": "bore straightness",
+    "value": "0.03",
+    "unit": "mm"
+   },
+   {
+    "metric": "surface roughness",
+    "value": "6",
+    "unit": "µm"
+   },
+   {
+    "metric": "throughput",
+    "value": "15",
+    "unit": "cm³/h"
+   },
+   {
+    "metric": "layer thickness",
+    "value": "20",
+    "unit": "µm"
+   },
+   {
+    "metric": "false accepts",
+    "value": "0",
+    "unit": ""
+   }
+  ],
+  "failures_and_iterations": [
+   "insufficient contour overlap",
+   "top edge collapse",
+   "200 c preheat powder cake",
+   "recoater jam at 200 c",
+   "thermal model overprediction 1.7x",
+   "preheat reduced to 150 c"
+  ],
+  "outcomes": [
+   "ovality 0.048 mm",
+   "taper 0.027 mm",
+   "as-built 0.6 mm wall",
+   "melt-pool monitoring correlation",
+   "process specification locked"
+  ]
+ }
+}

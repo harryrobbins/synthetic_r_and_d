@@ -1,0 +1,146 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 2,
+ "seconds": 33.3,
+ "usage": {
+  "completion_tokens": 6476,
+  "prompt_tokens": 1508,
+  "total_tokens": 7984,
+  "completion_tokens_details": {
+   "reasoning_tokens": 5760
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 1280
+  },
+  "prompt_cache_hit_tokens": 1280,
+  "prompt_cache_miss_tokens": 228
+ },
+ "user": "## Project name\nAdaptive thermal compensation for precision boring of aluminium valve bodies\n\n## Field of science or technology\nMachine tool metrology, thermal error compensation, sensor fusion and closed-loop CNC control\n\n## Knowledge at the start\nAt the start of the project in late 2024, finish boring of aluminium valve bodies on our horizontal machining centre was subject to diameter drift over the course of a shift as the machine and part warmed through, which required a warm-up period each morning and periodic re-setting during the day. Measurements taken with the in-spindle probe against a reference ring confirmed the drift, but no solution existed in the industry that would hold the bore within the tolerance we needed across a full unattended run on a shop floor whose temperature varied considerably through the day. Published compensation methods were aimed at larger parts and tightly controlled environments, and our own attempt at a fixed warm-up offset removed only part of the drift and could not cope with day-to-day variation. The machine offered limited feedback, so any solution had to work from the sensors we could fit to it.\n\n## Advance sought\nThe project set out to develop an adaptive compensation capability that would hold the bore of aluminium valve bodies within a narrow tolerance band across a full unattended production run, on a shop floor with significant temperature variation, and with no warm-up period beyond the first part. The advance sought was a step-change in dimensional stability against the prevailing baseline, together with the elimination of the morning warm-up and the manual re-setting that went with it. The system also needed to distinguish thermal growth from tool wear, which produces a similar but slower change in bore size, and to correct the machine without scrapping the part in cut. Success was to be demonstrated through a capability study over several production days, with the compensation model and sensor set documented well enough for a second machine to be commissioned without repeating the development.\n\n## Scientific or technological uncertainties\nAt the outset it was not known how the overall drift divided between spindle growth, ball-screw growth and thermal expansion of the workpiece itself, and our earlier fixed-offset attempt suggested that the published assumption of a dominant spindle effect did not hold for this machine. It was also uncertain whether a low-cost sensor set could give sufficient observability to predict the drift accurately, or whether additional feedback would be required that the machine did not have. A third question was whether thermal drift could be separated from tool wear, given that both change bore diameter slowly and in the same direction. Alongside these technical questions, the team needed to establish whether the solution could be deployed cost-effectively across the machine shop and whether the development could be completed within the programme window alongside existing production commitments.\n\n## Work done to overcome the uncertainties\nWork started in January 2025 with an instrumented test in which temperatures around the machine structure, the coolant and the bore measurements were logged continuously through a full production day. The data showed that the ball-screw contributed more of the drift than had been assumed, and an early model built on the published assumption gave only a modest improvement. The team then developed a lumped-capacitance model with separate time constants for screw and spindle, which performed well in steady conditions but became unstable when shop doors were opened, as the air-temperature step was interpreted as a spindle event. A first-order filter on the air-temperature input resolved this and brought the error within the target band. A subsequent trial exposed confusion between tool wear and thermal drift, corrected by adding a spindle-load signal and a cut-by-cut regression. Capability was demonstrated in mid-2025 and the compensation became a standard production setting thereafter.",
+ "raw_content": "{\n  \"domains\": [\n    \"manufacturing and process engineering\",\n    \"mechanical engineering\"\n  ],\n  \"sub_domain\": \"thermal error compensation\",\n  \"object_of_study\": \"adaptive thermal compensation system\",\n  \"key_concepts\": [\n    \"thermal error compensation\",\n    \"precision boring\",\n    \"aluminium valve body\",\n    \"bore diameter drift\",\n    \"sensor fusion\",\n    \"closed-loop cnc control\",\n    \"ball-screw thermal growth\",\n    \"tool wear discrimination\"\n  ],\n  \"baseline\": [\n    \"fixed warm-up offset\",\n    \"partial drift removal\",\n    \"large-part compensation\",\n    \"tightly controlled environment\",\n    \"periodic manual resetting\"\n  ],\n  \"advances\": [\n    \"bore tolerance across unattended run\",\n    \"elimination of warm-up period\",\n    \"thermal growth versus tool wear\",\n    \"dimensional stability under temperature variation\"\n  ],\n  \"uncertainties\": [\n    \"drift allocation among components\",\n    \"sensor observability of thermal drift\",\n    \"thermal drift versus tool wear\",\n    \"additional feedback requirement\",\n    \"deployment cost-effectiveness\"\n  ],\n  \"methods_and_activities\": [\n    \"instrumented production-day test\",\n    \"continuous temperature logging\",\n    \"bore measurement logging\",\n    \"thermal model development\",\n    \"first-order air-temperature filter\",\n    \"cut-by-cut regression\",\n    \"spindle-load signal addition\",\n    \"capability study\"\n  ],\n  \"materials_and_substances\": [\n    \"aluminium valve body\",\n    \"coolant\",\n    \"temperature data\",\n    \"bore measurement data\",\n    \"air-temperature data\",\n    \"spindle-load signal\"\n  ],\n  \"equipment_and_tools\": [\n    \"horizontal machining centre\",\n    \"in-spindle probe\",\n    \"reference ring\",\n    \"temperature sensor\",\n    \"spindle-load sensor\",\n    \"cnc control\",\n    \"lumped-capacitance model\",\n    \"first-order filter\"\n  ],\n  \"measured_targets\": [\n    {\n      \"metric\": \"bore diameter drift\",\n      \"value\": \"\",\n      \"unit\": \"\"\n    },\n    {\n      \"metric\": \"bore tolerance band\",\n      \"value\": \"\",\n      \"unit\": \"\"\n    },\n    {\n      \"metric\": \"spindle thermal growth\",\n      \"value\": \"\",\n      \"unit\": \"\"\n    },\n    {\n      \"metric\": \"ball-screw thermal growth\",\n      \"value\": \"\",\n      \"unit\": \"\"\n    },\n    {\n      \"metric\": \"workpiece thermal expansion\",\n      \"value\": \"\",\n      \"unit\": \"\"\n    },\n    {\n      \"metric\": \"air temperature\",\n      \"value\": \"\",\n      \"unit\": \"\"\n    },\n    {\n      \"metric\": \"spindle load\",\n      \"value\": \"\",\n      \"unit\": \"\"\n    },\n    {\n      \"metric\": \"warm-up period\",\n      \"value\": \"\",\n      \"unit\": \"\"\n    }\n  ],\n  \"failures_and_iterations\": [\n    \"fixed warm-up offset\",\n    \"spindle-dominant assumption\",\n    \"published-assumption model\",\n    \"steady-condition model\",\n    \"air-temperature step misinterpretation\",\n    \"thermal drift tool wear confusion\"\n  ],\n  \"outcomes\": [\n    \"error within target band\",\n    \"capability demonstrated over production days\",\n    \"standard production compensation setting\",\n    \"ball-screw contribution identified\",\n    \"documented for second machine commissioning\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "manufacturing and process engineering",
+   "mechanical engineering"
+  ],
+  "sub_domain": "thermal error compensation",
+  "object_of_study": "adaptive thermal compensation system",
+  "key_concepts": [
+   "thermal error compensation",
+   "precision boring",
+   "aluminium valve body",
+   "bore diameter drift",
+   "sensor fusion",
+   "closed-loop cnc control",
+   "ball-screw thermal growth",
+   "tool wear discrimination"
+  ],
+  "baseline": [
+   "fixed warm-up offset",
+   "partial drift removal",
+   "large-part compensation",
+   "tightly controlled environment",
+   "periodic manual resetting"
+  ],
+  "advances": [
+   "bore tolerance across unattended run",
+   "elimination of warm-up period",
+   "thermal growth versus tool wear",
+   "dimensional stability under temperature variation"
+  ],
+  "uncertainties": [
+   "drift allocation among components",
+   "sensor observability of thermal drift",
+   "thermal drift versus tool wear",
+   "additional feedback requirement",
+   "deployment cost-effectiveness"
+  ],
+  "methods_and_activities": [
+   "instrumented production-day test",
+   "continuous temperature logging",
+   "bore measurement logging",
+   "thermal model development",
+   "first-order air-temperature filter",
+   "cut-by-cut regression",
+   "spindle-load signal addition",
+   "capability study"
+  ],
+  "materials_and_substances": [
+   "aluminium valve body",
+   "coolant",
+   "temperature data",
+   "bore measurement data",
+   "air-temperature data",
+   "spindle-load signal"
+  ],
+  "equipment_and_tools": [
+   "horizontal machining centre",
+   "in-spindle probe",
+   "reference ring",
+   "temperature sensor",
+   "spindle-load sensor",
+   "cnc control",
+   "lumped-capacitance model",
+   "first-order filter"
+  ],
+  "measured_targets": [
+   {
+    "metric": "bore diameter drift",
+    "value": "",
+    "unit": ""
+   },
+   {
+    "metric": "bore tolerance band",
+    "value": "",
+    "unit": ""
+   },
+   {
+    "metric": "spindle thermal growth",
+    "value": "",
+    "unit": ""
+   },
+   {
+    "metric": "ball-screw thermal growth",
+    "value": "",
+    "unit": ""
+   },
+   {
+    "metric": "workpiece thermal expansion",
+    "value": "",
+    "unit": ""
+   },
+   {
+    "metric": "air temperature",
+    "value": "",
+    "unit": ""
+   },
+   {
+    "metric": "spindle load",
+    "value": "",
+    "unit": ""
+   },
+   {
+    "metric": "warm-up period",
+    "value": "",
+    "unit": ""
+   }
+  ],
+  "failures_and_iterations": [
+   "fixed warm-up offset",
+   "spindle-dominant assumption",
+   "published-assumption model",
+   "steady-condition model",
+   "air-temperature step misinterpretation",
+   "thermal drift tool wear confusion"
+  ],
+  "outcomes": [
+   "error within target band",
+   "capability demonstrated over production days",
+   "standard production compensation setting",
+   "ball-screw contribution identified",
+   "documented for second machine commissioning"
+  ]
+ }
+}

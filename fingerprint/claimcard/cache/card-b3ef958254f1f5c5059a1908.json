@@ -1,0 +1,142 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 41.4,
+ "usage": {
+  "completion_tokens": 8074,
+  "prompt_tokens": 1716,
+  "total_tokens": 9790,
+  "completion_tokens_details": {
+   "reasoning_tokens": 7370
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 1076
+ },
+ "user": "## Project name\nLive re-optimisation of multi-drop freight routes\n\n## Field of science or technology\nStochastic vehicle routing, column generation and learning-guided pruning for real-time dispatch\n\n## Knowledge at the start\nAt the start of the project in May 2024 the Wayline platform re-planned each vehicle-day with a Clarke-Wright savings construction followed by 2-opt and or-opt local search, re-solved every 90 seconds. On our internal reference set of 1,150 vehicle-days drawn from four regional hauliers the heuristic reached solutions averaging 6.4% above the best-known benchmarks published by Uchoa et al. (2017), and a single solve at 850 drops took 38 seconds on the production node type. Live traffic and depot-cutoff events arrived at a median of 16 per hour, so re-optimisation inside the 5-second dispatch window was impossible and planners fell back to manual edits on roughly a third of routes. Published exact methods, notably elementary column generation with ng-route relaxation (Martinelli et al., 2014) and the FILO labelling of Pecin et al. (2017), close the gap on benchmark instances but were reported at minutes per solve and required memory that scaled with the label count, which we could not reproduce on our own instance family. No published result covered our combination of soft time windows, heterogeneous fleet and driver-hours regulation.\n\n## Advance sought\nThe advance sought was a re-optimisation capability that returned a plan within 4 seconds of a live event, for instances of up to 1,000 drops per vehicle-day, at no more than 2.5% above the best-known solution for that instance, and while respecting driver-hours rules that no benchmark set models. This was a step beyond the pre-project 38-second solve and 6.4% gap, and beyond anything we could locate in the literature for instances carrying our constraint set. Achieving it required three things we did not have: a pricing procedure whose memory footprint was bounded independently of instance size, a pruning policy able to eliminate label extensions without invalidating the dual bound, and a decomposition that let the solver work incrementally from the previous plan rather than from scratch. Success was to be measured on a held-out set of 300 vehicle-days from two hauliers not used in development, under the same 4-second budget on the production node type.\n\n## Scientific or technological uncertainties\nWe did not know whether bounded-memory labelling could be made to work at all. The published ng-route relaxation bounds memory by restricting which customers may reappear within a label, but that bound is a heuristic and its effect on our instances, where a large share of drops sat within three postcode districts, was unknown; it was plausible that any bound loose enough to preserve the dual would be too loose to control the label count. We could not predict whether a learned pruning policy trained on 40,000 historical plans would generalise to a haulier whose customer mix differed materially from the training set, nor whether pruning would break the correctness guarantee the pricing subproblem requires. Third, it was unclear whether incremental re-optimisation from a previous plan could be made exact: warm-starting a column-generation master is known to disturb the dual bound, and we did not know whether a repair step could restore it inside the time budget.\n\n## Work done to overcome the uncertainties\nWork began in May 2024 with a column-generation prototype using elementary labelling on a 120-vehicle-day subset. By July 2024 the label count exceeded 4 million at 600 drops and the prototype exhausted memory, so we abandoned elementary labelling and rebuilt the pricing subproblem around an ng-route relaxation with neighbourhood size 12, tuned to preserve the dual on our instance family. In September 2024 we added a gradient-boosted pruning classifier over label features; it cut label expansions by 71% but invalidated the bound on 9 of 40 test instances, so we restricted it to discarding only labels provably dominated by a stored reduced-cost threshold. From October 2024 to January 2025 we developed the incremental decomposition with a dual-repair step re-solving a restricted master over changed columns only; a first version failed to converge on instances with more than 15 live events and was replaced by a bounded-iteration repair in December 2024. By February 2025 the held-out evaluation met the 4-second and 2.5% targets and R&D stopped; March and April 2025 were production hardening and parameter tuning.",
+ "raw_content": "{\n  \"domains\": [\"software engineering\", \"data science and machine learning\"],\n  \"sub_domain\": \"vehicle routing optimisation\",\n  \"object_of_study\": \"vehicle routing solver\",\n  \"key_concepts\": [\n    \"stochastic vehicle routing\",\n    \"column generation\",\n    \"ng-route relaxation\",\n    \"learned label pruning\",\n    \"incremental re-optimisation\",\n    \"soft time window\",\n    \"heterogeneous fleet\",\n    \"driver-hours constraint\"\n  ],\n  \"baseline\": [\n    \"savings construction heuristic\",\n    \"2-opt and or-opt local search\",\n    \"38 s solve time\",\n    \"6.4% gap to best-known\",\n    \"5 s dispatch window\"\n  ],\n  \"advances\": [\n    \"4 s live-event re-optimisation\",\n    \"1,000 drops per vehicle-day\",\n    \"2.5% gap to best-known\",\n    \"driver-hours constraint compliance\"\n  ],\n  \"uncertainties\": [\n    \"bounded-memory labelling feasibility\",\n    \"ng-route bound on clustered drops\",\n    \"learned pruning generalisation\",\n    \"pruning impact on dual correctness\",\n    \"incremental dual bound restoration\"\n  ],\n  \"methods_and_activities\": [\n    \"column generation\",\n    \"elementary labelling\",\n    \"ng-route relaxation\",\n    \"gradient boosted pruning\",\n    \"incremental decomposition\",\n    \"dual-repair step\",\n    \"bounded-iteration repair\",\n    \"held-out evaluation\"\n  ],\n  \"materials_and_substances\": [\n    \"historical dispatch plan\",\n    \"vehicle-day instance\",\n    \"benchmark routing instance\",\n    \"live traffic event\"\n  ],\n  \"equipment_and_tools\": [\n    \"gradient boosted tree\",\n    \"column generation solver\",\n    \"label-setting algorithm\",\n    \"restricted master problem\",\n    \"production compute node\",\n    \"dual-repair routine\"\n  ],\n  \"measured_targets\": [\n    {\"metric\": \"re-optimisation latency\", \"value\": \"4\", \"unit\": \"s\"},\n    {\"metric\": \"instance size\", \"value\": \"1,000\", \"unit\": \"drops\"},\n    {\"metric\": \"optimality gap\", \"value\": \"2.5\", \"unit\": \"%\"},\n    {\"metric\": \"dispatch window\", \"value\": \"5\", \"unit\": \"s\"},\n    {\"metric\": \"baseline solve time\", \"value\": \"38\", \"unit\": \"s\"},\n    {\"metric\": \"baseline optimality gap\", \"value\": \"6.4\", \"unit\": \"%\"},\n    {\"metric\": \"event rate\", \"value\": \"16\", \"unit\": \"events/hour\"},\n    {\"metric\": \"label expansion reduction\", \"value\": \"71\", \"unit\": \"%\"}\n  ],\n  \"failures_and_iterations\": [\n    \"elementary labelling abandonment\",\n    \"memory exhaustion at 600 drops\",\n    \"learned pruning bound invalidation\",\n    \"unrestricted pruning abandonment\",\n    \"initial incremental repair non-convergence\",\n    \"bounded-iteration repair revision\"\n  ],\n  \"outcomes\": [\n    \"4 s re-optimisation\",\n    \"2.5% optimality gap\",\n    \"held-out target met\",\n    \"bounded-memory pricing\",\n    \"driver-hours compliance\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "software engineering",
+   "data science and machine learning"
+  ],
+  "sub_domain": "vehicle routing optimisation",
+  "object_of_study": "vehicle routing solver",
+  "key_concepts": [
+   "stochastic vehicle routing",
+   "column generation",
+   "ng-route relaxation",
+   "learned label pruning",
+   "incremental re-optimisation",
+   "soft time window",
+   "heterogeneous fleet",
+   "driver-hours constraint"
+  ],
+  "baseline": [
+   "savings construction heuristic",
+   "2-opt and or-opt local search",
+   "38 s solve time",
+   "6.4% gap to best-known",
+   "5 s dispatch window"
+  ],
+  "advances": [
+   "4 s live-event re-optimisation",
+   "1,000 drops per vehicle-day",
+   "2.5% gap to best-known",
+   "driver-hours constraint compliance"
+  ],
+  "uncertainties": [
+   "bounded-memory labelling feasibility",
+   "ng-route bound on clustered drops",
+   "learned pruning generalisation",
+   "pruning impact on dual correctness",
+   "incremental dual bound restoration"
+  ],
+  "methods_and_activities": [
+   "column generation",
+   "elementary labelling",
+   "ng-route relaxation",
+   "gradient boosted pruning",
+   "incremental decomposition",
+   "dual-repair step",
+   "bounded-iteration repair",
+   "held-out evaluation"
+  ],
+  "materials_and_substances": [
+   "historical dispatch plan",
+   "vehicle-day instance",
+   "benchmark routing instance",
+   "live traffic event"
+  ],
+  "equipment_and_tools": [
+   "gradient boosted tree",
+   "column generation solver",
+   "label-setting algorithm",
+   "restricted master problem",
+   "production compute node",
+   "dual-repair routine"
+  ],
+  "measured_targets": [
+   {
+    "metric": "re-optimisation latency",
+    "value": "4",
+    "unit": "s"
+   },
+   {
+    "metric": "instance size",
+    "value": "1,000",
+    "unit": "drops"
+   },
+   {
+    "metric": "optimality gap",
+    "value": "2.5",
+    "unit": "%"
+   },
+   {
+    "metric": "dispatch window",
+    "value": "5",
+    "unit": "s"
+   },
+   {
+    "metric": "baseline solve time",
+    "value": "38",
+    "unit": "s"
+   },
+   {
+    "metric": "baseline optimality gap",
+    "value": "6.4",
+    "unit": "%"
+   },
+   {
+    "metric": "event rate",
+    "value": "16",
+    "unit": "events/hour"
+   },
+   {
+    "metric": "label expansion reduction",
+    "value": "71",
+    "unit": "%"
+   }
+  ],
+  "failures_and_iterations": [
+   "elementary labelling abandonment",
+   "memory exhaustion at 600 drops",
+   "learned pruning bound invalidation",
+   "unrestricted pruning abandonment",
+   "initial incremental repair non-convergence",
+   "bounded-iteration repair revision"
+  ],
+  "outcomes": [
+   "4 s re-optimisation",
+   "2.5% optimality gap",
+   "held-out target met",
+   "bounded-memory pricing",
+   "driver-hours compliance"
+  ]
+ }
+}

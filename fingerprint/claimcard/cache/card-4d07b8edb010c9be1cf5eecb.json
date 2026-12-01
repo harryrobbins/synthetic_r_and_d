@@ -1,0 +1,146 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 47.2,
+ "usage": {
+  "completion_tokens": 9486,
+  "prompt_tokens": 1619,
+  "total_tokens": 11105,
+  "completion_tokens_details": {
+   "reasoning_tokens": 8851
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 979
+ },
+ "user": "## Project name\nAdaptive Insider-Threat Detection Using Self-Supervised Temporal Graphs\n\n## Field of science or technology\nArtificial intelligence and machine learning: self-supervised temporal graph representations for cyber-security anomaly detection with conformal calibration\n\n## Knowledge at the start\nAt project inception on 1 December 2023, we reproduced published baselines on an internal corpus of 42 million security events from 120 endpoints. Isolation Forest (Liu et al., 2008) achieved F1 0.71 with 18% false positives at a 5% analyst alert budget; One-Class SVM (Schölkopf et al., 2001) achieved F1 0.64 with 27% false positives; a dense autoencoder (Hinton & Salakhutdinov, 2006) achieved F1 0.68. An LSTM sequence model reached F1 0.72 but imposed 11 s p95 latency, and its F1 fell by 23% after seven days under simulated concept drift. No public benchmark matched our enterprise telemetry distribution, label scarcity or adversarial behaviour. MITRE ATT&CK provided taxonomy but not calibrated detection thresholds. Consequently, the state of the art gave no reliable route to high precision at low alert volume for low-prevalence insider threat.\n\n## Advance sought\nThe advance sought was a measurable capability gap: raise precision from the 0.71 baseline to at least 0.90 while sustaining recall of at least 0.60 at a 2% analyst alert budget; reduce false positives from 18% to no more than 4%; limit F1 degradation to 5% over a 30-day drift horizon through online adaptation; and hold p95 detection latency below 3 s at 50 million events per day. We further sought to bind model state and feature pipelines within a hardware secure enclave with no more than 10% throughput overhead, so that alerts remain attestable. Success was defined on a held-out, time-separated corpus with labels adjudicated by two analysts. This target was not reported in the literature for comparable event volumes and adversary models.\n\n## Scientific or technological uncertainties\nThree uncertainties could not be resolved by a competent professional from published methods. First, it was unknown whether a self-supervised contrastive objective on unlabelled telemetry could learn representations separating low-prevalence insider threat from benign administrative activity; prior work reports conflicting results under class imbalance, and no benchmark matched our label scarcity. Second, conformal prediction offers calibrated alert scores only under exchangeability, so it was uncertain whether it would remain valid under non-exchangeable concept drift in adversarial telemetry. Third, it was unknown whether temporal graph attention could scale to 50 million daily events while model state and feature pipelines were bound in a secure enclave; enclave attestation and memory constraints could impose latency penalties not documented for our architecture. The interactions between these factors were not predictable from first principles.\n\n## Work done to overcome the uncertainties\nWork began in December 2023 with corpus assembly and reproduction of the Isolation Forest baseline. In January 2024 we tested hypothesis H1: a contrastive autoencoder would improve separation. It failed, yielding F1 0.62 and 22% false positives at the 5% budget. February pivoted to temporal graph attention. In March, H2 applied conformal calibration; false positives fell to 9% but recall dropped to 0.48. April’s enclave prototype imposed 17% overhead, so May reworked feature hashing and attestation batching. June produced F1 0.83. July’s drift simulation showed 14% degradation after 21 days; August added online adaptation. By September the hybrid self-supervised graph model with conformal calibration reached precision 0.91 and recall 0.66 at the 2% budget. October’s 30-day drift test still showed 8.7% degradation; November’s adaptive update reduced this to 4.8%. The target was met on 14 November 2024, when R&D stopped and productisation began.",
+ "raw_content": "{\n  \"domains\": [\"cybersecurity\", \"data science and machine learning\"],\n  \"sub_domain\": \"temporal graph anomaly detection\",\n  \"object_of_study\": \"insider threat detection system\",\n  \"key_concepts\": [\"self-supervised learning\", \"temporal graph attention\", \"insider threat detection\", \"anomaly detection\", \"conformal prediction\", \"concept drift\", \"online adaptation\", \"secure enclave\"],\n  \"baseline\": [\"isolation forest\", \"one-class svm\", \"dense autoencoder\", \"lstm sequence model\", \"18% false positive rate\"],\n  \"advances\": [\"precision at low alert volume\", \"false positive reduction\", \"concept drift robustness\", \"secure enclave attestation\"],\n  \"uncertainties\": [\"self-supervised separation under class imbalance\", \"conformal validity under concept drift\", \"temporal graph scalability\", \"secure enclave latency overhead\", \"drift and calibration interaction\"],\n  \"methods_and_activities\": [\"temporal graph attention\", \"conformal calibration\", \"online adaptation\", \"contrastive autoencoder\", \"drift simulation\", \"attestation batching\", \"corpus assembly\", \"baseline reproduction\"],\n  \"materials_and_substances\": [\"security event telemetry\", \"endpoint telemetry\", \"unlabelled telemetry\", \"labelled corpus\", \"time-separated corpus\", \"graph data\"],\n  \"equipment_and_tools\": [\"temporal graph attention\", \"conformal prediction\", \"hardware secure enclave\", \"isolation forest\", \"one-class svm\", \"dense autoencoder\", \"lstm sequence model\", \"feature hashing\"],\n  \"measured_targets\": [\n    {\"metric\": \"precision\", \"value\": \"0.90\", \"unit\": \"\"},\n    {\"metric\": \"false positive rate\", \"value\": \"4\", \"unit\": \"%\"},\n    {\"metric\": \"recall\", \"value\": \"0.60\", \"unit\": \"\"},\n    {\"metric\": \"30-day f1 degradation\", \"value\": \"5\", \"unit\": \"%\"},\n    {\"metric\": \"p95 detection latency\", \"value\": \"3\", \"unit\": \"s\"},\n    {\"metric\": \"throughput overhead\", \"value\": \"10\", \"unit\": \"%\"},\n    {\"metric\": \"daily event volume\", \"value\": \"50\", \"unit\": \"million events per day\"},\n    {\"metric\": \"analyst alert budget\", \"value\": \"2\", \"unit\": \"%\"}\n  ],\n  \"failures_and_iterations\": [\"contrastive autoencoder abandoned\", \"enclave prototype revised\", \"feature hashing revised\", \"attestation batching revised\", \"conformal calibration revised\", \"drift handling revised\"],\n  \"outcomes\": [\"precision 0.91 at 2% budget\", \"recall 0.66 at 2% budget\", \"30-day f1 degradation 4.8%\", \"hybrid self-supervised graph model\", \"target capability met\"]\n}",
+ "result": {
+  "domains": [
+   "cybersecurity",
+   "data science and machine learning"
+  ],
+  "sub_domain": "temporal graph anomaly detection",
+  "object_of_study": "insider threat detection system",
+  "key_concepts": [
+   "self-supervised learning",
+   "temporal graph attention",
+   "insider threat detection",
+   "anomaly detection",
+   "conformal prediction",
+   "concept drift",
+   "online adaptation",
+   "secure enclave"
+  ],
+  "baseline": [
+   "isolation forest",
+   "one-class svm",
+   "dense autoencoder",
+   "lstm sequence model",
+   "18% false positive rate"
+  ],
+  "advances": [
+   "precision at low alert volume",
+   "false positive reduction",
+   "concept drift robustness",
+   "secure enclave attestation"
+  ],
+  "uncertainties": [
+   "self-supervised separation under class imbalance",
+   "conformal validity under concept drift",
+   "temporal graph scalability",
+   "secure enclave latency overhead",
+   "drift and calibration interaction"
+  ],
+  "methods_and_activities": [
+   "temporal graph attention",
+   "conformal calibration",
+   "online adaptation",
+   "contrastive autoencoder",
+   "drift simulation",
+   "attestation batching",
+   "corpus assembly",
+   "baseline reproduction"
+  ],
+  "materials_and_substances": [
+   "security event telemetry",
+   "endpoint telemetry",
+   "unlabelled telemetry",
+   "labelled corpus",
+   "time-separated corpus",
+   "graph data"
+  ],
+  "equipment_and_tools": [
+   "temporal graph attention",
+   "conformal prediction",
+   "hardware secure enclave",
+   "isolation forest",
+   "one-class svm",
+   "dense autoencoder",
+   "lstm sequence model",
+   "feature hashing"
+  ],
+  "measured_targets": [
+   {
+    "metric": "precision",
+    "value": "0.90",
+    "unit": ""
+   },
+   {
+    "metric": "false positive rate",
+    "value": "4",
+    "unit": "%"
+   },
+   {
+    "metric": "recall",
+    "value": "0.60",
+    "unit": ""
+   },
+   {
+    "metric": "30-day f1 degradation",
+    "value": "5",
+    "unit": "%"
+   },
+   {
+    "metric": "p95 detection latency",
+    "value": "3",
+    "unit": "s"
+   },
+   {
+    "metric": "throughput overhead",
+    "value": "10",
+    "unit": "%"
+   },
+   {
+    "metric": "daily event volume",
+    "value": "50",
+    "unit": "million events per day"
+   },
+   {
+    "metric": "analyst alert budget",
+    "value": "2",
+    "unit": "%"
+   }
+  ],
+  "failures_and_iterations": [
+   "contrastive autoencoder abandoned",
+   "enclave prototype revised",
+   "feature hashing revised",
+   "attestation batching revised",
+   "conformal calibration revised",
+   "drift handling revised"
+  ],
+  "outcomes": [
+   "precision 0.91 at 2% budget",
+   "recall 0.66 at 2% budget",
+   "30-day f1 degradation 4.8%",
+   "hybrid self-supervised graph model",
+   "target capability met"
+  ]
+ }
+}

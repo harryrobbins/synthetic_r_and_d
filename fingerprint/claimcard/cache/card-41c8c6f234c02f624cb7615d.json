@@ -1,0 +1,130 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 35.2,
+ "usage": {
+  "completion_tokens": 6698,
+  "prompt_tokens": 1679,
+  "total_tokens": 8377,
+  "completion_tokens_details": {
+   "reasoning_tokens": 6270
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 1039
+ },
+ "user": "## Project name\nAutomated multi-source payments reconciliation for open-banking data\n\n## Field of science or technology\nSoftware engineering, applied machine learning and financial data reconciliation\n\n## Knowledge at the start\n1. At project start in February 2024, the platform matched bank transactions to internal ledger entries using deterministic rules and fuzzy string matching, with an operations team resolving exceptions manually.\n2. We reviewed published record-linkage and entity-resolution methods, including Fellegi–Sunter probabilistic matching and Levenshtein and Jaro–Winkler similarity measures. We also tested a commercial matching library whose configurable thresholds gave acceptable precision only on clean, single-bank feeds.\n3. For open-banking data from multiple institutions, with inconsistent descriptors, pending authorisations and duplicated settlement lines, exception rates rose sharply and the operations queue became the limiting factor.\n4. We had no reliable baseline for matching accuracy across a mixed open-banking corpus, nor for how quickly a model-assisted approach could reduce manual review without increasing false matches.\n5. The existing rule engine was well understood but brittle when counterparty names and payment references changed format, and we lacked a labelled dataset covering the variety of UK payment rails and aggregator quirks needed for evaluation.\n\n## Advance sought\n1. The advance sought was a reconciliation capability that could ingest open-banking transaction feeds from multiple providers and automatically match them to ledger entries with materially lower manual intervention than our rule-based baseline, while keeping false matches below an operationally acceptable level.\n2. We aimed to demonstrate a model-assisted matching service that could handle unstructured payment descriptors, split and aggregated settlements, pending authorisations and duplicate lines, and that could explain each match to an operations user.\n3. Success was to be measured on a held-out corpus of real anonymised open-banking records: a reduction in manual exception handling against the February 2024 rule engine, precision above a threshold agreed with our risk function, and stable performance across at least three aggregator data shapes.\n4. We also sought to establish whether active learning could reduce the labelling effort needed to reach that precision, and whether the resulting service could be operated within our existing cloud environment without a dedicated data-engineering team.\n\n## Scientific or technological uncertainties\n1. We could not readily determine whether a single matching model would generalise across open-banking aggregators whose descriptors, date conventions and duplication behaviour differ.\n2. The available labelled data was small and biased toward one aggregator, and it was unclear whether active learning would select examples efficiently enough to close the gap.\n3. It was also uncertain how to represent split settlements and pending authorisations so that the model could distinguish a genuine part-payment from a duplicate, and whether explanation methods would be trusted by operations staff.\n4. A further uncertainty was whether probabilistic matching thresholds tuned on historical data would remain stable when payment volumes and counterparty naming patterns shifted.\n5. We did not know whether a hybrid of rules and learned matching would outperform either alone, or how much feature engineering would be needed before the model could handle free-text references.\n6. These questions could not be resolved by routine configuration or by reading published methods, because the combination of UK open-banking data shapes and our ledger structure was specific to the platform.\n\n## Work done to overcome the uncertainties\n1. Between March and September 2024, the team built a labelled corpus from anonymised open-banking feeds and ran three experimental cycles.\n2. The first cycle, in April 2024, used a gradient-boosted classifier over hand-engineered similarity features. It reduced manual matches on one aggregator but failed on another where descriptors were truncated.\n3. A second cycle in June 2024 tested a sentence-transformer embedding with a nearest-neighbour matcher. It improved recall but produced duplicate matches on split settlements.\n4. In August 2024 we introduced a settlement-graph pre-processing step and re-ran the evaluation, using active learning to prioritise ambiguous pairs for labelling.\n5. Project effort was tracked through a single delivery ledger, with the wider engineering team supporting the contracted data scientists and ML engineers; this kept the experimental programme and its resourcing visible across the accounting period.\n6. By November 2024 we had a hybrid rules-plus-model prototype and a reproducible evaluation harness.\n7. The experimental programme ended in December 2024. Work after that date was production hardening, integration and commercial rollout, outside the R&D boundary.",
+ "raw_content": "{\"domains\":[\"software engineering\",\"data science and machine learning\"],\"sub_domain\":\"financial data reconciliation\",\"object_of_study\":\"transaction matching system\",\"key_concepts\":[\"transaction matching\",\"open banking data\",\"record linkage\",\"entity resolution\",\"string similarity\",\"sentence embedding\",\"active learning\",\"settlement graph\"],\"baseline\":[\"deterministic rule matching\",\"fuzzy string matching\",\"manual exception resolution\",\"high exception rate\",\"single-aggregator labelled data\"],\"advances\":[\"lower manual exception handling\",\"false match rate control\",\"unstructured payment descriptor handling\",\"cross-aggregator matching stability\"],\"uncertainties\":[\"generalisation across aggregator data shape\",\"active learning label efficiency\",\"settlement and authorisation representation\",\"matching threshold stability\",\"hybrid matching benefit\"],\"methods_and_activities\":[\"labelled corpus construction\",\"gradient boosted classifier\",\"similarity feature engineering\",\"sentence embedding\",\"nearest-neighbour matching\",\"settlement graph pre-processing\",\"active learning\",\"evaluation harness\"],\"materials_and_substances\":[\"anonymised open banking transaction data\",\"labelled matching pair\",\"payment descriptor\",\"ledger entry\",\"settlement line\",\"pending authorisation\",\"duplicate transaction line\"],\"equipment_and_tools\":[\"gradient boosted classifier\",\"sentence embedding model\",\"nearest-neighbour matcher\",\"active learning\",\"rule engine\",\"settlement graph\",\"evaluation harness\",\"cloud environment\"],\"measured_targets\":[{\"metric\":\"manual exception handling\",\"value\":\"\",\"unit\":\"\"},{\"metric\":\"precision\",\"value\":\"\",\"unit\":\"\"},{\"metric\":\"aggregator data shapes\",\"value\":\"at least three\",\"unit\":\"\"},{\"metric\":\"false match rate\",\"value\":\"\",\"unit\":\"\"},{\"metric\":\"labelling effort\",\"value\":\"\",\"unit\":\"\"}],\"failures_and_iterations\":[\"gradient boosted classifier\",\"truncated descriptor failure\",\"sentence embedding matcher\",\"duplicate split settlement match\",\"settlement graph pre-processing\"],\"outcomes\":[\"hybrid rules-plus-model prototype\",\"reproducible evaluation harness\",\"active learning labelling workflow\",\"settlement graph pre-processing\"]}",
+ "result": {
+  "domains": [
+   "software engineering",
+   "data science and machine learning"
+  ],
+  "sub_domain": "financial data reconciliation",
+  "object_of_study": "transaction matching system",
+  "key_concepts": [
+   "transaction matching",
+   "open banking data",
+   "record linkage",
+   "entity resolution",
+   "string similarity",
+   "sentence embedding",
+   "active learning",
+   "settlement graph"
+  ],
+  "baseline": [
+   "deterministic rule matching",
+   "fuzzy string matching",
+   "manual exception resolution",
+   "high exception rate",
+   "single-aggregator labelled data"
+  ],
+  "advances": [
+   "lower manual exception handling",
+   "false match rate control",
+   "unstructured payment descriptor handling",
+   "cross-aggregator matching stability"
+  ],
+  "uncertainties": [
+   "generalisation across aggregator data shape",
+   "active learning label efficiency",
+   "settlement and authorisation representation",
+   "matching threshold stability",
+   "hybrid matching benefit"
+  ],
+  "methods_and_activities": [
+   "labelled corpus construction",
+   "gradient boosted classifier",
+   "similarity feature engineering",
+   "sentence embedding",
+   "nearest-neighbour matching",
+   "settlement graph pre-processing",
+   "active learning",
+   "evaluation harness"
+  ],
+  "materials_and_substances": [
+   "anonymised open banking transaction data",
+   "labelled matching pair",
+   "payment descriptor",
+   "ledger entry",
+   "settlement line",
+   "pending authorisation",
+   "duplicate transaction line"
+  ],
+  "equipment_and_tools": [
+   "gradient boosted classifier",
+   "sentence embedding model",
+   "nearest-neighbour matcher",
+   "active learning",
+   "rule engine",
+   "settlement graph",
+   "evaluation harness",
+   "cloud environment"
+  ],
+  "measured_targets": [
+   {
+    "metric": "manual exception handling",
+    "value": "",
+    "unit": ""
+   },
+   {
+    "metric": "precision",
+    "value": "",
+    "unit": ""
+   },
+   {
+    "metric": "aggregator data shapes",
+    "value": "at least three",
+    "unit": ""
+   },
+   {
+    "metric": "false match rate",
+    "value": "",
+    "unit": ""
+   },
+   {
+    "metric": "labelling effort",
+    "value": "",
+    "unit": ""
+   }
+  ],
+  "failures_and_iterations": [
+   "gradient boosted classifier",
+   "truncated descriptor failure",
+   "sentence embedding matcher",
+   "duplicate split settlement match",
+   "settlement graph pre-processing"
+  ],
+  "outcomes": [
+   "hybrid rules-plus-model prototype",
+   "reproducible evaluation harness",
+   "active learning labelling workflow",
+   "settlement graph pre-processing"
+  ]
+ }
+}

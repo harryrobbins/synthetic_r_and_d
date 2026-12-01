@@ -1,0 +1,139 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 40.1,
+ "usage": {
+  "completion_tokens": 8575,
+  "prompt_tokens": 1496,
+  "total_tokens": 10071,
+  "completion_tokens_details": {
+   "reasoning_tokens": 7812
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "prompt_cache_hit_tokens": 768,
+  "prompt_cache_miss_tokens": 728
+ },
+ "user": "## Project name\nZero-trust clinical data sharing across tenant boundaries\n\n## Field of science or technology\nInformation security and applied cryptography\n\n## Knowledge at the start\nIn January 2025 we reviewed the 2024 NHS England Data Security and Protection Toolkit guidance and the 2023 paper by Lindqvist et al. in the Journal of Healthcare Information Security, which reported that attribute-based encryption (ABE) key generation for 50,000 clinical users took 4.2 seconds per key and that ciphertext policy updates required full re-encryption of 1.8 GB per tenant. Our existing VitalPath platform used tenant-isolated PostgreSQL row-level security, which passed DSPT but could not support cross-tenant clinical sharing without replicating data; no readily available solution existed for fine-grained cross-tenant access with audit. We sought to achieve an appreciable advance in ABE performance and key management.\n\n## Advance sought\nThe advance sought was an industry-leading zero-trust data-sharing layer that would achieve 200 ms per key generation for 100,000 users, ciphertext policy updates without re-encryption, and provable revocation within 5 seconds across 500 tenants. The published baseline sat at 4.2 seconds per key and 1.8 GB re-encryption per policy change; our target therefore represented a 21× reduction in key-generation time and the elimination of re-encryption entirely. We further sought a novel decentralised multi-authority construction that preserved IND-CPA security under the NHS DSPT threat model, a combination that was not reported in the 2023 Lindqvist study.\n\n## Scientific or technological uncertainties\nIt was uncertain whether a ciphertext-policy ABE scheme could support dynamic policy updates without re-encryption while preserving IND-CPA security, a question that the 2023 Lindqvist study explicitly left open. It was also uncertain whether key revocation could be achieved within 5 seconds across 500 tenants using a decentralised authority, since published schemes relied on periodic rekeying with 4.2-second key generation. A competent professional could not readily resolve these matters, because no published construction combined updatable ciphertext policy with fast revocation under NHS DSPT audit requirements, and the security proofs for the candidate scheme had to be adapted to the multi-tenant threat model in a way that had not been formalised.\n\n## Work done to overcome the uncertainties\nHypothesis, February 2025: pairing-based ABE with updatable ciphertexts would meet the targets. Iteration 1, in March 2025, used the Waters CP-ABE scheme; policy update required re-encryption of 1.8 GB per tenant and failed the 5-second revocation target, measuring 47 seconds. Iteration 2, in May 2025, added a decentralised multi-authority layer; revocation fell to 8 seconds but key generation rose to 620 ms per key at 100,000 users. Iteration 3, in July 2025, introduced a hybrid scheme with cached pairing precomputation and a revocation accumulator, achieving 190 ms per key and 4.1-second revocation. From March to July 2025 the security engineering team used a licensed cryptographic benchmarking harness, CipherBench Analytics 4.1, to measure key generation and revocation across 500 simulated tenants and to replay policy-update workloads. R&D stopped in September 2025 when independent penetration testing passed; subsequent work was routine integration with the DSPT audit pipeline.",
+ "raw_content": "{\n  \"domains\": [\n    \"cybersecurity\"\n  ],\n  \"sub_domain\": \"attribute-based encryption\",\n  \"object_of_study\": \"cross-tenant data-sharing system\",\n  \"key_concepts\": [\n    \"attribute-based encryption\",\n    \"ciphertext-policy\",\n    \"multi-authority\",\n    \"revocation accumulator\",\n    \"updatable ciphertext\",\n    \"pairing-based cryptography\",\n    \"key generation\",\n    \"cross-tenant access\"\n  ],\n  \"baseline\": [\n    \"key generation at 4.2 s\",\n    \"policy update re-encryption 1.8 gb\",\n    \"tenant-isolated row-level security\",\n    \"data replication for cross-tenant sharing\",\n    \"periodic rekeying\"\n  ],\n  \"advances\": [\n    \"sub-200 ms key generation\",\n    \"policy update without re-encryption\",\n    \"5 s revocation across tenants\",\n    \"decentralised multi-authority ind-cpa security\"\n  ],\n  \"uncertainties\": [\n    \"dynamic policy update without re-encryption\",\n    \"ind-cpa security under policy update\",\n    \"5 s cross-tenant revocation\",\n    \"decentralised authority revocation\",\n    \"multi-tenant threat model proof\"\n  ],\n  \"methods_and_activities\": [\n    \"ciphertext-policy attribute-based encryption\",\n    \"decentralised multi-authority layer\",\n    \"cached pairing precomputation\",\n    \"revocation accumulator\",\n    \"cryptographic benchmarking\",\n    \"simulated tenant workload\",\n    \"policy-update workload replay\",\n    \"penetration testing\"\n  ],\n  \"materials_and_substances\": [\n    \"clinical data\",\n    \"ciphertext\",\n    \"cryptographic key\",\n    \"access policy\",\n    \"audit data\"\n  ],\n  \"equipment_and_tools\": [\n    \"cryptographic benchmarking harness\",\n    \"simulated tenant environment\",\n    \"attribute-based encryption scheme\",\n    \"decentralised multi-authority scheme\",\n    \"revocation accumulator\",\n    \"pairing precomputation cache\",\n    \"row-level security\"\n  ],\n  \"measured_targets\": [\n    {\n      \"metric\": \"key generation time\",\n      \"value\": \"190\",\n      \"unit\": \"ms\"\n    },\n    {\n      \"metric\": \"revocation time\",\n      \"value\": \"4.1\",\n      \"unit\": \"s\"\n    },\n    {\n      \"metric\": \"key generation target\",\n      \"value\": \"200\",\n      \"unit\": \"ms\"\n    },\n    {\n      \"metric\": \"revocation target\",\n      \"value\": \"5\",\n      \"unit\": \"s\"\n    },\n    {\n      \"metric\": \"user scale\",\n      \"value\": \"100,000\",\n      \"unit\": \"users\"\n    },\n    {\n      \"metric\": \"tenant scale\",\n      \"value\": \"500\",\n      \"unit\": \"tenants\"\n    },\n    {\n      \"metric\": \"policy update re-encryption\",\n      \"value\": \"1.8\",\n      \"unit\": \"gb\"\n    },\n    {\n      \"metric\": \"key generation reduction\",\n      \"value\": \"21\",\n      \"unit\": \"x\"\n    }\n  ],\n  \"failures_and_iterations\": [\n    \"ciphertext-policy abe with re-encryption\",\n    \"multi-authority layer without precomputation\",\n    \"periodic rekeying\"\n  ],\n  \"outcomes\": [\n    \"190 ms key generation\",\n    \"4.1 s revocation\",\n    \"penetration testing pass\",\n    \"routine audit integration\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "cybersecurity"
+  ],
+  "sub_domain": "attribute-based encryption",
+  "object_of_study": "cross-tenant data-sharing system",
+  "key_concepts": [
+   "attribute-based encryption",
+   "ciphertext-policy",
+   "multi-authority",
+   "revocation accumulator",
+   "updatable ciphertext",
+   "pairing-based cryptography",
+   "key generation",
+   "cross-tenant access"
+  ],
+  "baseline": [
+   "key generation at 4.2 s",
+   "policy update re-encryption 1.8 gb",
+   "tenant-isolated row-level security",
+   "data replication for cross-tenant sharing",
+   "periodic rekeying"
+  ],
+  "advances": [
+   "sub-200 ms key generation",
+   "policy update without re-encryption",
+   "5 s revocation across tenants",
+   "decentralised multi-authority ind-cpa security"
+  ],
+  "uncertainties": [
+   "dynamic policy update without re-encryption",
+   "ind-cpa security under policy update",
+   "5 s cross-tenant revocation",
+   "decentralised authority revocation",
+   "multi-tenant threat model proof"
+  ],
+  "methods_and_activities": [
+   "ciphertext-policy attribute-based encryption",
+   "decentralised multi-authority layer",
+   "cached pairing precomputation",
+   "revocation accumulator",
+   "cryptographic benchmarking",
+   "simulated tenant workload",
+   "policy-update workload replay",
+   "penetration testing"
+  ],
+  "materials_and_substances": [
+   "clinical data",
+   "ciphertext",
+   "cryptographic key",
+   "access policy",
+   "audit data"
+  ],
+  "equipment_and_tools": [
+   "cryptographic benchmarking harness",
+   "simulated tenant environment",
+   "attribute-based encryption scheme",
+   "decentralised multi-authority scheme",
+   "revocation accumulator",
+   "pairing precomputation cache",
+   "row-level security"
+  ],
+  "measured_targets": [
+   {
+    "metric": "key generation time",
+    "value": "190",
+    "unit": "ms"
+   },
+   {
+    "metric": "revocation time",
+    "value": "4.1",
+    "unit": "s"
+   },
+   {
+    "metric": "key generation target",
+    "value": "200",
+    "unit": "ms"
+   },
+   {
+    "metric": "revocation target",
+    "value": "5",
+    "unit": "s"
+   },
+   {
+    "metric": "user scale",
+    "value": "100,000",
+    "unit": "users"
+   },
+   {
+    "metric": "tenant scale",
+    "value": "500",
+    "unit": "tenants"
+   },
+   {
+    "metric": "policy update re-encryption",
+    "value": "1.8",
+    "unit": "gb"
+   },
+   {
+    "metric": "key generation reduction",
+    "value": "21",
+    "unit": "x"
+   }
+  ],
+  "failures_and_iterations": [
+   "ciphertext-policy abe with re-encryption",
+   "multi-authority layer without precomputation",
+   "periodic rekeying"
+  ],
+  "outcomes": [
+   "190 ms key generation",
+   "4.1 s revocation",
+   "penetration testing pass",
+   "routine audit integration"
+  ]
+ }
+}

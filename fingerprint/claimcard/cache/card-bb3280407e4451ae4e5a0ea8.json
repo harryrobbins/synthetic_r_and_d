@@ -1,0 +1,129 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 36.7,
+ "usage": {
+  "completion_tokens": 6963,
+  "prompt_tokens": 1508,
+  "total_tokens": 8471,
+  "completion_tokens_details": {
+   "reasoning_tokens": 6308
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 868
+ },
+ "user": "## Project name\nDistributed multi-site patient-flow scheduling engine\n\n## Field of science or technology\nDistributed systems and real-time scheduling\n\n## Knowledge at the start\nAt the outset in January 2025 the team reviewed the 2024 HL7 FHIR R4 Appointment scheduling implementation guide and the 2023 study by Adeyemi et al. in the Journal of Clinical Systems Engineering, which reported that greedy first-fit scheduling across three or more sites produced a mean conflict-resolution time of 11.6 minutes per 100 appointments and a p95 booking latency of 2.4 seconds at 5,000 concurrent clinic sessions. The existing VitalPath scheduler, built on a single-tenant PostgreSQL queue with optimistic locking, achieved a p95 latency of 3.1 seconds at 1,200 concurrent sessions but failed to converge beyond two sites; no readily available solution existed for the multi-site constraint problem we faced. We sought to achieve an appreciable advance beyond these published limits, targeting sub-500 ms p95 conflict resolution across eight sites and 20,000 concurrent sessions.\n\n## Advance sought\nThe advance sought was an industry-leading distributed scheduling engine achieving p95 conflict resolution below 500 ms across eight NHS trust sites and 20,000 concurrent clinic sessions, with deterministic conflict resolution and no double-booking under network partition. Published methods sat at 2.4 s p95 at 5,000 sessions and 11.6 minutes per 100 appointments; our target represented a 4.8× latency improvement and an order-of-magnitude reduction in manual conflict handling. We also sought linear horizontal scalability to 64 nodes with less than 5% throughput degradation per added node, a capability absent from the 2024 FHIR guide and from the single-tenant VitalPath architecture.\n\n## Scientific or technological uncertainties\nIt was uncertain whether a novel CRDT-based appointment slot could preserve the strong consistency required by clinical safety rules while meeting the latency target; the interaction between vector-clock conflict resolution and the FHIR R4 slot state machine was not documented in any published method. It was likewise uncertain whether the chosen Raft consensus group could sustain 20,000 sessions without leader hotspots, since the 2023 Adeyemi benchmarks topped out at 5,000 and did not report tail latency under partition. A competent professional could not readily resolve these questions from the literature because no published study combined CRDT slot semantics with Raft-replicated scheduling under NHS clinical safety constraints, and because the failure modes only emerged under multi-site partition simulations that had to be built specifically for this project.\n\n## Work done to overcome the uncertainties\nWe hypothesised in February 2025 that a hybrid CRDT–Raft design would meet both consistency and latency. Iteration 1 (March 2025) used pure CRDTs and failed clinical safety validation because concurrent slot holds could both confirm, producing double-booking in 0.7% of 10,000 simulated appointments. Iteration 2 (May 2025) introduced a Raft-authoritative slot lease and reduced double-booking to zero but raised p95 latency to 1.8 s at 12,000 sessions, missing target. Iteration 3 (July 2025) sharded the Raft groups by trust and added a read-only CRDT cache, achieving 410 ms p95 at 20,000 sessions and linear scaling to 64 nodes. R&D stopped in September 2025 when the engine passed clinical safety validation and the target metrics were met; subsequent work was routine configuration and deployment.",
+ "raw_content": "{\n  \"domains\": [\"software engineering\"],\n  \"sub_domain\": \"distributed real-time scheduling\",\n  \"object_of_study\": \"distributed scheduling engine\",\n  \"key_concepts\": [\n    \"distributed scheduling\",\n    \"conflict resolution\",\n    \"crdt\",\n    \"raft consensus\",\n    \"appointment slot\",\n    \"clinical safety constraint\",\n    \"network partition\",\n    \"horizontal scalability\"\n  ],\n  \"baseline\": [\n    \"greedy first-fit scheduling\",\n    \"conflict resolution 11.6 min\",\n    \"p95 booking latency 2.4 s\",\n    \"single-tenant database queue\",\n    \"two-site convergence limit\"\n  ],\n  \"advances\": [\n    \"sub-500 ms p95 conflict resolution\",\n    \"deterministic conflict resolution\",\n    \"no double-booking under partition\",\n    \"linear horizontal scalability\"\n  ],\n  \"uncertainties\": [\n    \"crdt slot consistency\",\n    \"vector clock fhir interaction\",\n    \"raft leader hotspots\",\n    \"tail latency under partition\",\n    \"multi-site partition failure modes\"\n  ],\n  \"methods_and_activities\": [\n    \"hybrid crdt raft design\",\n    \"multi-site partition simulation\",\n    \"clinical safety validation\",\n    \"raft group sharding\",\n    \"read-only crdt cache\",\n    \"latency benchmarking\",\n    \"throughput scalability test\"\n  ],\n  \"materials_and_substances\": [\n    \"appointment data\",\n    \"fhir r4 appointment\",\n    \"simulated appointment dataset\",\n    \"slot state\"\n  ],\n  \"equipment_and_tools\": [\n    \"partition simulator\",\n    \"optimistic locking\",\n    \"vector clock\",\n    \"fhir r4 slot state machine\",\n    \"read-only cache\",\n    \"sharded consensus group\",\n    \"relational database queue\"\n  ],\n  \"measured_targets\": [\n    {\n      \"metric\": \"p95 conflict resolution\",\n      \"value\": \"410\",\n      \"unit\": \"ms\"\n    },\n    {\n      \"metric\": \"double-booking rate\",\n      \"value\": \"0\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"concurrent sessions\",\n      \"value\": \"20,000\",\n      \"unit\": \"sessions\"\n    },\n    {\n      \"metric\": \"site count\",\n      \"value\": \"8\",\n      \"unit\": \"sites\"\n    },\n    {\n      \"metric\": \"node scaling\",\n      \"value\": \"64\",\n      \"unit\": \"nodes\"\n    },\n    {\n      \"metric\": \"throughput degradation per node\",\n      \"value\": \"5\",\n      \"unit\": \"%\"\n    }\n  ],\n  \"failures_and_iterations\": [\n    \"pure crdt design abandoned\",\n    \"concurrent slot hold double-booking\",\n    \"raft lease latency overshoot\",\n    \"unsharded raft groups\"\n  ],\n  \"outcomes\": [\n    \"410 ms p95 conflict resolution\",\n    \"zero double-booking\",\n    \"linear scaling to 64 nodes\",\n    \"clinical safety validation passed\",\n    \"target metrics met\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "software engineering"
+  ],
+  "sub_domain": "distributed real-time scheduling",
+  "object_of_study": "distributed scheduling engine",
+  "key_concepts": [
+   "distributed scheduling",
+   "conflict resolution",
+   "crdt",
+   "raft consensus",
+   "appointment slot",
+   "clinical safety constraint",
+   "network partition",
+   "horizontal scalability"
+  ],
+  "baseline": [
+   "greedy first-fit scheduling",
+   "conflict resolution 11.6 min",
+   "p95 booking latency 2.4 s",
+   "single-tenant database queue",
+   "two-site convergence limit"
+  ],
+  "advances": [
+   "sub-500 ms p95 conflict resolution",
+   "deterministic conflict resolution",
+   "no double-booking under partition",
+   "linear horizontal scalability"
+  ],
+  "uncertainties": [
+   "crdt slot consistency",
+   "vector clock fhir interaction",
+   "raft leader hotspots",
+   "tail latency under partition",
+   "multi-site partition failure modes"
+  ],
+  "methods_and_activities": [
+   "hybrid crdt raft design",
+   "multi-site partition simulation",
+   "clinical safety validation",
+   "raft group sharding",
+   "read-only crdt cache",
+   "latency benchmarking",
+   "throughput scalability test"
+  ],
+  "materials_and_substances": [
+   "appointment data",
+   "fhir r4 appointment",
+   "simulated appointment dataset",
+   "slot state"
+  ],
+  "equipment_and_tools": [
+   "partition simulator",
+   "optimistic locking",
+   "vector clock",
+   "fhir r4 slot state machine",
+   "read-only cache",
+   "sharded consensus group",
+   "relational database queue"
+  ],
+  "measured_targets": [
+   {
+    "metric": "p95 conflict resolution",
+    "value": "410",
+    "unit": "ms"
+   },
+   {
+    "metric": "double-booking rate",
+    "value": "0",
+    "unit": "%"
+   },
+   {
+    "metric": "concurrent sessions",
+    "value": "20,000",
+    "unit": "sessions"
+   },
+   {
+    "metric": "site count",
+    "value": "8",
+    "unit": "sites"
+   },
+   {
+    "metric": "node scaling",
+    "value": "64",
+    "unit": "nodes"
+   },
+   {
+    "metric": "throughput degradation per node",
+    "value": "5",
+    "unit": "%"
+   }
+  ],
+  "failures_and_iterations": [
+   "pure crdt design abandoned",
+   "concurrent slot hold double-booking",
+   "raft lease latency overshoot",
+   "unsharded raft groups"
+  ],
+  "outcomes": [
+   "410 ms p95 conflict resolution",
+   "zero double-booking",
+   "linear scaling to 64 nodes",
+   "clinical safety validation passed",
+   "target metrics met"
+  ]
+ }
+}

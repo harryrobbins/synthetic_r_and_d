@@ -1,0 +1,141 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 60.5,
+ "usage": {
+  "completion_tokens": 11596,
+  "prompt_tokens": 1738,
+  "total_tokens": 13334,
+  "completion_tokens_details": {
+   "reasoning_tokens": 10831
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 1098
+ },
+ "user": "## Project name\nChronoseal five-channel settlement matching with replay verification\n\n## Field of science or technology\nEngineering of distributed systems, with emphasis on consensus protocol construction, deterministic event replay, and compressed-log methods used to reconcile financial ledgers.\n\n## Knowledge at the start\nBy November 2024, our Oakmere matching platform handled about 1,850 messages each second on every shard, spanning three payment channels. On an internal benchmark rig, a 14-day production-traffic replay gave a p99 settlement delay of 4.2 seconds. Posting serialisation relied on QuillDB advisory locks, while exactly-once delivery came from NimbusLog 3.6 transactional producers. A 2023 independent fault-tolerance review found that broker fencing during network partitions could break those exactly-once guarantees; our own injected-fault experiments generated duplicate postings at 0.014%. According to the 2014 Raft paper by Ongaro and Ousterhout, a leader round trip must precede commit; on our eastern-US test setup this cost 9 ms, whereas same-day reconciliation runs for the UK instant-payment scheme allowed only 5 ms. ISO 20022 pacs.008 traffic from our two biggest clients reached a five-channel peak fan-in. At such rates, we had measured neither how checkpointed deterministic replay behaves alongside log compaction nor any published benchmark that combined both mechanisms.\n\n## Advance sought\nThe target was a matching engine able to carry 12,000 messages per second on each shard over five payment channels, keeping p99 settlement delay at or under 1.0 second. It also had to rebuild the same ledger from a compacted log after any one node failed within 900 milliseconds, and to record no duplicate postings over a 200-run injected-fault suite. Relative to the November 2024 starting point, that meant 6.5 times the throughput, one quarter of the settlement delay, and removal of the 0.014% duplicate-posting rate. We treated determinism as an operational test: replaying one 30-day message interval twice—once from a complete log and once from a log truncated at a checkpoint—had to yield byte-identical posting order and equal balance aggregates at each 60-second boundary. Another requirement was that losing the consensus leader must not pause reconciliation of in-flight UK instant-payment batches, a guarantee the advisory-lock design could not provide.\n\n## Scientific or technological uncertainties\nNeither the literature nor vendor material showed how Raft log compaction and deterministic replay checkpoints interact once message rates exceed approximately 2,000 per second. Benchmarks for individual components do exist—NimbusLog throughput, Raft commit-latency studies, and CRDT convergence proofs—but none published combined them with the tail behaviour of idempotency-key deduplication when clocks skew across regions; that is exactly where our duplicate postings appeared. A second open question was whether CRDT-based balance aggregation could converge quickly enough for reconciliation queries while meeting the evidence-retention standards our clients' auditors demand for UK instant-payment postings. Because idempotency keys come from clients and their collision pattern is not stationary, the convergence bound for an increment-only counter under our key distribution could not be derived analytically. The safe checkpoint interval—the crossing point of compaction cost and replay cost—also depended on the payment-channel mix and could not be forecast without measurement.\n\n## Work done to overcome the uncertainties\nBetween January and October 2025 we ran three candidate approaches. The first proposed shard-local rebuilding from a compacted Raft log, with Merkle checkpoints taken every 5,000 entries, so a restarted node could recover without replaying everything. Injected faults on 14 February 2025 disproved it: compaction collided with the snapshot barrier, and 3 out of 200 runs diverged. The second, a two-tier arrangement that split Raft ordering from a per-shard sequencer, achieved 4,100 messages per second by 30 May 2025—an improvement on baseline, but far below target. From 11 July 2025, the third dropped per-shard sequencers in favour of pipelined commit, adaptive batching, and a monotonic idempotency-key window. It reached 9,600 messages per second on 4 September 2025, then 12,400 with p99 delay of 0.8 seconds on 17 October 2025, and showed no divergence across 200 injected-fault runs. Development ended on 31 October 2025; documentation, hardening, and a phased release from November 2025 were ordinary engineering.",
+ "raw_content": "{\n  \"domains\": [\"software engineering\"],\n  \"sub_domain\": \"distributed consensus\",\n  \"object_of_study\": \"settlement matching engine\",\n  \"key_concepts\": [\n    \"distributed consensus\",\n    \"deterministic replay\",\n    \"log compaction\",\n    \"exactly-once delivery\",\n    \"idempotency-key deduplication\",\n    \"crdt balance aggregation\",\n    \"leader failover\",\n    \"payment settlement\"\n  ],\n  \"baseline\": [\n    \"advisory-lock posting serialisation\",\n    \"transactional producer exactly-once delivery\",\n    \"broker fencing under partition\",\n    \"p99 settlement delay 4.2 second\",\n    \"duplicate posting rate 0.014%\"\n  ],\n  \"advances\": [\n    \"five-channel shard throughput\",\n    \"sub-second p99 settlement\",\n    \"checkpointed compacted-log replay\",\n    \"leader-loss reconciliation continuity\"\n  ],\n  \"uncertainties\": [\n    \"raft compaction and replay interaction\",\n    \"idempotency-key deduplication tail latency\",\n    \"cross-region clock skew\",\n    \"crdt reconciliation convergence\",\n    \"safe checkpoint interval\"\n  ],\n  \"methods_and_activities\": [\n    \"injected-fault testing\",\n    \"production-traffic replay\",\n    \"deterministic replay\",\n    \"log compaction\",\n    \"hash checkpointing\",\n    \"pipelined commit\",\n    \"adaptive batching\",\n    \"monotonic idempotency-key window\"\n  ],\n  \"materials_and_substances\": [\n    \"payment message stream\",\n    \"compacted log\",\n    \"checkpoint snapshot\",\n    \"idempotency key\",\n    \"balance aggregate\",\n    \"financial ledger\",\n    \"production traffic trace\"\n  ],\n  \"equipment_and_tools\": [\n    \"raft consensus\",\n    \"crdt counter\",\n    \"hash tree\",\n    \"replay harness\",\n    \"fault injector\",\n    \"benchmark rig\",\n    \"advisory lock\",\n    \"message broker\"\n  ],\n  \"measured_targets\": [\n    {\n      \"metric\": \"target shard throughput\",\n      \"value\": \"12,000\",\n      \"unit\": \"message per second\"\n    },\n    {\n      \"metric\": \"target p99 settlement delay\",\n      \"value\": \"1.0\",\n      \"unit\": \"second\"\n    },\n    {\n      \"metric\": \"recovery time\",\n      \"value\": \"900\",\n      \"unit\": \"millisecond\"\n    },\n    {\n      \"metric\": \"fault-suite run\",\n      \"value\": \"200\",\n      \"unit\": \"run\"\n    },\n    {\n      \"metric\": \"duplicate posting rate\",\n      \"value\": \"0.014\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"achieved shard throughput\",\n      \"value\": \"12,400\",\n      \"unit\": \"message per second\"\n    },\n    {\n      \"metric\": \"achieved p99 settlement delay\",\n      \"value\": \"0.8\",\n      \"unit\": \"second\"\n    }\n  ],\n  \"failures_and_iterations\": [\n    \"shard-local compacted-log rebuild\",\n    \"hash checkpoint rebuild\",\n    \"snapshot barrier collision\",\n    \"two-tier raft sequencer\",\n    \"throughput below target\",\n    \"replay divergence under injection\"\n  ],\n  \"outcomes\": [\n    \"shard throughput 12,400\",\n    \"p99 delay 0.8 second\",\n    \"zero duplicate posting\",\n    \"byte-identical compacted-log replay\",\n    \"leader-loss reconciliation continuity\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "software engineering"
+  ],
+  "sub_domain": "distributed consensus",
+  "object_of_study": "settlement matching engine",
+  "key_concepts": [
+   "distributed consensus",
+   "deterministic replay",
+   "log compaction",
+   "exactly-once delivery",
+   "idempotency-key deduplication",
+   "crdt balance aggregation",
+   "leader failover",
+   "payment settlement"
+  ],
+  "baseline": [
+   "advisory-lock posting serialisation",
+   "transactional producer exactly-once delivery",
+   "broker fencing under partition",
+   "p99 settlement delay 4.2 second",
+   "duplicate posting rate 0.014%"
+  ],
+  "advances": [
+   "five-channel shard throughput",
+   "sub-second p99 settlement",
+   "checkpointed compacted-log replay",
+   "leader-loss reconciliation continuity"
+  ],
+  "uncertainties": [
+   "raft compaction and replay interaction",
+   "idempotency-key deduplication tail latency",
+   "cross-region clock skew",
+   "crdt reconciliation convergence",
+   "safe checkpoint interval"
+  ],
+  "methods_and_activities": [
+   "injected-fault testing",
+   "production-traffic replay",
+   "deterministic replay",
+   "log compaction",
+   "hash checkpointing",
+   "pipelined commit",
+   "adaptive batching",
+   "monotonic idempotency-key window"
+  ],
+  "materials_and_substances": [
+   "payment message stream",
+   "compacted log",
+   "checkpoint snapshot",
+   "idempotency key",
+   "balance aggregate",
+   "financial ledger",
+   "production traffic trace"
+  ],
+  "equipment_and_tools": [
+   "raft consensus",
+   "crdt counter",
+   "hash tree",
+   "replay harness",
+   "fault injector",
+   "benchmark rig",
+   "advisory lock",
+   "message broker"
+  ],
+  "measured_targets": [
+   {
+    "metric": "target shard throughput",
+    "value": "12,000",
+    "unit": "message per second"
+   },
+   {
+    "metric": "target p99 settlement delay",
+    "value": "1.0",
+    "unit": "second"
+   },
+   {
+    "metric": "recovery time",
+    "value": "900",
+    "unit": "millisecond"
+   },
+   {
+    "metric": "fault-suite run",
+    "value": "200",
+    "unit": "run"
+   },
+   {
+    "metric": "duplicate posting rate",
+    "value": "0.014",
+    "unit": "%"
+   },
+   {
+    "metric": "achieved shard throughput",
+    "value": "12,400",
+    "unit": "message per second"
+   },
+   {
+    "metric": "achieved p99 settlement delay",
+    "value": "0.8",
+    "unit": "second"
+   }
+  ],
+  "failures_and_iterations": [
+   "shard-local compacted-log rebuild",
+   "hash checkpoint rebuild",
+   "snapshot barrier collision",
+   "two-tier raft sequencer",
+   "throughput below target",
+   "replay divergence under injection"
+  ],
+  "outcomes": [
+   "shard throughput 12,400",
+   "p99 delay 0.8 second",
+   "zero duplicate posting",
+   "byte-identical compacted-log replay",
+   "leader-loss reconciliation continuity"
+  ]
+ }
+}

@@ -1,0 +1,146 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 77.6,
+ "usage": {
+  "completion_tokens": 10644,
+  "prompt_tokens": 1764,
+  "total_tokens": 12408,
+  "completion_tokens_details": {
+   "reasoning_tokens": 9860
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 1124
+ },
+ "user": "## Project name\nProject Kestrel: cross-jurisdictional regulatory change impact mapping\n\n## Field of science or technology\nNatural language processing and machine learning applied to legal and regulatory text\n\n## Knowledge at the start\nWhen the accounting period opened in August 2023 we held a working contract-analysis prototype (PRJ-CA-17), built on a fine-tuned open-source language model with a rules engine for clause classification. Baseline testing in July 2023 on an internal corpus of 4,200 documents returned 0.71 F1 for clause extraction, but recall on obligations introduced by amendments spanning two or more instruments was only 48%. Regulatory change tracking at that point depended on keyword alerts and analyst triage; in a timed exercise analysts averaged 37 minutes per instrument to identify affected clauses, with wide variation between analysts. Published legal retrieval benchmarks reported strong results for single-jurisdiction retrieval, but offered no dependable method for mapping cross-jurisdictional amendments onto specific contractual obligations. We had no validated way of propagating a change in one regime — an update to the UK money-laundering regulations, say — through to the affected clauses of third-country supply contracts. The baseline was therefore part extractor, part manual process, and there was no integrated impact map.\n\n## Advance sought\nThe project set out to move from that July 2023 baseline to a system able, by the end of the period, to process a set of regulatory instruments across three jurisdictions (UK, EU and Singapore) and produce an auditable impact map linking each material change to the contract clauses it affects. The advance we sought was specific: recall of at least 85% on a held-out set of 300 manually curated novel obligations while holding precision at or above 0.80, and a reduction in analyst review time for a 60-instrument batch from 37 minutes per instrument to under 12 minutes. We also wanted a deterministic, versioned mapping layer able to reproduce identical clause-to-obligation links for a given instrument version, together with an audit trail. This was not a general-purpose chatbot or a search interface; the advance lay in combining cross-jurisdictional obligation extraction, amendment propagation and reproducible impact mapping in a single pipeline. Success would be shown by benchmark runs against an independent labelled set and by a shadow-mode pilot with the compliance operations team.\n\n## Scientific or technological uncertainties\nAt the outset we did not know whether a transformer-based extractor trained mainly on English contract language would generalise to EU and Singapore regulatory drafting without a substantial new labelled corpus, given that obligation phrasing and modality differ ('shall ensure' against 'must take reasonable steps'). Nor was it clear that graph-based propagation of amendments could be made deterministic enough for audit, where instruments reference one another through exceptions and transitional provisions. A further uncertainty was how to reconcile the same legal entity or obligation concept appearing under different identifiers across instruments without inflating false positives; published work on legal named-entity recognition gave no clear guidance on cross-jurisdictional entity alignment at the precision we required. Finally, we did not know whether the rule-evaluation engine could scale to a 100,000-clause corpus within existing pipeline latency, since earlier prototypes had been tested only on 4,200 documents. These were technical uncertainties that neither reading standards nor selecting an off-the-shelf product could resolve.\n\n## Work done to overcome the uncertainties\nWork started in August 2023 on the hypothesis that a two-stage approach — obligation extraction followed by graph-based linking — would outperform a single end-to-end model. By October 2023 we had built a labelled set of 1,100 obligations from UK and EU instruments and run four extraction architectures on a licensed distributed experiment and simulation environment (Corvane Analysis Suite), which the engineering team also used from August 2023 to stress-test the rule-evaluation engine at 100,000-clause scale and to profile pipeline latency; the best single-stage model reached 76% recall in November 2023, but precision fell to 0.68 once Singapore instruments were added. In January 2024 a jurisdiction-aware adapter layer and a deterministic rule-evaluation pass lifted recall to 82%, though the simulation runs exposed non-deterministic ordering in the graph traversal. We reworked the traversal to use stable sorting and versioned edges by March 2024, with further load profiling in February 2024. A shadow-mode pilot in May 2024 on a 60-instrument batch showed 15 minutes per instrument, short of the 12-minute target. A June 2024 iteration adding entity alignment heuristics reached 86% recall and 0.81 precision on the held-out set, with pilot time down to 13 minutes. R&D stopped in July 2024 once the pipeline met both thresholds; the remaining work was production hardening.",
+ "raw_content": "{\n  \"domains\": [\n    \"data science and machine learning\"\n  ],\n  \"sub_domain\": \"regulatory text analysis\",\n  \"object_of_study\": \"regulatory impact mapping system\",\n  \"key_concepts\": [\n    \"cross-jurisdictional obligation extraction\",\n    \"amendment propagation\",\n    \"deterministic graph traversal\",\n    \"clause-to-obligation mapping\",\n    \"jurisdiction-aware adapter\",\n    \"entity alignment\",\n    \"rule-evaluation engine\",\n    \"versioned mapping layer\"\n  ],\n  \"baseline\": [\n    \"fine-tuned language model\",\n    \"rule-based clause classification\",\n    \"keyword alert triage\",\n    \"amendment obligation recall 48 percent\",\n    \"review time 37 minutes\"\n  ],\n  \"advances\": [\n    \"cross-jurisdictional obligation extraction\",\n    \"amendment propagation\",\n    \"deterministic impact mapping\",\n    \"auditable clause-to-obligation links\"\n  ],\n  \"uncertainties\": [\n    \"cross-jurisdiction drafting generalisation\",\n    \"deterministic amendment propagation\",\n    \"cross-jurisdictional entity alignment\",\n    \"concept reconciliation false positives\",\n    \"rule-engine scaling to 100000 clauses\"\n  ],\n  \"methods_and_activities\": [\n    \"two-stage extraction\",\n    \"graph-based linking\",\n    \"corpus annotation\",\n    \"jurisdiction-aware adapter\",\n    \"deterministic rule evaluation\",\n    \"stable sorted graph traversal\",\n    \"entity alignment heuristic\",\n    \"shadow-mode pilot\"\n  ],\n  \"materials_and_substances\": [\n    \"regulatory text\",\n    \"contract clause\",\n    \"labelled obligation set\",\n    \"legal instrument corpus\",\n    \"held-out obligation set\",\n    \"100000-clause corpus\",\n    \"60-instrument batch\",\n    \"internal contract corpus\"\n  ],\n  \"equipment_and_tools\": [\n    \"transformer language model\",\n    \"clause classification rules\",\n    \"distributed simulation environment\",\n    \"graph traversal algorithm\",\n    \"rule-evaluation engine\",\n    \"stable sorting\",\n    \"versioned edge\"\n  ],\n  \"measured_targets\": [\n    {\n      \"metric\": \"target obligation recall\",\n      \"value\": \"85\",\n      \"unit\": \"percent\"\n    },\n    {\n      \"metric\": \"target obligation precision\",\n      \"value\": \"0.80\",\n      \"unit\": \"\"\n    },\n    {\n      \"metric\": \"target review time\",\n      \"value\": \"12\",\n      \"unit\": \"minute\"\n    },\n    {\n      \"metric\": \"achieved obligation recall\",\n      \"value\": \"86\",\n      \"unit\": \"percent\"\n    },\n    {\n      \"metric\": \"achieved obligation precision\",\n      \"value\": \"0.81\",\n      \"unit\": \"\"\n    },\n    {\n      \"metric\": \"achieved review time\",\n      \"value\": \"13\",\n      \"unit\": \"minute\"\n    },\n    {\n      \"metric\": \"pilot batch size\",\n      \"value\": \"60\",\n      \"unit\": \"instrument\"\n    },\n    {\n      \"metric\": \"corpus scale\",\n      \"value\": \"100000\",\n      \"unit\": \"clause\"\n    }\n  ],\n  \"failures_and_iterations\": [\n    \"single-stage extraction underperformed\",\n    \"non-deterministic graph traversal\",\n    \"15-minute pilot shortfall\",\n    \"entity alignment heuristic added\",\n    \"stable sorting revision\",\n    \"versioned edge revision\"\n  ],\n  \"outcomes\": [\n    \"obligation recall 86 percent\",\n    \"obligation precision 0.81\",\n    \"review time 13 minutes\",\n    \"deterministic versioned mapping\",\n    \"production hardening remaining\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "data science and machine learning"
+  ],
+  "sub_domain": "regulatory text analysis",
+  "object_of_study": "regulatory impact mapping system",
+  "key_concepts": [
+   "cross-jurisdictional obligation extraction",
+   "amendment propagation",
+   "deterministic graph traversal",
+   "clause-to-obligation mapping",
+   "jurisdiction-aware adapter",
+   "entity alignment",
+   "rule-evaluation engine",
+   "versioned mapping layer"
+  ],
+  "baseline": [
+   "fine-tuned language model",
+   "rule-based clause classification",
+   "keyword alert triage",
+   "amendment obligation recall 48 percent",
+   "review time 37 minutes"
+  ],
+  "advances": [
+   "cross-jurisdictional obligation extraction",
+   "amendment propagation",
+   "deterministic impact mapping",
+   "auditable clause-to-obligation links"
+  ],
+  "uncertainties": [
+   "cross-jurisdiction drafting generalisation",
+   "deterministic amendment propagation",
+   "cross-jurisdictional entity alignment",
+   "concept reconciliation false positives",
+   "rule-engine scaling to 100000 clauses"
+  ],
+  "methods_and_activities": [
+   "two-stage extraction",
+   "graph-based linking",
+   "corpus annotation",
+   "jurisdiction-aware adapter",
+   "deterministic rule evaluation",
+   "stable sorted graph traversal",
+   "entity alignment heuristic",
+   "shadow-mode pilot"
+  ],
+  "materials_and_substances": [
+   "regulatory text",
+   "contract clause",
+   "labelled obligation set",
+   "legal instrument corpus",
+   "held-out obligation set",
+   "100000-clause corpus",
+   "60-instrument batch",
+   "internal contract corpus"
+  ],
+  "equipment_and_tools": [
+   "transformer language model",
+   "clause classification rules",
+   "distributed simulation environment",
+   "graph traversal algorithm",
+   "rule-evaluation engine",
+   "stable sorting",
+   "versioned edge"
+  ],
+  "measured_targets": [
+   {
+    "metric": "target obligation recall",
+    "value": "85",
+    "unit": "percent"
+   },
+   {
+    "metric": "target obligation precision",
+    "value": "0.80",
+    "unit": ""
+   },
+   {
+    "metric": "target review time",
+    "value": "12",
+    "unit": "minute"
+   },
+   {
+    "metric": "achieved obligation recall",
+    "value": "86",
+    "unit": "percent"
+   },
+   {
+    "metric": "achieved obligation precision",
+    "value": "0.81",
+    "unit": ""
+   },
+   {
+    "metric": "achieved review time",
+    "value": "13",
+    "unit": "minute"
+   },
+   {
+    "metric": "pilot batch size",
+    "value": "60",
+    "unit": "instrument"
+   },
+   {
+    "metric": "corpus scale",
+    "value": "100000",
+    "unit": "clause"
+   }
+  ],
+  "failures_and_iterations": [
+   "single-stage extraction underperformed",
+   "non-deterministic graph traversal",
+   "15-minute pilot shortfall",
+   "entity alignment heuristic added",
+   "stable sorting revision",
+   "versioned edge revision"
+  ],
+  "outcomes": [
+   "obligation recall 86 percent",
+   "obligation precision 0.81",
+   "review time 13 minutes",
+   "deterministic versioned mapping",
+   "production hardening remaining"
+  ]
+ }
+}

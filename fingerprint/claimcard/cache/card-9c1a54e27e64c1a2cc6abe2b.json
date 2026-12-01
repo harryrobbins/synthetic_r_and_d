@@ -1,0 +1,148 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 50.5,
+ "usage": {
+  "completion_tokens": 9994,
+  "prompt_tokens": 1622,
+  "total_tokens": 11616,
+  "completion_tokens_details": {
+   "reasoning_tokens": 9245
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 982
+ },
+ "user": "## Project name\nBrindlewick Halo AI Energy Optimisation Programme\n\n## Field of science or technology\nComputer science, machine learning and IoT sensor fusion for commercial building energy management\n\n## Knowledge at the start\nAt the start of the programme in December 2024, our team had a working prototype of a building telemetry dashboard and experience integrating Modbus and MQTT sensors across a small portfolio. Commercial building energy management was dominated by rule-based BMS scheduling and static setpoints; published building-services guidance offered general control strategies but no open, validated method for combining occupancy, weather and sub-metered energy data into a single optimisation loop. Vendor platforms we reviewed used proprietary algorithms and typically reported single-digit to low-double-digit savings in controlled pilots, but their data models were closed and not transferable to our estate. We had not previously built a closed-loop recommender that could operate across mixed HVAC plant, nor had we fused high-frequency sensor streams with billing-grade meter data at portfolio scale. The baseline was therefore a mixture of manual schedules, monthly reporting and a bespoke dashboard, with no proven route to automated, room-level optimisation.\n\n## Advance sought\nThe advance sought was a bespoke, cutting-edge platform that could ingest live building telemetry, fuse sensor streams and proprietary AI models, and generate HVAC control recommendations that reduced energy use by 18–25% against the December 2024 baseline while keeping predicted mean vote (PMV) comfort within ±0.5. The platform had to operate across at least three plant archetypes (variable air volume, fan coil and radiator systems) and support 500 concurrent building gateways with sub-minute data latency. We aimed to demonstrate a closed-loop optimisation service that could be deployed to live customer buildings, including production hosting, and that would learn from operator feedback without destabilising plant. The roadmap also covered automated fault detection, tariff-aware scheduling and a customer-facing savings dashboard. Success would be measured by measured energy reduction, comfort compliance, gateway uptime above 99.5% and a reduction in manual commissioning effort. This was a substantial advance beyond static schedules and dashboard-only analytics, and it required new models, data pipelines and operational tooling to be developed together.\n\n## Scientific or technological uncertainties\nA central uncertainty was whether the sensor-fusion and proprietary AI approach could achieve the targeted energy savings without compromising occupant comfort across the varied plant we serviced. It was unclear whether low-cost IoT sensors would provide sufficient data quality, or whether missing and drifting readings would force a more expensive metering upgrade. We did not know whether a single model could generalise across VAV, fan coil and radiator systems, or whether each archetype would need separate training and commissioning. There was also uncertainty about whether the platform could be achieved within the time and budget set by our product roadmap and customer commitments, particularly given the need to host production workloads for live customers while models were still being tuned. Finally, we were unsure how operators would respond to automated recommendations and whether the feedback loop could be made safe and predictable in real buildings.\n\n## Work done to overcome the uncertainties\nWe began in January 2025 with the hypothesis that a gradient-boosted model using occupancy, weather and sub-metered electricity would outperform static schedules. The first fusion prototype, tested in March 2025 on two pilot buildings, failed to beat the baseline because sensor timestamps drifted and occupancy counts were noisy. We rebuilt the ingestion layer with a bespoke time-alignment service and added Kalman filtering for temperature and CO2 streams; a second iteration in June 2025 achieved 12% savings on one site but only 4% on another, showing poor generalisation. We then split the model into plant-specific feature sets and introduced a safety envelope that constrained setpoint changes. In September 2025 a third iteration reached 19% savings across three archetypes with PMV within ±0.4. Throughout this work we ran production hosting for live customers as part of the programme, using their telemetry to test the pipeline and deployment tooling. By October 2025 the optimisation loop was stable and the remaining work moved to routine monitoring and customer onboarding.",
+ "raw_content": "{\n  \"domains\": [\n    \"data science and machine learning\",\n    \"energy and clean technology\"\n  ],\n  \"sub_domain\": \"building energy management\",\n  \"object_of_study\": \"building energy optimisation system\",\n  \"key_concepts\": [\n    \"building energy optimisation\",\n    \"hvac control\",\n    \"sensor fusion\",\n    \"gradient boosted tree\",\n    \"kalman filtering\",\n    \"predicted mean vote\",\n    \"closed-loop optimisation\",\n    \"iot telemetry\"\n  ],\n  \"baseline\": [\n    \"rule-based bms scheduling\",\n    \"static setpoint control\",\n    \"manual schedule\",\n    \"monthly reporting\",\n    \"no validated optimisation method\"\n  ],\n  \"advances\": [\n    \"energy reduction 18-25 percent\",\n    \"pmv comfort limit\",\n    \"cross-archetype hvac optimisation\",\n    \"operator feedback safety\"\n  ],\n  \"uncertainties\": [\n    \"energy saving versus comfort\",\n    \"iot sensor data quality\",\n    \"sensor drift and missing readings\",\n    \"model generalisation across hvac archetypes\",\n    \"operator response to recommendation\"\n  ],\n  \"methods_and_activities\": [\n    \"sensor fusion\",\n    \"gradient boosted tree\",\n    \"kalman filtering\",\n    \"time alignment\",\n    \"plant-specific feature set\",\n    \"setpoint safety envelope\",\n    \"closed-loop optimisation\",\n    \"pilot building testing\"\n  ],\n  \"materials_and_substances\": [\n    \"building telemetry\",\n    \"occupancy data\",\n    \"weather data\",\n    \"sub-metered electricity data\",\n    \"temperature sensor data\",\n    \"co2 sensor data\",\n    \"billing-grade meter data\",\n    \"hvac plant data\"\n  ],\n  \"equipment_and_tools\": [\n    \"gradient boosted tree\",\n    \"kalman filter\",\n    \"modbus sensor\",\n    \"mqtt sensor\",\n    \"iot gateway\",\n    \"bms\",\n    \"telemetry dashboard\",\n    \"telemetry pipeline\"\n  ],\n  \"measured_targets\": [\n    {\n      \"metric\": \"energy reduction target\",\n      \"value\": \"18-25\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"energy reduction achieved\",\n      \"value\": \"19\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"pmv deviation\",\n      \"value\": \"0.4\",\n      \"unit\": \"\"\n    },\n    {\n      \"metric\": \"pmv limit\",\n      \"value\": \"0.5\",\n      \"unit\": \"\"\n    },\n    {\n      \"metric\": \"gateway uptime\",\n      \"value\": \"99.5\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"concurrent gateway\",\n      \"value\": \"500\",\n      \"unit\": \"count\"\n    },\n    {\n      \"metric\": \"sub-minute data latency\",\n      \"value\": \"\",\n      \"unit\": \"\"\n    },\n    {\n      \"metric\": \"plant archetype\",\n      \"value\": \"3\",\n      \"unit\": \"count\"\n    }\n  ],\n  \"failures_and_iterations\": [\n    \"first fusion prototype abandoned\",\n    \"timestamp drift\",\n    \"noisy occupancy count\",\n    \"single cross-plant model revised\",\n    \"plant-specific feature set adopted\",\n    \"setpoint safety envelope added\"\n  ],\n  \"outcomes\": [\n    \"19 percent energy saving\",\n    \"pmv deviation 0.4\",\n    \"cross-archetype optimisation\",\n    \"closed-loop operation\",\n    \"live building production hosting\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "data science and machine learning",
+   "energy and clean technology"
+  ],
+  "sub_domain": "building energy management",
+  "object_of_study": "building energy optimisation system",
+  "key_concepts": [
+   "building energy optimisation",
+   "hvac control",
+   "sensor fusion",
+   "gradient boosted tree",
+   "kalman filtering",
+   "predicted mean vote",
+   "closed-loop optimisation",
+   "iot telemetry"
+  ],
+  "baseline": [
+   "rule-based bms scheduling",
+   "static setpoint control",
+   "manual schedule",
+   "monthly reporting",
+   "no validated optimisation method"
+  ],
+  "advances": [
+   "energy reduction 18-25 percent",
+   "pmv comfort limit",
+   "cross-archetype hvac optimisation",
+   "operator feedback safety"
+  ],
+  "uncertainties": [
+   "energy saving versus comfort",
+   "iot sensor data quality",
+   "sensor drift and missing readings",
+   "model generalisation across hvac archetypes",
+   "operator response to recommendation"
+  ],
+  "methods_and_activities": [
+   "sensor fusion",
+   "gradient boosted tree",
+   "kalman filtering",
+   "time alignment",
+   "plant-specific feature set",
+   "setpoint safety envelope",
+   "closed-loop optimisation",
+   "pilot building testing"
+  ],
+  "materials_and_substances": [
+   "building telemetry",
+   "occupancy data",
+   "weather data",
+   "sub-metered electricity data",
+   "temperature sensor data",
+   "co2 sensor data",
+   "billing-grade meter data",
+   "hvac plant data"
+  ],
+  "equipment_and_tools": [
+   "gradient boosted tree",
+   "kalman filter",
+   "modbus sensor",
+   "mqtt sensor",
+   "iot gateway",
+   "bms",
+   "telemetry dashboard",
+   "telemetry pipeline"
+  ],
+  "measured_targets": [
+   {
+    "metric": "energy reduction target",
+    "value": "18-25",
+    "unit": "%"
+   },
+   {
+    "metric": "energy reduction achieved",
+    "value": "19",
+    "unit": "%"
+   },
+   {
+    "metric": "pmv deviation",
+    "value": "0.4",
+    "unit": ""
+   },
+   {
+    "metric": "pmv limit",
+    "value": "0.5",
+    "unit": ""
+   },
+   {
+    "metric": "gateway uptime",
+    "value": "99.5",
+    "unit": "%"
+   },
+   {
+    "metric": "concurrent gateway",
+    "value": "500",
+    "unit": "count"
+   },
+   {
+    "metric": "sub-minute data latency",
+    "value": "",
+    "unit": ""
+   },
+   {
+    "metric": "plant archetype",
+    "value": "3",
+    "unit": "count"
+   }
+  ],
+  "failures_and_iterations": [
+   "first fusion prototype abandoned",
+   "timestamp drift",
+   "noisy occupancy count",
+   "single cross-plant model revised",
+   "plant-specific feature set adopted",
+   "setpoint safety envelope added"
+  ],
+  "outcomes": [
+   "19 percent energy saving",
+   "pmv deviation 0.4",
+   "cross-archetype optimisation",
+   "closed-loop operation",
+   "live building production hosting"
+  ]
+ }
+}

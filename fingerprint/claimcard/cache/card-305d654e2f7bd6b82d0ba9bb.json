@@ -1,0 +1,144 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 26.7,
+ "usage": {
+  "completion_tokens": 5246,
+  "prompt_tokens": 1649,
+  "total_tokens": 6895,
+  "completion_tokens_details": {
+   "reasoning_tokens": 4512
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 1009
+ },
+ "user": "## Project name\nElastic Query Speedup for a Mixed-Format Streaming Data Reservoir\n\n## Field of science or technology\nParallel query execution and real-time data systems\n\n## Knowledge at the start\nWhen work began (4 March in 2024), the group combined public benchmark results for open-source event-stream engines and parallel SQL systems with the firm's hands-on operational history of its Nimbus Flow Reservoir. Common industry practice kept distinct real-time and historical query routes, refreshing precomputed views at set intervals. Literature on incremental view upkeep suggested join-intensive tasks were feasible, yet actual performance boundaries for mixed-format pipelines remained poorly documented: in ordinary open-source deployments, start-to-finish latency stayed at a few seconds while throughput held in the tens of thousands of events each second, and optimizer expense rose steeply once schema-flexible records were joined with relational tables. During February 2024 the group had mapped baseline performance in a controlled harness, identifying state volume, checkpoint frequency and skew mitigation as the main influences. Components already present in Nimbus gave a reference point against which improvements could be measured.\n\n## Advance sought\nWhat the team aimed to deliver was a single speed-up layer inside Nimbus that could answer simultaneous real-time and historical requests over identical reservoir tables, with neither duplicated data nor separate engine settings. Success meant a measurable capability gap against March 2024 reference measurements: a 95th-percentile start-to-finish latency at or below 300 ms for a blended load running at 80,000 events each second, including table joins and filters on schema-flexible fields, while handling twenty simultaneous analytical requests and restoring state in no more than 90 seconds after an intentional node outage. The team also wanted to cut optimizer overhead so that interactive one-off analytical requests finished in under two seconds against a 5 TB table. This was beyond ordinary configuration tuning: it demanded fresh techniques for dividing state, dynamically planning queries and keeping real-time and historical views consistent. The expected result was a working demonstrator, measurable on the same reference rig, which could later pass to production engineers for hardening.\n\n## Scientific or technological uncertainties\nFour unresolved points could not be settled from prior publications or the firm's earlier work. A primary unknown was whether one shared state store could uphold the tight latency promises needed by real-time joins while also offering the snapshot isolation that lengthy analytical requests require; how checkpoint barriers and optimizer decisions interact when data is skewed remained unmeasured for mixed-format pipelines. Another question was whether dynamic partitioning could hold optimizer expense in check as schema-flexible records changed shape substantially, since current costing methods relied on more uniform relational statistics. Restoration behaviour of a merged real-time and historical view was also uncertain: the volume of state needing reconstruction after losing a node was unknown, as was whether the 90-second goal was reachable without surplus capacity. Finally, the team could not predict whether its chosen approach would remain correct when delayed events altered historical summaries. Experiments were necessary because no documentation defined where stable and unstable settings lay for these combined workloads.\n\n## Work done to overcome the uncertainties\nThe group ran a planned sequence of experiments to test explicit hypotheses. Between 8 April and 17 May in 2024, it examined whether dividing state across partitions and aligning checkpoints to barriers would let real-time and analytical requests share storage with limited contention. Initial trials under skew missed the p95 goal of 300 ms, peaking at 1.4 seconds at 60,000 events each second; the partitioner was therefore rebuilt and a sketch-driven skew monitor added. From 3 June through 26 July in 2024, dynamic query planning was trialled on records with changing schemas. Plans became unstable whenever schema-flexible columns altered their cardinality, so a size-capped statistics cache was introduced. Recovery tests run between 5 August and 20 September in 2024 recorded a full rebuild of 210 seconds; incremental snapshots brought restoration down to 84 seconds in the last trials. Consumable materials used during these trials were consumed in the R&D activity. The demonstrator satisfied the latency and recovery targets on the reference rig by 25 October in 2024. Work then ceased for R&D purposes, with later activity limited to ordinary performance improvement and integration into the product.",
+ "raw_content": "{\n  \"domains\": [\"software engineering\"],\n  \"sub_domain\": \"streaming query processing\",\n  \"object_of_study\": \"streaming query engine\",\n  \"key_concepts\": [\n    \"parallel query execution\",\n    \"real-time analytics\",\n    \"mixed-format data\",\n    \"state partitioning\",\n    \"dynamic query planning\",\n    \"incremental view maintenance\",\n    \"snapshot isolation\",\n    \"checkpoint barrier\"\n  ],\n  \"baseline\": [\n    \"separate real-time and historical routes\",\n    \"periodic view refresh\",\n    \"latency a few seconds\",\n    \"throughput tens of thousands events\",\n    \"high optimizer cost\"\n  ],\n  \"advances\": [\n    \"unified query execution\",\n    \"schema-flexible table joins\",\n    \"state restoration under 90 seconds\",\n    \"interactive analytics under two seconds\"\n  ],\n  \"uncertainties\": [\n    \"shared state latency versus isolation\",\n    \"skewed checkpoint optimizer interaction\",\n    \"partitioning cost under schema variation\",\n    \"node-loss state reconstruction volume\",\n    \"delayed-event summary correctness\"\n  ],\n  \"methods_and_activities\": [\n    \"state partitioning experiment\",\n    \"checkpoint barrier alignment\",\n    \"sketch-based skew monitoring\",\n    \"dynamic query planning trial\",\n    \"statistics caching\",\n    \"recovery testing\",\n    \"performance benchmarking\",\n    \"incremental snapshot restoration\"\n  ],\n  \"materials_and_substances\": [\n    \"schema-flexible record\",\n    \"relational table\",\n    \"event stream\",\n    \"historical summary\",\n    \"snapshot state\"\n  ],\n  \"equipment_and_tools\": [\n    \"reference rig\",\n    \"controlled harness\",\n    \"shared state store\",\n    \"partitioner\",\n    \"sketch-based skew monitor\",\n    \"statistics cache\",\n    \"query optimizer\",\n    \"incremental snapshot\"\n  ],\n  \"measured_targets\": [\n    {\n      \"metric\": \"p95 latency\",\n      \"value\": \"300\",\n      \"unit\": \"ms\"\n    },\n    {\n      \"metric\": \"throughput\",\n      \"value\": \"80,000\",\n      \"unit\": \"events per second\"\n    },\n    {\n      \"metric\": \"concurrent analytical request\",\n      \"value\": \"20\",\n      \"unit\": \"count\"\n    },\n    {\n      \"metric\": \"state restoration time\",\n      \"value\": \"90\",\n      \"unit\": \"s\"\n    },\n    {\n      \"metric\": \"interactive query time\",\n      \"value\": \"2\",\n      \"unit\": \"s\"\n    },\n    {\n      \"metric\": \"table size\",\n      \"value\": \"5\",\n      \"unit\": \"tb\"\n    },\n    {\n      \"metric\": \"full rebuild time\",\n      \"value\": \"210\",\n      \"unit\": \"s\"\n    },\n    {\n      \"metric\": \"incremental restore time\",\n      \"value\": \"84\",\n      \"unit\": \"s\"\n    }\n  ],\n  \"failures_and_iterations\": [\n    \"initial partitioner abandoned\",\n    \"initial p95 1.4 seconds\",\n    \"sketch-based skew monitor added\",\n    \"dynamic planning revised\",\n    \"uncapped statistics cache replaced\",\n    \"full state rebuild too slow\"\n  ],\n  \"outcomes\": [\n    \"latency targets met\",\n    \"recovery targets met\",\n    \"demonstrator validated\",\n    \"restoration reduced to 84 s\",\n    \"production hardening handoff\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "software engineering"
+  ],
+  "sub_domain": "streaming query processing",
+  "object_of_study": "streaming query engine",
+  "key_concepts": [
+   "parallel query execution",
+   "real-time analytics",
+   "mixed-format data",
+   "state partitioning",
+   "dynamic query planning",
+   "incremental view maintenance",
+   "snapshot isolation",
+   "checkpoint barrier"
+  ],
+  "baseline": [
+   "separate real-time and historical routes",
+   "periodic view refresh",
+   "latency a few seconds",
+   "throughput tens of thousands events",
+   "high optimizer cost"
+  ],
+  "advances": [
+   "unified query execution",
+   "schema-flexible table joins",
+   "state restoration under 90 seconds",
+   "interactive analytics under two seconds"
+  ],
+  "uncertainties": [
+   "shared state latency versus isolation",
+   "skewed checkpoint optimizer interaction",
+   "partitioning cost under schema variation",
+   "node-loss state reconstruction volume",
+   "delayed-event summary correctness"
+  ],
+  "methods_and_activities": [
+   "state partitioning experiment",
+   "checkpoint barrier alignment",
+   "sketch-based skew monitoring",
+   "dynamic query planning trial",
+   "statistics caching",
+   "recovery testing",
+   "performance benchmarking",
+   "incremental snapshot restoration"
+  ],
+  "materials_and_substances": [
+   "schema-flexible record",
+   "relational table",
+   "event stream",
+   "historical summary",
+   "snapshot state"
+  ],
+  "equipment_and_tools": [
+   "reference rig",
+   "controlled harness",
+   "shared state store",
+   "partitioner",
+   "sketch-based skew monitor",
+   "statistics cache",
+   "query optimizer",
+   "incremental snapshot"
+  ],
+  "measured_targets": [
+   {
+    "metric": "p95 latency",
+    "value": "300",
+    "unit": "ms"
+   },
+   {
+    "metric": "throughput",
+    "value": "80,000",
+    "unit": "events per second"
+   },
+   {
+    "metric": "concurrent analytical request",
+    "value": "20",
+    "unit": "count"
+   },
+   {
+    "metric": "state restoration time",
+    "value": "90",
+    "unit": "s"
+   },
+   {
+    "metric": "interactive query time",
+    "value": "2",
+    "unit": "s"
+   },
+   {
+    "metric": "table size",
+    "value": "5",
+    "unit": "tb"
+   },
+   {
+    "metric": "full rebuild time",
+    "value": "210",
+    "unit": "s"
+   },
+   {
+    "metric": "incremental restore time",
+    "value": "84",
+    "unit": "s"
+   }
+  ],
+  "failures_and_iterations": [
+   "initial partitioner abandoned",
+   "initial p95 1.4 seconds",
+   "sketch-based skew monitor added",
+   "dynamic planning revised",
+   "uncapped statistics cache replaced",
+   "full state rebuild too slow"
+  ],
+  "outcomes": [
+   "latency targets met",
+   "recovery targets met",
+   "demonstrator validated",
+   "restoration reduced to 84 s",
+   "production hardening handoff"
+  ]
+ }
+}

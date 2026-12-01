@@ -1,0 +1,142 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 33.6,
+ "usage": {
+  "completion_tokens": 6927,
+  "prompt_tokens": 1510,
+  "total_tokens": 8437,
+  "completion_tokens_details": {
+   "reasoning_tokens": 6192
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 870
+ },
+ "user": "## Project name\nTenant-isolated retrieval and leakage detection for LLM assistants\n\n## Field of science or technology\nInformation security – access control and leakage detection in retrieval-augmented assistants\n\n## Knowledge at the start\nAt the outset in April 2023 the platform relied on document-level role-based access control together with a regular-expression PII scrubber. On a multi-tenant test set of 600 documents, the cross-tenant leakage rate under adversarial prompting was measured at 4.2%, PII recall at 71% and the false-positive rate at 9%, with p95 authorisation overhead of 120 ms. Published differential-privacy retrieval work reported utility losses above 15% at ε≤3, while published prompt-injection filters reported detection rates of 60–80% on paraphrased attacks. No published method combined per-tenant vector filtering with prompt-injection detection for assistants that return verbatim clauses, and for that reason the baseline could not be regarded as safe.\n\n## Advance sought\nWe sought to establish tenant-scoped retrieval, with pre-filtering applied ahead of vector search, together with a prompt-injection classifier that would block cross-tenant leakage without destroying answer utility. The gap to be closed was defined measurably: leakage of no more than 0.5%, PII recall of at least 95%, a false-positive rate of no more than 3% and p95 authorisation overhead of no more than 200 ms across the 600-document test set. This was not a matter of configuration, since the advance called for a new index-isolation design, a calibrated detector and a leakage test harness exercising adversarial prompts and paraphrases. The target capability existed neither in our platform nor in the published methods we reviewed.\n\n## Scientific or technological uncertainties\nIt was by no means certain that per-tenant filtering ahead of vector search would prevent side-channel leakage, given that the HNSW graph connects neighbours across tenants and approximate search can expose snippets through distance scores. Published differential-privacy methods were unsuitable for exact-match legal clauses, and the error rates of prompt-injection classifiers on our users' phrasing were unknown. We could not predict whether a detector would generalise across document families, nor whether pre-filtering would depress recall on legitimate cross-document queries. The interaction between tenant isolation, reranking and citation display had not been characterised under adversarial load.\n\n## Work done to overcome the uncertainties\nThe hypothesis was that tenant-scoped HNSW together with a feature-based prompt classifier would stop leakage without unacceptable latency. Post-filtering, trialled in July 2023, failed: leakage measured 1.8% because nearest-neighbour lists exposed snippets. Pre-filtering introduced in August improved recall but pushed overhead to 340 ms. A canary-token detector built in November missed paraphrased prompts, and leakage stood at 2.4%. In February 2024 we combined tenant-scoped indexes with a seven-feature prompt classifier, achieving 0.4% leakage, 96% PII recall and 180 ms overhead on the hold-out set. Between 4 and 22 March 2024 the design was exercised in bench trials run by two engineers, in which consumable items were wholly consumed and not carried forward: pre-paid inference capacity drawn down by 1,860 adversarial prompt runs, single-use sandbox tenant instances provisioned and destroyed for each trial batch, and disposable canary-token corpora seeded into the test documents. R&D stopped on 22 March 2024; rollout, policy configuration and monitoring were routine.",
+ "raw_content": "{\n  \"domains\": [\"cybersecurity\", \"data science and machine learning\"],\n  \"sub_domain\": \"access control\",\n  \"object_of_study\": \"tenant-isolated retrieval system\",\n  \"key_concepts\": [\n    \"tenant-scoped retrieval\",\n    \"prompt-injection classifier\",\n    \"leakage detection\",\n    \"retrieval-augmented generation\",\n    \"vector search\",\n    \"hnsw index\",\n    \"pii detection\",\n    \"pre-filtering\"\n  ],\n  \"baseline\": [\n    \"document-level role-based access control\",\n    \"regular-expression pii scrubber\",\n    \"cross-tenant leakage 4.2%\",\n    \"pii recall 71%\",\n    \"false-positive rate 9%\"\n  ],\n  \"advances\": [\n    \"tenant leakage below 0.5%\",\n    \"pii recall above 95%\",\n    \"false-positive rate below 3%\",\n    \"authorisation overhead below 200 ms\"\n  ],\n  \"uncertainties\": [\n    \"side-channel leakage from hnsw graph\",\n    \"classifier error on user phrasing\",\n    \"detector generalisation across document families\",\n    \"recall loss on cross-document queries\",\n    \"isolation and reranking interaction\"\n  ],\n  \"methods_and_activities\": [\n    \"tenant-scoped index\",\n    \"pre-filtering\",\n    \"feature-based prompt classifier\",\n    \"canary-token detection\",\n    \"adversarial prompt testing\",\n    \"hold-out evaluation\",\n    \"leakage test harness\",\n    \"reranking\"\n  ],\n  \"materials_and_substances\": [\n    \"legal clause\",\n    \"document corpus\",\n    \"prompt\",\n    \"canary token\",\n    \"vector embedding\",\n    \"pii data\",\n    \"paraphrased attack\",\n    \"multi-tenant document set\"\n  ],\n  \"equipment_and_tools\": [\n    \"hnsw index\",\n    \"approximate nearest neighbour\",\n    \"feature-based classifier\",\n    \"canary-token detector\",\n    \"regular-expression scrubber\",\n    \"differential privacy\",\n    \"reranker\",\n    \"vector search\"\n  ],\n  \"measured_targets\": [\n    {\"metric\": \"cross-tenant leakage target\", \"value\": \"0.5\", \"unit\": \"%\"},\n    {\"metric\": \"pii recall target\", \"value\": \"95\", \"unit\": \"%\"},\n    {\"metric\": \"false-positive rate target\", \"value\": \"3\", \"unit\": \"%\"},\n    {\"metric\": \"p95 authorisation overhead target\", \"value\": \"200\", \"unit\": \"ms\"},\n    {\"metric\": \"cross-tenant leakage achieved\", \"value\": \"0.4\", \"unit\": \"%\"},\n    {\"metric\": \"pii recall achieved\", \"value\": \"96\", \"unit\": \"%\"},\n    {\"metric\": \"p95 authorisation overhead achieved\", \"value\": \"180\", \"unit\": \"ms\"}\n  ],\n  \"failures_and_iterations\": [\n    \"post-filtering leakage 1.8%\",\n    \"post-filtering abandoned\",\n    \"pre-filtering overhead 340 ms\",\n    \"canary-token detector missed paraphrases\",\n    \"canary-token detection revised\"\n  ],\n  \"outcomes\": [\n    \"tenant isolation with prompt classifier\",\n    \"cross-tenant leakage 0.4%\",\n    \"pii recall 96%\",\n    \"authorisation overhead 180 ms\",\n    \"hold-out validation\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "cybersecurity",
+   "data science and machine learning"
+  ],
+  "sub_domain": "access control",
+  "object_of_study": "tenant-isolated retrieval system",
+  "key_concepts": [
+   "tenant-scoped retrieval",
+   "prompt-injection classifier",
+   "leakage detection",
+   "retrieval-augmented generation",
+   "vector search",
+   "hnsw index",
+   "pii detection",
+   "pre-filtering"
+  ],
+  "baseline": [
+   "document-level role-based access control",
+   "regular-expression pii scrubber",
+   "cross-tenant leakage 4.2%",
+   "pii recall 71%",
+   "false-positive rate 9%"
+  ],
+  "advances": [
+   "tenant leakage below 0.5%",
+   "pii recall above 95%",
+   "false-positive rate below 3%",
+   "authorisation overhead below 200 ms"
+  ],
+  "uncertainties": [
+   "side-channel leakage from hnsw graph",
+   "classifier error on user phrasing",
+   "detector generalisation across document families",
+   "recall loss on cross-document queries",
+   "isolation and reranking interaction"
+  ],
+  "methods_and_activities": [
+   "tenant-scoped index",
+   "pre-filtering",
+   "feature-based prompt classifier",
+   "canary-token detection",
+   "adversarial prompt testing",
+   "hold-out evaluation",
+   "leakage test harness",
+   "reranking"
+  ],
+  "materials_and_substances": [
+   "legal clause",
+   "document corpus",
+   "prompt",
+   "canary token",
+   "vector embedding",
+   "pii data",
+   "paraphrased attack",
+   "multi-tenant document set"
+  ],
+  "equipment_and_tools": [
+   "hnsw index",
+   "approximate nearest neighbour",
+   "feature-based classifier",
+   "canary-token detector",
+   "regular-expression scrubber",
+   "differential privacy",
+   "reranker",
+   "vector search"
+  ],
+  "measured_targets": [
+   {
+    "metric": "cross-tenant leakage target",
+    "value": "0.5",
+    "unit": "%"
+   },
+   {
+    "metric": "pii recall target",
+    "value": "95",
+    "unit": "%"
+   },
+   {
+    "metric": "false-positive rate target",
+    "value": "3",
+    "unit": "%"
+   },
+   {
+    "metric": "p95 authorisation overhead target",
+    "value": "200",
+    "unit": "ms"
+   },
+   {
+    "metric": "cross-tenant leakage achieved",
+    "value": "0.4",
+    "unit": "%"
+   },
+   {
+    "metric": "pii recall achieved",
+    "value": "96",
+    "unit": "%"
+   },
+   {
+    "metric": "p95 authorisation overhead achieved",
+    "value": "180",
+    "unit": "ms"
+   }
+  ],
+  "failures_and_iterations": [
+   "post-filtering leakage 1.8%",
+   "post-filtering abandoned",
+   "pre-filtering overhead 340 ms",
+   "canary-token detector missed paraphrases",
+   "canary-token detection revised"
+  ],
+  "outcomes": [
+   "tenant isolation with prompt classifier",
+   "cross-tenant leakage 0.4%",
+   "pii recall 96%",
+   "authorisation overhead 180 ms",
+   "hold-out validation"
+  ]
+ }
+}

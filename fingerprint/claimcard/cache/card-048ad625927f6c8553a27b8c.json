@@ -1,0 +1,145 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 62.6,
+ "usage": {
+  "completion_tokens": 11346,
+  "prompt_tokens": 1734,
+  "total_tokens": 13080,
+  "completion_tokens_details": {
+   "reasoning_tokens": 10608
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 198
+ },
+ "user": "## Project name\nAdaptive defrost control for HX5 cold-climate heat pump\n\n## Field of science or technology\nHeat pump control engineering, refrigerant-side sensing and reverse-cycle defrost scheduling\n\n## Knowledge at the start\nAt 1 March 2024 the team reviewed BS EN 14511-3:2018 and EN 14825:2022 and the incumbent HX5 defrost algorithm. The baseline controller used a fixed 45-minute maximum interval and a 7-minute reverse-cycle defrost once coil temperature fell below −8 °C; in our own 2023 lab logs it lost 18–23% of heating capacity between defrosts at 2 °C dry-bulb/1 °C wet-bulb and imposed a 14% seasonal defrost energy penalty at 87% relative humidity. Published frost-growth correlations for louvered fins were derived for dry coils and did not cover the wet, draining conditions of a UK retrofit. The existing controller had no humidity input, no frost-onset prediction and no adaptive termination; it relied on a fixed timeout after the reversing valve switched. We had two HX5 test units, a calibrated psychrometric chamber and a 2023 baseline dataset from 38 defrost cycles. The open question was whether a low-cost sensor set could predict frost onset and terminate defrost earlier without leaving residual frost.\n\n## Advance sought\nThe advance sought was a controller that cuts the defrost energy penalty from 14% to below 7% of seasonal space heating energy at 2 °C/87% RH, while holding 95% of nominal heating capacity between defrosts and keeping supply-temperature deviation below 0.5 K. At the start, no commercial controller in the HX5 class combined humidity, coil-temperature rate-of-change and adaptive termination; the measurable capability gap was therefore a 3–5 minute earlier frost-onset prediction and a reverse-cycle defrost of 3 minutes or less with less than 2% residual frost. We set acceptance criteria: at least 90% correct defrost triggers over 100 cycles; no more than two false triggers per 24 hours; and no compressor trip at −5 °C ambient. The target was not a general product improvement but a specific control law that could be demonstrated on the two instrumented units and then transferred to the HX7 platform. Success would be a repeatable test result, not a market claim.\n\n## Scientific or technological uncertainties\nAt the outset we could not readily resolve three technical uncertainties. First, whether a fin-mounted thermistor plus a heated capacitive humidity sensor could predict frost onset 3–5 minutes before coil saturation, because the incumbent algorithm used only return-air temperature and published correlations assumed dry fins; the risk was that wet fins would give false positives at 6–8 °C and 70–80% RH. Second, whether a 3-minute reverse-cycle defrost would clear residual frost without oil migration or compressor trip, since the manufacturer’s 7-minute cycle had been set to protect the compressor and we had no data on shorter cycles at low ambient. Third, whether the controller could distinguish frost from drainage-pan ice during recovery, because pan ice mimics a cold coil and could cause repeated defrosts. These were not commercial uncertainties: we had a test chamber and a route to certification, but the sensor physics and the defrost termination criterion could only be established by experiment.\n\n## Work done to overcome the uncertainties\nWork started 4 March 2024. Hypothesis H1—coil-to-air ΔT alone predicts frost—failed in May: at 6 °C/70% RH it produced 6 false defrosts in 10 hours. We switched to H2, adding dT/dt and humidity; the June chamber run achieved 82% correct prediction at 2 °C/87% RH but still gave 3 false triggers in 10 hours. In August we built a −2 °C to 8 °C wind-tunnel rig and found a 2.5-minute reverse cycle left 12% residual frost; a 30-second compressor-off pause before reversal reduced this to below 2% by 12 September. The October field trial failed when the humidity sensor condensed at 0 °C, causing 9 false triggers; we replaced it with a heated capacitive element on 4 November. The January 2025 algorithm used a 3-minute reverse cycle with 45-second pause and adaptive termination. R&D stopped on 14 February 2025 when the acceptance criteria were met on 112 cycles; routine integration, certification and HX7 transfer began 17 February 2025.",
+ "raw_content": "{\n  \"domains\": [\"mechanical engineering\", \"energy and clean technology\"],\n  \"sub_domain\": \"heat pump control\",\n  \"object_of_study\": \"reverse-cycle defrost controller\",\n  \"key_concepts\": [\n    \"reverse-cycle defrost\",\n    \"frost onset prediction\",\n    \"adaptive termination\",\n    \"humidity sensing\",\n    \"coil temperature rate of change\",\n    \"compressor-off pause\",\n    \"seasonal defrost energy penalty\",\n    \"residual frost\"\n  ],\n  \"baseline\": [\n    \"fixed interval defrost\",\n    \"fixed timeout termination\",\n    \"return-air temperature only\",\n    \"seasonal defrost energy penalty 14%\",\n    \"capacity loss 18-23%\"\n  ],\n  \"advances\": [\n    \"defrost energy penalty below 7%\",\n    \"heating capacity retention 95%\",\n    \"temperature deviation below 0.5 k\",\n    \"residual frost below 2%\"\n  ],\n  \"uncertainties\": [\n    \"wet-fin frost onset prediction\",\n    \"high-humidity false trigger\",\n    \"short reverse-cycle oil migration\",\n    \"low-ambient compressor trip\",\n    \"drainage-pan ice discrimination\"\n  ],\n  \"methods_and_activities\": [\n    \"psychrometric chamber test\",\n    \"wind-tunnel rig test\",\n    \"field trial\",\n    \"defrost cycle measurement\",\n    \"false trigger analysis\",\n    \"compressor-off pause test\",\n    \"heated humidity sensor replacement\",\n    \"control law development\"\n  ],\n  \"materials_and_substances\": [\n    \"refrigerant\",\n    \"louvred fin\",\n    \"frost\",\n    \"drainage-pan ice\",\n    \"defrost cycle dataset\"\n  ],\n  \"equipment_and_tools\": [\n    \"fin-mounted thermistor\",\n    \"heated capacitive humidity sensor\",\n    \"psychrometric chamber\",\n    \"wind-tunnel rig\",\n    \"instrumented heat pump\",\n    \"defrost controller\",\n    \"adaptive termination algorithm\",\n    \"reversing valve\"\n  ],\n  \"measured_targets\": [\n    {\"metric\": \"defrost energy penalty\", \"value\": \"<7\", \"unit\": \"%\"},\n    {\"metric\": \"heating capacity retention\", \"value\": \"95\", \"unit\": \"%\"},\n    {\"metric\": \"supply temperature deviation\", \"value\": \"0.5\", \"unit\": \"k\"},\n    {\"metric\": \"residual frost\", \"value\": \"<2\", \"unit\": \"%\"},\n    {\"metric\": \"reverse-cycle defrost duration\", \"value\": \"3\", \"unit\": \"min\"},\n    {\"metric\": \"correct defrost trigger rate\", \"value\": \"90\", \"unit\": \"%\"},\n    {\"metric\": \"false trigger rate\", \"value\": \"2\", \"unit\": \"per 24 h\"},\n    {\"metric\": \"low-ambient compressor trip\", \"value\": \"0\", \"unit\": \"\"}\n  ],\n  \"failures_and_iterations\": [\n    \"coil-air temperature difference alone abandoned\",\n    \"rate-of-change addition insufficient\",\n    \"2.5-minute reverse cycle revised\",\n    \"unheated humidity sensor abandoned\",\n    \"fixed timeout termination replaced\",\n    \"dry-fin correlation unsuitable\"\n  ],\n  \"outcomes\": [\n    \"acceptance on 112 cycles\",\n    \"defrost energy penalty below 7%\",\n    \"heating capacity retention 95%\",\n    \"residual frost below 2%\",\n    \"instrumented unit demonstration\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "mechanical engineering",
+   "energy and clean technology"
+  ],
+  "sub_domain": "heat pump control",
+  "object_of_study": "reverse-cycle defrost controller",
+  "key_concepts": [
+   "reverse-cycle defrost",
+   "frost onset prediction",
+   "adaptive termination",
+   "humidity sensing",
+   "coil temperature rate of change",
+   "compressor-off pause",
+   "seasonal defrost energy penalty",
+   "residual frost"
+  ],
+  "baseline": [
+   "fixed interval defrost",
+   "fixed timeout termination",
+   "return-air temperature only",
+   "seasonal defrost energy penalty 14%",
+   "capacity loss 18-23%"
+  ],
+  "advances": [
+   "defrost energy penalty below 7%",
+   "heating capacity retention 95%",
+   "temperature deviation below 0.5 k",
+   "residual frost below 2%"
+  ],
+  "uncertainties": [
+   "wet-fin frost onset prediction",
+   "high-humidity false trigger",
+   "short reverse-cycle oil migration",
+   "low-ambient compressor trip",
+   "drainage-pan ice discrimination"
+  ],
+  "methods_and_activities": [
+   "psychrometric chamber test",
+   "wind-tunnel rig test",
+   "field trial",
+   "defrost cycle measurement",
+   "false trigger analysis",
+   "compressor-off pause test",
+   "heated humidity sensor replacement",
+   "control law development"
+  ],
+  "materials_and_substances": [
+   "refrigerant",
+   "louvred fin",
+   "frost",
+   "drainage-pan ice",
+   "defrost cycle dataset"
+  ],
+  "equipment_and_tools": [
+   "fin-mounted thermistor",
+   "heated capacitive humidity sensor",
+   "psychrometric chamber",
+   "wind-tunnel rig",
+   "instrumented heat pump",
+   "defrost controller",
+   "adaptive termination algorithm",
+   "reversing valve"
+  ],
+  "measured_targets": [
+   {
+    "metric": "defrost energy penalty",
+    "value": "<7",
+    "unit": "%"
+   },
+   {
+    "metric": "heating capacity retention",
+    "value": "95",
+    "unit": "%"
+   },
+   {
+    "metric": "supply temperature deviation",
+    "value": "0.5",
+    "unit": "k"
+   },
+   {
+    "metric": "residual frost",
+    "value": "<2",
+    "unit": "%"
+   },
+   {
+    "metric": "reverse-cycle defrost duration",
+    "value": "3",
+    "unit": "min"
+   },
+   {
+    "metric": "correct defrost trigger rate",
+    "value": "90",
+    "unit": "%"
+   },
+   {
+    "metric": "false trigger rate",
+    "value": "2",
+    "unit": "per 24 h"
+   },
+   {
+    "metric": "low-ambient compressor trip",
+    "value": "0",
+    "unit": ""
+   }
+  ],
+  "failures_and_iterations": [
+   "coil-air temperature difference alone abandoned",
+   "rate-of-change addition insufficient",
+   "2.5-minute reverse cycle revised",
+   "unheated humidity sensor abandoned",
+   "fixed timeout termination replaced",
+   "dry-fin correlation unsuitable"
+  ],
+  "outcomes": [
+   "acceptance on 112 cycles",
+   "defrost energy penalty below 7%",
+   "heating capacity retention 95%",
+   "residual frost below 2%",
+   "instrumented unit demonstration"
+  ]
+ }
+}

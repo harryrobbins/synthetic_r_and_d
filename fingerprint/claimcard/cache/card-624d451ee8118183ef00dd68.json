@@ -1,0 +1,139 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 17.6,
+ "usage": {
+  "completion_tokens": 2450,
+  "prompt_tokens": 1835,
+  "total_tokens": 4285,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1723
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 1195
+ },
+ "user": "## Project name\nClause-level obligation extraction and regulatory drift detection\n\n## Field of science or technology\nSoftware engineering: natural language processing, constrained decoding and rule-based verification of contractual obligations\n\n## Knowledge at the start\n1. At 1 February 2024 our contract review tooling (LXB-2) used a curated library of 340 regex and keyword clause patterns with a BM25 retrieval layer.\n2. On our internal gold set of 1,200 clauses from 180 executed agreements it scored F1 0.71 for clause identification, 0.58 for obligation attributes (obligor, action, trigger, deadline, governing law) and 0.44 for conditional obligations.\n3. A sandbox trial of a hosted large-language-model endpoint (Northgate Meridian API v3) raised attribute F1 to 0.83, but identical inputs at temperature 0 changed the extracted attribute in 12.4% of clauses; span-level citation precision was 0.64, so roughly a third of citations could not be located in the source text.\n4. Reproduced published encoder baselines (RoBERTa-base fine-tuned on the LEDGAR clause taxonomy; a ContractNLI-style entailment classifier) gave 0.79 clause F1 and 0.67 entailment accuracy, both below the 0.90 required for unattended review, and neither produced character-level provenance.\n5. We found no method that gave a per-clause drift signal with a bounded false-positive rate.\n\n## Advance sought\n1. We sought a measurable step over the 1 February 2024 baseline: a span-grounded extraction pipeline at 0.90 F1 or better on obligation attributes across house-template and third-party paper; no more than 0.5% of extracted attributes unsupported by a character-level citation; run-to-run variation of 1% or less at fixed seed; and p95 latency of 900 ms or less for a 40-page agreement on a 4-vCPU node.\n2. Beyond extraction, we sought a drift detector that raises a typed change event when a counterparty's obligation set moves against the previous executed version, at recall of 0.85 or better with no more than 0.10 false positives per clause per quarter, explaining each event by the two source spans.\n3. The gap was not accuracy alone but the combination of determinism, provenance and a calibrated change signal, which none of the reproduced baselines approached and which had to hold on conditional and cross-referenced obligations where the pattern library scored 0.44 F1.\n\n## Scientific or technological uncertainties\n1. Whether a decoder constrained by a grammar over our clause schema would suppress unsupported spans without collapsing recall on conditional obligations. Published work we could reproduce reported schema-constrained generation but not its interaction with nested conditions, and we could not predict whether the loss would be recoverable.\n2. Whether a verifier requiring every attribute to map to a source span could be sensitive enough to catch fabricated attributes at a false-rejection rate low enough for production. No accepted calibration method exists for that trade-off, so it had to be measured.\n3. Whether drift could be detected without re-embedding the whole corpus each time, the only approach the literature described and one we could not afford to run. The threshold at which a clause difference counts as material — a change of obligor versus a rewording — is a judgement we could not source externally and had to establish empirically against annotated version pairs.\n\n## Work done to overcome the uncertainties\n1. Work began on 12 February 2024. We built a double-annotated gold set (1,200 clauses from 180 agreements; inter-annotator kappa 0.81) and reproduced the baselines to confirm the 0.58 attribute F1.\n2. Hypothesis H1, grammar-constrained decoding over the clause schema, was tested on 4 April 2024: unsupported spans fell from 9.8% to 3.1%, but conditional-obligation F1 fell to 0.61, so H1 was abandoned on 22 April 2024.\n3. H2 separated extraction from typing: a fine-tuned encoder retrieved candidate spans, the language model only typed attributes, and a verifier rejected any attribute lacking an exact character-level citation. Iteration 3 on 17 June 2024 reached 0.88 F1 with 0.4% unsupported spans.\n4. Drift detection by cosine thresholds on embeddings failed in July 2024 with 31% false positives on governing-law and notice clauses; we replaced it with typed change events diffed against a normalised obligation graph, built and regression-tested against a 4,100-case harness maintained for every iteration.\n5. Threshold calibration ran to 14 iterations between September and November 2024. Final validation on a held-out 300-agreement set on 5 December 2024 met every target; R&D stopped on 6 December 2024, with packaging, interface work and infrastructure scaling proceeding as routine development from 9 December 2024.",
+ "raw_content": "{\n  \"domains\": [\"software engineering\", \"data science and machine learning\"],\n  \"sub_domain\": \"contract obligation extraction\",\n  \"object_of_study\": \"clause extraction and drift detection pipeline\",\n  \"key_concepts\": [\n    \"contract obligation extraction\",\n    \"span-grounded extraction\",\n    \"character-level provenance\",\n    \"contract drift detection\",\n    \"typed change event\",\n    \"obligation graph diff\",\n    \"grammar-constrained decoding\",\n    \"deterministic decoding\"\n  ],\n  \"baseline\": [\n    \"regex and keyword clause patterns\",\n    \"bm25 retrieval layer\",\n    \"attribute f1 0.58\",\n    \"run-to-run variation 12.4%\",\n    \"encoder baselines without character provenance\"\n  ],\n  \"advances\": [\n    \"attribute f1 above 0.90\",\n    \"unsupported attribute rate below 0.5%\",\n    \"run-to-run variation at or below 1%\",\n    \"drift recall above 0.85 at bounded false positives\"\n  ],\n  \"uncertainties\": [\n    \"schema-constrained decoding effect on conditional obligation recall\",\n    \"false-rejection calibration of span verifier\",\n    \"drift detection without full corpus re-embedding\",\n    \"materiality threshold for clause change\"\n  ],\n  \"methods_and_activities\": [\n    \"double annotation of gold set\",\n    \"encoder fine-tuning\",\n    \"constrained decoding experiment\",\n    \"span verification\",\n    \"obligation graph diffing\",\n    \"threshold calibration\",\n    \"regression test harness\",\n    \"baseline reproduction\"\n  ],\n  \"materials_and_substances\": [\n    \"annotated clause corpus\",\n    \"executed agreements\",\n    \"gold set\",\n    \"version pairs\",\n    \"normalised obligation graph\"\n  ],\n  \"equipment_and_tools\": [\n    \"roberta-base encoder\",\n    \"large language model endpoint\",\n    \"bm25 retrieval\",\n    \"constrained decoder grammar\",\n    \"entailment classifier\",\n    \"regression test harness\"\n  ],\n  \"measured_targets\": [\n    {\"metric\": \"attribute f1\", \"value\": \"0.88\", \"unit\": \"\"},\n    {\"metric\": \"unsupported attribute rate\", \"value\": \"0.4\", \"unit\": \"%\"},\n    {\"metric\": \"conditional obligation f1\", \"value\": \"0.61\", \"unit\": \"\"},\n    {\"metric\": \"baseline attribute f1\", \"value\": \"0.58\", \"unit\": \"\"},\n    {\"metric\": \"clause identification f1\", \"value\": \"0.71\", \"unit\": \"\"},\n    {\"metric\": \"inter-annotator kappa\", \"value\": \"0.81\", \"unit\": \"\"},\n    {\"metric\": \"drift false positive rate\", \"value\": \"31\", \"unit\": \"%\"},\n    {\"metric\": \"p95 latency\", \"value\": \"900\", \"unit\": \"ms\"}\n  ],\n  \"failures_and_iterations\": [\n    \"grammar-constrained decoding abandoned\",\n    \"cosine threshold drift detection abandoned\",\n    \"full corpus re-embedding rejected\",\n    \"keyword pattern library superseded\"\n  ],\n  \"outcomes\": [\n    \"attribute f1 0.88 with 0.4% unsupported spans\",\n    \"all targets met on held-out agreements\",\n    \"typed change events with dual span citation\",\n    \"threshold calibration over 14 iterations\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "software engineering",
+   "data science and machine learning"
+  ],
+  "sub_domain": "contract obligation extraction",
+  "object_of_study": "clause extraction and drift detection pipeline",
+  "key_concepts": [
+   "contract obligation extraction",
+   "span-grounded extraction",
+   "character-level provenance",
+   "contract drift detection",
+   "typed change event",
+   "obligation graph diff",
+   "grammar-constrained decoding",
+   "deterministic decoding"
+  ],
+  "baseline": [
+   "regex and keyword clause patterns",
+   "bm25 retrieval layer",
+   "attribute f1 0.58",
+   "run-to-run variation 12.4%",
+   "encoder baselines without character provenance"
+  ],
+  "advances": [
+   "attribute f1 above 0.90",
+   "unsupported attribute rate below 0.5%",
+   "run-to-run variation at or below 1%",
+   "drift recall above 0.85 at bounded false positives"
+  ],
+  "uncertainties": [
+   "schema-constrained decoding effect on conditional obligation recall",
+   "false-rejection calibration of span verifier",
+   "drift detection without full corpus re-embedding",
+   "materiality threshold for clause change"
+  ],
+  "methods_and_activities": [
+   "double annotation of gold set",
+   "encoder fine-tuning",
+   "constrained decoding experiment",
+   "span verification",
+   "obligation graph diffing",
+   "threshold calibration",
+   "regression test harness",
+   "baseline reproduction"
+  ],
+  "materials_and_substances": [
+   "annotated clause corpus",
+   "executed agreements",
+   "gold set",
+   "version pairs",
+   "normalised obligation graph"
+  ],
+  "equipment_and_tools": [
+   "roberta-base encoder",
+   "large language model endpoint",
+   "bm25 retrieval",
+   "constrained decoder grammar",
+   "entailment classifier",
+   "regression test harness"
+  ],
+  "measured_targets": [
+   {
+    "metric": "attribute f1",
+    "value": "0.88",
+    "unit": ""
+   },
+   {
+    "metric": "unsupported attribute rate",
+    "value": "0.4",
+    "unit": "%"
+   },
+   {
+    "metric": "conditional obligation f1",
+    "value": "0.61",
+    "unit": ""
+   },
+   {
+    "metric": "baseline attribute f1",
+    "value": "0.58",
+    "unit": ""
+   },
+   {
+    "metric": "clause identification f1",
+    "value": "0.71",
+    "unit": ""
+   },
+   {
+    "metric": "inter-annotator kappa",
+    "value": "0.81",
+    "unit": ""
+   },
+   {
+    "metric": "drift false positive rate",
+    "value": "31",
+    "unit": "%"
+   },
+   {
+    "metric": "p95 latency",
+    "value": "900",
+    "unit": "ms"
+   }
+  ],
+  "failures_and_iterations": [
+   "grammar-constrained decoding abandoned",
+   "cosine threshold drift detection abandoned",
+   "full corpus re-embedding rejected",
+   "keyword pattern library superseded"
+  ],
+  "outcomes": [
+   "attribute f1 0.88 with 0.4% unsupported spans",
+   "all targets met on held-out agreements",
+   "typed change events with dual span citation",
+   "threshold calibration over 14 iterations"
+  ]
+ }
+}

@@ -1,0 +1,142 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 40.0,
+ "usage": {
+  "completion_tokens": 8325,
+  "prompt_tokens": 1787,
+  "total_tokens": 10112,
+  "completion_tokens_details": {
+   "reasoning_tokens": 7605
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 1147
+ },
+ "user": "## Project name\nMachine scoring of oral science replies\n\n## Field of science or technology\nSoftware engineering; speech recognition plus rubric-consistent automatic scoring for oral science evaluation\n\n## Knowledge at the start\nWhen the work started in September 2023, the system marked only short typed responses. An open-weight recogniser (QuillSpeech ASR v3) turned oral answers into text, which was then compared with rubric keywords. On a 600-answer in-house test set of recorded Key Stage 4 science responses, adolescent classroom speech gave an 18.4% word error rate, whereas adults reading aloud gave 8.1%. Quadratic weighted kappa against the human marking panel was 0.41; two human markers using the same rubric reached 0.78. A 30-second clip took 3.2 s end to end on the live two-vCPU server. Prior literature on automatic speaking assessment—including Boulton and Reeve’s 2021 survey of ordinal scoring—found kappa above 0.70 solely for adult read-aloud corpora captured in studios. No published approach handled tablet-recorded school answers containing disfluencies and self-corrections, and no marked UK corpus of Key Stage 4 oral science responses existed. The keyword method also missed paraphrases and replies that conveyed the right idea by example instead of using the rubric’s wording.\n\n## Advance sought\nThe intended gain was a measurable capability jump: machine–human agreement on spontaneous oral science replies had to rise from kappa 0.41 to at least 0.70 on a held-out set of 12 schools excluded from training. At the same time, adolescent classroom speech’s word error rate had to fall from 18.4% to 10% or less, and end-to-end latency on the live server from 3.2 s to 1.5 s or less. A linked calibration goal required at least 90% of machine marks to differ by no more than one point from the human panel, with no systematic bias by learner gender, institution category or home language. Reaching this called for a rubric-consistent ordinal model trained on our own marked audio instead of keyword matching, plus acoustic adaptation robust to accents and recording conditions. The precise gap was obtaining the kappa target while keeping latency below 1.5 s: published ordinal models of similar accuracy ran on GPU hardware and could not be deployed under our school-side two-vCPU limit.\n\n## Scientific or technological uncertainties\nThree open questions could not be settled by routine testing or from published sources. The first was whether self-supervised fine-tuning on about forty hours of consented audio captured in classrooms would carry over to accents and microphone setups missing from training. No published UK Key Stage 4 oral science corpus existed, and how accent coverage interacted with rubric-level scoring error was unknown. The second was whether a rubric-consistent ordinal model could be trained dependably from roughly 2,800 marked replies, since the rubric needs judgement—for instance, deciding if a pupil’s description of a diagram counts as a causal explanation—and human markers disagreed on such calls. The third was whether speech-recognition confidence could be passed into the scorer, so that uncertain transcripts were withheld instead of being wrongly marked; for this age group, how recognition mistakes related to ambiguity in the rubric had not been described. Each point demanded iterative experiments because the error sources affected one another: cutting word error rate might shift scorer bias without raising agreement.\n\n## Work done to overcome the uncertainties\nActivity began in October 2023. Between 9 October and 15 December 2023, a consented set was built: 1,140 recordings from nine schools and three microphone models, with 25% of replies marked twice. An initial adaptation of QuillSpeech ASR on 19 January 2024 brought word error rate to 14.2% overall, yet two accent groups stood at 21.6%; accent-stratified checks and speed perturbation were therefore added during February 2024. The first ordinal scorer, tested on 4 March 2024, achieved kappa 0.52. Error review found that it favoured long answers, so length-normalised inputs and adversarial de-biasing were introduced in April 2024. A May 2024 ensemble reached kappa 0.68 but took 4.1 s, so it was distilled into one student model, which hit 1.3 s by 12 July 2024. The evidence record, adjudication timetable and school-partner communications used the firm’s enterprise collaboration platform and customer-relationship management subscriptions (HelioWorks and CobaltCRM), which were part of the development toolchain. Validation finished on 23 August 2024 with kappa 0.73 on the 12-school held-out group. The model was frozen on 6 September 2024; integration, interface and deployment work after that was routine.",
+ "raw_content": "{\n  \"domains\": [\"software engineering\", \"data science and machine learning\"],\n  \"sub_domain\": \"automatic speech assessment\",\n  \"object_of_study\": \"oral response scoring system\",\n  \"key_concepts\": [\n    \"automatic speech recognition\",\n    \"ordinal regression\",\n    \"rubric-based scoring\",\n    \"self-supervised fine-tuning\",\n    \"acoustic adaptation\",\n    \"model distillation\",\n    \"confidence estimation\",\n    \"quadratic weighted kappa\"\n  ],\n  \"baseline\": [\n    \"keyword matching\",\n    \"paraphrase missed by keyword matching\",\n    \"adolescent word error rate 18.4%\",\n    \"quadratic weighted kappa 0.41\",\n    \"end-to-end latency 3.2 s\"\n  ],\n  \"advances\": [\n    \"machine-human agreement kappa 0.70\",\n    \"speech word error rate 10%\",\n    \"end-to-end latency 1.5 s\",\n    \"one-point mark agreement 90%\"\n  ],\n  \"uncertainties\": [\n    \"accent and microphone transfer\",\n    \"ordinal scoring with 2,800 replies\",\n    \"rubric judgement disagreement\",\n    \"confidence transfer to scorer\",\n    \"recognition error scorer bias coupling\"\n  ],\n  \"methods_and_activities\": [\n    \"ordinal model training\",\n    \"self-supervised fine-tuning\",\n    \"accent-stratified validation\",\n    \"speed perturbation\",\n    \"length normalisation\",\n    \"adversarial de-biasing\",\n    \"model distillation\",\n    \"held-out school validation\"\n  ],\n  \"materials_and_substances\": [\n    \"classroom audio recording\",\n    \"marked oral reply\",\n    \"speech transcript\",\n    \"rubric text\",\n    \"accent group\",\n    \"held-out school data\"\n  ],\n  \"equipment_and_tools\": [\n    \"automatic speech recognition model\",\n    \"ordinal scoring model\",\n    \"student model\",\n    \"ensemble model\",\n    \"two-vcpu server\",\n    \"microphone\",\n    \"self-supervised model\"\n  ],\n  \"measured_targets\": [\n    {\"metric\": \"word error rate\", \"value\": \"10\", \"unit\": \"%\"},\n    {\"metric\": \"quadratic weighted kappa\", \"value\": \"0.70\", \"unit\": \"\"},\n    {\"metric\": \"end-to-end latency\", \"value\": \"1.5\", \"unit\": \"s\"},\n    {\"metric\": \"one-point mark agreement\", \"value\": \"90\", \"unit\": \"%\"},\n    {\"metric\": \"held-out kappa\", \"value\": \"0.73\", \"unit\": \"\"},\n    {\"metric\": \"distilled latency\", \"value\": \"1.3\", \"unit\": \"s\"},\n    {\"metric\": \"initial word error rate\", \"value\": \"18.4\", \"unit\": \"%\"},\n    {\"metric\": \"adapted word error rate\", \"value\": \"14.2\", \"unit\": \"%\"}\n  ],\n  \"failures_and_iterations\": [\n    \"keyword matching abandoned\",\n    \"first ordinal scorer length bias\",\n    \"accent-specific error under adaptation\",\n    \"ensemble latency reduced by distillation\"\n  ],\n  \"outcomes\": [\n    \"held-out school validation kappa 0.73\",\n    \"distilled model latency 1.3 s\",\n    \"model frozen before deployment\",\n    \"routine deployment integration\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "software engineering",
+   "data science and machine learning"
+  ],
+  "sub_domain": "automatic speech assessment",
+  "object_of_study": "oral response scoring system",
+  "key_concepts": [
+   "automatic speech recognition",
+   "ordinal regression",
+   "rubric-based scoring",
+   "self-supervised fine-tuning",
+   "acoustic adaptation",
+   "model distillation",
+   "confidence estimation",
+   "quadratic weighted kappa"
+  ],
+  "baseline": [
+   "keyword matching",
+   "paraphrase missed by keyword matching",
+   "adolescent word error rate 18.4%",
+   "quadratic weighted kappa 0.41",
+   "end-to-end latency 3.2 s"
+  ],
+  "advances": [
+   "machine-human agreement kappa 0.70",
+   "speech word error rate 10%",
+   "end-to-end latency 1.5 s",
+   "one-point mark agreement 90%"
+  ],
+  "uncertainties": [
+   "accent and microphone transfer",
+   "ordinal scoring with 2,800 replies",
+   "rubric judgement disagreement",
+   "confidence transfer to scorer",
+   "recognition error scorer bias coupling"
+  ],
+  "methods_and_activities": [
+   "ordinal model training",
+   "self-supervised fine-tuning",
+   "accent-stratified validation",
+   "speed perturbation",
+   "length normalisation",
+   "adversarial de-biasing",
+   "model distillation",
+   "held-out school validation"
+  ],
+  "materials_and_substances": [
+   "classroom audio recording",
+   "marked oral reply",
+   "speech transcript",
+   "rubric text",
+   "accent group",
+   "held-out school data"
+  ],
+  "equipment_and_tools": [
+   "automatic speech recognition model",
+   "ordinal scoring model",
+   "student model",
+   "ensemble model",
+   "two-vcpu server",
+   "microphone",
+   "self-supervised model"
+  ],
+  "measured_targets": [
+   {
+    "metric": "word error rate",
+    "value": "10",
+    "unit": "%"
+   },
+   {
+    "metric": "quadratic weighted kappa",
+    "value": "0.70",
+    "unit": ""
+   },
+   {
+    "metric": "end-to-end latency",
+    "value": "1.5",
+    "unit": "s"
+   },
+   {
+    "metric": "one-point mark agreement",
+    "value": "90",
+    "unit": "%"
+   },
+   {
+    "metric": "held-out kappa",
+    "value": "0.73",
+    "unit": ""
+   },
+   {
+    "metric": "distilled latency",
+    "value": "1.3",
+    "unit": "s"
+   },
+   {
+    "metric": "initial word error rate",
+    "value": "18.4",
+    "unit": "%"
+   },
+   {
+    "metric": "adapted word error rate",
+    "value": "14.2",
+    "unit": "%"
+   }
+  ],
+  "failures_and_iterations": [
+   "keyword matching abandoned",
+   "first ordinal scorer length bias",
+   "accent-specific error under adaptation",
+   "ensemble latency reduced by distillation"
+  ],
+  "outcomes": [
+   "held-out school validation kappa 0.73",
+   "distilled model latency 1.3 s",
+   "model frozen before deployment",
+   "routine deployment integration"
+  ]
+ }
+}

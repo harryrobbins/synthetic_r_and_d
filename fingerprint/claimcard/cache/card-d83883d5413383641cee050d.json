@@ -1,0 +1,130 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 36.9,
+ "usage": {
+  "completion_tokens": 7449,
+  "prompt_tokens": 1667,
+  "total_tokens": 9116,
+  "completion_tokens_details": {
+   "reasoning_tokens": 6809
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 1027
+ },
+ "user": "## Project name\nProject Quillstone: cross-provider bank-feed to ledger matching\n\n## Field of science or technology\nSoftware engineering plus machine learning as used in matching financial records.\n\n## Knowledge at the start\nBy February 2024, when the work began, the platform used fixed rules plus fuzzy text similarity to pair bank movements with entries in our own ledger, and staff in operations cleared unmatched items by hand. We examined published work on entity resolution and record matching, covering Fellegi–Sunter probabilistic matching as well as the usual Levenshtein and Jaro–Winkler similarity measures; a commercial matcher we trialled, with tunable cut-offs, reached useful precision only where feeds were clean and came from a single bank. Once feeds arrived through open banking from several institutions, with uneven descriptions, authorisations still pending and repeated settlement rows, exceptions increased markedly and the review queue became the constraint. We lacked a dependable benchmark for accuracy on a mixed open-banking set, and for the speed at which model assistance might cut manual checks without raising incorrect pairings. Although the rule engine was familiar, it broke easily when payee names or payment references changed layout, and no labelled corpus existed that covered the UK payment-rail variety and aggregator idiosyncrasies required for testing.\n\n## Advance sought\nThe goal was a reconciliation service able to take transaction feeds delivered through open banking from several providers and pair them with ledger entries automatically, cutting manual work substantially against the rule-based starting point while holding wrong pairings under a level risk could accept. In particular, we intended to show a model-assisted matcher that coped with free-text payment descriptions, settlements that were split or combined, still-pending authorisations and repeated rows, and that gave an operations user a reason for every pairing. Evaluation would use a held-back set of real open-banking records after anonymisation: fewer exceptions needing manual work than with the February 2024 rule engine, precision beyond a risk-agreed threshold, and consistent results across no fewer than three aggregator data shapes. We further wanted to test whether active learning lowered the annotation effort required to hit that precision, and whether the service could run in our current cloud estate without a separate data-engineering squad.\n\n## Scientific or technological uncertainties\nIt was hard to tell at the outset whether one matcher could work across aggregators whose descriptions, date formats and duplication patterns vary. The labelled material we held was limited and skewed to a single aggregator, so we did not know if active learning would choose examples efficiently enough to make up the shortfall. Another open question was how best to encode split settlements and pending authorisations so that a true partial payment could be told apart from a repeat, and whether operations staff would place trust in the explanations produced. We were also unsure whether probabilistic cut-offs calibrated on past records would hold as transaction volumes and payee naming practices changed. Nor did we know if combining rules with a learned matcher would beat either method used alone, or how much feature work would be required before free-text references could be handled. Routine setup or published literature could not settle these points, since the particular mix of UK open-banking formats and our ledger design was unique to the platform.\n\n## Work done to overcome the uncertainties\nFrom March through September 2024, the team assembled a labelled set from anonymised open-banking feeds and completed three experiment rounds. In the first, during April 2024, a gradient-boosted classifier using manually designed similarity features cut manual pairings for one aggregator but did not work for a second where descriptions were shortened. The second round, in June 2024, tried a sentence-transformer embedding with a nearest-neighbour matcher; recall improved, yet split settlements produced repeated pairings. In August 2024 we added settlement-graph pre-processing, reran the assessment, and used active learning to put ambiguous pairs first in the annotation queue. One delivery ledger recorded effort, and director dividends were reclassified as salary against the R&D activity alongside external data scientists and machine-learning engineers engaged on contract; so the programme of experiments and the staff assigned to it stayed clear through the accounting period. By November 2024 a hybrid rules-plus-model prototype and a reproducible evaluation harness were in place. The R&D ended in December 2024 as attention moved to hardening the chosen method for production.",
+ "raw_content": "{\n  \"domains\": [\"software engineering\", \"data science and machine learning\"],\n  \"sub_domain\": \"financial record matching\",\n  \"object_of_study\": \"automated transaction reconciliation service\",\n  \"key_concepts\": [\n    \"hybrid rule-model matching\",\n    \"probabilistic record linkage\",\n    \"gradient boosted classifier\",\n    \"sentence embedding\",\n    \"nearest neighbour matching\",\n    \"active learning\",\n    \"settlement graph pre-processing\",\n    \"pairing explanation\"\n  ],\n  \"baseline\": [\n    \"fixed rule matching\",\n    \"fuzzy string similarity\",\n    \"manual exception review\",\n    \"single-bank record matcher\",\n    \"layout-sensitive payment reference\"\n  ],\n  \"advances\": [\n    \"cross-provider feed matching\",\n    \"free-text payment description matching\",\n    \"split settlement handling\",\n    \"explainable pairing\"\n  ],\n  \"uncertainties\": [\n    \"cross-aggregator data-shape generalisation\",\n    \"active learning annotation efficiency\",\n    \"split settlement encoding\",\n    \"pending authorisation encoding\",\n    \"calibration stability under changing volumes\"\n  ],\n  \"methods_and_activities\": [\n    \"labelled dataset assembly\",\n    \"anonymisation\",\n    \"similarity feature engineering\",\n    \"gradient boosted classification\",\n    \"sentence embedding\",\n    \"nearest neighbour matching\",\n    \"settlement graph pre-processing\",\n    \"active learning\"\n  ],\n  \"materials_and_substances\": [\n    \"anonymised open-banking record\",\n    \"transaction feed\",\n    \"ledger entry\",\n    \"payment description\",\n    \"settlement row\",\n    \"pending authorisation\",\n    \"labelled corpus\",\n    \"aggregator data shape\"\n  ],\n  \"equipment_and_tools\": [\n    \"gradient boosted classifier\",\n    \"sentence transformer\",\n    \"nearest neighbour matcher\",\n    \"rule engine\",\n    \"evaluation harness\",\n    \"active learning loop\",\n    \"settlement graph\",\n    \"cloud infrastructure\"\n  ],\n  \"measured_targets\": [\n    {\n      \"metric\": \"pairing precision\",\n      \"value\": \"\",\n      \"unit\": \"\"\n    },\n    {\n      \"metric\": \"manual exception count\",\n      \"value\": \"\",\n      \"unit\": \"\"\n    },\n    {\n      \"metric\": \"aggregator data shape coverage\",\n      \"value\": \"3\",\n      \"unit\": \"data shapes\"\n    },\n    {\n      \"metric\": \"annotation effort\",\n      \"value\": \"\",\n      \"unit\": \"\"\n    },\n    {\n      \"metric\": \"incorrect pairing rate\",\n      \"value\": \"\",\n      \"unit\": \"\"\n    }\n  ],\n  \"failures_and_iterations\": [\n    \"single-aggregator classifier\",\n    \"manual similarity feature set\",\n    \"similarity-only matcher\",\n    \"nearest-neighbour split-settlement matching\"\n  ],\n  \"outcomes\": [\n    \"hybrid rule-model prototype\",\n    \"reproducible evaluation harness\",\n    \"improved split-settlement matching\",\n    \"active learning annotation prioritisation\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "software engineering",
+   "data science and machine learning"
+  ],
+  "sub_domain": "financial record matching",
+  "object_of_study": "automated transaction reconciliation service",
+  "key_concepts": [
+   "hybrid rule-model matching",
+   "probabilistic record linkage",
+   "gradient boosted classifier",
+   "sentence embedding",
+   "nearest neighbour matching",
+   "active learning",
+   "settlement graph pre-processing",
+   "pairing explanation"
+  ],
+  "baseline": [
+   "fixed rule matching",
+   "fuzzy string similarity",
+   "manual exception review",
+   "single-bank record matcher",
+   "layout-sensitive payment reference"
+  ],
+  "advances": [
+   "cross-provider feed matching",
+   "free-text payment description matching",
+   "split settlement handling",
+   "explainable pairing"
+  ],
+  "uncertainties": [
+   "cross-aggregator data-shape generalisation",
+   "active learning annotation efficiency",
+   "split settlement encoding",
+   "pending authorisation encoding",
+   "calibration stability under changing volumes"
+  ],
+  "methods_and_activities": [
+   "labelled dataset assembly",
+   "anonymisation",
+   "similarity feature engineering",
+   "gradient boosted classification",
+   "sentence embedding",
+   "nearest neighbour matching",
+   "settlement graph pre-processing",
+   "active learning"
+  ],
+  "materials_and_substances": [
+   "anonymised open-banking record",
+   "transaction feed",
+   "ledger entry",
+   "payment description",
+   "settlement row",
+   "pending authorisation",
+   "labelled corpus",
+   "aggregator data shape"
+  ],
+  "equipment_and_tools": [
+   "gradient boosted classifier",
+   "sentence transformer",
+   "nearest neighbour matcher",
+   "rule engine",
+   "evaluation harness",
+   "active learning loop",
+   "settlement graph",
+   "cloud infrastructure"
+  ],
+  "measured_targets": [
+   {
+    "metric": "pairing precision",
+    "value": "",
+    "unit": ""
+   },
+   {
+    "metric": "manual exception count",
+    "value": "",
+    "unit": ""
+   },
+   {
+    "metric": "aggregator data shape coverage",
+    "value": "3",
+    "unit": "data shapes"
+   },
+   {
+    "metric": "annotation effort",
+    "value": "",
+    "unit": ""
+   },
+   {
+    "metric": "incorrect pairing rate",
+    "value": "",
+    "unit": ""
+   }
+  ],
+  "failures_and_iterations": [
+   "single-aggregator classifier",
+   "manual similarity feature set",
+   "similarity-only matcher",
+   "nearest-neighbour split-settlement matching"
+  ],
+  "outcomes": [
+   "hybrid rule-model prototype",
+   "reproducible evaluation harness",
+   "improved split-settlement matching",
+   "active learning annotation prioritisation"
+  ]
+ }
+}

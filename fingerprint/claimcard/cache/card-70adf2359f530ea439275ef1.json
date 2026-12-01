@@ -1,0 +1,147 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r2",
+ "attempt": 1,
+ "seconds": 42.8,
+ "usage": {
+  "completion_tokens": 8809,
+  "prompt_tokens": 1475,
+  "total_tokens": 10284,
+  "completion_tokens_details": {
+   "reasoning_tokens": 8020
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 1280
+  },
+  "prompt_cache_hit_tokens": 1280,
+  "prompt_cache_miss_tokens": 195
+ },
+ "user": "## Project name\nAutomated reading fluency speech assessment\n\n## Field of science or technology\nArtificial intelligence and machine learning, specifically automatic speech recognition and prosody assessment for reading fluency.\n\n## Knowledge at the start\nAt the start of the project in January 2024, reading fluency assessment relied on a third-party automatic speech recognition service and a teacher-completed rubric. The service used a hybrid acoustic and language model and achieved 82% word-level accuracy on quiet, read-aloud recordings, but only 61% on classroom recordings with background noise. It produced word timings but no prosody or fluency score, so teachers still listened to every recording. Published self-supervised speech models offered a possible route to better noise robustness, but the team had not adapted one to children's reading or to UK regional accents. The baseline therefore consisted of a generic ASR pipeline plus manual scoring; the gap was the lack of reliable automatic fluency assessment in realistic classroom conditions.\n\n## Advance sought\nThe advance sought was an automatic reading fluency assessment that achieved a phoneme error rate below 8% on noisy classroom audio, compared with the 61% word accuracy baseline, and produced a fluency score that agreed with teacher ratings within 0.5 on a five-point scale. It also needed to flag uncertain assessments so that teachers could review only the cases likely to be wrong, and to detect mispronunciations at word level. Success was defined as meeting these thresholds on a held-out set of at least 200 recordings from three UK regions by October 2024. The project aimed to demonstrate that a self-supervised model fine-tuned on a small labelled corpus could outperform the generic service without a large annotation programme.\n\n## Scientific or technological uncertainties\nIt was uncertain whether fine-tuning a self-supervised speech model on a small labelled corpus of children's reading would generalise to unseen schools, accents and recording devices. The team did not know whether data augmentation with classroom noise would close the noise gap without overfitting to the augmentation. A further uncertainty was whether the model could produce a calibrated confidence score, since the relationship between acoustic confidence and teacher agreement was not understood. Accent fairness was also unresolved: the generic service performed unevenly across UK regions, and the team could not predict whether fine-tuning would reduce or widen that gap. Finally, it was unclear whether the fluency score could be made explainable enough for teachers to trust, or whether the model would need separate prosody features that were not available in the baseline pipeline.\n\n## Work done to overcome the uncertainties\nThe team collected 32 hours of consented read-aloud recordings from three schools between January and March 2024, with teacher fluency ratings. A first fine-tuned model in April overfit the training schools and dropped to 58% word accuracy on held-out noise, so the team added speed and noise perturbation in May. A June evaluation showed good quiet-condition performance but poor agreement on hesitant readers; the team introduced pause and repair features. In August, accent-specific error analysis showed a gap for two regions, and the team reweighted the training set. The calibrated confidence score was added in September after temperature scaling reduced overconfidence. By October 2024 the model achieved a phoneme error rate of 7.4% on the held-out noisy set and teacher agreement within 0.46. R&D stopped in November 2024 when the assessment was integrated and remaining work was routine retraining.",
+ "raw_content": "{\n  \"domains\": [\n    \"data science and machine learning\",\n    \"computer vision and signal processing\"\n  ],\n  \"sub_domain\": \"reading fluency assessment\",\n  \"object_of_study\": \"reading fluency assessment system\",\n  \"key_concepts\": [\n    \"automatic speech recognition\",\n    \"self-supervised speech model\",\n    \"prosody assessment\",\n    \"phoneme error rate\",\n    \"data augmentation\",\n    \"confidence calibration\",\n    \"accent robustness\",\n    \"mispronunciation detection\"\n  ],\n  \"baseline\": [\n    \"hybrid acoustic language model\",\n    \"manual fluency rubric\",\n    \"word accuracy 82% quiet audio\",\n    \"word accuracy 61% noisy classroom\",\n    \"no prosody or fluency score\"\n  ],\n  \"advances\": [\n    \"classroom noise robustness\",\n    \"teacher rating agreement within 0.5\",\n    \"uncertain assessment flagging\",\n    \"word-level mispronunciation detection\"\n  ],\n  \"uncertainties\": [\n    \"generalisation to unseen schools\",\n    \"overfitting to noise augmentation\",\n    \"calibration of acoustic confidence\",\n    \"accent fairness across regions\",\n    \"explainability of fluency score\"\n  ],\n  \"methods_and_activities\": [\n    \"model fine-tuning\",\n    \"read-aloud recording collection\",\n    \"teacher fluency rating\",\n    \"noise perturbation\",\n    \"speed perturbation\",\n    \"pause and repair feature\",\n    \"accent-specific error analysis\",\n    \"temperature scaling\"\n  ],\n  \"materials_and_substances\": [\n    \"children's speech\",\n    \"read-aloud recording\",\n    \"teacher fluency rating\",\n    \"labelled speech corpus\",\n    \"classroom noise\",\n    \"regional accent data\",\n    \"held-out recording set\"\n  ],\n  \"equipment_and_tools\": [\n    \"self-supervised speech model\",\n    \"hybrid acoustic language model\",\n    \"automatic speech recognition pipeline\",\n    \"fine-tuned speech model\",\n    \"temperature scaling\",\n    \"confidence calibration\",\n    \"teacher rating rubric\",\n    \"recording device\"\n  ],\n  \"measured_targets\": [\n    {\n      \"metric\": \"phoneme error rate\",\n      \"value\": \"7.4\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"teacher rating agreement\",\n      \"value\": \"0.46\",\n      \"unit\": \"points\"\n    },\n    {\n      \"metric\": \"phoneme error rate target\",\n      \"value\": \"below 8\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"teacher rating agreement target\",\n      \"value\": \"0.5\",\n      \"unit\": \"points\"\n    },\n    {\n      \"metric\": \"noisy word accuracy\",\n      \"value\": \"61\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"quiet word accuracy\",\n      \"value\": \"82\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"held-out recordings\",\n      \"value\": \"at least 200\",\n      \"unit\": \"recordings\"\n    },\n    {\n      \"metric\": \"recording duration\",\n      \"value\": \"32\",\n      \"unit\": \"hours\"\n    }\n  ],\n  \"failures_and_iterations\": [\n    \"overfitting to training schools\",\n    \"held-out word accuracy drop\",\n    \"poor agreement on hesitant readers\",\n    \"missing pause and repair feature\",\n    \"regional accent performance gap\",\n    \"overconfident confidence score\"\n  ],\n  \"outcomes\": [\n    \"phoneme error rate 7.4%\",\n    \"teacher agreement within 0.46\",\n    \"uncertain assessment flagging\",\n    \"word-level mispronunciation detection\",\n    \"small labelled corpus fine-tuning\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "data science and machine learning",
+   "computer vision and signal processing"
+  ],
+  "sub_domain": "reading fluency assessment",
+  "object_of_study": "reading fluency assessment system",
+  "key_concepts": [
+   "automatic speech recognition",
+   "self-supervised speech model",
+   "prosody assessment",
+   "phoneme error rate",
+   "data augmentation",
+   "confidence calibration",
+   "accent robustness",
+   "mispronunciation detection"
+  ],
+  "baseline": [
+   "hybrid acoustic language model",
+   "manual fluency rubric",
+   "word accuracy 82% quiet audio",
+   "word accuracy 61% noisy classroom",
+   "no prosody or fluency score"
+  ],
+  "advances": [
+   "classroom noise robustness",
+   "teacher rating agreement within 0.5",
+   "uncertain assessment flagging",
+   "word-level mispronunciation detection"
+  ],
+  "uncertainties": [
+   "generalisation to unseen schools",
+   "overfitting to noise augmentation",
+   "calibration of acoustic confidence",
+   "accent fairness across regions",
+   "explainability of fluency score"
+  ],
+  "methods_and_activities": [
+   "model fine-tuning",
+   "read-aloud recording collection",
+   "teacher fluency rating",
+   "noise perturbation",
+   "speed perturbation",
+   "pause and repair feature",
+   "accent-specific error analysis",
+   "temperature scaling"
+  ],
+  "materials_and_substances": [
+   "children's speech",
+   "read-aloud recording",
+   "teacher fluency rating",
+   "labelled speech corpus",
+   "classroom noise",
+   "regional accent data",
+   "held-out recording set"
+  ],
+  "equipment_and_tools": [
+   "self-supervised speech model",
+   "hybrid acoustic language model",
+   "automatic speech recognition pipeline",
+   "fine-tuned speech model",
+   "temperature scaling",
+   "confidence calibration",
+   "teacher rating rubric",
+   "recording device"
+  ],
+  "measured_targets": [
+   {
+    "metric": "phoneme error rate",
+    "value": "7.4",
+    "unit": "%"
+   },
+   {
+    "metric": "teacher rating agreement",
+    "value": "0.46",
+    "unit": "points"
+   },
+   {
+    "metric": "phoneme error rate target",
+    "value": "below 8",
+    "unit": "%"
+   },
+   {
+    "metric": "teacher rating agreement target",
+    "value": "0.5",
+    "unit": "points"
+   },
+   {
+    "metric": "noisy word accuracy",
+    "value": "61",
+    "unit": "%"
+   },
+   {
+    "metric": "quiet word accuracy",
+    "value": "82",
+    "unit": "%"
+   },
+   {
+    "metric": "held-out recordings",
+    "value": "at least 200",
+    "unit": "recordings"
+   },
+   {
+    "metric": "recording duration",
+    "value": "32",
+    "unit": "hours"
+   }
+  ],
+  "failures_and_iterations": [
+   "overfitting to training schools",
+   "held-out word accuracy drop",
+   "poor agreement on hesitant readers",
+   "missing pause and repair feature",
+   "regional accent performance gap",
+   "overconfident confidence score"
+  ],
+  "outcomes": [
+   "phoneme error rate 7.4%",
+   "teacher agreement within 0.46",
+   "uncertain assessment flagging",
+   "word-level mispronunciation detection",
+   "small labelled corpus fine-tuning"
+  ]
+ }
+}

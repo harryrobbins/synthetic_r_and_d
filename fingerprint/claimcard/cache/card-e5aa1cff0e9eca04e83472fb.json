@@ -1,0 +1,142 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r2",
+ "attempt": 1,
+ "seconds": 54.9,
+ "usage": {
+  "completion_tokens": 11266,
+  "prompt_tokens": 1878,
+  "total_tokens": 13144,
+  "completion_tokens_details": {
+   "reasoning_tokens": 10456
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 1664
+  },
+  "prompt_cache_hit_tokens": 1664,
+  "prompt_cache_miss_tokens": 214
+ },
+ "user": "## Project name\nDistortion control in thin-wall laser powder bed fusion housings\n\n## Field of science or technology\nAdditive manufacturing process physics: laser powder bed fusion, residual stress, melt-pool monitoring and dimensional metrology\n\n## Knowledge at the start\nAt the outset in November 2024, Corranvale's metering housings were machined from 316L stainless bar on a sliding-head lathe, with a practical minimum wall of 3.2 mm to avoid chatter and spring passes. In September 2024 we commissioned a benchmark build from a contract LPBF bureau (0.8 mm walls, 20 µm layer, 316L powder to ASTM F3184); coordinate measurement gave 0.42 mm out-of-roundness and 0.09 mm bore taper over 38 mm, against our 0.05 mm bore tolerance. Published guidance (ISO/ASTM 52911-1:2019 and the NIST additive manufacturing metrology roadmap) sets out how residual stress scales with wall thickness and scan vector length, but the data available to us covered walls of 1 mm and above; the melt-pool stability regime at 0.6 mm was not characterised. Our own thermal model, calibrated on the 0.8 mm trial, over-predicted distortion by a factor of about 1.7, so it could not be used to specify process parameters. The bore tolerance had to be held as-built because a subsequent boring operation would reintroduce the cost the project was intended to remove.\n\n## Advance sought\nTo establish a validated LPBF process route producing 316L metering housings with 0.6 mm as-built walls, out-of-roundness no greater than 0.05 mm, bore straightness no greater than 0.03 mm over 40 mm and surface roughness Ra no greater than 6 µm, at a build rate of at least 15 cm³/h, without hot isostatic pressing and without post-machining of the bore. The capability gap against the November 2024 baseline was therefore a reduction in ovality from 0.42 mm to 0.05 mm and in taper from 0.09 mm to 0.03 mm, achieved at a wall thickness 25% below the thinnest wall for which we held measured data and 81% below the machined design wall. The advance was to be demonstrated by a capability study of 30 housings from three builds, measured on a coordinate measuring machine to ISO 10360-2, with the process parameters and monitoring thresholds documented in a controlled process specification. Success also required the in-process monitoring signal to flag builds that would fall outside tolerance, with no false accepts across the study.\n\n## Scientific or technological uncertainties\nThree uncertainties could not be resolved from published sources or from our own bench work in November 2024. First, whether the residual stress generated in a 0.6 mm wall could be held below the level at which ovality exceeds 0.05 mm by scan-strategy and build-orientation changes alone; the published stress models are calibrated on bulk sections, and the correction factors for a 0.6 mm wall in this geometry were unknown. Second, whether the melt pool at 0.6 mm wall thickness would remain stable at the 20 µm layer thickness needed for surface finish, or whether a reduced layer thickness would be required, changing the thermal cycle. Third, whether the coaxial melt-pool monitoring signal we intended to use could discriminate between conforming and distorted builds; the vendor's published detection limits were for porosity, not distortion, and no correlation data existed for this alloy and geometry. A competent professional could not have predicted the outcome because each factor interacts with the others, and the combination had not been reported in the literature we could access.\n\n## Work done to overcome the uncertainties\nWork began on 2 December 2024 with a design-of-experiments build on our rebuilt LPBF system, varying scan rotation (67° and 90°), hatch spacing (0.09–0.11 mm) and island size. The first build on 16 December 2024 failed: all twelve 0.6 mm coupons showed 0.31–0.38 mm ovality, and three collapsed at the top edge. We hypothesised that the collapse came from insufficient contour overlap; a second build on 14 January 2025 with a 0.12 mm contour offset eliminated the collapse but left ovality at 0.24 mm. A thermal finite-element model calibrated against these builds predicted that baseplate preheat to 200 °C would reduce stress by 40%; a build on 27 February 2025 confirmed a reduction to 0.14 mm but caused powder caking that blocked the recoater on the third day, so preheat was capped at 150 °C. Through March and April 2025 we ran six further builds, varying laser power (180–220 W) and scan vector length, and on 22 April 2025 achieved 0.048 mm ovality and 0.027 mm taper. The monitoring correlation was established on 6 June 2025 against 30 measured parts, and the process specification was frozen on 18 July 2025. R&D stopped there; builds from August 2025 were routine production to the frozen specification.",
+ "raw_content": "{\n  \"domains\": [\n    \"manufacturing and process engineering\",\n    \"materials science\"\n  ],\n  \"sub_domain\": \"laser powder bed fusion\",\n  \"object_of_study\": \"thin-wall metering housing\",\n  \"key_concepts\": [\n    \"laser powder bed fusion\",\n    \"residual stress\",\n    \"distortion control\",\n    \"thin-wall geometry\",\n    \"melt-pool monitoring\",\n    \"scan strategy\",\n    \"baseplate preheat\",\n    \"coordinate metrology\"\n  ],\n  \"baseline\": [\n    \"machined 316l stainless bar\",\n    \"minimum machined wall 3.2 mm\",\n    \"contract lpbf wall 0.8 mm\",\n    \"out-of-roundness 0.42 mm\",\n    \"bore taper 0.09 mm\"\n  ],\n  \"advances\": [\n    \"as-built 0.6 mm wall\",\n    \"out-of-roundness 0.05 mm\",\n    \"bore straightness 0.03 mm\",\n    \"surface roughness ra 6 µm\"\n  ],\n  \"uncertainties\": [\n    \"0.6 mm wall residual stress\",\n    \"melt-pool stability at 20 µm\",\n    \"reduced layer thickness thermal cycle\",\n    \"distortion discrimination by melt-pool signal\",\n    \"alloy-specific distortion correlation\"\n  ],\n  \"methods_and_activities\": [\n    \"design of experiments\",\n    \"laser powder bed fusion build\",\n    \"finite-element thermal modelling\",\n    \"scan strategy variation\",\n    \"baseplate preheat\",\n    \"contour offset adjustment\",\n    \"melt-pool monitoring\",\n    \"coordinate measurement\"\n  ],\n  \"materials_and_substances\": [\n    \"316l stainless steel powder\",\n    \"melt-pool monitoring signal\",\n    \"coordinate measurement data\",\n    \"316l stainless steel bar\"\n  ],\n  \"equipment_and_tools\": [\n    \"laser powder bed fusion system\",\n    \"coordinate measuring machine\",\n    \"coaxial melt-pool monitor\",\n    \"thermal finite-element model\",\n    \"sliding-head lathe\",\n    \"recoater\"\n  ],\n  \"measured_targets\": [\n    {\n      \"metric\": \"out-of-roundness\",\n      \"value\": \"0.05\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"metric\": \"bore straightness\",\n      \"value\": \"0.03\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"metric\": \"wall thickness\",\n      \"value\": \"0.6\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"metric\": \"surface roughness ra\",\n      \"value\": \"6\",\n      \"unit\": \"µm\"\n    },\n    {\n      \"metric\": \"build rate\",\n      \"value\": \"15\",\n      \"unit\": \"cm³/h\"\n    },\n    {\n      \"metric\": \"layer thickness\",\n      \"value\": \"20\",\n      \"unit\": \"µm\"\n    },\n    {\n      \"metric\": \"bore taper\",\n      \"value\": \"0.03\",\n      \"unit\": \"mm\"\n    },\n    {\n      \"metric\": \"baseplate preheat temperature\",\n      \"value\": \"150\",\n      \"unit\": \"°c\"\n    }\n  ],\n  \"failures_and_iterations\": [\n    \"top-edge coupon collapse\",\n    \"insufficient contour overlap\",\n    \"0.12 mm contour offset\",\n    \"200 °c baseplate preheat\",\n    \"powder caking at 200 °c\",\n    \"preheat capped at 150 °c\"\n  ],\n  \"outcomes\": [\n    \"out-of-roundness 0.048 mm\",\n    \"bore taper 0.027 mm\",\n    \"melt-pool monitoring correlation\",\n    \"frozen process specification\",\n    \"30-part capability study\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "manufacturing and process engineering",
+   "materials science"
+  ],
+  "sub_domain": "laser powder bed fusion",
+  "object_of_study": "thin-wall metering housing",
+  "key_concepts": [
+   "laser powder bed fusion",
+   "residual stress",
+   "distortion control",
+   "thin-wall geometry",
+   "melt-pool monitoring",
+   "scan strategy",
+   "baseplate preheat",
+   "coordinate metrology"
+  ],
+  "baseline": [
+   "machined 316l stainless bar",
+   "minimum machined wall 3.2 mm",
+   "contract lpbf wall 0.8 mm",
+   "out-of-roundness 0.42 mm",
+   "bore taper 0.09 mm"
+  ],
+  "advances": [
+   "as-built 0.6 mm wall",
+   "out-of-roundness 0.05 mm",
+   "bore straightness 0.03 mm",
+   "surface roughness ra 6 µm"
+  ],
+  "uncertainties": [
+   "0.6 mm wall residual stress",
+   "melt-pool stability at 20 µm",
+   "reduced layer thickness thermal cycle",
+   "distortion discrimination by melt-pool signal",
+   "alloy-specific distortion correlation"
+  ],
+  "methods_and_activities": [
+   "design of experiments",
+   "laser powder bed fusion build",
+   "finite-element thermal modelling",
+   "scan strategy variation",
+   "baseplate preheat",
+   "contour offset adjustment",
+   "melt-pool monitoring",
+   "coordinate measurement"
+  ],
+  "materials_and_substances": [
+   "316l stainless steel powder",
+   "melt-pool monitoring signal",
+   "coordinate measurement data",
+   "316l stainless steel bar"
+  ],
+  "equipment_and_tools": [
+   "laser powder bed fusion system",
+   "coordinate measuring machine",
+   "coaxial melt-pool monitor",
+   "thermal finite-element model",
+   "sliding-head lathe",
+   "recoater"
+  ],
+  "measured_targets": [
+   {
+    "metric": "out-of-roundness",
+    "value": "0.05",
+    "unit": "mm"
+   },
+   {
+    "metric": "bore straightness",
+    "value": "0.03",
+    "unit": "mm"
+   },
+   {
+    "metric": "wall thickness",
+    "value": "0.6",
+    "unit": "mm"
+   },
+   {
+    "metric": "surface roughness ra",
+    "value": "6",
+    "unit": "µm"
+   },
+   {
+    "metric": "build rate",
+    "value": "15",
+    "unit": "cm³/h"
+   },
+   {
+    "metric": "layer thickness",
+    "value": "20",
+    "unit": "µm"
+   },
+   {
+    "metric": "bore taper",
+    "value": "0.03",
+    "unit": "mm"
+   },
+   {
+    "metric": "baseplate preheat temperature",
+    "value": "150",
+    "unit": "°c"
+   }
+  ],
+  "failures_and_iterations": [
+   "top-edge coupon collapse",
+   "insufficient contour overlap",
+   "0.12 mm contour offset",
+   "200 °c baseplate preheat",
+   "powder caking at 200 °c",
+   "preheat capped at 150 °c"
+  ],
+  "outcomes": [
+   "out-of-roundness 0.048 mm",
+   "bore taper 0.027 mm",
+   "melt-pool monitoring correlation",
+   "frozen process specification",
+   "30-part capability study"
+  ]
+ }
+}

@@ -1,0 +1,143 @@
+{
+ "kind": "card",
+ "model": "deepseek/deepseek-v4-flash",
+ "temperature": 0.0,
+ "run_tag": "r1",
+ "attempt": 1,
+ "seconds": 25.8,
+ "usage": {
+  "completion_tokens": 5171,
+  "prompt_tokens": 1575,
+  "total_tokens": 6746,
+  "completion_tokens_details": {
+   "reasoning_tokens": 4485
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 640
+  },
+  "prompt_cache_hit_tokens": 640,
+  "prompt_cache_miss_tokens": 935
+ },
+ "user": "## Project name\nDistributed multi-site patient-flow scheduling engine\n\n## Field of science or technology\nDistributed systems and real-time scheduling\n\n## Knowledge at the start\nAt the outset, in January 2025, the team reviewed the 2024 HL7 FHIR R4 Appointment scheduling implementation guide and the 2023 study by Adeyemi et al. in the Journal of Clinical Systems Engineering, which reported that greedy first-fit scheduling across three or more sites produced a mean conflict-resolution time of 11.6 minutes per 100 appointments and a p95 booking latency of 2.4 seconds at 5,000 concurrent clinic sessions. The existing VitalPath scheduler, built on a single-tenant PostgreSQL queue with optimistic locking, achieved a p95 latency of 3.1 seconds at 1,200 concurrent sessions but did not converge reliably beyond two sites; at that stage no readily available solution addressed the multi-site constraint problem with which we were concerned. We therefore sought an appreciable advance beyond these published limits, targeting sub-500 ms p95 conflict resolution across eight sites and 20,000 concurrent sessions.\n\n## Advance sought\nThe advance sought was an industry-leading distributed scheduling engine that would achieve p95 conflict resolution below 500 ms across eight NHS trust sites and 20,000 concurrent clinic sessions, with deterministic conflict resolution and no double-booking under network partition. Published methods were reported at 2.4 s p95 at 5,000 sessions and at 11.6 minutes per 100 appointments; our target therefore represented a 4.8× latency improvement and an order-of-magnitude reduction in manual conflict handling. We further sought linear horizontal scalability to 64 nodes with less than 5% throughput degradation per added node, a capability that was absent both from the 2024 FHIR guide and from the single-tenant VitalPath architecture.\n\n## Scientific or technological uncertainties\nIt was uncertain whether a novel CRDT-based appointment slot could preserve the strong consistency required by clinical safety rules while meeting the latency target, since the interaction between vector-clock conflict resolution and the FHIR R4 slot state machine was not documented in any published method. It was likewise uncertain whether the chosen Raft consensus group could sustain 20,000 sessions without leader hotspots, because the 2023 Adeyemi benchmarks topped out at 5,000 and did not report tail latency under partition. A competent professional could not readily resolve these questions from the literature, both because no published study combined CRDT slot semantics with Raft-replicated scheduling under NHS clinical safety constraints and because the relevant failure modes only emerged under multi-site partition simulations that had to be built specifically for this project.\n\n## Work done to overcome the uncertainties\nWe hypothesised in February 2025 that a hybrid CRDT–Raft design would meet both consistency and latency. Iteration 1, in March 2025, used pure CRDTs and failed clinical safety validation because concurrent slot holds could both confirm, producing double-booking in 0.7% of 10,000 simulated appointments. Iteration 2, in May 2025, introduced a Raft-authoritative slot lease and reduced double-booking to zero but raised p95 latency to 1.8 s at 12,000 sessions, missing the target. Iteration 3, in July 2025, sharded the Raft groups by trust and added a read-only CRDT cache, achieving 410 ms p95 at 20,000 sessions and linear scaling to 64 nodes. Throughout March to September 2025 the engineering team used licensed discrete-event simulation software, Orrinvale SimGrid 6.2, to construct the multi-site partition scenarios and replay the 20,000-session workloads. R&D stopped in September 2025 when the engine passed clinical safety validation and the target metrics were met; subsequent work was routine configuration and deployment.",
+ "raw_content": "{\n  \"domains\": [\"software engineering\"],\n  \"sub_domain\": \"distributed real-time scheduling\",\n  \"object_of_study\": \"distributed appointment scheduling system\",\n  \"key_concepts\": [\n    \"multi-site scheduling\",\n    \"conflict resolution\",\n    \"crdt\",\n    \"raft consensus\",\n    \"appointment slot\",\n    \"network partition\",\n    \"clinical safety\",\n    \"horizontal scalability\"\n  ],\n  \"baseline\": [\n    \"first-fit scheduling\",\n    \"conflict resolution 11.6 min\",\n    \"p95 booking latency 2.4 s\",\n    \"single-tenant queue\",\n    \"two-site convergence limit\"\n  ],\n  \"advances\": [\n    \"sub-500 ms p95 conflict resolution\",\n    \"eight-site scheduling at 20000 sessions\",\n    \"double-booking-free partition handling\",\n    \"linear scaling to 64 nodes\"\n  ],\n  \"uncertainties\": [\n    \"crdt consistency under clinical safety\",\n    \"vector clock slot state interaction\",\n    \"raft leader hotspot\",\n    \"tail latency under partition\",\n    \"multi-site partition failure mode\"\n  ],\n  \"methods_and_activities\": [\n    \"discrete-event simulation\",\n    \"partition scenario construction\",\n    \"workload replay\",\n    \"clinical safety validation\",\n    \"raft group sharding\",\n    \"read-only caching\",\n    \"hybrid protocol design\",\n    \"benchmark testing\"\n  ],\n  \"materials_and_substances\": [\n    \"appointment slot data\",\n    \"simulated appointment workload\",\n    \"partition scenario\",\n    \"clinical safety rule\",\n    \"crdt state\",\n    \"raft log\"\n  ],\n  \"equipment_and_tools\": [\n    \"discrete-event simulation software\",\n    \"raft consensus algorithm\",\n    \"crdt\",\n    \"vector clock\",\n    \"relational database queue\",\n    \"read-only cache\",\n    \"partition simulator\"\n  ],\n  \"measured_targets\": [\n    {\"metric\": \"p95 conflict resolution\", \"value\": \"<500\", \"unit\": \"ms\"},\n    {\"metric\": \"concurrent sessions\", \"value\": \"20000\", \"unit\": \"sessions\"},\n    {\"metric\": \"site count\", \"value\": \"8\", \"unit\": \"sites\"},\n    {\"metric\": \"horizontal scalability\", \"value\": \"64\", \"unit\": \"nodes\"},\n    {\"metric\": \"throughput degradation\", \"value\": \"<5\", \"unit\": \"% per node\"},\n    {\"metric\": \"p95 latency\", \"value\": \"410\", \"unit\": \"ms\"},\n    {\"metric\": \"double-booking rate\", \"value\": \"0.7\", \"unit\": \"%\"},\n    {\"metric\": \"p95 booking latency\", \"value\": \"2.4\", \"unit\": \"s\"}\n  ],\n  \"failures_and_iterations\": [\n    \"pure crdt scheduling abandoned\",\n    \"concurrent slot holds double-confirmed\",\n    \"single raft group revised\",\n    \"raft-authoritative lease latency missed\",\n    \"two-site convergence constraint\"\n  ],\n  \"outcomes\": [\n    \"410 ms p95 latency\",\n    \"zero double-booking\",\n    \"linear scaling to 64 nodes\",\n    \"clinical safety validation passed\",\n    \"deterministic conflict resolution\"\n  ]\n}",
+ "result": {
+  "domains": [
+   "software engineering"
+  ],
+  "sub_domain": "distributed real-time scheduling",
+  "object_of_study": "distributed appointment scheduling system",
+  "key_concepts": [
+   "multi-site scheduling",
+   "conflict resolution",
+   "crdt",
+   "raft consensus",
+   "appointment slot",
+   "network partition",
+   "clinical safety",
+   "horizontal scalability"
+  ],
+  "baseline": [
+   "first-fit scheduling",
+   "conflict resolution 11.6 min",
+   "p95 booking latency 2.4 s",
+   "single-tenant queue",
+   "two-site convergence limit"
+  ],
+  "advances": [
+   "sub-500 ms p95 conflict resolution",
+   "eight-site scheduling at 20000 sessions",
+   "double-booking-free partition handling",
+   "linear scaling to 64 nodes"
+  ],
+  "uncertainties": [
+   "crdt consistency under clinical safety",
+   "vector clock slot state interaction",
+   "raft leader hotspot",
+   "tail latency under partition",
+   "multi-site partition failure mode"
+  ],
+  "methods_and_activities": [
+   "discrete-event simulation",
+   "partition scenario construction",
+   "workload replay",
+   "clinical safety validation",
+   "raft group sharding",
+   "read-only caching",
+   "hybrid protocol design",
+   "benchmark testing"
+  ],
+  "materials_and_substances": [
+   "appointment slot data",
+   "simulated appointment workload",
+   "partition scenario",
+   "clinical safety rule",
+   "crdt state",
+   "raft log"
+  ],
+  "equipment_and_tools": [
+   "discrete-event simulation software",
+   "raft consensus algorithm",
+   "crdt",
+   "vector clock",
+   "relational database queue",
+   "read-only cache",
+   "partition simulator"
+  ],
+  "measured_targets": [
+   {
+    "metric": "p95 conflict resolution",
+    "value": "<500",
+    "unit": "ms"
+   },
+   {
+    "metric": "concurrent sessions",
+    "value": "20000",
+    "unit": "sessions"
+   },
+   {
+    "metric": "site count",
+    "value": "8",
+    "unit": "sites"
+   },
+   {
+    "metric": "horizontal scalability",
+    "value": "64",
+    "unit": "nodes"
+   },
+   {
+    "metric": "throughput degradation",
+    "value": "<5",
+    "unit": "% per node"
+   },
+   {
+    "metric": "p95 latency",
+    "value": "410",
+    "unit": "ms"
+   },
+   {
+    "metric": "double-booking rate",
+    "value": "0.7",
+    "unit": "%"
+   },
+   {
+    "metric": "p95 booking latency",
+    "value": "2.4",
+    "unit": "s"
+   }
+  ],
+  "failures_and_iterations": [
+   "pure crdt scheduling abandoned",
+   "concurrent slot holds double-confirmed",
+   "single raft group revised",
+   "raft-authoritative lease latency missed",
+   "two-site convergence constraint"
+  ],
+  "outcomes": [
+   "410 ms p95 latency",
+   "zero double-booking",
+   "linear scaling to 64 nodes",
+   "clinical safety validation passed",
+   "deterministic conflict resolution"
+  ]
+ }
+}
