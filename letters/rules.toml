@@ -1,0 +1,243 @@
+# Upstream checks and clarification letters: thresholds, near-miss bands and clause wording.
+#
+# Policy can change anything here without touching code; rerun `uv run letters/run.py` afterwards.
+#
+# Each rule returns a score. At or beyond `threshold` the clause is SUGGESTED (ticked by default).
+# Within `near_miss` of the threshold (on the short side) it is a NEAR MISS (shown unticked).
+# `enabled = false` switches a rule off. `kind = "internal"` rules write an internal note for the
+# reviewer and never a letter clause.
+#
+# Wording rules for every template: plain British English, neutral, state two facts taken from the
+# claimant's own submissions, and ask an open question. Never "unsupported", "unjustified", "suspicious"
+# or anything that reads as a finding. Slots are written {like_this} and filled with the figures.
+
+[letter]
+salutation = "Dear Sir or Madam,"
+opening = "Thank you for your submission. We have not started working on your claim yet. Before we do, we would like you to clarify the following:"
+closing = """Please reply within 30 days of the date of this letter, quoting the claim reference above. A short explanation for each point is enough; you do not need to send a new submission. If you or your agent would like to discuss anything in this letter, please contact us.
+
+We will not start our review of the claim until we have your reply."""
+sign_off = "Yours faithfully,"
+signatory = "Research and Development Tax Relief team"
+max_suggested = 5               # clauses ticked by default; the rest stay available, unticked
+decreases_as_near_miss = true   # a clause about a figure that went DOWN is offered, not suggested
+
+[benefit]
+# Rough benefit per £1 of qualifying expenditure when the claim itself gives no rate (used only for
+# the £ impact that orders the queue; never shown in a letter).
+fallback_rate = 0.16
+# Merged-scheme (loss-making) rate, used to estimate what an ERIS claim gains over it (S2 impact).
+merged_loss_rate = 0.162
+
+[thresholds]
+eris = 0.30           # R&D intensity for ERIS, periods starting on or after 1 April 2024
+legacy_sme = 0.40     # legacy SME 14.5% rate, periods starting before 1 April 2024
+merged_from = "2024-04-01"
+
+# How the project text is compared. "Largely the same" uses the share of three-word phrases the two
+# texts have in common (Jaccard), the same measure as scripts/aif_cohort/generate.py.
+[text]
+shingle_words = 3
+
+# Words that show the project text talks about each kind of cost (R2, S4). Case-insensitive regular
+# expressions, seeded from changereport/narrative.py.
+[keywords]
+staffing_costs = '\bengineers?\b|\bdevelopers?\b|\bscientists?\b|\bstaff\b|\bheadcount\b|\bFTEs?\b|\bperson[- ](?:days|months)\b|\bhours\b|\btime spent\b|\bteam of\b'
+externally_provided_workers = '\bagency\b|\bcontract(?:or)? (?:staff|engineers?|workers?|developers?)\b|\bcontractors?\b|\bexternally provided\b|\btemporary staff\b|\bfreelanc\w+'
+contracted_out_rd = '\bsubcontract\w*|\buniversit\w+|\bexternal\w*\b|\blaborator\w+|\blabs?\b|\btesting\b|\btest house\b|\boutsourc\w+|\bthird[- ]part\w+|\bconsultan\w+|\bpartners?\b|\bcommissioned\b'
+consumables = '\bmaterials?\b|\bconsumables?\b|\bprototypes?\b|\bsamples?\b|\breagents?\b|\btest (?:pieces|batches|specimens|rigs?)\b|\bbatch(?:es)?\b|\bcomponents?\b|\benergy\b|\bwater\b|\bfeedstock\b|\bresins?\b|\bpowders?\b'
+software = '\bsoftware\b|\blicen[cs]\w*|\bsubscriptions?\b|\btool(?:s|ing|chain|kit)?\b|\bpackages?\b|\bCAD\b|\bSaaS\b|\bMATLAB\b|\bIDE\b|\bANSYS\b|\bCOMSOL\b'
+cloud_computing = '\bcloud\b|\bcompute\b|\bGPU\w*\b|\bAWS\b|\bAzure\b|\bGCP\b|\bhosting\b|\bstorage\b|\bdatasets?\b|\bclusters?\b|\bHPC\b|\bservers?\b|\binstances?\b'
+other_costs = '\bequipment\b|\bplant\b|\bmachinery\b|\bpremises\b'
+
+# Plain names used inside clause wording.
+[cost_names]
+staffing_costs = ["Staff costs", "staff time spent on the R&D"]
+externally_provided_workers = ["Externally provided workers", "agency or contract staff"]
+contracted_out_rd = ["Subcontracted R&D", "work carried out by subcontractors"]
+consumables = ["Consumable items", "materials or consumables"]
+software = ["Software", "software or licences"]
+cloud_computing = ["Data and cloud computing", "computing, hosting or data"]
+other_costs = ["Other costs", "these other costs"]
+
+[scheme_names]
+eris = "enhanced R&D intensive support (ERIS)"
+merged-profit = "the merged R&D expenditure credit scheme"
+merged-loss = "the merged R&D expenditure credit scheme"
+sme-profit = "the SME scheme"
+sme-loss = "the SME scheme (payable tax credit)"
+sme-2023 = "the SME scheme"
+rdec = "the R&D expenditure credit (RDEC)"
+
+# =============================================================================================
+# Compared with the earlier submission for the same company and accounting period
+# =============================================================================================
+
+[rules.R1]
+name = "Total changed, description largely the same"
+kind = "letter"
+enabled = true
+score_label = "change in total"
+unit = "pct"           # score is a percentage change in total qualifying expenditure
+threshold = 5.0
+near_miss = 2.0
+min_gbp = 5000         # and the change must be at least this many pounds
+text_same_min = 0.80   # share of three-word phrases in common; at or above = "largely the same"
+text_same_near = 0.15  # descriptions this far below the bar make the clause a near miss
+template = "In your earlier submission for this period the total qualifying expenditure was {before}. In this submission it is {after}, a change of {change}. The project descriptions are largely the same in both. Please tell us what the change in the total relates to."
+
+[rules.R2]
+name = "Cost category changed, no new description"
+kind = "letter"
+enabled = true
+score_label = "change as a share of the earlier total"
+unit = "pct"           # |change in the category| as % of the earlier total qualifying expenditure
+threshold = 5.0
+near_miss = 2.5
+min_gbp = 5000
+template = "In your earlier submission you claimed {before} for {category_lower}. In this submission you claim {after}. The project descriptions do not say more about {thing} than before. What does the change cover?"
+
+[rules.R3]
+name = "Own staff versus external split moved"
+kind = "letter"
+enabled = true
+score_label = "move in the external share"
+unit = "pts"
+threshold = 10.0
+near_miss = 5.0
+template = "In your earlier submission, subcontracted R&D and externally provided workers made up {before} of qualifying expenditure. In this submission they make up {after}. What led to the change in the split between your own staff and external providers?"
+
+[rules.R4]
+name = "R&D intensity crosses a threshold or scheme changed"
+kind = "letter"
+enabled = true
+score_label = "threshold crossed or scheme changed"
+unit = "flag"
+threshold = 1
+near_miss = 0
+template = "Your R&D intensity was {before} in your earlier submission and is {after} in this submission, which {crossing}. Total relevant expenditure changed from {tre_before} to {tre_after}. Which figures changed, and why?"
+
+[rules.R5]
+name = "Project added or removed"
+kind = "letter"
+enabled = true
+score_label = "projects added"
+unit = "flag"
+threshold = 1
+near_miss = 0
+template = "The project “{project}” is in this submission but was not in your earlier submission for the same period. When did the work on this project take place, and why was it not included before?"
+template_removed = "The project “{project}” was in your earlier submission but is not in this one. Why has it been removed?"
+
+[rules.R6]
+name = "Staff costs and staff list out of step"
+kind = "letter"
+enabled = true
+score_label = "gap between the change in staff costs and the change in the staff list"
+unit = "pts"
+threshold = 5.0
+near_miss = 2.5
+min_gbp = 5000
+template = "Staff costs were {before} in your earlier submission and are {after} in this submission, a change of {change}. The staff listed, with their salaries and share of time on R&D, {table_phrase}. What explains the change in staff costs?"
+template_reverse = "The staff listed, with their salaries and share of time on R&D, have changed since your earlier submission (from about {table_before} to about {table_after} of salary on R&D), but staff costs are {after} in both. Which figure is correct?"
+
+[rules.R7]
+name = "Description rewritten, no figure changed"
+kind = "letter"
+enabled = true
+score_label = "share of the description rewritten"
+unit = "pct"
+threshold = 50.0       # at least half of the three-word phrases are new
+near_miss = 15.0
+template = "Your project descriptions have been substantially rewritten since your earlier submission for this period, but every figure in the claim is the same. What prompted the amendment?"
+
+[rules.R8]
+name = "Agent changed and benefit rose"
+kind = "internal"
+enabled = true
+template = "The agent changed from {agent_before} to {agent_after}, and the benefit claimed rose from {before} to {after}, a change of {change}."
+
+# =============================================================================================
+# On a single submission
+# =============================================================================================
+
+[rules.S1]
+name = "Figures do not add up"
+kind = "letter"
+enabled = true
+score_label = "difference"
+unit = "gbp"
+threshold = 1
+near_miss = 0
+template = "The cost categories in your submission add up to {sum}, but the total qualifying expenditure is given as {total}, a difference of {diff}. Which figure is correct?"
+template_projects = "The spend shown for each project adds up to {sum}, but the total qualifying expenditure is given as {total}, a difference of {diff}. Which figure is correct?"
+
+[rules.S2]
+name = "R&D intensity just above a threshold"
+kind = "letter"
+enabled = true
+score_label = "points above the threshold"
+unit = "pts"
+direction = "below"    # smaller is closer: fires when the intensity is within `threshold` points above
+threshold = 2.0
+near_miss = 1.0
+template = "Your R&D intensity is {intensity}, which is {gap} above the {threshold} threshold for {scheme_name}. Please confirm how the total relevant expenditure of {tre} was calculated and which costs it includes."
+
+[rules.S3]
+name = "Staff costs out of line with staff listed"
+kind = "letter"
+enabled = true
+score_label = "difference from the cost implied by the staff list"
+unit = "pct"
+threshold = 15.0
+near_miss = 7.0
+min_gbp = 5000
+employer_on_cost = 0.17   # employer NIC and pension on top of salary, typical for this data
+template = "Your submission claims staff costs of {staff}. The staff listed, with their salaries and share of time on R&D, imply about {implied} once typical employer costs are added. Please explain the difference."
+
+[rules.S4]
+name = "Large cost with no matching activity"
+kind = "letter"
+enabled = true
+score_label = "share of qualifying expenditure"
+unit = "pct"
+threshold = 10.0
+near_miss = 5.0
+min_gbp = 10000
+# People costs are not an "activity" the AIF text describes: descriptions rarely name agency or contract
+# staff even when they are claimed correctly, so the check is noise for them.
+skip = ["staffing_costs", "externally_provided_workers"]
+template = "You claim {amount} for {category_lower}, {share} of your qualifying expenditure. The project descriptions do not mention {thing}. Which project activity used it, and how?"
+
+[rules.S5]
+name = "Required answer missing or very short"
+kind = "letter"
+enabled = true
+score_label = "words in the answer"
+unit = "words"
+direction = "below"
+threshold = 20
+near_miss = 10
+fields = ["knowledge_at_start", "advance_sought", "uncertainties", "work_to_overcome_uncertainties"]
+template = "Your answer about {question} for the project “{project}” is {words}. Please {ask}."
+
+[rules.S5.asks]
+knowledge_at_start = ["the knowledge at the start", "describe what was already known or available in the field when the project began"]
+advance_sought = ["the advance sought", "describe the advance in science or technology the project set out to achieve"]
+uncertainties = ["the uncertainties", "describe the scientific or technological uncertainty the project faced"]
+work_to_overcome_uncertainties = ["the work done", "describe the work carried out to resolve the uncertainty"]
+
+[rules.S6]
+name = "External share high for the sector"
+kind = "internal"
+enabled = true
+percentile = 0.90
+min_share = 0.15
+min_peers = 8
+template = "External costs (subcontracted R&D and externally provided workers) are {share} of qualifying expenditure. That is above the 90th percentile ({p90}) of {n} claims by other companies in the {sector} sector."
+
+[rules.S7]
+name = "Wording shared with another company's claim"
+kind = "internal"
+enabled = true
+threshold = 0.30
+template = "{share} of this claim's three-word phrases are shared with claim {other} ({other_company}), which belongs to a different company. Do not mention this in a letter."
