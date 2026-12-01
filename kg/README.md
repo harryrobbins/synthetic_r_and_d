@@ -7,6 +7,7 @@ caseworker investigate R&D relief returns. The plan and log are in `docs/plans/t
 ## Run it
 
 ```bash
+uv run kg/load_graph.py # fresh checkout: rebuild kg/out/store from the committed kg/out/graph.nq.gz (seconds)
 uv run kg/build.py      # graph + 38 risk rules -> kg/out/store (~1-2 min with warm caches)
 uv run kg/evaluate.py   # organiser-only: findings vs planted truth -> docs/findings/kg-evaluation.md
 uv run kg/export.py     # caseworker site -> caseworker/site/ (~75 s)
@@ -25,7 +26,7 @@ python3 kg/extract_packs.py   # parties from the 71 long-form packs -> kg/data/p
 python3 kg/assess_aif.py      # machine reading of 259 returns' projects -> kg/data/assess/
 ```
 
-Embeddings (`text-embedding-3-small`) are cached in `kg/cache/embeddings.sqlite`. Run
+Embeddings (`text-embedding-3-small`) are cached in `kg/cache/embeddings.sqlite`, committed (~50 MB) so a rebuild makes no API calls for known texts. The graph is committed as `kg/out/graph.nq.gz`; the pyoxigraph store built from it is not (`kg/load_graph.py`, which `serve.py` also runs when the store is missing). Run
 `uv run kg/build.py --no-embed` to build offline from the cache.
 
 ## Pieces

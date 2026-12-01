@@ -22,6 +22,11 @@ from pathlib import Path
 import pyoxigraph as ox
 
 ROOT = Path(__file__).resolve().parents[1]
+if not (ROOT / "kg/out/store").exists():   # a fresh checkout has the dump (graph.nq.gz), not the store
+    import sys
+    sys.path.insert(0, str(ROOT / "kg"))
+    import load_graph
+    load_graph.load()
 STORE = ox.Store.read_only(str(ROOT / "kg/out/store"))
 
 
