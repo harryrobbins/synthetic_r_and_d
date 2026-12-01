@@ -1,0 +1,23 @@
+# @id R22
+# @title Total relevant expenditure does not match the accounts
+# @challenge SchemeProcedure
+# @severity 1
+# @usecase Q8
+# @legal CTA 2009 s.1045ZA(5)-(8): total relevant expenditure is the GAAP expenditure above the profit-before-tax line (less payments to connected companies)
+# @ask The statutory accounts and the intensity computation, including connected-company payments.
+# @explain Turnover less trading profit gives the company's expenditure in its accounts. The stated denominator of the intensity test differs by more than 3%. Other income and connected-company payments can explain a gap, so this is a prompt to check the accounts, not a finding of error. Shown only where intensity matters (loss-making companies and ERIS claims).
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+INSERT {
+  ?f a rdt:Finding ; rdt:rule <https://rdtax.example/id/rule/R22> ; rdt:aboutClaim ?cl ; rdt:message ?msg .
+}
+WHERE {
+  ?cl rdt:claimId ?cid ; rdt:totalRelevantExpenditure ?tre ; rdt:impliedTotalExpenditure ?imp ; rdt:rdIntensityFromAccounts ?ia .
+  FILTER(ABS(?tre - ?imp) / ?imp > 0.03)
+  FILTER(EXISTS { ?cl a rdt:ERISClaim } || EXISTS { ?cl rdt:tradingProfitLoss ?lp . FILTER(?lp < 0) })
+  OPTIONAL { ?cl rdt:rdIntensity ?i }
+  BIND(IF(EXISTS { ?cl a rdt:ERISClaim } && ?ia < 0.30, " ERIS would not be available.", IF(NOT EXISTS { ?cl a rdt:ERISClaim } && ?ia >= 0.30 && EXISTS { ?cl rdt:tradingProfitLoss ?pl . FILTER(?pl < 0) }, " ERIS may have been available.", "")) AS ?effect)
+  BIND(CONCAT("Stated £", STR(xsd:integer(?tre)), " vs £", STR(xsd:integer(?imp)), " from the accounts; intensity ", STR(ROUND(COALESCE(?i,0)*1000)/10), "% stated, ", STR(ROUND(?ia*1000)/10), "% recomputed.", ?effect) AS ?msg)
+  BIND(IRI(CONCAT("https://rdtax.example/id/finding/R22/", ?cid, "/", MD5(STR(?cl)))) AS ?f)
+}

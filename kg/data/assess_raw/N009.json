@@ -1,0 +1,86 @@
+{
+ "cache_id": "N009",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "7dc3c342b4f14557",
+ "created": "2026-12-01T04:13:17+0000",
+ "seconds": 19.7,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Construction & engineering services. Accounting period: 2024-10-01 to 2025-09-30.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Low-carbon modular structural frame system\n[field_science_technology] Structural engineering, modular construction and low-carbon concrete mix design\n[knowledge_at_start] At the outset of the project the company had extensive experience in ground engineering and in the delivery of modular building projects across the education and healthcare sectors. The team was aware that the construction industry continues to seek more sustainable ways of delivering structural frames, and that traditional in-situ concrete and hot-rolled steel solutions carry significant embodied carbon and programme risk. However, no solution currently available on the market combined a genuinely low-carbon concrete mix, a standardised modular connection detail and a digital design workflow in a single, buildable system. The company therefore set out to develop its own innovative platform, which would allow structural frames to be manufactured off site and assembled rapidly with minimal waste. The knowledge required spanned materials science, structural connections, thermal performance and digital modelling, and the team had not previously brought these disciplines together in a single product.\n[advance_sought] The advance sought was an innovative modular structural frame system that would be cutting-edge in its combination of low-carbon concrete, bespoke steel connections and a seamless digital twin. The aim was to deliver a product that would be quicker to erect, generate less waste and achieve better whole-life carbon performance than conventional approaches, while remaining cost-competitive for mainstream projects. The company also sought to embed building performance data into the design workflow so that thermal bridging and airtightness could be optimised from the earliest stages. Success would be demonstrated by a system that could be manufactured in a factory environment, transported to site and assembled by a small team without specialist skills, and that would be suitable for a range of building types. The company intended to use the project to establish a repeatable, AI-powered design and delivery process that could be rolled out across its regional operations.\n[uncertainties] The main uncertainties were commercial and operational as much as technical. The company was unsure whether a low-carbon concrete mix could be developed that would meet the required strength and durability standards within the project budget and timescale, and whether suitable supply partners could be secured. There was uncertainty over whether the modular connection detail would achieve the necessary structural performance and fire resistance without extensive and costly testing. The team also had limited prior experience of digital twin workflows, and it was not clear whether the design tools would integrate smoothly with the company's existing systems. On the market side, there was uncertainty about customer adoption, particularly whether main contractors and clients would accept a new modular system in place of established solutions, and whether the programme could be delivered within the available funding.\n[work_to_overcome_uncertainties] The work was carried out in phases across the accounting period. The team began by reviewing available concrete mixes and connection details, and then developed a series of design options which were assessed against structural, thermal and cost criteria. Prototype connections were manufactured and tested, and the results were used to refine the design. A digital twin of the frame system was built using commercial software, and the team worked with suppliers to integrate material data into the model. Later in the period, a full-scale prototype frame was assembled at a partner facility to validate the manufacturing and erection process. Feedback from the prototype was used to make improvements to the connection details and the design workflow. Throughout the project the team held regular design reviews and worked closely with external consultants and testing laboratories to resolve the technical challenges as they arose."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "SkkOa_arBvW_vdIP__iymA0",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 3152,
+  "prompt_tokens": 1294,
+  "total_tokens": 4446,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2620,
+   "text_tokens": 532
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1294
+  }
+ },
+ "raw_content": "```json\n{\"projects\": [{\"index\": 0,\n  \"advance_type\": \"commercial_or_product\",\n  \"advance_quote\": \"The aim was to deliver a product that would be quicker to erect, generate less waste and achieve better whole-life carbon performance than conventional approaches\",\n  \"uncertainty_type\": \"commercial_time_or_budget\",\n  \"uncertainty_quote\": \"The main uncertainties were commercial and operational as much as technical. The company was unsure whether a low-carbon concrete mix could be developed that would meet the required strength\",\n  \"baseline_specificity\": \"generic\",\n  \"baseline_quote\": \"no solution currently available on the market combined a genuinely low-carbon concrete mix, a standardised modular connection detail and a digital design workflow in a single, buildable system.\",\n  \"systematic_evidence\": \"some\",\n  \"systematic_quote\": \"Prototype connections were manufactured and tested, and the results were used to refine the design.\",\n  \"third_party_integration\": true,\n  \"third_party_quote\": \"it was not clear whether the design tools would integrate smoothly with the company's existing systems.\",\n  \"customer_directed\": false,\n  \"customer_quote\": null,\n  \"continues_after_resolution\": false,\n  \"after_resolution_quote\": null,\n  \"resources\": [\n    {\"item\": \"Design and engineering team\", \"category\": \"staff\", \"concern\": \"none\", \"quote\": \"The team began by reviewing available concrete mixes and connection details, and then developed a series of design options\"},\n    {\"item\": \"Prototype connections and materials\", \"category\": \"consumables\", \"concern\": \"none\", \"quote\": \"Prototype connections were manufactured and tested, and the results were used to refine the design.\"},\n    {\"item\": \"Commercial digital twin software\", \"category\": \"software\", \"concern\": \"none\", \"quote\": \"A digital twin of the frame system was built using commercial software, and the team worked with suppliers to integrate material data into the model.\"},\n    {\"item\": \"External consultants and testing laboratories\", \"category\": \"subcontract\", \"concern\": \"none\", \"quote\": \"worked closely with external consultants and testing laboratories to resolve the technical challenges as they arose.\"}\n  ],\n  \"summary\": \"The project aims to develop a modular structural frame combining a low-carbon concrete mix, standardised steel connection details, and a digital twin design workflow.\"}]}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "commercial_or_product",
+    "advance_quote": "The aim was to deliver a product that would be quicker to erect, generate less waste and achieve better whole-life carbon performance than conventional approaches",
+    "uncertainty_type": "commercial_time_or_budget",
+    "uncertainty_quote": "The main uncertainties were commercial and operational as much as technical. The company was unsure whether a low-carbon concrete mix could be developed that would meet the required strength",
+    "baseline_specificity": "generic",
+    "baseline_quote": "no solution currently available on the market combined a genuinely low-carbon concrete mix, a standardised modular connection detail and a digital design workflow in a single, buildable system.",
+    "systematic_evidence": "some",
+    "systematic_quote": "Prototype connections were manufactured and tested, and the results were used to refine the design.",
+    "third_party_integration": true,
+    "third_party_quote": "it was not clear whether the design tools would integrate smoothly with the company's existing systems.",
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "Design and engineering team",
+      "category": "staff",
+      "concern": "none",
+      "quote": "The team began by reviewing available concrete mixes and connection details, and then developed a series of design options"
+     },
+     {
+      "item": "Prototype connections and materials",
+      "category": "consumables",
+      "concern": "none",
+      "quote": "Prototype connections were manufactured and tested, and the results were used to refine the design."
+     },
+     {
+      "item": "Commercial digital twin software",
+      "category": "software",
+      "concern": "none",
+      "quote": "A digital twin of the frame system was built using commercial software, and the team worked with suppliers to integrate material data into the model."
+     },
+     {
+      "item": "External consultants and testing laboratories",
+      "category": "subcontract",
+      "concern": "none",
+      "quote": "worked closely with external consultants and testing laboratories to resolve the technical challenges as they arose."
+     }
+    ],
+    "summary": "The project aims to develop a modular structural frame combining a low-carbon concrete mix, standardised steel connection details, and a digital twin design workflow."
+   }
+  ]
+ }
+}

@@ -1,0 +1,21 @@
+# @id R26
+# @title Amended claim raises costs with the narrative largely unchanged
+# @challenge InflatedCosts
+# @severity 3
+# @usecase Q9
+# @legal FA 1998 Sch. 18 para 83E (claims may be amended up to two years after the end of the period of account); the AIF must describe the R&D the costs relate to (FA 1998 Sch. 18 para 83EA; SI 2023/813; CIRD182000)
+# @ask An explanation of each increase and the evidence for the additional costs.
+# @explain Qualifying expenditure rose by 10% or more on amendment, but the project text is mostly the same as the version it replaces. More money needs more (or different) R&D to be described.
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+INSERT {
+  ?f a rdt:Finding ; rdt:rule <https://rdtax.example/id/rule/R26> ; rdt:aboutClaim ?cl ; rdt:message ?msg .
+  ?f rdt:relatedClaim ?o .
+}
+WHERE {
+  ?cl rdt:claimId ?cid ; rdt:supersedes ?o ; rdt:qeChangePct ?d ; rdt:textJaccardVsSuperseded ?j . FILTER(?d >= 0.10 && ?j >= 0.35)
+  ?o rdt:claimId ?oid .
+  BIND(CONCAT("Qualifying expenditure +", STR(xsd:integer(ROUND(?d*100))), "% vs ", ?oid, ", while ", STR(xsd:integer(ROUND(?j*100))), "% of the wording is unchanged.") AS ?msg)
+  BIND(IRI(CONCAT("https://rdtax.example/id/finding/R26/", ?cid, "/", MD5(STR(?cl)))) AS ?f)
+}

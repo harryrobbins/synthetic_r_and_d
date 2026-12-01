@@ -1,0 +1,350 @@
+@prefix rdt:  <https://rdtax.example/ontology#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+# ============================================================================================================
+# R&D Tax Relief ontology (rdt). Prototype, 2026-12-01. Synthetic-data demonstrator for HMRC R&D casework.
+#
+# Four layers:
+#   1. Parties        who claims, who acts, who is connected (CTA 2010 s.1122 "connected persons").
+#   2. Claim          the return, its version history, scheme, period, notification and AIF.
+#   3. R&D substance  projects and the statements the DSIT Guidelines test (baseline, advance, uncertainty,
+#                     systematic work), aligned with the Frascati Manual 2015 criteria and FORD fields.
+#   4. Money          qualifying expenditure by statutory category, with the date rules that govern each.
+# plus Evidence (concepts, similarity, extracted mentions) and Findings (rule hits with their legal basis).
+#
+# Legal anchors are given with rdt:legalBasis (UK law and HMRC/DSIT guidance) and rdt:frascatiRef (OECD
+# Frascati Manual 2015). Full citations: docs/kg/legal-basis.md.
+# ============================================================================================================
+
+<https://rdtax.example/ontology> a owl:Ontology ;
+    rdfs:label "R&D Tax Relief ontology (prototype)"@en ;
+    dct:created "2026-12-01"^^xsd:date ;
+    rdfs:comment "Classes and properties for UK R&D tax relief claims, grounded in CTA 2009 Part 13 and Part 3 Ch. 6A, CTA 2010 ss.1122 and 1138, the DSIT Guidelines on the meaning of R&D for tax purposes, HMRC's CIRD manual and the OECD Frascati Manual 2015."@en .
+
+rdt:legalBasis a owl:AnnotationProperty ; rdfs:label "legal basis"@en ;
+    rdfs:comment "Statute, guideline paragraph or manual page the class, property or rule rests on."@en .
+rdt:frascatiRef a owl:AnnotationProperty ; rdfs:label "Frascati Manual reference"@en .
+rdt:caseworkerQuestion a owl:AnnotationProperty ; rdfs:label "question for the caseworker"@en .
+
+# ------------------------------------------------------------------------------------------------ 1. Parties
+
+rdt:Party a owl:Class ; rdfs:label "Party"@en .
+rdt:Company a owl:Class ; rdfs:subClassOf rdt:Party ; rdfs:label "Company"@en ;
+    rdfs:comment "A company within the charge to corporation tax. Identified by company number and CT UTR."@en .
+rdt:Person a owl:Class ; rdfs:subClassOf rdt:Party ; rdfs:label "Person"@en .
+rdt:TaxAgent a owl:Class ; rdfs:subClassOf rdt:Party ; rdfs:label "Tax agent"@en ;
+    rdfs:comment "An adviser who prepared or advised on the claim. Every agent involved must be named in the AIF."@en ;
+    rdt:legalBasis "AIF content: The Research and Development (Additional Information) Regulations (SI 2023/813), Sch. 2; CIRD182000" .
+rdt:Address a owl:Class ; rdfs:label "Address"@en .
+rdt:BankAccount a owl:Class ; rdfs:label "Repayment bank account"@en ;
+    rdfs:comment "Identified only by sort code and last four digits, as printed in the claim pack."@en .
+rdt:Identifier a owl:Class ; rdfs:label "Identifier"@en ;
+    rdfs:comment "A reference that can tie records together: ticket key, invoice, subscription, purchase order, batch or experiment code, VAT or PAYE reference, phone, e-mail domain."@en .
+
+rdt:hasAddress a owl:ObjectProperty ; rdfs:domain rdt:Party ; rdfs:range rdt:Address .
+rdt:hasBankAccount a owl:ObjectProperty ; rdfs:domain rdt:Company ; rdfs:range rdt:BankAccount .
+rdt:hasIdentifier a owl:ObjectProperty ; rdfs:range rdt:Identifier .
+rdt:director a owl:ObjectProperty ; rdfs:domain rdt:Company ; rdfs:range rdt:Person ; rdfs:label "director"@en .
+rdt:ownedBy a owl:ObjectProperty ; rdfs:domain rdt:Company ; rdfs:range rdt:Party ; rdfs:label "owned by"@en .
+rdt:relatedCompany a owl:ObjectProperty, owl:SymmetricProperty ; rdfs:domain rdt:Company ; rdfs:range rdt:Company .
+rdt:connectedWith a owl:ObjectProperty, owl:SymmetricProperty ; rdfs:domain rdt:Party ; rdfs:range rdt:Party ;
+    rdfs:label "connected with"@en ;
+    rdfs:comment "Connected persons: common control, or a person and a company they control. Payments between connected parties are restricted (lower of payment and the payee's relevant costs) and excluded from the ERIS intensity denominator."@en ;
+    rdt:legalBasis "CTA 2010 s.1122 (connected persons); CTA 2009 s.1045ZA (intensity: connected companies); CIRD84250" .
+rdt:companyNumber a owl:DatatypeProperty ; rdfs:domain rdt:Company ; rdfs:range xsd:string .
+rdt:utr a owl:DatatypeProperty ; rdfs:domain rdt:Company ; rdfs:range xsd:string ; rdfs:label "CT UTR"@en .
+rdt:sector a owl:DatatypeProperty ; rdfs:domain rdt:Company .
+rdt:sicCode a owl:DatatypeProperty ; rdfs:domain rdt:Company ; rdfs:comment "Registered SIC 2007 code as a string; see rdt:registeredActivity for the code as a node."@en .
+rdt:registeredActivity a owl:ObjectProperty ; rdfs:domain rdt:Company ; rdfs:range rdt:IndustryCode ;
+    rdfs:label "registered activity"@en ;
+    rdfs:comment "The nature of business the company registered at Companies House (UK SIC 2007). Self-declared and often not updated: an indicator of the trade, not proof of it."@en .
+rdt:tradeDescription a owl:DatatypeProperty ; rdfs:domain rdt:Company ;
+    rdfs:comment "The company's own description of its trade, quoted word for word from the claim pack."@en ;
+    rdt:legalBasis "CTA 2009 s.1042 (relevant R&D is R&D related to the company's trade, or from which a trade is intended to be derived); CTA 2010 s.1042 (R&D related to a trade includes R&D that may lead to or facilitate an extension of it)" .
+rdt:sizeBand a owl:DatatypeProperty ; rdfs:domain rdt:Company ; rdfs:comment "small, medium or large (SME definition, CTA 2009 Part 13 Ch. 2)."@en .
+rdt:normalisedName a owl:DatatypeProperty .
+
+# ------------------------------------------------------------------------------------------------ 2. Claim
+
+rdt:RDClaim a owl:Class ; rdfs:label "R&D claim"@en ;
+    rdfs:comment "One R&D relief claim (one version of it) for one accounting period of one company."@en ;
+    rdt:legalBasis "CTA 2009 Part 13 Ch. 1A (merged scheme), Ch. 2 (SME, ERIS) and Part 3 Ch. 6A (legacy RDEC)" .
+rdt:LegacySMEClaim a owl:Class ; rdfs:subClassOf rdt:RDClaim ; rdfs:label "Legacy SME scheme claim"@en ;
+    rdfs:comment "Accounting periods beginning before 1 April 2024. 86% additional deduction for expenditure from 1 April 2023 (130% before)."@en ;
+    rdt:legalBasis "CTA 2009 Part 13 Ch. 2; CIRD127000" .
+rdt:RDECClaim a owl:Class ; rdfs:subClassOf rdt:RDClaim ; rdfs:label "Legacy RDEC claim"@en ;
+    rdt:legalBasis "CTA 2009 Part 3 Ch. 6A (ss.104A-104Y)" .
+rdt:MergedSchemeClaim a owl:Class ; rdfs:subClassOf rdt:RDClaim ; rdfs:label "Merged scheme (RDEC) claim"@en ;
+    rdfs:comment "Accounting periods beginning on or after 1 April 2024; 20% expenditure credit."@en ;
+    rdt:legalBasis "CTA 2009 Part 13 Ch. 1A (ss.1042A ff.), inserted by FA 2024; CIRD115000" .
+rdt:ERISClaim a owl:Class ; rdfs:subClassOf rdt:RDClaim ; rdfs:label "ERIS claim"@en ;
+    rdfs:comment "Enhanced support for loss-making R&D-intensive SMEs: intensity of at least 30% (40% before 1 April 2024)."@en ;
+    rdt:legalBasis "CTA 2009 s.1045ZA; CIRD123000" .
+
+rdt:AccountingPeriod a owl:Class ; rdfs:label "Accounting period"@en .
+rdt:ClaimNotification a owl:Class ; rdfs:label "Claim notification"@en ;
+    rdfs:comment "Required for periods beginning on or after 1 April 2023 from first-time claimants and companies with no claim in the previous three years. Due within six months of the period end."@en ;
+    rdt:legalBasis "CTA 2009 s.1042C(2), s.1045A, s.1142A (F(No.2)A 2023 Sch. 1); gov.uk claim notification guidance" .
+rdt:AdditionalInformationForm a owl:Class ; rdfs:label "Additional Information Form (AIF)"@en ;
+    rdfs:comment "Mandatory for claims made on or after 8 August 2023; without it the claim is invalid."@en ;
+    rdt:legalBasis "FA 1998 Sch. 18 para 83EA; SI 2023/813 reg. 3 and Sch. 2; CIRD182000" .
+rdt:Agent a owl:Class ; owl:equivalentClass rdt:TaxAgent .
+
+rdt:claimant a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain rdt:RDClaim ; rdfs:range rdt:Company .
+rdt:preparedBy a owl:ObjectProperty ; rdfs:domain rdt:RDClaim ; rdfs:range rdt:TaxAgent .
+rdt:seniorOfficer a owl:ObjectProperty ; rdfs:domain rdt:RDClaim ; rdfs:range rdt:Person ;
+    rdt:legalBasis "SI 2023/813 (AIF must name the senior officer)" .
+rdt:competentProfessional a owl:ObjectProperty ; rdfs:range rdt:Person ; rdfs:label "competent professional"@en ;
+    rdfs:comment "The person with the knowledge and experience to judge whether the work is an advance and the uncertainty real."@en ;
+    rdt:legalBasis "DSIT Guidelines paras 20 and 23; CIRD81300" .
+rdt:forPeriod a owl:ObjectProperty ; rdfs:domain rdt:RDClaim ; rdfs:range rdt:AccountingPeriod .
+rdt:periodStart a owl:DatatypeProperty ; rdfs:range xsd:date .
+rdt:periodEnd a owl:DatatypeProperty ; rdfs:range xsd:date .
+rdt:supersedes a owl:ObjectProperty ; rdfs:domain rdt:RDClaim ; rdfs:range rdt:RDClaim ; rdfs:label "supersedes"@en ;
+    rdfs:comment "An amended claim replacing an earlier version for the same company and period."@en ;
+    rdt:legalBasis "FA 1998 Sch. 18 para 83E (two years from the end of the period of account)" .
+rdt:wordingVariantOf a owl:ObjectProperty ; rdfs:domain rdt:RDClaim ; rdfs:range rdt:RDClaim .
+rdt:previousYearClaim a owl:ObjectProperty ; rdfs:domain rdt:RDClaim ; rdfs:range rdt:RDClaim .
+rdt:hasNotification a owl:ObjectProperty ; rdfs:range rdt:ClaimNotification .
+rdt:notificationStatus a owl:DatatypeProperty .
+rdt:notificationDate a owl:DatatypeProperty ; rdfs:range xsd:date .
+rdt:submissionDate a owl:DatatypeProperty ; rdfs:range xsd:date .
+rdt:schemeCode a owl:DatatypeProperty ; rdfs:comment "As claimed: sme-loss, merged-profit, merged-loss, eris, rdec ..."@en .
+rdt:turnover a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+rdt:tradingProfitLoss a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+rdt:headcount a owl:DatatypeProperty ; rdfs:range xsd:integer .
+rdt:rdHeadcount a owl:DatatypeProperty ; rdfs:range xsd:integer .
+rdt:totalQualifyingExpenditure a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+rdt:totalRelevantExpenditure a owl:DatatypeProperty ; rdfs:range xsd:decimal ;
+    rdfs:comment "Denominator of the ERIS intensity test: GAAP expenditure above the profit-before-tax line, excluding payments to connected companies."@en ;
+    rdt:legalBasis "CTA 2009 s.1045ZA(5)-(8)" .
+rdt:rdIntensity a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+rdt:claimedBenefit a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+rdt:feeBasis a owl:DatatypeProperty .
+rdt:repaymentAccountChanged a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+rdt:firstTimeClaimant a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+rdt:daysBeforeAmendmentDeadline a owl:DatatypeProperty ; rdfs:range xsd:integer .
+rdt:version a owl:DatatypeProperty ; rdfs:range xsd:integer .
+rdt:cohort a owl:DatatypeProperty .
+rdt:claimId a owl:DatatypeProperty .
+rdt:financialYear a owl:DatatypeProperty ; rdfs:range xsd:integer .
+rdt:nProjects a owl:DatatypeProperty ; rdfs:range xsd:integer .
+
+# ---------------------------------------------------------------------------------------------- 3. R&D substance
+
+rdt:RDProject a owl:Class ; rdfs:label "R&D project"@en ;
+    rdfs:comment "A project that seeks an advance in science or technology through the resolution of scientific or technological uncertainty. R&D begins when work to resolve the uncertainty starts and ends when it is resolved or work to resolve it ceases."@en ;
+    rdt:legalBasis "CTA 2010 s.1138; DSIT Guidelines paras 3-4, 33-34 (start and end)" ;
+    rdt:frascatiRef "Frascati Manual 2015 para 2.7 (definition) and 2.12-2.13 (project)" .
+rdt:Programme a owl:Class ; rdfs:label "Programme"@en ;
+    rdfs:comment "A multi-year line of work carried as a sequence of yearly projects."@en .
+
+rdt:AIFStatement a owl:Class ; rdfs:label "AIF statement"@en ;
+    rdfs:comment "One of the narrative answers the AIF requires for each project."@en .
+rdt:FieldStatement a owl:Class ; rdfs:subClassOf rdt:AIFStatement ; rdfs:label "Field of science or technology"@en .
+rdt:Baseline a owl:Class ; rdfs:subClassOf rdt:AIFStatement ; rdfs:label "Baseline (knowledge at the start)"@en ;
+    rdfs:comment "The overall state of knowledge or capability in the field, not the company's own position."@en ;
+    rdt:legalBasis "DSIT Guidelines paras 6-9 (advance against the overall baseline)" .
+rdt:AdvanceSought a owl:Class ; rdfs:subClassOf rdt:AIFStatement ; rdfs:label "Advance sought"@en ;
+    rdfs:comment "An increase in overall knowledge or capability in a field of science or technology, not a company's own state of knowledge, and not a commercial or aesthetic improvement."@en ;
+    rdt:legalBasis "DSIT Guidelines paras 6-9" ;
+    rdt:frascatiRef "Frascati 2015 para 2.14 (novel)" .
+rdt:TechnologicalUncertainty a owl:Class ; rdfs:subClassOf rdt:AIFStatement ; rdfs:label "Scientific or technological uncertainty"@en ;
+    rdfs:comment "Exists when knowledge of whether something is scientifically possible or technologically feasible, or how to achieve it, is not readily available or deducible by a competent professional. Business, commercial, time or budget uncertainty does not count."@en ;
+    rdt:legalBasis "DSIT Guidelines para 13" ;
+    rdt:frascatiRef "Frascati 2015 para 2.17 (uncertain)" .
+rdt:SystematicWork a owl:Class ; rdfs:subClassOf rdt:AIFStatement ; rdfs:label "Work to overcome the uncertainties"@en ;
+    rdt:frascatiRef "Frascati 2015 para 2.18 (systematic), 2.15 (creative), 2.19 (transferable/reproducible)" .
+
+rdt:hasProject a owl:ObjectProperty ; rdfs:domain rdt:RDClaim ; rdfs:range rdt:RDProject .
+rdt:partOfProgramme a owl:ObjectProperty ; rdfs:domain rdt:RDProject ; rdfs:range rdt:Programme .
+rdt:continues a owl:ObjectProperty ; rdfs:domain rdt:RDProject ; rdfs:range rdt:RDProject ; rdfs:label "continues"@en ;
+    rdfs:comment "The same project (persistent id) or programme work stream in the previous year's claim."@en .
+rdt:hasStatement a owl:ObjectProperty ; rdfs:domain rdt:RDProject ; rdfs:range rdt:AIFStatement .
+rdt:text a owl:DatatypeProperty ; rdfs:domain rdt:AIFStatement .
+rdt:projectCode a owl:DatatypeProperty .
+rdt:projectSpend a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+rdt:fieldOfRD a owl:ObjectProperty ; rdfs:range rdt:FieldOfRD ; rdfs:label "field of R&D (FORD)"@en .
+
+# Frascati and DSIT criteria as a SKOS scheme, so findings and UI checklists can point at them.
+rdt:RDCriterion a owl:Class ; rdfs:subClassOf skos:Concept ; rdfs:label "R&D criterion"@en .
+rdt:criteria a skos:ConceptScheme ; rdfs:label "R&D criteria (Frascati 2015 and DSIT Guidelines)"@en .
+rdt:Novel a rdt:RDCriterion ; skos:inScheme rdt:criteria ; skos:prefLabel "Novel"@en ;
+    skos:definition "Aimed at new findings: an advance in overall knowledge, not just new to the company."@en ;
+    rdt:frascatiRef "Frascati 2015 paras 2.14" ; rdt:legalBasis "DSIT Guidelines paras 6-9" .
+rdt:Creative a rdt:RDCriterion ; skos:inScheme rdt:criteria ; skos:prefLabel "Creative"@en ;
+    skos:definition "Based on original, not obvious, concepts and hypotheses; routine changes are excluded."@en ;
+    rdt:frascatiRef "Frascati 2015 para 2.15-2.16" ; rdt:legalBasis "DSIT Guidelines paras 12-13 (readily deducible), 24 (routine)" .
+rdt:Uncertain a rdt:RDCriterion ; skos:inScheme rdt:criteria ; skos:prefLabel "Uncertain"@en ;
+    skos:definition "Uncertain about the final outcome, or the cost and time to reach it, from a technical standpoint."@en ;
+    rdt:frascatiRef "Frascati 2015 para 2.17" ; rdt:legalBasis "DSIT Guidelines para 13" .
+rdt:Systematic a rdt:RDCriterion ; skos:inScheme rdt:criteria ; skos:prefLabel "Systematic"@en ;
+    skos:definition "Conducted in a planned way, with records of the process and its outcome."@en ;
+    rdt:frascatiRef "Frascati 2015 para 2.18" .
+rdt:Transferable a rdt:RDCriterion ; skos:inScheme rdt:criteria ; skos:prefLabel "Transferable and/or reproducible"@en ;
+    skos:definition "Results that could be reproduced or transferred, including negative results."@en ;
+    rdt:frascatiRef "Frascati 2015 para 2.19" .
+rdt:ScienceOrTechnology a rdt:RDCriterion ; skos:inScheme rdt:criteria ; skos:prefLabel "In science or technology"@en ;
+    skos:definition "The advance must be in science or technology. For UK tax, work in the arts, humanities and social sciences (including economics) is not science."@en ;
+    rdt:legalBasis "DSIT Guidelines para 15A" ;
+    rdt:frascatiRef "Frascati 2015 counts social sciences, humanities and arts as R&D (FORD 5-6): a deliberate difference" .
+rdt:CompetentProfessionalTest a rdt:RDCriterion ; skos:inScheme rdt:criteria ; skos:prefLabel "Judged by a competent professional"@en ;
+    rdt:legalBasis "DSIT Guidelines paras 20 and 23; CIRD81300" .
+
+rdt:FieldOfRD a owl:Class ; rdfs:subClassOf skos:Concept ; rdfs:label "Field of R&D (Frascati FORD)"@en ;
+    rdt:frascatiRef "Frascati 2015 Table 2.2, Fields of Research and Development (FORD)" .
+rdt:ford a skos:ConceptScheme ; rdfs:label "Frascati Fields of R&D (FORD), first two levels"@en .
+rdt:outsideTaxScience a owl:DatatypeProperty ; rdfs:range xsd:boolean ;
+    rdfs:comment "True for FORD fields that the DSIT Guidelines say are not science for UK tax purposes."@en .
+rdt:fordCode a owl:DatatypeProperty .
+
+# ------------------------------------------------------------------------------------------------ 4. Money
+
+rdt:CostLine a owl:Class ; rdfs:label "Cost line"@en ;
+    rdfs:comment "An amount claimed in one statutory category of qualifying expenditure."@en .
+rdt:StaffingCost a owl:Class ; rdfs:subClassOf rdt:CostLine ; rdfs:label "Staffing costs"@en ;
+    rdfs:comment "Earnings, employer NIC and pension contributions of directors and employees directly and actively engaged in R&D. Dividends are not earnings paid because of the employment (s.1123(2)); staff recharged from group companies are not staff costs."@en ;
+    rdt:legalBasis "CTA 2009 ss.1123-1124; CIRD84000" .
+rdt:EPWCost a owl:Class ; rdfs:subClassOf rdt:CostLine ; rdfs:label "Externally provided workers"@en ;
+    rdfs:comment "65% of the payment if unconnected; if connected, the lower of the payment and the provider's relevant costs."@en ;
+    rdt:legalBasis "CTA 2009 ss.1127-1132A (s.1131(2): 65%; s.1129(2): connected); CIRD84250" .
+rdt:ContractedOutCost a owl:Class ; rdfs:subClassOf rdt:CostLine ; rdfs:label "Contracted-out R&D / subcontractor payments"@en ;
+    rdfs:comment "Merged scheme: the company that decides to undertake the R&D claims; a contractor cannot claim for R&D contracted to it. Unconnected: 65%. Connected: lower of payment and contractor's relevant costs."@en ;
+    rdt:legalBasis "CTA 2009 ss.1133-1136; s.1042D(4) and s.1042E (merged scheme, contracted-out R&D); CIRD84200" .
+rdt:ConsumablesCost a owl:Class ; rdfs:subClassOf rdt:CostLine ; rdfs:label "Consumable items"@en ;
+    rdfs:comment "Materials consumed or transformed by the R&D. Items whose products are sold, or which become part of a customer's asset, are excluded."@en ;
+    rdt:legalBasis "CTA 2009 s.1125(1)(b), s.1126A; CIRD82300" .
+rdt:SoftwareCost a owl:Class ; rdfs:subClassOf rdt:CostLine ; rdfs:label "Software"@en ;
+    rdfs:comment "Software employed directly in R&D; general business software only for the proportion used for R&D."@en ;
+    rdt:legalBasis "CTA 2009 s.1125(1)(a), s.1126; CIRD134000" .
+rdt:DataCloudCost a owl:Class ; rdfs:subClassOf rdt:CostLine ; rdfs:label "Data licences and cloud computing"@en ;
+    rdfs:comment "Qualifies only for accounting periods beginning on or after 1 April 2023, and only for computing and storage used in the R&D (not production hosting)."@en ;
+    rdt:legalBasis "CTA 2009 s.1125(1)(aa)-(ab), s.1126ZA (F(No.2)A 2023); CIRD135000" .
+rdt:OtherCost a owl:Class ; rdfs:subClassOf rdt:CostLine ; rdfs:label "Other"@en .
+rdt:category a owl:DatatypeProperty ; rdfs:domain rdt:CostLine .
+rdt:amount a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+rdt:hasCostLine a owl:ObjectProperty ; rdfs:domain rdt:RDClaim ; rdfs:range rdt:CostLine .
+rdt:supplier a owl:ObjectProperty ; rdfs:domain rdt:CostLine ; rdfs:range rdt:Party .
+rdt:country a owl:DatatypeProperty .
+rdt:connectedSupplier a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+
+rdt:OverseasRestriction a owl:Class ; rdfs:label "Overseas restriction"@en ;
+    rdfs:comment "For periods beginning on or after 1 April 2024, contracted-out R&D and EPW costs qualify only for work done in the UK, unless conditions outside the UK make it necessary (geography, environment, population, law): not cost or availability."@en ;
+    rdt:legalBasis "CTA 2009 s.1138A (FA 2024); CIRD150000-152000" .
+
+rdt:StaffAllocation a owl:Class ; rdfs:label "Staff allocation"@en ;
+    rdfs:comment "One worker (named or by role) claimed in one claim: salary, R&D share, amount."@en .
+rdt:hasStaffAllocation a owl:ObjectProperty ; rdfs:domain rdt:RDClaim ; rdfs:range rdt:StaffAllocation .
+rdt:worker a owl:ObjectProperty ; rdfs:domain rdt:StaffAllocation ; rdfs:range rdt:Person .
+rdt:role a owl:DatatypeProperty .
+rdt:salary a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+rdt:rdShare a owl:DatatypeProperty ; rdfs:range xsd:decimal ; rdfs:comment "Fraction of working time claimed as R&D."@en .
+rdt:employer a owl:ObjectProperty ; rdfs:domain rdt:StaffAllocation ; rdfs:range rdt:Company .
+rdt:secondedFrom a owl:ObjectProperty ; rdfs:domain rdt:StaffAllocation ; rdfs:range rdt:Company .
+
+# --------------------------------------------------------------------------------- Evidence: concepts and similarity
+
+rdt:Concept a owl:Class ; rdfs:subClassOf skos:Concept ; rdfs:label "Wikipedia concept"@en ;
+    rdfs:comment "A Wikipedia article named in a claim's text (entity-linked), as a reference point for the state of knowledge."@en .
+rdt:TechnologyArea a owl:Class ; rdfs:subClassOf skos:Concept ; rdfs:label "Technology area"@en .
+rdt:mentions a owl:ObjectProperty ; rdfs:domain rdt:AIFStatement ; rdfs:range rdt:Concept .
+rdt:inArea a owl:ObjectProperty ; rdfs:domain rdt:Concept ; rdfs:range rdt:TechnologyArea .
+rdt:areaToFord a owl:ObjectProperty ; rdfs:domain rdt:TechnologyArea ; rdfs:range rdt:FieldOfRD .
+rdt:documentFrequency a owl:DatatypeProperty ; rdfs:comment "Number of claims naming the concept."@en .
+rdt:generic a owl:DatatypeProperty ; rdfs:range xsd:boolean ; rdfs:comment "Named across 5+ sectors: everyday R&D vocabulary."@en .
+rdt:pagerank a owl:DatatypeProperty .
+rdt:conceptWeight a owl:DatatypeProperty .
+rdt:ConceptMention a owl:Class ; rdfs:label "Concept mention"@en .
+rdt:hasMention a owl:ObjectProperty ; rdfs:range rdt:ConceptMention .
+rdt:concept a owl:ObjectProperty ; rdfs:range rdt:Concept .
+rdt:surface a owl:DatatypeProperty .
+
+# --------------------------------------------------------------------------------- Evidence: industry codes
+
+rdt:IndustryCode a owl:Class ; rdfs:subClassOf skos:Concept ; rdfs:label "Industry code (UK SIC 2007)"@en ;
+    rdfs:comment "A 5-digit UK SIC 2007 subclass (ONS), the codes companies register at Companies House. UK SIC 2007 equals NACE Rev. 2 to 4 digits."@en ;
+    rdfs:isDefinedBy <https://www.ons.gov.uk/methodology/classificationsandstandards/ukstandardindustrialclassificationofeconomicactivities/uksic2007> .
+rdt:sic a skos:ConceptScheme ; rdfs:label "UK Standard Industrial Classification 2007"@en .
+rdt:code a owl:DatatypeProperty ; rdfs:domain rdt:IndustryCode .
+rdt:sicSection a owl:DatatypeProperty ; rdfs:domain rdt:IndustryCode .
+rdt:sicDivision a owl:DatatypeProperty ; rdfs:domain rdt:IndustryCode .
+rdt:aboutConcept a owl:ObjectProperty ; rdfs:domain rdt:IndustryCode ; rdfs:range rdt:Concept ;
+    rdfs:comment "A Wikipedia concept the code's ONS title, explanatory note or index entries name (entity-linked, same linker as the claims)."@en .
+rdt:wikidataArticle a owl:ObjectProperty ; rdfs:domain rdt:IndustryCode ; rdfs:range rdt:Concept ;
+    rdfs:comment "A Wikipedia article that Wikidata links to the code's NACE class, group or division, directly or one statement away."@en .
+rdt:IndustryFit a owl:Class ; rdfs:label "Fit between the work claimed and the company's activity"@en ;
+    rdfs:comment "How the claim's text compares with its company's registered SIC code and its own trade description, and which SIC codes the work fits best. Computed in embedding space over all 731 codes; an indicator for the caseworker's question whether the R&D relates to the trade, never a finding on its own."@en ;
+    rdt:legalBasis "CTA 2009 s.1042; CTA 2010 s.1042" .
+rdt:hasIndustryFit a owl:ObjectProperty ; rdfs:domain rdt:RDClaim ; rdfs:range rdt:IndustryFit .
+rdt:registeredCodeRank a owl:DatatypeProperty ; rdfs:comment "Rank of the registered code among the 731 SIC codes for this work (1 = fits best)."@en .
+rdt:registeredRankPercentile a owl:DatatypeProperty ; rdfs:comment "Share of claims whose registered code ranks better than this one's."@en .
+rdt:bestFitCode a owl:ObjectProperty ; rdfs:range rdt:IndustryCode .
+rdt:textFit a owl:DatatypeProperty .
+rdt:tradeFitPercentile a owl:DatatypeProperty ; rdfs:comment "Share of all claims whose text is less like this company's trade description than this claim's is."@en .
+rdt:sameSection a owl:DatatypeProperty ; rdfs:range xsd:boolean ; rdfs:comment "The best-fitting code is in the same SIC section as the registered code."@en .
+
+rdt:SimilarityLink a owl:Class ; rdfs:label "Similarity link"@en ;
+    rdfs:comment "A scored link between two projects (or two claims), with the method that produced it."@en .
+rdt:source a owl:ObjectProperty ; rdfs:domain rdt:SimilarityLink .
+rdt:target a owl:ObjectProperty ; rdfs:domain rdt:SimilarityLink .
+rdt:method a owl:DatatypeProperty ; rdfs:comment "embedding-project, embedding-baseline, embedding-advance, concepts-idf, shingle-jaccard"@en .
+rdt:score a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+rdt:percentile a owl:DatatypeProperty ; rdfs:comment "Score's percentile among all cross-claim pairs of the same method."@en .
+
+rdt:ResourceMention a owl:Class ; rdfs:label "Resource mentioned in the narrative"@en ;
+    rdfs:comment "A cost-bearing resource the AIF text describes (machine-read with a verbatim quote), with a concern if the text suggests it is outside the rules."@en .
+rdt:mentionsResource a owl:ObjectProperty ; rdfs:domain rdt:RDProject ; rdfs:range rdt:ResourceMention .
+rdt:concern a owl:DatatypeProperty ; rdfs:comment "production_or_live, sold_to_customers, overseas, capital_asset, dividend, general_business_software, customer_owned, none"@en .
+rdt:quote a owl:DatatypeProperty .
+
+rdt:ProjectAssessment a owl:Class ; rdfs:label "Machine reading of a project against the R&D tests"@en ;
+    rdfs:comment "Indicators only. Each has a verbatim quote so the caseworker can check it; none is a decision."@en .
+rdt:hasAssessment a owl:ObjectProperty ; rdfs:domain rdt:RDProject ; rdfs:range rdt:ProjectAssessment .
+rdt:advanceType a owl:DatatypeProperty .
+rdt:uncertaintyType a owl:DatatypeProperty .
+rdt:baselineSpecificity a owl:DatatypeProperty .
+rdt:systematicEvidence a owl:DatatypeProperty .
+rdt:thirdPartyIntegration a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+rdt:customerDirected a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+rdt:continuesAfterResolution a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+
+# ------------------------------------------------------------------------------------------------ Findings
+
+rdt:Challenge a owl:Class ; rdfs:subClassOf skos:Concept ; rdfs:label "Compliance challenge"@en .
+rdt:challenges a skos:ConceptScheme ; rdfs:label "Key compliance challenges"@en .
+rdt:DoubleCounting a rdt:Challenge ; skos:inScheme rdt:challenges ; skos:prefLabel "Same R&D or costs claimed twice"@en .
+rdt:NotRD a rdt:Challenge ; skos:inScheme rdt:challenges ; skos:prefLabel "Work that is not R&D"@en .
+rdt:Unoriginal a rdt:Challenge ; skos:inScheme rdt:challenges ; skos:prefLabel "Advance not new"@en .
+rdt:IneligibleCosts a rdt:Challenge ; skos:inScheme rdt:challenges ; skos:prefLabel "Ineligible costs"@en .
+rdt:InflatedCosts a rdt:Challenge ; skos:inScheme rdt:challenges ; skos:prefLabel "Inflated or unexplained costs"@en .
+rdt:SchemeProcedure a owl:NamedIndividual, rdt:Challenge ; skos:inScheme rdt:challenges ; skos:prefLabel "Wrong scheme or invalid claim"@en .
+rdt:AgentPattern a rdt:Challenge ; skos:inScheme rdt:challenges ; skos:prefLabel "Templated or high-risk agent practice"@en .
+rdt:Connected a rdt:Challenge ; skos:inScheme rdt:challenges ; skos:prefLabel "Connected parties"@en .
+rdt:SharedText a rdt:Challenge ; skos:inScheme rdt:challenges ; skos:prefLabel "Text shared with another company's return"@en .
+rdt:Entitlement a rdt:Challenge ; skos:inScheme rdt:challenges ; skos:prefLabel "Who is entitled to claim"@en .
+rdt:Underclaim a rdt:Challenge ; skos:inScheme rdt:challenges ; skos:prefLabel "Possible underclaim"@en ;
+    skos:definition "Not a risk to the Exchequer: a qualifying cost described but not claimed. Shown so casework is even-handed."@en .
+
+rdt:RiskRule a owl:Class ; rdfs:label "Risk rule"@en ;
+    rdfs:comment "A check run over the graph. Each is a SPARQL INSERT in kg/rules/."@en .
+rdt:ruleId a owl:DatatypeProperty .
+rdt:addresses a owl:ObjectProperty ; rdfs:domain rdt:RiskRule ; rdfs:range rdt:Challenge .
+rdt:severity a owl:DatatypeProperty ; rdfs:comment "1 (note) to 3 (high)."@en .
+rdt:useCase a owl:DatatypeProperty ; rdfs:comment "Which of the ten caseworker views shows it (Q1-Q10)."@en .
+
+rdt:Finding a owl:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Finding"@en ;
+    rdfs:comment "One hit of one rule on one claim, with links to the evidence nodes and a plain-English message."@en .
+rdt:aboutClaim a owl:ObjectProperty ; rdfs:domain rdt:Finding ; rdfs:range rdt:RDClaim .
+rdt:aboutProject a owl:ObjectProperty ; rdfs:domain rdt:Finding ; rdfs:range rdt:RDProject .
+rdt:rule a owl:ObjectProperty ; rdfs:domain rdt:Finding ; rdfs:range rdt:RiskRule .
+rdt:evidence a owl:ObjectProperty ; rdfs:domain rdt:Finding .
+rdt:relatedClaim a owl:ObjectProperty ; rdfs:domain rdt:Finding ; rdfs:range rdt:RDClaim .
+rdt:message a owl:DatatypeProperty .
+rdt:valueAtStake a owl:DatatypeProperty ; rdfs:range xsd:decimal ;
+    rdfs:comment "Qualifying expenditure the finding puts in question, where it can be estimated."@en .

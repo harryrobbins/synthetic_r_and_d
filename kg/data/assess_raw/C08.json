@@ -1,0 +1,80 @@
+{
+ "cache_id": "C08",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "7b4c59b5267cac7a",
+ "created": "2026-12-01T04:12:55+0000",
+ "seconds": 14.2,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: not stated. Accounting period: 2024-04-01 to 2025-03-31.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Project Lodestar\n[field_science_technology] Data science, with statistical machine learning and time-series forecasting for large-scale spatio-temporal demand data. The project also draws on operational research for the reconciliation of forecasts across a hierarchy of geographic and commercial aggregates.\n[knowledge_at_start] Before Project Lodestar the company forecast demand on its corridors, meaning groups of lanes between regions, using seasonal averages and simple exponential smoothing. Forecasts were refreshed weekly. The corridor-level approach was adequate for capacity planning on the busiest corridors but gave no usable forecast for individual origin–destination lanes, and it could not be applied to shippers that had not yet booked. Existing forecasting approaches assume dense, stationary demand signals; at lane level fewer than 8% of origin–destination pairs exhibit weekly volume sufficient for conventional models. The company therefore regarded lane-level forecasting as an open problem for its own data.\n[advance_sought] The company claims an advance in the science of demand forecasting for sparse, hierarchical freight data. The advance is a hierarchical reconciliation method, applied to lane-level forecasts that are individually unreliable, which produces forecasts that are coherent across the lane, regional and national levels, combined with a cold-start procedure that forecasts demand for new shippers from the behaviour of shippers with similar profiles. Neither element was known to the company or, so far as the company could establish, available in the published literature for freight marketplaces with data of this sparsity.\n[uncertainties] (1) Whether a lane-level forecast could be produced with an error sufficient to support dynamic pricing for sparse origin–destination pairs. (2) Whether forecasts at lane level could be reconciled to regional and national totals without destroying the lane-level signal. (3) Whether a forecast could be produced for a new shipper with no booking history, and at what point such a forecast could be trusted. (4) Whether these methods could operate within the latency and cost limits of production inference.\n[work_to_overcome_uncertainties] Uncertainty (1) was addressed by building a backtesting harness, LDS-289, and comparing candidate models on held-out weeks. Uncertainty (2) was resolved by the hierarchical reconciliation method under LDS-502 in the period October 2024 to January 2025. Uncertainty (3) was resolved by the cold-start procedure under LDS-377 between August and September 2024. Uncertainty (4) was resolved in the production deployment under LDS-408 and LDS-446 in February 2025. Dated iterations are given in the technical narrative and in the work log at section 5.5.\n\n### Project 1: Dynamic load-matching optimisation\n[field_science_technology] Operational research and combinatorial optimisation, applied to real-time vehicle and load assignment under regulatory and service constraints.\n[knowledge_at_start] The company's matching engine assigned each open booking to a vehicle using a greedy algorithm that considered proximity, vehicle type and the next available driver-hours window. The engine was reliable at moderate volumes but produced sub-optimal assignments in peak periods, and it had no formal treatment of multi-leg driver-hours rules. Practice in the industry is to treat matching as a static assignment problem solved overnight. Holtline required assignment in near real time.\n[advance_sought] The company claims an advance in the real-time assignment of loads subject to driver-hours and vehicle constraints, achieved by a constraint formulation and solver configuration that meet a latency target of under two seconds at peak volume.\n[uncertainties] (1) Whether a constraint formulation of the driver-hours rules could be solved at peak volume within the latency target. (2) Whether the solver configuration could be made robust to the variation in booking volume across the week. (3) Whether the assignments produced would be accepted by operations staff in practice.\n[work_to_overcome_uncertainties] Uncertainty (1) was addressed by the formulation work under LDS-398 and LDS-433 and by latency benchmarking under LDS-477. Uncertainty (2) was addressed by the solver configuration sweep under LDS-421. Uncertainty (3) was resolved by a shadow-running period under LDS-523 in January and February 2025, after which the release went live."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "OUkOa6rOG7-LkdUPsfnxkQ4",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 2198,
+  "prompt_tokens": 1495,
+  "total_tokens": 3693,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1585,
+   "text_tokens": 613
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1495
+  }
+ },
+ "raw_content": "```json\n{\n  \"projects\": [\n    {\n      \"index\": 0,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"The company claims an advance in the science of demand forecasting for sparse, hierarchical freight data.\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"Whether forecasts at lane level could be reconciled to regional and national totals without destroying the lane-level signal.\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"Existing forecasting approaches assume dense, stationary demand signals; at lane level fewer than 8% of origin–destination pairs exhibit weekly volume sufficient for conventional models.\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"Uncertainty (1) was addressed by building a backtesting harness, LDS-289, and comparing candidate models on held-out weeks.\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [],\n      \"summary\": \"The project aims to develop a hierarchical reconciliation and cold-start forecasting method for sparse lane-level freight demand.\"\n    },\n    {\n      \"index\": 1,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"The company claims an advance in the real-time assignment of loads subject to driver-hours and vehicle constraints\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"Whether a constraint formulation of the driver-hours rules could be solved at peak volume within the latency target.\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"Practice in the industry is to treat matching as a static assignment problem solved overnight. Holtline required assignment in near real time.\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"Uncertainty (1) was addressed by the formulation work under LDS-398 and LDS-433 and by latency benchmarking under LDS-477.\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [],\n      \"summary\": \"The project aims to develop a real-time combinatorial optimisation solver for vehicle and load matching under driver-hours constraints with sub-two-second latency.\"\n    }\n  ]\n}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "The company claims an advance in the science of demand forecasting for sparse, hierarchical freight data.",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "Whether forecasts at lane level could be reconciled to regional and national totals without destroying the lane-level signal.",
+    "baseline_specificity": "specific",
+    "baseline_quote": "Existing forecasting approaches assume dense, stationary demand signals; at lane level fewer than 8% of origin–destination pairs exhibit weekly volume sufficient for conventional models.",
+    "systematic_evidence": "strong",
+    "systematic_quote": "Uncertainty (1) was addressed by building a backtesting harness, LDS-289, and comparing candidate models on held-out weeks.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [],
+    "summary": "The project aims to develop a hierarchical reconciliation and cold-start forecasting method for sparse lane-level freight demand."
+   },
+   {
+    "index": 1,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "The company claims an advance in the real-time assignment of loads subject to driver-hours and vehicle constraints",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "Whether a constraint formulation of the driver-hours rules could be solved at peak volume within the latency target.",
+    "baseline_specificity": "specific",
+    "baseline_quote": "Practice in the industry is to treat matching as a static assignment problem solved overnight. Holtline required assignment in near real time.",
+    "systematic_evidence": "strong",
+    "systematic_quote": "Uncertainty (1) was addressed by the formulation work under LDS-398 and LDS-433 and by latency benchmarking under LDS-477.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [],
+    "summary": "The project aims to develop a real-time combinatorial optimisation solver for vehicle and load matching under driver-hours constraints with sub-two-second latency."
+   }
+  ]
+ }
+}

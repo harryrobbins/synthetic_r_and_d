@@ -1,0 +1,21 @@
+# @id R13
+# @title Work continues after the uncertainty was resolved
+# @challenge IneligibleCosts
+# @severity 2
+# @usecase Q6
+# @legal DSIT Guidelines paras 33-34 (R&D ends when the uncertainty is resolved or knowledge is codified) and para 28(c) (production is not R&D)
+# @ask The date the uncertainty was resolved and a cost split before and after it.
+# @explain The text describes deployment, rollout, production runs or scale-up after the technical question was answered. Costs of that phase do not qualify.
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+INSERT {
+  ?f a rdt:Finding ; rdt:rule <https://rdtax.example/id/rule/R13> ; rdt:aboutClaim ?cl ; rdt:message ?msg .
+  ?f rdt:aboutProject ?p ; rdt:evidence ?a .
+}
+WHERE {
+  ?cl rdt:claimId ?cid ; rdt:hasProject ?p . ?p rdt:hasAssessment ?a ; rdfs:label ?pl .
+  ?a rdt:continuesAfterResolution true . OPTIONAL { ?a rdt:afterResolutionQuote ?q }
+  BIND(CONCAT("'", ?pl, "': continues into production or rollout", COALESCE(CONCAT(" - \"", ?q, "\""), "")) AS ?msg)
+  BIND(IRI(CONCAT("https://rdtax.example/id/finding/R13/", ?cid, "/", MD5(STR(?p)))) AS ?f)
+}

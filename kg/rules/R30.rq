@@ -1,0 +1,21 @@
+# @id R30
+# @title Amended claim cuts the intensity denominator
+# @challenge SchemeProcedure
+# @severity 3
+# @usecase Q9
+# @legal CTA 2009 s.1045ZA (ERIS intensity: total relevant expenditure)
+# @ask The accounts and the reason the total relevant expenditure changed.
+# @explain Total relevant expenditure fell by 10% or more on amendment. Company expenditure for a past period should not change; a lower denominator raises the intensity. Here it lands just over the 30% ERIS threshold, the pattern of a denominator chosen to qualify rather than corrected from the accounts.
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+INSERT {
+  ?f a rdt:Finding ; rdt:rule <https://rdtax.example/id/rule/R30> ; rdt:aboutClaim ?cl ; rdt:message ?msg .
+  ?f rdt:relatedClaim ?o .
+}
+WHERE {
+  ?cl rdt:claimId ?cid ; rdt:supersedes ?o ; rdt:treChangePct ?d . FILTER(?d <= -0.10)
+  ?o rdt:claimId ?oid ; rdt:schemeCode ?s0 . ?cl rdt:schemeCode ?s1 ; rdt:rdIntensity ?i . FILTER(?i >= 0.30 && ?i < 0.34)
+  BIND(CONCAT("Total relevant expenditure ", STR(xsd:integer(ROUND(?d*100))), "% vs ", ?oid, "; scheme ", ?s0, " -> ", ?s1, ", landing at ", STR(ROUND(?i*1000)/10), "% intensity.") AS ?msg)
+  BIND(IRI(CONCAT("https://rdtax.example/id/finding/R30/", ?cid, "/", MD5(STR(?cl)))) AS ?f)
+}

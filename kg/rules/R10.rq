@@ -1,0 +1,21 @@
+# @id R10
+# @title Uncertainty is commercial, time/budget or routine
+# @challenge NotRD
+# @severity 2
+# @usecase Q4
+# @legal DSIT Guidelines para 13 (scientific or technological uncertainty: not readily deducible by a competent professional), paras 12, 22, 24 (routine), paras 28(a) and 37 (commercial and financial matters excluded)
+# @ask The specific technological uncertainty a competent professional could not resolve, and why.
+# @explain Machine reading of the uncertainties: they concern cost, time, market or routine engineering with known methods, not whether or how something is scientifically or technologically achievable.
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+INSERT {
+  ?f a rdt:Finding ; rdt:rule <https://rdtax.example/id/rule/R10> ; rdt:aboutClaim ?cl ; rdt:message ?msg .
+  ?f rdt:aboutProject ?p ; rdt:evidence ?a .
+}
+WHERE {
+  ?cl rdt:claimId ?cid ; rdt:hasProject ?p . ?p rdt:hasAssessment ?a ; rdfs:label ?pl .
+  ?a rdt:uncertaintyType ?t . FILTER(?t IN ("commercial_time_or_budget","routine_engineering")) OPTIONAL { ?a rdt:uncertaintyQuote ?q }
+  BIND(CONCAT("'", ?pl, "': uncertainty reads as ", REPLACE(?t, "_", " "), COALESCE(CONCAT(" - \"", ?q, "\""), "")) AS ?msg)
+  BIND(IRI(CONCAT("https://rdtax.example/id/finding/R10/", ?cid, "/", MD5(STR(?p)))) AS ?f)
+}

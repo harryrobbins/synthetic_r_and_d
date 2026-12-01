@@ -1,0 +1,74 @@
+{
+ "cache_id": "N053",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "c0b04e40a19b87cc",
+ "created": "2026-12-01T04:14:43+0000",
+ "seconds": 24.6,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Software & AI. Accounting period: 2023-04-01 to 2024-03-31.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Adaptive machine-learning threat detection platform\n[field_science_technology] Computer science and machine learning applied to cyber-security anomaly detection and alert triage\n[knowledge_at_start] At the start of the project in April 2023, we conducted a structured review of published work on unsupervised and semi-supervised anomaly detection and of the commercially available cyber-security tooling for small and medium-sized enterprises (SMEs). The review indicated that existing products were frequently difficult to configure, costly for the target segment, or generated high volumes of alerts that overwhelmed users. Interviews with prospective customers and desk research pointed to a gap for a platform that could model normal behaviour and identify genuine deviations with limited operator input. The team had a background in cyber-security fundamentals and was familiar with contemporary machine-learning methods; we judged it plausible that these techniques could be adapted to SME environments. Our objective was to establish whether such a system could be made usable and accurate enough for organisations without dedicated security staff. We therefore framed the work as an experimental development programme rather than a straightforward product build.\n[advance_sought] The advance sought was a deployable prototype of an adaptive anomaly-detection platform that could be used by SMEs with limited security expertise. Specifically, we aimed to combine behaviour modelling, anomaly scoring and alert triage in a dashboard that reduced operator workload while preserving detection sensitivity. The intended capability gap was a measurable improvement in the precision–recall trade-off relative to the rules-based and signature-based tools typically used by the target customers, together with faster identification of genuine threats. We sought to establish whether the platform could learn from each customer environment and improve detection accuracy over time without extensive configuration. Success was to be assessed through pilot deployments by comparing false-positive volumes and time-to-identification against the customers’ incumbent tools. The scope also included automated response playbooks and a reporting suite, but these were secondary to the core detection capability. The work was intended to test a technical proposition, not merely to assemble existing components into a product.\n[uncertainties] At the outset, the principal technical uncertainty was whether an anomaly-detection approach trained on limited and heterogeneous customer telemetry would generalise beyond the initial environments. Published methods suggested that unsupervised and semi-supervised models could identify deviations, but it was not clear how they would perform under the noisy, low-label conditions typical of SMEs, nor whether the resulting alert volumes would be operationally acceptable. We were also uncertain how best to represent features across different log and network data sources, how to manage concept drift as customer behaviour changed, and whether a feedback loop of analyst labels could improve precision without overfitting. A further unresolved question was how to evaluate detection performance when ground-truth labels were sparse and incident data were imbalanced. These issues could not be resolved by routine configuration or by selecting an off-the-shelf product; they required controlled experimentation. The project therefore carried genuine technical risk in model design, feature extraction, evaluation methodology and the integration of these elements into a usable triage workflow.\n[work_to_overcome_uncertainties] Work proceeded as an iterative experimental programme from April 2023 to March 2024. The team ran two-week sprints, building prototypes and evaluating them with a small group of beta customers. We used cloud computing to train and test candidate models, and refined the algorithms in response to observed performance. In June 2023, initial models generated excessive false positives; we therefore re-engineered the feature-extraction pipeline and introduced an analyst-labelling feedback loop to improve the model over successive iterations. During August and September 2023 we compared alternative anomaly-scoring methods and adjusted the triage thresholds using precision–recall analysis. Customer workshops were used to identify usability barriers and simplify the dashboard, and we documented each experiment and held regular technical reviews to decide which approaches to carry forward. By January 2024 we had a working prototype deployed in several pilot environments. The R&D phase concluded at the end of March 2024 with the validated prototype and the experimental findings; subsequent hardening, packaging, sales and customer-support activity constituted routine product development and commercial rollout."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "m0kOa5e-Ac6insEP-rvBkQo",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 3745,
+  "prompt_tokens": 1443,
+  "total_tokens": 5188,
+  "completion_tokens_details": {
+   "reasoning_tokens": 3287,
+   "text_tokens": 458
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1443
+  }
+ },
+ "raw_content": "```json\n{\n  \"projects\": [\n    {\n      \"index\": 0,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"intended capability gap was a measurable improvement in the precision–recall trade-off relative to the rules-based and signature-based tools typically used by the target customers\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"principal technical uncertainty was whether an anomaly-detection approach trained on limited and heterogeneous customer telemetry would generalise beyond the initial environments.\",\n      \"baseline_specificity\": \"generic\",\n      \"baseline_quote\": \"structured review of published work on unsupervised and semi-supervised anomaly detection and of the commercially available cyber-security tooling for small and medium-sized enterprises\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"During August and September 2023 we compared alternative anomaly-scoring methods and adjusted the triage thresholds using precision–recall analysis.\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [\n        {\n          \"item\": \"Internal technical team\",\n          \"category\": \"staff\",\n          \"concern\": \"none\",\n          \"quote\": \"The team had a background in cyber-security fundamentals and was familiar with contemporary machine-learning methods\"\n        },\n        {\n          \"item\": \"Cloud computing infrastructure\",\n          \"category\": \"data_cloud\",\n          \"concern\": \"none\",\n          \"quote\": \"We used cloud computing to train and test candidate models, and refined the algorithms in response to observed performance.\"\n        }\n      ],\n      \"summary\": \"The project aims to develop an adaptive machine-learning anomaly-detection platform for SMEs capable of generalising and maintaining high precision on sparse, noisy telemetry without extensive manual configuration.\"\n    }\n  ]\n}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "intended capability gap was a measurable improvement in the precision–recall trade-off relative to the rules-based and signature-based tools typically used by the target customers",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "principal technical uncertainty was whether an anomaly-detection approach trained on limited and heterogeneous customer telemetry would generalise beyond the initial environments.",
+    "baseline_specificity": "generic",
+    "baseline_quote": "structured review of published work on unsupervised and semi-supervised anomaly detection and of the commercially available cyber-security tooling for small and medium-sized enterprises",
+    "systematic_evidence": "strong",
+    "systematic_quote": "During August and September 2023 we compared alternative anomaly-scoring methods and adjusted the triage thresholds using precision–recall analysis.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "Internal technical team",
+      "category": "staff",
+      "concern": "none",
+      "quote": "The team had a background in cyber-security fundamentals and was familiar with contemporary machine-learning methods"
+     },
+     {
+      "item": "Cloud computing infrastructure",
+      "category": "data_cloud",
+      "concern": "none",
+      "quote": "We used cloud computing to train and test candidate models, and refined the algorithms in response to observed performance."
+     }
+    ],
+    "summary": "The project aims to develop an adaptive machine-learning anomaly-detection platform for SMEs capable of generalising and maintaining high precision on sparse, noisy telemetry without extensive manual configuration."
+   }
+  ]
+ }
+}

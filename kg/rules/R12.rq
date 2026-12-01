@@ -1,0 +1,21 @@
+# @id R12
+# @title Core of the work is adopting a vendor product or third-party model
+# @challenge NotRD
+# @severity 2
+# @usecase Q4
+# @legal DSIT Guidelines paras 9 and 22 (using or adapting existing technology is not an advance unless it advances overall capability)
+# @ask Which parts of the work went beyond configuring or integrating the third-party product, and their costs.
+# @explain The text describes configuring, integrating or rolling out someone else's technology. That can include R&D at the edges, but the integration itself is usually routine.
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+INSERT {
+  ?f a rdt:Finding ; rdt:rule <https://rdtax.example/id/rule/R12> ; rdt:aboutClaim ?cl ; rdt:message ?msg .
+  ?f rdt:aboutProject ?p ; rdt:evidence ?a .
+}
+WHERE {
+  ?cl rdt:claimId ?cid ; rdt:hasProject ?p . ?p rdt:hasAssessment ?a ; rdfs:label ?pl .
+  ?a rdt:thirdPartyIntegration true . OPTIONAL { ?a rdt:thirdPartyQuote ?q }
+  BIND(CONCAT("'", ?pl, "': built around a third-party product or model", COALESCE(CONCAT(" - \"", ?q, "\""), "")) AS ?msg)
+  BIND(IRI(CONCAT("https://rdtax.example/id/finding/R12/", ?cid, "/", MD5(STR(?p)))) AS ?f)
+}

@@ -1,0 +1,74 @@
+{
+ "cache_id": "N052",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "17381aab583c52fb",
+ "created": "2026-12-01T04:14:46+0000",
+ "seconds": 28.2,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Software & AI. Accounting period: 2024-02-01 to 2025-01-31.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Automated multi-source payments reconciliation for open-banking data\n[field_science_technology] Software engineering, applied machine learning and financial data reconciliation\n[knowledge_at_start] 1. At project start in February 2024, the platform matched bank transactions to internal ledger entries using deterministic rules and fuzzy string matching, with an operations team resolving exceptions manually.\n2. We reviewed published record-linkage and entity-resolution methods, including Fellegi–Sunter probabilistic matching and Levenshtein and Jaro–Winkler similarity measures. We also tested a commercial matching library whose configurable thresholds gave acceptable precision only on clean, single-bank feeds.\n3. For open-banking data from multiple institutions, with inconsistent descriptors, pending authorisations and duplicated settlement lines, exception rates rose sharply and the operations queue became the limiting factor.\n4. We had no reliable baseline for matching accuracy across a mixed open-banking corpus, nor for how quickly a model-assisted approach could reduce manual review without increasing false matches.\n5. The existing rule engine was well understood but brittle when counterparty names and payment references changed format, and we lacked a labelled dataset covering the variety of UK payment rails and aggregator quirks needed for evaluation.\n[advance_sought] 1. The advance sought was a reconciliation capability that could ingest open-banking transaction feeds from multiple providers and automatically match them to ledger entries with materially lower manual intervention than our rule-based baseline, while keeping false matches below an operationally acceptable level.\n2. We aimed to demonstrate a model-assisted matching service that could handle unstructured payment descriptors, split and aggregated settlements, pending authorisations and duplicate lines, and that could explain each match to an operations user.\n3. Success was to be measured on a held-out corpus of real anonymised open-banking records: a reduction in manual exception handling against the February 2024 rule engine, precision above a threshold agreed with our risk function, and stable performance across at least three aggregator data shapes.\n4. We also sought to establish whether active learning could reduce the labelling effort needed to reach that precision, and whether the resulting service could be operated within our existing cloud environment without a dedicated data-engineering team.\n[uncertainties] 1. We could not readily determine whether a single matching model would generalise across open-banking aggregators whose descriptors, date conventions and duplication behaviour differ.\n2. The available labelled data was small and biased toward one aggregator, and it was unclear whether active learning would select examples efficiently enough to close the gap.\n3. It was also uncertain how to represent split settlements and pending authorisations so that the model could distinguish a genuine part-payment from a duplicate, and whether explanation methods would be trusted by operations staff.\n4. A further uncertainty was whether probabilistic matching thresholds tuned on historical data would remain stable when payment volumes and counterparty naming patterns shifted.\n5. We did not know whether a hybrid of rules and learned matching would outperform either alone, or how much feature engineering would be needed before the model could handle free-text references.\n6. These questions could not be resolved by routine configuration or by reading published methods, because the combination of UK open-banking data shapes and our ledger structure was specific to the platform.\n[work_to_overcome_uncertainties] 1. Between March and September 2024, the team built a labelled corpus from anonymised open-banking feeds and ran three experimental cycles.\n2. The first cycle, in April 2024, used a gradient-boosted classifier over hand-engineered similarity features. It reduced manual matches on one aggregator but failed on another where descriptors were truncated.\n3. A second cycle in June 2024 tested a sentence-transformer embedding with a nearest-neighbour matcher. It improved recall but produced duplicate matches on split settlements.\n4. In August 2024 we introduced a settlement-graph pre-processing step and re-ran the evaluation, using active learning to prioritise ambiguous pairs for labelling.\n5. Project effort was tracked through a single delivery ledger, with the wider engineering team supporting the contracted data scientists and ML engineers; this kept the experimental programme and its resourcing visible across the accounting period.\n6. By November 2024 we had a hybrid rules-plus-model prototype and a reproducible evaluation harness.\n7. The experimental programme ended in December 2024. Work after that date was production hardening, integration and commercial rollout, outside the R&D boundary."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "mkkOa_u8G_faxs0P6ampIA",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 4320,
+  "prompt_tokens": 1530,
+  "total_tokens": 5850,
+  "completion_tokens_details": {
+   "reasoning_tokens": 3862,
+   "text_tokens": 458
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1530
+  }
+ },
+ "raw_content": "```json\n{\"projects\": [{\"index\": 0,\n  \"advance_type\": \"scientific_or_technological\",\n  \"advance_quote\": \"The advance sought was a reconciliation capability that could ingest open-banking transaction feeds from multiple providers and automatically match them to ledger entries\",\n  \"uncertainty_type\": \"technological\",\n  \"uncertainty_quote\": \"We could not readily determine whether a single matching model would generalise across open-banking aggregators whose descriptors, date conventions and duplication behaviour differ.\",\n  \"baseline_specificity\": \"specific\",\n  \"baseline_quote\": \"We reviewed published record-linkage and entity-resolution methods, including Fellegi–Sunter probabilistic matching and Levenshtein and Jaro–Winkler similarity measures.\",\n  \"systematic_evidence\": \"strong\",\n  \"systematic_quote\": \"Between March and September 2024, the team built a labelled corpus from anonymised open-banking feeds and ran three experimental cycles.\",\n  \"third_party_integration\": true,\n  \"third_party_quote\": \"ingest open-banking transaction feeds from multiple providers and automatically match them to ledger entries with materially lower manual intervention\",\n  \"customer_directed\": false,\n  \"customer_quote\": null,\n  \"continues_after_resolution\": false,\n  \"after_resolution_quote\": null,\n  \"resources\": [\n    {\n      \"item\": \"wider engineering team\",\n      \"category\": \"staff\",\n      \"concern\": \"none\",\n      \"quote\": \"with the wider engineering team supporting the contracted data scientists and ML engineers\"\n    },\n    {\n      \"item\": \"contracted data scientists and ML engineers\",\n      \"category\": \"subcontract\",\n      \"concern\": \"none\",\n      \"quote\": \"contracted data scientists and ML engineers; this kept the experimental programme and its resourcing visible\"\n    }\n  ],\n  \"summary\": \"The project aimed to develop a machine-learning-assisted reconciliation service capable of automatically matching multi-source open-banking transaction feeds to internal ledger records.\"}]}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "The advance sought was a reconciliation capability that could ingest open-banking transaction feeds from multiple providers and automatically match them to ledger entries",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "We could not readily determine whether a single matching model would generalise across open-banking aggregators whose descriptors, date conventions and duplication behaviour differ.",
+    "baseline_specificity": "specific",
+    "baseline_quote": "We reviewed published record-linkage and entity-resolution methods, including Fellegi–Sunter probabilistic matching and Levenshtein and Jaro–Winkler similarity measures.",
+    "systematic_evidence": "strong",
+    "systematic_quote": "Between March and September 2024, the team built a labelled corpus from anonymised open-banking feeds and ran three experimental cycles.",
+    "third_party_integration": true,
+    "third_party_quote": "ingest open-banking transaction feeds from multiple providers and automatically match them to ledger entries with materially lower manual intervention",
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "wider engineering team",
+      "category": "staff",
+      "concern": "none",
+      "quote": "with the wider engineering team supporting the contracted data scientists and ML engineers"
+     },
+     {
+      "item": "contracted data scientists and ML engineers",
+      "category": "subcontract",
+      "concern": "none",
+      "quote": "contracted data scientists and ML engineers; this kept the experimental programme and its resourcing visible"
+     }
+    ],
+    "summary": "The project aimed to develop a machine-learning-assisted reconciliation service capable of automatically matching multi-source open-banking transaction feeds to internal ledger records."
+   }
+  ]
+ }
+}

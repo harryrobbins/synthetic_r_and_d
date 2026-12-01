@@ -1,0 +1,68 @@
+{
+ "cache_id": "N056",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "632760b5f374ea3b",
+ "created": "2026-12-01T04:14:35+0000",
+ "seconds": 12.9,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Software & AI. Accounting period: 2023-10-01 to 2024-09-30.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Rubric-aligned automated marking of spoken science answers\n[field_science_technology] Software engineering: speech recognition and rubric-aligned ordinal scoring for spoken science assessment\n[knowledge_at_start] At the outset in September 2023 the platform scored typed short answers only. For spoken responses the pipeline transcribed audio with an open-weight speech model (Vellmore ASR v2) and matched the transcript to rubric keywords. On our internal benchmark of 600 recorded Key Stage 4 science answers, word error rate was 18.4% for adolescent classroom speech versus 8.1% for adult read speech, and quadratic weighted kappa against the human marker panel was 0.41; human–human agreement on the same rubric was 0.78. A 30-second clip ran end-to-end in 3.2 seconds on the production two-vCPU instance. Published work on automated speaking assessment, including the 2021 Boulton–Reeve review of ordinal scoring, reported kappa above 0.70 only for adult, read-aloud corpora recorded in studio conditions. No published method addressed disfluent, self-corrected answers recorded on school tablets, and no UK corpus of marked Key Stage 4 spoken science responses existed. The keyword scorer also failed on paraphrase and on answers where the correct concept was expressed through an example rather than the rubric term.\n[advance_sought] The advance sought was a measurable capability step: raise machine–human marking agreement for spontaneous spoken science answers from kappa 0.41 to at least 0.70 on a held-out cohort of 12 schools not used in training; reduce word error rate on adolescent classroom speech from 18.4% to 10% or below; and cut end-to-end latency from 3.2 seconds to 1.5 seconds or below on the production instance. A second, coupled target was calibration: at least 90% of machine scores within one mark of the human panel, with no systematic bias by pupil gender, school type or first language. Delivering that required a rubric-aligned ordinal model trained on our own marked audio rather than keyword matching, plus an acoustic adaptation step that survived accent and recording-condition variation. The specific gap was achieving the kappa target with latency under 1.5 seconds: published ordinal models of comparable accuracy ran on GPU infrastructure and were not deployable within our two-vCPU school-side constraint.\n[uncertainties] We faced three uncertainties that neither the literature nor routine experiment could resolve. First, whether self-supervised fine-tuning on roughly 40 hours of consented classroom audio would generalise to accents and microphone conditions absent from the training set; no published corpus of UK Key Stage 4 spoken science answers existed, and the interaction between accent coverage and rubric-level scoring error was unknown. Second, whether a rubric-aligned ordinal model could be trained reliably from approximately 2,800 marked responses, given that the rubric contains judgement calls — for example, whether a pupil's use of a diagram description counts as a causal explanation — on which human markers themselves disagreed. Third, whether speech-recognition confidence could be propagated into the scorer so that low-confidence transcripts were abstained rather than mis-scored; the coupling between transcription error and rubric ambiguity had not been characterised for this age group. Each required iterative experiment because the error sources interacted: reducing word error rate could change the scorer's bias without improving agreement.\n[work_to_overcome_uncertainties] Work started in October 2023. Between 9 October and 15 December 2023 we assembled a consented corpus (1,140 recordings, nine schools, three microphone types), double-marking 25% of responses. A first fine-tune of Vellmore ASR on 19 January 2024 cut word error rate to 14.2% overall but to 21.6% for two accent groups; accent-stratified validation and speed perturbation were therefore introduced through February 2024. The first ordinal scorer, on 4 March 2024, reached kappa 0.52; error analysis showed it rewarded answer length, so we added length-normalised features and adversarial de-biasing in April 2024. A May 2024 ensemble reached kappa 0.68 but latency of 4.1 seconds; distilling the ensemble to a single student model reached 1.3 seconds by 12 July 2024. Final validation on 23 August 2024 gave kappa 0.73 on the 12-school held-out cohort. The model was frozen on 6 September 2024 and all R&D stopped at that freeze. Subsequent integration, user-interface and deployment work was routine engineering outside the project boundary; the wider engineering team supported validation runs and release preparation after that point."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "nkkOa9u3LdXaxs0P3baQ8As",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 1823,
+  "prompt_tokens": 1636,
+  "total_tokens": 3459,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1384,
+   "text_tokens": 439
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1636
+  }
+ },
+ "raw_content": "```json\n{\n  \"projects\": [\n    {\n      \"index\": 0,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"raise machine–human marking agreement for spontaneous spoken science answers from kappa 0.41 to at least 0.70 on a held-out cohort of 12 schools not used in training\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"whether self-supervised fine-tuning on roughly 40 hours of consented classroom audio would generalise to accents and microphone conditions absent from the training set\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"word error rate was 18.4% for adolescent classroom speech versus 8.1% for adult read speech, and quadratic weighted kappa against the human marker panel was 0.41\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"A May 2024 ensemble reached kappa 0.68 but latency of 4.1 seconds; distilling the ensemble to a single student model reached 1.3 seconds by 12 July 2024.\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [\n        {\n          \"item\": \"wider engineering team\",\n          \"category\": \"staff\",\n          \"concern\": \"production_or_live\",\n          \"quote\": \"the wider engineering team supported validation runs and release preparation after that point.\"\n        }\n      ],\n      \"summary\": \"The project developed a low-latency, rubric-aligned speech recognition and ordinal scoring model to accurately mark spontaneous spoken science answers from adolescents on classroom devices.\"\n    }\n  ]\n}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "raise machine–human marking agreement for spontaneous spoken science answers from kappa 0.41 to at least 0.70 on a held-out cohort of 12 schools not used in training",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "whether self-supervised fine-tuning on roughly 40 hours of consented classroom audio would generalise to accents and microphone conditions absent from the training set",
+    "baseline_specificity": "specific",
+    "baseline_quote": "word error rate was 18.4% for adolescent classroom speech versus 8.1% for adult read speech, and quadratic weighted kappa against the human marker panel was 0.41",
+    "systematic_evidence": "strong",
+    "systematic_quote": "A May 2024 ensemble reached kappa 0.68 but latency of 4.1 seconds; distilling the ensemble to a single student model reached 1.3 seconds by 12 July 2024.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "wider engineering team",
+      "category": "staff",
+      "concern": "production_or_live",
+      "quote": "the wider engineering team supported validation runs and release preparation after that point."
+     }
+    ],
+    "summary": "The project developed a low-latency, rubric-aligned speech recognition and ordinal scoring model to accurately mark spontaneous spoken science answers from adolescents on classroom devices."
+   }
+  ]
+ }
+}

@@ -1,0 +1,22 @@
+# @title Triage worklist
+# @question Which returns should I open first, and why?
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+# One row per claim: findings by severity, the rules and challenges behind them, and the value they put in question.
+# Score = sum over distinct rules fired of a severity weight (note 1, medium 3, high 6).
+SELECT ?cid ?company ?start ?end ?scheme ?qe ?benefit ?cohort ?agent
+       (COUNT(DISTINCT ?f) AS ?findings) (SUM(DISTINCT ?w) AS ?score_parts)
+       (GROUP_CONCAT(DISTINCT ?rid; separator=" ") AS ?rules)
+       (GROUP_CONCAT(DISTINCT ?ch; separator=" ") AS ?challenges)
+       (MAX(?sev) AS ?maxsev)
+WHERE {
+  ?cl a rdt:RDClaim ; rdt:claimId ?cid ; rdt:claimant/rdfs:label ?company ; rdt:periodStart ?start ; rdt:periodEnd ?end ;
+      rdt:schemeCode ?scheme ; rdt:totalQualifyingExpenditure ?qe ; rdt:cohort ?cohort .
+  OPTIONAL { ?cl rdt:claimedBenefit ?benefit }
+  OPTIONAL { ?cl rdt:preparedBy/rdfs:label ?agent }
+  OPTIONAL { ?f rdt:aboutClaim ?cl ; rdt:rule ?r . ?r rdt:ruleId ?rid ; rdt:severity ?sev ; rdt:addresses ?chn .
+             BIND(STRAFTER(STR(?chn), "#") AS ?ch)
+             BIND(IF(?sev = 3, 6, IF(?sev = 2, 3, 1)) * 1000 + xsd:integer(SUBSTR(?rid, 2)) AS ?w) }
+}
+GROUP BY ?cid ?company ?start ?end ?scheme ?qe ?benefit ?cohort ?agent

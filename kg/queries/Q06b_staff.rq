@@ -1,0 +1,13 @@
+# @title Staff table
+# @question Do the staff costs reconcile?
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+# The staff schedule: each listed worker, salary, R&D share; and the staffing costs recomputed from it.
+SELECT ?src ?role ?name ?salary ?share ?amount ?employer ?expected ?claimed WHERE {
+  $claim rdt:hasCostLine ?l . ?l rdt:category "staffing_costs" ; rdt:amount ?claimed .
+  OPTIONAL { $claim rdt:staffCostExpected ?expected }
+  OPTIONAL { $claim rdt:hasStaffAllocation ?a . ?a rdt:listedIn ?src . OPTIONAL { ?a rdt:role ?role } OPTIONAL { ?a rdt:worker/rdfs:label ?name }
+    OPTIONAL { ?a rdt:salary ?salary } OPTIONAL { ?a rdt:rdShare ?share } OPTIONAL { ?a rdt:amount ?amount }
+    OPTIONAL { ?a (rdt:employer|rdt:secondedFrom)/rdfs:label ?employer } }
+}

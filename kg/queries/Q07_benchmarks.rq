@@ -1,0 +1,10 @@
+# @title Cost benchmarking
+# @question Are the costs out of line with similar claimants?
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+# Each cost metric against the peer group's median, with a robust z-score (median and MAD).
+SELECT ?metric ?value ?median ?z ?group ?n WHERE {
+  $claim rdt:hasBenchmark ?b . ?b rdt:metric ?metric ; rdt:value ?value ; rdt:peerMedian ?median ; rdt:robustZ ?z ; rdt:peerGroup ?group ; rdt:peerCount ?n .
+}
+ORDER BY DESC(?z)

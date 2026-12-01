@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Concepts: what Wikipedia links add{% endblock %}
+{% block content %}
+<span class="govuk-caption-l">Knowledge graph</span>
+<h1 class="govuk-heading-xl">Concepts: reading returns by meaning, not by words</h1>
+{% if not d %}
+<p class="govuk-body">The concept data has not been built. Run <code>uv run fingerprint/wikiconcepts/explore.py build</code>, then export the site again.</p>
+{% else %}
+<p class="govuk-body-l">Every return, and every UK industry code, is linked to Wikipedia articles: one per term that has a clear meaning. The company's text is never edited. The links sit beside it, so a caseworker can compare returns, and a return with its company's registered activity, by what the words mean.</p>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-one-third"><div class="app-stat"><span class="app-stat__n">{{ d.n_words }}</span><span class="app-stat__l">words used in two or more meanings across the returns and industry codes. <a class="govuk-link" href="#same-word">Examples</a> · <a class="govuk-link" href="explorer/data/disambig.json">data</a></span></div></div>
+  <div class="govuk-grid-column-one-third"><div class="app-stat"><span class="app-stat__n">{{ d.n_concepts }}</span><span class="app-stat__l">concepts written in three or more different ways. <a class="govuk-link" href="#same-concept">Examples</a></span></div></div>
+  <div class="govuk-grid-column-one-third"><div class="app-stat"><span class="app-stat__n">{{ d.n_disagree }} of {{ d.n_fit }}</span><span class="app-stat__l">returns where matching on plain words picks a different industry than matching on meaning. <a class="govuk-link" href="#words-vs-meaning">Which ones</a></span></div></div>
+</div>
+
+<p class="govuk-body"><a class="govuk-button govuk-button--secondary" href="explorer/index.html">Open the concept map</a></p>
+
+<h2 class="govuk-heading-l" id="same-word">Same word, different meaning</h2>
+<p class="govuk-body">Word matching treats these as one thing. Linked to Wikipedia, each use is told apart by the sentence around it. Only words with two meanings each used in at least two documents, in different technology areas, are shown.</p>
+{% for w in d.words %}
+<div class="app-sense">
+  <h3 class="govuk-heading-s govuk-!-margin-bottom-1">“{{ w.w }}”</h3>
+  {% for s in w.senses %}
+  <p class="govuk-body-s govuk-!-margin-bottom-1"><span class="app-dot" style="background:{{ s.colour }}"></span><a class="govuk-link" href="{{ s.wiki }}">{{ s.title }}</a> <span class="app-muted">{{ s.desc }} · {{ s.area }} · {{ s.docs }} document{{ 's' if s.docs != 1 }}</span></p>
+  {% for e in s.ex[:2] %}<p class="govuk-body-s app-muted app-sense__ex">{% if e.doc.startswith('SIC:') %}SIC {{ e.doc[4:] }}{% elif e.doc.startswith('T:') %}{{ e.doc[2:] }} (trade){% else %}<a class="govuk-link" href="case/{{ e.doc }}.html#concepts">{{ e.doc }}</a>{% endif %}: {{ e.s[0] }}<b>{{ e.s[1] }}</b>{{ e.s[2] }}</p>{% endfor %}
+  {% endfor %}
+</div>
+{% endfor %}
+
+<h2 class="govuk-heading-l" id="same-concept">Different words, same concept</h2>
+<p class="govuk-body">Spellings, abbreviations, plurals and synonyms reach the same article, so two returns that say the same thing differently still match. This matters for resubmissions reworded to look new.</p>
+<table class="govuk-table app-small">
+  <caption class="govuk-table__caption govuk-table__caption--s govuk-visually-hidden">Concepts reached from several wordings</caption>
+  <thead><tr class="govuk-table__row"><th class="govuk-table__header">Concept</th><th class="govuk-table__header">Written as (documents)</th></tr></thead>
+  <tbody>{% for x in d.concepts %}<tr class="govuk-table__row"><td class="govuk-table__cell"><span class="app-dot" style="background:{{ x.c.colour }}"></span><a class="govuk-link" href="{{ x.c.wiki }}">{{ x.c.title }}</a><br><span class="app-muted">{{ x.c.desc }}</span></td>
+    <td class="govuk-table__cell">{% for f, n in x.forms %}“{{ f }}” <span class="app-muted">{{ n }}</span>{% if not loop.last %} · {% endif %}{% endfor %}</td></tr>{% endfor %}</tbody>
+</table>
+
+<h2 class="govuk-heading-l" id="words-vs-meaning">The company's industry against the work it claims</h2>
+<p class="govuk-body">Relevant R&amp;D must relate to the company's trade ({{ 'CTA 2009 s.1042'|legal }}). Each return was compared with all {{ d.n_sic }} UK SIC 2007 codes, using the ONS title, explanatory note and index of activities for each code, linked to Wikipedia with the same linker as the returns ({{ d.n_sic_linked }} codes linked, {{ d.sic_concepts_mean }} concepts each on average).</p>
+<ul class="govuk-list govuk-list--bullet">
+  <li>Of {{ d.n_reg }} returns with a registered SIC code, the median rank of that code for the work described is <strong>{{ d.reg_median }}</strong> of {{ d.n_sic }} by meaning, and {{ d.reg_word_median }} by plain words. {{ d.reg_top10 }} rank in the top 10.</li>
+  <li>In {{ d.n_disagree }} returns, word matching picks a different best code from meaning. Some of these are near neighbours; others are words that mean something else in another industry:</li>
+</ul>
+<table class="govuk-table app-small">
+  <caption class="govuk-table__caption govuk-table__caption--s govuk-visually-hidden">Returns where words and meaning pick different industry codes</caption>
+  <thead><tr class="govuk-table__row"><th class="govuk-table__header">Return</th><th class="govuk-table__header">By words</th><th class="govuk-table__header">By meaning</th><th class="govuk-table__header">Registered</th></tr></thead>
+  <tbody>{% for e in d.examples %}<tr class="govuk-table__row"><td class="govuk-table__cell"><a class="govuk-link" href="case/{{ e.cid }}.html#concepts">{{ e.cid }}</a><br><span class="app-muted">{{ e.company }}</span></td>
+    <td class="govuk-table__cell">◆ {{ e.word.code }} {{ e.word.title }}<br><span class="app-muted">matched on {{ e.drivers|join(', ') }}</span></td>
+    <td class="govuk-table__cell"><a class="govuk-link" href="explorer/index.html#c={{ e.cid }}&amp;tab=industry">◆ {{ e.meaning.code }} {{ e.meaning.title }}</a></td><td class="govuk-table__cell">{{ e.reg or '' }}</td></tr>{% endfor %}</tbody>
+</table>
+
+<h2 class="govuk-heading-l">Why industry codes need this</h2>
+<p class="govuk-body">Industry classifications are poorly linked in Wikipedia. Wikidata has an item for most NACE Rev. 2 codes (UK SIC 2007 is NACE to four digits), but only 29 of 1,013 have an English Wikipedia article (<a class="govuk-link" href="https://query.wikidata.org/#SELECT%20%3Fitem%20%3Fcode%20%3Farticle%20WHERE%20%7B%20%3Fitem%20wdt%3AP4496%20%3Fcode%20.%20OPTIONAL%20%7B%20%3Farticle%20schema%3Aabout%20%3Fitem%20%3B%20schema%3AisPartOf%20%3Chttps%3A%2F%2Fen.wikipedia.org%2F%3E%20%7D%20%7D">run the Wikidata query</a>). Following one Wikidata statement from each item (the products an industry makes, what it is part of, a subclass of) reaches an article for {{ d.wd_reached }} of {{ d.n_sic }} SIC codes, and for {{ d.wd_class }} at their own class level (<a class="govuk-link" href="data/wikidata_nace.json">the links</a>). Linking the ONS descriptions themselves covers every code, and the Wikidata links are kept as a second, independent route.</p>
+<p class="govuk-body-s app-muted">Sources: <a class="govuk-link" href="https://www.ons.gov.uk/methodology/classificationsandstandards/ukstandardindustrialclassificationofeconomicactivities/uksic2007">ONS UK SIC 2007</a> structure, explanatory notes and indexes (Open Government Licence v3.0), <a class="govuk-link" href="data/sic2007.json">as used here</a>; Companies House SIC code list; Wikidata (CC0); English Wikipedia dump of 1 November 2026. Concept links are made automatically and about 7 in 10 are right.</p>
+{% endif %}
+{% endblock %}

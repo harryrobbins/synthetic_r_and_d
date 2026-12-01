@@ -1,0 +1,68 @@
+{
+ "cache_id": "N005",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "6dba1b5df31f51dc",
+ "created": "2026-12-01T04:13:05+0000",
+ "seconds": 13.1,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Software & AI. Accounting period: 2024-03-01 to 2025-02-28.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Adaptive Query Acceleration for a Multi-Modal Stream Lakehouse\n[field_science_technology] Distributed query processing and streaming data platforms\n[knowledge_at_start] At the outset of the project on 4 March 2024, the team's knowledge drew on published benchmarks for open-source stream processors and distributed SQL engines, together with the company's own operational experience of the Helios Stream Lakehouse. The industry position was that separate streaming and batch query paths were normally maintained, with materialised views refreshed on fixed intervals. Published methods for incremental view maintenance indicated that join-heavy workloads could be supported, but the measured limits in multi-modal pipelines were less clear: typical open-source configurations achieved end-to-end latency in the low seconds at sustained rates of tens of thousands of events per second, and query planning costs grew sharply when semi-structured payloads were combined with relational joins. The team had characterised baseline behaviour in a controlled test harness during February 2024 and understood that state size, checkpoint intervals and data-skew handling were dominant factors. The existing Helios components provided a known starting point for comparing any advance.\n[advance_sought] The advance sought was a unified acceleration layer within Helios that could serve concurrent streaming and historical queries over the same lakehouse tables without duplicating data or maintaining separate engine configurations. Success was defined as a measurable capability gap against the March 2024 baseline: p95 end-to-end latency of 300 ms or better for a mixed workload of 80,000 events per second, with relational joins and semi-structured filters, while sustaining 20 concurrent analytical queries and recovering state within 90 seconds after a planned node failure. The team also sought to reduce planning overhead for multi-modal queries so that ad-hoc analytical queries returned within two seconds over a 5 TB table. The advance was not a routine tuning exercise; it required new mechanisms for state partitioning, adaptive query planning and consistency across streaming and batch views. The intended outcome was a demonstrable prototype that could be benchmarked against the baseline harness and then handed to product engineering for hardening.\n[uncertainties] Several technical uncertainties could not be resolved from published literature or the company's prior work. First, it was unclear whether a single state backend could maintain the low-latency guarantees required for streaming joins while also supporting the snapshot isolation needed by long-running analytical queries; the interaction between checkpoint barriers and query planning under skew had not been characterised for multi-modal pipelines. Second, the team did not know whether adaptive partitioning could keep planning costs bounded when semi-structured payloads varied widely in schema, because existing cost models assumed more regular relational statistics. Third, the failure-recovery behaviour of a combined streaming and batch view was uncertain: it was not clear how much state would need to be rebuilt after a node loss, nor whether recovery could meet the 90-second target without over-provisioning. Fourth, the team could not predict whether the chosen approach would preserve correctness when late-arriving events updated historical aggregates. These uncertainties required experimentation because the boundaries between stable and unstable configurations were not documented for this combination of workloads.\n[work_to_overcome_uncertainties] The team addressed the uncertainties through a structured programme of hypothesis-driven experiments. The first hypothesis, tested from 8 April to 17 May 2024, was that a partitioned state backend with barrier-aligned checkpoints would allow streaming and analytical queries to share state without excessive contention. Early runs failed to meet the 300 ms p95 target under skew, reaching 1.4 seconds at 60,000 events per second, so the team redesigned the partitioner and introduced a sketch-based skew detector. A second iteration from 3 June to 26 July 2024 tested adaptive query planning against schema-variable payloads; this produced unstable plans when the semi-structured columns changed cardinality, and the team added a bounded statistics cache. Failure-recovery trials from 5 August to 20 September 2024 showed that a full rebuild took 210 seconds, prompting incremental snapshotting and reducing recovery to 84 seconds in the final trials. Materials and consumables used up in trials were used in the R&D work. By 25 October 2024 the prototype met the target latency and recovery criteria on the benchmark harness. R&D stopped at that point; subsequent work was routine performance hardening and product integration."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "REkOa8fvIKudkdUP6Kf0iA4",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 1755,
+  "prompt_tokens": 1519,
+  "total_tokens": 3274,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1374,
+   "text_tokens": 381
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1519
+  }
+ },
+ "raw_content": "```json\n{\"projects\": [{\"index\": 0,\n  \"advance_type\": \"scientific_or_technological\",\n  \"advance_quote\": \"The advance sought was a unified acceleration layer within Helios that could serve concurrent streaming and historical queries over the same lakehouse tables without duplicating data\",\n  \"uncertainty_type\": \"technological\",\n  \"uncertainty_quote\": \"unclear whether a single state backend could maintain the low-latency guarantees required for streaming joins while also supporting the snapshot isolation needed by long-running analytical queries\",\n  \"baseline_specificity\": \"specific\",\n  \"baseline_quote\": \"typical open-source configurations achieved end-to-end latency in the low seconds at sustained rates of tens of thousands of events per second, and query planning costs grew sharply\",\n  \"systematic_evidence\": \"strong\",\n  \"systematic_quote\": \"The team addressed the uncertainties through a structured programme of hypothesis-driven experiments. The first hypothesis, tested from 8 April to 17 May 2024, was that a partitioned state backend\",\n  \"third_party_integration\": false,\n  \"third_party_quote\": null,\n  \"customer_directed\": false,\n  \"customer_quote\": null,\n  \"continues_after_resolution\": false,\n  \"after_resolution_quote\": null,\n  \"resources\": [{\"item\": \"Materials and consumables\", \"category\": \"consumables\", \"concern\": \"none\", \"quote\": \"Materials and consumables used up in trials were used in the R&D work.\"}],\n  \"summary\": \"The project aims to develop a unified query acceleration layer for a multi-modal stream lakehouse to execute low-latency streaming and historical queries concurrently without duplicating data.\"}]}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "The advance sought was a unified acceleration layer within Helios that could serve concurrent streaming and historical queries over the same lakehouse tables without duplicating data",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "unclear whether a single state backend could maintain the low-latency guarantees required for streaming joins while also supporting the snapshot isolation needed by long-running analytical queries",
+    "baseline_specificity": "specific",
+    "baseline_quote": "typical open-source configurations achieved end-to-end latency in the low seconds at sustained rates of tens of thousands of events per second, and query planning costs grew sharply",
+    "systematic_evidence": "strong",
+    "systematic_quote": "The team addressed the uncertainties through a structured programme of hypothesis-driven experiments. The first hypothesis, tested from 8 April to 17 May 2024, was that a partitioned state backend",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "Materials and consumables",
+      "category": "consumables",
+      "concern": "none",
+      "quote": "Materials and consumables used up in trials were used in the R&D work."
+     }
+    ],
+    "summary": "The project aims to develop a unified query acceleration layer for a multi-modal stream lakehouse to execute low-latency streaming and historical queries concurrently without duplicating data."
+   }
+  ]
+ }
+}

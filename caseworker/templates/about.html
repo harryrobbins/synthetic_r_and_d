@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<h1 class="govuk-heading-xl">How this works</h1>
+<div class="govuk-grid-row"><div class="govuk-grid-column-two-thirds">
+<p class="govuk-body-l">Every page here is generated from one knowledge graph. It holds {{ n_cases }} R&amp;D relief returns, the parties behind them and the law that applies, and records {{ '{:,}'.format(n_findings) }} findings that its risk rules wrote.</p>
+<h2 class="govuk-heading-m">From returns to findings</h2>
+<ol class="govuk-list govuk-list--number">
+  <li><strong>Returns.</strong> 171 SME returns at Additional Information Form level (with amendments and their originals) and 88 large-company returns covering up to ten years each.</li>
+  <li><strong>Parties.</strong> For returns with a full claim pack, an LLM extracts the people, staff schedule, suppliers, bank-account ending, references and notification date. Every name it returns is checked to appear in the pack.</li>
+  <li><strong>Machine reading.</strong> Each project is read against the DSIT tests (advance, uncertainty, baseline, systematic work) and its text is searched for cost items. Every answer quotes the return, and quotes that do not appear in the return are discarded.</li>
+  <li><strong>Concepts and similarity.</strong> Wikipedia concepts named in the text place each project in a field of science or technology. Embeddings and shared passages link projects across companies and years.</li>
+  <li><strong>Ontology.</strong> All of it is stored as RDF using the R&amp;D tax ontology: classes and properties grounded in CTA 2009, CTA 2010, the DSIT Guidelines, CIRD and the Frascati Manual.</li>
+  <li><strong>Rules.</strong> {{ build.rules|length }} SPARQL rules write Findings into the graph, each with evidence links and its legal basis.</li>
+  <li><strong>Ten queries.</strong> The worklist and the ten sections of each case page are ten SPARQL queries over the same graph. Each section shows its query.</li>
+</ol>
+<h2 class="govuk-heading-m">What it is not</h2>
+<p class="govuk-body">It does not decide anything. A finding says where to look and why; the caseworker tests it against the evidence. No ground truth (which returns are planted with errors) is in the graph or on these pages.</p>
+<h2 class="govuk-heading-m">Rebuild with the latest data</h2>
+<pre class="app-code">uv run kg/build.py     # graph + rules ({{ '{:,}'.format(build.triples) }} triples, about a minute with warm caches)
+uv run kg/export.py    # this site
+uv run kg/serve.py     # site + live SPARQL console on http://127.0.0.1:8768/</pre>
+<h2 class="govuk-heading-m">This build</h2>
+<dl class="govuk-summary-list">
+  <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Built</dt><dd class="govuk-summary-list__value">{{ build.built }}</dd></div>
+  {% for k, v in build.stats.items() %}<div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">{{ k|replace('_', ' ') }}</dt><dd class="govuk-summary-list__value">{{ v }}</dd></div>{% endfor %}
+</dl>
+</div></div>
+{% endblock %}

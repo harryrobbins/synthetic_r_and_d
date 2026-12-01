@@ -12,7 +12,8 @@ const pct = (x) => `${Math.round(x * 100)}%`;
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
 
 // ------------------------------------------------------------------ data
-const [G, K] = await Promise.all([fetch("data/graph.json").then((r) => r.json()), fetch("data/claims.json").then((r) => r.json())]);
+const [G, K, SD_] = await Promise.all([fetch("data/graph.json").then((r) => r.json()), fetch("data/claims.json").then((r) => r.json()),
+  fetch("data/sic.json").then((r) => (r.ok ? r.json() : { codes: [] })).catch(() => ({ codes: [] }))]);
 const CI = Object.fromEntries(G.cols.map((c, i) => [c, i]));
 const N = G.nodes.length;
 const col = (k) => G.nodes.map((r) => r[CI[k]]);
@@ -40,13 +41,18 @@ NAMED.forEach((l) => l.sort((a, b) => b[1] - a[1]));
 const SPREADS = CLAIMS.map((c) => SEC[c.id].spread).filter((x) => x !== undefined).sort((a, b) => a - b);
 const SECTORS = [...new Set(CLAIMS.map((c) => c.sector))].sort();
 const FIELDS = K.fields;
+// industry codes (UK SIC 2007): placed like claims, at the centre of the concepts their ONS text names
+const SICS = SD_.codes;
+const NS = SICS.length;
+const SIC = Object.fromEntries(SICS.map((s, k) => [s.code, Object.assign(s, { k })]));
+const sicName = (code) => (SIC[code] ? `${code} ${SIC[code].title}` : code);
 
 // ------------------------------------------------------------------ state
 const S = {
   layout: "meaning", gens: 2, colour: "area", edges: true, claims: true, labels: true, spin: false, areaOff: new Set(),
   sector: "all", sort: "id",
   claim: null, project: null, field: null, cmp: null, concept: null, tab: "overview",
-  notes: false,
+  notes: false, sic: null, sicLayer: false,
   hover: null, hot: null,          // hovered node; nodes lit from the text (mention hover)
 };
 const secKey = () => (S.claim === null ? null : S.project === null ? S.claim : S.field === null ? `${S.claim}/${S.project}` : `${S.claim}/${S.project}/${S.field}`);
@@ -57,7 +63,8 @@ let P = {};
 function palette() {
   P = { cat: css("--cat").split(",").map((s) => s.trim()), outside: css("--outside"), faint: css("--node-faint"), bg: css("--bg"),
     edge: css("--edge"), seq: css("--seq").split(",").map((s) => s.trim()), accent: css("--accent"), a: css("--a"), b: css("--b"),
-    both: css("--both"), text: css("--text"), text3: css("--text-3"), dark: document.documentElement.dataset.theme !== "light" };
+    both: css("--both"), text: css("--text"), text3: css("--text-3"), sic: css("--sic"), sicBest: css("--sic-best"),
+    dark: document.documentElement.dataset.theme !== "light" };
 }
 palette();
 const areaColour = (a) => (a === OUTSIDE || a < 0 ? P.outside : P.cat[a % P.cat.length]);
@@ -124,18 +131,21 @@ glow.renderOrder = 1;
 scene.add(glow);
 
 // claims: rings at each claim's concept centre; the last two slots are the current section and compare section markers
-const NM = NC + 2;
+// then one slot per SIC code (NC + 2 + k), drawn as diamonds
+const NM = NC + 2 + NS, S0 = NC + 2;
 const cPos = new Float32Array(NM * 3), cCol = new Float32Array(NM * 3), cSize = new Float32Array(NM), cAlpha = new Float32Array(NM);
+const cShape = new Float32Array(NM); cShape.fill(1, S0);
 const cGeo = new THREE.BufferGeometry();
 cGeo.setAttribute("position", new THREE.BufferAttribute(cPos, 3));
 cGeo.setAttribute("color", new THREE.BufferAttribute(cCol, 3));
 cGeo.setAttribute("size", new THREE.BufferAttribute(cSize, 1));
 cGeo.setAttribute("alpha", new THREE.BufferAttribute(cAlpha, 1));
+cGeo.setAttribute("shape", new THREE.BufferAttribute(cShape, 1));
 const claimPts = new THREE.Points(cGeo, new THREE.ShaderMaterial({
   uniforms: U, transparent: true, depthWrite: false, depthTest: false,
-  vertexShader: vert.replace("attribute float size;", "attribute float size; attribute float alpha; varying float vA;").replace("vColor = color;", "vColor = color; vA = alpha;").replace("clamp(size * scale * sqrt(240.0 / -mv.z), 1.2, 22.0 * scale)", "size * scale"),
-  fragmentShader: `varying vec3 vColor; varying float vA; uniform float time;
-    void main() { vec2 c = gl_PointCoord * 2.0 - 1.0; float r = length(c); if (r > 1.0) discard;
+  vertexShader: vert.replace("attribute float size;", "attribute float size; attribute float alpha; attribute float shape; varying float vA; varying float vS;").replace("vColor = color;", "vColor = color; vA = alpha; vS = shape;").replace("clamp(size * scale * sqrt(240.0 / -mv.z), 1.2, 22.0 * scale)", "size * scale"),
+  fragmentShader: `varying vec3 vColor; varying float vA; varying float vS; uniform float time;
+    void main() { vec2 c = gl_PointCoord * 2.0 - 1.0; float r = vS > 0.5 ? abs(c.x) + abs(c.y) : length(c); if (r > 1.0) discard;
       float ring = smoothstep(0.62, 0.7, r) * smoothstep(1.0, 0.9, r);
       float dot_ = smoothstep(0.32, 0.22, r);
       float halo = exp(-r * r * 6.0) * 0.25;
@@ -152,7 +162,10 @@ const focusLines = new THREE.LineSegments(new THREE.BufferGeometry(), focusMat);
 const spokeMat = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.38, depthWrite: false, depthTest: false });
 const spokes = new THREE.LineSegments(new THREE.BufferGeometry(), spokeMat);
 spokes.renderOrder = 3;
-scene.add(lines, focusLines, spokes);
+const sicMat = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.9, depthWrite: false, depthTest: false });
+const sicLines = new THREE.LineSegments(new THREE.BufferGeometry(), sicMat);
+sicLines.renderOrder = 3;
+scene.add(lines, focusLines, spokes, sicLines);
 
 function themeScene() {
   scene.background = new THREE.Color(P.bg);
@@ -187,6 +200,9 @@ function computeFocus() {
     } else {
       for (const u of SEC[projKey()]?.related ?? []) if (!role.has(u)) { role.set(u, "rel"); weight.set(u, 0); }
     }
+  }
+  if (S.sic !== null && S.claim === null) {
+    for (const [u, w] of W("SIC:" + S.sic)) { role.set(u, "a"); weight.set(u, w); }
   }
   if (S.concept !== null) {
     if (!role.has(S.concept)) role.set(S.concept, "sel");
@@ -294,9 +310,19 @@ function buildLines() {
     const c = m === N + NC ? (S.cmp ? rgb(P.a) : rgb(P.accent)) : rgb(P.b);
     return [c, c.map((x) => x * 0.35)];
   });
+  // from the claim to its registered industry code (and to the code that fits its work best)
+  const sl = [];
+  const f = S.claim !== null && !S.cmp ? CL[S.claim].fit : null;
+  if (f) {
+    const from = N + CL[S.claim].i;
+    if (f.reg && SIC[f.reg.code]) sl.push([from, N + S0 + SIC[f.reg.code].k]);
+    const b = f.best?.[0]?.code;
+    if (b && SIC[b] && b !== f.reg?.code) sl.push([from, N + S0 + SIC[b].k]);
+  }
+  setLines(sicLines, sl, (m, u) => { const c = rgb(u - N - S0 === SIC[f?.reg?.code]?.k ? P.sic : P.sicBest); return [c, c]; });
 }
 function refreshLinePositions() {
-  for (const obj of [lines, focusLines, spokes]) {
+  for (const obj of [lines, focusLines, spokes, sicLines]) {
     const pairs = obj.userData.pairs || [], arr = obj.geometry.attributes.position?.array;
     if (!arr) continue;
     pairs.forEach(([a, b], k) => { for (let d = 0; d < 3; d++) { arr[k * 6 + d] = P3(a, d); arr[k * 6 + 3 + d] = P3(b, d); } });
@@ -314,6 +340,19 @@ function placeClaims(layout = S.layout, into = cPos) {
   CLAIMS.forEach((c, k) => { const p = claimXYZ(c.id, layout); into.set(p ?? [0, 0, 0], k * 3); });
   into.set(claimXYZ(secKey() ?? "", layout) ?? claimXYZ(S.claim ?? "", layout) ?? [0, 0, 0], NC * 3);
   into.set(claimXYZ(S.cmp ?? "", layout) ?? [0, 0, 0], (NC + 1) * 3);
+  SICS.forEach((s, k) => into.set(claimXYZ("SIC:" + s.code, layout) ?? [0, 0, 0], (S0 + k) * 3));
+}
+// the industry codes that matter for the current view: registered, best fits, selected
+function sicRoles() {
+  const roles = new Map();
+  const f = S.claim !== null && !S.cmp ? CL[S.claim].fit : null;
+  if (f) {
+    (f.best ?? []).slice(0, 3).forEach((b, j) => roles.set(b.code, j === 0 ? "best" : "fit"));
+    if (f.trade) (f.trade.best ?? []).slice(0, 1).forEach((b) => { if (!roles.has(b.code)) roles.set(b.code, "trade"); });
+    if (f.reg) roles.set(f.reg.code, "reg");
+  }
+  if (S.sic) roles.set(S.sic, "sel");
+  return roles;
 }
 function paintClaims() {
   placeClaims();
@@ -329,7 +368,14 @@ function paintClaims() {
   const sub = S.claim !== null && S.project !== null && claimXYZ(secKey());
   cCol.set(S.cmp ? rgb(P.a) : acc, NC * 3); cSize[NC] = sub ? 18 : 0; cAlpha[NC] = sub ? 1 : 0;
   cSize[NC + 1] = 0; cAlpha[NC + 1] = 0;
-  for (const k of ["position", "color", "size", "alpha"]) cGeo.attributes[k].needsUpdate = true;
+  const roles = sicRoles(), sc = rgb(P.sic), sb = rgb(P.sicBest);
+  SICS.forEach((s, k) => {
+    const r = roles.get(s.code), has = !!claimXYZ("SIC:" + s.code), j = S0 + k;
+    cCol.set(r === "best" || r === "fit" || r === "trade" ? sb : sc, j * 3);
+    cSize[j] = !has ? 0 : r === "sel" || r === "reg" ? 22 : r === "best" ? 19 : r ? 15 : S.sicLayer ? 8 : 0;
+    cAlpha[j] = !has ? 0 : r ? 1 : S.sicLayer ? (S.claim !== null ? 0.25 : 0.5) : 0;
+  });
+  for (const k of ["position", "color", "size", "alpha", "shape"]) cGeo.attributes[k].needsUpdate = true;
   dirty = true;
 }
 
@@ -353,7 +399,8 @@ function project() {
 }
 function pick(x, y, slop = 0) {
   let best = null, bd = Infinity;
-  for (let k = 0; k < NC; k++) {          // claims first: they are few and on top
+  for (let k = 0; k < NM; k++) {          // claims and industry codes first: they are few and on top
+    if (k === NC || k === NC + 1) continue;
     const u = N + k;
     if (SD[u] <= 0) continue;
     const d2 = (SX[u] - x) ** 2 + (SY[u] - y) ** 2, r = cSize[k] / 2 + 3 + slop;
@@ -438,6 +485,12 @@ function drawLabels() {
     }
   }
   if (S.cmp && !together) { const u = uB; if (SD[u] > 0) L.push({ x: SX[u], y: SY[u], text: S.cmp, cls: "claim b", pri: 999 }); }
+  for (const [code, r] of sicRoles()) {
+    const u = N + S0 + SIC[code]?.k;
+    if (!(SD[u] > 0)) continue;
+    const t = `◆ ${code} ${SIC[code].title}`.slice(0, 54) + ` · ${SICROLE[r]}`;
+    L.push({ x: SX[u], y: SY[u], text: t, cls: "claim sic" + (r === "reg" || r === "sel" ? "" : " sicb"), pri: r === "reg" || r === "sel" ? 960 : r === "best" ? 950 : 600 });
+  }
   if (S.hover !== null && S.hover < N && SD[S.hover] > 0 && !L.some((l) => l.text === T.title[S.hover])) {
     L.push({ x: SX[S.hover], y: SY[S.hover], text: T.title[S.hover], cls: "focus", pri: 2000 });
   }
@@ -570,13 +623,18 @@ cv.addEventListener("pointerup", (e) => {
   const dbl = performance.now() - lastTap < 320; lastTap = performance.now();
   down = null;
   if (u === null) { if (!dbl && S.concept !== null) { S.concept = null; update(); } return; }
+  if (u >= N + S0) { selectSic(SICS[u - N - S0].code); return; }
   if (u >= N) { const c = CLAIMS[u - N]; if (c) selectClaim(c.id, { fly: true }); return; }
   selectConcept(u, { fly: dbl });
 });
 function hideTip() { tip.hidden = true; }
 function showTip(u, x, y) {
   let h;
-  if (u >= N) {
+  if (u >= N + S0) {
+    const s = SICS[u - N - S0], r = sicRoles().get(s.code);
+    h = `<b>◆ SIC ${esc(s.code)} · ${esc(s.title)}</b><div>${esc(s.section ?? "")}${s.division ? ` › ${esc(s.division)}` : ""}</div>` +
+      `<div class="tt-meta">${r ? esc(SICROLE[r]) + " · " : ""}industry code (UK SIC 2007) at the centre of the concepts its ONS description names · click to open</div>`;
+  } else if (u >= N) {
     const c = CLAIMS[u - N]; if (!c) return hideTip();
     h = `<b>${esc(c.id)} · ${esc(c.company)}</b><div>${esc(c.projects.map((p) => p.name).join(" · "))}</div>` +
       `<div class="tt-meta">${esc(c.sector)} · ${Object.keys(SEC[c.id].w).length} concepts · click to open</div>`;
@@ -594,7 +652,7 @@ function showTip(u, x, y) {
 
 // ------------------------------------------------------------------ selection
 function selectClaim(id, { project = null, field = null, fly: f = true, keepCmp = false } = {}) {
-  S.claim = id; S.project = project; S.field = field; S.concept = null;
+  S.claim = id; S.project = project; S.field = field; S.concept = null; S.sic = null;
   if (!keepCmp || S.cmp === id) S.cmp = null;
   if (S.tab === "compare" && !S.cmp) S.tab = "overview";
   update();
@@ -615,13 +673,24 @@ function selectConcept(u, { fly: f = false } = {}) {
     frameNodes(nodes.slice(0, 40));
   }
 }
+const SICROLE = { reg: "registered code", best: "best fit for the work", fit: "good fit", trade: "best fit for its trade description", sel: "selected" };
+function selectSic(code, { fly: f = true } = {}) {
+  if (!SIC[code]) return;
+  S.sic = code; S.concept = null;
+  update();
+  if (f) {
+    const p = claimXYZ("SIC:" + code);
+    const nodes = W("SIC:" + code).slice(0, 25).map(([u]) => u);
+    frameNodes(nodes, [p, S.claim !== null ? claimXYZ(S.claim) : null]);
+  }
+}
 function startCompare(id) {
   if (!S.claim || id === S.claim) return;
   S.cmp = id; S.tab = "compare"; S.project = null; S.field = null; S.concept = null;
   update(); frameFocus();
 }
 function clearAll() {
-  Object.assign(S, { claim: null, project: null, field: null, cmp: null, concept: null, tab: "overview", hot: null });
+  Object.assign(S, { claim: null, project: null, field: null, cmp: null, concept: null, tab: "overview", hot: null, sic: null });
   update(); flyTo(HOME.target, homeDist());
 }
 function update() {
@@ -787,17 +856,18 @@ function header(c) {
     <div class="crumbs">${crumbs.join("")}</div></div>`;
 }
 function renderPanel() {
-  const open = S.claim !== null || S.concept !== null;
+  const open = S.claim !== null || S.concept !== null || S.sic !== null;
   if (open !== document.body.classList.contains("panel-open")) { document.body.classList.toggle("panel-open", open); viewOffset(); }
-  if (S.claim === null && S.concept === null) { panel.hidden = true; return; }
+  if (S.claim === null && S.concept === null && S.sic === null) { panel.hidden = true; return; }
   panel.hidden = false;
-  if (S.claim === null || S.concept !== null) return renderConcept();
+  if (S.concept !== null) return renderConcept();
+  if (S.sic !== null) return renderSic();
   const c = CL[S.claim];
-  const tabs = [["overview", "Where it sits"], ["text", "Text"], ["similar", "Similar claims"]];
+  const tabs = [["overview", "Where it sits"], ["industry", "Industry"], ["text", "Text"], ["similar", "Similar claims"]];
   if (S.cmp) tabs.push(["compare", "Compare"]);
   panel.innerHTML = header(c) +
     `<nav class="tabs">${tabs.map(([k, l, n]) => `<button data-tab="${k}" class="${S.tab === k ? "on" : ""}">${l}${n ? `<span class="n">${n}</span>` : ""}</button>`).join("")}</nav>` +
-    `<div class="pbody">${{ overview: overviewTab, text: textTab, similar: similarTab, compare: compareTab }[S.tab](c)}</div>`;
+    `<div class="pbody">${{ overview: overviewTab, industry: industryTab, text: textTab, similar: similarTab, compare: compareTab }[S.tab](c)}</div>`;
   wirePanel();
 }
 function overviewTab(c) {
@@ -934,6 +1004,82 @@ function compareTab(c) {
   <section><h3>Only in ${esc(b.id)} <span class="muted">${onlyB.length}</span></h3><div class="chips">${onlyB.slice(0, 30).map((u) => chip(u)).join("") || '<span class="muted">None</span>'}</div></section>
   <section><button class="btn" data-act="swap">Swap: open ${esc(b.id)} and compare with ${esc(c.id)}</button></section>`;
 }
+// ------------------------------------------------------------------ industry: the claim against SIC codes
+const sicBtn = (code, extra = "") => `<button class="sicchip" data-sic="${esc(code)}" title="${esc(SIC[code]?.class ?? "")}"><span class="dia">◆</span><b>${esc(code)}</b> ${esc(SIC[code]?.title ?? "")}${extra}</button>`;
+function rankPhrase(rank) {
+  const q = K.sic_rank_pct ?? {};
+  if (rank <= 10) return ["ok", "among the codes that fit the work best"];
+  if (rank <= (q[50] ?? 40)) return ["ok", "a typical fit for a claim"];
+  if (rank < (q[90] ?? 200)) return ["", "a looser fit than most claims"];
+  return ["warn", "among the worst-fitting 10% of claims"];
+}
+function senseRows(clash, hidden, otherName) {
+  let h = "";
+  if (clash?.length) h += `<h4>Same word, different meaning</h4><p class="explain">Plain word matching would count these as agreement. Linked to Wikipedia, they are different things:</p>` +
+    clash.map(([w, a, b]) => `<div class="sense"><span class="word">“${esc(w)}”</span><span>here: ${chip(a)}</span><span>${esc(otherName)}: ${chip(b)}</span></div>`).join("");
+  if (hidden?.length) h += `<h4>Same meaning, different words</h4><p class="explain">Word matching would miss these; the concept is the same:</p>` +
+    hidden.map(([u, a, b]) => `<div class="sense"><span>${chip(u)}</span><span class="muted">“${esc(a)}” here, “${esc(b)}” ${esc(otherName === "the SIC text" ? "in the SIC text" : "there")}</span></div>`).join("");
+  return h;
+}
+function industryTab(c) {
+  const f = c.fit;
+  if (!f) return `<section><p class="muted">No industry comparison for this claim.</p></section>`;
+  let h = "";
+  if (f.reg) {
+    const [cls, phr] = rankPhrase(f.reg.rank);
+    h += `<section><h3>Registered activity <span class="muted">UK SIC 2007, at Companies House</span></h3>
+      ${sicBtn(f.reg.code)}
+      <p class="verdict ${cls}">For the work described, this code ranks <b>${f.reg.rank}</b> of ${K.n_sic}: ${esc(phr)}.</p>
+      <p class="explain">By plain word overlap it would rank ${f.reg.word_rank}. ${f.reg.shared.length ? "Concepts both name:" : "The claim and the code's description name no concept in common."}</p>
+      ${f.reg.shared.length ? `<div class="chips">${f.reg.shared.map((u) => chip(u)).join("")}</div>` : ""}
+      ${senseRows(f.reg.clash, f.reg.hidden, "the SIC text")}</section>`;
+  } else {
+    h += `<section><h3>Registered activity</h3><p class="explain">The return gives no SIC code${f.trade ? ", so the company's own description of its trade stands in for it" : ""}.</p></section>`;
+  }
+  if (f.trade) {
+    const p = f.trade.claim_fit_pct;
+    h += `<section><h3>The company's own description of its trade <span class="muted">quoted from the claim pack</span></h3>
+      <blockquote class="quote">${esc(f.trade.quote)}</blockquote>
+      <p class="verdict ${p <= 0.1 ? "warn" : p >= 0.5 ? "ok" : ""}">This claim's work is more like that description than ${pct(p)} of all claims are.</p>
+      <p class="explain">The trade description fits these codes best:</p>${f.trade.best.map((b) => sicBtn(b.code)).join("")}
+      ${f.trade.sic_stated ? `<p class="explain">The pack states SIC ${esc(f.trade.sic_stated)}.</p>` : ""}
+      ${senseRows(f.trade.clash, f.trade.hidden, "trade text")}</section>`;
+  }
+  h += `<section><h3>Codes the work fits best <span class="muted">by meaning, of all ${K.n_sic}</span></h3>
+    ${f.best.map((b, j) => `<div class="fitrow">${sicBtn(b.code, b.code === f.reg?.code ? ' <span class="tag">registered</span>' : "")}
+      ${b.shared.length ? `<div class="chips">${b.shared.slice(0, 5).map((u) => chip(u)).join("")}</div>` : ""}</div>`).join("")}</section>`;
+  const wb = f.words?.[0];
+  if (wb) {
+    const same = wb.code === f.best[0].code;
+    h += `<section><h3>By words alone <span class="muted">TF-IDF over plain words, no meaning</span></h3>
+      ${f.words.map((w) => sicBtn(w.code, ` <span class="muted">${esc(w.drivers.slice(0, 4).join(", "))}</span>`)).join("")}
+      <p class="explain">${same ? "Words and meaning agree on the best code here." : `Word matching picks a different code, driven by the words <b>${esc(wb.drivers.slice(0, 3).join(", "))}</b>. Matching on linked concepts and meaning is not misled by a word that means something else in another industry.`}</p></section>`;
+  }
+  h += `<section><p class="explain">How this works: the claim's text and every code's ONS description (title, explanatory note, index entries) are compared in embedding space and through the Wikipedia concepts both name. Nothing in the company's text is changed: the links sit alongside it. SIC codes are self-declared and often out of date, and R&amp;D may extend a trade, so a poor fit is a question to ask (does the R&amp;D relate to the company's trade? CTA 2009 s.1042), never a finding on its own.</p></section>`;
+  return h;
+}
+function renderSic() {
+  const s = SIC[S.sic], key = "SIC:" + s.code, w = W(key), sec = SEC[key] ?? {};
+  const reg = CLAIMS.filter((c) => c.sic === s.code);
+  panel.innerHTML = `<div class="ph"><button class="ibtn close" data-act="close-sic" title="Close" aria-label="Close">✕</button>
+      ${S.claim !== null ? `<button class="btn" data-act="back-sic" style="margin-bottom:8px">← Back to ${esc(S.claim)}</button>` : ""}
+      <div class="eyebrow"><span class="dia">◆</span> Industry code · UK SIC 2007${s.section ? ` · ${esc(s.section)}` : ""}</div>
+      <h2>${esc(s.code)} ${esc(s.title)}</h2>
+      <div class="facts"><span>${esc(s.division ?? "")}${s.class ? ` › ${esc(s.class)}` : ""}</span></div></div>
+    <div class="pbody">
+      ${s.includes ? `<section><h3>What it includes <span class="muted">ONS explanatory note</span></h3><blockquote class="quote">${esc(s.includes)}</blockquote>
+        ${s.excludes ? `<details class="costs"><summary>What it excludes</summary><p class="small">${esc(s.excludes)}</p></details>` : ""}</section>` : ""}
+      ${s.index.length ? `<section><h3>Activities in the ONS index <span class="muted">${s.index.length}${s.index.length >= 40 ? "+" : ""}</span></h3><p class="small">${s.index.map(esc).join(" · ")}</p></section>` : ""}
+      ${w.length ? `<section><h3>Wikipedia concepts its description names <span class="muted">${w.length}</span></h3><div class="chips">${w.slice(0, 30).map(([u]) => chip(u)).join("")}</div></section>` : ""}
+      ${sec.about?.length ? `<section><h3>Closest articles in meaning</h3><div class="chips">${sec.about.map((u) => chip(u)).join("")}</div></section>` : ""}
+      ${s.wikidata.length ? `<section><h3>What Wikidata links to it <span class="muted">via NACE ${esc(s.wikidata[0].level)}</span></h3>
+        <p class="explain">Industry codes are poorly linked in Wikipedia: only 29 of 1,013 NACE codes have an English article. These come from the code's Wikidata item, mostly one statement away (${esc([...new Set(s.wikidata.map((x) => x.via))].join(", "))}).</p>
+        <div class="chips">${s.wikidata.map((x) => x.node !== null && x.node !== undefined ? chip(x.node) : `<span class="chip"><span class="t">${esc(x.title)}</span></span>`).join("")}</div></section>` : ""}
+      ${reg.length ? `<section><h3>Claims by companies registered with it <span class="muted">${reg.length}</span></h3><div class="tree">${reg.slice(0, 30).map((c) => `<div class="tnode" data-goto="${esc(c.id)}"><span class="nm">${esc(c.id)} · ${esc(c.company)}</span>${mixBar(SEC[c.id].mix)}</div>`).join("")}</div></section>` : ""}
+      ${s.near?.length ? `<section><h3>Claims whose work fits it best</h3><div class="tree">${s.near.map((id) => `<div class="tnode" data-goto="${esc(id)}"><span class="nm">${esc(id)} · ${esc(CL[id].company)}</span><span class="c">${CL[id].sic === s.code ? "registered" : esc(CL[id].sic ?? "")}</span></div>`).join("")}</div></section>` : ""}
+    </div>`;
+  wirePanel();
+}
 function renderConcept() {
   const u = S.concept;
   const named = NAMED[u];
@@ -972,7 +1118,8 @@ function wirePanel() {
     b.onmouseleave = () => { S.hot = null; paint(true); };
   });
   $$("[data-cmp]", panel).forEach((b) => (b.onclick = (e) => { e.stopPropagation(); startCompare(b.dataset.cmp); }));
-  $$("[data-goto]", panel).forEach((b) => (b.onclick = (e) => { e.stopPropagation(); selectClaim(b.dataset.goto); }));
+  $$("[data-sic]", panel).forEach((b) => (b.onclick = (e) => { e.stopPropagation(); selectSic(b.dataset.sic); }));
+  $$("[data-goto]", panel).forEach((b) => (b.onclick = (e) => { e.stopPropagation(); S.sic = null; selectClaim(b.dataset.goto); }));
   $$("[data-open]", panel).forEach((b) => (b.onclick = () => {
     const [id, p] = b.dataset.open.split("/");
     if (p === undefined) startCompare(id); else selectClaim(id, { project: +p });
@@ -985,6 +1132,8 @@ function wirePanel() {
   act("close", clearAll);
   act("close-concept", () => { S.concept = null; if (S.claim === null) clearAll(); else { update(); frameFocus(); } });
   act("back", () => { S.concept = null; update(); frameFocus(); });
+  act("close-sic", () => { S.sic = null; if (S.claim === null) clearAll(); else { update(); frameFocus(); } });
+  act("back-sic", () => { S.sic = null; update(); frameFocus(); });
   act("endcmp", () => { S.cmp = null; S.tab = "similar"; update(); frameFocus(); });
   act("swap", () => { const a = S.claim, b = S.cmp; selectClaim(b, { fly: false }); startCompare(a); });
   act("copynote", () => copyText(caseNote(CL[S.claim])));
@@ -1043,7 +1192,9 @@ q.addEventListener("input", () => {
     const cs = [];
     for (let i = 0; i < N; i++) { const t = lowerTitles[i]; if (t.includes(s)) cs.push([i, (t.startsWith(s) ? 0 : 2) + (T.gen[i] ? 1 : 0) - T.pr[i] * 0.01]); }
     cs.sort((a, b) => a[1] - b[1]);
-    hits = hits.sort((a, b) => a.r - b.r).slice(0, 8).concat(cs.slice(0, 12).map(([i]) => ({ kind: "concept", u: i, t: T.title[i], d: T.desc[i] })));
+    const sh = SICS.filter((x) => x.code.startsWith(s) || x.title.toLowerCase().includes(s)).slice(0, 5)
+      .map((x) => ({ kind: "SIC", code: x.code, t: `${x.code} ${x.title}`, d: x.section ?? "" }));
+    hits = hits.sort((a, b) => a.r - b.r).slice(0, 8).concat(sh, cs.slice(0, 12).map(([i]) => ({ kind: "concept", u: i, t: T.title[i], d: T.desc[i] })));
   }
   hi = 0; drawHits();
 });
@@ -1054,7 +1205,7 @@ function drawHits() {
 function choose(k) {
   const h = hits[k]; if (!h) return;
   q.value = ""; hits = []; drawHits(); q.blur();
-  if (h.kind === "claim") selectClaim(h.id); else selectConcept(h.u, { fly: true });
+  if (h.kind === "claim") selectClaim(h.id); else if (h.kind === "SIC") selectSic(h.code); else selectConcept(h.u, { fly: true });
 }
 q.addEventListener("keydown", (e) => {
   if (e.key === "ArrowDown") { hi = Math.min(hits.length - 1, hi + 1); drawHits(); e.preventDefault(); }
@@ -1082,6 +1233,8 @@ function renderLegend() {
       `<div class="item"><span class="sw" style="background:${P.faint}"></span>Named by none (context)</div>`;
   }
   body += `<div class="item"><span class="sw ring"></span>A claim, at the centre of its concepts</div>`;
+  if (S.sicLayer || sicRoles().size) body += `<div class="item"><span class="sw dia" style="color:${P.sic}">◆</span>Industry code (UK SIC 2007)${S.claim !== null ? ": registered" : ""}</div>` +
+    (S.claim !== null ? `<div class="item"><span class="sw dia" style="color:${P.sicBest}">◆</span>Best-fitting codes for the work</div>` : "");
   const title = S.cmp ? "Compare" : { area: "Technology area", gen: "Steps from a claim", df: "Claims naming it" }[S.colour];
   lg.innerHTML = `<div class="lt"><span>${title}</span><button class="ibtn mob" style="width:20px;height:20px" data-act="lg">▾</button></div><div class="body">${body}</div>`;
   $$("[data-area]", lg).forEach((el) => (el.onclick = () => { const a = +el.dataset.area; S.areaOff.has(a) ? S.areaOff.delete(a) : S.areaOff.add(a); paint(); renderLegend(); }));
@@ -1095,6 +1248,7 @@ $("#colour").onchange = (e) => { S.colour = e.target.value; paint(); renderLegen
 const toggle = (id, key, after) => { const b = $(id); b.onclick = () => { S[key] = !S[key]; b.setAttribute("aria-pressed", S[key]); after?.(); dirty = true; }; };
 toggle("#t-edges", "edges", paint);
 toggle("#t-claims", "claims", paintClaims);
+toggle("#t-sic", "sicLayer", () => { paintClaims(); renderLegend(); });
 toggle("#t-labels", "labels");
 toggle("#t-spin", "spin");
 $("#t-theme").onclick = () => {
@@ -1129,6 +1283,9 @@ function syncHash() {
   if (S.cmp) p.set("cmp", S.cmp);
   if (S.concept !== null) p.set("a", T.id[S.concept]);
   if (S.layout !== "meaning") p.set("layout", S.layout);
+  if (S.sic) p.set("s", S.sic);
+  if (S.tab === "industry") p.set("tab", "industry");
+  if (BACK) p.set("back", BACK);
   const h = p.toString();
   history.replaceState(null, "", h ? "#" + h : location.pathname);
 }
@@ -1143,17 +1300,33 @@ function readHash() {
     if (p.get("cmp") && CL[p.get("cmp")]) { S.cmp = p.get("cmp"); S.tab = "compare"; }
   }
   if (p.has("a")) { const i = T.id.indexOf(+p.get("a")); if (i >= 0) S.concept = i; }
+  if (p.get("s") && SIC[p.get("s")]) S.sic = p.get("s");
+  if (p.get("tab") === "industry" && S.claim) S.tab = "industry";
+}
+// arriving from a caseworker case page: a way back, and a zoom out from the claim into the whole map
+const HP = new URLSearchParams(location.hash.slice(1));
+const BACK = /^\.\.\/case\/[A-Za-z0-9_-]+\.html(#[a-z-]+)?$/.test(HP.get("back") ?? "") ? HP.get("back") : null;
+if (BACK) {
+  const a = $("#backcase");
+  a.href = BACK; a.hidden = false;
+  a.querySelector("span").textContent = `Back to case ${HP.get("c") ?? ""}`;
 }
 
 // ------------------------------------------------------------------ start
-$("#stats").textContent = `${NC} claims · pick one, or search by company, claim id or topic`;
+$("#stats").textContent = `${NC} claims · ${NS} industry codes · search by company, claim id, topic or SIC code`;
 readHash();
 resize(); camera.position.copy(HOME.pos).setLength(homeDist()); themeScene(); update();
-if (FOCUS) frameFocus();
+const zp = HP.get("zoom") === "1" && S.claim ? claimXYZ(S.claim) : null;
+if (zp) {   // start right at the claim, where the case page's small map left off, then pull back to its neighbourhood
+  controls.target.set(...zp);
+  camera.position.set(zp[0] + 3, zp[1] + 2, zp[2] + 7);
+  controls.update();
+  setTimeout(() => { frameFocus(); if (fly) fly.dur = 2600; }, 350);
+} else if (FOCUS) frameFocus();
 if (!store.get("ccm-intro") && S.claim === null) $("#intro").hidden = false;
 // a pasted link opened in the same tab: show what it points at
 addEventListener("hashchange", () => {
-  Object.assign(S, { claim: null, project: null, field: null, cmp: null, concept: null, tab: "overview", hot: null });
+  Object.assign(S, { claim: null, project: null, field: null, cmp: null, concept: null, tab: "overview", hot: null, sic: null });
   readHash(); update(); frameFocus();
 });
 requestAnimationFrame(frame);

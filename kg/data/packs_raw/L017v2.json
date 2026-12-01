@@ -1,0 +1,569 @@
+{
+ "cache_id": "L017v2",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "6679cdfc14d35993",
+ "created": "2026-12-01T04:15:20+0000",
+ "seconds": 61.2,
+ "attempt": 1,
+ "meta": {
+  "pack": "claims/L017v2-tideline-clinical-resub/claim.md"
+ },
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You extract facts from a UK R&D tax relief claim pack into JSON for a case-management knowledge graph.\nCopy names, identifiers and dates exactly as written. Amounts are integers in pounds. Percentages are fractions (40% -> 0.4).\nNever infer or invent: if the pack does not state something, use null (or an empty list). Return only the JSON object."
+   },
+   {
+    "role": "user",
+    "content": "Extract this claim pack. Schema (types are guidance; use null when not stated):\n{\n \"company\": {\"name\": str, \"company_number\": str, \"utr\": str, \"incorporation_date\": \"YYYY-MM-DD\"|null,\n             \"registered_office\": str|null, \"trading_address\": str|null, \"vat_number\": str|null, \"paye_reference\": str|null,\n             \"bank_sort_code\": str|null, \"bank_account_ending\": str|null, \"turnover\": int|null, \"employees\": int|null,\n             \"website\": str|null, \"email_domain\": str|null, \"phone\": str|null},\n \"claim_notification\": {\"status\": \"submitted\"|\"not_submitted\"|\"not_required\"|\"unclear\",\n             \"date\": \"YYYY-MM-DD\"|null, \"submitted_by\": str|null, \"quote\": str  (<=40 words copied from the pack)},\n \"first_claim\": true|false|null,\n \"agent\": {\"firm\": str|null, \"address\": str|null, \"contact_name\": str|null, \"fee_basis\": str|null},\n \"senior_officer\": {\"name\": str|null, \"position\": str|null},\n \"competent_professional\": {\"name\": str|null, \"role\": str|null},\n \"directors\": [str],\n \"owners\": [{\"name\": str, \"company_number\": str|null, \"kind\": \"person\"|\"company\"}],\n \"related_companies\": [{\"name\": str, \"company_number\": str|null, \"relationship\": str}],\n \"staff\": [{\"name\": str|null, \"role\": str, \"employer\": str|null, \"seconded_from\": str|null,\n            \"salary\": int|null, \"rd_pct\": float|null, \"claimed\": int|null}],\n \"subcontractors\": [{\"name\": str, \"connected\": true|false|null, \"country\": str|null, \"amount\": int|null, \"description\": str}],\n \"epw_providers\": [{\"name\": str, \"connected\": true|false|null, \"country\": str|null, \"amount\": int|null, \"description\": str}],\n \"cost_lines\": [{\"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"other\",\n                 \"description\": str, \"supplier\": str|null, \"country\": str|null, \"amount\": int|null}],\n \"excluded_costs\": [{\"description\": str, \"amount\": int|null, \"reason\": str}],\n \"references\": [{\"kind\": \"ticket\"|\"invoice\"|\"subscription\"|\"purchase_order\"|\"experiment\"|\"batch\"|\"contract\"|\"grant\"|\"other\",\n                 \"value\": str, \"context\": str (<=15 words)}],\n \"projects\": [{\"name\": str, \"start\": \"YYYY-MM\"|null, \"end\": \"YYYY-MM\"|null, \"status\": str|null}],\n \"grants_or_subsidies\": [{\"name\": str, \"amount\": int|null}],\n \"contracted_out_by_customer\": [{\"customer\": str, \"description\": str}]\n}\n\nRules:\n- staff: every individual or role in the staff cost schedule (and any named seconded/recharged person), with the R&D % claimed.\n- references: identifiers that could link to other records: Jira/ticket keys, invoice numbers, cloud subscription or\n  tenant ids, purchase orders, experiment or batch codes, contract numbers. Up to 40, most distinctive first.\n- cost_lines: the rows of the cost schedules (section 6 or equivalent), not the totals.\n- contracted_out_by_customer: work the company says it does for, or on behalf of, a customer.\n\nCLAIM PACK:\n<<<\n> SYNTHETIC TEST DATA – FICTIONAL COMPANY – PREPARED FOR HMRC HACKATHON – NOT A REAL TAX CLAIM\n\n## 1. Cover Sheet and Claim Summary\n\n**This amended claim replaces the claim lodged on 1 October 2026 for the same accounting period.**\n\n**Claimant:** Tideline Clinical Systems Ltd\n**Company number:** ZZ973775\n**Corporation tax UTR:** 9999917201\n**Registered office:** Unit 4, Harbour Row Technology Quarter, Calderwick ZZ31 4TL\n**VAT registration:** GB 999 4417 20\n**PAYE reference:** 999/ZZ41720\n**Accounting period:** 1 November 2024 to 31 October 2025\n**Relief scheme:** Merged research and development expenditure credit scheme (merged scheme)\n**Agent:** Halden Moor LLP, Chartered Accountants and Tax Advisers (fixed fee), contact Philippa Garrow, Tax Director\n**Senior officer:** Alasdair Thorne, Chief Executive Officer\n**Date of this amended claim:** 13 November 2026\n\n### Reason for the amendment\n\nAfter a close examination of the company's research and development work and the costs that support it, we have drawn up a revised claim for the period. The review looked more widely at the staff, suppliers and systems that backed the project, and it captures the whole extent of the activity more fully. The project, the period and the company's accounting records have not changed.\n\n### Claim at a glance\n\n| Item | Figure |\n|---|---|\n| Total qualifying expenditure (as amended) | £879,428 |\n| Total relevant expenditure for the intensity measure | £4,851,000 |\n| R&D intensity | 18.1% |\n| Turnover | £5,100,000 |\n| Trading profit before R&D | £249,000 |\n| Expenditure credit (20% of qualifying expenditure) | £175,886 |\n| Net benefit after corporation tax on the credit at 25% | £131,914 |\n\nBy way of comparison, the previous claim put qualifying expenditure at £630,990, with a net benefit of £94,648.\n\n### Project claimed\n\nDuring the period the company ran one project, **CAIRN** (Clinical Availability and Inter-site Replicated Node state). It is a replicated clinical-state layer for hospital sites with patchy connectivity, and its main field is distributed systems. The work ran from 4 November 2024 to 3 October 2025 and took place in the United Kingdom.\n\n### Cost categories\n\nStaff costs of £597,617 cover fourteen employees whose time was apportioned to the project. The other qualifying expenditure of £281,811 is made up of externally provided workers (£121,115), contracted-out R&D (£18,258), consumables (£836), software (£26,341) and data licences and cloud computing (£115,261). The full schedules appear in section 06.\n\n### Basis of the claim\n\nCAIRN moves distributed systems forward by making clinical software used in NHS acute settings more resilient, more available and safer. The activity and its scientific and technological uncertainties are set out in sections 03 and 05. A claim notification was not required (section 02).\n\n---\n\n## 2. Claim Notification\n\nNo claim notification form was needed for this accounting period.\n\nThe company claimed R&D relief in each of its three previous accounting periods, which ended on 31 October 2022, 31 October 2023 and 31 October 2024. For that reason it is exempt from the obligation to tell HMRC within six months of the period end that it intends to claim.\n\n| Accounting period | Claim made | Filed |\n|---|---|---|\n| 1 Nov 2021 to 31 Oct 2022 | Yes (SME scheme) | 14 June 2023 |\n| 1 Nov 2022 to 31 Oct 2023 | Yes (SME scheme) | 29 May 2024 |\n| 1 Nov 2023 to 31 Oct 2024 | Yes (SME scheme) | 18 September 2025 |\n\nThe company's accounting reference date has not changed. The corporation tax return for the period was submitted on 29 September 2026, and the original additional information form went in on 1 October 2026 through the previous agent. This amended submission falls within the window for amending a claim, which runs for 24 months from the end of the accounting period. Halden Moor LLP was engaged by the company on 2 November 2026 and is authorised to act for it on this claim. The repayment details match those given in the earlier submission.\n\nThis is the company's first claim under the merged scheme. Its earlier claims were made under the SME scheme.\n\n---\n\n## 3. Additional Information Form (amended)\n\n### 3.1 Company\n\n| Field | Entry |\n|---|---|\n| Company name | Tideline Clinical Systems Ltd |\n| Company registration number | ZZ973775 |\n| Corporation tax UTR | 9999917201 |\n| Registered address | Unit 4, Harbour Row Technology Quarter, Calderwick ZZ31 4TL |\n| SIC code | 62090 (other information technology service activities) |\n| Accounting period | 1 November 2024 to 31 October 2025 |\n| Headcount | 37 |\n| Turnover | £5,100,000 |\n| Scheme | Merged scheme |\n| Claim notification | Not required (claimed in previous three years) |\n\n### 3.2 Contact for the claim\n\n| Field | Entry |\n|---|---|\n| Name | Julian Marsh |\n| Role | Finance Manager |\n| Email | j.marsh@tideline-clinical.example |\n| Telephone | 01000 555 0142 |\n\n### 3.3 Agent\n\n| Field | Entry |\n|---|---|\n| Agent | Halden Moor LLP |\n| Type | Accountancy firm |\n| Contact | Philippa Garrow, Tax Director |\n| Fee arrangement | Fixed fee |\n| Repayment bank account | Company account, sort code 00-00-41, account ending 7730 (unchanged) |\n\n### 3.4 Senior officer\n\n| Field | Entry |\n|---|---|\n| Name | Alasdair Thorne |\n| Role | Chief Executive Officer and director |\n| Declaration signed | 12 November 2026 |\n\n### 3.5 Cost totals by category\n\n| Category | Claimed |\n|---|---:|\n| Staff costs | £597,617 |\n| Externally provided workers | £121,115 |\n| Contracted-out R&D (subcontractors) | £18,258 |\n| Consumables | £836 |\n| Software | £26,341 |\n| Data licences and cloud computing | £115,261 |\n| Other | £0 |\n| **Total qualifying expenditure** | **£879,428** |\n\nEvery pound of qualifying expenditure is attributed to the single project set out below.\n\n### 3.6 Project\n\n#### Project 1: CAIRN, replicated clinical-state layer for intermittently connected hospital sites\n\n**Main field of science or technology.** Computer science, specifically distributed systems: data replication, resilience and fault tolerance in healthcare software.\n\n**Baseline.** When the project started, no solution existed in the industry that offered a resilient, always-available and safe replicated clinical-state capability for hospital sites with unreliable connections. Current replication approaches, including strongly consistent stores and convergent data types, were not suited to healthcare and did not fit the company's use case. Taken together, the state of knowledge and capability in the field gave no ready route to the blend of availability, safety and performance the company required.\n\n**Advance sought.** The project aimed to build a state-of-the-art, scalable and resilient replication layer that would push distributed systems for healthcare forward. The advance is a new platform capability that lets hospital sites keep operating safely during network disruption while keeping clinical data consistent across sites. The resulting architecture is sturdy, extensible and able to run at scale, which amounts to a real step change for the industry.\n\n**Uncertainties.** The project carried significant technological uncertainty about whether the system's goals could be met. These included delivering high availability and strong data integrity at once; behaving safely when sites were disconnected; controlling how replicated data grows over time; handling unreliable timing on hospital devices; and reaching acceptable performance and reconciliation speed over constrained networks. It was unclear whether these goals could all be reached together in a production-ready solution, and a competent professional could not readily have worked out how to do so.\n\n**How and when the uncertainties were resolved.** From November 2024 to October 2025 the project team ran a structured programme of design, prototyping, formal modelling and testing. The architecture went through several iterations, each assessed in turn, with unsuccessful approaches dropped and promising ones carried forward. Testing under simulated network failures, together with an independent academic verification, showed that the uncertainties had been resolved and that the system met its objectives. The research phase finished in early October 2025, and the design passed to the product team for deployment. The evidence sits in design notes, model-checking records, test run logs and project management systems.\n\n---\n\n## 4. Company Background\n\n### 4.1 The company\n\nTideline Clinical Systems Ltd was incorporated on 12 March 2017. It supplies a software-as-a-service platform, Tideline Flow, to NHS acute trusts and to two private hospital groups. The platform handles emergency-department triage queueing, inpatient bed management and discharge planning. The company operates from Calderwick and employed 37 people on 31 October 2025, alongside a small number of externally provided workers. Turnover for the period was £5,100,000, and trading profit before R&D was £249,000.\n\n### 4.2 Ownership and funding\n\nThe founders (Alasdair Thorne and Dr Imogen Falk) hold 41% of the company, Harbourgate Growth Partners LLP holds 33%, an employee share ownership vehicle holds 18% and seven private investors hold 8%. No shareholder controls more than 50% of the votes. The company is not part of a group and has no linked or partner enterprises. No grant funding or other subsidy was received for the project.\n\n### 4.3 Context for the project\n\nTideline Flow runs in two UK cloud regions, and each customer site also operates a small on-premises ward node. Before the project, the ward node could display information but could not safely accept changes when the hospital's wide-area connection dropped. Customers reported connection outages during 2024 and said that working on paper during these events caused problems afterwards. The CAIRN project started on 4 November 2024 with the aim of letting hospital sites keep working safely through network disruption.\n\nOther product work ran in the same period, covering user interface improvements, integrations with patient administration systems and reporting. None of that work forms part of this claim.\n\n### 4.4 Technical organisation\n\nEngineering is split into four teams: Platform, Clinical Applications, Integrations and Quality. Dr Hannah Whitcombe (Principal Engineer, PhD in distributed computing) led the project and acted as competent professional, with oversight from the Chief Technology Officer, Dr Imogen Falk. The core technical team was Rafael Imrie (Principal Engineer), Anselm Brook and Priya Venkataraman (Senior Software Engineers), Callum Aird and Neve Oduya (Software Engineers), Tobias Renner (DevOps Engineer) and Mirela Costa (QA Engineer). Gareth Lindqvist (Product Manager) kept the requirements up to date.\n\nThe amended claim also includes four further members of staff who supported the project. Esther Quill (Product Owner) worked with the Product Manager on priorities and acceptance. Doreen Skelton (Operations Manager) coordinated the test environments, the suppliers and the project schedule. Julian Marsh (Finance Manager) looked after the project budget, supplier contracts and cost reporting. Dev Malhotra (Support Engineer) supported the test estate and the ward-node devices used in the project.\n\n### 4.5 Staff and facilities\n\nThe team worked at the Calderwick office, which has a test area containing a number of physical edge devices and network equipment used to simulate site disconnection. Some staff also worked remotely from home offices in England. A cloud test environment spanning three regions was used to simulate up to forty sites. All work was carried out in the United Kingdom. The load-generation data was a licensed, generated data set that contained no identifiable patient information.\n\n### 4.6 Governance\n\nTechnical decisions were recorded in numbered design notes and reviewed at a weekly technical forum chaired by the CTO. Work was tracked in Jira (project key CAIR), and engineering staff logged their time in Tempo against Jira issues. The Finance Manager reviewed the R&D coding of time and costs. A clinical safety officer, engaged part-time, reviewed safety matters but is not included in the claim.\n\n### 4.7 Claims history\n\nThe company has claimed R&D relief since the year ended 31 October 2022 under the SME scheme. Its earlier projects dealt with the classification of triage notes and a queue-prediction model, and none of them is related to this project.\n\n### 4.8 Supporting functions\n\nThe company's operations, finance and product-ownership functions are small teams. While the project ran, they gave a substantial part of their time to supporting it, in the ways described in section 5.10, alongside their other duties for the wider business. The company's Support Engineer likewise split time between the project's test estate and customer support for the existing platform.\n\n---\n\n## 5. Technical Narrative\n\n### 5.1 Introduction\n\nThis section describes the CAIRN project, which ran from 4 November 2024 to 3 October 2025. It follows the structure of the baseline, the advance sought, the technological uncertainties, the work undertaken and the outcome. It should be read alongside the additional information form in section 3 and the evidence index in section 7.\n\n### 5.2 Background and objectives\n\nHealthcare organisations rely on software that stays available at the point of care. In hospitals, the connection between individual sites and central services can be interrupted. The company's platform helps clinicians manage triage queues and bed allocation, but in its existing form it could not support clinical staff safely while a site was disconnected. The company therefore set out to build a replicated clinical-state layer that would let each site keep operating during disruption and reconcile its data safely once the connection returned.\n\nThe project's objectives were to:\n\n- keep each hospital site able to work during network disruption;\n- maintain the integrity of clinical data across sites;\n- ensure that important clinical information, such as escalations of patient priority, was never lost;\n- keep the volume of stored data under control over time;\n- operate reliably on hospital devices and constrained networks; and\n- reconcile quickly after connections returned, at the scale of the company's customer base.\n\n### 5.3 Baseline\n\nAt the start of the project the company reviewed the existing knowledge and technology in distributed systems (design note TCS-ENG-001). The review covered strongly consistent replication, convergent replication and hybrid approaches. It found that no solution existed in the industry that met all of the company's requirements at once. Existing techniques met some of the requirements but did not provide a complete, resilient and safe solution for healthcare settings. The company's requirements were demanding compared with what was publicly available, and the combination it needed was neither available from existing sources nor readily deducible from them by a competent professional.\n\n### 5.4 Advance sought\n\nThe project aimed to move the state of the art forward by creating a robust and scalable replicated clinical-state layer. This would be a new capability for the healthcare software industry, allowing sites to keep operating safely through disruption while preserving data integrity. The company intended to show that the resulting design could work at the scale its customers required, and to record the knowledge in a form that could be reused. The advance is regarded as significant because it makes clinical systems more resilient and raises the general level of capability in distributed systems for healthcare.\n\n### 5.5 Technological uncertainties\n\nThe project faced a number of technological uncertainties. At the outset, the company did not know whether it was possible to:\n\n1. achieve high availability and strong data integrity together;\n2. ensure safe behaviour at a site that was disconnected for an extended period;\n3. control the growth of replicated data without compromising safety;\n4. cope with unreliable time information on hospital devices; and\n5. achieve acceptable reconciliation speed on constrained hospital networks.\n\nA competent professional could not have resolved these uncertainties using standard techniques, and they called for a systematic programme of experimentation. They are common to the sector rather than peculiar to the company.\n\n### 5.6A Significance to the industry\n\nThe problems the project tackled are not unique to the company. Any supplier of software to hospitals and other healthcare organisations faces the same difficulty of keeping systems available and safe when network connections are disrupted. A resilient and reusable approach is therefore valuable to the wider sector. The project set out to improve capability in distributed systems for healthcare as a whole, as well as the company's own platform, and the knowledge gained was recorded so it could be drawn on in future work. The company considers the work an appreciable improvement on what was previously available, and one that goes beyond the routine application of existing technology.\n\n### 5.6B Why the problem was not straightforward\n\nThe company's requirements pulled in different directions. Greater availability tends to weaken the guarantees that can be given about data integrity, and stronger guarantees tend to reduce availability. Hospital devices and networks, moreover, vary more than those in a typical data centre, with unreliable clocks, constrained links and equipment that can be restarted at any moment. A competent professional would not have been able to say at the outset how these competing demands could be met together, and the answer could only be established through modelling and experimentation. The team therefore treated each requirement as a hypothesis, designed experiments to test it and recorded the results.\n\n### 5.6C Project management and governance\n\nThe Chief Technology Officer and the Principal Engineer managed the project, with support from the product, operations and finance functions. Priorities were set at a weekly technical forum. The operations function coordinated suppliers, contractors and test environments so that experiments could run to schedule, and the finance function tracked the budget and supplier costs. Progress was logged in Jira and reported to the board each quarter. This governance let the team run a large number of experiments in a controlled and repeatable way, and decide quickly which approaches to drop and which to develop further.\n\n### 5.6 Approach and methodology\n\nThe team worked iteratively. Design proposals were written up as design notes, modelled formally in the TLA+ specification language, built as prototypes and tested with fault-injection techniques. The results were analysed and fed into the next iteration. Testing combined simulated network failures with a test environment built from physical devices and cloud infrastructure. An independent academic review of the central safety argument was commissioned from a UK university laboratory. The method let the team weigh alternative approaches against the project's objectives and keep only those that worked.\n\n### 5.7 Work undertaken\n\n**Phase 1: review and modelling (November to December 2024).** The team reviewed the state of the art and produced a formal model of the proposed approach. Early analysis showed that simple approaches would not meet the objectives, so several alternatives were discarded.\n\n**Phase 2: prototype and testing (January to February 2025).** A first prototype was built and tested under simulated disruption. Testing exposed problems with how shared resources were allocated across sites, which led to a revised design. The revised design was modelled and tested again, and the results showed the problems had been dealt with. A test environment spanning several cloud regions was set up during this phase.\n\n**Phase 3: data growth (February to March 2025).** Testing showed that stored data grew faster than was acceptable. The team weighed several ways of managing it, adopted the most successful, modelled it formally and tested it over an extended period.\n\n**Phase 4: timing (April to May 2025).** Further testing looked at how unreliable device clocks affected the integrity of clinical data. The design was changed so that the system's behaviour no longer depended on accurate timing, and it was tested again.\n\n**Phase 5: reconciliation performance (May to July 2025).** The team assessed ways of speeding up reconciliation over constrained networks. The most effective one was implemented and tested at the scale of forty sites.\n\n**Phase 6: integration and verification (July to October 2025).** The mechanisms developed in the earlier phases were combined and tested as a whole, with extended testing under random disruption. The university laboratory completed its independent review in September 2025. The project closed in early October 2025, when the design was finalised and handed to the product team.\n\n### 5.8 Results\n\nThe testing showed that the project's objectives had been met. The system kept working through network disruption, kept clinical data intact and did not lose important clinical information. Data growth was brought under control, and reconciliation performance met the targets the team had set. Unsuccessful approaches shed useful light on the limits of existing techniques, and these were documented. The results are recorded in the test run records and design notes listed in section 7.\n\n### 5.9 Project boundaries\n\nThe project began on 4 November 2024, when the first technological questions were framed and work on them started. It ended on 3 October 2025, when the design was finalised and handed to the product team. Activities after that date, including product integration, customer rollout and operational support, do not form part of the project.\n\n### 5.10 Supporting activities\n\nA number of supporting activities enabled the technical work to go ahead. These covered coordinating the test environments and suppliers, managing the project budget and contracts, prioritising and accepting requirements, and supporting the physical and virtual test estate. The staff who carried out these activities are included in the staff costs in section 6, in proportion to the time they spent supporting the project. External workers and suppliers were brought in to add engineering capacity, test infrastructure and specialist tools.\n\n### 5.11 Other activities\n\nOther product development happened in the same period, covering user interface improvements, integrations with patient administration systems and customer reporting. None of these activities forms part of the project.\n\n### 5.12 Competent professional\n\nThe competent professional for the project was Dr Hannah Whitcombe, Principal Engineer, who holds a doctorate in computer science (distributed computing) and has over ten years' experience of replicated systems. She was supported by Dr Imogen Falk, Chief Technology Officer. In their opinion, the uncertainties described above could not have been readily resolved by a competent professional working in the field with publicly available knowledge, and the project sought an advance in distributed systems.\n\n### 5.13 Evidence\n\nThe evidence for the project comprises design notes, formal specifications and model-checking records, test run records, the independent academic review, the Jira project for the work and the time records. An index appears in section 7.\n\n---\n\n## 6. Costs\n\n### 6.1 Basis of preparation\n\nThe costs in this amended claim cover the accounting period 1 November 2024 to 31 October 2025. They come from the company's payroll records, purchase ledger and time recording system for the period, and they relate to the CAIRN project. Halden Moor LLP reviewed the costs with the company's Finance Manager and, after that review, restated the qualifying expenditure. The company claims under the merged scheme and does not claim as a contractor to another person.\n\n### 6.2 Staff costs\n\nStaff costs consist of gross salary, employer secondary Class 1 national insurance and employer pension contributions for the employees who worked on the project. The share of time attributed to the project was determined in two ways. For the ten engineering and product staff in the original claim, the percentage rests on time recorded in Tempo against Jira project CAIR. For the four staff added in this amended claim (S11 to S14), the percentage rests on an estimate of the share of their working time spent supporting the project, agreed between the employee, their line manager and the CTO on review.\n\n| Ref | Name | Role | Salary | Er NIC | Er pension | Total | R&D % | Claimed |\n|---|---|---|---:|---:|---:|---:|---:|---:|\n| S01 | Dr Imogen Falk | CTO | £106,500 | £15,225 | £5,325 | £127,050 | 40% | £50,820 |\n| S02 | Tobias Renner | DevOps Engineer | £65,500 | £9,075 | £3,275 | £77,850 | 60% | £46,710 |\n| S03 | Priya Venkataraman | Senior Software Engineer | £68,500 | £9,525 | £3,425 | £81,450 | 30% | £24,435 |\n| S04 | Callum Aird | Software Engineer | £53,500 | £7,275 | £2,675 | £63,450 | 30% | £19,035 |\n| S05 | Neve Oduya | Software Engineer | £54,500 | £7,425 | £2,725 | £64,650 | 50% | £32,325 |\n| S06 | Gareth Lindqvist | Product Manager | £73,500 | £10,275 | £3,675 | £87,450 | 70% | £61,215 |\n| S07 | Mirela Costa | QA Engineer | £54,500 | £7,425 | £2,725 | £64,650 | 90% | £58,185 |\n| S08 | Anselm Brook | Senior Software Engineer | £77,000 | £10,800 | £3,850 | £91,650 | 30% | £27,495 |\n| S09 | Dr Hannah Whitcombe | Principal Engineer | £93,500 | £13,275 | £4,675 | £111,450 | 70% | £78,015 |\n| S10 | Rafael Imrie | Principal Engineer | £85,500 | £12,075 | £4,275 | £101,850 | 30% | £30,555 |\n| S11 | Doreen Skelton | Operations Manager (added in this version) | £55,000 | £7,500 | £2,750 | £65,250 | 50% | £32,625 |\n| S12 | Julian Marsh | Finance Manager (added in this version) | £60,000 | £8,250 | £3,000 | £71,250 | 80% | £57,000 |\n| S13 | Esther Quill | Product Owner (added in this version) | £58,000 | £7,950 | £2,900 | £68,850 | 70% | £48,195 |\n| S14 | Dev Malhotra | Support Engineer (added in this version) | £42,000 | £5,550 | £2,100 | £49,650 | 62.5% | £31,007 |\n| **Total staff** | | | | | | | | **£597,617** |\n\nThe roles of S01 to S10 are as described in section 4. The roles of S11 to S14 are described in sections 4 and 5.10. They supported the project through coordination, budget and contract management, prioritisation and test-estate support, and their cost is included in proportion to the time attributed to that support.\n\n### 6.3 Other qualifying expenditure\n\n| Category | Claimed |\n|---|---:|\n| Staff costs | £597,617 |\n| Externally provided workers | £121,115 |\n| Contracted-out R&D (subcontractors) | £18,258 |\n| Consumables | £836 |\n| Software | £26,341 |\n| Data licences and cloud computing | £115,261 |\n| Other | £0 |\n| **Total qualifying expenditure** | **£879,428** |\n\n**Externally provided workers (£121,115).** Engineering and reliability contractors supplied by two UK agencies: Fernwick Contract Engineering Ltd (£75,900) and Basalt Reliability Partners Ltd (£45,215). The amounts were restated after the review of the supplier ledger for the period and reflect the qualifying share of invoices for work carried out in the United Kingdom.\n\n**Contracted-out R&D (£18,258).** Northmere University, Distributed Systems Laboratory, for the independent academic verification of the project's safety argument. The university is unconnected to the company, and the company directed the work. The amount reflects the full contract value following review.\n\n**Consumables (£836).** Items used in the physical test estate, including memory cards, power supplies and cabling.\n\n**Software (£26,341).** Licences for testing and analysis tools used during the project: the ChaosHarbor fault-injection platform (£15,900) and TraceLens distributed-trace analysis (£10,441).\n\n**Data licences and cloud computing (£115,261).** Cloud capacity for the multi-region test environment (£85,300) and a licence for a generated data set used in load generation (£29,961).\n\n### 6.4 Apportionment evidence\n\nTime records for the engineering and product staff are held in Tempo, and the extract in section 7.3 shows the hours recorded by quarter. For staff S11 to S14, the apportionment reflects management estimates and the Finance Manager's review of their activities. The hours implied by the percentages (on a 1,650-hour working year) appear in section 7.3 for reference. Supplier cost data is supported by the invoice list in section 7.4.\n\n### 6.5 Scheme, R&D intensity and relief\n\nThe claim is made under the merged scheme, and the expenditure credit is 20% of qualifying expenditure.\n\n| Item | Figure |\n|---|---:|\n| Qualifying expenditure | £879,428 |\n| Expenditure credit at 20% | £175,886 |\n| Corporation tax on the credit at 25% | £43,972 |\n| Net benefit | £131,914 |\n\nR&D intensity is stated as 18.1%, being qualifying expenditure of £879,428 divided by total relevant expenditure of £4,851,000. The company does not claim under the enhanced intensive support scheme, and the intensity figure is given for information only. Turnover is £5,100,000 and trading profit before R&D is £249,000.\n\n### 6.6 Comparison with the earlier claim\n\nFor HMRC's convenience, the amended totals are set against those of the claim filed on 1 October 2026.\n\n| Category | Earlier claim | Amended claim |\n|---|---:|---:|\n| Staff costs | £428,790 | £597,617 |\n| Externally provided workers | £86,900 | £121,115 |\n| Contracted-out R&D | £13,100 | £18,258 |\n| Consumables | £600 | £836 |\n| Software | £18,900 | £26,341 |\n| Data licences and cloud computing | £82,700 | £115,261 |\n| **Total** | **£630,990** | **£879,428** |\n\nThe amended claim replaces the earlier claim in full. No cost is claimed more than once, and no cost is included that was claimed in any other period.\n\n### 6.7 Review process\n\nThe review behind this amended claim was carried out between 3 and 12 November 2026 by Halden Moor LLP together with the company's Finance Manager. It examined the payroll records, the supplier ledger and the contracts for the period, the organisation of the project and the roles of those who supported it. The review aimed to make sure the claim reflected the full scope of the project. The resulting schedules were approved by the Chief Technology Officer and the Chief Executive Officer. Staff costs are stated on the same basis as in the company's statutory accounts, and the salaries, national insurance and pension contributions shown for each employee are unchanged from the earlier claim. Where a supplier's invoices covered work that was partly outside the project, the amounts shown are those the company attributes to the project. Production hosting and general business licences are not included.\n\n---\n\n## 7. Appendices\n\n### 7.1 Competent professional curricula vitae\n\n**Dr Hannah Whitcombe, Principal Engineer (S09).** Holds a PhD in computer science (distributed computing) from the University of Northmere, awarded in 2013. She was a research associate in the Distributed Systems Laboratory at Northmere University from 2013 to 2016, working on replicated data types, and has three peer-reviewed publications. From 2016 to 2020 she was a senior engineer at a UK telecommunications-network vendor, on a replicated configuration store. She joined Tideline in March 2020 and is the technical lead of CAIRN.\n\n**Dr Imogen Falk, Chief Technology Officer and co-founder (S01).** Holds a PhD in computer science (formal methods), awarded in 2010. She has eighteen years' experience in health informatics and distributed architectures, and was formerly principal architect at a UK health-software supplier. She chairs the technical forum and reviews design notes.\n\n**Rafael Imrie, Principal Engineer (S10).** Holds an MEng and has thirteen years' experience in storage engines and embedded databases. He led the storage workstream.\n\n### 7.2 Evidence index\n\n| Ref | Date | Description |\n|---|---|---|\n| TCS-ENG-001 | 22 Nov 2024 | Literature and open-source review |\n| TCS-TLA-001 | 26 Nov 2024 | First formal specification of the ward-node protocol |\n| TCS-RUN-003 | 29 Nov 2024 | Model-checker trace for pure convergent merge |\n| TCS-ENG-004 | 20 Dec 2024 | Decision record: static partitioning rejected |\n| TCS-ENG-007 | 24 Jan 2025 | Design of three-region fault-injection estate |\n| TCS-RUN-041 to 057 | 28 Jan 2025 | First fault-injection campaign |\n| TCS-ENG-011 | 7 Feb 2025 | Lease and sub-lease design |\n| TCS-TLA-004 | 19 Feb 2025 | Model-check log |\n| TCS-RUN-130 to 209 | 14 to 21 Feb 2025 | 400-hour soak |\n| TCS-RUN-212 | 24 Feb 2025 | Data growth measurement |\n| TCS-ENG-015 | 14 Mar 2025 | Garbage-collection design |\n| TCS-TLA-006 | 21 Mar 2025 | Model-check log |\n| TCS-RUN-267 | 27 Mar 2025 | 72-hour growth measurement |\n| TCS-ENG-018 | 1 Apr 2025 | Clock skew profile |\n| TCS-ENG-021 | 22 Apr 2025 | Clock-independent merge design |\n| TCS-TLA-008 | 2 May 2025 | Model check with clock-step action |\n| TCS-RUN-340 to 372 | 5 to 16 May 2025 | Clock-step campaign |\n| TCS-ENG-026 | 26 Jun 2025 | Incremental range hashing design |\n| TCS-RUN-455 to 497 | 14 to 18 Jul 2025 | Convergence tests at 40 sites |\n| TCS-TLA-011 | 5 Aug 2025 | Combined-mechanism model |\n| TCS-RUN-510 to 580 | 25 Aug to 30 Sep 2025 | Scale and 30-day soak |\n| TCS-UNI-001 | 12 Sep 2025 | Northmere University report |\n| TCS-ENG-031 | 3 Oct 2025 | Freeze and hand-over note |\n| CAIR export | 31 Oct 2025 | Jira project CAIR issue export |\n| HM-REV-001 | 6 Nov 2026 | Halden Moor LLP cost review working file |\n\n### 7.3 Timesheet extract and apportionment\n\nThe table below is the Tempo export for staff S01 to S10, showing hours charged to Jira project CAIR by quarter (Q1 November to January, Q2 February to April, Q3 May to July, Q4 August to October).\n\n| Ref | Name | Q1 | Q2 | Q3 | Q4 | Total hours | R&D % |\n|---|---|---:|---:|---:|---:|---:|---:|\n| S01 | Dr Imogen Falk | 158 | 178 | 178 | 146 | 660 | 40% |\n| S02 | Tobias Renner | 238 | 267 | 267 | 218 | 990 | 60% |\n| S03 | Priya Venkataraman | 119 | 134 | 134 | 108 | 495 | 30% |\n| S04 | Callum Aird | 119 | 134 | 134 | 108 | 495 | 30% |\n| S05 | Neve Oduya | 198 | 223 | 223 | 181 | 825 | 50% |\n| S06 | Gareth Lindqvist | 277 | 312 | 312 | 254 | 1,155 | 70% |\n| S07 | Mirela Costa | 356 | 401 | 401 | 327 | 1,485 | 90% |\n| S08 | Anselm Brook | 119 | 134 | 134 | 108 | 495 | 30% |\n| S09 | Dr Hannah Whitcombe | 277 | 312 | 312 | 254 | 1,155 | 70% |\n| S10 | Rafael Imrie | 119 | 134 | 134 | 108 | 495 | 30% |\n\nStaff S11 to S14 were apportioned by estimate, as they were not coded in Tempo.\n\n| Ref | Name | Estimated % | Implied annual hours |\n|---|---|---:|---:|\n| S11 | Doreen Skelton | 50% | 825 |\n| S12 | Julian Marsh | 80% | 1,320 |\n| S13 | Esther Quill | 70% | 1,155 |\n| S14 | Dev Malhotra | 62.5% | 1,031 |\n\n### 7.4 Invoice and supplier list\n\n| Supplier | Description | Category | Claimed |\n|---|---|---|---:|\n| Fernwick Contract Engineering Ltd | Contract engineering services, December 2024 to September 2025 | Externally provided workers | £75,900 |\n| Basalt Reliability Partners Ltd | Reliability engineering services, January to September 2025 | Externally provided workers | £45,215 |\n| Northmere University, Distributed Systems Laboratory | Independent academic verification (TCS-UNI-001) | Contracted-out R&D | £18,258 |\n| Pinecrest Components Ltd | Test estate items | Consumables | £836 |\n| ChaosHarbor Ltd | Fault-injection platform licence | Software | £15,900 |\n| TraceLens Analytics Ltd | Trace analysis licence | Software | £10,441 |\n| Cloud provider (project tag cairn-test) | Multi-region test environment | Cloud computing | £85,300 |\n| Medlake Data Services Ltd | Generated data set licence | Data licences | £29,961 |\n| **Total (excluding staff)** | | | **£281,811** |\n\n### 7.5 Director's declaration\n\nI, Alasdair Thorne, Chief Executive Officer and director of Tideline Clinical Systems Ltd, declare that, to the best of my knowledge and belief, the information in this amended claim and the additional information form is correct and complete. The expenditure claimed was incurred in the accounting period 1 November 2024 to 31 October 2025, relates to research and development carried out in the United Kingdom, and has not been claimed in any other period or under any other scheme. This amended claim replaces the claim filed on 1 October 2026.\n\nSigned: Alasdair Thorne\nDate: 12 November 2026\n\n>>>"
+   }
+  ],
+  "max_tokens": 12000
+ },
+ "response_id": "m0kOa6XjMNHavdIP5K-82Qg",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 11500,
+  "prompt_tokens": 10570,
+  "total_tokens": 22070,
+  "completion_tokens_details": {
+   "reasoning_tokens": 6932,
+   "text_tokens": 4568
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 10570
+  }
+ },
+ "raw_content": "```json\n{\n  \"company\": {\n    \"name\": \"Tideline Clinical Systems Ltd\",\n    \"company_number\": \"ZZ973775\",\n    \"utr\": \"9999917201\",\n    \"incorporation_date\": \"2017-03-12\",\n    \"registered_office\": \"Unit 4, Harbour Row Technology Quarter, Calderwick ZZ31 4TL\",\n    \"trading_address\": null,\n    \"vat_number\": \"GB 999 4417 20\",\n    \"paye_reference\": \"999/ZZ41720\",\n    \"bank_sort_code\": \"00-00-41\",\n    \"bank_account_ending\": \"7730\",\n    \"turnover\": 5100000,\n    \"employees\": 37,\n    \"website\": null,\n    \"email_domain\": \"tideline-clinical.example\",\n    \"phone\": \"01000 555 0142\"\n  },\n  \"claim_notification\": {\n    \"status\": \"not_required\",\n    \"date\": null,\n    \"submitted_by\": null,\n    \"quote\": \"No claim notification form was needed for this accounting period. The company claimed R&D relief in each of its three previous accounting periods\"\n  },\n  \"first_claim\": false,\n  \"agent\": {\n    \"firm\": \"Halden Moor LLP\",\n    \"address\": null,\n    \"contact_name\": \"Philippa Garrow\",\n    \"fee_basis\": \"fixed fee\"\n  },\n  \"senior_officer\": {\n    \"name\": \"Alasdair Thorne\",\n    \"position\": \"Chief Executive Officer\"\n  },\n  \"competent_professional\": {\n    \"name\": \"Dr Hannah Whitcombe\",\n    \"role\": \"Principal Engineer\"\n  },\n  \"directors\": [\n    \"Alasdair Thorne\"\n  ],\n  \"owners\": [\n    {\n      \"name\": \"Alasdair Thorne\",\n      \"company_number\": null,\n      \"kind\": \"person\"\n    },\n    {\n      \"name\": \"Dr Imogen Falk\",\n      \"company_number\": null,\n      \"kind\": \"person\"\n    },\n    {\n      \"name\": \"Harbourgate Growth Partners LLP\",\n      \"company_number\": null,\n      \"kind\": \"company\"\n    }\n  ],\n  \"related_companies\": [],\n  \"staff\": [\n    {\n      \"name\": \"Dr Imogen Falk\",\n      \"role\": \"CTO\",\n      \"employer\": null,\n      \"seconded_from\": null,\n      \"salary\": 106500,\n      \"rd_pct\": 0.4,\n      \"claimed\": 50820\n    },\n    {\n      \"name\": \"Tobias Renner\",\n      \"role\": \"DevOps Engineer\",\n      \"employer\": null,\n      \"seconded_from\": null,\n      \"salary\": 65500,\n      \"rd_pct\": 0.6,\n      \"claimed\": 46710\n    },\n    {\n      \"name\": \"Priya Venkataraman\",\n      \"role\": \"Senior Software Engineer\",\n      \"employer\": null,\n      \"seconded_from\": null,\n      \"salary\": 68500,\n      \"rd_pct\": 0.3,\n      \"claimed\": 24435\n    },\n    {\n      \"name\": \"Callum Aird\",\n      \"role\": \"Software Engineer\",\n      \"employer\": null,\n      \"seconded_from\": null,\n      \"salary\": 53500,\n      \"rd_pct\": 0.3,\n      \"claimed\": 19035\n    },\n    {\n      \"name\": \"Neve Oduya\",\n      \"role\": \"Software Engineer\",\n      \"employer\": null,\n      \"seconded_from\": null,\n      \"salary\": 54500,\n      \"rd_pct\": 0.5,\n      \"claimed\": 32325\n    },\n    {\n      \"name\": \"Gareth Lindqvist\",\n      \"role\": \"Product Manager\",\n      \"employer\": null,\n      \"seconded_from\": null,\n      \"salary\": 73500,\n      \"rd_pct\": 0.7,\n      \"claimed\": 61215\n    },\n    {\n      \"name\": \"Mirela Costa\",\n      \"role\": \"QA Engineer\",\n      \"employer\": null,\n      \"seconded_from\": null,\n      \"salary\": 54500,\n      \"rd_pct\": 0.9,\n      \"claimed\": 58185\n    },\n    {\n      \"name\": \"Anselm Brook\",\n      \"role\": \"Senior Software Engineer\",\n      \"employer\": null,\n      \"seconded_from\": null,\n      \"salary\": 77000,\n      \"rd_pct\": 0.3,\n      \"claimed\": 27495\n    },\n    {\n      \"name\": \"Dr Hannah Whitcombe\",\n      \"role\": \"Principal Engineer\",\n      \"employer\": null,\n      \"seconded_from\": null,\n      \"salary\": 93500,\n      \"rd_pct\": 0.7,\n      \"claimed\": 78015\n    },\n    {\n      \"name\": \"Rafael Imrie\",\n      \"role\": \"Principal Engineer\",\n      \"employer\": null,\n      \"seconded_from\": null,\n      \"salary\": 85500,\n      \"rd_pct\": 0.3,\n      \"claimed\": 30555\n    },\n    {\n      \"name\": \"Doreen Skelton\",\n      \"role\": \"Operations Manager\",\n      \"employer\": null,\n      \"seconded_from\": null,\n      \"salary\": 55000,\n      \"rd_pct\": 0.5,\n      \"claimed\": 32625\n    },\n    {\n      \"name\": \"Julian Marsh\",\n      \"role\": \"Finance Manager\",\n      \"employer\": null,\n      \"seconded_from\": null,\n      \"salary\": 60000,\n      \"rd_pct\": 0.8,\n      \"claimed\": 57000\n    },\n    {\n      \"name\": \"Esther Quill\",\n      \"role\": \"Product Owner\",\n      \"employer\": null,\n      \"seconded_from\": null,\n      \"salary\": 58000,\n      \"rd_pct\": 0.7,\n      \"claimed\": 48195\n    },\n    {\n      \"name\": \"Dev Malhotra\",\n      \"role\": \"Support Engineer\",\n      \"employer\": null,\n      \"seconded_from\": null,\n      \"salary\": 42000,\n      \"rd_pct\": 0.625,\n      \"claimed\": 31007\n    }\n  ],\n  \"subcontractors\": [\n    {\n      \"name\": \"Northmere University, Distributed Systems Laboratory\",\n      \"connected\": false,\n      \"country\": \"United Kingdom\",\n      \"amount\": 18258,\n      \"description\": \"Independent academic verification (TCS-UNI-001)\"\n    }\n  ],\n  \"epw_providers\": [\n    {\n      \"name\": \"Fernwick Contract Engineering Ltd\",\n      \"connected\": null,\n      \"country\": \"United Kingdom\",\n      \"amount\": 75900,\n      \"description\": \"Contract engineering services, December 2024 to September 2025\"\n    },\n    {\n      \"name\": \"Basalt Reliability Partners Ltd\",\n      \"connected\": null,\n      \"country\": \"United Kingdom\",\n      \"amount\": 45215,\n      \"description\": \"Reliability engineering services, January to September 2025\"\n    }\n  ],\n  \"cost_lines\": [\n    {\n      \"category\": \"staff\",\n      \"description\": \"Staff costs - Dr Imogen Falk, CTO\",\n      \"supplier\": null,\n      \"country\": \"United Kingdom\",\n      \"amount\": 50820\n    },\n    {\n      \"category\": \"staff\",\n      \"description\": \"Staff costs - Tobias Renner, DevOps Engineer\",\n      \"supplier\": null,\n      \"country\": \"United Kingdom\",\n      \"amount\": 46710\n    },\n    {\n      \"category\": \"staff\",\n      \"description\": \"Staff costs - Priya Venkataraman, Senior Software Engineer\",\n      \"supplier\": null,\n      \"country\": \"United Kingdom\",\n      \"amount\": 24435\n    },\n    {\n      \"category\": \"staff\",\n      \"description\": \"Staff costs - Callum Aird, Software Engineer\",\n      \"supplier\": null,\n      \"country\": \"United Kingdom\",\n      \"amount\": 19035\n    },\n    {\n      \"category\": \"staff\",\n      \"description\": \"Staff costs - Neve Oduya, Software Engineer\",\n      \"supplier\": null,\n      \"country\": \"United Kingdom\",\n      \"amount\": 32325\n    },\n    {\n      \"category\": \"staff\",\n      \"description\": \"Staff costs - Gareth Lindqvist, Product Manager\",\n      \"supplier\": null,\n      \"country\": \"United Kingdom\",\n      \"amount\": 61215\n    },\n    {\n      \"category\": \"staff\",\n      \"description\": \"Staff costs - Mirela Costa, QA Engineer\",\n      \"supplier\": null,\n      \"country\": \"United Kingdom\",\n      \"amount\": 58185\n    },\n    {\n      \"category\": \"staff\",\n      \"description\": \"Staff costs - Anselm Brook, Senior Software Engineer\",\n      \"supplier\": null,\n      \"country\": \"United Kingdom\",\n      \"amount\": 27495\n    },\n    {\n      \"category\": \"staff\",\n      \"description\": \"Staff costs - Dr Hannah Whitcombe, Principal Engineer\",\n      \"supplier\": null,\n      \"country\": \"United Kingdom\",\n      \"amount\": 78015\n    },\n    {\n      \"category\": \"staff\",\n      \"description\": \"Staff costs - Rafael Imrie, Principal Engineer\",\n      \"supplier\": null,\n      \"country\": \"United Kingdom\",\n      \"amount\": 30555\n    },\n    {\n      \"category\": \"staff\",\n      \"description\": \"Staff costs - Doreen Skelton, Operations Manager\",\n      \"supplier\": null,\n      \"country\": \"United Kingdom\",\n      \"amount\": 32625\n    },\n    {\n      \"category\": \"staff\",\n      \"description\": \"Staff costs - Julian Marsh, Finance Manager\",\n      \"supplier\": null,\n      \"country\": \"United Kingdom\",\n      \"amount\": 57000\n    },\n    {\n      \"category\": \"staff\",\n      \"description\": \"Staff costs - Esther Quill, Product Owner\",\n      \"supplier\": null,\n      \"country\": \"United Kingdom\",\n      \"amount\": 48195\n    },\n    {\n      \"category\": \"staff\",\n      \"description\": \"Staff costs - Dev Malhotra, Support Engineer\",\n      \"supplier\": null,\n      \"country\": \"United Kingdom\",\n      \"amount\": 31007\n    },\n    {\n      \"category\": \"epw\",\n      \"description\": \"Contract engineering services, December 2024 to September 2025\",\n      \"supplier\": \"Fernwick Contract Engineering Ltd\",\n      \"country\": \"United Kingdom\",\n      \"amount\": 75900\n    },\n    {\n      \"category\": \"epw\",\n      \"description\": \"Reliability engineering services, January to September 2025\",\n      \"supplier\": \"Basalt Reliability Partners Ltd\",\n      \"country\": \"United Kingdom\",\n      \"amount\": 45215\n    },\n    {\n      \"category\": \"subcontract\",\n      \"description\": \"Independent academic verification (TCS-UNI-001)\",\n      \"supplier\": \"Northmere University, Distributed Systems Laboratory\",\n      \"country\": \"United Kingdom\",\n      \"amount\": 18258\n    },\n    {\n      \"category\": \"consumables\",\n      \"description\": \"Test estate items\",\n      \"supplier\": \"Pinecrest Components Ltd\",\n      \"country\": null,\n      \"amount\": 836\n    },\n    {\n      \"category\": \"software\",\n      \"description\": \"Fault-injection platform licence\",\n      \"supplier\": \"ChaosHarbor Ltd\",\n      \"country\": null,\n      \"amount\": 15900\n    },\n    {\n      \"category\": \"software\",\n      \"description\": \"Trace analysis licence\",\n      \"supplier\": \"TraceLens Analytics Ltd\",\n      \"country\": null,\n      \"amount\": 10441\n    },\n    {\n      \"category\": \"data_cloud\",\n      \"description\": \"Multi-region test environment\",\n      \"supplier\": \"Cloud provider (project tag cairn-test)\",\n      \"country\": null,\n      \"amount\": 85300\n    },\n    {\n      \"category\": \"data_cloud\",\n      \"description\": \"Generated data set licence\",\n      \"supplier\": \"Medlake Data Services Ltd\",\n      \"country\": null,\n      \"amount\": 29961\n    }\n  ],\n  \"excluded_costs\": [\n    {\n      \"description\": \"Clinical safety officer\",\n      \"amount\": null,\n      \"reason\": \"Reviewed safety matters but is not included in the claim\"\n    },\n    {\n      \"description\": \"Other product development (user interface improvements, PAS integrations, reporting)\",\n      \"amount\": null,\n      \"reason\": \"Outside the project scope\"\n    },\n    {\n      \"description\": \"Production hosting and general business licences\",\n      \"amount\": null,\n      \"reason\": \"Not included in R&D claim\"\n    }\n  ],\n  \"references\": [\n    {\n      \"kind\": \"ticket\",\n      \"value\": \"CAIR\",\n      \"context\": \"Jira project key for tracking CAIRN work\"\n    },\n    {\n      \"kind\": \"subscription\",\n      \"value\": \"cairn-test\",\n      \"context\": \"Cloud provider project tag for multi-region test environment\"\n    },\n    {\n      \"kind\": \"other\",\n      \"value\": \"TCS-ENG-001\",\n      \"context\": \"Literature and open-source review\"\n    },\n    {\n      \"kind\": \"experiment\",\n      \"value\": \"TCS-TLA-001\",\n      \"context\": \"First formal specification of the ward-node protocol\"\n    },\n    {\n      \"kind\": \"experiment\",\n      \"value\": \"TCS-RUN-003\",\n      \"context\": \"Model-checker trace for pure convergent merge\"\n    },\n    {\n      \"kind\": \"other\",\n      \"value\": \"TCS-ENG-004\",\n      \"context\": \"Decision record: static partitioning rejected\"\n    },\n    {\n      \"kind\": \"other\",\n      \"value\": \"TCS-ENG-007\",\n      \"context\": \"Design of three-region fault-injection estate\"\n    },\n    {\n      \"kind\": \"experiment\",\n      \"value\": \"TCS-RUN-041 to 057\",\n      \"context\": \"First fault-injection campaign\"\n    },\n    {\n      \"kind\": \"other\",\n      \"value\": \"TCS-ENG-011\",\n      \"context\": \"Lease and sub-lease design\"\n    },\n    {\n      \"kind\": \"experiment\",\n      \"value\": \"TCS-TLA-004\",\n      \"context\": \"Model-check log\"\n    },\n    {\n      \"kind\": \"experiment\",\n      \"value\": \"TCS-RUN-130 to 209\",\n      \"context\": \"400-hour soak\"\n    },\n    {\n      \"kind\": \"experiment\",\n      \"value\": \"TCS-RUN-212\",\n      \"context\": \"Data growth measurement\"\n    },\n    {\n      \"kind\": \"other\",\n      \"value\": \"TCS-ENG-015\",\n      \"context\": \"Garbage-collection design\"\n    },\n    {\n      \"kind\": \"experiment\",\n      \"value\": \"TCS-TLA-006\",\n      \"context\": \"Model-check log\"\n    },\n    {\n      \"kind\": \"experiment\",\n      \"value\": \"TCS-RUN-267\",\n      \"context\": \"72-hour growth measurement\"\n    },\n    {\n      \"kind\": \"other\",\n      \"value\": \"TCS-ENG-018\",\n      \"context\": \"Clock skew profile\"\n    },\n    {\n      \"kind\": \"other\",\n      \"value\": \"TCS-ENG-021\",\n      \"context\": \"Clock-independent merge design\"\n    },\n    {\n      \"kind\": \"experiment\",\n      \"value\": \"TCS-TLA-008\",\n      \"context\": \"Model check with clock-step action\"\n    },\n    {\n      \"kind\": \"experiment\",\n      \"value\": \"TCS-RUN-340 to 372\",\n      \"context\": \"Clock-step campaign\"\n    },\n    {\n      \"kind\": \"other\",\n      \"value\": \"TCS-ENG-026\",\n      \"context\": \"Incremental range hashing design\"\n    },\n    {\n      \"kind\": \"experiment\",\n      \"value\": \"TCS-RUN-455 to 497\",\n      \"context\": \"Convergence tests at 40 sites\"\n    },\n    {\n      \"kind\": \"experiment\",\n      \"value\": \"TCS-TLA-011\",\n      \"context\": \"Combined-mechanism model\"\n    },\n    {\n      \"kind\": \"experiment\",\n      \"value\": \"TCS-RUN-510 to 580\",\n      \"context\": \"Scale and 30-day soak\"\n    },\n    {\n      \"kind\": \"contract\",\n      \"value\": \"TCS-UNI-001\",\n      \"context\": \"Northmere University report\"\n    },\n    {\n      \"kind\": \"other\",\n      \"value\": \"TCS-ENG-031\",\n      \"context\": \"Freeze and hand-over note\"\n    },\n    {\n      \"kind\": \"other\",\n      \"value\": \"HM-REV-001\",\n      \"context\": \"Halden Moor LLP cost review working file\"\n    }\n  ],\n  \"projects\": [\n    {\n      \"name\": \"CAIRN\",\n      \"start\": \"2024-11\",\n      \"end\": \"2025-10\",\n      \"status\": \"closed\"\n    }\n  ],\n  \"grants_or_subsidies\": [],\n  \"contracted_out_by_customer\": []\n}\n```",
+ "result": {
+  "company": {
+   "name": "Tideline Clinical Systems Ltd",
+   "company_number": "ZZ973775",
+   "utr": "9999917201",
+   "incorporation_date": "2017-03-12",
+   "registered_office": "Unit 4, Harbour Row Technology Quarter, Calderwick ZZ31 4TL",
+   "trading_address": null,
+   "vat_number": "GB 999 4417 20",
+   "paye_reference": "999/ZZ41720",
+   "bank_sort_code": "00-00-41",
+   "bank_account_ending": "7730",
+   "turnover": 5100000,
+   "employees": 37,
+   "website": null,
+   "email_domain": "tideline-clinical.example",
+   "phone": "01000 555 0142"
+  },
+  "claim_notification": {
+   "status": "not_required",
+   "date": null,
+   "submitted_by": null,
+   "quote": "No claim notification form was needed for this accounting period. The company claimed R&D relief in each of its three previous accounting periods"
+  },
+  "first_claim": false,
+  "agent": {
+   "firm": "Halden Moor LLP",
+   "address": null,
+   "contact_name": "Philippa Garrow",
+   "fee_basis": "fixed fee"
+  },
+  "senior_officer": {
+   "name": "Alasdair Thorne",
+   "position": "Chief Executive Officer"
+  },
+  "competent_professional": {
+   "name": "Dr Hannah Whitcombe",
+   "role": "Principal Engineer"
+  },
+  "directors": [
+   "Alasdair Thorne"
+  ],
+  "owners": [
+   {
+    "name": "Alasdair Thorne",
+    "company_number": null,
+    "kind": "person"
+   },
+   {
+    "name": "Dr Imogen Falk",
+    "company_number": null,
+    "kind": "person"
+   },
+   {
+    "name": "Harbourgate Growth Partners LLP",
+    "company_number": null,
+    "kind": "company"
+   }
+  ],
+  "related_companies": [],
+  "staff": [
+   {
+    "name": "Dr Imogen Falk",
+    "role": "CTO",
+    "employer": null,
+    "seconded_from": null,
+    "salary": 106500,
+    "rd_pct": 0.4,
+    "claimed": 50820
+   },
+   {
+    "name": "Tobias Renner",
+    "role": "DevOps Engineer",
+    "employer": null,
+    "seconded_from": null,
+    "salary": 65500,
+    "rd_pct": 0.6,
+    "claimed": 46710
+   },
+   {
+    "name": "Priya Venkataraman",
+    "role": "Senior Software Engineer",
+    "employer": null,
+    "seconded_from": null,
+    "salary": 68500,
+    "rd_pct": 0.3,
+    "claimed": 24435
+   },
+   {
+    "name": "Callum Aird",
+    "role": "Software Engineer",
+    "employer": null,
+    "seconded_from": null,
+    "salary": 53500,
+    "rd_pct": 0.3,
+    "claimed": 19035
+   },
+   {
+    "name": "Neve Oduya",
+    "role": "Software Engineer",
+    "employer": null,
+    "seconded_from": null,
+    "salary": 54500,
+    "rd_pct": 0.5,
+    "claimed": 32325
+   },
+   {
+    "name": "Gareth Lindqvist",
+    "role": "Product Manager",
+    "employer": null,
+    "seconded_from": null,
+    "salary": 73500,
+    "rd_pct": 0.7,
+    "claimed": 61215
+   },
+   {
+    "name": "Mirela Costa",
+    "role": "QA Engineer",
+    "employer": null,
+    "seconded_from": null,
+    "salary": 54500,
+    "rd_pct": 0.9,
+    "claimed": 58185
+   },
+   {
+    "name": "Anselm Brook",
+    "role": "Senior Software Engineer",
+    "employer": null,
+    "seconded_from": null,
+    "salary": 77000,
+    "rd_pct": 0.3,
+    "claimed": 27495
+   },
+   {
+    "name": "Dr Hannah Whitcombe",
+    "role": "Principal Engineer",
+    "employer": null,
+    "seconded_from": null,
+    "salary": 93500,
+    "rd_pct": 0.7,
+    "claimed": 78015
+   },
+   {
+    "name": "Rafael Imrie",
+    "role": "Principal Engineer",
+    "employer": null,
+    "seconded_from": null,
+    "salary": 85500,
+    "rd_pct": 0.3,
+    "claimed": 30555
+   },
+   {
+    "name": "Doreen Skelton",
+    "role": "Operations Manager",
+    "employer": null,
+    "seconded_from": null,
+    "salary": 55000,
+    "rd_pct": 0.5,
+    "claimed": 32625
+   },
+   {
+    "name": "Julian Marsh",
+    "role": "Finance Manager",
+    "employer": null,
+    "seconded_from": null,
+    "salary": 60000,
+    "rd_pct": 0.8,
+    "claimed": 57000
+   },
+   {
+    "name": "Esther Quill",
+    "role": "Product Owner",
+    "employer": null,
+    "seconded_from": null,
+    "salary": 58000,
+    "rd_pct": 0.7,
+    "claimed": 48195
+   },
+   {
+    "name": "Dev Malhotra",
+    "role": "Support Engineer",
+    "employer": null,
+    "seconded_from": null,
+    "salary": 42000,
+    "rd_pct": 0.625,
+    "claimed": 31007
+   }
+  ],
+  "subcontractors": [
+   {
+    "name": "Northmere University, Distributed Systems Laboratory",
+    "connected": false,
+    "country": "United Kingdom",
+    "amount": 18258,
+    "description": "Independent academic verification (TCS-UNI-001)"
+   }
+  ],
+  "epw_providers": [
+   {
+    "name": "Fernwick Contract Engineering Ltd",
+    "connected": null,
+    "country": "United Kingdom",
+    "amount": 75900,
+    "description": "Contract engineering services, December 2024 to September 2025"
+   },
+   {
+    "name": "Basalt Reliability Partners Ltd",
+    "connected": null,
+    "country": "United Kingdom",
+    "amount": 45215,
+    "description": "Reliability engineering services, January to September 2025"
+   }
+  ],
+  "cost_lines": [
+   {
+    "category": "staff",
+    "description": "Staff costs - Dr Imogen Falk, CTO",
+    "supplier": null,
+    "country": "United Kingdom",
+    "amount": 50820
+   },
+   {
+    "category": "staff",
+    "description": "Staff costs - Tobias Renner, DevOps Engineer",
+    "supplier": null,
+    "country": "United Kingdom",
+    "amount": 46710
+   },
+   {
+    "category": "staff",
+    "description": "Staff costs - Priya Venkataraman, Senior Software Engineer",
+    "supplier": null,
+    "country": "United Kingdom",
+    "amount": 24435
+   },
+   {
+    "category": "staff",
+    "description": "Staff costs - Callum Aird, Software Engineer",
+    "supplier": null,
+    "country": "United Kingdom",
+    "amount": 19035
+   },
+   {
+    "category": "staff",
+    "description": "Staff costs - Neve Oduya, Software Engineer",
+    "supplier": null,
+    "country": "United Kingdom",
+    "amount": 32325
+   },
+   {
+    "category": "staff",
+    "description": "Staff costs - Gareth Lindqvist, Product Manager",
+    "supplier": null,
+    "country": "United Kingdom",
+    "amount": 61215
+   },
+   {
+    "category": "staff",
+    "description": "Staff costs - Mirela Costa, QA Engineer",
+    "supplier": null,
+    "country": "United Kingdom",
+    "amount": 58185
+   },
+   {
+    "category": "staff",
+    "description": "Staff costs - Anselm Brook, Senior Software Engineer",
+    "supplier": null,
+    "country": "United Kingdom",
+    "amount": 27495
+   },
+   {
+    "category": "staff",
+    "description": "Staff costs - Dr Hannah Whitcombe, Principal Engineer",
+    "supplier": null,
+    "country": "United Kingdom",
+    "amount": 78015
+   },
+   {
+    "category": "staff",
+    "description": "Staff costs - Rafael Imrie, Principal Engineer",
+    "supplier": null,
+    "country": "United Kingdom",
+    "amount": 30555
+   },
+   {
+    "category": "staff",
+    "description": "Staff costs - Doreen Skelton, Operations Manager",
+    "supplier": null,
+    "country": "United Kingdom",
+    "amount": 32625
+   },
+   {
+    "category": "staff",
+    "description": "Staff costs - Julian Marsh, Finance Manager",
+    "supplier": null,
+    "country": "United Kingdom",
+    "amount": 57000
+   },
+   {
+    "category": "staff",
+    "description": "Staff costs - Esther Quill, Product Owner",
+    "supplier": null,
+    "country": "United Kingdom",
+    "amount": 48195
+   },
+   {
+    "category": "staff",
+    "description": "Staff costs - Dev Malhotra, Support Engineer",
+    "supplier": null,
+    "country": "United Kingdom",
+    "amount": 31007
+   },
+   {
+    "category": "epw",
+    "description": "Contract engineering services, December 2024 to September 2025",
+    "supplier": "Fernwick Contract Engineering Ltd",
+    "country": "United Kingdom",
+    "amount": 75900
+   },
+   {
+    "category": "epw",
+    "description": "Reliability engineering services, January to September 2025",
+    "supplier": "Basalt Reliability Partners Ltd",
+    "country": "United Kingdom",
+    "amount": 45215
+   },
+   {
+    "category": "subcontract",
+    "description": "Independent academic verification (TCS-UNI-001)",
+    "supplier": "Northmere University, Distributed Systems Laboratory",
+    "country": "United Kingdom",
+    "amount": 18258
+   },
+   {
+    "category": "consumables",
+    "description": "Test estate items",
+    "supplier": "Pinecrest Components Ltd",
+    "country": null,
+    "amount": 836
+   },
+   {
+    "category": "software",
+    "description": "Fault-injection platform licence",
+    "supplier": "ChaosHarbor Ltd",
+    "country": null,
+    "amount": 15900
+   },
+   {
+    "category": "software",
+    "description": "Trace analysis licence",
+    "supplier": "TraceLens Analytics Ltd",
+    "country": null,
+    "amount": 10441
+   },
+   {
+    "category": "data_cloud",
+    "description": "Multi-region test environment",
+    "supplier": "Cloud provider (project tag cairn-test)",
+    "country": null,
+    "amount": 85300
+   },
+   {
+    "category": "data_cloud",
+    "description": "Generated data set licence",
+    "supplier": "Medlake Data Services Ltd",
+    "country": null,
+    "amount": 29961
+   }
+  ],
+  "excluded_costs": [
+   {
+    "description": "Clinical safety officer",
+    "amount": null,
+    "reason": "Reviewed safety matters but is not included in the claim"
+   },
+   {
+    "description": "Other product development (user interface improvements, PAS integrations, reporting)",
+    "amount": null,
+    "reason": "Outside the project scope"
+   },
+   {
+    "description": "Production hosting and general business licences",
+    "amount": null,
+    "reason": "Not included in R&D claim"
+   }
+  ],
+  "references": [
+   {
+    "kind": "ticket",
+    "value": "CAIR",
+    "context": "Jira project key for tracking CAIRN work"
+   },
+   {
+    "kind": "subscription",
+    "value": "cairn-test",
+    "context": "Cloud provider project tag for multi-region test environment"
+   },
+   {
+    "kind": "other",
+    "value": "TCS-ENG-001",
+    "context": "Literature and open-source review"
+   },
+   {
+    "kind": "experiment",
+    "value": "TCS-TLA-001",
+    "context": "First formal specification of the ward-node protocol"
+   },
+   {
+    "kind": "experiment",
+    "value": "TCS-RUN-003",
+    "context": "Model-checker trace for pure convergent merge"
+   },
+   {
+    "kind": "other",
+    "value": "TCS-ENG-004",
+    "context": "Decision record: static partitioning rejected"
+   },
+   {
+    "kind": "other",
+    "value": "TCS-ENG-007",
+    "context": "Design of three-region fault-injection estate"
+   },
+   {
+    "kind": "experiment",
+    "value": "TCS-RUN-041 to 057",
+    "context": "First fault-injection campaign"
+   },
+   {
+    "kind": "other",
+    "value": "TCS-ENG-011",
+    "context": "Lease and sub-lease design"
+   },
+   {
+    "kind": "experiment",
+    "value": "TCS-TLA-004",
+    "context": "Model-check log"
+   },
+   {
+    "kind": "experiment",
+    "value": "TCS-RUN-130 to 209",
+    "context": "400-hour soak"
+   },
+   {
+    "kind": "experiment",
+    "value": "TCS-RUN-212",
+    "context": "Data growth measurement"
+   },
+   {
+    "kind": "other",
+    "value": "TCS-ENG-015",
+    "context": "Garbage-collection design"
+   },
+   {
+    "kind": "experiment",
+    "value": "TCS-TLA-006",
+    "context": "Model-check log"
+   },
+   {
+    "kind": "experiment",
+    "value": "TCS-RUN-267",
+    "context": "72-hour growth measurement"
+   },
+   {
+    "kind": "other",
+    "value": "TCS-ENG-018",
+    "context": "Clock skew profile"
+   },
+   {
+    "kind": "other",
+    "value": "TCS-ENG-021",
+    "context": "Clock-independent merge design"
+   },
+   {
+    "kind": "experiment",
+    "value": "TCS-TLA-008",
+    "context": "Model check with clock-step action"
+   },
+   {
+    "kind": "experiment",
+    "value": "TCS-RUN-340 to 372",
+    "context": "Clock-step campaign"
+   },
+   {
+    "kind": "other",
+    "value": "TCS-ENG-026",
+    "context": "Incremental range hashing design"
+   },
+   {
+    "kind": "experiment",
+    "value": "TCS-RUN-455 to 497",
+    "context": "Convergence tests at 40 sites"
+   },
+   {
+    "kind": "experiment",
+    "value": "TCS-TLA-011",
+    "context": "Combined-mechanism model"
+   },
+   {
+    "kind": "experiment",
+    "value": "TCS-RUN-510 to 580",
+    "context": "Scale and 30-day soak"
+   },
+   {
+    "kind": "contract",
+    "value": "TCS-UNI-001",
+    "context": "Northmere University report"
+   },
+   {
+    "kind": "other",
+    "value": "TCS-ENG-031",
+    "context": "Freeze and hand-over note"
+   },
+   {
+    "kind": "other",
+    "value": "HM-REV-001",
+    "context": "Halden Moor LLP cost review working file"
+   }
+  ],
+  "projects": [
+   {
+    "name": "CAIRN",
+    "start": "2024-11",
+    "end": "2025-10",
+    "status": "closed"
+   }
+  ],
+  "grants_or_subsidies": [],
+  "contracted_out_by_customer": []
+ }
+}

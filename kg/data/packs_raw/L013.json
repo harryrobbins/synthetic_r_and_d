@@ -1,0 +1,499 @@
+{
+ "cache_id": "L013",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "2ee6907fad45b195",
+ "created": "2026-12-01T04:14:02+0000",
+ "seconds": 42.1,
+ "attempt": 1,
+ "meta": {
+  "pack": "claims/L013-quillmere-data-resub/claim.md"
+ },
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You extract facts from a UK R&D tax relief claim pack into JSON for a case-management knowledge graph.\nCopy names, identifiers and dates exactly as written. Amounts are integers in pounds. Percentages are fractions (40% -> 0.4).\nNever infer or invent: if the pack does not state something, use null (or an empty list). Return only the JSON object."
+   },
+   {
+    "role": "user",
+    "content": "Extract this claim pack. Schema (types are guidance; use null when not stated):\n{\n \"company\": {\"name\": str, \"company_number\": str, \"utr\": str, \"incorporation_date\": \"YYYY-MM-DD\"|null,\n             \"registered_office\": str|null, \"trading_address\": str|null, \"vat_number\": str|null, \"paye_reference\": str|null,\n             \"bank_sort_code\": str|null, \"bank_account_ending\": str|null, \"turnover\": int|null, \"employees\": int|null,\n             \"website\": str|null, \"email_domain\": str|null, \"phone\": str|null},\n \"claim_notification\": {\"status\": \"submitted\"|\"not_submitted\"|\"not_required\"|\"unclear\",\n             \"date\": \"YYYY-MM-DD\"|null, \"submitted_by\": str|null, \"quote\": str  (<=40 words copied from the pack)},\n \"first_claim\": true|false|null,\n \"agent\": {\"firm\": str|null, \"address\": str|null, \"contact_name\": str|null, \"fee_basis\": str|null},\n \"senior_officer\": {\"name\": str|null, \"position\": str|null},\n \"competent_professional\": {\"name\": str|null, \"role\": str|null},\n \"directors\": [str],\n \"owners\": [{\"name\": str, \"company_number\": str|null, \"kind\": \"person\"|\"company\"}],\n \"related_companies\": [{\"name\": str, \"company_number\": str|null, \"relationship\": str}],\n \"staff\": [{\"name\": str|null, \"role\": str, \"employer\": str|null, \"seconded_from\": str|null,\n            \"salary\": int|null, \"rd_pct\": float|null, \"claimed\": int|null}],\n \"subcontractors\": [{\"name\": str, \"connected\": true|false|null, \"country\": str|null, \"amount\": int|null, \"description\": str}],\n \"epw_providers\": [{\"name\": str, \"connected\": true|false|null, \"country\": str|null, \"amount\": int|null, \"description\": str}],\n \"cost_lines\": [{\"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"other\",\n                 \"description\": str, \"supplier\": str|null, \"country\": str|null, \"amount\": int|null}],\n \"excluded_costs\": [{\"description\": str, \"amount\": int|null, \"reason\": str}],\n \"references\": [{\"kind\": \"ticket\"|\"invoice\"|\"subscription\"|\"purchase_order\"|\"experiment\"|\"batch\"|\"contract\"|\"grant\"|\"other\",\n                 \"value\": str, \"context\": str (<=15 words)}],\n \"projects\": [{\"name\": str, \"start\": \"YYYY-MM\"|null, \"end\": \"YYYY-MM\"|null, \"status\": str|null}],\n \"grants_or_subsidies\": [{\"name\": str, \"amount\": int|null}],\n \"contracted_out_by_customer\": [{\"customer\": str, \"description\": str}]\n}\n\nRules:\n- staff: every individual or role in the staff cost schedule (and any named seconded/recharged person), with the R&D % claimed.\n- references: identifiers that could link to other records: Jira/ticket keys, invoice numbers, cloud subscription or\n  tenant ids, purchase orders, experiment or batch codes, contract numbers. Up to 40, most distinctive first.\n- cost_lines: the rows of the cost schedules (section 6 or equivalent), not the totals.\n- contracted_out_by_customer: work the company says it does for, or on behalf of, a customer.\n\nCLAIM PACK:\n<<<\n> SYNTHETIC TEST DATA – FICTIONAL COMPANY – PREPARED FOR HMRC HACKATHON – NOT A REAL TAX CLAIM\n\n## 1. Cover Sheet and Claim Summary\n\n**This amended claim supersedes the claim filed on 16 May 2026 for the same accounting period.**\n\n**Claimant:** Quillmere Data Ltd\n**Company number:** ZZ287631\n**Corporation tax UTR:** 9999944925\n**Registered office:** Unit 4, Marlowe Court, Eastgate Quay, Harrowmere ZZ31 4LT\n**Accounting period:** 1 July 2024 to 30 June 2025\n**Relief scheme:** Enhanced R&D intensive support (ERIS)\n**Agent for this amended claim:** Mereworth Accountancy (partner: Philippa Strand FCCA)\n**Agent for the earlier claim:** Brightwater Relief Partners Ltd\n**Fee basis:** Fixed fee\n**Senior officer:** Rosalind Achterberg, Chief Executive Officer\n**Date of this amended claim:** 8 August 2026\n\n### Reason for the amended claim\n\nWe were appointed by the company in July 2026 and reviewed the claim filed on 16 May 2026. Following that review, the company's R&D intensity has been recalculated. The earlier claim measured intensity against total relevant expenditure of £3,891,000, which included £954,000 charged to the company by an associated company, Quillmere Platform Services Ltd, for hosting, facilities and management services. Those charges have been removed from the denominator. Relevant expenditure is therefore £2,937,000 and the company's intensity is 33.3%, which is above the 30% threshold. The claim is accordingly made under the ERIS scheme instead of the merged scheme. The qualifying expenditure, the project, the staff and the technical narrative are otherwise the same as in the earlier claim. The text has been lightly edited for clarity.\n\n### What has changed\n\n| Item | Earlier claim (16 May 2026) | This claim |\n|---|---|---|\n| Scheme | Merged scheme | ERIS |\n| Total relevant expenditure | £3,891,000 | £2,937,000 |\n| R&D intensity | 25.1% | 33.3% |\n| Qualifying expenditure | £977,700 | £977,700 |\n| Relief | Credit of £195,540 | Additional deduction of £840,822 |\n| Claimed benefit | £158,387 | £170,059 |\n\n### Claim at a glance\n\n| Item | Figure |\n|---|---|\n| Total qualifying expenditure | £977,700 |\n| R&D intensity | 33.3% |\n| Additional deduction (86%) | £840,822 |\n| Surrenderable loss | £1,172,822 |\n| Payable credit (14.5%) | £170,059 |\n\n### Project\n\nThe company carried out one project in the period, KEYSTONE, in the field of information security. It developed ways of keeping streaming database data encrypted inside the query engine, rotating keys online, and keeping a verifiable audit log. It is described in section 05.\n\n### Costs\n\nStaff costs are £690,600 for thirteen employees. Other qualifying expenditure is £287,100: externally provided workers £129,400, a contracted-out review £1,200, consumables £500, software £54,600 and data licences and cloud computing £101,400. Details are in section 06.\n\n### Declaration\n\nThe company's director has signed the declaration in section 07. The figures come from payroll, the purchase ledger and the company's time records.\n\n---\n\n## 2. Claim Notification\n\nNo claim notification was required. The company made an R&D claim for a period starting within the previous three years (the year ended 30 June 2023), so it was not required to notify HMRC in advance.\n\n| Item | Detail |\n|---|---|\n| Accounting period | 1 July 2024 to 30 June 2025 |\n| Last previous claim | Year ended 30 June 2023 |\n| Notification required | No |\n| Original claim filed | 16 May 2026 |\n| Amended claim filed | 8 August 2026 |\n| Time limit for amendment | 30 June 2027 (24 months from period end) |\n\nThis amended claim is made within the 24-month time limit. Mereworth Accountancy was authorised to act for the company on 14 July 2026. The earlier agent, Brightwater Relief Partners Ltd, has been notified that this claim supersedes its filing.\n\nThe company is not within the first-time-claim rule and has not been told by HMRC that it must notify. The earlier filing of 16 May 2026 did not include a notification form, and none is needed for this amended claim. The company's previous claims were both made by the company's former agent and are recorded in its tax computations for the years ended 30 June 2022 and 30 June 2023.\n\n---\n\n## 3. Additional Information Form (amended)\n\n### 3.1 Company details\n\n| Field | Entry |\n|---|---|\n| Company name | Quillmere Data Ltd |\n| Company number | ZZ287631 |\n| Corporation tax UTR | 9999944925 |\n| Registered office | Unit 4, Marlowe Court, Eastgate Quay, Harrowmere ZZ31 4LT |\n| Date of incorporation | 9 March 2016 |\n| SIC code | 62020 |\n| Accounting period | 1 July 2024 to 30 June 2025 |\n| VAT registration | GB 999 287 631 |\n| PAYE reference | 999/ZZ28763 |\n| Bank sort code and account for repayments | 00-00-28, account ending 7631 (unchanged from earlier claim) |\n| Scheme claimed | ERIS |\n| Staff headcount at period end | 43 |\n| Claim notification | Not required |\n| Supersedes | Claim filed 16 May 2026 |\n\n### 3.2 Company contact\n\n| Field | Entry |\n|---|---|\n| Name | Terence Boyle |\n| Role | Finance Manager |\n| Telephone | 01632 960 281 |\n| Email | finance@quillmere-data.example |\n\n### 3.3 Agents\n\n| Field | Entry |\n|---|---|\n| Agent for this amended claim | Mereworth Accountancy, Philippa Strand FCCA |\n| Agent reference | MA/QDS/2026-08 |\n| Telephone | 01632 960 744 |\n| Date of authority | 14 July 2026 |\n| Earlier agent | Brightwater Relief Partners Ltd, Kieran Salt (reference BRP/QDS/2026-0516) |\n\n### 3.4 Senior officer\n\n| Field | Entry |\n|---|---|\n| Name | Rosalind Achterberg |\n| Position | Chief Executive Officer and director |\n\n### 3.5 Cost totals by category\n\n| Category | Claimed |\n|---|---:|\n| Staff costs | £690,600 |\n| Externally provided workers | £129,400 |\n| Contracted-out R&D (subcontractors) | £1,200 |\n| Consumables | £500 |\n| Software | £54,600 |\n| Data licences and cloud computing | £101,400 |\n| Other | £0 |\n| **Total qualifying expenditure** | **£977,700** |\n\n### 3.6 Other information\n\n| Field | Entry |\n|---|---|\n| Turnover | £2,600,000 |\n| Trading loss before R&D relief | £332,000 |\n| Total relevant expenditure | £2,937,000 |\n| R&D intensity | 33.3% |\n| Number of projects | 1 |\n| Grants or subsidies for the project | None |\n\n### 3.7 Projects\n\n#### Project 1: KEYSTONE\n\n**Main field of science or technology.** Information security: cryptographic access control and data protection in distributed streaming databases.\n\n**Baseline.** Streaming databases normally protect tenant data with encryption in transit and at rest, using keys held in a cloud key management service, and enforce access in the query layer. The query engine and its state stores work on plaintext, so a compromised engine process exposes every tenant's data on that node. Published work on searchable and property-preserving encryption showed that such schemes leak information to frequency and ordering attacks, and we found no published or commercial system that supported windowed grouping and joins over encrypted keys at streaming speeds, online rotation of keys inside a running state store, or an audit trail that stayed verifiable when partitions moved between nodes. Trusted execution hardware was not available in most customer environments.\n\n**Advance sought.** The company aimed to keep tenant data encrypted inside the query engine and its state stores. The specific targets were: windowed grouping and joins over encrypted keys at 60% or more of plaintext throughput, with leakage that is measured and bounded; online tenant key rotation with 99th percentile latency under 500 milliseconds; and a tamper-evident audit log that remains verifiable when partition ownership changes. Meeting these targets would extend what is known about how far encrypted processing can be taken in streaming systems, and not only the company's own product.\n\n**Uncertainties.** The company did not know whether deterministic grouping tags could be designed so that inference attacks failed while joins between adjacent windows remained possible. It did not know whether tag derivation could be fast enough to reach 60% of plaintext throughput. It did not know whether keys could be rotated in a log-structured state store without stalling processing or leaving segments undecryptable after a crash. It did not know whether a hash-chained audit log could stay verifiable across partition rebalancing. These questions could not be answered from the literature or from available products, and were answered only by building and testing.\n\n**How and when the uncertainties were resolved.** Work ran from 1 July 2024 to 27 June 2025. Between July and September 2024 static and per-window tags were built and tested against an inference-attack harness; both failed for different reasons (QDS-BM-01, 29 August 2024). Between October 2024 and January 2025 bridge tokens, batched derivation and window-scoped caching were developed and measured, reaching 64% of plaintext throughput (QDS-BM-03, 29 January 2025). Between January and March 2025 compaction-driven key rotation was designed after a first design failed, and met the latency target (QDS-BM-05, 28 March 2025). Between April and June 2025 the audit log was redesigned with signed hand-over checkpoints and verified across 500 rebalancing events (QDS-BM-07, 12 June 2025).\n\n---\n\n## 4. Company Background\n\n### 4.1 The business\n\nQuillmere Data Ltd was incorporated on 9 March 2016 and is based in Harrowmere. It develops and sells TidalLog, a streaming database used by financial services firms, health data processors and public sector bodies, either on the customer's own Kubernetes clusters or as a managed service. At 30 June 2025 the company had 43 employees, 29 of them in engineering, data science and quality assurance. All research and development was carried out in the United Kingdom.\n\n### 4.2 Ownership and associated companies\n\nThe two founders, Rosalind Achterberg and Daniel Aldous-Reeve, hold 61% of the shares, a venture investor 27% and an employee share scheme 12%. The company is a small company for R&D relief purposes.\n\nQuillmere Platform Services Ltd (\"QPS\") is under common ownership. It runs the shared production hosting estate, provides facilities and management services and employs the support team. QPS does no research and development, and none of its costs are claimed. QPS charged the company £954,000 in the period for hosting, facilities and management services. These charges are not part of the relevant expenditure used for the intensity calculation in this amended claim (see section 06).\n\n### 4.3 Financial position\n\n| Item | Figure |\n|---|---:|\n| Turnover | £2,600,000 |\n| Trading loss before R&D relief | £332,000 |\n| Qualifying expenditure | £977,700 |\n| Total relevant expenditure | £2,937,000 |\n\nThe company has been loss-making since 2021 while it develops the product. It is funded by equity. It received no grant or subsidy for this project and had no customer-funded contract for it.\n\n### 4.4 People\n\nDaniel Aldous-Reeve is Chief Technology Officer. Three principal engineers, Dr Anika Sorensen-Pike, Tobias Lindqvist-Hart and Callum Threlfall, set the technical direction of KEYSTONE. Sunita Marchetti, a fourth principal engineer, led the state-store work. Elena Bradwell, Rhys Kettering and Joseph Abara built the prototypes. Mei-Ling Forsythe built the attack harness, and Oliver Nwosu analysed leakage. Nadia Okonkwo-Hale designed the fault-injection tests, and Gareth Pyment ran the test clusters. Hannah Prestwick maintained the threat model and requirements. The competent professionals for the project were Dr Sorensen-Pike and Mr Lindqvist-Hart. Their CVs are in section 07.\n\n### 4.5 Facilities and records\n\nWork took place at the Harrowmere engineering floor, which has a test laboratory of eight servers on an isolated network, and in short-lived rented cloud environments. Engineering tickets use the project code QDS-KEY. Time is recorded weekly against project codes. Design decisions are recorded in architecture decision records (QDS-ADR) and measurements in benchmark reports (QDS-BM).\n\n### 4.6 Earlier claims\n\nThe company claimed R&D relief for its storage engine work (year ended 30 June 2022) and query planning work (year ended 30 June 2023). KEYSTONE is a separate project that started on 1 July 2024. The board approved it on 24 June 2024.\n\n### 4.7 Commercial context\n\nTidalLog is sold to regulated customers who ask for strong tenant isolation. The board approved KEYSTONE on the basis that the technical result was uncertain. Pricing, sales material and release packaging for the resulting capability are separate from the project and are not part of this claim.\n\n---\n\n## 5. Technical Report\n\n### 5.1 Summary\n\nKEYSTONE was a single project in the field of information security. It ran from 1 July 2024 to 27 June 2025 and was carried out in the United Kingdom by the company's engineers and by contractors working under their direction. The aim was to let TidalLog process streaming data for many tenants while the query engine and its state stores handled only encrypted data. The company worked on three connected problems: grouping and joining on encrypted keys, rotating tenant keys while the system runs, and keeping an audit log that can be verified when partitions move between nodes.\n\nThe project was led by Dr Anika Sorensen-Pike and Tobias Lindqvist-Hart, principal engineers and the project's competent professionals. Their CVs are in section 07.\n\n### 5.2 What was already known\n\nStreaming databases usually encrypt data in transit and at rest with keys from a cloud key management service, and enforce tenant access in the query layer. This works, but the engine itself sees plaintext. If an engine process is compromised, the data of every tenant on that node is exposed.\n\nPublished research describes deterministic, searchable and order-revealing encryption. Papers also show that these schemes leak information and that attackers can recover values from frequency and ordering patterns. We did not find research covering streaming windows, log-structured state stores or partition rebalancing, and we did not find a commercial streaming database offering encrypted windowed grouping and joins, online key rotation in the state store, or an audit log that survives rebalancing. Trusted execution environments were an option, but many of the company's customers run on their own hardware that does not support them.\n\n### 5.3 What the company set out to do\n\nThe company set three targets.\n\n1. Windowed grouping and joins over encrypted keys at 60% or more of plaintext throughput, with leakage that is measured against an attack harness and bounded.\n2. Online rotation of a tenant's keys, with 99th percentile processing latency under 500 milliseconds during rotation and no segment left undecryptable after a failure.\n3. An audit log whose hash chain can still be verified after partition ownership changes between nodes.\n\n### 5.4 What was uncertain\n\nAt the start of the project the company did not know:\n\n- whether deterministic grouping tags could resist inference attacks and still allow joins between adjacent windows;\n- whether tag derivation could be fast enough to reach the throughput target;\n- whether keys could be rotated in a log-structured state store without stalling processing or risking undecryptable segments after a crash; and\n- whether a hash-chained audit log could be kept continuous when partitions move.\n\nThese were technical questions. The literature and existing products did not answer them, and the team could not tell in advance if all three targets could be met together.\n\n### 5.5 How the work was done\n\nFor each question the team wrote a design (recorded as an architecture decision record), built a prototype, and measured it against the targets. Results were written up in numbered benchmark reports and reviewed by the two competent professionals before the next step was chosen. The ML engineer built an attack harness using statistical and learned inference attacks, and the data scientist built synthetic datasets with realistic skew so that leakage could be compared between designs. Clusters were built for each experiment and fault injection was used for the rotation and audit work.\n\n### 5.5A Roles and how the experiments were run\n\nDr Sorensen-Pike led the work on tags and leakage. Mr Lindqvist-Hart led the key rotation and audit log work, with Sunita Marchetti on the state store. Callum Threlfall, Elena Bradwell, Rhys Kettering and Joseph Abara built the prototypes in an experimental branch of the engine and ran the benchmark workloads. Mei-Ling Forsythe wrote the attack harness and Oliver Nwosu prepared the synthetic datasets and the statistics used to compare designs. Nadia Okonkwo-Hale wrote the fault-injection tests, which killed processes at chosen points during rotation and rebalancing. Gareth Pyment built the test clusters. Hannah Prestwick kept the threat model and the list of measurable criteria. Daniel Aldous-Reeve reviewed progress and direction each month. The two agencies' contractors worked on the harness, statistical testing and test execution.\n\nEvery benchmark used the same method. The workload and cluster configuration were fixed and recorded, the plaintext baseline was run first, and then the candidate design was run on the same data. Leakage was reported as the share of the most frequent values the attack harness could recover. Each report was reviewed by a competent professional, who decided whether the result met the target, justified another iteration, or meant the approach should be dropped.\n\n### 5.6 Work log\n\n#### July to September 2024: grouping tags\n\nThe project started on 1 July 2024. The threat model was agreed and recorded on 3 July (QDS-ADR-01). In July and August the team replaced grouping keys with deterministic tags from a keyed pseudo-random function and built the first version of the attack harness (tickets QDS-KEY-112 to QDS-KEY-131).\n\nOn 29 August 2024 the first benchmark report (QDS-BM-01) compared two designs. Static tags allowed the harness to recover most of the commonest values, so that design was dropped. Per-window salted tags brought recovery down to close to chance, but tags from different windows could not be compared, so joins across windows were impossible. Neither design met the targets. On 11 September the competent professionals reviewed the results. An independent UK cryptography consultant reviewed the leakage model and harness for one day on 12 September, confirmed the measurement approach and recommended wider attack models, which the team added by 30 September.\n\n#### October 2024 to January 2025: bridge tokens and throughput\n\nOn 9 October 2024 the team designed bridge tokens (QDS-ADR-06). These are derived when a window closes and allow tags from adjacent windows to be compared without revealing matches between windows further apart. A prototype was built in October and November (QDS-KEY-160 to QDS-KEY-188).\n\nThe benchmark of 14 November 2024 (QDS-BM-02) showed that attack recovery was low and that leakage was limited to adjacent windows. Join throughput was only 38% of plaintext, however, so the throughput target was not met.\n\nFrom December 2024 to January 2025 the team tried vectorised tag derivation, batching of derivation across records and caching of tags for hot keys. Caching helped skewed workloads but changed the leakage profile, so cache entries were made to expire with their window. The combination of batching and window-scoped caching reached 64% of plaintext throughput on 29 January 2025 (QDS-BM-03), with the leakage bound unchanged.\n\n---\n\n#### February to March 2025: online key rotation\n\nThe first rotation design, on 4 February 2025 (QDS-ADR-11), re-encrypted segments in a background thread. In the benchmark of 20 February (QDS-BM-04) the 99th percentile latency rose above four seconds during rotation, because re-encryption competed with compaction for disk bandwidth. The design was dropped.\n\nThe second design (QDS-ADR-13, 27 February 2025) did the re-encryption as part of compaction, at a limited rate, and kept a manifest recording the key version of each segment. On 28 March 2025 (QDS-BM-05) the 99th percentile latency stayed below 380 milliseconds during rotation. Processes were killed 1,200 times during rotation and no segment was left undecryptable.\n\n#### April to June 2025: audit log\n\nIn April 2025 the team prototyped a hash-chained audit log for each partition with periodic Merkle checkpoints. A review on 6 May 2025 (QDS-ADR-17) found that the chain lost continuity when a partition moved to another node. The team replaced this with signed hand-over records: the outgoing owner signs a final checkpoint and the incoming owner starts its chain from it. The result was checked across 500 rebalancing events, including rebalances during key rotation, and verification succeeded each time (QDS-BM-07, 12 June 2025).\n\nIn the second half of June the three capabilities were tested together and the leakage and throughput measurements repeated on the combined build (QDS-BM-08, 24 June 2025). The design and results were handed to product engineering on 27 June 2025 (QDS-HO-01).\n\n### 5.7 Results\n\nThe project met its targets. Windowed grouping and joins over encrypted keys ran at 64% of plaintext throughput with leakage limited to adjacent window pairs. Key rotation kept 99th percentile latency below 380 milliseconds, with no undecryptable segments after 1,200 injected failures. The audit log stayed verifiable across 500 rebalancing events. Several approaches did not work, and the reasons are recorded in the reports listed in section 07.\n\n### 5.8 Why a competent professional could not simply have known the answer\n\nThe competent professionals did not know at the outset whether the targets could be met. The published work on encrypted search did not cover streaming windows, state stores or rebalancing, and no available product did. The team had to build and test candidate designs to find out. The failures of the static tag design, the salted design, the first rotation design and the first audit design show that the answers were not obvious.\n\n### 5.9 Work included in the claim\n\n- **Design and prototyping:** the principal engineers, senior software engineers and software engineer, apportioned as shown in section 06.\n- **Attack harness and leakage analysis:** the ML engineer, the data scientist and contractors with cryptography and statistics skills.\n- **Test infrastructure and fault injection:** the DevOps engineer, the QA engineer and contract test engineers; cloud compute, storage and licensed datasets.\n- **Direction and requirements:** the Chief Technology Officer and the product manager (threat model and measurable criteria).\n- **Tools and consumables:** fuzzing, profiling, code analysis and statistical software; hardware security tokens and readers used in key ceremony tests.\n\n### 5.10 Start and end of the project\n\nThe project started on 1 July 2024 and ended on 27 June 2025, when the designs and results were handed to product engineering (QDS-HO-01). Productisation, documentation, customer onboarding, pricing and release packaging are not claimed. Production hosting, customer support, sales and marketing are not claimed. Time spent by the engineers on maintenance of existing releases and by directors on general management is excluded by the apportionments.\n\n### 5.11 Competent professional statement\n\nWe, Dr Anika Sorensen-Pike and Tobias Lindqvist-Hart, directed this project. At the start we did not know whether the three targets could be met together, and we could not have found out without building and testing. The work recorded in the architecture decision records and benchmark reports in section 07 resolved each of the uncertainties described above.\n\n### 5.12 Evidence\n\nEvidence is listed in section 07: architecture decision records QDS-ADR-01 to QDS-ADR-22, benchmark reports QDS-BM-01 to QDS-BM-08, tickets under the project code QDS-KEY, weekly time records and supplier invoices. The company holds all of it.\n\n---\n\n## 6. Costs\n\n### 6.1 How the figures were prepared\n\nThe figures in this section are taken from the company's payroll records, purchase ledger, supplier invoices and weekly time records, and agree to the management accounts for the year to 30 June 2025. They are unchanged from the claim filed on 16 May 2026. Only the relevant-expenditure figure and the resulting scheme and relief computation have changed (section 6.8).\n\n### 6.2 Staff costs\n\nEach row shows salary, employer's National Insurance and employer's pension contributions for the year. The total is multiplied by the percentage of the person's time spent on KEYSTONE.\n\n| Ref | Name | Role | Salary | Er NIC | Er pension | Total | R&D % | Claimed |\n|---|---|---|---:|---:|---:|---:|---:|---:|\n| S01 | Daniel Aldous-Reeve | CTO | £108,000 | £15,450 | £5,400 | £128,850 | 20% | £25,770 |\n| S02 | Nadia Okonkwo-Hale | QA Engineer | £53,000 | £7,200 | £2,650 | £62,850 | 50% | £31,425 |\n| S03 | Callum Threlfall | Principal Engineer | £91,000 | £12,900 | £4,550 | £108,450 | 60% | £65,070 |\n| S04 | Mei-Ling Forsythe | ML Engineer | £79,500 | £11,175 | £3,975 | £94,650 | 90% | £85,185 |\n| S05 | Joseph Abara | Software Engineer | £62,500 | £8,625 | £3,125 | £74,250 | 30% | £22,275 |\n| S06 | Sunita Marchetti | Principal Engineer | £88,500 | £12,525 | £4,425 | £105,450 | 60% | £63,270 |\n| S07 | Gareth Pyment | DevOps Engineer | £70,500 | £9,825 | £3,525 | £83,850 | 70% | £58,695 |\n| S08 | Tobias Lindqvist-Hart | Principal Engineer | £96,000 | £13,650 | £4,800 | £114,450 | 70% | £80,115 |\n| S09 | Elena Bradwell | Senior Software Engineer | £81,500 | £11,475 | £4,075 | £97,050 | 30% | £29,115 |\n| S10 | Rhys Kettering | Senior Software Engineer | £72,000 | £10,050 | £3,600 | £85,650 | 50% | £42,825 |\n| S11 | Dr Anika Sorensen-Pike | Principal Engineer | £99,000 | £14,100 | £4,950 | £118,050 | 80% | £94,440 |\n| S12 | Oliver Nwosu | Data Scientist | £67,000 | £9,300 | £3,350 | £79,650 | 60% | £47,790 |\n| S13 | Hannah Prestwick | Product Manager | £75,000 | £10,500 | £3,750 | £89,250 | 50% | £44,625 |\n| **Total staff** | | | | | | | | **£690,600** |\n\n\n### 6.3 Other qualifying expenditure\n\n| Category | Description | Claimed |\n|---|---|---:|\n| Externally provided workers | Cryptography and statistics testers, Calderwood Technical Resources Ltd | £84,000 |\n| Externally provided workers | Test engineers, Ashgrove Staffing Ltd | £45,400 |\n| Contracted-out R&D | One-day review of the leakage model and attack harness, Fenwick Applied Cryptography (unconnected sole trader), 12 September 2024 | £1,200 |\n| Consumables | Hardware security tokens and smart-card readers for key ceremony tests | £500 |\n| Software | Protocol fuzzing suite | £18,400 |\n| Software | Performance profiling | £9,200 |\n| Software | Static code analysis | £12,600 |\n| Software | Statistical modelling | £14,400 |\n| Data licences and cloud computing | Cloud compute for experimental clusters | £78,900 |\n| Data licences and cloud computing | Synthetic and reference datasets | £14,500 |\n| Data licences and cloud computing | Cloud storage and data transfer for experiments | £8,000 |\n| Other | None | £0 |\n\n### 6.4 Totals\n\n| Category | Claimed |\n|---|---:|\n| Staff costs | £690,600 |\n| Externally provided workers | £129,400 |\n| Contracted-out R&D (subcontractors) | £1,200 |\n| Consumables | £500 |\n| Software | £54,600 |\n| Data licences and cloud computing | £101,400 |\n| Other | £0 |\n| **Total qualifying expenditure** | **£977,700** |\n\n### 6.5 How staff time was apportioned\n\nEngineers record their time weekly against project codes in the company's ticketing system. KEYSTONE work uses the code QDS-KEY. For each person we took the proportion of recorded time on that code over the year, and agreed it with the technical lead. The principal engineers recorded between 60% and 80%. The ML engineer recorded 90% because the attack harness was the main task over the year. The CTO recorded 20% for technical direction and review, and the product manager 50% for the threat model and requirements. A sample month is shown in section 07. Time on maintenance of existing releases, support, recruitment, general management and administration is not included.\n\n### 6.6 Contractors, subcontract, consumables, software and cloud\n\nThe two agencies are UK companies with no connection to the company. Their workers worked under the direction of the company's principal engineers, and the amounts claimed are the amounts invoiced for their time on KEYSTONE. The review by Fenwick Applied Cryptography was performed in the United Kingdom, and the company decided its scope. Consumables are the tokens and readers used in the key ceremony tests. Software licences were used for fuzzing, profiling, code analysis and statistical analysis in the experiments. Cloud and dataset costs relate to the experimental environments and the licensed datasets, as itemised on the invoices in section 07. Production hosting is not included.\n\n### 6.7 What is not claimed\n\nProduction hosting, customer support, sales and marketing, non-engineering staff, engineering time not spent on KEYSTONE, and anything after the hand-over on 27 June 2025 are not claimed. Our fee is a fixed fee and is not part of the claim.\n\n### 6.8 Scheme and relief computation\n\n**R&D intensity.** Intensity is qualifying expenditure divided by total relevant expenditure. For this amended claim total relevant expenditure is £2,937,000, being the company's payroll, contractor and supplier expenditure for the period. It excludes the £954,000 charged to the company by Quillmere Platform Services Ltd for hosting, facilities and management services. The earlier claim used £3,891,000, which included those charges.\n\n| Item | Figure |\n|---|---:|\n| Qualifying expenditure | £977,700 |\n| Total relevant expenditure | £2,937,000 |\n| R&D intensity | 33.3% |\n| ERIS threshold | 30% |\n\nIntensity is above the threshold, so the company claims under ERIS.\n\n**Relief.**\n\n| Item | Figure |\n|---|---:|\n| Additional deduction (86% of £977,700) | £840,822 |\n| Trading loss before R&D relief | £332,000 |\n| Surrenderable loss (£332,000 + £840,822) | £1,172,822 |\n| Payable credit (14.5% of surrenderable loss) | £170,059 |\n\nThe claimed benefit is £170,059. Under the earlier claim the benefit was £158,387, so the amended claim increases it by £11,672. The increase arises from the change of scheme. Qualifying expenditure is unchanged.\n\n### 6.9 Reconciliation to the earlier claim\n\n| Item | Earlier claim | This claim | Difference |\n|---|---:|---:|---:|\n| Staff costs | £690,600 | £690,600 | £0 |\n| Externally provided workers | £129,400 | £129,400 | £0 |\n| Contracted-out R&D | £1,200 | £1,200 | £0 |\n| Consumables | £500 | £500 | £0 |\n| Software | £54,600 | £54,600 | £0 |\n| Data licences and cloud computing | £101,400 | £101,400 | £0 |\n| Total qualifying expenditure | £977,700 | £977,700 | £0 |\n| Total relevant expenditure | £3,891,000 | £2,937,000 | -£954,000 |\n| Claimed benefit | £158,387 | £170,059 | +£11,672 |\n\n---\n\n## 7. Appendices\n\n### 7.1 Curriculum vitae: Dr Anika Sorensen-Pike (competent professional)\n\n**Role:** Principal Engineer (security and cryptography)\n**Education:** DPhil in applied cryptography (UK university); MEng in computer science.\n**Experience:** Twelve years in secure data systems. Four years as a research engineer at a cloud database vendor working on encrypted indexes; three years as a security architect at a financial data provider; joined the company in 2019.\n**Relevant publications and work:** Five peer-reviewed papers on searchable encryption and leakage analysis; co-author of an internal threat modelling standard for multi-tenant data platforms.\n**Role in KEYSTONE:** Technical lead for the grouping-tag and leakage work; reviewed all benchmark reports; co-signed the competent professional statement.\n\n### 7.2 Curriculum vitae: Tobias Lindqvist-Hart (competent professional)\n\n**Role:** Principal Engineer (distributed systems)\n**Education:** MSc in distributed computing; BSc in mathematics.\n**Experience:** Fifteen years in distributed database engineering, including nine years on log-structured storage engines and replication. Joined the company in 2018 and leads the design of state management.\n**Role in KEYSTONE:** Technical lead for key rotation and the audit log; reviewed the rotation and rebalancing test results; co-signed the competent professional statement.\n\n### 7.3 Evidence index\n\n| ID | Date | Description |\n|---|---|---|\n| QDS-BOARD-24 | 24 June 2024 | Board minute approving the KEYSTONE project |\n| QDS-ADR-01 | 3 July 2024 | Threat model and project objectives |\n| QDS-KEY-112 to 131 | July to August 2024 | Tickets: deterministic tag prototype and attack harness |\n| QDS-BM-01 | 29 August 2024 | Benchmark: static and per-window tags against inference attack |\n| QDS-REV-01 | 12 September 2024 | Independent review note: leakage model |\n| QDS-ADR-06 | 9 October 2024 | Bridge token design |\n| QDS-KEY-160 to 188 | October to November 2024 | Tickets: bridge token prototype |\n| QDS-BM-02 | 14 November 2024 | Benchmark: bridge tokens, leakage and join throughput |\n| QDS-BM-03 | 29 January 2025 | Benchmark: batched derivation and window-scoped caching |\n| QDS-ADR-11 | 4 February 2025 | Background re-encryption design |\n| QDS-BM-04 | 20 February 2025 | Benchmark: rotation latency, background design |\n| QDS-ADR-13 | 27 February 2025 | Compaction-driven rotation design |\n| QDS-BM-05 | 28 March 2025 | Benchmark: rotation latency and fault injection |\n| QDS-ADR-17 | 6 May 2025 | Audit log continuity review |\n| QDS-BM-07 | 12 June 2025 | Verification across 500 rebalancing events |\n| QDS-BM-08 | 24 June 2025 | Integrated leakage and throughput measurement |\n| QDS-HO-01 | 27 June 2025 | Hand-over document to product engineering |\n| QDS-REC-2026-08 | 8 August 2026 | Calculation of total relevant expenditure (£2,937,000) and R&D intensity (33.3%) |\n| QDS-TS-2024-25 | 1 July 2024 to 30 June 2025 | Weekly time records, project code QDS-KEY |\n\n### 7.4 Timesheet extract, March 2025\n\nThe extract shows the standard working month of 160 hours and the hours recorded against QDS-KEY for each employee. The percentages are those used in the claim.\n\n| Ref | Name | Available hours | R&D hours | R&D % |\n|---|---|---:|---:|---:|\n| S01 | Daniel Aldous-Reeve | 160 | 32 | 20% |\n| S02 | Nadia Okonkwo-Hale | 160 | 80 | 50% |\n| S03 | Callum Threlfall | 160 | 96 | 60% |\n| S04 | Mei-Ling Forsythe | 160 | 144 | 90% |\n| S05 | Joseph Abara | 160 | 48 | 30% |\n| S06 | Sunita Marchetti | 160 | 96 | 60% |\n| S07 | Gareth Pyment | 160 | 112 | 70% |\n| S08 | Tobias Lindqvist-Hart | 160 | 112 | 70% |\n| S09 | Elena Bradwell | 160 | 48 | 30% |\n| S10 | Rhys Kettering | 160 | 80 | 50% |\n| S11 | Dr Anika Sorensen-Pike | 160 | 128 | 80% |\n| S12 | Oliver Nwosu | 160 | 96 | 60% |\n| S13 | Hannah Prestwick | 160 | 80 | 50% |\n\n\n### 7.5 Supplier and invoice list\n\n| Supplier | Invoice ref | Date | Description | Amount |\n|---|---|---|---|---:|\n| Calderwood Technical Resources Ltd | CTR-4471 | 30 September 2024 | Contract cryptography and statistics testers, Q1 | £21,000 |\n| Calderwood Technical Resources Ltd | CTR-4602 | 31 December 2024 | As above, Q2 | £21,000 |\n| Calderwood Technical Resources Ltd | CTR-4733 | 31 March 2025 | As above, Q3 | £21,000 |\n| Calderwood Technical Resources Ltd | CTR-4890 | 27 June 2025 | As above, Q4 | £21,000 |\n| Ashgrove Staffing Ltd | ASH-2216 | 31 December 2024 | Test engineers, July to December 2024 | £22,700 |\n| Ashgrove Staffing Ltd | ASH-2341 | 27 June 2025 | Test engineers, January to June 2025 | £22,700 |\n| Fenwick Applied Cryptography | FAC-009 | 13 September 2024 | One-day leakage model review | £1,200 |\n| Hardware token supplier | HT-1173 | 2 October 2024 | Security tokens and readers | £500 |\n| Fuzzing suite vendor | FZ-2024-08 | 1 August 2024 | Annual licence | £18,400 |\n| Profiling vendor | PR-5530 | 15 July 2024 | Annual licence | £9,200 |\n| Code analysis vendor | CA-0871 | 1 September 2024 | Annual licence | £12,600 |\n| Statistics software vendor | ST-3305 | 1 October 2024 | Licences | £14,400 |\n| Cloud provider | Monthly invoices | July 2024 to June 2025 | Experimental clusters (compute) | £78,900 |\n| Dataset licensor | DL-212 | 5 August 2024 | Synthetic and reference datasets | £14,500 |\n| Cloud provider | Monthly invoices | July 2024 to June 2025 | Storage and transfer for experiments | £8,000 |\n\n### 7.6 Director's declaration\n\nI, Rosalind Achterberg, Chief Executive Officer and director of Quillmere Data Ltd, declare that the information in this amended claim, which supersedes the claim filed on 16 May 2026, is, to the best of my knowledge and belief, correct and complete. The costs claimed relate to research and development carried out by the company in the United Kingdom during the accounting period from 1 July 2024 to 30 June 2025, and the company has not claimed any cost more than once.\n\nSigned: Rosalind Achterberg\nDate: 8 August 2026\n\n>>>"
+   }
+  ],
+  "max_tokens": 12000
+ },
+ "response_id": "YEkOa73oI_W9vdIP7a7n4Qg",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 7714,
+  "prompt_tokens": 11399,
+  "total_tokens": 19113,
+  "completion_tokens_details": {
+   "reasoning_tokens": 3567,
+   "text_tokens": 4147
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 11399
+  }
+ },
+ "raw_content": "{\n  \"company\": {\n    \"name\": \"Quillmere Data Ltd\",\n    \"company_number\": \"ZZ287631\",\n    \"utr\": \"9999944925\",\n    \"incorporation_date\": \"2016-03-09\",\n    \"registered_office\": \"Unit 4, Marlowe Court, Eastgate Quay, Harrowmere ZZ31 4LT\",\n    \"trading_address\": null,\n    \"vat_number\": \"GB 999 287 631\",\n    \"paye_reference\": \"999/ZZ28763\",\n    \"bank_sort_code\": \"00-00-28\",\n    \"bank_account_ending\": \"7631\",\n    \"turnover\": 2600000,\n    \"employees\": 43,\n    \"website\": null,\n    \"email_domain\": \"quillmere-data.example\",\n    \"phone\": \"01632 960 281\"\n  },\n  \"claim_notification\": {\n    \"status\": \"not_required\",\n    \"date\": null,\n    \"submitted_by\": null,\n    \"quote\": \"No claim notification was required. The company made an R&D claim for a period starting within the previous three years (the year ended 30 June 2023), so it was not required to notify HMRC in advance.\"\n  },\n  \"first_claim\": false,\n  \"agent\": {\n    \"firm\": \"Mereworth Accountancy\",\n    \"address\": null,\n    \"contact_name\": \"Philippa Strand FCCA\",\n    \"fee_basis\": \"Fixed fee\"\n  },\n  \"senior_officer\": {\n    \"name\": \"Rosalind Achterberg\",\n    \"position\": \"Chief Executive Officer and director\"\n  },\n  \"competent_professional\": {\n    \"name\": \"Dr Anika Sorensen-Pike\",\n    \"role\": \"Principal Engineer (security and cryptography)\"\n  },\n  \"directors\": [\n    \"Rosalind Achterberg\"\n  ],\n  \"owners\": [\n    {\n      \"name\": \"Rosalind Achterberg\",\n      \"company_number\": null,\n      \"kind\": \"person\"\n    },\n    {\n      \"name\": \"Daniel Aldous-Reeve\",\n      \"company_number\": null,\n      \"kind\": \"person\"\n    }\n  ],\n  \"related_companies\": [\n    {\n      \"name\": \"Quillmere Platform Services Ltd\",\n      \"company_number\": null,\n      \"relationship\": \"under common ownership\"\n    }\n  ],\n  \"staff\": [\n    {\n      \"name\": \"Daniel Aldous-Reeve\",\n      \"role\": \"CTO\",\n      \"employer\": \"Quillmere Data Ltd\",\n      \"seconded_from\": null,\n      \"salary\": 108000,\n      \"rd_pct\": 0.2,\n      \"claimed\": 25770\n    },\n    {\n      \"name\": \"Nadia Okonkwo-Hale\",\n      \"role\": \"QA Engineer\",\n      \"employer\": \"Quillmere Data Ltd\",\n      \"seconded_from\": null,\n      \"salary\": 53000,\n      \"rd_pct\": 0.5,\n      \"claimed\": 31425\n    },\n    {\n      \"name\": \"Callum Threlfall\",\n      \"role\": \"Principal Engineer\",\n      \"employer\": \"Quillmere Data Ltd\",\n      \"seconded_from\": null,\n      \"salary\": 91000,\n      \"rd_pct\": 0.6,\n      \"claimed\": 65070\n    },\n    {\n      \"name\": \"Mei-Ling Forsythe\",\n      \"role\": \"ML Engineer\",\n      \"employer\": \"Quillmere Data Ltd\",\n      \"seconded_from\": null,\n      \"salary\": 79500,\n      \"rd_pct\": 0.9,\n      \"claimed\": 85185\n    },\n    {\n      \"name\": \"Joseph Abara\",\n      \"role\": \"Software Engineer\",\n      \"employer\": \"Quillmere Data Ltd\",\n      \"seconded_from\": null,\n      \"salary\": 62500,\n      \"rd_pct\": 0.3,\n      \"claimed\": 22275\n    },\n    {\n      \"name\": \"Sunita Marchetti\",\n      \"role\": \"Principal Engineer\",\n      \"employer\": \"Quillmere Data Ltd\",\n      \"seconded_from\": null,\n      \"salary\": 88500,\n      \"rd_pct\": 0.6,\n      \"claimed\": 63270\n    },\n    {\n      \"name\": \"Gareth Pyment\",\n      \"role\": \"DevOps Engineer\",\n      \"employer\": \"Quillmere Data Ltd\",\n      \"seconded_from\": null,\n      \"salary\": 70500,\n      \"rd_pct\": 0.7,\n      \"claimed\": 58695\n    },\n    {\n      \"name\": \"Tobias Lindqvist-Hart\",\n      \"role\": \"Principal Engineer\",\n      \"employer\": \"Quillmere Data Ltd\",\n      \"seconded_from\": null,\n      \"salary\": 96000,\n      \"rd_pct\": 0.7,\n      \"claimed\": 80115\n    },\n    {\n      \"name\": \"Elena Bradwell\",\n      \"role\": \"Senior Software Engineer\",\n      \"employer\": \"Quillmere Data Ltd\",\n      \"seconded_from\": null,\n      \"salary\": 81500,\n      \"rd_pct\": 0.3,\n      \"claimed\": 29115\n    },\n    {\n      \"name\": \"Rhys Kettering\",\n      \"role\": \"Senior Software Engineer\",\n      \"employer\": \"Quillmere Data Ltd\",\n      \"seconded_from\": null,\n      \"salary\": 72000,\n      \"rd_pct\": 0.5,\n      \"claimed\": 42825\n    },\n    {\n      \"name\": \"Dr Anika Sorensen-Pike\",\n      \"role\": \"Principal Engineer\",\n      \"employer\": \"Quillmere Data Ltd\",\n      \"seconded_from\": null,\n      \"salary\": 99000,\n      \"rd_pct\": 0.8,\n      \"claimed\": 94440\n    },\n    {\n      \"name\": \"Oliver Nwosu\",\n      \"role\": \"Data Scientist\",\n      \"employer\": \"Quillmere Data Ltd\",\n      \"seconded_from\": null,\n      \"salary\": 67000,\n      \"rd_pct\": 0.6,\n      \"claimed\": 47790\n    },\n    {\n      \"name\": \"Hannah Prestwick\",\n      \"role\": \"Product Manager\",\n      \"employer\": \"Quillmere Data Ltd\",\n      \"seconded_from\": null,\n      \"salary\": 75000,\n      \"rd_pct\": 0.5,\n      \"claimed\": 44625\n    }\n  ],\n  \"subcontractors\": [\n    {\n      \"name\": \"Fenwick Applied Cryptography\",\n      \"connected\": false,\n      \"country\": \"United Kingdom\",\n      \"amount\": 1200,\n      \"description\": \"One-day review of the leakage model and attack harness, Fenwick Applied Cryptography (unconnected sole trader), 12 September 2024\"\n    }\n  ],\n  \"epw_providers\": [\n    {\n      \"name\": \"Calderwood Technical Resources Ltd\",\n      \"connected\": false,\n      \"country\": \"United Kingdom\",\n      \"amount\": 84000,\n      \"description\": \"Cryptography and statistics testers, Calderwood Technical Resources Ltd\"\n    },\n    {\n      \"name\": \"Ashgrove Staffing Ltd\",\n      \"connected\": false,\n      \"country\": \"United Kingdom\",\n      \"amount\": 45400,\n      \"description\": \"Test engineers, Ashgrove Staffing Ltd\"\n    }\n  ],\n  \"cost_lines\": [\n    {\n      \"category\": \"epw\",\n      \"description\": \"Cryptography and statistics testers, Calderwood Technical Resources Ltd\",\n      \"supplier\": \"Calderwood Technical Resources Ltd\",\n      \"country\": \"United Kingdom\",\n      \"amount\": 84000\n    },\n    {\n      \"category\": \"epw\",\n      \"description\": \"Test engineers, Ashgrove Staffing Ltd\",\n      \"supplier\": \"Ashgrove Staffing Ltd\",\n      \"country\": \"United Kingdom\",\n      \"amount\": 45400\n    },\n    {\n      \"category\": \"subcontract\",\n      \"description\": \"One-day review of the leakage model and attack harness, Fenwick Applied Cryptography (unconnected sole trader), 12 September 2024\",\n      \"supplier\": \"Fenwick Applied Cryptography\",\n      \"country\": \"United Kingdom\",\n      \"amount\": 1200\n    },\n    {\n      \"category\": \"consumables\",\n      \"description\": \"Hardware security tokens and smart-card readers for key ceremony tests\",\n      \"supplier\": \"Hardware token supplier\",\n      \"country\": null,\n      \"amount\": 500\n    },\n    {\n      \"category\": \"software\",\n      \"description\": \"Protocol fuzzing suite\",\n      \"supplier\": \"Fuzzing suite vendor\",\n      \"country\": null,\n      \"amount\": 18400\n    },\n    {\n      \"category\": \"software\",\n      \"description\": \"Performance profiling\",\n      \"supplier\": \"Profiling vendor\",\n      \"country\": null,\n      \"amount\": 9200\n    },\n    {\n      \"category\": \"software\",\n      \"description\": \"Static code analysis\",\n      \"supplier\": \"Code analysis vendor\",\n      \"country\": null,\n      \"amount\": 12600\n    },\n    {\n      \"category\": \"software\",\n      \"description\": \"Statistical modelling\",\n      \"supplier\": \"Statistics software vendor\",\n      \"country\": null,\n      \"amount\": 14400\n    },\n    {\n      \"category\": \"data_cloud\",\n      \"description\": \"Cloud compute for experimental clusters\",\n      \"supplier\": \"Cloud provider\",\n      \"country\": null,\n      \"amount\": 78900\n    },\n    {\n      \"category\": \"data_cloud\",\n      \"description\": \"Synthetic and reference datasets\",\n      \"supplier\": \"Dataset licensor\",\n      \"country\": null,\n      \"amount\": 14500\n    },\n    {\n      \"category\": \"data_cloud\",\n      \"description\": \"Cloud storage and data transfer for experiments\",\n      \"supplier\": \"Cloud provider\",\n      \"country\": null,\n      \"amount\": 8000\n    }\n  ],\n  \"excluded_costs\": [\n    {\n      \"description\": \"Hosting, facilities and management services charged by Quillmere Platform Services Ltd\",\n      \"amount\": 954000,\n      \"reason\": \"Removed from denominator for intensity calculation; QPS does no R&D and none of its costs are claimed\"\n    }\n  ],\n  \"references\": [\n    {\n      \"kind\": \"experiment\",\n      \"value\": \"QDS-BM-01\",\n      \"context\": \"Benchmark: static and per-window tags against inference attack\"\n    },\n    {\n      \"kind\": \"experiment\",\n      \"value\": \"QDS-BM-02\",\n      \"context\": \"Benchmark: bridge tokens, leakage and join throughput\"\n    },\n    {\n      \"kind\": \"experiment\",\n      \"value\": \"QDS-BM-03\",\n      \"context\": \"Benchmark: batched derivation and window-scoped caching\"\n    },\n    {\n      \"kind\": \"experiment\",\n      \"value\": \"QDS-BM-04\",\n      \"context\": \"Benchmark: rotation latency, background design\"\n    },\n    {\n      \"kind\": \"experiment\",\n      \"value\": \"QDS-BM-05\",\n      \"context\": \"Benchmark: rotation latency and fault injection\"\n    },\n    {\n      \"kind\": \"experiment\",\n      \"value\": \"QDS-BM-07\",\n      \"context\": \"Verification across 500 rebalancing events\"\n    },\n    {\n      \"kind\": \"experiment\",\n      \"value\": \"QDS-BM-08\",\n      \"context\": \"Integrated leakage and throughput measurement\"\n    },\n    {\n      \"kind\": \"other\",\n      \"value\": \"QDS-ADR-01\",\n      \"context\": \"Threat model and project objectives\"\n    },\n    {\n      \"kind\": \"other\",\n      \"value\": \"QDS-ADR-06\",\n      \"context\": \"Bridge token design\"\n    },\n    {\n      \"kind\": \"other\",\n      \"value\": \"QDS-ADR-11\",\n      \"context\": \"Background re-encryption design\"\n    },\n    {\n      \"kind\": \"other\",\n      \"value\": \"QDS-ADR-13\",\n      \"context\": \"Compaction-driven rotation design\"\n    },\n    {\n      \"kind\": \"other\",\n      \"value\": \"QDS-ADR-17\",\n      \"context\": \"Audit log continuity review\"\n    },\n    {\n      \"kind\": \"other\",\n      \"value\": \"QDS-HO-01\",\n      \"context\": \"Hand-over document to product engineering\"\n    },\n    {\n      \"kind\": \"other\",\n      \"value\": \"QDS-BOARD-24\",\n      \"context\": \"Board minute approving the KEYSTONE project\"\n    },\n    {\n      \"kind\": \"other\",\n      \"value\": \"QDS-REV-01\",\n      \"context\": \"Independent review note: leakage model\"\n    },\n    {\n      \"kind\": \"other\",\n      \"value\": \"QDS-REC-2026-08\",\n      \"context\": \"Calculation of total relevant expenditure and R&D intensity\"\n    },\n    {\n      \"kind\": \"invoice\",\n      \"value\": \"CTR-4471\",\n      \"context\": \"Calderwood Technical Resources Ltd contract cryptography and statistics testers Q1\"\n    },\n    {\n      \"kind\": \"invoice\",\n      \"value\": \"CTR-4602\",\n      \"context\": \"Calderwood Technical Resources Ltd contract cryptography and statistics testers Q2\"\n    },\n    {\n      \"kind\": \"invoice\",\n      \"value\": \"CTR-4733\",\n      \"context\": \"Calderwood Technical Resources Ltd contract cryptography and statistics testers Q3\"\n    },\n    {\n      \"kind\": \"invoice\",\n      \"value\": \"CTR-4890\",\n      \"context\": \"Calderwood Technical Resources Ltd contract cryptography and statistics testers Q4\"\n    },\n    {\n      \"kind\": \"invoice\",\n      \"value\": \"ASH-2216\",\n      \"context\": \"Ashgrove Staffing Ltd test engineers July to December 2024\"\n    },\n    {\n      \"kind\": \"invoice\",\n      \"value\": \"ASH-2341\",\n      \"context\": \"Ashgrove Staffing Ltd test engineers January to June 2025\"\n    },\n    {\n      \"kind\": \"invoice\",\n      \"value\": \"FAC-009\",\n      \"context\": \"Fenwick Applied Cryptography one-day leakage model review\"\n    },\n    {\n      \"kind\": \"invoice\",\n      \"value\": \"HT-1173\",\n      \"context\": \"Hardware token supplier security tokens and readers\"\n    },\n    {\n      \"kind\": \"invoice\",\n      \"value\": \"FZ-2024-08\",\n      \"context\": \"Fuzzing suite vendor annual licence\"\n    },\n    {\n      \"kind\": \"invoice\",\n      \"value\": \"PR-5530\",\n      \"context\": \"Profiling vendor annual licence\"\n    },\n    {\n      \"kind\": \"invoice\",\n      \"value\": \"CA-0871\",\n      \"context\": \"Code analysis vendor annual licence\"\n    },\n    {\n      \"kind\": \"invoice\",\n      \"value\": \"ST-3305\",\n      \"context\": \"Statistics software vendor licences\"\n    },\n    {\n      \"kind\": \"invoice\",\n      \"value\": \"DL-212\",\n      \"context\": \"Dataset licensor synthetic and reference datasets\"\n    },\n    {\n      \"kind\": \"other\",\n      \"value\": \"MA/QDS/2026-08\",\n      \"context\": \"Mereworth Accountancy agent reference\"\n    },\n    {\n      \"kind\": \"other\",\n      \"value\": \"BRP/QDS/2026-0516\",\n      \"context\": \"Brightwater Relief Partners Ltd earlier agent reference\"\n    }\n  ],\n  \"projects\": [\n    {\n      \"name\": \"KEYSTONE\",\n      \"start\": \"2024-07\",\n      \"end\": \"2025-06\",\n      \"status\": null\n    }\n  ],\n  \"grants_or_subsidies\": [],\n  \"contracted_out_by_customer\": []\n}",
+ "result": {
+  "company": {
+   "name": "Quillmere Data Ltd",
+   "company_number": "ZZ287631",
+   "utr": "9999944925",
+   "incorporation_date": "2016-03-09",
+   "registered_office": "Unit 4, Marlowe Court, Eastgate Quay, Harrowmere ZZ31 4LT",
+   "trading_address": null,
+   "vat_number": "GB 999 287 631",
+   "paye_reference": "999/ZZ28763",
+   "bank_sort_code": "00-00-28",
+   "bank_account_ending": "7631",
+   "turnover": 2600000,
+   "employees": 43,
+   "website": null,
+   "email_domain": "quillmere-data.example",
+   "phone": "01632 960 281"
+  },
+  "claim_notification": {
+   "status": "not_required",
+   "date": null,
+   "submitted_by": null,
+   "quote": "No claim notification was required. The company made an R&D claim for a period starting within the previous three years (the year ended 30 June 2023), so it was not required to notify HMRC in advance."
+  },
+  "first_claim": false,
+  "agent": {
+   "firm": "Mereworth Accountancy",
+   "address": null,
+   "contact_name": "Philippa Strand FCCA",
+   "fee_basis": "Fixed fee"
+  },
+  "senior_officer": {
+   "name": "Rosalind Achterberg",
+   "position": "Chief Executive Officer and director"
+  },
+  "competent_professional": {
+   "name": "Dr Anika Sorensen-Pike",
+   "role": "Principal Engineer (security and cryptography)"
+  },
+  "directors": [
+   "Rosalind Achterberg"
+  ],
+  "owners": [
+   {
+    "name": "Rosalind Achterberg",
+    "company_number": null,
+    "kind": "person"
+   },
+   {
+    "name": "Daniel Aldous-Reeve",
+    "company_number": null,
+    "kind": "person"
+   }
+  ],
+  "related_companies": [
+   {
+    "name": "Quillmere Platform Services Ltd",
+    "company_number": null,
+    "relationship": "under common ownership"
+   }
+  ],
+  "staff": [
+   {
+    "name": "Daniel Aldous-Reeve",
+    "role": "CTO",
+    "employer": "Quillmere Data Ltd",
+    "seconded_from": null,
+    "salary": 108000,
+    "rd_pct": 0.2,
+    "claimed": 25770
+   },
+   {
+    "name": "Nadia Okonkwo-Hale",
+    "role": "QA Engineer",
+    "employer": "Quillmere Data Ltd",
+    "seconded_from": null,
+    "salary": 53000,
+    "rd_pct": 0.5,
+    "claimed": 31425
+   },
+   {
+    "name": "Callum Threlfall",
+    "role": "Principal Engineer",
+    "employer": "Quillmere Data Ltd",
+    "seconded_from": null,
+    "salary": 91000,
+    "rd_pct": 0.6,
+    "claimed": 65070
+   },
+   {
+    "name": "Mei-Ling Forsythe",
+    "role": "ML Engineer",
+    "employer": "Quillmere Data Ltd",
+    "seconded_from": null,
+    "salary": 79500,
+    "rd_pct": 0.9,
+    "claimed": 85185
+   },
+   {
+    "name": "Joseph Abara",
+    "role": "Software Engineer",
+    "employer": "Quillmere Data Ltd",
+    "seconded_from": null,
+    "salary": 62500,
+    "rd_pct": 0.3,
+    "claimed": 22275
+   },
+   {
+    "name": "Sunita Marchetti",
+    "role": "Principal Engineer",
+    "employer": "Quillmere Data Ltd",
+    "seconded_from": null,
+    "salary": 88500,
+    "rd_pct": 0.6,
+    "claimed": 63270
+   },
+   {
+    "name": "Gareth Pyment",
+    "role": "DevOps Engineer",
+    "employer": "Quillmere Data Ltd",
+    "seconded_from": null,
+    "salary": 70500,
+    "rd_pct": 0.7,
+    "claimed": 58695
+   },
+   {
+    "name": "Tobias Lindqvist-Hart",
+    "role": "Principal Engineer",
+    "employer": "Quillmere Data Ltd",
+    "seconded_from": null,
+    "salary": 96000,
+    "rd_pct": 0.7,
+    "claimed": 80115
+   },
+   {
+    "name": "Elena Bradwell",
+    "role": "Senior Software Engineer",
+    "employer": "Quillmere Data Ltd",
+    "seconded_from": null,
+    "salary": 81500,
+    "rd_pct": 0.3,
+    "claimed": 29115
+   },
+   {
+    "name": "Rhys Kettering",
+    "role": "Senior Software Engineer",
+    "employer": "Quillmere Data Ltd",
+    "seconded_from": null,
+    "salary": 72000,
+    "rd_pct": 0.5,
+    "claimed": 42825
+   },
+   {
+    "name": "Dr Anika Sorensen-Pike",
+    "role": "Principal Engineer",
+    "employer": "Quillmere Data Ltd",
+    "seconded_from": null,
+    "salary": 99000,
+    "rd_pct": 0.8,
+    "claimed": 94440
+   },
+   {
+    "name": "Oliver Nwosu",
+    "role": "Data Scientist",
+    "employer": "Quillmere Data Ltd",
+    "seconded_from": null,
+    "salary": 67000,
+    "rd_pct": 0.6,
+    "claimed": 47790
+   },
+   {
+    "name": "Hannah Prestwick",
+    "role": "Product Manager",
+    "employer": "Quillmere Data Ltd",
+    "seconded_from": null,
+    "salary": 75000,
+    "rd_pct": 0.5,
+    "claimed": 44625
+   }
+  ],
+  "subcontractors": [
+   {
+    "name": "Fenwick Applied Cryptography",
+    "connected": false,
+    "country": "United Kingdom",
+    "amount": 1200,
+    "description": "One-day review of the leakage model and attack harness, Fenwick Applied Cryptography (unconnected sole trader), 12 September 2024"
+   }
+  ],
+  "epw_providers": [
+   {
+    "name": "Calderwood Technical Resources Ltd",
+    "connected": false,
+    "country": "United Kingdom",
+    "amount": 84000,
+    "description": "Cryptography and statistics testers, Calderwood Technical Resources Ltd"
+   },
+   {
+    "name": "Ashgrove Staffing Ltd",
+    "connected": false,
+    "country": "United Kingdom",
+    "amount": 45400,
+    "description": "Test engineers, Ashgrove Staffing Ltd"
+   }
+  ],
+  "cost_lines": [
+   {
+    "category": "epw",
+    "description": "Cryptography and statistics testers, Calderwood Technical Resources Ltd",
+    "supplier": "Calderwood Technical Resources Ltd",
+    "country": "United Kingdom",
+    "amount": 84000
+   },
+   {
+    "category": "epw",
+    "description": "Test engineers, Ashgrove Staffing Ltd",
+    "supplier": "Ashgrove Staffing Ltd",
+    "country": "United Kingdom",
+    "amount": 45400
+   },
+   {
+    "category": "subcontract",
+    "description": "One-day review of the leakage model and attack harness, Fenwick Applied Cryptography (unconnected sole trader), 12 September 2024",
+    "supplier": "Fenwick Applied Cryptography",
+    "country": "United Kingdom",
+    "amount": 1200
+   },
+   {
+    "category": "consumables",
+    "description": "Hardware security tokens and smart-card readers for key ceremony tests",
+    "supplier": "Hardware token supplier",
+    "country": null,
+    "amount": 500
+   },
+   {
+    "category": "software",
+    "description": "Protocol fuzzing suite",
+    "supplier": "Fuzzing suite vendor",
+    "country": null,
+    "amount": 18400
+   },
+   {
+    "category": "software",
+    "description": "Performance profiling",
+    "supplier": "Profiling vendor",
+    "country": null,
+    "amount": 9200
+   },
+   {
+    "category": "software",
+    "description": "Static code analysis",
+    "supplier": "Code analysis vendor",
+    "country": null,
+    "amount": 12600
+   },
+   {
+    "category": "software",
+    "description": "Statistical modelling",
+    "supplier": "Statistics software vendor",
+    "country": null,
+    "amount": 14400
+   },
+   {
+    "category": "data_cloud",
+    "description": "Cloud compute for experimental clusters",
+    "supplier": "Cloud provider",
+    "country": null,
+    "amount": 78900
+   },
+   {
+    "category": "data_cloud",
+    "description": "Synthetic and reference datasets",
+    "supplier": "Dataset licensor",
+    "country": null,
+    "amount": 14500
+   },
+   {
+    "category": "data_cloud",
+    "description": "Cloud storage and data transfer for experiments",
+    "supplier": "Cloud provider",
+    "country": null,
+    "amount": 8000
+   }
+  ],
+  "excluded_costs": [
+   {
+    "description": "Hosting, facilities and management services charged by Quillmere Platform Services Ltd",
+    "amount": 954000,
+    "reason": "Removed from denominator for intensity calculation; QPS does no R&D and none of its costs are claimed"
+   }
+  ],
+  "references": [
+   {
+    "kind": "experiment",
+    "value": "QDS-BM-01",
+    "context": "Benchmark: static and per-window tags against inference attack"
+   },
+   {
+    "kind": "experiment",
+    "value": "QDS-BM-02",
+    "context": "Benchmark: bridge tokens, leakage and join throughput"
+   },
+   {
+    "kind": "experiment",
+    "value": "QDS-BM-03",
+    "context": "Benchmark: batched derivation and window-scoped caching"
+   },
+   {
+    "kind": "experiment",
+    "value": "QDS-BM-04",
+    "context": "Benchmark: rotation latency, background design"
+   },
+   {
+    "kind": "experiment",
+    "value": "QDS-BM-05",
+    "context": "Benchmark: rotation latency and fault injection"
+   },
+   {
+    "kind": "experiment",
+    "value": "QDS-BM-07",
+    "context": "Verification across 500 rebalancing events"
+   },
+   {
+    "kind": "experiment",
+    "value": "QDS-BM-08",
+    "context": "Integrated leakage and throughput measurement"
+   },
+   {
+    "kind": "other",
+    "value": "QDS-ADR-01",
+    "context": "Threat model and project objectives"
+   },
+   {
+    "kind": "other",
+    "value": "QDS-ADR-06",
+    "context": "Bridge token design"
+   },
+   {
+    "kind": "other",
+    "value": "QDS-ADR-11",
+    "context": "Background re-encryption design"
+   },
+   {
+    "kind": "other",
+    "value": "QDS-ADR-13",
+    "context": "Compaction-driven rotation design"
+   },
+   {
+    "kind": "other",
+    "value": "QDS-ADR-17",
+    "context": "Audit log continuity review"
+   },
+   {
+    "kind": "other",
+    "value": "QDS-HO-01",
+    "context": "Hand-over document to product engineering"
+   },
+   {
+    "kind": "other",
+    "value": "QDS-BOARD-24",
+    "context": "Board minute approving the KEYSTONE project"
+   },
+   {
+    "kind": "other",
+    "value": "QDS-REV-01",
+    "context": "Independent review note: leakage model"
+   },
+   {
+    "kind": "other",
+    "value": "QDS-REC-2026-08",
+    "context": "Calculation of total relevant expenditure and R&D intensity"
+   },
+   {
+    "kind": "invoice",
+    "value": "CTR-4471",
+    "context": "Calderwood Technical Resources Ltd contract cryptography and statistics testers Q1"
+   },
+   {
+    "kind": "invoice",
+    "value": "CTR-4602",
+    "context": "Calderwood Technical Resources Ltd contract cryptography and statistics testers Q2"
+   },
+   {
+    "kind": "invoice",
+    "value": "CTR-4733",
+    "context": "Calderwood Technical Resources Ltd contract cryptography and statistics testers Q3"
+   },
+   {
+    "kind": "invoice",
+    "value": "CTR-4890",
+    "context": "Calderwood Technical Resources Ltd contract cryptography and statistics testers Q4"
+   },
+   {
+    "kind": "invoice",
+    "value": "ASH-2216",
+    "context": "Ashgrove Staffing Ltd test engineers July to December 2024"
+   },
+   {
+    "kind": "invoice",
+    "value": "ASH-2341",
+    "context": "Ashgrove Staffing Ltd test engineers January to June 2025"
+   },
+   {
+    "kind": "invoice",
+    "value": "FAC-009",
+    "context": "Fenwick Applied Cryptography one-day leakage model review"
+   },
+   {
+    "kind": "invoice",
+    "value": "HT-1173",
+    "context": "Hardware token supplier security tokens and readers"
+   },
+   {
+    "kind": "invoice",
+    "value": "FZ-2024-08",
+    "context": "Fuzzing suite vendor annual licence"
+   },
+   {
+    "kind": "invoice",
+    "value": "PR-5530",
+    "context": "Profiling vendor annual licence"
+   },
+   {
+    "kind": "invoice",
+    "value": "CA-0871",
+    "context": "Code analysis vendor annual licence"
+   },
+   {
+    "kind": "invoice",
+    "value": "ST-3305",
+    "context": "Statistics software vendor licences"
+   },
+   {
+    "kind": "invoice",
+    "value": "DL-212",
+    "context": "Dataset licensor synthetic and reference datasets"
+   },
+   {
+    "kind": "other",
+    "value": "MA/QDS/2026-08",
+    "context": "Mereworth Accountancy agent reference"
+   },
+   {
+    "kind": "other",
+    "value": "BRP/QDS/2026-0516",
+    "context": "Brightwater Relief Partners Ltd earlier agent reference"
+   }
+  ],
+  "projects": [
+   {
+    "name": "KEYSTONE",
+    "start": "2024-07",
+    "end": "2025-06",
+    "status": null
+   }
+  ],
+  "grants_or_subsidies": [],
+  "contracted_out_by_customer": []
+ }
+}

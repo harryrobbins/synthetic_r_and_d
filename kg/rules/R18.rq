@@ -1,0 +1,21 @@
+# @id R18
+# @title Payment to a connected subcontractor or staff provider
+# @challenge InflatedCosts
+# @severity 2
+# @usecase Q3 Q6
+# @legal CTA 2009 s.1129(2) (connected EPW) and s.1134(2) (connected contractor): the claim is limited to the lower of the payment and the payee's own relevant expenditure; CIRD84250
+# @ask The payee's accounts or cost breakdown showing its own relevant expenditure on the work.
+# @explain A connected payee's mark-up or profit does not qualify. Ask for the payee's accounts and cost breakdown.
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+INSERT {
+  ?f a rdt:Finding ; rdt:rule <https://rdtax.example/id/rule/R18> ; rdt:aboutClaim ?cl ; rdt:message ?msg .
+  ?f rdt:evidence ?s ; rdt:valueAtStake ?amt .
+}
+WHERE {
+  ?cl rdt:claimId ?cid ; rdt:hasSupplyArrangement ?s . ?s rdt:connectedSupplier true ; rdt:supplier/rdfs:label ?sl ; rdt:arrangementType ?t .
+  OPTIONAL { ?s rdt:amount ?a0 } BIND(COALESCE(?a0, 0) AS ?amt)
+  BIND(CONCAT("Connected ", ?t, ": ", ?sl, ", £", STR(xsd:integer(?amt)), ". Only the payee's own qualifying costs can be claimed.") AS ?msg)
+  BIND(IRI(CONCAT("https://rdtax.example/id/finding/R18/", ?cid, "/", MD5(STR(?s)))) AS ?f)
+}

@@ -1,0 +1,17 @@
+# @title Scheme and procedure
+# @question Is it the right scheme, and was it filed in time?
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+# The facts the scheme and validity tests need, side by side with what the claim states.
+SELECT ?scheme ?schemeClass ?start ?end ?profit ?turnover ?tre ?intensity ?implied ?intensityAcc ?first ?nstatus ?ndate ?ndeadline ?nquote ?nstated ?submitted ?adeadline ?qe ?benefit WHERE {
+  $claim rdt:schemeCode ?scheme ; rdt:periodStart ?start ; rdt:periodEnd ?end ; rdt:totalQualifyingExpenditure ?qe ;
+         rdt:notificationDeadline ?ndeadline ; rdt:amendmentDeadline ?adeadline .
+  OPTIONAL { $claim a ?sc . FILTER(?sc IN (rdt:ERISClaim, rdt:MergedSchemeClaim, rdt:LegacySMEClaim, rdt:RDECClaim)) ?sc rdfs:label ?schemeClass }
+  OPTIONAL { $claim rdt:tradingProfitLoss ?profit } OPTIONAL { $claim rdt:turnover ?turnover }
+  OPTIONAL { $claim rdt:totalRelevantExpenditure ?tre } OPTIONAL { $claim rdt:rdIntensity ?intensity }
+  OPTIONAL { $claim rdt:impliedTotalExpenditure ?implied } OPTIONAL { $claim rdt:rdIntensityFromAccounts ?intensityAcc }
+  OPTIONAL { $claim rdt:firstTimeClaimant ?first } OPTIONAL { $claim rdt:claimedBenefit ?benefit } OPTIONAL { $claim rdt:submissionDate ?submitted }
+  OPTIONAL { $claim rdt:hasNotification ?n . ?n rdt:notificationStatus ?nstatus . OPTIONAL { ?n rdt:notificationDate ?ndate }
+             OPTIONAL { ?n rdt:quote ?nquote } OPTIONAL { ?n rdt:statedAs ?nstated } }
+}

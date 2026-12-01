@@ -1,0 +1,583 @@
+{
+ "cache_id": "L011v3",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "5769f0c2cb1c36f0",
+ "created": "2026-12-01T04:14:43+0000",
+ "seconds": 41.0,
+ "attempt": 2,
+ "meta": {
+  "pack": "claims/L011v3-routewell-resub/claim.md"
+ },
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You extract facts from a UK R&D tax relief claim pack into JSON for a case-management knowledge graph.\nCopy names, identifiers and dates exactly as written. Amounts are integers in pounds. Percentages are fractions (40% -> 0.4).\nNever infer or invent: if the pack does not state something, use null (or an empty list). Return only the JSON object."
+   },
+   {
+    "role": "user",
+    "content": "Extract this claim pack. Schema (types are guidance; use null when not stated):\n{\n \"company\": {\"name\": str, \"company_number\": str, \"utr\": str, \"incorporation_date\": \"YYYY-MM-DD\"|null,\n             \"registered_office\": str|null, \"trading_address\": str|null, \"vat_number\": str|null, \"paye_reference\": str|null,\n             \"bank_sort_code\": str|null, \"bank_account_ending\": str|null, \"turnover\": int|null, \"employees\": int|null,\n             \"website\": str|null, \"email_domain\": str|null, \"phone\": str|null},\n \"claim_notification\": {\"status\": \"submitted\"|\"not_submitted\"|\"not_required\"|\"unclear\",\n             \"date\": \"YYYY-MM-DD\"|null, \"submitted_by\": str|null, \"quote\": str  (<=40 words copied from the pack)},\n \"first_claim\": true|false|null,\n \"agent\": {\"firm\": str|null, \"address\": str|null, \"contact_name\": str|null, \"fee_basis\": str|null},\n \"senior_officer\": {\"name\": str|null, \"position\": str|null},\n \"competent_professional\": {\"name\": str|null, \"role\": str|null},\n \"directors\": [str],\n \"owners\": [{\"name\": str, \"company_number\": str|null, \"kind\": \"person\"|\"company\"}],\n \"related_companies\": [{\"name\": str, \"company_number\": str|null, \"relationship\": str}],\n \"staff\": [{\"name\": str|null, \"role\": str, \"employer\": str|null, \"seconded_from\": str|null,\n            \"salary\": int|null, \"rd_pct\": float|null, \"claimed\": int|null}],\n \"subcontractors\": [{\"name\": str, \"connected\": true|false|null, \"country\": str|null, \"amount\": int|null, \"description\": str}],\n \"epw_providers\": [{\"name\": str, \"connected\": true|false|null, \"country\": str|null, \"amount\": int|null, \"description\": str}],\n \"cost_lines\": [{\"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"other\",\n                 \"description\": str, \"supplier\": str|null, \"country\": str|null, \"amount\": int|null}],\n \"excluded_costs\": [{\"description\": str, \"amount\": int|null, \"reason\": str}],\n \"references\": [{\"kind\": \"ticket\"|\"invoice\"|\"subscription\"|\"purchase_order\"|\"experiment\"|\"batch\"|\"contract\"|\"grant\"|\"other\",\n                 \"value\": str, \"context\": str (<=15 words)}],\n \"projects\": [{\"name\": str, \"start\": \"YYYY-MM\"|null, \"end\": \"YYYY-MM\"|null, \"status\": str|null}],\n \"grants_or_subsidies\": [{\"name\": str, \"amount\": int|null}],\n \"contracted_out_by_customer\": [{\"customer\": str, \"description\": str}]\n}\n\nRules:\n- staff: every individual or role in the staff cost schedule (and any named seconded/recharged person), with the R&D % claimed.\n- references: identifiers that could link to other records: Jira/ticket keys, invoice numbers, cloud subscription or\n  tenant ids, purchase orders, experiment or batch codes, contract numbers. Up to 40, most distinctive first.\n- cost_lines: the rows of the cost schedules (section 6 or equivalent), not the totals.\n- contracted_out_by_customer: work the company says it does for, or on behalf of, a customer.\n\nCLAIM PACK:\n<<<\n> SYNTHETIC TEST DATA – FICTIONAL COMPANY – PREPARED FOR HMRC HACKATHON – NOT A REAL TAX CLAIM\n\n## 1. Cover Sheet and Claim Summary\n\n**Claim reference:** RWS/24/BW-0114 (amended claim)\n**Claimant:** Routewell Systems Ltd (company number ZZ797755; UTR 9999992722)\n**Accounting period:** 1 January 2024 to 31 December 2024\n**Scheme:** SME R&D relief (loss-making company, payable credit)\n**Date of filing:** 4 April 2026\n**Prepared by:** Brightwater Relief Partners Ltd, on behalf of the company\n\n### Status of this claim\n\n**This amended claim supersedes and replaces the earlier claim for the same accounting period, reference RWS/24/CW-0931, filed on 28 September 2025.** The amendment falls within the period in which a company tax return for that period may be amended.\n\n**Reason for the amendment.** Brightwater Relief Partners Ltd, which took over the matter in January 2026, reviewed the company's R&D activities and costs in detail. As a result, the qualifying R&D is restated to capture more fully the work across the engineering function, and the staff cost apportionments follow from that. Only the staff figures have moved: the projects, the period and the non-staff cost categories are untouched.\n\n### Summary of the amended claim\n\n| Item | Detail |\n|---|---|\n| Number of qualifying projects | 2 (unchanged) |\n| Project 1 | Resilient distributed re-optimisation of delivery routes across intermittently connected edge nodes (field: distributed systems) |\n| Project 2 | Bounded-latency orchestration of mixed-vendor warehouse robot fleets with forecast-driven task pre-positioning (field: software engineering) |\n| Total qualifying expenditure | £721,533 |\n| Turnover for the period | £3,510,000 |\n| Trading loss before R&D relief | £534,000 |\n| Additional deduction (86%) | £620,518 |\n| Surrenderable loss | £1,154,518 |\n| Payable R&D tax credit claimed | **£115,452** |\n| R&D intensity (as stated) | 17.8% (qualifying expenditure of £721,533 over total relevant expenditure of £4,044,000) |\n\n### Costs by category\n\n| Category | Claimed |\n|---|---:|\n| Staff costs | £619,333 |\n| Externally provided workers | £16,100 |\n| Contracted-out R&D (subcontractors) | £31,400 |\n| Consumables | £3,800 |\n| Software | £13,900 |\n| Data licences and cloud computing | £37,000 |\n| Other | £0 |\n| **Total qualifying expenditure** | **£721,533** |\n\n### Fee arrangement\n\nBrightwater Relief Partners Ltd is paid on a contingent basis, at 20% of the relief obtained. Payment of the credit goes to the same bank account as in the earlier claim.\n\n### Contents of this pack\n\n1. Cover sheet and claim summary\n2. Claim Notification Form\n3. Additional Information Form\n4. Company background\n5. Technical narrative\n6. Costs and relief computation\n7. Appendices\n\n### Statement\n\nRoutewell Systems Ltd's directors confirm that this amended claim is correct and complete, and that it replaces the earlier claim in full. The company holds the records referred to in section 7 and will hand them to HMRC on request.\n\n---\n\n## 2. Claim Notification Form\n\nNo Claim Notification Form is required for this amended claim, because a claim has been made for each of the three preceding accounting periods, all within the previous three years. Those earlier claims were for the period ended 31 December 2021 (submitted 14 October 2022, SME scheme, accepted), the period ended 31 December 2022 (submitted 3 November 2023, SME scheme, accepted) and the period ended 31 December 2023 (submitted 9 December 2024, SME scheme, accepted).\n\nThe original claim for this period, filed by Claimwise Innovation Ltd on 28 September 2025, is superseded by this amended claim. Claimwise Innovation Ltd and Brightwater Relief Partners Ltd both appear as agents in section 3, so that the claim's history is shown in full.\n\nSections 3 and 4 give the details of the projects, the competent professional and the connected parties.\n\n---\n\n## 3. Additional Information Form\n\n### 3.1 Company details\n\n| Field | Entry |\n|---|---|\n| Company name | Routewell Systems Ltd |\n| Company number | ZZ797755 |\n| Corporation tax UTR | 9999992722 |\n| Registered office | Unit 4, Quayside Works, Harrowgate Lane, Thornbridge ZZ31 4RT |\n| Date of incorporation | 12 June 2017 |\n| Accounting period | 1 January 2024 to 31 December 2024 |\n| VAT registration | GB 999 797 315 |\n| PAYE reference | 999/ZZ79775 |\n| Bank sort code and account for repayment | 00-00-79, account ending 7755 (unchanged from the earlier claim) |\n| Scheme claimed | SME (loss-making, payable credit) |\n| Staff headcount at period end | 22 |\n| Sector | Software and AI (logistics software), SIC 63110 |\n| Claim notification | Not required (claim made within the previous three years) |\n| Status | Amended claim superseding the claim filed on 28 September 2025 |\n\n### 3.2 Company contact\n\n| Field | Entry |\n|---|---|\n| Name | Rob Tennant |\n| Role | Finance Director |\n| Telephone | 01632 960 877 |\n| Email | finance@routewell-systems.example |\n\n### 3.3 Agents\n\n| Field | Entry |\n|---|---|\n| Current agent | Brightwater Relief Partners Ltd |\n| Responsible adviser | Marisa Colquhoun |\n| Agent reference | BW/RWS/2026-114 |\n| Telephone | 01632 960 340 |\n| Fee basis | Contingent, 20% of relief |\n| Previous agent (original claim) | Claimwise Innovation Ltd, reference CW/RWS/2025-0931, adviser Dean Kettering |\n\n### 3.4 Senior officer\n\n| Field | Entry |\n|---|---|\n| Name | Alison Greaves |\n| Position | Chief Executive Officer and director |\n| Responsibility | Senior officer for this claim, responsible for the company's R&D programme and its accounts |\n\n### 3.5 Competent professional\n\nPriya Venkataraman, a Principal Engineer, is the competent professional for both projects. Her background is an MEng in computer science and fourteen years working on distributed and real-time systems in logistics and telecoms. Section 7 includes her CV.\n\n### 3.6 Cost totals by category\n\n| Category | Claimed |\n|---|---:|\n| Staff costs | £619,333 |\n| Externally provided workers | £16,100 |\n| Contracted-out R&D (subcontractors) | £31,400 |\n| Consumables | £3,800 |\n| Software | £13,900 |\n| Data licences and cloud computing | £37,000 |\n| Other | £0 |\n| **Total qualifying expenditure** | **£721,533** |\n\n### 3.7 Projects\n\n#### Project 1: Resilient distributed re-optimisation of delivery routes across intermittently connected edge nodes\n\n**Main field of science or technology.** The field is distributed systems. It covers the full engineering of the company's platform, which coordinates vehicle routing in real time across nodes that are only partly connected.\n\n**Baseline.** The state of the art in logistics distributed systems at the start of the period set the baseline. Nothing readily available let a delivery plan be re-optimised by vehicle nodes while disconnected and then reconciled consistently. The platform relied on a central solver, and the commercial and open-source options lacked the required capability, which left a clear gap in the products the sector could buy. The project set out to close that gap, and every engineering workstream on the platform was judged against this baseline.\n\n**Advance sought.** The company aimed for an appreciable advance in what distributed route optimisation can do: a novel, industry-leading mechanism for decentralised re-planning. It needed plans to converge consistently on reconnection, local solve times suitable for in-vehicle hardware, and support for fleets of up to 300 vehicles. The advance is meant at the level of the field's overall knowledge and capability, not only the company's products, and the whole platform engineering effort was pointed at it.\n\n**Uncertainties.** Throughout the project there was significant scientific and technological uncertainty. Three questions stood out: whether a deterministic merge of independently modified plans could preserve capacity and time-window constraints; whether a local re-solve could meet the performance target on in-vehicle hardware; and whether the required state could be held within device memory. A competent professional working in the field could not readily have answered them, so the end-to-end platform needed sustained investigation across all engineering workstreams.\n\n**How and when the uncertainties were resolved.** Design, prototyping and testing between January and December 2024 resolved the uncertainties. Three merge strategies were evaluated (RW-DES-011, RW-DES-014), a constraint-aware merge was prototyped in May 2024, and local solve time and memory were addressed by July 2024 (RW-REP-006). Field trials in September 2024 (RW-REP-007 to RW-REP-009) showed the targeted performance, and the project closed on 13 December 2024 with the final documentation (RW-DES-017).\n\n#### Project 2: Bounded-latency orchestration of mixed-vendor warehouse robot fleets with forecast-driven task pre-positioning\n\n**Main field of science or technology.** Software engineering, covering the full engineering of the platform's orchestration, control and forecasting software for warehouse automation.\n\n**Baseline.** Warehouse control software was the baseline at the start of the period. No ready-made product gave a shared, bounded-latency control layer across robots from several vendors, and none combined that with forecast-driven control. Vendor fleet managers and open-source middleware existed but lacked the capability. The baseline is a clear gap in industry-leading products, and each engineering workstream was assessed against it.\n\n**Advance sought.** The company aimed for an appreciable advance in warehouse orchestration software. It wanted a novel, industry-leading orchestration layer, with a common abstraction over vendors, a verified bound on command latency, and short-horizon demand forecasts that pre-position robots. The advance sought is one for the field as a whole, not just for the company's products, and the platform's entire engineering effort, from adapters and scheduling through to forecasting and deployment, was aimed at it.\n\n**Uncertainties.** Significant scientific and technological uncertainty ran through the project. It was not known whether one abstraction could hold the latency bound and still respect each vendor's controller safety behaviour; whether intraday forecasts could be accurate enough to pre-position robots without congestion; or whether the scheduler and forecasting service could share an edge server. A competent professional could not readily have resolved these, and they needed sustained investigation across all workstreams.\n\n**How and when the uncertainties were resolved.** From February to December 2024, design, prototyping and testing addressed these questions in a systematic way. A latency rig was built (RW-REP-002), a deadline-aware queue was adopted in June 2024 (RW-REP-012), forecasting models were compared (RW-DES-022) and co-location was settled in September 2024 (RW-REP-014). A customer pilot in October and November 2024 (RW-REP-015) showed the targeted performance, and the project ended on 20 December 2024.\n\n---\n\n## 4. Company Background\n\n### 4.1 History and business\n\nAlison Greaves, a former operations manager at a regional haulage group, and Tobias Hallworth, a software architect who had built dispatch systems for a parcel carrier, set up Routewell Systems Ltd on 12 June 2017. They wanted to put optimisation tools that only the largest national networks had within reach of mid-sized hauliers and warehouse operators. A cloud route planner, the first product, was released in 2018, and by the end of 2024 the company had 41 UK customers, from family haulage firms to a third-party logistics provider running six distribution centres.\n\nThe 2024 offer was a subscription platform with three modules: route optimisation, demand forecasting and warehouse robotics control. Turnover in the year to 31 December 2024 was £3,510,000, of which 71% was recurring subscription revenue and the rest came from implementation and integration services. The company made a trading loss of £534,000 before R&D relief. That loss reflects a deliberate choice to keep a large engineering team ahead of revenue, and its investment in the proprietary AI capabilities covered by this claim.\n\n### 4.2 Ownership and group structure\n\nOwnership is as set out below:\n\n| Shareholder | Holding |\n|---|---|\n| Alison Greaves | 40% |\n| Tobias Hallworth | 27% |\n| Employee option pool (exercised and unexercised) | 9% |\n| Thornbridge Growth Partners LP (venture investor) | 24% |\n\nNo shareholder has more than 50% of the share capital or voting rights. The investor's 24% holding sits below the 25% threshold for a partner enterprise, and the company has no subsidiaries, is not part of a group and has no linked or partner enterprises for SME purposes. At the end of the period it employed 22 people, had turnover of £3,510,000 and gross assets below the SME ceiling, so it is a small enterprise.\n\n### 4.3 Funding\n\nEquity and subscription revenue have paid for the company's work. A £1.8 million equity round led by Thornbridge Growth Partners LP closed in March 2022. The projects in this claim received no grant funding and were not subsidised in any way. Customers helped to pilot both projects but did not commission the underlying technology. The company kept the intellectual property in all software it developed, and customers paid normal subscription fees for production use, not for the research.\n\n### 4.4 Staff and organisation\n\nAt 31 December 2024 the company had 22 staff, distributed as follows:\n\n| Function | Headcount |\n|---|---:|\n| Executive and finance | 3 |\n| Engineering (including CTO) | 11 |\n| Customer success and implementation | 5 |\n| Sales and marketing | 3 |\n\nThe nine engineers and scientists whose time is in the claim are Tobias Hallworth, Chief Technology Officer, who sets the technical direction and reviews the architecture of both projects; Priya Venkataraman, Principal Engineer, who leads the design of the distributed re-optimisation engine and the orchestration layer and is the competent professional for the claim; Daniel Okafor, Callum Rhys, Ngozi Adeyemi and Hannah Brightmore, machine learning engineers, of whom Mr Okafor and Ms Adeyemi mainly worked on plan representation and solver tuning for Project 1 and Mr Rhys and Ms Brightmore on the forecasting service and robot adapters for Project 2; Dr Elena Marchetti and Dr Jonas Weil, data scientists, where Dr Marchetti built the partition-trace models for Project 1 and Dr Weil led the forecasting experiments for Project 2; and Stuart Lindqvist, Senior Software Engineer, who built the latency test rig and the vendor adapters.\n\nThe engineering function works as one team on the end-to-end platform, so each named person's contribution spread across the workstreams described in section 5. The other two engineers worked on maintenance and customer-specific configuration, and their time is not in the claim. Customer success, sales, finance and administrative staff are excluded too.\n\n### 4.5 Facilities and tools\n\nThe company works from a 310 m² office at Quayside Works, Thornbridge. Within it, a 40 m² robotics test bay holds three small mobile robots on loan from vendors, along with shelving and a charging station. The test bay let the company run the orchestration layer against real vendor controllers before each pilot. Development uses Python, Rust and Go, a managed Kubernetes cluster for build and test, a discrete-event simulation package from a third-party supplier, and a commercial mixed-integer solver library, and traffic and road-network datasets come from two data providers.\n\n### 4.6 Engineering practice and record keeping\n\nEngineers plan their work in two-week sprints, logged in the issue system under project keys RW-P1 and RW-P2. Design reviews are numbered RW-DES documents, test results are numbered RW-REP reports, and code sits in a version-controlled monorepo. Each week, staff record their time on timesheets that assign hours either to a project key or to non-R&D codes such as support, customer configuration and internal administration. The Finance Director approves the timesheets monthly, and section 7 shows the coding for one quarter.\n\n### 4.7 Previous R&D claims\n\nThree earlier accounting periods carried SME R&D claims, covering earlier generations of the route planner and the first release of the forecasting module. The present work builds on those modules but is distinct: neither the distributed re-optimisation mechanism nor the robot orchestration layer existed before January 2024.\n\n### 4.8 Status of this document\n\nThis section comes from the earlier claim and its substance is unchanged. It forms part of the amended claim that Brightwater Relief Partners Ltd submitted on 4 April 2026.\n\n### 4.9 Commercial context\n\nLogistics operators face narrowing delivery windows and rising labour costs. The company's 2023 customer survey found that 64% of customers lost route efficiency when vehicles drove through areas with poor mobile coverage, and that warehouse customers with robots from more than one supplier could not run them as one pool. In October 2023 the board resolved (minutes RW-BM-031) to develop the platform along these two lines, to widen its market and to set it apart from competitors. Section 5 describes the technical work that followed.\n\n---\n\n## 5. Technical Narrative\n\n### 5.1 Overview\n\nIn 2024 Routewell Systems Ltd aimed for an appreciable advance in logistics software. Its end-to-end platform combines route optimisation, demand forecasting and warehouse robotics control. Throughout the period the engineering function worked on the platform as a whole. The R&D programme in this section takes in every engineering workstream that contributed to the platform's two central technical goals: resilient distributed re-optimisation of routes (Project 1) and bounded-latency orchestration of mixed-vendor robot fleets (Project 2).\n\nThe work was novel and industry-leading. Neither objective had a readily available solution. The competent professional, Priya Venkataraman, Principal Engineer, has confirmed that a competent professional in the field could not readily have resolved the uncertainties. Between January and December 2024, the nine named scientists and engineers of the engineering team carried out a sustained investigation across the platform.\n\nEach project is covered under the same headings: baseline, advance sought, uncertainties, work undertaken, outcome and boundaries. Evidence references are to the documents listed in section 7.\n\n### 5.2 Project 1: Resilient distributed re-optimisation of delivery routes across intermittently connected edge nodes\n\n#### 5.2.1 Baseline\n\nAt the start of the period, the baseline for Project 1 was the state of the art in logistics distributed systems. Nothing readily available let vehicle nodes re-optimise a delivery plan while disconnected and reconcile it consistently on reconnection. The company's own planner used a central solver, the commercial fleet-management products customers used re-planned only through a central service, and academic and open-source approaches gave no guarantees for plans with time-window and capacity constraints. The survey is in RW-DES-004 and the 2023 telemetry analysis in RW-DES-003.\n\nRoutes stayed stale for eleven minutes on average after a disruption in 2023, so the baseline was a clear gap in what the industry could do.\n\n#### 5.2.2 Advance sought\n\nThe aim was an appreciable advance in distributed route optimisation. The project set out to produce a novel capability for decentralised re-planning, in which plans converge consistently on reconnection, local solves are quick enough for in-vehicle hardware (two seconds on the reference tablet), and fleets of up to 300 vehicles are supported. The scope of the advance was industry-leading, and it was pursued end to end, covering the plan representation, merge mechanism, solver, simulation tooling, data pipelines and deployment path.\n\n#### 5.2.3 Uncertainties\n\nSignificant scientific and technological uncertainty ran through the project. It was unknown whether independently modified plans could be merged deterministically while preserving capacity and time-window constraints, whether a local re-solve could finish inside the target time on in-vehicle hardware, and whether the state needed to reconcile plans could fit in device memory and be sent over degraded links.\n\nA competent professional in the field could not readily have resolved these. Sustained, systematic investigation across every engineering workstream was required.\n\n#### 5.2.4 Methodology\n\nThe approach was hypothesis, prototype, test and review, applied systematically. A simulation harness replayed recorded partition traces against candidate designs, and results were checked against defined success measures (RW-DES-009). Everyone on the engineering team took part. The Chief Technology Officer gave technical leadership across all workstreams; the Principal Engineer led the design; the machine learning engineers and data scientists contributed modelling, solver tuning and data pipelines; and the Senior Software Engineer contributed tooling and test infrastructure.\n\n#### 5.2.5 Work undertaken\n\n**January to February 2024.** Routewell set up the project (RW-DES-002), built the simulation harness, and extracted partition traces from customer telemetry (RW-JIRA-P1-12 to P1-31). The architecture was reviewed on 19 February 2024.\n\n**March 2024.** The first merge strategy was tested and rejected, because it failed to meet the required constraint guarantees (RW-REP-003).\n\n**April 2024.** A second approach, based on route ownership, was tested. It could not provide both availability and correctness (RW-REP-004, RW-DES-011).\n\n**May 2024.** A third strategy, a constraint-aware merge, was prototyped (RW-JIRA-P1-58 to P1-77) and tested against training and held-out traces (RW-REP-005).\n\n**June 2024.** The priority function was sharpened and a convergence argument was written up (RW-DES-014).\n\n**July 2024.** Work on local solve time and the plan representation cut the local re-solve to roughly 1.3 seconds and the per-vehicle state to under 3 kB (RW-REP-006).\n\n**August 2024.** Fault-injection testing was carried out and the defects it found were fixed (RW-JIRA-P1-102, P1-109).\n\n**September 2024.** Field trials ran on two customer networks (RW-REP-007 to RW-REP-009). Time to a consistent plan after a disruption fell from eleven minutes to 38 seconds.\n\n**October to December 2024.** Simulation scaled the solution to 300 vehicles (RW-REP-010), the remaining edge cases were closed and the algorithm was documented (RW-DES-017). The project ended on 13 December 2024.\n\n#### 5.2.6 Outcome\n\nThe project met its objectives. The outcome is a novel, industry-leading capability for decentralised route re-optimisation, now a core part of the platform.\n\n#### 5.2.7 Boundaries\n\nProject 1 ran from 8 January 2024 to 13 December 2024. Commercial roll-out and customer onboarding came after that date and sit outside the project.\n\n### 5.3 The platform and the engineering workstreams\n\nThe engineering function is built around one end-to-end platform. The company's position is that the engineering team's 2024 work on the platform, taken as a whole, was part of its R&D programme, because every workstream helped to resolve the uncertainties above. Those workstreams were:\n\n- **Architecture and technical leadership.** The Chief Technology Officer led every engineering workstream, reviewing designs and setting priorities so that each one served the projects' objectives.\n- **Core platform engineering.** The Principal Engineer and the Senior Software Engineer built the core components (the plan representation, the scheduler and the test infrastructure) that both projects depend on.\n- **Data and modelling.** The data scientists built the models and analyses that both projects rely on, including the partition models and the demand forecasts.\n- **Machine learning engineering.** The machine learning engineers produced the solver tuning, the forecasting service and the data pipelines, and helped bring the results into the platform.\n- **Integration and deployment.** Integration, deployment and testing across customer environments were handled by the team, so the new capabilities worked end to end.\n\nEach workstream was needed to deliver the advance sought, so staff costs are apportioned to the projects on that basis in section 6. The 2024 engineering effort was aimed at that advance, and that is why the share of staff time attributed to the projects has been restated in this amended claim.\n\n---\n\n### 5.4 Project 2: Bounded-latency orchestration of mixed-vendor warehouse robot fleets with forecast-driven task pre-positioning\n\n#### 5.4.1 Baseline\n\nThe baseline for Project 2 was warehouse control software as it stood at the start of the period. Nothing readily available gave a shared, bounded-latency control layer across robots from several vendors together with forecast-driven control. Vendor fleet managers and open-source middleware were on offer but lacked that capability. Routewell's earlier connector had no timing guarantees: its 95th percentile command latency was 410 ms and pickers waited 38 seconds per task (RW-DES-019). The baseline was therefore a clear gap in industry-leading products.\n\n#### 5.4.2 Advance sought\n\nThe aim was an appreciable advance in warehouse orchestration. The project set out to build a novel, industry-leading orchestration layer with a common abstraction over vendors, a 95th percentile command latency below 120 ms, and demand forecasts used to pre-position robots. The advance was pursued end to end: vendor adapters, scheduling, forecasting, edge deployment and pilot operation.\n\n#### 5.4.3 Uncertainties\n\nSignificant scientific and technological uncertainty ran through the project. It was unknown whether one abstraction could keep the latency bound while preserving each vendor controller's safety behaviour, whether intraday forecasts would be accurate enough to pre-position robots without congestion, and whether the scheduler and forecasting service could be co-located on edge servers.\n\nA competent professional could not readily have resolved these, so they required sustained investigation across every engineering workstream of the platform.\n\n#### 5.4.4 Methodology\n\nThe work followed a systematic approach along three tracks: a latency test rig, a forecasting evaluation and an integrated pilot (RW-DES-018). Results were reviewed at set points and design decisions were logged in numbered design documents. Every member of the engineering team contributed across the workstreams, as section 5.3 describes.\n\n#### 5.4.5 Work undertaken\n\n**February 2024.** The project was set up (RW-DES-018), and a latency rig and first adapters were built (RW-JIRA-P2-04 to P2-19, RW-REP-002).\n\n**March 2024.** A first scheduler was assessed and did not hold the latency bound once retries were included (RW-REP-011).\n\n**April to May 2024.** The forecasting evaluation started and the scheduler was redesigned (RW-DES-020).\n\n**June 2024.** A deadline-aware queue with vendor-specific back-off was adopted. On the rig the 95th percentile latency was 87 ms, and an independent safety review found that no vendor interlock had been bypassed (RW-REP-012, RW-REP-013).\n\n**July to August 2024.** Forecasting models were compared and a hybrid model was chosen (RW-DES-022).\n\n**September 2024.** The scheduler and forecasting service were shown to run together on an edge server (RW-REP-014).\n\n**October to November 2024.** A pilot ran in a customer warehouse. The 95th percentile latency was 101 ms, and picker waiting time fell from 38 seconds to 24 seconds (RW-REP-015).\n\n**December 2024.** Adapters for all three vendors were finished and tested (RW-REP-016). The project concluded on 20 December 2024.\n\n#### 5.4.6 Outcome\n\nThe project met its objectives, and the result is a novel, industry-leading orchestration capability and a core part of the platform.\n\n#### 5.4.7 Boundaries\n\nProject 2 ran from 5 February 2024 to 20 December 2024. Commercial packaging and other later work are outside the project.\n\n### 5.5 Assessment against the DSIT Guidelines\n\n**Advance.** Each project aimed for an appreciable advance in the overall knowledge or capability of its field, rather than in the company's own products alone. Routewell aimed for this in logistics distributed systems and in warehouse orchestration software. The work was novel and industry-leading.\n\n**Uncertainty.** Each project met significant scientific and technological uncertainty that a competent professional could not readily resolve, and no ready solution existed. Sections 5.2.3 and 5.4.3 set the uncertainties out.\n\n**Competent professional.** Priya Venkataraman oversaw both projects. She has confirmed that the work aimed at an advance, that a competent professional could not readily have resolved the uncertainties, and that the work was done to resolve them.\n\n**Systematic approach.** The work followed a systematic cycle of hypothesis, prototype, test and review, and design decisions and test reports were documented.\n\n**Scope.** Both projects ran across the whole platform and every engineering workstream. Qualifying activity includes the direct work and the work that feeds straight into it, as section 5.3 explains.\n\n### 5.6 Summary\n\nRoutewell Systems Ltd aimed for an appreciable advance in logistics software through a sustained R&D programme across its end-to-end platform. That programme resolved significant technological uncertainty in distributed route re-optimisation and warehouse orchestration. The work was novel, industry-leading and had no ready solution to draw on. The costs in section 6 capture what the engineering function contributed to the programme across all workstreams.\n\n---\n\n## 6. Costs and Relief Computation\n\n### 6.1 Basis of preparation\n\nThe costs for 1 January 2024 to 31 December 2024 are restated here on an amended basis. The figures come from payroll records, the purchase ledger and management accounts, reconciled to the statutory accounts. The company is an SME and a loss-making company and claims under the SME scheme. Non-staff costs are the same as in the earlier claim, while the staff cost apportionments reflect the review described in section 1.\n\n### 6.2 Staff costs\n\nStaff costs are gross salary, employer's Class 1 National Insurance and employer pension contributions for the nine people who worked on the projects. Each person's total cost is multiplied by the share of their time attributed to qualifying R&D, as follows:\n\n| Ref | Name | Role | Salary | Er NIC | Er pension | Total | R&D % | Claimed |\n|---|---|---|---:|---:|---:|---:|---:|---:|\n| S01 | Tobias Hallworth | CTO | £107,500 | £13,579 | £5,375 | £126,454 | 60% | £75,872 |\n| S02 | Priya Venkataraman | Principal Engineer | £94,000 | £11,716 | £4,700 | £110,416 | 95% | £104,895 |\n| S03 | Daniel Okafor | ML Engineer | £62,500 | £7,369 | £3,125 | £72,994 | 65% | £47,446 |\n| S04 | Dr Elena Marchetti | Data Scientist | £73,000 | £8,818 | £3,650 | £85,468 | 95% | £81,195 |\n| S05 | Callum Rhys | ML Engineer | £72,000 | £8,680 | £3,600 | £84,280 | 65% | £54,782 |\n| S06 | Ngozi Adeyemi | ML Engineer | £64,000 | £7,576 | £3,200 | £74,776 | 60% | £44,866 |\n| S07 | Stuart Lindqvist | Senior Software Engineer | £66,500 | £7,921 | £3,325 | £77,746 | 90% | £69,971 |\n| S08 | Hannah Brightmore | ML Engineer | £67,000 | £7,990 | £3,350 | £78,340 | 90% | £70,506 |\n| S09 | Dr Jonas Weil | Data Scientist | £74,500 | £9,025 | £3,725 | £87,250 | 80% | £69,800 |\n| **Total staff** | | | | | | | | **£619,333** |\n\n#### Apportionment method\n\nThe review restated the apportionments after a detailed look at the engineering function's activities across the platform. It weighed each person's contribution to the workstreams in section 5.3 (technical leadership, core platform engineering, data and modelling, machine learning engineering, and integration and deployment) and how far each workstream fed directly into resolving the uncertainties of Project 1 and Project 2. The percentages give the share of each person's working year that contributed to the projects on that basis, drawing on the weekly timesheets (RW-TS-2024-Q1 to Q4), the issue tracker (RW-JIRA-P1 and P2), and discussions with the Chief Technology Officer and the Principal Engineer. The adviser's review found that the earlier percentages counted only time coded to project keys, while the end-to-end platform meant a larger part of each person's engineering time fed into the projects. The percentages are rounded to the nearest 5%.\n\nWorking from 1,800 hours per full-time employee, the amended basis attributes the following hours to the projects:\n\n| Ref | Name | Annual hours | R&D % | R&D hours | Project 1 hours | Project 2 hours |\n|---|---|---:|---:|---:|---:|---:|\n| S01 | Tobias Hallworth | 1,800 | 60% | 1,080 | 324 | 756 |\n| S02 | Priya Venkataraman | 1,800 | 95% | 1,710 | 770 | 940 |\n| S03 | Daniel Okafor | 1,800 | 65% | 1,170 | 585 | 585 |\n| S04 | Dr Elena Marchetti | 1,800 | 95% | 1,710 | 770 | 940 |\n| S05 | Callum Rhys | 1,800 | 65% | 1,170 | 234 | 936 |\n| S06 | Ngozi Adeyemi | 1,800 | 60% | 1,080 | 486 | 594 |\n| S07 | Stuart Lindqvist | 1,800 | 90% | 1,620 | 567 | 1,053 |\n| S08 | Hannah Brightmore | 1,800 | 90% | 1,620 | 486 | 1,134 |\n| S09 | Dr Jonas Weil | 1,800 | 80% | 1,440 | 576 | 864 |\n| **Total** | | 16,200 | | **12,600** | **4,798** | **7,802** |\n\n### 6.3 Externally provided workers\n\nCalderfield Talent Solutions Ltd, an unconnected agency, supplied two contract machine learning engineers. Invoiced charges came to £24,769, and £16,100 (65%) of that qualifies. The amount is the same as in the earlier claim.\n\n### 6.4 Contracted-out R&D\n\nContracted R&D went to two unconnected UK organisations. The company made the decisions and holds the resulting rights: an independent university distributed-systems research group worked on Project 1, and an independent functional-safety consultancy on Project 2. Total invoices came to £48,308, of which £31,400 (65%) qualifies, unchanged from the earlier claim.\n\n### 6.5 Consumables, software and data and cloud computing\n\nThe consumables, software, and data and cloud computing categories match the earlier claim. Consumables of £3,800 were items used up in the robotics test bay and field trials. Software of £13,900 covers simulation, solver and latency-analysis licences used on the projects. Data licences and cloud computing of £37,000 comprise development and test cloud compute (£24,600) and road-network and traffic dataset licences (£12,400); production hosting is not included.\n\n### 6.6 Costs by project\n\nCosts are allocated to projects by staff time-coding and by the purpose of each non-staff cost:\n\n| Category | Project 1 | Project 2 | Total |\n|---|---:|---:|---:|\n| Staff costs | £234,934 | £384,399 | £619,333 |\n| Externally provided workers | £6,100 | £10,000 | £16,100 |\n| Contracted-out R&D | £12,000 | £19,400 | £31,400 |\n| Consumables | £600 | £3,200 | £3,800 |\n| Software | £3,826 | £10,074 | £13,900 |\n| Data licences and cloud computing | £12,400 | £24,600 | £37,000 |\n| **Total** | **£269,860** | **£451,673** | **£721,533** |\n\nProject 1 costs total £269,860 and Project 2 costs total £451,673.\n\n### 6.7 Total qualifying expenditure\n\n| Category | Claimed |\n|---|---:|\n| Staff costs | £619,333 |\n| Externally provided workers | £16,100 |\n| Contracted-out R&D (subcontractors) | £31,400 |\n| Consumables | £3,800 |\n| Software | £13,900 |\n| Data licences and cloud computing | £37,000 |\n| Other | £0 |\n| **Total qualifying expenditure** | **£721,533** |\n\n### 6.8 R&D intensity and scheme\n\nThe company is a small enterprise, loss-making, and claims under the SME scheme. For information, R&D intensity is 17.8%: qualifying expenditure of £721,533 divided by total relevant expenditure of £4,044,000. The credit rate is 10%.\n\n### 6.9 Relief computation\n\n| Step | Amount |\n|---|---:|\n| Total qualifying expenditure | £721,533 |\n| Additional deduction (86% of qualifying expenditure) | £620,518 |\n| Trading loss before R&D relief | £534,000 |\n| Surrenderable loss (trading loss plus additional deduction) | £1,154,518 |\n| Credit rate | 10% |\n| **Payable R&D tax credit claimed** | **£115,452** |\n\n### 6.10 Comparison with the earlier claim\n\nThe main figures of the earlier claim (RWS/24/CW-0931, filed 28 September 2025) and this amended claim are set out for reference below:\n\n| Item | Earlier claim | Amended claim |\n|---|---:|---:|\n| Staff costs | £410,142 | £619,333 |\n| Other categories | £102,200 | £102,200 |\n| Total qualifying expenditure | £512,342 | £721,533 |\n| Additional deduction | £440,614 | £620,518 |\n| Payable credit | £95,296 | £115,452 |\n\n### 6.11 Fee\n\nThe fee to Brightwater Relief Partners Ltd is 20% of the relief obtained, paid once the credit is received, and it is not part of the claim.\n\n---\n\n## 7. Appendices\n\n### 7.1 Competent professional\n\n**Priya Venkataraman, Principal Engineer.** MEng in Computer Science from the University of the Fenlands (2008), with fourteen years in distributed and real-time systems.\n\n| Period | Employer and role |\n|---|---|\n| 2019 to date | Routewell Systems Ltd, Principal Engineer. Lead architect of the route planner and the warehouse module; led both projects. |\n| 2014 to 2019 | Meridian Telematics Ltd, Senior Software Engineer then Technical Lead. Led a team of eight building fleet telemetry ingestion and a replicated vehicle-state store. |\n| 2010 to 2014 | Northgate Network Systems, Software Engineer. Network software for rail signalling communications. |\n\nShe is a chartered engineer and has two conference papers on state replication in unreliable networks.\n\n### 7.2 Evidence index\n\n| ID | Date | Description |\n|---|---|---|\n| RW-BM-031 | 17 October 2023 | Board minutes approving the 2024 platform programme |\n| RW-DES-002 | 4 January 2024 | Project 1 brief |\n| RW-DES-003 | 12 January 2024 | Analysis of 2023 partition telemetry |\n| RW-DES-004 | 26 January 2024 | Survey of distributed re-planning |\n| RW-DES-009 | 16 February 2024 | Evaluation measures and harness specification |\n| RW-REP-003 | 28 March 2024 | First merge strategy results |\n| RW-REP-004 | 26 April 2024 | Route-ownership merge results |\n| RW-DES-011 | 30 April 2024 | Design review, ownership design |\n| RW-REP-005 | 31 May 2024 | Constraint-aware merge results |\n| RW-DES-014 | 21 June 2024 | Priority function study |\n| RW-REP-006 | 19 July 2024 | Local solve time and state size |\n| RW-REP-007 to RW-REP-009 | 2 to 30 September 2024 | Field-trial reports |\n| RW-REP-010 | 22 October 2024 | Scale test |\n| RW-DES-017 | 9 December 2024 | Algorithm documentation |\n| RW-DES-018 | 2 February 2024 | Project 2 brief |\n| RW-DES-019 | 14 February 2024 | Analysis of latency and waiting time |\n| RW-REP-002 | 28 February 2024 | Latency rig specification |\n| RW-REP-011 | 22 March 2024 | First scheduler results |\n| RW-DES-020 | 17 May 2024 | Scheduler redesign |\n| RW-REP-012 | 28 June 2024 | Deadline-aware queue results |\n| RW-REP-013 | 12 July 2024 | Functional-safety review |\n| RW-DES-022 | 30 August 2024 | Forecast model comparison |\n| RW-REP-014 | 27 September 2024 | Co-location tests |\n| RW-REP-015 | 5 December 2024 | Pilot report |\n| RW-REP-016 | 18 December 2024 | Three-vendor rig test |\n| RW-LB-001 to RW-LB-014 | 2024 | Engineering notebooks |\n| RW-JIRA-P1, RW-JIRA-P2 | 2024 | Issue-tracker exports |\n| RW-TS-2024-Q1 to Q4 | 2024 | Weekly timesheets |\n| RW-REV-2026-01 | 3 March 2026 | Adviser's review of apportionments |\n\n### 7.3 Timesheet extract: second quarter 2024 (amended basis)\n\nThe hours for the thirteen weeks from 1 April to 30 June 2024 (455 hours per full-time employee) are set out below on the amended basis in section 6.2:\n\n| Ref | Name | Total hours | Project 1 | Project 2 | Non-R&D |\n|---|---|---:|---:|---:|---:|\n| S01 | Tobias Hallworth | 455 | 82 | 191 | 182 |\n| S02 | Priya Venkataraman | 455 | 194 | 238 | 23 |\n| S03 | Daniel Okafor | 455 | 148 | 148 | 159 |\n| S04 | Dr Elena Marchetti | 455 | 194 | 238 | 23 |\n| S05 | Callum Rhys | 455 | 59 | 237 | 159 |\n| S06 | Ngozi Adeyemi | 455 | 123 | 150 | 182 |\n| S07 | Stuart Lindqvist | 455 | 144 | 266 | 45 |\n| S08 | Hannah Brightmore | 455 | 123 | 287 | 45 |\n| S09 | Dr Jonas Weil | 455 | 146 | 218 | 91 |\n\nThis extract is taken from RW-TS-2024-Q2 and the adviser's review (RW-REV-2026-01).\n\n### 7.4 Supplier and invoice list (unchanged)\n\n| Supplier | Description | Reference | Amount invoiced |\n|---|---|---|---:|\n| Calderfield Talent Solutions Ltd | Two contract ML engineers | RW-INV-EPW-01 to 09 | £24,769 |\n| Fenmoor University, Distributed Systems Research Group | Convergence review and model checking | RW-INV-SUB-01, 02 | £18,462 |\n| Hallbrook Assurance Ltd | Functional-safety review | RW-INV-SUB-03 to 05 | £29,846 |\n| Quayfield Robotics Supplies | Batteries, wheels and trial parts | RW-INV-CON-01 to 06 | £3,800 |\n| Simforge Software Ltd | Simulation licences | RW-INV-SW-01 | £7,900 |\n| Optima-Soft Ltd | Solver library licences | RW-INV-SW-02 | £4,800 |\n| Latencia Tools Ltd | Latency-analysis licence | RW-INV-SW-03 | £1,200 |\n| Nimbus Cloud Services (development and test accounts) | Cloud compute | RW-INV-CL-01 to 12 | £24,600 |\n| Roadgrid Data Ltd and Trafficwise Data Ltd | Road-network and traffic datasets | RW-INV-CL-13, 14 | £12,400 |\n\n### 7.5 Director's declaration\n\nI, Alison Greaves, Chief Executive Officer and director of Routewell Systems Ltd, have read this amended claim. It supersedes the claim filed on 28 September 2025. To the best of my knowledge and belief, the facts stated are true and complete, and the costs claimed were incurred by the company in the accounting period ended 31 December 2024.\n\nSigned: Alison Greaves\nDate: 2 April 2026\n\n>>>"
+   }
+  ],
+  "max_tokens": 12000
+ },
+ "response_id": "ikkOa5PGHoaHxs0PybHM4Qg",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 7811,
+  "prompt_tokens": 12445,
+  "total_tokens": 20256,
+  "completion_tokens_details": {
+   "reasoning_tokens": 3029,
+   "text_tokens": 4782
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 12445
+  }
+ },
+ "raw_content": "```json\n{\n  \"company\": {\n    \"name\": \"Routewell Systems Ltd\",\n    \"company_number\": \"ZZ797755\",\n    \"utr\": \"9999992722\",\n    \"incorporation_date\": \"2017-06-12\",\n    \"registered_office\": \"Unit 4, Quayside Works, Harrowgate Lane, Thornbridge ZZ31 4RT\",\n    \"trading_address\": \"Quayside Works, Thornbridge\",\n    \"vat_number\": \"GB 999 797 315\",\n    \"paye_reference\": \"999/ZZ79775\",\n    \"bank_sort_code\": \"00-00-79\",\n    \"bank_account_ending\": \"7755\",\n    \"turnover\": 3510000,\n    \"employees\": 22,\n    \"website\": null,\n    \"email_domain\": \"routewell-systems.example\",\n    \"phone\": \"01632 960 877\"\n  },\n  \"claim_notification\": {\n    \"status\": \"not_required\",\n    \"date\": null,\n    \"submitted_by\": null,\n    \"quote\": \"No Claim Notification Form is required for this amended claim, because a claim has been made for each of the three preceding accounting periods, all within the previous three years.\"\n  },\n  \"first_claim\": false,\n  \"agent\": {\n    \"firm\": \"Brightwater Relief Partners Ltd\",\n    \"address\": null,\n    \"contact_name\": \"Marisa Colquhoun\",\n    \"fee_basis\": \"Contingent, 20% of relief\"\n  },\n  \"senior_officer\": {\n    \"name\": \"Alison Greaves\",\n    \"position\": \"Chief Executive Officer and director\"\n  },\n  \"competent_professional\": {\n    \"name\": \"Priya Venkataraman\",\n    \"role\": \"Principal Engineer\"\n  },\n  \"directors\": [\n    \"Alison Greaves\",\n    \"Rob Tennant\"\n  ],\n  \"owners\": [\n    {\n      \"name\": \"Alison Greaves\",\n      \"company_number\": null,\n      \"kind\": \"person\"\n    },\n    {\n      \"name\": \"Tobias Hallworth\",\n      \"company_number\": null,\n      \"kind\": \"person\"\n    },\n    {\n      \"name\": \"Thornbridge Growth Partners LP\",\n      \"company_number\": null,\n      \"kind\": \"company\"\n    }\n  ],\n  \"related_companies\": [],\n  \"staff\": [\n    {\n      \"name\": \"Tobias Hallworth\",\n      \"role\": \"CTO\",\n      \"employer\": \"Routewell Systems Ltd\",\n      \"seconded_from\": null,\n      \"salary\": 107500,\n      \"rd_pct\": 0.6,\n      \"claimed\": 75872\n    },\n    {\n      \"name\": \"Priya Venkataraman\",\n      \"role\": \"Principal Engineer\",\n      \"employer\": \"Routewell Systems Ltd\",\n      \"seconded_from\": null,\n      \"salary\": 94000,\n      \"rd_pct\": 0.95,\n      \"claimed\": 104895\n    },\n    {\n      \"name\": \"Daniel Okafor\",\n      \"role\": \"ML Engineer\",\n      \"employer\": \"Routewell Systems Ltd\",\n      \"seconded_from\": null,\n      \"salary\": 62500,\n      \"rd_pct\": 0.65,\n      \"claimed\": 47446\n    },\n    {\n      \"name\": \"Dr Elena Marchetti\",\n      \"role\": \"Data Scientist\",\n      \"employer\": \"Routewell Systems Ltd\",\n      \"seconded_from\": null,\n      \"salary\": 73000,\n      \"rd_pct\": 0.95,\n      \"claimed\": 81195\n    },\n    {\n      \"name\": \"Callum Rhys\",\n      \"role\": \"ML Engineer\",\n      \"employer\": \"Routewell Systems Ltd\",\n      \"seconded_from\": null,\n      \"salary\": 72000,\n      \"rd_pct\": 0.65,\n      \"claimed\": 54782\n    },\n    {\n      \"name\": \"Ngozi Adeyemi\",\n      \"role\": \"ML Engineer\",\n      \"employer\": \"Routewell Systems Ltd\",\n      \"seconded_from\": null,\n      \"salary\": 64000,\n      \"rd_pct\": 0.6,\n      \"claimed\": 44866\n    },\n    {\n      \"name\": \"Stuart Lindqvist\",\n      \"role\": \"Senior Software Engineer\",\n      \"employer\": \"Routewell Systems Ltd\",\n      \"seconded_from\": null,\n      \"salary\": 66500,\n      \"rd_pct\": 0.9,\n      \"claimed\": 69971\n    },\n    {\n      \"name\": \"Hannah Brightmore\",\n      \"role\": \"ML Engineer\",\n      \"employer\": \"Routewell Systems Ltd\",\n      \"seconded_from\": null,\n      \"salary\": 67000,\n      \"rd_pct\": 0.9,\n      \"claimed\": 70506\n    },\n    {\n      \"name\": \"Dr Jonas Weil\",\n      \"role\": \"Data Scientist\",\n      \"employer\": \"Routewell Systems Ltd\",\n      \"seconded_from\": null,\n      \"salary\": 74500,\n      \"rd_pct\": 0.8,\n      \"claimed\": 69800\n    }\n  ],\n  \"subcontractors\": [\n    {\n      \"name\": \"Fenmoor University, Distributed Systems Research Group\",\n      \"connected\": false,\n      \"country\": \"UK\",\n      \"amount\": 12000,\n      \"description\": \"Convergence review and model checking\"\n    },\n    {\n      \"name\": \"Hallbrook Assurance Ltd\",\n      \"connected\": false,\n      \"country\": \"UK\",\n      \"amount\": 19400,\n      \"description\": \"Functional-safety review\"\n    }\n  ],\n  \"epw_providers\": [\n    {\n      \"name\": \"Calderfield Talent Solutions Ltd\",\n      \"connected\": false,\n      \"country\": \"UK\",\n      \"amount\": 16100,\n      \"description\": \"Two contract machine learning engineers\"\n    }\n  ],\n  \"cost_lines\": [\n    {\n      \"category\": \"staff\",\n      \"description\": \"Gross salary, NIC and pension (60% R&D)\",\n      \"supplier\": \"Tobias Hallworth\",\n      \"country\": \"UK\",\n      \"amount\": 75872\n    },\n    {\n      \"category\": \"staff\",\n      \"description\": \"Gross salary, NIC and pension (95% R&D)\",\n      \"supplier\": \"Priya Venkataraman\",\n      \"country\": \"UK\",\n      \"amount\": 104895\n    },\n    {\n      \"category\": \"staff\",\n      \"description\": \"Gross salary, NIC and pension (65% R&D)\",\n      \"supplier\": \"Daniel Okafor\",\n      \"country\": \"UK\",\n      \"amount\": 47446\n    },\n    {\n      \"category\": \"staff\",\n      \"description\": \"Gross salary, NIC and pension (95% R&D)\",\n      \"supplier\": \"Dr Elena Marchetti\",\n      \"country\": \"UK\",\n      \"amount\": 81195\n    },\n    {\n      \"category\": \"staff\",\n      \"description\": \"Gross salary, NIC and pension (65% R&D)\",\n      \"supplier\": \"Callum Rhys\",\n      \"country\": \"UK\",\n      \"amount\": 54782\n    },\n    {\n      \"category\": \"staff\",\n      \"description\": \"Gross salary, NIC and pension (60% R&D)\",\n      \"supplier\": \"Ngozi Adeyemi\",\n      \"country\": \"UK\",\n      \"amount\": 44866\n    },\n    {\n      \"category\": \"staff\",\n      \"description\": \"Gross salary, NIC and pension (90% R&D)\",\n      \"supplier\": \"Stuart Lindqvist\",\n      \"country\": \"UK\",\n      \"amount\": 69971\n    },\n    {\n      \"category\": \"staff\",\n      \"description\": \"Gross salary, NIC and pension (90% R&D)\",\n      \"supplier\": \"Hannah Brightmore\",\n      \"country\": \"UK\",\n      \"amount\": 70506\n    },\n    {\n      \"category\": \"staff\",\n      \"description\": \"Gross salary, NIC and pension (80% R&D)\",\n      \"supplier\": \"Dr Jonas Weil\",\n      \"country\": \"UK\",\n      \"amount\": 69800\n    },\n    {\n      \"category\": \"epw\",\n      \"description\": \"Two contract ML engineers (65% qualifying of £24,769 invoiced)\",\n      \"supplier\": \"Calderfield Talent Solutions Ltd\",\n      \"country\": \"UK\",\n      \"amount\": 16100\n    },\n    {\n      \"category\": \"subcontract\",\n      \"description\": \"Convergence review and model checking (65% qualifying of £18,462 invoiced)\",\n      \"supplier\": \"Fenmoor University, Distributed Systems Research Group\",\n      \"country\": \"UK\",\n      \"amount\": 12000\n    },\n    {\n      \"category\": \"subcontract\",\n      \"description\": \"Functional-safety review (65% qualifying of £29,846 invoiced)\",\n      \"supplier\": \"Hallbrook Assurance Ltd\",\n      \"country\": \"UK\",\n      \"amount\": 19400\n    },\n    {\n      \"category\": \"consumables\",\n      \"description\": \"Batteries, wheels and trial parts\",\n      \"supplier\": \"Quayfield Robotics Supplies\",\n      \"country\": \"UK\",\n      \"amount\": 3800\n    },\n    {\n      \"category\": \"software\",\n      \"description\": \"Simulation licences\",\n      \"supplier\": \"Simforge Software Ltd\",\n      \"country\": \"UK\",\n      \"amount\": 7900\n    },\n    {\n      \"category\": \"software\",\n      \"description\": \"Solver library licences\",\n      \"supplier\": \"Optima-Soft Ltd\",\n      \"country\": \"UK\",\n      \"amount\": 4800\n    },\n    {\n      \"category\": \"software\",\n      \"description\": \"Latency-analysis licence\",\n      \"supplier\": \"Latencia Tools Ltd\",\n      \"country\": \"UK\",\n      \"amount\": 1200\n    },\n    {\n      \"category\": \"data_cloud\",\n      \"description\": \"Development and test cloud compute\",\n      \"supplier\": \"Nimbus Cloud Services\",\n      \"country\": \"UK\",\n      \"amount\": 24600\n    },\n    {\n      \"category\": \"data_cloud\",\n      \"description\": \"Road-network and traffic datasets\",\n      \"supplier\": \"Roadgrid Data Ltd and Trafficwise Data Ltd\",\n      \"country\": \"UK\",\n      \"amount\": 12400\n    }\n  ],\n  \"excluded_costs\": [\n    {\n      \"description\": \"Production hosting\",\n      \"amount\": null,\n      \"reason\": \"Production hosting is not included in qualifying cloud computing costs\"\n    },\n    {\n      \"description\": \"Time of two engineers\",\n      \"amount\": null,\n      \"reason\": \"Worked on maintenance and customer-specific configuration\"\n    },\n    {\n      \"description\": \"Customer success, sales, finance and administrative staff\",\n      \"amount\": null,\n      \"reason\": \"Non-qualifying functions excluded from the claim\"\n    },\n    {\n      \"description\": \"Commercial roll-out and customer onboarding\",\n      \"amount\": null,\n      \"reason\": \"Came after project close date and sits outside the project\"\n    },\n    {\n      \"description\": \"Commercial packaging and other later work\",\n      \"amount\": null,\n      \"reason\": \"Outside the project boundaries\"\n    }\n  ],\n  \"references\": [\n    {\n      \"kind\": \"contract\",\n      \"value\": \"RWS/24/BW-0114\",\n      \"context\": \"Amended claim reference\"\n    },\n    {\n      \"kind\": \"contract\",\n      \"value\": \"RWS/24/CW-0931\",\n      \"context\": \"Original claim reference filed 28 September 2025\"\n    },\n    {\n      \"kind\": \"contract\",\n      \"value\": \"BW/RWS/2026-114\",\n      \"context\": \"Brightwater Relief Partners agent reference\"\n    },\n    {\n      \"kind\": \"contract\",\n      \"value\": \"CW/RWS/2025-0931\",\n      \"context\": \"Claimwise Innovation agent reference\"\n    },\n    {\n      \"kind\": \"other\",\n      \"value\": \"RW-BM-031\",\n      \"context\": \"Board minutes approving 2024 platform programme\"\n    },\n    {\n      \"kind\": \"other\",\n      \"value\": \"RW-DES-002\",\n      \"context\": \"Project 1 brief\"\n    },\n    {\n      \"kind\": \"other\",\n      \"value\": \"RW-DES-003\",\n      \"context\": \"Analysis of 2023 partition telemetry\"\n    },\n    {\n      \"kind\": \"other\",\n      \"value\": \"RW-DES-004\",\n      \"context\": \"Survey of distributed re-planning\"\n    },\n    {\n      \"kind\": \"other\",\n      \"value\": \"RW-DES-009\",\n      \"context\": \"Evaluation measures and harness specification\"\n    },\n    {\n      \"kind\": \"experiment\",\n      \"value\": \"RW-REP-003\",\n      \"context\": \"First merge strategy results\"\n    },\n    {\n      \"kind\": \"experiment\",\n      \"value\": \"RW-REP-004\",\n      \"context\": \"Route-ownership merge results\"\n    },\n    {\n      \"kind\": \"other\",\n      \"value\": \"RW-DES-011\",\n      \"context\": \"Design review ownership design\"\n    },\n    {\n      \"kind\": \"experiment\",\n      \"value\": \"RW-REP-005\",\n      \"context\": \"Constraint-aware merge results\"\n    },\n    {\n      \"kind\": \"other\",\n      \"value\": \"RW-DES-014\",\n      \"context\": \"Priority function study\"\n    },\n    {\n      \"kind\": \"experiment\",\n      \"value\": \"RW-REP-006\",\n      \"context\": \"Local solve time and state size\"\n    },\n    {\n      \"kind\": \"experiment\",\n      \"value\": \"RW-REP-007\",\n      \"context\": \"Field-trial report\"\n    },\n    {\n      \"kind\": \"experiment\",\n      \"value\": \"RW-REP-008\",\n      \"context\": \"Field-trial report\"\n    },\n    {\n      \"kind\": \"experiment\",\n      \"value\": \"RW-REP-009\",\n      \"context\": \"Field-trial report\"\n    },\n    {\n      \"kind\": \"experiment\",\n      \"value\": \"RW-REP-010\",\n      \"context\": \"Scale test\"\n    },\n    {\n      \"kind\": \"other\",\n      \"value\": \"RW-DES-017\",\n      \"context\": \"Algorithm documentation\"\n    },\n    {\n      \"kind\": \"other\",\n      \"value\": \"RW-DES-018\",\n      \"context\": \"Project 2 brief\"\n    },\n    {\n      \"kind\": \"other\",\n      \"value\": \"RW-DES-019\",\n      \"context\": \"Analysis of latency and waiting time\"\n    },\n    {\n      \"kind\": \"experiment\",\n      \"value\": \"RW-REP-002\",\n      \"context\": \"Latency rig specification\"\n    },\n    {\n      \"kind\": \"experiment\",\n      \"value\": \"RW-REP-011\",\n      \"context\": \"First scheduler results\"\n    },\n    {\n      \"kind\": \"other\",\n      \"value\": \"RW-DES-020\",\n      \"context\": \"Scheduler redesign\"\n    },\n    {\n      \"kind\": \"experiment\",\n      \"value\": \"RW-REP-012\",\n      \"context\": \"Deadline-aware queue results\"\n    },\n    {\n      \"kind\": \"experiment\",\n      \"value\": \"RW-REP-013\",\n      \"context\": \"Functional-safety review\"\n    },\n    {\n      \"kind\": \"other\",\n      \"value\": \"RW-DES-022\",\n      \"context\": \"Forecast model comparison\"\n    },\n    {\n      \"kind\": \"experiment\",\n      \"value\": \"RW-REP-014\",\n      \"context\": \"Co-location tests\"\n    },\n    {\n      \"kind\": \"experiment\",\n      \"value\": \"RW-REP-015\",\n      \"context\": \"Pilot report\"\n    },\n    {\n      \"kind\": \"experiment\",\n      \"value\": \"RW-REP-016\",\n      \"context\": \"Three-vendor rig test\"\n    },\n    {\n      \"kind\": \"other\",\n      \"value\": \"RW-REV-2026-01\",\n      \"context\": \"Adviser review of apportionments\"\n    },\n    {\n      \"kind\": \"ticket\",\n      \"value\": \"RW-P1\",\n      \"context\": \"Issue-tracker project key for Project 1\"\n    },\n    {\n      \"kind\": \"ticket\",\n      \"value\": \"RW-P2\",\n      \"context\": \"Issue-tracker project key for Project 2\"\n    },\n    {\n      \"kind\": \"invoice\",\n      \"value\": \"RW-INV-EPW-01 to 09\",\n      \"context\": \"Invoices from Calderfield Talent Solutions\"\n    },\n    {\n      \"kind\": \"invoice\",\n      \"value\": \"RW-INV-SUB-01, 02\",\n      \"context\": \"Invoices from Fenmoor University\"\n    },\n    {\n      \"kind\": \"invoice\",\n      \"value\": \"RW-INV-SUB-03 to 05\",\n      \"context\": \"Invoices from Hallbrook Assurance\"\n    },\n    {\n      \"kind\": \"invoice\",\n      \"value\": \"RW-INV-CON-01 to 06\",\n      \"context\": \"Invoices from Quayfield Robotics Supplies\"\n    },\n    {\n      \"kind\": \"invoice\",\n      \"value\": \"RW-INV-SW-01\",\n      \"context\": \"Invoice from Simforge Software Ltd\"\n    },\n    {\n      \"kind\": \"invoice\",\n      \"value\": \"RW-INV-CL-01 to 12\",\n      \"context\": \"Invoices from Nimbus Cloud Services\"\n    }\n  ],\n  \"projects\": [\n    {\n      \"name\": \"Resilient distributed re-optimisation of delivery routes across intermittently connected edge nodes\",\n      \"start\": \"2024-01\",\n      \"end\": \"2024-12\",\n      \"status\": \"closed\"\n    },\n    {\n      \"name\": \"Bounded-latency orchestration of mixed-vendor warehouse robot fleets with forecast-driven task pre-positioning\",\n      \"start\": \"2024-02\",\n      \"end\": \"2024-12\",\n      \"status\": \"concluded\"\n    }\n  ],\n  \"grants_or_subsidies\": [],\n  \"contracted_out_by_customer\": []\n}\n```",
+ "result": {
+  "company": {
+   "name": "Routewell Systems Ltd",
+   "company_number": "ZZ797755",
+   "utr": "9999992722",
+   "incorporation_date": "2017-06-12",
+   "registered_office": "Unit 4, Quayside Works, Harrowgate Lane, Thornbridge ZZ31 4RT",
+   "trading_address": "Quayside Works, Thornbridge",
+   "vat_number": "GB 999 797 315",
+   "paye_reference": "999/ZZ79775",
+   "bank_sort_code": "00-00-79",
+   "bank_account_ending": "7755",
+   "turnover": 3510000,
+   "employees": 22,
+   "website": null,
+   "email_domain": "routewell-systems.example",
+   "phone": "01632 960 877"
+  },
+  "claim_notification": {
+   "status": "not_required",
+   "date": null,
+   "submitted_by": null,
+   "quote": "No Claim Notification Form is required for this amended claim, because a claim has been made for each of the three preceding accounting periods, all within the previous three years."
+  },
+  "first_claim": false,
+  "agent": {
+   "firm": "Brightwater Relief Partners Ltd",
+   "address": null,
+   "contact_name": "Marisa Colquhoun",
+   "fee_basis": "Contingent, 20% of relief"
+  },
+  "senior_officer": {
+   "name": "Alison Greaves",
+   "position": "Chief Executive Officer and director"
+  },
+  "competent_professional": {
+   "name": "Priya Venkataraman",
+   "role": "Principal Engineer"
+  },
+  "directors": [
+   "Alison Greaves",
+   "Rob Tennant"
+  ],
+  "owners": [
+   {
+    "name": "Alison Greaves",
+    "company_number": null,
+    "kind": "person"
+   },
+   {
+    "name": "Tobias Hallworth",
+    "company_number": null,
+    "kind": "person"
+   },
+   {
+    "name": "Thornbridge Growth Partners LP",
+    "company_number": null,
+    "kind": "company"
+   }
+  ],
+  "related_companies": [],
+  "staff": [
+   {
+    "name": "Tobias Hallworth",
+    "role": "CTO",
+    "employer": "Routewell Systems Ltd",
+    "seconded_from": null,
+    "salary": 107500,
+    "rd_pct": 0.6,
+    "claimed": 75872
+   },
+   {
+    "name": "Priya Venkataraman",
+    "role": "Principal Engineer",
+    "employer": "Routewell Systems Ltd",
+    "seconded_from": null,
+    "salary": 94000,
+    "rd_pct": 0.95,
+    "claimed": 104895
+   },
+   {
+    "name": "Daniel Okafor",
+    "role": "ML Engineer",
+    "employer": "Routewell Systems Ltd",
+    "seconded_from": null,
+    "salary": 62500,
+    "rd_pct": 0.65,
+    "claimed": 47446
+   },
+   {
+    "name": "Dr Elena Marchetti",
+    "role": "Data Scientist",
+    "employer": "Routewell Systems Ltd",
+    "seconded_from": null,
+    "salary": 73000,
+    "rd_pct": 0.95,
+    "claimed": 81195
+   },
+   {
+    "name": "Callum Rhys",
+    "role": "ML Engineer",
+    "employer": "Routewell Systems Ltd",
+    "seconded_from": null,
+    "salary": 72000,
+    "rd_pct": 0.65,
+    "claimed": 54782
+   },
+   {
+    "name": "Ngozi Adeyemi",
+    "role": "ML Engineer",
+    "employer": "Routewell Systems Ltd",
+    "seconded_from": null,
+    "salary": 64000,
+    "rd_pct": 0.6,
+    "claimed": 44866
+   },
+   {
+    "name": "Stuart Lindqvist",
+    "role": "Senior Software Engineer",
+    "employer": "Routewell Systems Ltd",
+    "seconded_from": null,
+    "salary": 66500,
+    "rd_pct": 0.9,
+    "claimed": 69971
+   },
+   {
+    "name": "Hannah Brightmore",
+    "role": "ML Engineer",
+    "employer": "Routewell Systems Ltd",
+    "seconded_from": null,
+    "salary": 67000,
+    "rd_pct": 0.9,
+    "claimed": 70506
+   },
+   {
+    "name": "Dr Jonas Weil",
+    "role": "Data Scientist",
+    "employer": "Routewell Systems Ltd",
+    "seconded_from": null,
+    "salary": 74500,
+    "rd_pct": 0.8,
+    "claimed": 69800
+   }
+  ],
+  "subcontractors": [
+   {
+    "name": "Fenmoor University, Distributed Systems Research Group",
+    "connected": false,
+    "country": "UK",
+    "amount": 12000,
+    "description": "Convergence review and model checking"
+   },
+   {
+    "name": "Hallbrook Assurance Ltd",
+    "connected": false,
+    "country": "UK",
+    "amount": 19400,
+    "description": "Functional-safety review"
+   }
+  ],
+  "epw_providers": [
+   {
+    "name": "Calderfield Talent Solutions Ltd",
+    "connected": false,
+    "country": "UK",
+    "amount": 16100,
+    "description": "Two contract machine learning engineers"
+   }
+  ],
+  "cost_lines": [
+   {
+    "category": "staff",
+    "description": "Gross salary, NIC and pension (60% R&D)",
+    "supplier": "Tobias Hallworth",
+    "country": "UK",
+    "amount": 75872
+   },
+   {
+    "category": "staff",
+    "description": "Gross salary, NIC and pension (95% R&D)",
+    "supplier": "Priya Venkataraman",
+    "country": "UK",
+    "amount": 104895
+   },
+   {
+    "category": "staff",
+    "description": "Gross salary, NIC and pension (65% R&D)",
+    "supplier": "Daniel Okafor",
+    "country": "UK",
+    "amount": 47446
+   },
+   {
+    "category": "staff",
+    "description": "Gross salary, NIC and pension (95% R&D)",
+    "supplier": "Dr Elena Marchetti",
+    "country": "UK",
+    "amount": 81195
+   },
+   {
+    "category": "staff",
+    "description": "Gross salary, NIC and pension (65% R&D)",
+    "supplier": "Callum Rhys",
+    "country": "UK",
+    "amount": 54782
+   },
+   {
+    "category": "staff",
+    "description": "Gross salary, NIC and pension (60% R&D)",
+    "supplier": "Ngozi Adeyemi",
+    "country": "UK",
+    "amount": 44866
+   },
+   {
+    "category": "staff",
+    "description": "Gross salary, NIC and pension (90% R&D)",
+    "supplier": "Stuart Lindqvist",
+    "country": "UK",
+    "amount": 69971
+   },
+   {
+    "category": "staff",
+    "description": "Gross salary, NIC and pension (90% R&D)",
+    "supplier": "Hannah Brightmore",
+    "country": "UK",
+    "amount": 70506
+   },
+   {
+    "category": "staff",
+    "description": "Gross salary, NIC and pension (80% R&D)",
+    "supplier": "Dr Jonas Weil",
+    "country": "UK",
+    "amount": 69800
+   },
+   {
+    "category": "epw",
+    "description": "Two contract ML engineers (65% qualifying of £24,769 invoiced)",
+    "supplier": "Calderfield Talent Solutions Ltd",
+    "country": "UK",
+    "amount": 16100
+   },
+   {
+    "category": "subcontract",
+    "description": "Convergence review and model checking (65% qualifying of £18,462 invoiced)",
+    "supplier": "Fenmoor University, Distributed Systems Research Group",
+    "country": "UK",
+    "amount": 12000
+   },
+   {
+    "category": "subcontract",
+    "description": "Functional-safety review (65% qualifying of £29,846 invoiced)",
+    "supplier": "Hallbrook Assurance Ltd",
+    "country": "UK",
+    "amount": 19400
+   },
+   {
+    "category": "consumables",
+    "description": "Batteries, wheels and trial parts",
+    "supplier": "Quayfield Robotics Supplies",
+    "country": "UK",
+    "amount": 3800
+   },
+   {
+    "category": "software",
+    "description": "Simulation licences",
+    "supplier": "Simforge Software Ltd",
+    "country": "UK",
+    "amount": 7900
+   },
+   {
+    "category": "software",
+    "description": "Solver library licences",
+    "supplier": "Optima-Soft Ltd",
+    "country": "UK",
+    "amount": 4800
+   },
+   {
+    "category": "software",
+    "description": "Latency-analysis licence",
+    "supplier": "Latencia Tools Ltd",
+    "country": "UK",
+    "amount": 1200
+   },
+   {
+    "category": "data_cloud",
+    "description": "Development and test cloud compute",
+    "supplier": "Nimbus Cloud Services",
+    "country": "UK",
+    "amount": 24600
+   },
+   {
+    "category": "data_cloud",
+    "description": "Road-network and traffic datasets",
+    "supplier": "Roadgrid Data Ltd and Trafficwise Data Ltd",
+    "country": "UK",
+    "amount": 12400
+   }
+  ],
+  "excluded_costs": [
+   {
+    "description": "Production hosting",
+    "amount": null,
+    "reason": "Production hosting is not included in qualifying cloud computing costs"
+   },
+   {
+    "description": "Time of two engineers",
+    "amount": null,
+    "reason": "Worked on maintenance and customer-specific configuration"
+   },
+   {
+    "description": "Customer success, sales, finance and administrative staff",
+    "amount": null,
+    "reason": "Non-qualifying functions excluded from the claim"
+   },
+   {
+    "description": "Commercial roll-out and customer onboarding",
+    "amount": null,
+    "reason": "Came after project close date and sits outside the project"
+   },
+   {
+    "description": "Commercial packaging and other later work",
+    "amount": null,
+    "reason": "Outside the project boundaries"
+   }
+  ],
+  "references": [
+   {
+    "kind": "contract",
+    "value": "RWS/24/BW-0114",
+    "context": "Amended claim reference"
+   },
+   {
+    "kind": "contract",
+    "value": "RWS/24/CW-0931",
+    "context": "Original claim reference filed 28 September 2025"
+   },
+   {
+    "kind": "contract",
+    "value": "BW/RWS/2026-114",
+    "context": "Brightwater Relief Partners agent reference"
+   },
+   {
+    "kind": "contract",
+    "value": "CW/RWS/2025-0931",
+    "context": "Claimwise Innovation agent reference"
+   },
+   {
+    "kind": "other",
+    "value": "RW-BM-031",
+    "context": "Board minutes approving 2024 platform programme"
+   },
+   {
+    "kind": "other",
+    "value": "RW-DES-002",
+    "context": "Project 1 brief"
+   },
+   {
+    "kind": "other",
+    "value": "RW-DES-003",
+    "context": "Analysis of 2023 partition telemetry"
+   },
+   {
+    "kind": "other",
+    "value": "RW-DES-004",
+    "context": "Survey of distributed re-planning"
+   },
+   {
+    "kind": "other",
+    "value": "RW-DES-009",
+    "context": "Evaluation measures and harness specification"
+   },
+   {
+    "kind": "experiment",
+    "value": "RW-REP-003",
+    "context": "First merge strategy results"
+   },
+   {
+    "kind": "experiment",
+    "value": "RW-REP-004",
+    "context": "Route-ownership merge results"
+   },
+   {
+    "kind": "other",
+    "value": "RW-DES-011",
+    "context": "Design review ownership design"
+   },
+   {
+    "kind": "experiment",
+    "value": "RW-REP-005",
+    "context": "Constraint-aware merge results"
+   },
+   {
+    "kind": "other",
+    "value": "RW-DES-014",
+    "context": "Priority function study"
+   },
+   {
+    "kind": "experiment",
+    "value": "RW-REP-006",
+    "context": "Local solve time and state size"
+   },
+   {
+    "kind": "experiment",
+    "value": "RW-REP-007",
+    "context": "Field-trial report"
+   },
+   {
+    "kind": "experiment",
+    "value": "RW-REP-008",
+    "context": "Field-trial report"
+   },
+   {
+    "kind": "experiment",
+    "value": "RW-REP-009",
+    "context": "Field-trial report"
+   },
+   {
+    "kind": "experiment",
+    "value": "RW-REP-010",
+    "context": "Scale test"
+   },
+   {
+    "kind": "other",
+    "value": "RW-DES-017",
+    "context": "Algorithm documentation"
+   },
+   {
+    "kind": "other",
+    "value": "RW-DES-018",
+    "context": "Project 2 brief"
+   },
+   {
+    "kind": "other",
+    "value": "RW-DES-019",
+    "context": "Analysis of latency and waiting time"
+   },
+   {
+    "kind": "experiment",
+    "value": "RW-REP-002",
+    "context": "Latency rig specification"
+   },
+   {
+    "kind": "experiment",
+    "value": "RW-REP-011",
+    "context": "First scheduler results"
+   },
+   {
+    "kind": "other",
+    "value": "RW-DES-020",
+    "context": "Scheduler redesign"
+   },
+   {
+    "kind": "experiment",
+    "value": "RW-REP-012",
+    "context": "Deadline-aware queue results"
+   },
+   {
+    "kind": "experiment",
+    "value": "RW-REP-013",
+    "context": "Functional-safety review"
+   },
+   {
+    "kind": "other",
+    "value": "RW-DES-022",
+    "context": "Forecast model comparison"
+   },
+   {
+    "kind": "experiment",
+    "value": "RW-REP-014",
+    "context": "Co-location tests"
+   },
+   {
+    "kind": "experiment",
+    "value": "RW-REP-015",
+    "context": "Pilot report"
+   },
+   {
+    "kind": "experiment",
+    "value": "RW-REP-016",
+    "context": "Three-vendor rig test"
+   },
+   {
+    "kind": "other",
+    "value": "RW-REV-2026-01",
+    "context": "Adviser review of apportionments"
+   },
+   {
+    "kind": "ticket",
+    "value": "RW-P1",
+    "context": "Issue-tracker project key for Project 1"
+   },
+   {
+    "kind": "ticket",
+    "value": "RW-P2",
+    "context": "Issue-tracker project key for Project 2"
+   },
+   {
+    "kind": "invoice",
+    "value": "RW-INV-EPW-01 to 09",
+    "context": "Invoices from Calderfield Talent Solutions"
+   },
+   {
+    "kind": "invoice",
+    "value": "RW-INV-SUB-01, 02",
+    "context": "Invoices from Fenmoor University"
+   },
+   {
+    "kind": "invoice",
+    "value": "RW-INV-SUB-03 to 05",
+    "context": "Invoices from Hallbrook Assurance"
+   },
+   {
+    "kind": "invoice",
+    "value": "RW-INV-CON-01 to 06",
+    "context": "Invoices from Quayfield Robotics Supplies"
+   },
+   {
+    "kind": "invoice",
+    "value": "RW-INV-SW-01",
+    "context": "Invoice from Simforge Software Ltd"
+   },
+   {
+    "kind": "invoice",
+    "value": "RW-INV-CL-01 to 12",
+    "context": "Invoices from Nimbus Cloud Services"
+   }
+  ],
+  "projects": [
+   {
+    "name": "Resilient distributed re-optimisation of delivery routes across intermittently connected edge nodes",
+    "start": "2024-01",
+    "end": "2024-12",
+    "status": "closed"
+   },
+   {
+    "name": "Bounded-latency orchestration of mixed-vendor warehouse robot fleets with forecast-driven task pre-positioning",
+    "start": "2024-02",
+    "end": "2024-12",
+    "status": "concluded"
+   }
+  ],
+  "grants_or_subsidies": [],
+  "contracted_out_by_customer": []
+ }
+}

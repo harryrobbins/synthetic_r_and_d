@@ -1,0 +1,21 @@
+# @id R29
+# @title Amended claim adds projects
+# @challenge InflatedCosts
+# @severity 2
+# @usecase Q9
+# @legal DSIT Guidelines para 19 (the project) and paras 6-9 (each project must itself seek an advance); FA 1998 Sch. 18 para 83E (amendment)
+# @ask AIF details for the added projects and why they were not in the original claim.
+# @explain New projects appear only in the amended version. Check that each meets the R&D tests in its own right and was not routine work added to raise the claim.
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+INSERT {
+  ?f a rdt:Finding ; rdt:rule <https://rdtax.example/id/rule/R29> ; rdt:aboutClaim ?cl ; rdt:message ?msg .
+  ?f rdt:relatedClaim ?o .
+}
+WHERE {
+  ?cl rdt:claimId ?cid ; rdt:supersedes ?o ; rdt:projectCountChange ?n ; rdt:qeChangePct ?d . FILTER(?n > 0)
+  ?o rdt:claimId ?oid .
+  BIND(CONCAT(STR(?n), " project(s) added vs ", ?oid, "; qualifying expenditure ", IF(?d >= 0, "+", ""), STR(xsd:integer(ROUND(?d*100))), "%.") AS ?msg)
+  BIND(IRI(CONCAT("https://rdtax.example/id/finding/R29/", ?cid, "/", MD5(STR(?cl)))) AS ?f)
+}

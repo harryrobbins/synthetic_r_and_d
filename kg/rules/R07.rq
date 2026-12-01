@@ -1,0 +1,26 @@
+# @id R07
+# @title Same project claimed by a linked company for the same period
+# @challenge DoubleCounting
+# @severity 2
+# @usecase Q3
+# @legal CTA 2009 s.1042D (Condition A: R&D undertaken by the company itself) and s.1042E (contracted-out R&D: the customer claims); DSIT Guidelines para 19 (the project)
+# @ask Each company's role in the project, the agreement between them, and which company bore the cost.
+# @explain Embedding similarity of the project's baseline, advance, uncertainties and work, against every project of every other company, is very high (0.70 or more, top 0.01% of cross-company pairs), the periods overlap, and the two companies are linked by other evidence (group, supplier, acquisition). Only one of them can claim this work.
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+INSERT {
+  ?f a rdt:Finding ; rdt:rule <https://rdtax.example/id/rule/R07> ; rdt:aboutClaim ?cl ; rdt:message ?msg .
+  ?f rdt:aboutProject ?p ; rdt:evidence ?ln ; rdt:relatedClaim ?cl2 .
+}
+WHERE {
+  ?ln rdt:method "embedding-project" ; rdt:crossCompany true ; rdt:percentile ?pc ; rdt:score ?sc ; rdt:source ?p ; rdt:target ?p2 .
+  FILTER(?sc >= 0.70)
+  ?cl rdt:hasProject ?p ; rdt:claimId ?cid ; rdt:claimant ?co ; rdt:periodStart ?s1 ; rdt:periodEnd ?e1 .
+  ?cl2 rdt:hasProject ?p2 ; rdt:claimId ?cid2 ; rdt:claimant ?co2 ; rdt:periodStart ?s2 ; rdt:periodEnd ?e2 . ?co2 rdfs:label ?co2l .
+  FILTER(?s1 <= ?e2 && ?s2 <= ?e1)
+  ?co rdt:linkedCompany ?co2 .
+  ?p rdfs:label ?pl . ?p2 rdfs:label ?p2l .
+  BIND(CONCAT("'", ?pl, "' closely matches '", ?p2l, "' in ", ?co2l, " claim ", ?cid2, " (similarity ", STR(ROUND(?sc*100)/100), ").") AS ?msg)
+  BIND(IRI(CONCAT("https://rdtax.example/id/finding/R07/", ?cid, "/", MD5(STR(CONCAT(STR(?p), STR(?p2)))))) AS ?f)
+}

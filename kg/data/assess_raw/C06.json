@@ -1,0 +1,126 @@
+{
+ "cache_id": "C06",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "c9f17b980c43401f",
+ "created": "2026-12-01T04:13:06+0000",
+ "seconds": 25.3,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: not stated. Accounting period: 2024-04-01 to 2025-03-31.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Development of an innovative concealed-hinge bespoke larder system\n[field_science_technology] Materials and product design for bespoke furniture and joinery, including mechanical fixings and internal carcass layout.\n[knowledge_at_start] Traditional joinery practice for bespoke larder units, using established carcass construction, conventional butt hinges and standard shelving layouts as used across the bespoke trade.\n[advance_sought] The Company sought to achieve an advance in the design of a larder unit with a new internal layout and concealed hinge arrangement, delivering a distinctive product that offers greater storage access and a cleaner external appearance than traditional joinery practice. The Company's aim was to resolve the technical question of how a commercially available concealed hinge could be integrated into a bespoke carcass without loss of structural performance or finish quality.\n[uncertainties] Whether the design would meet customer expectations for access and appearance. Whether the hinge arrangement could carry the loads expected of a full-height larder door over time. Achieving a premium finish within budget. Minimising material waste in the carcass and door components.\n[work_to_overcome_uncertainties] Through successive prototype builds, each tested in the workshop and at two client homes for fit and function. Each iteration was measured against the success criteria set at the outset, and the results were recorded in the workshop log and the drawing folder. Client feedback from the two trial installations was used to adjust the hinge mounting at the bottom corner of the unit. The design was settled and documented in February 2025, and the specification is listed in the evidence index.\n\n### Project 1: Advanced CNC toolpath optimisation for hardwood components\n[field_science_technology] Manufacturing engineering, specifically computer-controlled machining of hardwood components.\n[knowledge_at_start] Traditional joinery practice for hardwood components, in which parts are shaped by hand and with conventional machine tools, supported by standard toolpath settings supplied with machine software.\n[advance_sought] The Company sought to achieve an advance in the use of a newly acquired CNC router, by developing toolpath strategies for hardwood components that give consistent results across oak and walnut. The Company's objective was a repeatable process that would allow bespoke parts to be produced to a consistent standard without repeated hand correction.\n[uncertainties] Whether the toolpaths could achieve the required surface quality on hardwood. Whether tool wear could be controlled across a production run. Achieving the required tolerances without excessive machining time. Minimising the waste of hardwood during set-up and test cutting.\n[work_to_overcome_uncertainties] Through a series of test cutting runs recorded in the workshop log, followed by measurement of finished parts against the Company's tolerance specification. Separate parameter sets were established for oak and walnut after the grain-direction and burning problems were observed, and the tool change interval was set on the basis of measured wear. The resulting procedure was written into the workshop procedure file, and the toolpath strategy was adopted for production in March 2025.\n\n### Project 2: Sustainable finishing techniques\n[field_science_technology] Materials science and chemistry, specifically surface finishes and coatings for timber.\n[knowledge_at_start] Traditional joinery finishing practice, using solvent-based lacquers and oil finishes applied by hand, as widely used in the bespoke joinery trade.\n[advance_sought] The Company sought to achieve an advance in finishing technique by evaluating a water-based lacquer that offers a lower environmental impact while maintaining the appearance and durability that clients expect. The Company's aim was to establish whether the water-based system could be applied to bespoke work to the standard required.\n[uncertainties] Whether the water-based lacquer would achieve a finish that clients would regard as premium. Whether the finish would perform in domestic kitchens subject to heat and moisture. Achieving the finish within budget, given the cost of the new material. Minimising material waste during application and sanding.\n[work_to_overcome_uncertainties] Through finishing trials on sample boards and on completed client pieces, assessed for appearance, hardness and water resistance. The trials used a standing water test and a ring test, with pencil and scratch assessment of hardness. A sanding sequence, a sealing coat and a conditioning step for oak were introduced during the trials to address surface raise and cloudiness. The Company adopted the water-based system for standard work in March 2025, after a customer dresser in walnut had been finished and used in a domestic kitchen for a fortnight."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "OUkOa4CmIZOCkdUP-q2t2A0",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 4006,
+  "prompt_tokens": 1517,
+  "total_tokens": 5523,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2797,
+   "text_tokens": 1209
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1517
+  }
+ },
+ "raw_content": "```json\n{\n  \"projects\": [\n    {\n      \"index\": 0,\n      \"advance_type\": \"commercial_or_product\",\n      \"advance_quote\": \"delivering a distinctive product that offers greater storage access and a cleaner external appearance than traditional joinery practice.\",\n      \"uncertainty_type\": \"routine_engineering\",\n      \"uncertainty_quote\": \"Whether the design would meet customer expectations for access and appearance. Whether the hinge arrangement could carry the loads expected of a full-height larder door over time.\",\n      \"baseline_specificity\": \"generic\",\n      \"baseline_quote\": \"Traditional joinery practice for bespoke larder units, using established carcass construction, conventional butt hinges and standard shelving layouts as used across the bespoke trade.\",\n      \"systematic_evidence\": \"some\",\n      \"systematic_quote\": \"Through successive prototype builds, each tested in the workshop and at two client homes for fit and function.\",\n      \"third_party_integration\": true,\n      \"third_party_quote\": \"resolve the technical question of how a commercially available concealed hinge could be integrated into a bespoke carcass\",\n      \"customer_directed\": true,\n      \"customer_quote\": \"Client feedback from the two trial installations was used to adjust the hinge mounting at the bottom corner of the unit.\",\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [\n        {\n          \"item\": \"Prototype installations\",\n          \"category\": \"consumables\",\n          \"concern\": \"sold_to_customers\",\n          \"quote\": \"Through successive prototype builds, each tested in the workshop and at two client homes for fit and function.\"\n        }\n      ],\n      \"summary\": \"The project aimed to design a bespoke larder carcass incorporating a commercial concealed hinge system and an updated internal layout.\"\n    },\n    {\n      \"index\": 1,\n      \"advance_type\": \"commercial_or_product\",\n      \"advance_quote\": \"advance in the use of a newly acquired CNC router, by developing toolpath strategies for hardwood components that give consistent results across oak and walnut.\",\n      \"uncertainty_type\": \"routine_engineering\",\n      \"uncertainty_quote\": \"Whether the toolpaths could achieve the required surface quality on hardwood. Whether tool wear could be controlled across a production run.\",\n      \"baseline_specificity\": \"generic\",\n      \"baseline_quote\": \"Traditional joinery practice for hardwood components, in which parts are shaped by hand and with conventional machine tools, supported by standard toolpath settings supplied with machine software.\",\n      \"systematic_evidence\": \"some\",\n      \"systematic_quote\": \"Through a series of test cutting runs recorded in the workshop log, followed by measurement of finished parts against the Company's tolerance specification.\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [\n        {\n          \"item\": \"CNC router\",\n          \"category\": \"equipment\",\n          \"concern\": \"capital_asset\",\n          \"quote\": \"advance in the use of a newly acquired CNC router, by developing toolpath strategies\"\n        },\n        {\n          \"item\": \"Hardwood for test cutting\",\n          \"category\": \"consumables\",\n          \"concern\": \"none\",\n          \"quote\": \"Minimising the waste of hardwood during set-up and test cutting.\"\n        }\n      ],\n      \"summary\": \"The project aimed to determine optimal machining parameters and toolpath strategies for cutting oak and walnut on a newly acquired CNC router.\"\n    },\n    {\n      \"index\": 2,\n      \"advance_type\": \"commercial_or_product\",\n      \"advance_quote\": \"evaluating a water-based lacquer that offers a lower environmental impact while maintaining the appearance and durability that clients expect.\",\n      \"uncertainty_type\": \"routine_engineering\",\n      \"uncertainty_quote\": \"Whether the water-based lacquer would achieve a finish that clients would regard as premium. Whether the finish would perform in domestic kitchens\",\n      \"baseline_specificity\": \"generic\",\n      \"baseline_quote\": \"Traditional joinery finishing practice, using solvent-based lacquers and oil finishes applied by hand, as widely used in the bespoke joinery trade.\",\n      \"systematic_evidence\": \"some\",\n      \"systematic_quote\": \"The trials used a standing water test and a ring test, with pencil and scratch assessment of hardness.\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": true,\n      \"customer_quote\": \"after a customer dresser in walnut had been finished and used in a domestic kitchen for a fortnight.\",\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [\n        {\n          \"item\": \"Client pieces and finishing materials\",\n          \"category\": \"consumables\",\n          \"concern\": \"sold_to_customers\",\n          \"quote\": \"Through finishing trials on sample boards and on completed client pieces, assessed for appearance, hardness and water resistance.\"\n        }\n      ],\n      \"summary\": \"The project evaluated and adapted application procedures for a commercial water-based lacquer on bespoke timber furniture.\"\n    }\n  ]\n}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "commercial_or_product",
+    "advance_quote": "delivering a distinctive product that offers greater storage access and a cleaner external appearance than traditional joinery practice.",
+    "uncertainty_type": "routine_engineering",
+    "uncertainty_quote": "Whether the design would meet customer expectations for access and appearance. Whether the hinge arrangement could carry the loads expected of a full-height larder door over time.",
+    "baseline_specificity": "generic",
+    "baseline_quote": "Traditional joinery practice for bespoke larder units, using established carcass construction, conventional butt hinges and standard shelving layouts as used across the bespoke trade.",
+    "systematic_evidence": "some",
+    "systematic_quote": "Through successive prototype builds, each tested in the workshop and at two client homes for fit and function.",
+    "third_party_integration": true,
+    "third_party_quote": "resolve the technical question of how a commercially available concealed hinge could be integrated into a bespoke carcass",
+    "customer_directed": true,
+    "customer_quote": "Client feedback from the two trial installations was used to adjust the hinge mounting at the bottom corner of the unit.",
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "Prototype installations",
+      "category": "consumables",
+      "concern": "sold_to_customers",
+      "quote": "Through successive prototype builds, each tested in the workshop and at two client homes for fit and function."
+     }
+    ],
+    "summary": "The project aimed to design a bespoke larder carcass incorporating a commercial concealed hinge system and an updated internal layout."
+   },
+   {
+    "index": 1,
+    "advance_type": "commercial_or_product",
+    "advance_quote": "advance in the use of a newly acquired CNC router, by developing toolpath strategies for hardwood components that give consistent results across oak and walnut.",
+    "uncertainty_type": "routine_engineering",
+    "uncertainty_quote": "Whether the toolpaths could achieve the required surface quality on hardwood. Whether tool wear could be controlled across a production run.",
+    "baseline_specificity": "generic",
+    "baseline_quote": "Traditional joinery practice for hardwood components, in which parts are shaped by hand and with conventional machine tools, supported by standard toolpath settings supplied with machine software.",
+    "systematic_evidence": "some",
+    "systematic_quote": "Through a series of test cutting runs recorded in the workshop log, followed by measurement of finished parts against the Company's tolerance specification.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "CNC router",
+      "category": "equipment",
+      "concern": "capital_asset",
+      "quote": "advance in the use of a newly acquired CNC router, by developing toolpath strategies"
+     },
+     {
+      "item": "Hardwood for test cutting",
+      "category": "consumables",
+      "concern": "none",
+      "quote": "Minimising the waste of hardwood during set-up and test cutting."
+     }
+    ],
+    "summary": "The project aimed to determine optimal machining parameters and toolpath strategies for cutting oak and walnut on a newly acquired CNC router."
+   },
+   {
+    "index": 2,
+    "advance_type": "commercial_or_product",
+    "advance_quote": "evaluating a water-based lacquer that offers a lower environmental impact while maintaining the appearance and durability that clients expect.",
+    "uncertainty_type": "routine_engineering",
+    "uncertainty_quote": "Whether the water-based lacquer would achieve a finish that clients would regard as premium. Whether the finish would perform in domestic kitchens",
+    "baseline_specificity": "generic",
+    "baseline_quote": "Traditional joinery finishing practice, using solvent-based lacquers and oil finishes applied by hand, as widely used in the bespoke joinery trade.",
+    "systematic_evidence": "some",
+    "systematic_quote": "The trials used a standing water test and a ring test, with pencil and scratch assessment of hardness.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": true,
+    "customer_quote": "after a customer dresser in walnut had been finished and used in a domestic kitchen for a fortnight.",
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "Client pieces and finishing materials",
+      "category": "consumables",
+      "concern": "sold_to_customers",
+      "quote": "Through finishing trials on sample boards and on completed client pieces, assessed for appearance, hardness and water resistance."
+     }
+    ],
+    "summary": "The project evaluated and adapted application procedures for a commercial water-based lacquer on bespoke timber furniture."
+   }
+  ]
+ }
+}

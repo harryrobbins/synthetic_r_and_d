@@ -1,0 +1,30 @@
+# @id R01
+# @title Shares a person or bank account with another claimant company
+# @challenge DoubleCounting
+# @severity 3
+# @usecase Q2
+# @legal CTA 2010 s.1122 (connected persons); CTA 2009 s.1045ZA(8) (connected companies in the ERIS intensity test); AIF connected-company disclosure (SI 2023/813)
+# @ask Who employs, directs and pays the named people in each company; board minutes; group structure chart; bank mandates for the shared account.
+# @explain Two different companies, already linked by other evidence (address, ownership, supplier, employer, references), whose claims name the same director, senior officer, competent professional or worker, or print the same repayment bank account. Connected companies must be disclosed, payments between them are restricted, and the same people or money may be funding both claims.
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+INSERT {
+  ?f a rdt:Finding ; rdt:rule <https://rdtax.example/id/rule/R01> ; rdt:aboutClaim ?cl ; rdt:message ?msg .
+  ?f rdt:evidence ?via ; rdt:relatedClaim ?cl2 .
+}
+WHERE {
+  ?cl rdt:claimId ?cid ; rdt:claimant ?co .
+  ?cl2 rdt:claimant ?co2 . FILTER(?co != ?co2)
+  {
+    { ?cl rdt:seniorOfficer|rdt:competentProfessional ?via } UNION { ?co rdt:director ?via } UNION { ?cl rdt:hasStaffAllocation/rdt:worker ?via }
+    { ?cl2 rdt:seniorOfficer|rdt:competentProfessional ?via } UNION { ?co2 rdt:director ?via } UNION { ?cl2 rdt:hasStaffAllocation/rdt:worker ?via }
+    ?co rdt:linkedCompany ?co2 .
+    BIND("person" AS ?kind)
+  } UNION {
+    ?co rdt:hasBankAccount ?via . ?co2 rdt:hasBankAccount ?via . BIND("repayment bank account" AS ?kind)
+  }
+  ?via rdfs:label ?vl . ?co2 rdfs:label ?co2l . ?cl2 rdt:claimId ?cid2 .
+  BIND(CONCAT("Same ", ?kind, " (", ?vl, ") appears in ", ?co2l, " claim ", ?cid2, ".") AS ?msg)
+  BIND(IRI(CONCAT("https://rdtax.example/id/finding/R01/", ?cid, "/", MD5(STR(CONCAT(STR(?via), STR(?cl2)))))) AS ?f)
+}

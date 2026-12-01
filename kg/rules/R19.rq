@@ -1,0 +1,22 @@
+# @id R19
+# @title Staff costs do not reconcile to the staff table
+# @challenge InflatedCosts
+# @severity 2
+# @usecase Q6
+# @legal CTA 2009 ss.1123-1124 (earnings, employer NIC and pension, apportioned to R&D time); CIRD84000
+# @ask Payroll records (P11D, RTI) for the listed staff and the apportionment method.
+# @explain Recomputing each listed worker's salary, employer NIC at the period's rate and a 5% employer pension, times their R&D share, gives less than the staffing costs claimed. A gap over 5% (legitimate amendments in this data move by under 5%) means costs not supported by the listed people: bonuses or benefits to evidence, or an inflated figure.
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+INSERT {
+  ?f a rdt:Finding ; rdt:rule <https://rdtax.example/id/rule/R19> ; rdt:aboutClaim ?cl ; rdt:message ?msg .
+  ?f rdt:valueAtStake ?gap .
+}
+WHERE {
+  ?cl rdt:claimId ?cid ; rdt:staffCostExpected ?exp ; rdt:hasCostLine ?line . ?line rdt:category "staffing_costs" ; rdt:amount ?amt .
+  FILTER(?exp > 0 && (?amt - ?exp) / ?exp > 0.05)
+  BIND(?amt - ?exp AS ?gap)
+  BIND(CONCAT("Claimed £", STR(xsd:integer(?amt)), "; the staff table gives about £", STR(xsd:integer(?exp)), " (", IF(?gap > 0, "+", ""), STR(xsd:integer(ROUND(100 * ?gap / ?exp))), "%).") AS ?msg)
+  BIND(IRI(CONCAT("https://rdtax.example/id/finding/R19/", ?cid, "/", MD5(STR(?cl)))) AS ?f)
+}

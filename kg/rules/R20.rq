@@ -1,0 +1,24 @@
+# @id R20
+# @title Cost profile far from similar claimants
+# @challenge InflatedCosts
+# @severity 1
+# @usecase Q7
+# @legal Risk indicator, not a rule of law. CTA 2009 ss.1123-1126A define what can be in each category.
+# @ask Invoices and the apportionment for the outlying category.
+# @explain A cost category's share of the claim, or cost per head, is more than 3.5 robust standard deviations above the median of peers in the same sector (or size band). Unusual mixes are where padding usually sits.
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+INSERT {
+  ?f a rdt:Finding ; rdt:rule <https://rdtax.example/id/rule/R20> ; rdt:aboutClaim ?cl ; rdt:message ?msg .
+  ?f rdt:evidence ?b .
+}
+WHERE {
+  ?cl rdt:claimId ?cid ; rdt:hasBenchmark ?b . ?b rdt:metric ?m ; rdt:robustZ ?z ; rdt:value ?v ; rdt:peerMedian ?med ; rdt:peerGroup ?grp .
+  FILTER(?z >= 3.5)
+  BIND(IF(STRSTARTS(?m, "share_"), CONCAT(STR(xsd:integer(ROUND(?v*100))), "% vs peer median ", STR(xsd:integer(ROUND(?med*100))), "%"),
+        IF(?m = "qe_to_turnover", CONCAT(STR(ROUND(?v*100)/100), " times turnover vs peer median ", STR(ROUND(?med*100)/100)),
+        CONCAT("£", STR(xsd:integer(?v)), " vs peer median £", STR(xsd:integer(?med))))) AS ?val)
+  BIND(CONCAT(REPLACE(REPLACE(REPLACE(?m, "qe_to_turnover", "qualifying expenditure"), "share_", "share of "), "_", " "), ": ", ?val, " (", ?grp, ").") AS ?msg)
+  BIND(IRI(CONCAT("https://rdtax.example/id/finding/R20/", ?cid, "/", MD5(STR(?b)))) AS ?f)
+}

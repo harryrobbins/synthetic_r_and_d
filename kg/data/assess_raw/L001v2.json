@@ -1,0 +1,80 @@
+{
+ "cache_id": "L001v2",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "84759b9379c1b199",
+ "created": "2026-12-01T04:16:16+0000",
+ "seconds": 20.9,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Software & AI. Accounting period: 2024-01-01 to 2024-12-31.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Resilient distributed re-optimisation of delivery routes across intermittently connected edge nodes\n[field_science_technology] Distributed systems (computer science covering consistency, coordination and real-time optimisation across partly connected nodes, applied to vehicle routing).\n[knowledge_at_start] At the beginning of 2024 the company's route planner worked out each day's schedule on a central server and sent it to driver tablets. Published research and open-source frameworks covered distributed optimisation and replicated data types. However, the company reviewed academic papers, open-source libraries and the commercial fleet-management products its customers used, and found nothing able to re-optimise a live delivery plan while individual vehicles, each holding a local copy of the plan, were offline for several minutes at a time. Commercial products re-planned only through a central server. The baseline the advance is measured against is therefore a central solver with dispatchers intervening by hand when connectivity was lost. In the company's 2023 operating data, routes stayed stale for an average of eleven minutes after a disruption.\n[advance_sought] The company wanted a bespoke, proprietary mechanism that lets a fleet of up to 300 vehicles keep re-optimising its routes as conditions change. Every vehicle node would be able to propose swaps of stops, and the fleet would deterministically converge on one consistent plan when connectivity returned. The targets were a local re-solve in under two seconds on the tablets carried by drivers, and a guarantee that no stop is served twice or dropped after a merge. The advance was a capability for consistent decentralised re-planning under time-window and capacity constraints, which did not exist in distributed systems as applied to logistics.\n[uncertainties] It was not known whether swap proposals made independently by partitioned nodes could be merged without breaking time-window and vehicle-capacity constraints, or whether any conflict-free merge rule existed for plans carrying these constraints at all. It was unclear whether a local re-solve could finish within two seconds on the low-power tablets in use, given the combinatorial nature of the problem. It was also unclear whether the state needed for merging would fit in the device's memory. Finally, it was uncertain whether the whole could be delivered within the company's time and budget.\n[work_to_overcome_uncertainties] From January to June 2024 the team built a simulation harness and tested three merge strategies against recorded partition traces from customer fleets. Two strategies failed on capacity violations (design reviews RW-DES-011 and RW-DES-014). A constraint-aware merge with a deterministic tie-break was prototyped in May 2024, and a compact plan representation settled the memory question in July 2024. The merge met the conflict and latency targets in field trials on two customer networks in September 2024 (test reports RW-REP-007 to RW-REP-009). Remaining edge cases were closed in November, and the work finished on 13 December 2024.\n\n### Project 1: Bounded-latency orchestration of mixed-vendor warehouse robot fleets with forecast-driven task pre-positioning\n[field_science_technology] Software engineering (real-time control software, integration of heterogeneous systems and applied machine learning for demand forecasting).\n[knowledge_at_start] Warehouse operators at the company's customers ran each robot vendor's own fleet manager. The vendors' products gave no shared timing guarantee, and the open-source robotics middleware the company examined passed messages with no limit on end-to-end command latency across vendors. Where demand forecasts were used at all, they were computed overnight and applied as static slotting plans. The baseline was therefore a set of vendor-specific controllers coordinated by the operator against fixed daily plans. The company's own measurements showed pickers waiting on average 38 seconds per task for a robot to arrive.\n[advance_sought] The company set out to build a cutting-edge orchestration layer that issues tasks to robots from different vendors through one common abstraction, with a verified upper bound on command-to-acknowledgement latency. It would also use a short-horizon demand forecast to position robots and stock during the shift. The aim was a 95th-percentile command latency below 120 ms and a measurable cut in picker waiting time. Achieving both inside a single proprietary software layer, across vendors whose controllers had never been designed to work together, was described as a technological advance in warehouse control software.\n[uncertainties] It was not known whether a single abstraction could keep each vendor's safety interlocks intact while holding the latency bound, because the vendors' controllers handshake and retry differently. It was also unclear whether intraday forecasts of order arrivals, at fifteen-minute granularity, would be accurate enough to drive pre-positioning without causing aisle congestion. Whether a deadline-aware scheduler could run alongside the forecasting service on the on-site edge servers was another open question. It was also uncertain whether the project could be delivered within the available time and budget.\n[work_to_overcome_uncertainties] From February 2024 the team built adapters for three vendor controllers and a latency test rig (RW-REP-002). Early adapters breached the bound under retries, so a deadline-aware queue with vendor-specific back-off was adopted in June 2024. Forecasting models were compared between April and August 2024 (RW-DES-022), and a gradient-boosted hybrid was selected. A pilot at a customer warehouse in October and November 2024 met the latency target and reduced picker waiting time (RW-REP-015). Work ended on 20 December 2024."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "_EkOa9bAA8jRvdIPuOSn2QY",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 2971,
+  "prompt_tokens": 1802,
+  "total_tokens": 4773,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2236,
+   "text_tokens": 735
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1802
+  }
+ },
+ "raw_content": "```json\n{\n  \"projects\": [\n    {\n      \"index\": 0,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"The advance was a capability for consistent decentralised re-planning under time-window and capacity constraints, which did not exist in distributed systems as applied to logistics.\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"It was not known whether swap proposals made independently by partitioned nodes could be merged without breaking time-window and vehicle-capacity constraints, or whether any conflict-free merge rule existed\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"the company reviewed academic papers, open-source libraries and the commercial fleet-management products its customers used, and found nothing able to re-optimise a live delivery plan\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"From January to June 2024 the team built a simulation harness and tested three merge strategies against recorded partition traces from customer fleets. Two strategies failed on capacity violations\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [],\n      \"summary\": \"The project aims to develop a distributed re-optimisation mechanism enabling vehicle fleets to autonomously re-plan and deterministically merge delivery routes across intermittently connected edge devices.\"\n    },\n    {\n      \"index\": 1,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"Achieving both inside a single proprietary software layer, across vendors whose controllers had never been designed to work together, was described as a technological advance in warehouse control software.\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"It was not known whether a single abstraction could keep each vendor's safety interlocks intact while holding the latency bound, because the vendors' controllers handshake and retry differently.\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"The vendors' products gave no shared timing guarantee, and the open-source robotics middleware the company examined passed messages with no limit on end-to-end command latency across vendors.\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"From February 2024 the team built adapters for three vendor controllers and a latency test rig (RW-REP-002). Early adapters breached the bound under retries, so a deadline-aware queue\",\n      \"third_party_integration\": true,\n      \"third_party_quote\": \"orchestration layer that issues tasks to robots from different vendors through one common abstraction, with a verified upper bound on command-to-acknowledgement latency.\",\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [],\n      \"summary\": \"The project aims to create an orchestration layer to coordinate heterogeneous warehouse robot fleets under verified latency bounds combined with intraday forecast-driven task pre-positioning.\"\n    }\n  ]\n}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "The advance was a capability for consistent decentralised re-planning under time-window and capacity constraints, which did not exist in distributed systems as applied to logistics.",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "It was not known whether swap proposals made independently by partitioned nodes could be merged without breaking time-window and vehicle-capacity constraints, or whether any conflict-free merge rule existed",
+    "baseline_specificity": "specific",
+    "baseline_quote": "the company reviewed academic papers, open-source libraries and the commercial fleet-management products its customers used, and found nothing able to re-optimise a live delivery plan",
+    "systematic_evidence": "strong",
+    "systematic_quote": "From January to June 2024 the team built a simulation harness and tested three merge strategies against recorded partition traces from customer fleets. Two strategies failed on capacity violations",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [],
+    "summary": "The project aims to develop a distributed re-optimisation mechanism enabling vehicle fleets to autonomously re-plan and deterministically merge delivery routes across intermittently connected edge devices."
+   },
+   {
+    "index": 1,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "Achieving both inside a single proprietary software layer, across vendors whose controllers had never been designed to work together, was described as a technological advance in warehouse control software.",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "It was not known whether a single abstraction could keep each vendor's safety interlocks intact while holding the latency bound, because the vendors' controllers handshake and retry differently.",
+    "baseline_specificity": "specific",
+    "baseline_quote": "The vendors' products gave no shared timing guarantee, and the open-source robotics middleware the company examined passed messages with no limit on end-to-end command latency across vendors.",
+    "systematic_evidence": "strong",
+    "systematic_quote": "From February 2024 the team built adapters for three vendor controllers and a latency test rig (RW-REP-002). Early adapters breached the bound under retries, so a deadline-aware queue",
+    "third_party_integration": true,
+    "third_party_quote": "orchestration layer that issues tasks to robots from different vendors through one common abstraction, with a verified upper bound on command-to-acknowledgement latency.",
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [],
+    "summary": "The project aims to create an orchestration layer to coordinate heterogeneous warehouse robot fleets under verified latency bounds combined with intraday forecast-driven task pre-positioning."
+   }
+  ]
+ }
+}

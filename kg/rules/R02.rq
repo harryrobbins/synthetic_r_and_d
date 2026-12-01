@@ -1,0 +1,30 @@
+# @id R02
+# @title Shares an address or contact identifier with another claimant company
+# @challenge Connected
+# @severity 2
+# @usecase Q2
+# @legal CTA 2010 s.1122 (connected persons); AIF connected-company disclosure (SI 2023/813)
+# @ask Confirmation of the relationship with the other company (common ownership or control); occupancy agreement for the shared address.
+# @explain Registered or trading address, VAT/PAYE reference, phone or e-mail domain shared with a different company that also claims. Often innocent (serviced offices), but it is the commonest trace of a connected group.
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+INSERT {
+  ?f a rdt:Finding ; rdt:rule <https://rdtax.example/id/rule/R02> ; rdt:aboutClaim ?cl ; rdt:message ?msg .
+  ?f rdt:evidence ?via ; rdt:relatedClaim ?cl2 .
+}
+WHERE {
+  {
+    SELECT ?cl ?cid ?co ?co2 ?via ?kind (MIN(?c2id) AS ?cid2) WHERE {
+      ?cl rdt:claimId ?cid ; rdt:claimant ?co .
+      ?x2 rdt:claimant ?co2 ; rdt:claimId ?c2id . FILTER(?co != ?co2)
+      { ?co rdt:hasAddress ?via . ?co2 rdt:hasAddress ?via . BIND("address" AS ?kind) }
+      UNION { ?co rdt:hasIdentifier ?via . ?co2 rdt:hasIdentifier ?via . ?via rdt:identifierKind ?kind .
+              # a shared VAT/PAYE number alone is not trusted (test data reuses them); it needs another link
+              ?co rdt:linkedCompany ?co2 . ?co rdt:linkedVia ?how . FILTER(?how != "identifier") }
+    } GROUP BY ?cl ?cid ?co ?co2 ?via ?kind
+  }
+  ?cl2 rdt:claimId ?cid2 . ?via rdfs:label ?vl . ?co2 rdfs:label ?co2l .
+  BIND(CONCAT("Same ", REPLACE(?kind, "_", " "), " (", ?vl, ") as ", ?co2l, " (", ?cid2, ").") AS ?msg)
+  BIND(IRI(CONCAT("https://rdtax.example/id/finding/R02/", ?cid, "/", MD5(CONCAT(STR(?via), STR(?co2))))) AS ?f)
+}

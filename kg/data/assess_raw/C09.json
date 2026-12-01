@@ -1,0 +1,80 @@
+{
+ "cache_id": "C09",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "0be9b163270b3894",
+ "created": "2026-12-01T04:12:48+0000",
+ "seconds": 7.5,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: not stated. Accounting period: 2024-04-01 to 2025-03-31.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Project Polaris, lane-level demand forecasting\n[field_science_technology] Computer science and artificial intelligence, specifically machine learning applied to time-series forecasting and hierarchical statistical reconciliation.\n[knowledge_at_start] Existing forecasting approaches assume dense, stationary demand signals. At lane level under 8% of O-D pairs show enough weekly volume to support conventional models, so that published methods based on seasonal decomposition, exponential smoothing and autoregression produce forecasts that are unusable for the sparse majority of lanes. Prior to the programme, the company's own baseline was a set of statistical models run on the sparse lanes, with mean absolute percentage error exceeding 40% on lanes carrying fewer than four loads in a typical week. On dense lanes the same models performed acceptably, so the difficulty lies in the sparse population rather than in the general form of the models. Sparse-lane forecasts were either discarded in favour of fixed capacity allocations or produced at a level of accuracy that gave planners no useful information.\n[advance_sought] An advance in the reliability of freight demand forecasts on sparse origin-destination lanes. The advance comprises two elements: a hierarchical reconciliation procedure that allows a sparse lane to borrow statistical strength from the corridors, regions and shipper groups that contain it, while keeping forecasts at every level consistent; and a cold-start method that produces forecasts for a new shipper with no history, using the behaviour of shippers with similar profiles. Neither element is achieved by published methods in the form needed for lane-level freight demand, where series are sparse, physically constrained and spatially structured.\n[uncertainties] At the outset the company could not determine: whether a hierarchical reconciliation could be made stable on lanes with fewer than four observations per week, or whether the adjustment would produce negative volumes; whether a temporal fusion architecture could be trained to produce calibrated intervals on lane-level demand, given that the tails of the distribution are poorly sampled on sparse lanes; and whether a cold-start approach could generalise from established shippers to new shippers without leaking information across accounts or introducing systematic bias into the forecasts for the new shipper's lanes. None of these questions could be answered from published knowledge or from the company's existing tools.\n[work_to_overcome_uncertainties] Reconciliation stability was resolved in the second and third quarters of the period, through a sequence of controlled experiments on held-out lanes. A constrained reconciliation variant, which enforces non-negativity within the adjustment, reduced constraint violations on sparse lanes to a level that the company regarded as acceptable. Calibration of intervals was resolved in the second quarter, by means of a quantile calibration layer fitted on a separate calibration set. The cold-start method was resolved in the second and third quarters after a leakage check failed and the normalisation step was redesigned. The method was validated in the final quarter against a holdout of shippers onboarded during the period, with their first ninety days withheld from training. Outcomes and the evaluation standard are recorded in section 5.2.9 of the technical narrative.\n\n### Project 1: Project Telematics Pipeline\n[field_science_technology] Computer science, specifically data engineering for large-scale spatio-temporal sensor data.\n[knowledge_at_start] Standard batch processing of telematics pings into fixed-interval records, typically at one-minute or five-minute intervals. Under that approach, dwell and detour behaviour cannot be represented at the resolution the demand features require: a twelve-minute loading dwell and a forty-minute fuel queue are indistinguishable on a five-minute grid, and detours around closed roads are lost altogether. Finer grids were tested by the company and found to be impractical to recompute daily across the full ping volume in the licence.\n[advance_sought] A method for deriving dwell and detour features from irregular raw GPS telematics pings, identifying events at their natural temporal resolution rather than on a fixed grid. The method must tolerate irregular ping intervals and clock drift between devices without loss of accuracy, and must be efficient enough to run across the full licensed data set within the daily processing window.\n[uncertainties] Whether event-based dwell detection could remain accurate where pings are sparse, since the start and end times of a stop are then uncertain; whether clock drift between in-vehicle units could be corrected without a reference signal for every vehicle; whether detour identification by comparison with an expected route could be made reliable across road classes; and whether an event-based derivation over approximately 3.2 billion records could be restructured to run within the daily window on the infrastructure available.\n[work_to_overcome_uncertainties] Accuracy under irregular pings was resolved in the second and third quarters through testing against a labelled sample of 1,840 journeys with independent records of stops. Clock drift was corrected against reference pings in the first quarter. Detour matching was resolved in the second quarter through a route tolerance band that adapts to road class. Efficiency was resolved in the third quarter following a redesign of the processing stages into partitioned batches, after which the daily recomputation met the processing window on all representative days tested. Outcomes are recorded in section 5.3.7 of the technical narrative."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "OUkOa-f-Js7rkdUP6f_dwQo",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 1152,
+  "prompt_tokens": 1653,
+  "total_tokens": 2805,
+  "completion_tokens_details": {
+   "reasoning_tokens": 504,
+   "text_tokens": 648
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1653
+  }
+ },
+ "raw_content": "```json\n{\"projects\": [\n  {\n    \"index\": 0,\n    \"advance_type\": \"scientific_or_technological\",\n    \"advance_quote\": \"An advance in the reliability of freight demand forecasts on sparse origin-destination lanes. The advance comprises two elements: a hierarchical reconciliation procedure\",\n    \"uncertainty_type\": \"technological\",\n    \"uncertainty_quote\": \"whether a hierarchical reconciliation could be made stable on lanes with fewer than four observations per week, or whether the adjustment would produce negative volumes\",\n    \"baseline_specificity\": \"specific\",\n    \"baseline_quote\": \"At lane level under 8% of O-D pairs show enough weekly volume to support conventional models, so that published methods based on seasonal decomposition\",\n    \"systematic_evidence\": \"strong\",\n    \"systematic_quote\": \"Reconciliation stability was resolved in the second and third quarters of the period, through a sequence of controlled experiments on held-out lanes.\",\n    \"third_party_integration\": false,\n    \"third_party_quote\": null,\n    \"customer_directed\": false,\n    \"customer_quote\": null,\n    \"continues_after_resolution\": false,\n    \"after_resolution_quote\": null,\n    \"resources\": [],\n    \"summary\": \"The project aims to develop hierarchical reconciliation and cold-start machine learning methods for accurate freight demand forecasting across sparse origin-destination lanes.\"\n  },\n  {\n    \"index\": 1,\n    \"advance_type\": \"scientific_or_technological\",\n    \"advance_quote\": \"A method for deriving dwell and detour features from irregular raw GPS telematics pings, identifying events at their natural temporal resolution rather than on a fixed grid.\",\n    \"uncertainty_type\": \"technological\",\n    \"uncertainty_quote\": \"Whether event-based dwell detection could remain accurate where pings are sparse, since the start and end times of a stop are then uncertain\",\n    \"baseline_specificity\": \"specific\",\n    \"baseline_quote\": \"Standard batch processing of telematics pings into fixed-interval records, typically at one-minute or five-minute intervals. Under that approach, dwell and detour behaviour cannot be represented\",\n    \"systematic_evidence\": \"strong\",\n    \"systematic_quote\": \"Accuracy under irregular pings was resolved in the second and third quarters through testing against a labelled sample of 1,840 journeys with independent records of stops.\",\n    \"third_party_integration\": false,\n    \"third_party_quote\": null,\n    \"customer_directed\": false,\n    \"customer_quote\": null,\n    \"continues_after_resolution\": false,\n    \"after_resolution_quote\": null,\n    \"resources\": [],\n    \"summary\": \"The project seeks to create an efficient spatio-temporal data processing method to detect dwell and detour events from irregular telematics pings within daily operational windows.\"\n  }\n]}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "An advance in the reliability of freight demand forecasts on sparse origin-destination lanes. The advance comprises two elements: a hierarchical reconciliation procedure",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "whether a hierarchical reconciliation could be made stable on lanes with fewer than four observations per week, or whether the adjustment would produce negative volumes",
+    "baseline_specificity": "specific",
+    "baseline_quote": "At lane level under 8% of O-D pairs show enough weekly volume to support conventional models, so that published methods based on seasonal decomposition",
+    "systematic_evidence": "strong",
+    "systematic_quote": "Reconciliation stability was resolved in the second and third quarters of the period, through a sequence of controlled experiments on held-out lanes.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [],
+    "summary": "The project aims to develop hierarchical reconciliation and cold-start machine learning methods for accurate freight demand forecasting across sparse origin-destination lanes."
+   },
+   {
+    "index": 1,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "A method for deriving dwell and detour features from irregular raw GPS telematics pings, identifying events at their natural temporal resolution rather than on a fixed grid.",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "Whether event-based dwell detection could remain accurate where pings are sparse, since the start and end times of a stop are then uncertain",
+    "baseline_specificity": "specific",
+    "baseline_quote": "Standard batch processing of telematics pings into fixed-interval records, typically at one-minute or five-minute intervals. Under that approach, dwell and detour behaviour cannot be represented",
+    "systematic_evidence": "strong",
+    "systematic_quote": "Accuracy under irregular pings was resolved in the second and third quarters through testing against a labelled sample of 1,840 journeys with independent records of stops.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [],
+    "summary": "The project seeks to create an efficient spatio-temporal data processing method to detect dwell and detour events from irregular telematics pings within daily operational windows."
+   }
+  ]
+ }
+}

@@ -1,0 +1,52 @@
+# @title Connected parties
+# @question Who else is behind this claim?
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+# Ring 1: the claimant's own parties. Ring 2: other claimant companies that share one of them, and the claims
+# they file. Agents are left out of ring 2 (an agent has many unrelated clients: that is the agent view, Q10).
+# Claim-level references (tickets, invoices) are shown only when another company's claim has them too.
+SELECT DISTINCT ?s ?sLabel ?sType ?rel ?o ?oLabel ?oType WHERE {
+  $claim rdt:claimant ?co .
+  {
+    { ?co rdt:director ?o . BIND("director" AS ?rel) }
+    UNION { ?co rdt:hasAddress ?o . BIND("address" AS ?rel) }
+    UNION { ?co rdt:hasBankAccount ?o . BIND("bank account" AS ?rel) }
+    UNION { ?co rdt:hasIdentifier ?o . BIND("identifier" AS ?rel) }
+    UNION { ?co rdt:ownedBy ?o . BIND("owned by" AS ?rel) }
+    UNION { ?co rdt:relatedCompany ?o . BIND("related company" AS ?rel) }
+    UNION { $claim rdt:seniorOfficer ?o . BIND("senior officer" AS ?rel) }
+    UNION { $claim rdt:competentProfessional ?o . BIND("competent professional" AS ?rel) }
+    UNION { $claim rdt:hasStaffAllocation/rdt:worker ?o . BIND("claims staff time of" AS ?rel) }
+    UNION { $claim rdt:hasStaffAllocation/(rdt:employer|rdt:secondedFrom) ?o . FILTER(?o != ?co) BIND("staff employed by" AS ?rel) }
+    UNION { $claim rdt:hasSupplyArrangement/rdt:supplier ?o . BIND("pays" AS ?rel) }
+    UNION { $claim rdt:preparedBy ?o . BIND("agent" AS ?rel) }
+    UNION { $claim rdt:hasIdentifier ?o . FILTER EXISTS { ?x rdt:hasIdentifier ?o ; rdt:claimant ?c3 . FILTER(?c3 != ?co) } BIND("reference" AS ?rel) }
+    ?co a rdt:Company . BIND(?co AS ?s)
+  }
+  UNION
+  {
+    # (ring-1 parties first, in a subquery, so the store looks up each one rather than scanning every link)
+    { SELECT DISTINCT ?co ?s WHERE { $claim rdt:claimant ?co .
+        { ?co ?p1 ?s . VALUES ?p1 { rdt:director rdt:hasAddress rdt:hasBankAccount rdt:hasIdentifier rdt:ownedBy } }
+        UNION { $claim ?p2 ?s . VALUES ?p2 { rdt:seniorOfficer rdt:competentProfessional rdt:hasIdentifier } }
+        UNION { $claim rdt:hasStaffAllocation ?a . ?a rdt:worker ?s } } }
+    { ?o ?p3 ?s . VALUES ?p3 { rdt:director rdt:hasAddress rdt:hasBankAccount rdt:hasIdentifier rdt:ownedBy } ?o a rdt:Company }
+    UNION { ?c2 ?p4 ?s . VALUES ?p4 { rdt:seniorOfficer rdt:competentProfessional rdt:hasIdentifier } ?c2 rdt:claimant ?o }
+    UNION { ?a2 rdt:worker ?s . ?c2 rdt:hasStaffAllocation ?a2 ; rdt:claimant ?o }
+    FILTER(?o != ?co)
+    BIND("also linked to" AS ?rel)
+  }
+  UNION
+  {
+    { ?co rdt:relatedCompany ?s } UNION { $claim rdt:hasSupplyArrangement/rdt:supplier ?s }
+    UNION { $claim rdt:hasStaffAllocation/(rdt:employer|rdt:secondedFrom) ?s } UNION { ?s rdt:relatedCompany ?co }
+    UNION { ?co rdt:linkedCompany ?s }
+    FILTER(?s != ?co)
+    ?o rdt:claimant ?s . BIND("files claim" AS ?rel)
+  }
+  ?s rdfs:label ?sLabel . ?o rdfs:label ?oLabel .
+  OPTIONAL { ?s a ?st . FILTER(?st IN (rdt:Company, rdt:Person, rdt:Address, rdt:BankAccount, rdt:Identifier, rdt:TaxAgent, rdt:RDClaim)) }
+  OPTIONAL { ?o a ?ot . FILTER(?ot IN (rdt:Company, rdt:Person, rdt:Address, rdt:BankAccount, rdt:Identifier, rdt:TaxAgent, rdt:RDClaim)) }
+  BIND(STRAFTER(STR(?st), "#") AS ?sType) BIND(STRAFTER(STR(?ot), "#") AS ?oType)
+}

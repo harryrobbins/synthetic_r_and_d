@@ -1,0 +1,20 @@
+# @id R24
+# @title Scheme does not match the accounting period
+# @challenge SchemeProcedure
+# @severity 3
+# @usecase Q8
+# @legal FA 2024 Sch. 1: periods beginning on or after 1 April 2024 are in the merged scheme or ERIS; earlier periods in the legacy SME scheme or RDEC
+# @ask The accounting period dates and the scheme election.
+# @explain The scheme claimed belongs to a different set of periods from the one this accounting period falls in.
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+INSERT {
+  ?f a rdt:Finding ; rdt:rule <https://rdtax.example/id/rule/R24> ; rdt:aboutClaim ?cl ; rdt:message ?msg .
+}
+WHERE {
+  ?cl rdt:claimId ?cid ; rdt:periodStart ?ps ; rdt:schemeCode ?s .
+  FILTER((STRSTARTS(?s, "sme") && ?ps >= "2024-04-01"^^xsd:date) || ((STRSTARTS(?s, "merged") || ?s = "eris") && ?ps < "2024-04-01"^^xsd:date))
+  BIND(CONCAT("Scheme '", ?s, "' for a period starting ", STR(?ps), ".") AS ?msg)
+  BIND(IRI(CONCAT("https://rdtax.example/id/finding/R24/", ?cid, "/", MD5(STR(?cl)))) AS ?f)
+}

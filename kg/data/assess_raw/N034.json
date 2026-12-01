@@ -1,0 +1,80 @@
+{
+ "cache_id": "N034",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "e68909fd706e867e",
+ "created": "2026-12-01T04:13:55+0000",
+ "seconds": 12.7,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Software & AI. Accounting period: 2024-10-01 to 2025-09-30.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Grounded retrieval for long technical documents\n[field_science_technology] Software engineering: retrieval-augmented document understanding and evaluation methods\n[knowledge_at_start] At the start of the period in October 2024, Corvid used fixed 512-token chunking, an off-the-shelf dense embedding index and top-k retrieval with no reranking. On our internal benchmark of 240 technical questions drawn from engineering manuals, recall@10 was 0.61, exact-answer accuracy 0.54 and citation precision 0.63. The approach split tables, equations and multi-page procedures at arbitrary boundaries, and the evaluation set did not separate retrieval failure from answer-generation failure. We had also observed that documents with dense cross-references produced plausible but unsupported answers. The baseline was therefore a working assistant whose retrieval quality on long, structured documents was limited and whose failure modes were not well characterised.\n[advance_sought] We sought to establish a retrieval and evaluation capability that could answer questions over long technical documents with measured grounding. The target was recall@10 of at least 0.85 and citation precision of at least 0.85 on an expanded benchmark of 400 questions, including tables and procedures, while keeping median end-to-end response time below 3 seconds. We also aimed to separate retrieval metrics from answer-generation metrics so that improvements could be attributed, and to introduce a repeatable evaluation harness that scored groundedness against source passages. The advance would be demonstrated by a configuration that met those thresholds on held-out documents and by an evaluation method that could be rerun as the corpus changed.\n[uncertainties] It was not readily apparent which chunking strategy would preserve table and procedure structure without fragmenting context. We did not know whether a hybrid of dense and learned sparse retrieval would improve recall enough to justify the additional latency, or whether a cross-encoder reranker could be applied within the response-time budget. The relationship between retrieval recall and answer groundedness was also uncertain: higher recall might introduce distractors that reduced citation precision. We lacked a reliable automatic measure of groundedness and could not assume that lexical overlap with source text indicated correct attribution. These were technical uncertainties that could only be resolved by building candidate pipelines, measuring them on the benchmark and comparing failure cases.\n[work_to_overcome_uncertainties] In November 2024 we built a layout-aware parser and a benchmark harness that recorded retrieved passages and citations. A first hybrid retriever in December 2024 improved recall on prose but failed on tables because cell text was detached from headers. In January 2025 we introduced table-aware chunking and a passage-level reranker; latency rose above the budget, so we tested smaller rerankers and caching. A February 2025 attempt to score groundedness with an off-the-shelf entailment model disagreed with human labels on 18 of 80 cases, and we replaced it with a passage-attribution check plus human review. By March 2025 the selected configuration reached recall@10 of 0.87 and citation precision 0.86 on the held-out set. R&D stopped in April 2025 when the configuration and harness were frozen for routine deployment.\n\n### Project 1: Access-aware retrieval and provenance for LLM assistants\n[field_science_technology] Information security: retrieval authorisation, data provenance and prompt-injection resistance\n[knowledge_at_start] In October 2024 Corvid enforced role-based access at the user interface and API layer, but retrieval ran against a shared vector index containing documents from multiple tenants. Permission checks were applied after passages were returned, and audit logs recorded query text but not the provenance of retrieved chunks. Our red-team exercise of 50 crafted prompts produced 9 cases where a user received snippets from documents they were not entitled to see, mainly through indirect references and prompt injection. The index did not carry document-level access control labels, and embeddings could not be filtered by tenant without a separate lookup. The baseline was a functioning assistant with application-level access control whose retrieval layer had no enforceable notion of document entitlement or tamper-evident provenance.\n[advance_sought] We sought to move access control into the retrieval path and to attach verifiable provenance to every retrieved passage. The target was zero cross-tenant snippet exposures across an expanded red-team set of 200 cases, including prompt-injection attempts, with policy decisions made before passages were returned to the model. We also aimed to produce a signed provenance record per chunk that could be checked at query time and retained for audit, and to detect attempts to override retrieval policy through injected instructions. Success would be measured by red-team results, policy-decision latency and the proportion of retrieved passages with a complete provenance chain. The advance was a security capability embedded in the retrieval architecture rather than an application-layer filter.\n[uncertainties] It was uncertain how to bind document-level access control labels to vector embeddings without rebuilding the index for every permission change. We did not know whether a query-time policy service could evaluate entitlements for hundreds of candidate chunks within the response-time budget, or whether caching would create stale-permission windows. The design of tamper-evident provenance for chunks was also unresolved: hashing every chunk at ingestion might be feasible, but verifying a retrieved passage against a signed manifest at query time raised questions about key management and latency. Finally, we could not readily determine whether prompt-injection detection could be made precise enough to block policy-override attempts without rejecting legitimate questions. These uncertainties required prototypes and adversarial testing.\n[work_to_overcome_uncertainties] In October 2024 we produced a threat model and extended the red-team corpus to 200 cases. A first prototype in November 2024 used a sidecar policy service that filtered chunks after vector search; it failed because retrieved snippets had already entered the prompt assembly path and latency exceeded the budget. In December 2024 we moved to query-time ACL filtering with signed chunk metadata, but a permission-change test exposed stale cached decisions. January 2025 brought a cache invalidation scheme and a pre-retrieval entitlement lookup; red-team exposures fell to 2 of 200. A February 2025 attempt to detect prompt injection with a classifier produced false positives on legitimate multi-part questions, so we combined instruction-pattern checks with provenance mismatch signals. By March 2025 the expanded red-team set produced zero cross-tenant exposures and 198 of 200 passages carried complete provenance. R&D ended in April 2025 when the policy service and audit format were fixed for routine engineering."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "dkkOa8_9Ha7-vdIPjJfUQA",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 1946,
+  "prompt_tokens": 2014,
+  "total_tokens": 3960,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1310,
+   "text_tokens": 636
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 2014
+  }
+ },
+ "raw_content": "```json\n{\n  \"projects\": [\n    {\n      \"index\": 0,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"We sought to establish a retrieval and evaluation capability that could answer questions over long technical documents with measured grounding.\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"It was not readily apparent which chunking strategy would preserve table and procedure structure without fragmenting context.\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"At the start of the period in October 2024, Corvid used fixed 512-token chunking, an off-the-shelf dense embedding index and top-k retrieval with no reranking.\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"In November 2024 we built a layout-aware parser and a benchmark harness that recorded retrieved passages and citations.\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [],\n      \"summary\": \"The project aims to develop a layout-aware retrieval and grounded evaluation capability to accurately answer queries over structured technical documents.\"\n    },\n    {\n      \"index\": 1,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"We sought to move access control into the retrieval path and to attach verifiable provenance to every retrieved passage.\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"It was uncertain how to bind document-level access control labels to vector embeddings without rebuilding the index for every permission change.\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"Our red-team exercise of 50 crafted prompts produced 9 cases where a user received snippets from documents they were not entitled to see, mainly through indirect references and prompt injection.\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"In December 2024 we moved to query-time ACL filtering with signed chunk metadata, but a permission-change test exposed stale cached decisions.\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [],\n      \"summary\": \"The project aims to integrate real-time document-level access control and verifiable provenance into a multi-tenant vector retrieval architecture to prevent data leaks and prompt injection.\"\n    }\n  ]\n}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "We sought to establish a retrieval and evaluation capability that could answer questions over long technical documents with measured grounding.",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "It was not readily apparent which chunking strategy would preserve table and procedure structure without fragmenting context.",
+    "baseline_specificity": "specific",
+    "baseline_quote": "At the start of the period in October 2024, Corvid used fixed 512-token chunking, an off-the-shelf dense embedding index and top-k retrieval with no reranking.",
+    "systematic_evidence": "strong",
+    "systematic_quote": "In November 2024 we built a layout-aware parser and a benchmark harness that recorded retrieved passages and citations.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [],
+    "summary": "The project aims to develop a layout-aware retrieval and grounded evaluation capability to accurately answer queries over structured technical documents."
+   },
+   {
+    "index": 1,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "We sought to move access control into the retrieval path and to attach verifiable provenance to every retrieved passage.",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "It was uncertain how to bind document-level access control labels to vector embeddings without rebuilding the index for every permission change.",
+    "baseline_specificity": "specific",
+    "baseline_quote": "Our red-team exercise of 50 crafted prompts produced 9 cases where a user received snippets from documents they were not entitled to see, mainly through indirect references and prompt injection.",
+    "systematic_evidence": "strong",
+    "systematic_quote": "In December 2024 we moved to query-time ACL filtering with signed chunk metadata, but a permission-change test exposed stale cached decisions.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [],
+    "summary": "The project aims to integrate real-time document-level access control and verifiable provenance into a multi-tenant vector retrieval architecture to prevent data leaks and prompt injection."
+   }
+  ]
+ }
+}

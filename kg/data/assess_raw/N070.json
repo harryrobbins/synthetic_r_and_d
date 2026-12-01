@@ -1,0 +1,74 @@
+{
+ "cache_id": "N070",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "3dbe552b4cb13e47",
+ "created": "2026-12-01T04:15:01+0000",
+ "seconds": 7.6,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Automotive & transport. Accounting period: 2023-11-01 to 2024-10-31.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Thermal management integration for modular battery pack platform\n[field_science_technology] Mechanical engineering, thermal management, composite structures and battery pack integration for electric commercial vehicles.\n[knowledge_at_start] At the start of the project in November 2023, Kestrel had a strong background in automotive mechanical design but had not previously developed a production-intent battery pack. The industry standard for thermal management in electric vehicles relied on separate cold plates and indirect liquid cooling, and no solution existed in the industry for a modular pack architecture that could accommodate multiple cell formats while maintaining thermal uniformity. The team understood heat transfer and fluid dynamics principles, but the interaction between coolant flow, structural stiffness and cell expansion was not well characterised. Existing simulation approaches were largely steady-state and did not fully capture transient heat generation during fast charging. The company therefore needed to establish a baseline through simulation and bench testing before committing to detailed design. The project would draw on a combination of computational modelling, physical testing and supplier collaboration to close these knowledge gaps.\n[advance_sought] The project sought to deliver an innovative, next-generation modular battery pack platform with cutting-edge thermal and structural performance for commercial electric vehicles. The goal was to achieve a step-change in cell temperature uniformity, targeting ±2°C across all modules under continuous discharge and fast-charge duty cycles, while reducing pack mass and maintaining torsional stiffness. This represented a significant advance over conventional pack architectures, which typically exhibited wider temperature variation and required separate cold plates. The project also aimed to demonstrate a seamless integration of coolant channels into the structural composite floor, eliminating redundant components and enabling a bespoke, scalable solution for different vehicle platforms. Success would provide Kestrel with a world-class platform and a robust basis for future product programmes. The advance was expected to be appreciable and would not have been obvious to a skilled person at the outset.\n[uncertainties] The principal uncertainty was whether an integrated composite floor with coolant channels could deliver the required thermal performance without compromising structural integrity. It was not known whether the channel geometry needed for temperature uniformity would cause excessive pressure drop and pump power consumption. The interaction between coolant, composite laminate and cells under thermal cycling was also uncertain, and published literature was limited. A further challenge was ensuring sealing integrity at the modular interfaces under repeated assembly. The team also needed to establish validated simulation methods for transient fast-charge behaviour, as existing models could not determine the required flow rate and channel dimensions analytically. In addition, the project faced commercial uncertainties around development time, budget and supply chain availability for bespoke components, as well as the company's relative inexperience in production battery pack design. These uncertainties could not be resolved through routine engineering or existing standards and required a dedicated programme of simulation, testing and prototype validation.\n[work_to_overcome_uncertainties] Work commenced in November 2023 with a programme of computational fluid dynamics simulations to evaluate a range of coolant channel geometries. The team used finite element analysis to assess structural performance and thermal cycling rigs to validate the integrated floor concept. Early simulations identified a serpentine channel design with variable cross-section as the most promising compromise between heat transfer and pressure drop. Physical testing of a representative module was carried out during the first half of 2024, revealing hot spots caused by inlet manifold maldistribution. The manifold was redesigned with a tapered plenum, and further iterations refined channel depth and flow rate. Structural testing of the composite floor exposed delamination at channel edges after repeated thermal cycling, leading to a revised layup and adhesive specification. By mid-2024, temperature uniformity was brought within the target range, and a full-scale prototype was validated against thermal and structural requirements. Work continued through the accounting period to refine the design, and R&D activity concluded when the design was frozen and routine production engineering began."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "vkkOa9b3DtuqkdUP4ajA6Q0",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 848,
+  "prompt_tokens": 1369,
+  "total_tokens": 2217,
+  "completion_tokens_details": {
+   "reasoning_tokens": 452,
+   "text_tokens": 396
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1369
+  }
+ },
+ "raw_content": "```json\n{\"projects\": [{\"index\": 0,\n  \"advance_type\": \"scientific_or_technological\",\n  \"advance_quote\": \"achieve a step-change in cell temperature uniformity, targeting ±2°C across all modules under continuous discharge and fast-charge duty cycles, while reducing pack mass\",\n  \"uncertainty_type\": \"technological\",\n  \"uncertainty_quote\": \"whether an integrated composite floor with coolant channels could deliver the required thermal performance without compromising structural integrity.\",\n  \"baseline_specificity\": \"specific\",\n  \"baseline_quote\": \"The industry standard for thermal management in electric vehicles relied on separate cold plates and indirect liquid cooling, and no solution existed in the industry for a modular pack architecture\",\n  \"systematic_evidence\": \"strong\",\n  \"systematic_quote\": \"Early simulations identified a serpentine channel design with variable cross-section as the most promising compromise between heat transfer and pressure drop.\",\n  \"third_party_integration\": false,\n  \"third_party_quote\": null,\n  \"customer_directed\": false,\n  \"customer_quote\": null,\n  \"continues_after_resolution\": false,\n  \"after_resolution_quote\": null,\n  \"resources\": [\n    {\"item\": \"Internal engineering team\", \"category\": \"staff\", \"concern\": \"none\", \"quote\": \"The team used finite element analysis to assess structural performance and thermal cycling rigs to validate the integrated floor concept.\"},\n    {\"item\": \"Thermal cycling test rigs\", \"category\": \"equipment\", \"concern\": \"none\", \"quote\": \"thermal cycling rigs to validate the integrated floor concept.\"}\n  ],\n  \"summary\": \"The project aims to develop a modular electric vehicle battery pack floor that integrates composite coolant channels to achieve tight cell temperature uniformity without sacrificing structural rigidity.\"}]}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "achieve a step-change in cell temperature uniformity, targeting ±2°C across all modules under continuous discharge and fast-charge duty cycles, while reducing pack mass",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "whether an integrated composite floor with coolant channels could deliver the required thermal performance without compromising structural integrity.",
+    "baseline_specificity": "specific",
+    "baseline_quote": "The industry standard for thermal management in electric vehicles relied on separate cold plates and indirect liquid cooling, and no solution existed in the industry for a modular pack architecture",
+    "systematic_evidence": "strong",
+    "systematic_quote": "Early simulations identified a serpentine channel design with variable cross-section as the most promising compromise between heat transfer and pressure drop.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "Internal engineering team",
+      "category": "staff",
+      "concern": "none",
+      "quote": "The team used finite element analysis to assess structural performance and thermal cycling rigs to validate the integrated floor concept."
+     },
+     {
+      "item": "Thermal cycling test rigs",
+      "category": "equipment",
+      "concern": "none",
+      "quote": "thermal cycling rigs to validate the integrated floor concept."
+     }
+    ],
+    "summary": "The project aims to develop a modular electric vehicle battery pack floor that integrates composite coolant channels to achieve tight cell temperature uniformity without sacrificing structural rigidity."
+   }
+  ]
+ }
+}

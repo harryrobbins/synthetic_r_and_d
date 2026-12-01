@@ -1,0 +1,92 @@
+{
+ "cache_id": "C07",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "71bc06e90b6daa48",
+ "created": "2026-12-01T04:12:47+0000",
+ "seconds": 6.5,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: not stated. Accounting period: 2025-01-01 to 2025-12-31.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: QH-LOWIR\n[field_science_technology] Electrochemistry, specifically the catalysis and durability of proton exchange membrane water electrolysis.\n[knowledge_at_start] Commercial PEM anodes use between 1 and 2 mg/cm² of iridium. Published low-loading approaches, including iridium on doped titanium dioxide supports and thin-film nanostructured catalysts, have shown degradation above 30 µV/h under dynamic load because of support dissolution and loss of contact with the porous transport layer. A competent professional in the field would not have expected a low-loading anode to meet the Company's combined loading and durability target without new work.\n[advance_sought] A graded catalyst layer on a coated porous transport layer, with interface engineering that holds contact resistance stable over the lifetime of the stack. The advance is in the combination of loading, durability and dynamic operation, which the baseline does not achieve.\n[uncertainties] The dissolution mechanism under the load-cycling profiles typical of renewable electricity supply. Whether the porous transport layer coating survives long-duration operation. The interaction between the ionomer and the catalyst at low loading.\n[work_to_overcome_uncertainties] Through 36 membrane electrode assembly builds, approximately 14,000 cumulative test hours, and accelerated stress testing at an independent laboratory in the Netherlands, because the Company's bespoke protocol required a multi-cell rig available at the required scale and with immediate availability, which UK alternatives could not provide without a six-month delay to the programme. A passivation failure in the titanium transport layer was identified in May 2025 from post-test surface analysis and addressed by a niobium-doped coating in September 2025. Durability at 0.18 mg/cm² over 2,000 hours was measured at 6.8 µV/h by December 2025. Durability over the full target stack life is not yet established, and the work continues under the same project.\n\n### Project 1: QH-DYNA\n[field_science_technology] Chemical and process engineering, specifically heat transfer and thermal control in electrolyser stacks.\n[knowledge_at_start] Electrolyser stacks are normally designed for steady operation at a fixed current. Thermal control strategies developed for steady operation do not respond adequately when current is changed rapidly, which causes local temperature excursions and uneven membrane hydration.\n[advance_sought] A stack-level thermal management approach that maintains temperature uniformity across the active area during rapid current changes without a significant increase in parasitic load.\n[uncertainties] The thermal response of the stack under the fastest current ramps seen in renewable supply. The effect of local temperature excursions on membrane life. The trade-off between coolant flow and parasitic power.\n[work_to_overcome_uncertainties] Through a calibrated stack-level thermal model, instrumented stack testing against the renewable supply profile at three ramp rates, and iteration of the coolant flow plan through four versions during 2025. The fourth version was selected in September 2025 and was confirmed in endurance runs over 300 hours in the last quarter of the period, with the local temperature spread held within the Company's working threshold for membrane fatigue."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "OUkOa4SpIZ6N7M8Pnb-joQ4",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 790,
+  "prompt_tokens": 1267,
+  "total_tokens": 2057,
+  "completion_tokens_details": {
+   "text_tokens": 790
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1267
+  }
+ },
+ "raw_content": "```json\n{\"projects\": [\n  {\n    \"index\": 0,\n    \"advance_type\": \"scientific_or_technological\",\n    \"advance_quote\": \"A graded catalyst layer on a coated porous transport layer, with interface engineering that holds contact resistance stable over the lifetime of the stack.\",\n    \"uncertainty_type\": \"technological\",\n    \"uncertainty_quote\": \"The dissolution mechanism under the load-cycling profiles typical of renewable electricity supply. Whether the porous transport layer coating survives long-duration operation.\",\n    \"baseline_specificity\": \"specific\",\n    \"baseline_quote\": \"Published low-loading approaches, including iridium on doped titanium dioxide supports and thin-film nanostructured catalysts, have shown degradation above 30 µV/h under dynamic load\",\n    \"systematic_evidence\": \"strong\",\n    \"systematic_quote\": \"Through 36 membrane electrode assembly builds, approximately 14,000 cumulative test hours, and accelerated stress testing at an independent laboratory in the Netherlands\",\n    \"third_party_integration\": false,\n    \"third_party_quote\": null,\n    \"customer_directed\": false,\n    \"customer_quote\": null,\n    \"continues_after_resolution\": false,\n    \"after_resolution_quote\": null,\n    \"resources\": [\n      {\n        \"item\": \"accelerated stress testing at an independent laboratory in the Netherlands\",\n        \"category\": \"subcontract\",\n        \"concern\": \"overseas\",\n        \"quote\": \"accelerated stress testing at an independent laboratory in the Netherlands, because the Company's bespoke protocol required a multi-cell rig available at the required scale and with immediate availability\"\n      },\n      {\n        \"item\": \"membrane electrode assembly builds and materials\",\n        \"category\": \"consumables\",\n        \"concern\": \"none\",\n        \"quote\": \"Through 36 membrane electrode assembly builds, approximately 14,000 cumulative test hours, and accelerated stress testing\"\n      }\n    ],\n    \"summary\": \"The project aims to develop a low-iridium loading PEM water electrolysis anode combining high durability and dynamic load operation.\"\n  },\n  {\n    \"index\": 1,\n    \"advance_type\": \"scientific_or_technological\",\n    \"advance_quote\": \"A stack-level thermal management approach that maintains temperature uniformity across the active area during rapid current changes without a significant increase in parasitic load.\",\n    \"uncertainty_type\": \"technological\",\n    \"uncertainty_quote\": \"The thermal response of the stack under the fastest current ramps seen in renewable supply. The effect of local temperature excursions on membrane life.\",\n    \"baseline_specificity\": \"generic\",\n    \"baseline_quote\": \"Thermal control strategies developed for steady operation do not respond adequately when current is changed rapidly, which causes local temperature excursions and uneven membrane hydration.\",\n    \"systematic_evidence\": \"strong\",\n    \"systematic_quote\": \"Through a calibrated stack-level thermal model, instrumented stack testing against the renewable supply profile at three ramp rates, and iteration of the coolant flow plan through four versions\",\n    \"third_party_integration\": false,\n    \"third_party_quote\": null,\n    \"customer_directed\": false,\n    \"customer_quote\": null,\n    \"continues_after_resolution\": false,\n    \"after_resolution_quote\": null,\n    \"resources\": [],\n    \"summary\": \"The project aims to develop a stack-level thermal management method that preserves temperature uniformity across an electrolyser during rapid current transients.\"\n  }\n]}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "A graded catalyst layer on a coated porous transport layer, with interface engineering that holds contact resistance stable over the lifetime of the stack.",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "The dissolution mechanism under the load-cycling profiles typical of renewable electricity supply. Whether the porous transport layer coating survives long-duration operation.",
+    "baseline_specificity": "specific",
+    "baseline_quote": "Published low-loading approaches, including iridium on doped titanium dioxide supports and thin-film nanostructured catalysts, have shown degradation above 30 µV/h under dynamic load",
+    "systematic_evidence": "strong",
+    "systematic_quote": "Through 36 membrane electrode assembly builds, approximately 14,000 cumulative test hours, and accelerated stress testing at an independent laboratory in the Netherlands",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "accelerated stress testing at an independent laboratory in the Netherlands",
+      "category": "subcontract",
+      "concern": "overseas",
+      "quote": "accelerated stress testing at an independent laboratory in the Netherlands, because the Company's bespoke protocol required a multi-cell rig available at the required scale and with immediate availability"
+     },
+     {
+      "item": "membrane electrode assembly builds and materials",
+      "category": "consumables",
+      "concern": "none",
+      "quote": "Through 36 membrane electrode assembly builds, approximately 14,000 cumulative test hours, and accelerated stress testing"
+     }
+    ],
+    "summary": "The project aims to develop a low-iridium loading PEM water electrolysis anode combining high durability and dynamic load operation."
+   },
+   {
+    "index": 1,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "A stack-level thermal management approach that maintains temperature uniformity across the active area during rapid current changes without a significant increase in parasitic load.",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "The thermal response of the stack under the fastest current ramps seen in renewable supply. The effect of local temperature excursions on membrane life.",
+    "baseline_specificity": "generic",
+    "baseline_quote": "Thermal control strategies developed for steady operation do not respond adequately when current is changed rapidly, which causes local temperature excursions and uneven membrane hydration.",
+    "systematic_evidence": "strong",
+    "systematic_quote": "Through a calibrated stack-level thermal model, instrumented stack testing against the renewable supply profile at three ramp rates, and iteration of the coolant flow plan through four versions",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [],
+    "summary": "The project aims to develop a stack-level thermal management method that preserves temperature uniformity across an electrolyser during rapid current transients."
+   }
+  ]
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "cache_id": "N014",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "cd5d7e641f8d36c3",
+ "created": "2026-12-01T04:13:16+0000",
+ "seconds": 6.5,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Software & AI. Accounting period: 2024-12-01 to 2025-11-30.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Deterministic replay ledger for multi-rail payment reconciliation\n[field_science_technology] Distributed systems: deterministic replay, log compaction and consensus protocol design for financial ledger reconciliation\n[knowledge_at_start] At the outset in November 2024 our reconciliation platform, Ravenscroft, processed roughly 1,850 messages per second per shard across three payment rails, with p99 settlement lag of 4.2 seconds measured on our internal benchmark harness over a 14-day replay of production traffic. The design rested on Kafka 3.6 transactional producers for exactly-once delivery and PostgreSQL advisory locks for posting serialisation. Jepsen's 2023 analysis of Kafka transactions documented loss of exactly-once guarantees under broker fencing during network partitions, and our own fault-injection runs reproduced duplicate postings at a rate of 0.014%. Raft, as described by Ongaro and Ousterhout (2014), requires a leader round trip before commit; in our us-east rig this added 9 ms, against a 5 ms budget for same-day Faster Payments reconciliation windows. ISO 20022 pacs.008 volumes from our two largest clients showed peak fan-in of five rails. We had no measurement of how log compaction interacts with deterministic replay checkpoints at these rates, and no published benchmark composed these mechanisms.\n[advance_sought] The advance sought was a reconciliation engine that sustains 12,000 messages per second per shard across five payment rails with p99 settlement lag at or below 1.0 second, and that reconstructs an identical ledger state from a compacted log after any single-node failure in under 900 milliseconds, with zero duplicate postings across a 200-run fault-injection suite. Against the November 2024 baseline this represents a 6.5-fold throughput gain, a fourfold reduction in settlement lag and the elimination of the 0.014% duplicate-posting rate we had measured. Determinism was defined operationally: two replays of the same 30-day message window, one from a full log and one from a checkpoint-truncated log, must produce byte-identical posting sequences and identical balance aggregates at every 60-second boundary. A further requirement was that recovery from loss of the consensus leader not stall reconciliation of in-flight Faster Payments batches, which our existing advisory-lock design could not guarantee.\n[uncertainties] We could not establish, from published literature or from any vendor's documentation, how Raft log compaction interacts with deterministic replay checkpoints at message rates above roughly 2,000 per second. Component benchmarks exist, including Kafka throughput figures, Raft commit-latency studies and CRDT convergence proofs, but no published work composes them with the tail behaviour of idempotency-key deduplication under cross-region clock skew, which is precisely where our duplicate postings arose. It was also unresolved whether a CRDT-based balance aggregation could converge fast enough to serve reconciliation queries while still satisfying the evidence-retention expectations our clients' auditors apply to Faster Payments postings; the convergence bound for an increment-only counter under our key distribution was not derivable analytically, because our idempotency keys are client-supplied and their collision behaviour is not stationary. Finally, the safe checkpoint interval, being the point at which compaction cost and replay cost cross, depends on the rail mix and could not be predicted without measurement.\n[work_to_overcome_uncertainties] We tested three hypotheses between January and October 2025. H1 held that shard-local replay from a compacted Raft log with Merkle checkpoints every 5,000 entries would let a restarted node rebuild state without full replay. Fault injection on 14 February 2025 falsified it: compaction raced the snapshot barrier and 3 of 200 runs diverged. H2, a two-tier design separating Raft ordering from a per-shard sequencer, reached 4,100 messages per second by 30 May 2025, better than baseline but well short of target. H3, from 11 July 2025, abandoned per-shard sequencers for pipelined commit with adaptive batching and a monotonic idempotency-key window. This reached 9,600 messages per second on 4 September 2025 and 12,400 with p99 lag of 0.8 seconds on 17 October 2025, with zero divergence across 200 fault-injection runs. R&D stopped on 31 October 2025. Hardening, documentation and staged rollout from November 2025 were routine engineering."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "VkkOa_TzE9-ZkdUPnLjb8Qg",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 783,
+  "prompt_tokens": 1592,
+  "total_tokens": 2375,
+  "completion_tokens_details": {
+   "reasoning_tokens": 404,
+   "text_tokens": 379
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1592
+  }
+ },
+ "raw_content": "```json\n{\"projects\": [{\"index\": 0,\n  \"advance_type\": \"scientific_or_technological\",\n  \"advance_quote\": \"The advance sought was a reconciliation engine that sustains 12,000 messages per second per shard across five payment rails with p99 settlement lag at or below 1.0 second\",\n  \"uncertainty_type\": \"technological\",\n  \"uncertainty_quote\": \"We could not establish, from published literature or from any vendor's documentation, how Raft log compaction interacts with deterministic replay checkpoints at message rates above roughly 2,000 per second.\",\n  \"baseline_specificity\": \"specific\",\n  \"baseline_quote\": \"At the outset in November 2024 our reconciliation platform, Ravenscroft, processed roughly 1,850 messages per second per shard across three payment rails, with p99 settlement lag of 4.2 seconds\",\n  \"systematic_evidence\": \"strong\",\n  \"systematic_quote\": \"We tested three hypotheses between January and October 2025. H1 held that shard-local replay from a compacted Raft log with Merkle checkpoints every 5,000 entries would let a restarted node rebuild state\",\n  \"third_party_integration\": false,\n  \"third_party_quote\": null,\n  \"customer_directed\": false,\n  \"customer_quote\": null,\n  \"continues_after_resolution\": false,\n  \"after_resolution_quote\": null,\n  \"resources\": [],\n  \"summary\": \"The project aims to develop a high-throughput, low-latency deterministic replay reconciliation engine for multi-rail financial ledgers with zero duplicate postings under failover.\"}]}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "The advance sought was a reconciliation engine that sustains 12,000 messages per second per shard across five payment rails with p99 settlement lag at or below 1.0 second",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "We could not establish, from published literature or from any vendor's documentation, how Raft log compaction interacts with deterministic replay checkpoints at message rates above roughly 2,000 per second.",
+    "baseline_specificity": "specific",
+    "baseline_quote": "At the outset in November 2024 our reconciliation platform, Ravenscroft, processed roughly 1,850 messages per second per shard across three payment rails, with p99 settlement lag of 4.2 seconds",
+    "systematic_evidence": "strong",
+    "systematic_quote": "We tested three hypotheses between January and October 2025. H1 held that shard-local replay from a compacted Raft log with Merkle checkpoints every 5,000 entries would let a restarted node rebuild state",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [],
+    "summary": "The project aims to develop a high-throughput, low-latency deterministic replay reconciliation engine for multi-rail financial ledgers with zero duplicate postings under failover."
+   }
+  ]
+ }
+}

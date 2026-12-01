@@ -1,0 +1,61 @@
+{
+ "cache_id": "N065",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "63a8657b1e5ae65e",
+ "created": "2026-12-01T04:16:23+0000",
+ "seconds": 100.2,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Food & agritech. Accounting period: 2023-09-01 to 2024-08-31.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Extended shelf life fermented pea protein base (FPB-24)\n[field_science_technology] Food science and fermentation biotechnology, including strain selection, acidification control and biopreservation across the plant-protein platform\n[knowledge_at_start] Project FPB-24 formed part of the Company's wider fermented plant-protein platform programme, covering end-to-end development from strain selection and acidification control through to biopreservation and chilled stability. At the outset, in September 2023, the Company reviewed published work on lactic acid fermentation of legume proteins, principally pea and faba isolates, together with supplier data on three mesophilic starter cultures. The industry generally reports 10 to 14 days chilled shelf life where pH reaches 4.6 or below, with Bacillus and yeast regrowth limiting performance at 8 °C. The Company's own bench work in August 2023 on a 12% pea isolate slurry reached pH 5.1 after 18 hours and held 6 days at 8 °C before off-odour was detected. Limited data were held on how the buffering capacity of pea isolate at 20 to 25% solids changes acidification rate, and no measured values existed for the Company's own strain combinations in a matrix containing 3% sunflower oil. The commercial cultures available had been selected for dairy and had not been characterised in this matrix.\n[advance_sought] The advance sought was a fermented pea protein base with at least 21 days chilled shelf life at 8 °C, a pH at or below 4.5, and no detectable off-odour at day 21, while retaining a protein content of at least 18% and a firm, spoonable texture. The programme was structured as an end-to-end platform development activity, spanning strain selection, acidification control, biopreservation and texture design across all engineering workstreams relevant to the chilled ready-meal range. At project start the Company's best measured result was 6 days at pH 5.1, so the target required roughly a threefold improvement in keeping quality together with a defined acidification endpoint. The Company also sought a process that would run in its existing 200-litre fermenter without added heating or centrifugation, and a culture combination that suppressed a Bacillus cereus challenge at 10² CFU/g. Success was defined as three consecutive 20-litre trials meeting all four criteria, which would allow the base to move to pilot scale.\n[uncertainties] Three principal uncertainties could not be resolved from the information available to the Company at the outset. First, it was not known whether the buffering capacity of pea isolate at 20 to 25% solids would prevent pH falling below 4.5 within 24 hours, or whether a supplementary carbon source would be needed, since published data covered 8 to 12% solids only. Second, the Company did not know which of the candidate Lactobacillus and Pediococcus strains would remain competitive at 8 °C during chilled storage, as most published chilled trials used dairy matrices and the industry position was not directly transferable to plant protein. Third, the interaction between sunflower oil at 3% and the biopreservative effect of the fermentation was untested, and it was unclear whether the oil would mask or promote the lipolytic off-notes seen in August 2023. It could not be predicted from first principles whether a single-stage or two-stage fermentation would be required to meet both texture and keeping-quality targets across the platform.\n[work_to_overcome_uncertainties] Work ran from October 2023 to May 2024 in four stages within the platform programme. In October and November 2023 the Company screened six strain combinations in 500 ml slurries at 12%, 20% and 25% solids, measuring pH every two hours and plating for Bacillus and yeast. The 25% solids trials stalled at pH 4.9 and were repeated in December 2023 with 0.5% glucose supplementation, which reached pH 4.5 in 20 hours. In January and February 2024 the Company ran 5-litre fermentations at 20% solids with 3% sunflower oil, testing single-stage against two-stage fermentation; the two-stage route gave better texture but a slower pH drop and was set aside in February. March and April 2024 covered three 20-litre trials with storage at 8 °C and Bacillus challenge testing. The first failed at day 14 with yeast regrowth; the pitching rate was changed and the second and third trials reached day 21 within specification. R&D stopped in May 2024 and the process was handed to production for scale-up across the platform, with routine shelf-life monitoring from June 2024."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "s0kOa_i9HcjrkdUP_pj_gA4",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 15763,
+  "prompt_tokens": 1631,
+  "total_tokens": 17394,
+  "completion_tokens_details": {
+   "reasoning_tokens": 15359,
+   "text_tokens": 404
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1631
+  }
+ },
+ "raw_content": "```json\n{\n  \"projects\": [\n    {\n      \"index\": 0,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"a fermented pea protein base with at least 21 days chilled shelf life at 8 °C, a pH at or below 4.5, and no detectable off-odour at day 21\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"First, it was not known whether the buffering capacity of pea isolate at 20 to 25% solids would prevent pH falling below 4.5 within 24 hours\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"The industry generally reports 10 to 14 days chilled shelf life where pH reaches 4.6 or below, with Bacillus and yeast regrowth limiting performance at 8 °C.\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"screened six strain combinations in 500 ml slurries at 12%, 20% and 25% solids, measuring pH every two hours and plating for Bacillus and yeast.\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": true,\n      \"after_resolution_quote\": \"the process was handed to production for scale-up across the platform, with routine shelf-life monitoring from June 2024.\",\n      \"resources\": [],\n      \"summary\": \"The project aims to develop an extended shelf-life fermented pea protein base by overcoming buffering capacity, culture competitiveness, and lipid-matrix stability constraints.\"\n    }\n  ]\n}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "a fermented pea protein base with at least 21 days chilled shelf life at 8 °C, a pH at or below 4.5, and no detectable off-odour at day 21",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "First, it was not known whether the buffering capacity of pea isolate at 20 to 25% solids would prevent pH falling below 4.5 within 24 hours",
+    "baseline_specificity": "specific",
+    "baseline_quote": "The industry generally reports 10 to 14 days chilled shelf life where pH reaches 4.6 or below, with Bacillus and yeast regrowth limiting performance at 8 °C.",
+    "systematic_evidence": "strong",
+    "systematic_quote": "screened six strain combinations in 500 ml slurries at 12%, 20% and 25% solids, measuring pH every two hours and plating for Bacillus and yeast.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": true,
+    "after_resolution_quote": "the process was handed to production for scale-up across the platform, with routine shelf-life monitoring from June 2024.",
+    "resources": [],
+    "summary": "The project aims to develop an extended shelf-life fermented pea protein base by overcoming buffering capacity, culture competitiveness, and lipid-matrix stability constraints."
+   }
+  ]
+ }
+}

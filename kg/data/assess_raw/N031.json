@@ -1,0 +1,61 @@
+{
+ "cache_id": "N031",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "035a1ac22448c896",
+ "created": "2026-12-01T04:13:55+0000",
+ "seconds": 16.3,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Software & AI. Accounting period: 2024-11-01 to 2025-10-31.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: CareLoom AI Clinical Triage Platform Development\n[field_science_technology] Computer science and software engineering applied to AI-assisted clinical triage and patient-flow management.\n[knowledge_at_start] At the start of the project our team had extensive experience in healthtech SaaS and had delivered patient-flow scheduling tools to several NHS trusts. We reviewed the market and found no solution that offered a truly seamless, AI-powered approach to clinical triage. Existing systems relied on static rule sets that did not adapt to real-world clinical variation, and clinicians told us they were cumbersome and time-consuming. We wanted to build a cutting-edge platform that could learn from historical triage decisions and support clinicians in real time. Our knowledge of the underlying machine-learning methods was good, but we had not previously combined them with live clinical workflows. The project therefore began with a period of discovery and prototyping from November 2024, working closely with a small group of clinicians to understand their needs. We believed that a bespoke AI engine could transform triage, but we did not know what model architecture would be most suitable.\n[advance_sought] We aimed to create an innovative, AI-powered clinical triage platform that would deliver a step change in how clinicians prioritise patients. The advance sought was a system that could automatically ingest patient presentation data, apply machine-learning models to predict acuity, and present recommendations through a seamless user interface. We wanted to reduce triage time significantly and improve consistency of decisions across departments. A key element was a bespoke model that could be trained on local data and continuously improve. We also sought to integrate the platform with existing electronic health record systems to create a joined-up workflow. Success would be measured by clinician satisfaction, adoption rates and reductions in waiting times. The platform was intended to be scalable across multiple trusts and to support a wide range of clinical specialties. We believed this would be a cutting-edge advance over the static tools currently available.\n[uncertainties] We were uncertain whether our machine-learning models would generalise well across different clinical settings, given the variability in patient data and coding practices. We did not know which features would be most predictive of acuity, or how much training data would be needed to achieve acceptable performance. There was also uncertainty about how clinicians would respond to AI-generated recommendations, and whether they would trust and adopt the system in their daily work. Commercially, we were unsure whether NHS trusts would have budget available for a new triage platform during a period of constrained spending, and whether procurement cycles would align with our development timeline. We also had limited experience of navigating NHS information-governance requirements for AI products, which added risk to the programme. Finally, we were uncertain whether our small team could deliver the full scope within the planned timeframe while maintaining quality.\n[work_to_overcome_uncertainties] Work began in November 2024 with a discovery phase involving interviews with clinicians and a review of historical triage data. We then built a prototype using open-source machine-learning libraries and tested it against a small dataset. Throughout the period we ran iterative development sprints, refining the model and user interface based on feedback from a clinical advisory group. We experimented with several model architectures and feature sets, and conducted internal evaluations to compare performance. We also developed integrations with a test electronic health record environment to validate data flows. A pilot with a partner trust was planned for later in the period, and we prepared governance documentation and training materials. The team worked in an agile way, with regular demos and retrospectives. By the end of the period we had a working prototype and were continuing to enhance its accuracy and usability."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "ckkOa-7BNdmAxs0P4t_C-AU",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 2397,
+  "prompt_tokens": 1336,
+  "total_tokens": 3733,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2065,
+   "text_tokens": 332
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1336
+  }
+ },
+ "raw_content": "```json\n{\n  \"projects\": [\n    {\n      \"index\": 0,\n      \"advance_type\": \"commercial_or_product\",\n      \"advance_quote\": \"The advance sought was a system that could automatically ingest patient presentation data, apply machine-learning models to predict acuity, and present recommendations through a seamless user interface.\",\n      \"uncertainty_type\": \"routine_engineering\",\n      \"uncertainty_quote\": \"We did not know which features would be most predictive of acuity, or how much training data would be needed to achieve acceptable performance.\",\n      \"baseline_specificity\": \"generic\",\n      \"baseline_quote\": \"We reviewed the market and found no solution that offered a truly seamless, AI-powered approach to clinical triage. Existing systems relied on static rule sets\",\n      \"systematic_evidence\": \"some\",\n      \"systematic_quote\": \"We experimented with several model architectures and feature sets, and conducted internal evaluations to compare performance.\",\n      \"third_party_integration\": true,\n      \"third_party_quote\": \"We also developed integrations with a test electronic health record environment to validate data flows.\",\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [],\n      \"summary\": \"The project aims to develop an AI-powered clinical triage platform that predicts patient acuity and integrates with electronic health record systems.\"\n    }\n  ]\n}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "commercial_or_product",
+    "advance_quote": "The advance sought was a system that could automatically ingest patient presentation data, apply machine-learning models to predict acuity, and present recommendations through a seamless user interface.",
+    "uncertainty_type": "routine_engineering",
+    "uncertainty_quote": "We did not know which features would be most predictive of acuity, or how much training data would be needed to achieve acceptable performance.",
+    "baseline_specificity": "generic",
+    "baseline_quote": "We reviewed the market and found no solution that offered a truly seamless, AI-powered approach to clinical triage. Existing systems relied on static rule sets",
+    "systematic_evidence": "some",
+    "systematic_quote": "We experimented with several model architectures and feature sets, and conducted internal evaluations to compare performance.",
+    "third_party_integration": true,
+    "third_party_quote": "We also developed integrations with a test electronic health record environment to validate data flows.",
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [],
+    "summary": "The project aims to develop an AI-powered clinical triage platform that predicts patient acuity and integrates with electronic health record systems."
+   }
+  ]
+ }
+}

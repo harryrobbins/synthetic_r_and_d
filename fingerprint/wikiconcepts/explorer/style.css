@@ -22,6 +22,8 @@
   --a: #338ced; --b: #e76624; --both: #00a888;   /* compare: slots 1-3 (validated all-pairs) */
   --shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
   --mark-bg: 0.22;
+  --sic: #5ce1e6; --sic-best: #c3f5f7;    /* industry codes: a hue outside the area palette; registered strong, best fits pale */
+  --sic-ink: #062a2c;
 }
 :root[data-theme="light"] {
   color-scheme: light;
@@ -44,6 +46,8 @@
   --a: #257de0; --b: #f47230; --both: #00b894;
   --shadow: 0 10px 30px rgba(20, 24, 40, 0.12);
   --mark-bg: 0.16;
+  --sic: #00707a; --sic-best: #5fb3ba;
+  --sic-ink: #ffffff;
 }
 
 * { box-sizing: border-box; }
@@ -385,3 +389,28 @@ details.costs .legend { max-width: 280px; margin-top: 4px; }
   body.panel-open #top { left: 352px; transform: none; max-width: calc(100vw - 352px - 448px); flex-wrap: wrap; }
 }
 .sbs.head { border-bottom: 1px solid var(--border); margin-bottom: 4px; }
+
+/* ---------------------------------------------------------------- industry codes (UK SIC 2007) */
+.lbl.claim.sic { background: var(--sic); color: var(--sic-ink); }
+.lbl.claim.sicb { background: var(--sic-best); color: #062a2c; }
+.dia { color: var(--sic); }
+.sicchip { display: flex; align-items: baseline; gap: 6px; width: 100%; text-align: left; margin: 0 0 6px; padding: 7px 9px;
+  border: 1px solid var(--border-strong); border-left: 3px solid var(--sic); border-radius: 8px; background: var(--raise);
+  color: var(--text); font: inherit; font-size: 12.5px; cursor: pointer; }
+.sicchip:hover { background: var(--raise-2); }
+.sicchip b { font-variant-numeric: tabular-nums; }
+.sicchip .tag { margin-left: auto; }
+.verdict { margin: 8px 0; padding: 8px 10px; border-radius: 8px; background: var(--raise); font-size: 13px; }
+.verdict.ok { border-left: 3px solid var(--both); }
+.verdict.warn { border-left: 3px solid #f2a600; }
+.fitrow { margin-bottom: 10px; }
+.sense { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 6px; font-size: 12.5px; }
+.sense .word { font-weight: 600; min-width: 90px; }
+.pbody h4 { margin: 12px 0 4px; font-size: 12.5px; }
+.sw.dia { background: none; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; }
+#backcase { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 30; display: inline-flex;
+  align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; text-decoration: none; color: var(--text);
+  font-weight: 600; font-size: 14px; }
+#backcase:hover { outline: 2px solid var(--text-3); }
+#backcase:focus { outline: 3px solid #ffdd00; }
+@media (max-width: 900px) { #backcase { top: 64px; bottom: auto; left: 14px; transform: none; padding: 7px 12px; font-size: 13px; } }

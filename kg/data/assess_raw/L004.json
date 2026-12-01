@@ -1,0 +1,125 @@
+{
+ "cache_id": "L004",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "3ece0116ee59047b",
+ "created": "2026-12-01T04:16:36+0000",
+ "seconds": 26.1,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Advanced manufacturing. Accounting period: 2023-06-01 to 2024-05-31.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: TW-STABLE – Stable machining of thin-walled titanium housings\n[field_science_technology] Mechanical engineering (machining dynamics and manufacturing process control).\n[knowledge_at_start] (1) Stable cutting depths and speeds are normally selected from stability lobe diagrams derived from a tap test of the tool and workpiece, which assumes the dynamics stay fixed during the cut. (2) Published work on spindle-speed variation has mostly used stiff workpieces and laboratory turning set-ups. (3) Commercial chatter-monitoring modules detect chatter and then reduce feed or speed, which lowers the removal rate. (4) The company's existing practice for 0.8 mm wall Ti-6Al-4V housings was light finishing passes at a metal removal rate of about 3.5 cm³/min. We found no available system that holds chatter-free cutting while the wall dynamics change as material is removed.\n[advance_sought] A bench-validated machining strategy for thin-walled Ti-6Al-4V housings (0.8 mm wall, 120 mm height) that (1) holds chatter-free cutting over the whole wall height, (2) achieves surface roughness Ra of 1.6 µm or better and wall thickness within ±0.03 mm, and (3) raises the metal removal rate by at least 60% (to 5.6 cm³/min or better). The means is real-time modulation of spindle speed, with the modulation settings set by vibration feedback from a workpiece-mounted accelerometer.\n[uncertainties] (1) Whether modulation settings exist that suppress regenerative chatter across the full change in wall dynamics, with the first bending mode expected to move from about 1.8 kHz to 3.4 kHz as the wall thins. (2) Whether chatter onset could be separated from tooth-passing harmonics from an accelerometer signal within 20 ms. (3) Whether the machine's spindle drive could follow ±10–15% speed modulation at 1–2 Hz without faults or heating. (4) Whether tool life and surface integrity in titanium would be acceptable under modulation. A competent professional could not determine these in advance from published data.\n[work_to_overcome_uncertainties] (1) Tap-test and cutting trials between 12 June 2023 and 20 September 2023 (22 test cuts) established that fixed modulation could not cover the full wall height. (2) Between 9 October 2023 and 14 December 2023 a feedback routine was developed that detects chatter and adjusts modulation amplitude and frequency; detection time was reduced to 14 ms. (3) Drive tracking was shown to be acceptable at ±10% and 1.5 Hz. (4) Closed-loop trials from 8 January 2024 and validation on 20 housings (26 February 2024 to 28 March 2024) achieved Ra 1.2 µm, wall tolerance held on 17 of 20 parts, and a removal rate of 6.1 cm³/min (a 74% increase). Work ended on 28 March 2024.\n\n### Project 1: CLAD-AL – Laser-clad wear-resistant coatings on aluminium bores\n[field_science_technology] Materials science (surface engineering and laser metallurgy).\n[knowledge_at_start] (1) Laser cladding is established on steel substrates. (2) Aluminium alloys are difficult substrates because of high reflectivity, high thermal conductivity and a melting range (about 580–650 °C) far below that of iron- and nickel-based clad powders. (3) Published work on aluminium uses aluminium-silicon based claddings, which are soft, or cold-spray coatings, which have limited bond strength. (4) Anodising and hard anodising give about 400 HV on 6082 but crack and spall under point loading. The company's existing option for wear-resistant bores was a steel sleeve, which adds weight and wall thickness.\n[advance_sought] A direct laser-cladded coating of 0.8–1.2 mm on the bore of 6082-T6 aluminium parts (60 mm bore, 4 mm wall) with (1) hardness of at least 450 HV0.5, (2) dilution below 10%, (3) no through-thickness cracks, (4) substrate softening confined to less than 3 mm from the interface, and (5) bore roundness change below 0.05 mm. The advance is the process route (powder choice, bond layer, laser power profile and path strategy), not the cladding equipment.\n[uncertainties] (1) Whether a metallurgical bond could be formed between iron- or nickel-based powders and aluminium without a continuous brittle Al-Fe or Al-Ni intermetallic layer. (2) Whether dilution below 10% could be held on a substrate that conducts heat away rapidly. (3) Whether cracking in the clad layer could be avoided given the mismatch in thermal expansion. (4) Whether distortion of a 4 mm wall bore could be kept within the roundness limit. None of these could be settled from the literature for this alloy and geometry.\n[work_to_overcome_uncertainties] (1) 58 single-track coupons (3 July 2023 to 29 September 2023) showed that direct deposition gave 35–60% dilution and brittle interface phases. (2) Between 2 October 2023 and 19 December 2023, a thin nickel-based bond layer under an iron-based top layer with pulsed power gave dilution of 7–9%. (3) Fourteen multi-track coupons between 8 January 2024 and 16 February 2024 showed that a 120 °C preheat removed cracking in 10 of 12 coupons. (4) Four bore demonstrators (19 February 2024 to 15 March 2024) gave hardness of 480–520 HV0.5 and roundness change of 0.04 mm. Work ended on 15 March 2024.\n\n### Project 2: OOA-VOID – Low-void out-of-autoclave cure of curved carbon-epoxy panels\n[field_science_technology] Materials science (polymer matrix composites).\n[knowledge_at_start] (1) Autoclave cure at elevated pressure routinely gives void content below 1% in carbon-epoxy panels. (2) Out-of-autoclave prepregs with engineered vacuum channels are reported by their manufacturers to give 1–2% voids on flat laminates cured under vacuum only. (3) On the company's 3 mm thick, doubly curved panels (250 mm radius, with ply drops) the manufacturer's recommended cycle gave a mean void content of 3.1% in initial trials. (4) Published models of resin flow and cure kinetics have been validated mainly on flat or thin laminates. The company does not have an autoclave.\n[advance_sought] A cure cycle and bagging arrangement for 3 mm doubly curved carbon-epoxy panels, cured in an oven under vacuum only, that gives mean void content below 1% by volume (maximum 1.5%) as measured by micro-computed tomography, together with a validated cure-kinetics and viscosity model that predicts gel time to within 5 minutes so that the cycle can be adapted to new part geometries.\n[uncertainties] (1) Whether a staged cycle (low-temperature debulk dwell and slower ramp) could extract entrapped air and volatiles before gelation across a 3 mm thickness. (2) Whether a breather and edge-dam arrangement could maintain gas pathways where the prepreg bridges in the curved region. (3) Whether a kinetics and viscosity model built from calorimetry and rheology data would predict gel time to ±5 minutes on the part, allowing the cycle to be chosen without exhaustive trials.\n[work_to_overcome_uncertainties] (1) Calorimetry and viscosity characterisation, with simulation of candidate cycles, was completed between 4 September 2023 and 30 November 2023. (2) Eleven cure trials (6 November 2023 to 23 February 2024) established that a 3-hour 80 °C dwell and a 0.5 °C/min ramp reduced voids to 1.6%. (3) A revised breather and dam layout (5 March 2024 to 12 April 2024) reduced voids further. (4) Five confirmation panels scanned by an external university laboratory gave a mean void content of 0.7% (maximum 0.9%), and the model predicted gel time within 6 minutes on average. Work ended on 26 April 2024.\n\n### Project 3: FIX-COMP – Residual-stress-based distortion compensation for thin aluminium plate parts\n[field_science_technology] Mechanical engineering (manufacturing processes and structural mechanics).\n[knowledge_at_start] (1) 7075-T7351 plate is supplied stress-relieved by stretching, which reduces but does not remove residual stress. (2) Machining thin pocketed parts from the plate typically produces distortion, handled in industry by rough machining, releasing the part and re-fixturing, which costs set-up time and reduces yield. (3) Residual stress prediction by the contour method and finite element modelling is published for large aerospace forgings and billets, but not as a routine method for small-batch parts where no supplier stress data exist. (4) The company's existing parts (600 × 300 × 6 mm) showed flatness errors of 0.4–0.9 mm after machining.\n[advance_sought] A method that, for each plate lot, (1) measures residual stress by incremental hole drilling at a limited number of points, (2) uses a calibrated finite element model with material-removal simulation to predict final distortion, and (3) applies compensation through toolpath offsets and clamping force settings to achieve flatness of 0.10 mm or better without an intermediate stress-relief step.\n[uncertainties] (1) Whether nine hole-drilling points could characterise the in-plane and through-thickness stress field well enough to predict distortion. (2) Whether finite element material-removal simulation could predict final flatness within 0.05 mm of measured values. (3) Whether compensation by toolpath offset would hold without the cutting itself introducing new stresses. (4) Whether clamp force could be set with sufficient repeatability using torque-controlled clamps.\n[work_to_overcome_uncertainties] (1) Measurements on eight plates (11 September 2023 to 24 November 2023) showed stress variation between plates from the same lot that exceeded the assumptions of a single-plate model. (2) The model was recalibrated using plate-specific data; prediction error fell below 0.06 mm on 14 of 16 validation plates (11 December 2023 to 9 February 2024). (3) Compensated machining of 12 parts (19 February 2024 to 17 May 2024) gave a mean flatness of 0.08 mm and a maximum of 0.12 mm, within target on 10 of 12. Work ended on 17 May 2024."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "CkoOa87DGr3-vdIP8IirmAw",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 4315,
+  "prompt_tokens": 3105,
+  "total_tokens": 7420,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2771,
+   "text_tokens": 1544
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 3105
+  }
+ },
+ "raw_content": "```json\n{\n  \"projects\": [\n    {\n      \"index\": 0,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"A bench-validated machining strategy for thin-walled Ti-6Al-4V housings (0.8 mm wall, 120 mm height) that (1) holds chatter-free cutting over the whole wall height\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"Whether modulation settings exist that suppress regenerative chatter across the full change in wall dynamics, with the first bending mode expected to move from about 1.8 kHz to 3.4 kHz\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"Commercial chatter-monitoring modules detect chatter and then reduce feed or speed, which lowers the removal rate. (4) The company's existing practice for 0.8 mm wall Ti-6Al-4V housings was light finishing passes\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"Tap-test and cutting trials between 12 June 2023 and 20 September 2023 (22 test cuts) established that fixed modulation could not cover the full wall height.\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [],\n      \"summary\": \"The project aims to develop a real-time spindle speed modulation strategy to suppress regenerative chatter during the machining of thin-walled titanium housings.\"\n    },\n    {\n      \"index\": 1,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"A direct laser-cladded coating of 0.8–1.2 mm on the bore of 6082-T6 aluminium parts (60 mm bore, 4 mm wall) with (1) hardness of at least 450 HV0.5\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"Whether a metallurgical bond could be formed between iron- or nickel-based powders and aluminium without a continuous brittle Al-Fe or Al-Ni intermetallic layer.\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"Aluminium alloys are difficult substrates because of high reflectivity, high thermal conductivity and a melting range (about 580–650 °C) far below that of iron- and nickel-based clad powders.\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"58 single-track coupons (3 July 2023 to 29 September 2023) showed that direct deposition gave 35–60% dilution and brittle interface phases.\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [],\n      \"summary\": \"The project aims to establish a laser-cladding process route to deposit hard, wear-resistant coatings directly onto aluminium bores without excessive dilution or cracking.\"\n    },\n    {\n      \"index\": 2,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"A cure cycle and bagging arrangement for 3 mm doubly curved carbon-epoxy panels, cured in an oven under vacuum only, that gives mean void content below 1% by volume\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"Whether a staged cycle (low-temperature debulk dwell and slower ramp) could extract entrapped air and volatiles before gelation across a 3 mm thickness.\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"Out-of-autoclave prepregs with engineered vacuum channels are reported by their manufacturers to give 1–2% voids on flat laminates cured under vacuum only.\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"Eleven cure trials (6 November 2023 to 23 February 2024) established that a 3-hour 80 °C dwell and a 0.5 °C/min ramp reduced voids to 1.6%.\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [\n        {\n          \"item\": \"External university laboratory CT scanning\",\n          \"category\": \"subcontract\",\n          \"concern\": \"none\",\n          \"quote\": \"Five confirmation panels scanned by an external university laboratory gave a mean void content of 0.7%\"\n        }\n      ],\n      \"summary\": \"The project aims to achieve out-of-autoclave curing of thick, doubly curved carbon-epoxy panels with sub-1% void content using optimised thermal cycles and bagging arrangements.\"\n    },\n    {\n      \"index\": 3,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"uses a calibrated finite element model with material-removal simulation to predict final distortion, and (3) applies compensation through toolpath offsets and clamping force settings to achieve flatness\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"Whether nine hole-drilling points could characterise the in-plane and through-thickness stress field well enough to predict distortion.\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"Residual stress prediction by the contour method and finite element modelling is published for large aerospace forgings and billets, but not as a routine method for small-batch parts\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"The model was recalibrated using plate-specific data; prediction error fell below 0.06 mm on 14 of 16 validation plates (11 December 2023 to 9 February 2024).\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [],\n      \"summary\": \"The project aims to develop a distortion compensation methodology for thin aluminium plates using sparse residual stress measurements and finite element simulations to adjust machining toolpaths.\"\n    }\n  ]\n}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "A bench-validated machining strategy for thin-walled Ti-6Al-4V housings (0.8 mm wall, 120 mm height) that (1) holds chatter-free cutting over the whole wall height",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "Whether modulation settings exist that suppress regenerative chatter across the full change in wall dynamics, with the first bending mode expected to move from about 1.8 kHz to 3.4 kHz",
+    "baseline_specificity": "specific",
+    "baseline_quote": "Commercial chatter-monitoring modules detect chatter and then reduce feed or speed, which lowers the removal rate. (4) The company's existing practice for 0.8 mm wall Ti-6Al-4V housings was light finishing passes",
+    "systematic_evidence": "strong",
+    "systematic_quote": "Tap-test and cutting trials between 12 June 2023 and 20 September 2023 (22 test cuts) established that fixed modulation could not cover the full wall height.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [],
+    "summary": "The project aims to develop a real-time spindle speed modulation strategy to suppress regenerative chatter during the machining of thin-walled titanium housings."
+   },
+   {
+    "index": 1,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "A direct laser-cladded coating of 0.8–1.2 mm on the bore of 6082-T6 aluminium parts (60 mm bore, 4 mm wall) with (1) hardness of at least 450 HV0.5",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "Whether a metallurgical bond could be formed between iron- or nickel-based powders and aluminium without a continuous brittle Al-Fe or Al-Ni intermetallic layer.",
+    "baseline_specificity": "specific",
+    "baseline_quote": "Aluminium alloys are difficult substrates because of high reflectivity, high thermal conductivity and a melting range (about 580–650 °C) far below that of iron- and nickel-based clad powders.",
+    "systematic_evidence": "strong",
+    "systematic_quote": "58 single-track coupons (3 July 2023 to 29 September 2023) showed that direct deposition gave 35–60% dilution and brittle interface phases.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [],
+    "summary": "The project aims to establish a laser-cladding process route to deposit hard, wear-resistant coatings directly onto aluminium bores without excessive dilution or cracking."
+   },
+   {
+    "index": 2,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "A cure cycle and bagging arrangement for 3 mm doubly curved carbon-epoxy panels, cured in an oven under vacuum only, that gives mean void content below 1% by volume",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "Whether a staged cycle (low-temperature debulk dwell and slower ramp) could extract entrapped air and volatiles before gelation across a 3 mm thickness.",
+    "baseline_specificity": "specific",
+    "baseline_quote": "Out-of-autoclave prepregs with engineered vacuum channels are reported by their manufacturers to give 1–2% voids on flat laminates cured under vacuum only.",
+    "systematic_evidence": "strong",
+    "systematic_quote": "Eleven cure trials (6 November 2023 to 23 February 2024) established that a 3-hour 80 °C dwell and a 0.5 °C/min ramp reduced voids to 1.6%.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "External university laboratory CT scanning",
+      "category": "subcontract",
+      "concern": "none",
+      "quote": "Five confirmation panels scanned by an external university laboratory gave a mean void content of 0.7%"
+     }
+    ],
+    "summary": "The project aims to achieve out-of-autoclave curing of thick, doubly curved carbon-epoxy panels with sub-1% void content using optimised thermal cycles and bagging arrangements."
+   },
+   {
+    "index": 3,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "uses a calibrated finite element model with material-removal simulation to predict final distortion, and (3) applies compensation through toolpath offsets and clamping force settings to achieve flatness",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "Whether nine hole-drilling points could characterise the in-plane and through-thickness stress field well enough to predict distortion.",
+    "baseline_specificity": "specific",
+    "baseline_quote": "Residual stress prediction by the contour method and finite element modelling is published for large aerospace forgings and billets, but not as a routine method for small-batch parts",
+    "systematic_evidence": "strong",
+    "systematic_quote": "The model was recalibrated using plate-specific data; prediction error fell below 0.06 mm on 14 of 16 validation plates (11 December 2023 to 9 February 2024).",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [],
+    "summary": "The project aims to develop a distortion compensation methodology for thin aluminium plates using sparse residual stress measurements and finite element simulations to adjust machining toolpaths."
+   }
+  ]
+ }
+}

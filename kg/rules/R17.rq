@@ -1,0 +1,24 @@
+# @id R17
+# @title Overseas contracted-out or EPW costs after 1 April 2024
+# @challenge IneligibleCosts
+# @severity 3
+# @usecase Q6
+# @legal CTA 2009 s.1138A (FA 2024): for periods beginning on or after 1 April 2024 contracted-out R&D and EPW costs must be for UK work unless conditions make overseas work necessary (not cost or availability); CIRD150000-152000
+# @ask Where the work was done and why it could not be done in the UK (s.1138A conditions).
+# @explain A subcontractor or staff provider is recorded outside the UK in a period under the overseas restriction. Allowed only if geography, environment, population or law requires the work to be done there.
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+INSERT {
+  ?f a rdt:Finding ; rdt:rule <https://rdtax.example/id/rule/R17> ; rdt:aboutClaim ?cl ; rdt:message ?msg .
+  ?f rdt:evidence ?s ; rdt:valueAtStake ?amt .
+}
+WHERE {
+  ?cl rdt:claimId ?cid ; rdt:periodStart ?ps . FILTER(?ps >= "2024-04-01"^^xsd:date)
+  { ?cl rdt:hasSupplyArrangement ?s } UNION { ?cl rdt:hasCostDetail ?s . ?s rdt:category ?cat . FILTER(?cat IN ("subcontract","epw")) }
+  ?s rdt:country ?ctry . OPTIONAL { ?s rdt:amount ?a0 } BIND(COALESCE(?a0, 0) AS ?amt)
+  FILTER(!REGEX(?ctry, "^(uk|u\\.k\\.|united kingdom|great britain|gb|england|scotland|wales|northern ireland|britain)$", "i"))
+  OPTIONAL { ?s rdt:supplier/rdfs:label ?sl } OPTIONAL { ?s rdt:description ?d }
+  BIND(CONCAT(COALESCE(?sl, ?d, "Supplier"), " in ", ?ctry, ", £", STR(xsd:integer(?amt)), ".") AS ?msg)
+  BIND(IRI(CONCAT("https://rdtax.example/id/finding/R17/", ?cid, "/", MD5(STR(?s)))) AS ?f)
+}

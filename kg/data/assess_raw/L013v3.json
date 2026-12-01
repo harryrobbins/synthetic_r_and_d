@@ -1,0 +1,61 @@
+{
+ "cache_id": "L013v3",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "a4e2bfad8c447df9",
+ "created": "2026-12-01T04:17:01+0000",
+ "seconds": 9.2,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Software & AI. Accounting period: 2024-07-01 to 2025-06-30.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: KEYSTONE\n[field_science_technology] Information security: cryptographic access control and data protection in distributed streaming databases.\n[knowledge_at_start] Streaming databases generally encrypt tenant data in transit and at rest, keep the keys in a cloud key management service, and enforce access in the query layer. Yet the query engine and its state stores work on plaintext, so a compromised engine process exposes every tenant's data on that node. Searchable and property-preserving encryption had been studied, and those schemes were known to leak information through frequency and ordering attacks. We found no published or commercial system offering windowed grouping and joins over encrypted keys at streaming speed, online key rotation inside a running state store, or an audit trail that stayed verifiable when partitions changed nodes. In most customer environments, trusted execution hardware was not available.\n[advance_sought] The aim was to keep tenant data encrypted inside the query engine and its state stores. Three targets were set: windowed grouping and joins over encrypted keys at 60% or more of plaintext throughput, with leakage measured and bounded; online tenant key rotation with 99th percentile latency under 500 milliseconds; and a tamper-evident audit log that remains verifiable when partition ownership changes. If these were reached, the result would advance what is known about encrypted processing in streaming systems, not just the company's own product.\n[uncertainties] Four things were unknown. It was not clear whether deterministic grouping tags could be designed so that inference attacks failed while joins between adjacent windows remained possible. Nor was it clear whether tag derivation could be fast enough to reach 60% of plaintext throughput, whether keys could be rotated in a log-structured state store without stalling processing or leaving segments undecryptable after a crash, or whether a hash-chained audit log could stay verifiable across partition rebalancing. The literature and available products could not answer any of these, so only building and testing could.\n[work_to_overcome_uncertainties] The work ran from 1 July 2024 to 27 June 2025. July to September 2024 saw static and per-window tags built and tested against an inference-attack harness; both failed for different reasons (QDS-BM-01, 29 August 2024). From October 2024 to January 2025, bridge tokens, batched derivation and window-scoped caching were developed and measured, reaching 64% of plaintext throughput (QDS-BM-03, 29 January 2025). Compaction-driven key rotation was designed between January and March 2025, after a first design failed, and met the latency target (QDS-BM-05, 28 March 2025). The audit log was redesigned between April and June 2025 with signed hand-over checkpoints and verified across 500 rebalancing events (QDS-BM-07, 12 June 2025)."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "NEoOa7fyAv6MkdUPu_vegA0",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 1343,
+  "prompt_tokens": 1229,
+  "total_tokens": 2572,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1006,
+   "text_tokens": 337
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1229
+  }
+ },
+ "raw_content": "```json\n{\n  \"projects\": [\n    {\n      \"index\": 0,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"advance what is known about encrypted processing in streaming systems, not just the company's own product.\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"It was not clear whether deterministic grouping tags could be designed so that inference attacks failed while joins between adjacent windows remained possible.\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"We found no published or commercial system offering windowed grouping and joins over encrypted keys at streaming speed, online key rotation inside a running state store\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"July to September 2024 saw static and per-window tags built and tested against an inference-attack harness; both failed for different reasons (QDS-BM-01, 29 August 2024).\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [],\n      \"summary\": \"The project aims to develop cryptographic and architectural techniques for performing windowed stream processing and key rotation over encrypted data in stateful query engines.\"\n    }\n  ]\n}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "advance what is known about encrypted processing in streaming systems, not just the company's own product.",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "It was not clear whether deterministic grouping tags could be designed so that inference attacks failed while joins between adjacent windows remained possible.",
+    "baseline_specificity": "specific",
+    "baseline_quote": "We found no published or commercial system offering windowed grouping and joins over encrypted keys at streaming speed, online key rotation inside a running state store",
+    "systematic_evidence": "strong",
+    "systematic_quote": "July to September 2024 saw static and per-window tags built and tested against an inference-attack harness; both failed for different reasons (QDS-BM-01, 29 August 2024).",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [],
+    "summary": "The project aims to develop cryptographic and architectural techniques for performing windowed stream processing and key rotation over encrypted data in stateful query engines."
+   }
+  ]
+ }
+}

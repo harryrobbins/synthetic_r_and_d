@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_macros.html" import sevtag %}
+{% block title %}Risk rules{% endblock %}
+{% block content %}
+<h1 class="govuk-heading-xl">Risk rules</h1>
+<p class="govuk-body-l">Each rule is a SPARQL <code>INSERT</code> that runs over the knowledge graph and writes a Finding, with links to the evidence, for every return it matches. The rules are the checks a caseworker would make, written down so they run on every return the same way.</p>
+{% for k, label in challenges.items() %}
+{% set rs = rules|selectattr('ch', 'equalto', k)|list %}
+{% if rs %}
+<h2 class="govuk-heading-l">{{ label }}</h2>
+{% for r in rs %}
+<div class="app-card" id="{{ r.rid }}">
+  <h3 class="govuk-heading-m">{{ r.rid }} {{ r.t }} {{ sevtag(r.sev) }}</h3>
+  <p class="govuk-body">{{ r.ex }}</p>
+  <dl class="govuk-summary-list govuk-summary-list--no-border app-facts">
+    <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Legal basis</dt><dd class="govuk-summary-list__value">{{ r.legal|legal }}</dd></div>
+    {% if r.ask %}<div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">What to ask for</dt><dd class="govuk-summary-list__value">{{ r.ask }}</dd></div>{% endif %}
+    <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Shown in</dt><dd class="govuk-summary-list__value">{{ r.uc }}</dd></div>
+    <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Fired on</dt><dd class="govuk-summary-list__value">{{ r.nc }} return{{ 's' if r.nc != 1 }} ({{ r.n }} finding{{ 's' if r.n != 1 }})</dd></div>
+  </dl>
+  <details class="govuk-details"><summary class="govuk-details__summary"><span class="govuk-details__summary-text">SPARQL <code>kg/rules/{{ r.file }}</code></span></summary>
+    <div class="govuk-details__text"><pre class="app-code">{{ r.sparql }}</pre></div></details>
+</div>
+{% endfor %}
+{% endif %}
+{% endfor %}
+{% endblock %}

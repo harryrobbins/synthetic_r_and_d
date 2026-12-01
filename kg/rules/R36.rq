@@ -1,0 +1,20 @@
+# @id R36
+# @title Who did the overseas work, and on whose payroll?
+# @challenge IneligibleCosts
+# @severity 1
+# @usecase Q6
+# @legal CTA 2009 s.1138A (FA 2024): for periods beginning on or after 1 April 2024, contracted-out R&D and EPW costs for work done outside the UK qualify only where conditions not present in the UK make it necessary; the claimant's own employees are not restricted
+# @ask Whether the overseas team are the company's employees, contractors or agency workers, and how they are claimed.
+# @explain The project text says work was done at an overseas location in a period under the overseas restriction. Ask whether the people there are the company's own employees (allowed) or contractors and agency workers (restricted), and how their costs were claimed.
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+INSERT {
+  ?f a rdt:Finding ; rdt:rule <https://rdtax.example/id/rule/R36> ; rdt:aboutClaim ?cl ; rdt:aboutProject ?p ; rdt:message ?msg ; rdt:evidence ?loc .
+}
+WHERE {
+  ?cl rdt:claimId ?cid ; rdt:periodStart ?ps ; rdt:hasProject ?p . FILTER(?ps >= "2024-04-01"^^xsd:date)
+  ?p rdt:mentionsLocation ?loc ; rdfs:label ?pl . ?loc rdt:place ?place ; rdt:quote ?q .
+  BIND(CONCAT("'", ?pl, "': work at ", ?place, " - \"", ?q, "\"") AS ?msg)
+  BIND(IRI(CONCAT("https://rdtax.example/id/finding/R36/", ?cid, "/", MD5(STR(?loc)))) AS ?f)
+}

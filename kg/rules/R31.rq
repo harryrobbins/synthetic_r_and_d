@@ -1,0 +1,22 @@
+# @id R31
+# @title Process risk signals
+# @challenge AgentPattern
+# @severity 1
+# @usecase Q10
+# @legal HMRC compliance guidance on R&D claims (agent and process indicators); FA 1998 Sch. 18 para 83E (amendment time limit)
+# @ask The engagement letter and fee terms; confirmation of the change of bank details from the company.
+# @explain Signals HMRC associates with higher-risk claims: a contingent fee, a changed repayment account, a change of agent on amendment, or an amendment filed close to the deadline. None is wrong in itself.
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+INSERT {
+  ?f a rdt:Finding ; rdt:rule <https://rdtax.example/id/rule/R31> ; rdt:aboutClaim ?cl ; rdt:message ?msg .
+}
+WHERE {
+  ?cl rdt:claimId ?cid .
+  { ?cl rdt:feeBasis ?fb . FILTER(STRSTARTS(?fb, "contingent")) BIND(CONCAT("Fee basis: ", ?fb, ".") AS ?msg) BIND("fee" AS ?k) }
+  UNION { ?cl rdt:repaymentAccountChanged true . BIND("Repayment bank account changed for this claim." AS ?msg) BIND("bank" AS ?k) }
+  UNION { ?cl rdt:agentChanged true . BIND("Different agent from the version it replaces." AS ?msg) BIND("agent" AS ?k) }
+  UNION { ?cl rdt:daysBeforeAmendmentDeadline ?dd . FILTER(?dd < 60) BIND(CONCAT("Filed ", STR(?dd), " days before the amendment deadline.") AS ?msg) BIND("late" AS ?k) }
+  BIND(IRI(CONCAT("https://rdtax.example/id/finding/R31/", ?cid, "/", MD5(STR(?k)))) AS ?f)
+}

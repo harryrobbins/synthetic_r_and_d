@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R&amp;D relief casework on a knowledge graph (prototype, synthetic data)</title>
+<style>
+:root {
+  --ink: #0b0c0c; --muted: #505a5f; --line: #b1b4b6; --bg: #f3f2f1; --blue: #1d70b8; --dblue: #003078;
+  --red: #d4351c; --orange: #f47738; --green: #00703c; --yellow: #ffdd00; --purple: #4c2c92; --teal: #28a197;
+  --pink: #d53880;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #dee0e2; color: var(--ink);
+  font-family: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif; }
+a { color: var(--blue); }
+a:focus, button:focus { outline: 3px solid var(--yellow); outline-offset: 0; box-shadow: 0 4px var(--ink); }
+code, pre { font-family: "DejaVu Sans Mono", Menlo, Consolas, monospace; }
+
+/* ---------- slide canvas: fixed 1280 x 720, scaled by JS ---------- */
+.wrap { position: relative; margin: 0 auto 24px; overflow: hidden; }
+.slide { width: 1280px; height: 720px; padding: 40px 56px 46px; background: #fff; position: absolute; top: 0; left: 0;
+  transform-origin: 0 0; overflow: hidden; border-top: 10px solid var(--blue); }
+.slide h2 { font-size: 40px; line-height: 1.1; margin: 0 0 6px; letter-spacing: -0.5px; }
+.slide .kicker { font-size: 17px; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: 1px; margin: 0 0 6px; }
+.slide .lede { font-size: 21px; color: var(--muted); margin: 0 0 20px; line-height: 1.35; }
+.slide p, .slide li { font-size: 19px; line-height: 1.4; }
+.slide ul { margin: 0; padding-left: 22px; }
+.slide li { margin-bottom: 8px; }
+.foot { position: absolute; left: 56px; right: 56px; bottom: 14px; display: flex; justify-content: space-between;
+  font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 6px; }
+.foot .tag { font-weight: 700; color: var(--ink); }
+.foot .tag::before { content: "PROTOTYPE"; background: var(--blue); color: #fff; padding: 1px 6px; margin-right: 8px; font-size: 11px; letter-spacing: 1px; }
+
+/* layout helpers */
+.cols { display: flex; gap: 32px; }
+.cols > .text { flex: 0 0 430px; }
+.cols > .text h2 { font-size: 31px; margin-bottom: 12px; }
+.cols > .text .box { padding: 8px 12px; margin-bottom: 9px; }
+.cols > .text .box h3 { font-size: 14px; }
+.cols > .text .box p { font-size: 15.5px; line-height: 1.36; }
+.cols > .shots .shot img { max-height: 575px; }
+.cols > .shots { flex: 1; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; min-width: 0; }
+.shot { display: block; border: 1px solid var(--line); box-shadow: 0 2px 6px rgba(0,0,0,.12); line-height: 0; background: #fff; }
+.shot img { display: block; max-width: 100%; height: auto; }
+.slide .cap { font-size: 14px; color: var(--muted); line-height: 1.3; margin: 2px 0 0; }
+.box { border-left: 6px solid var(--blue); background: var(--bg); padding: 10px 14px; margin: 0 0 12px; }
+.box h3 { margin: 0 0 4px; font-size: 17px; text-transform: uppercase; letter-spacing: .5px; color: var(--dblue); }
+.box p { margin: 0; font-size: 17px; line-height: 1.38; }
+.box.law { border-color: var(--ink); }
+.box.law h3 { color: var(--ink); }
+.box.warn { border-color: var(--orange); }
+.small { font-size: 15px !important; }
+.tiny { font-size: 13px !important; color: var(--muted); }
+.big { font-size: 52px; font-weight: 700; line-height: 1; }
+table.t { border-collapse: collapse; width: 100%; }
+table.t th, table.t td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); padding: 5px 10px 5px 0; font-size: 15px; line-height: 1.3; }
+table.t th { font-size: 14px; }
+.pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 6px; color: #fff; white-space: nowrap; }
+.p-dc { background: var(--red); } .p-nr { background: var(--purple); } .p-un { background: var(--pink); }
+.p-ic { background: var(--orange); } .p-sp { background: var(--dblue); } .p-ag { background: var(--teal); } .p-all { background: var(--ink); }
+
+/* title slide */
+.title { border-top-width: 0; background: var(--dblue); color: #fff; padding: 80px 90px; }
+.title h1 { font-size: 62px; line-height: 1.05; margin: 22px 0 24px; max-width: 1000px; letter-spacing: -1px; }
+.title .promise { font-size: 28px; line-height: 1.35; max-width: 980px; margin: 0 0 40px; }
+.title .banner { display: inline-block; background: var(--yellow); color: var(--ink); font-weight: 700; padding: 6px 12px; font-size: 17px; }
+.title .meta { font-size: 18px; opacity: .9; line-height: 1.5; }
+.title .foot { color: #d0d8e8; border-color: rgba(255,255,255,.3); }
+.title .foot .tag { color: #fff; }
+.title .foot .tag::before { background: var(--yellow); color: var(--ink); }
+
+/* stats row */
+.stats { display: flex; gap: 18px; margin: 0 0 18px; }
+.stat { flex: 1; border-left: 6px solid var(--blue); padding: 4px 0 4px 14px; }
+.stat b { display: block; font-size: 38px; line-height: 1.05; }
+.stat span { font-size: 15px; color: var(--muted); line-height: 1.3; display: block; }
+.stat.red { border-color: var(--red); }
+.src { font-size: 12px !important; color: var(--muted); line-height: 1.35; margin: 0; }
+
+/* challenges grid */
+.grid5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.ch { background: var(--bg); padding: 12px; border-top: 6px solid var(--ink); }
+.ch h3 { margin: 0 0 6px; font-size: 18px; line-height: 1.2; }
+.ch p { margin: 0; font-size: 15px; line-height: 1.35; }
+
+/* pipeline */
+.pipe { display: flex; align-items: stretch; gap: 0; margin: 4px 0 18px; }
+.stage { flex: 1; background: var(--bg); border-top: 6px solid var(--blue); padding: 10px 12px; font-size: 14px; line-height: 1.35; }
+.stage h3 { margin: 0 0 6px; font-size: 17px; }
+.stage ul { padding-left: 16px; } .stage li { font-size: 14px; margin: 0 0 3px; line-height: 1.3; }
+.arrow { flex: 0 0 26px; display: flex; align-items: center; justify-content: center; font-size: 26px; color: var(--blue); font-weight: 700; }
+.stage.out { border-color: var(--green); }
+.stage.rules { border-color: var(--red); }
+
+/* bars */
+.bars { display: grid; grid-template-columns: 1fr 1fr; column-gap: 22px; row-gap: 3px; }
+.bar { display: grid; grid-template-columns: 206px 1fr 58px; align-items: center; gap: 6px; font-size: 13px; line-height: 1.15; }
+.bar .track { height: 12px; background: #e5e6e7; position: relative; }
+.bar .fill { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--v) * 100%); background: var(--blue); }
+.bar.low .fill { background: var(--red); }
+.bar .n { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* nav chrome */
+#nav { position: fixed; right: 14px; top: 14px; display: flex; gap: 6px; align-items: center; z-index: 10; font-size: 14px; }
+#nav { opacity: .55; transition: opacity .2s; } #nav:hover, #nav:focus-within { opacity: 1; }
+#nav button { font: inherit; font-size: 14px; padding: 6px 10px; border: 0; background: var(--ink); color: #fff; cursor: pointer; }
+#nav button:hover { background: #383f43; }
+#nav #pos { background: #fff; padding: 6px 10px; min-width: 64px; text-align: center; }
+body.deck { overflow: hidden; background: #0b0c0c; }
+body.deck .wrap { display: none; margin: 0; position: absolute; }
+body.deck .wrap.on { display: block; }
+body.scroll .wrap { box-shadow: 0 2px 10px rgba(0,0,0,.15); }
+.noscript { padding: 10px; background: var(--yellow); }
+.skip { position: absolute; left: -9999px; }
+@media print { #nav { display: none; } body { background: #fff; } }
+</style>
+</head>
+<body class="scroll">
+<a class="skip" href="#s1">Skip to slides</a>
+<noscript><p class="noscript">JavaScript is off: slides are shown one after another. Scroll to read.</p></noscript>
+<main id="deck">
+
+<!-- 1 TITLE -->
+<div class="wrap"><section class="slide title" id="s1" aria-label="Slide 1: title">
+  <span class="banner">Prototype · synthetic data · not a real HMRC service</span>
+  <h1>Finding R&amp;D tax relief fraud and error with a knowledge graph</h1>
+  <p class="promise">One graph links every claim to its people, money, earlier years and the law. A caseworker opens a return and sees what is wrong, the evidence for it, and the legal basis, in minutes.</p>
+  <p class="meta">259 synthetic returns · 277,164 facts (triples) · 37 risk rules in SPARQL · 10 caseworker questions<br>
+  Every company and person in this deck is invented. Findings are risk indicators for a human to test, not decisions.</p>
+  <div class="foot"><span class="tag">R&amp;D relief casework, knowledge graph prototype</span><span>Use ← → or click · press S for scroll view</span></div>
+</section></div>
+
+<!-- 2 PROBLEM -->
+<div class="wrap"><section class="slide" id="s2" aria-label="Slide 2: the problem">
+  <p class="kicker">The problem</p>
+  <h2>Error and fraud in R&amp;D relief cost hundreds of millions a year</h2>
+  <div class="stats" style="margin-top:14px">
+    <div class="stat red"><b>25.8%</b><span>of SME scheme value was error or fraud in 2021-22 (£1,203m)</span></div>
+    <div class="stat red"><b>£493m</b><span>error and fraud across both schemes in 2023-24 (6.4%; SME 11.1%)</span></div>
+    <div class="stat"><b>30%</b><span>of 2021-22 SME claims were wholly non-compliant: no qualifying R&amp;D took place</span></div>
+    <div class="stat"><b>77%</b><span>of 9,700 compliance checks in 2023-24 needed an adjustment</span></div>
+  </div>
+  <p class="src" style="margin-bottom:16px">Sources (from docs/kg/legal-basis.md §6): HMRC, <i>Approach to R&amp;D tax reliefs 2023 to 2024</i> (30 Oct 2024), Table A.2, Annex B (MREP2) and Table 4; HMRC Annual Report and Accounts 2025-26, note 3.1.4. In 2024-25 there were 40,325 claims and £8.2bn of support (<i>R&amp;D Tax Credits Statistics</i>, Sep 2026).</p>
+  <p style="margin:0 0 10px;font-weight:700">Five challenges a caseworker must untangle, usually across many documents:</p>
+  <div class="grid5">
+    <div class="ch" style="border-color:var(--red)"><h3>Double counting</h3><p>The same work, staff or invoices claimed by two linked companies, or by both sides of a subcontract.</p></div>
+    <div class="ch" style="border-color:var(--pink)"><h3>Not original or not R&amp;D</h3><p>Routine or commercial work; the same project rolled forward each year with the same baseline.</p></div>
+    <div class="ch" style="border-color:var(--orange)"><h3>Inflated or ineligible costs</h3><p>Overseas work, costs before they qualified, amendments that raise costs with no new story.</p></div>
+    <div class="ch" style="border-color:var(--dblue)"><h3>Wrong scheme or invalid claim</h3><p>Late or missing claim notification; R&amp;D intensity tuned to clear the ERIS threshold.</p></div>
+    <div class="ch" style="border-color:var(--teal)"><h3>Templated agent claims</h3><p>One agent's text reused across unrelated clients, so the "advance" is not project-specific.</p></div>
+  </div>
+  <div class="foot"><span class="tag">Prototype on synthetic data</span><span>2</span></div>
+</section></div>
+
+<!-- 3 WHY A KG -->
+<div class="wrap"><section class="slide" id="s3" aria-label="Slide 3: why a knowledge graph">
+  <p class="kicker">The approach</p>
+  <h2>Why a knowledge graph</h2>
+  <p class="lede">Fraud and error hide in the links between claims, not inside one form. A graph holds those links as data, so one query can follow them.</p>
+  <div class="pipe" role="img" aria-label="Pipeline: returns and claim packs, extraction, ontology and RDF graph, SPARQL rules, ten queries, caseworker UI">
+    <div class="stage"><h3>1. Returns</h3><ul><li>171 AIF returns</li><li>88 large-company returns over 10 years</li><li>71 full claim packs</li></ul></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="stage"><h3>2. Extraction</h3><ul><li>Parties from packs (names checked against the pack)</li><li>Machine reading of each project; every answer must quote the text</li><li>Embeddings of baseline, advance, uncertainty</li><li>1,390 Wikipedia concepts</li></ul></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="stage"><h3>3. Ontology + RDF</h3><ul><li>OWL ontology grounded in CTA 2009, DSIT Guidelines, Frascati</li><li>277,164 triples</li><li>14,232 similarity links</li></ul></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="stage rules"><h3>4. Rules</h3><ul><li>37 SPARQL INSERT rules</li><li>863 findings</li><li>each with rule, severity, evidence and legal basis</li></ul></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="stage"><h3>5. Ten queries</h3><ul><li>Q1 worklist</li><li>Q2–Q10 one per caseworker question</li><li>readable .rq files</li></ul></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="stage out"><h3>6. Caseworker UI</h3><ul><li>Ranked worklist</li><li>Case page, ten panels</li><li>Live query console</li></ul></div>
+  </div>
+  <div class="cols" style="gap:20px">
+    <div class="box" style="flex:1"><h3>Joins what forms keep apart</h3><p>Directors, addresses, bank accounts, staff, invoices, agents and earlier years become shared nodes. A shared node is a lead.</p></div>
+    <div class="box" style="flex:1"><h3>Reads the text, carefully</h3><p>Embeddings, concepts and machine reading turn prose into facts. A quote that is not in the return is thrown away.</p></div>
+    <div class="box law" style="flex:1"><h3>Every finding cites the law</h3><p>Rules are SPARQL a reviewer can read. Each one carries its statute or guideline, shown next to the finding.</p></div>
+  </div>
+  <div class="foot"><span class="tag">Prototype on synthetic data</span><span>Counts: kg/out/build_meta.json · pipeline: kg/build.py, kg/export.py · 3</span></div>
+</section></div>
+
+<!-- 4 ONTOLOGY -->
+<div class="wrap"><section class="slide" id="s4" aria-label="Slide 4: the ontology">
+  <p class="kicker">The ontology</p>
+  <h2>Six layers, each tied to its legal source</h2>
+  <div class="cols" style="margin-top:12px">
+    <div style="flex:0 0 640px">
+      <svg viewBox="0 0 660 520" width="640" height="504" role="img" aria-labelledby="ontoT ontoD" style="font-family:inherit">
+        <title id="ontoT">Ontology layers and key relations</title>
+        <desc id="ontoD">A company (parties) is the claimant of an R&amp;D claim and has directors; the claim has projects with baseline, advance and uncertainty statements, and cost lines; statements mention concepts (evidence); findings are about a claim and carry the rule's legal basis.</desc>
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#505a5f"/></marker></defs>
+        <g stroke="#505a5f" stroke-width="1.5" fill="none" marker-end="url(#ar)">
+          <line x1="110" y1="80" x2="110" y2="162"/>
+          <line x1="190" y1="80" x2="292" y2="196"/>
+          <line x1="390" y1="198" x2="470" y2="146"/>
+          <line x1="535" y1="142" x2="535" y2="276"/>
+          <line x1="262" y1="270" x2="182" y2="336"/>
+          <line x1="535" y1="336" x2="535" y2="396"/>
+          <line x1="305" y1="438" x2="320" y2="274"/>
+        </g>
+        <g font-size="13" fill="#505a5f">
+          <text x="20" y="126">rdt:director</text>
+          <text x="252" y="122">rdt:claimant</text>
+          <text x="300" y="172">rdt:hasProject</text>
+          <text x="543" y="214">rdt:hasStatement</text>
+          <text x="22" y="304">rdt:hasCostLine</text>
+          <text x="543" y="372">rdt:mentions</text>
+          <text x="320" y="362">rdt:aboutClaim</text>
+        </g>
+        <g font-size="14" fill="#0b0c0c">
+          <rect x="20" y="20" width="200" height="60" fill="#fde8e4" stroke="#d4351c" stroke-width="2"/><text x="32" y="44" font-weight="700" font-size="15">PARTIES</text><text x="32" y="66">Company · Tax agent</text>
+          <rect x="20" y="164" width="180" height="52" fill="#fde8e4" stroke="#d4351c" stroke-width="2"/><text x="32" y="186">Person · Address</text><text x="32" y="205">Bank account</text>
+          <rect x="230" y="198" width="180" height="74" fill="#e8f1f8" stroke="#1d70b8" stroke-width="2"/><text x="242" y="222" font-weight="700" font-size="15">CLAIM</text><text x="242" y="243">RDClaim, by scheme</text><text x="242" y="262" font-size="13" fill="#505a5f">versions: rdt:supersedes</text>
+          <rect x="430" y="70" width="210" height="72" fill="#efe9f6" stroke="#4c2c92" stroke-width="2"/><text x="442" y="94" font-weight="700" font-size="15">R&amp;D SUBSTANCE</text><text x="442" y="115">RDProject</text><text x="442" y="133" font-size="13" fill="#505a5f">field mapped to FORD</text>
+          <rect x="430" y="278" width="210" height="58" fill="#efe9f6" stroke="#4c2c92" stroke-width="2"/><text x="442" y="301">Baseline · AdvanceSought</text><text x="442" y="321">TechnologicalUncertainty</text>
+          <rect x="20" y="338" width="200" height="68" fill="#fef0e6" stroke="#f47738" stroke-width="2"/><text x="32" y="362" font-weight="700" font-size="15">MONEY</text><text x="32" y="381">Cost lines by category</text><text x="32" y="399">StaffAllocation (R&amp;D %)</text>
+          <rect x="430" y="398" width="210" height="58" fill="#e5f4f2" stroke="#28a197" stroke-width="2"/><text x="442" y="422" font-weight="700" font-size="15">EVIDENCE</text><text x="442" y="443">Concept · SimilarityLink</text>
+          <rect x="200" y="440" width="210" height="70" fill="#f3f2f1" stroke="#0b0c0c" stroke-width="2"/><text x="212" y="464" font-weight="700" font-size="15">FINDINGS</text><text x="212" y="484">Finding: rule, evidence</text><text x="212" y="502">rdt:legalBasis</text>
+        </g>
+      </svg>
+    </div>
+    <div style="flex:1">
+      <table class="t">
+        <tr><th>Layer</th><th>Grounded in</th></tr>
+        <tr><td><b>Parties</b></td><td>Connected persons, CTA 2010 s.1122</td></tr>
+        <tr><td><b>Claim</b></td><td>Schemes in CTA 2009 Part 13 (SME, ERIS, merged scheme) and legacy RDEC; claim notification s.1045A, s.1142A; AIF</td></tr>
+        <tr><td><b>R&amp;D substance</b></td><td>R&amp;D meaning, CTA 2010 s.1138 and the DSIT Guidelines (advance, uncertainty, baseline); Frascati's five criteria (novel, creative, uncertain, systematic, transferable) and FORD fields</td></tr>
+        <tr><td><b>Money</b></td><td>Qualifying cost categories, CTA 2009 ss.1123–1136; overseas s.1138A</td></tr>
+        <tr><td><b>Evidence</b></td><td>Wikipedia concepts mapped to technology areas and FORD</td></tr>
+        <tr><td><b>Findings</b></td><td>Each rule names its statute, guideline paragraph or CIRD page</td></tr>
+      </table>
+      <p class="small" style="margin-top:12px">45 classes and 105 properties in <code>kg/ontology/rdtax.ttl</code>, plus FORD fields in <code>ford.ttl</code>. Arts, humanities and social-science fields are flagged: they cannot ground a UK claim (DSIT para 15A).</p>
+    </div>
+  </div>
+  <div class="foot"><span class="tag">Prototype on synthetic data</span><span>Sources: docs/kg/legal-basis.md · 4</span></div>
+</section></div>
+
+<!-- 5 TEN USE CASES -->
+<div class="wrap"><section class="slide" id="s5" aria-label="Slide 5: the ten use cases">
+  <p class="kicker">Ten questions, ten queries</p>
+  <h2>What a caseworker asks, and what answers it</h2>
+  <table class="t" style="margin-top:14px">
+    <tr><th style="width:40px">#</th><th style="width:330px">Question for the caseworker</th><th>Signals in the graph</th><th style="width:150px">Challenge</th></tr>
+    <tr><td><b>Q1</b></td><td>Which returns should I open first, and why?</td><td>All findings, weighted by severity</td><td><span class="pill p-all">all</span></td></tr>
+    <tr><td><b>Q2</b></td><td>Who else is behind this claim?</td><td>Shared directors, addresses, bank accounts, staff, references; network view</td><td><span class="pill p-dc">double counting</span></td></tr>
+    <tr><td><b>Q3</b></td><td>Is this R&amp;D, or these people, also claimed elsewhere?</td><td>Cross-company project similarity, subcontract links, staff time over 100%</td><td><span class="pill p-dc">double counting</span></td></tr>
+    <tr><td><b>Q4</b></td><td>Does each project meet the DSIT and Frascati tests?</td><td>Machine reading with quotes: kind of advance and uncertainty, baseline, vendor product</td><td><span class="pill p-nr">not R&amp;D</span></td></tr>
+    <tr><td><b>Q5</b></td><td>Has this advance been sought before?</td><td>Earlier claims seeking the same advance; common concepts</td><td><span class="pill p-un">not original</span></td></tr>
+    <tr><td><b>Q6</b></td><td>Are the costs allowed for this period and type?</td><td>Cost categories with their law; cloud before April 2023; overseas after April 2024; staff table</td><td><span class="pill p-ic">costs</span></td></tr>
+    <tr><td><b>Q7</b></td><td>Are the costs out of line with peers?</td><td>Cost mix against sector peers (robust z-scores)</td><td><span class="pill p-ic">costs</span></td></tr>
+    <tr><td><b>Q8</b></td><td>Is it the right scheme, filed in time?</td><td>ERIS 30% intensity, scheme for the period, claim notification deadline</td><td><span class="pill p-sp">scheme / validity</span></td></tr>
+    <tr><td><b>Q9</b></td><td>What changed between versions and years?</td><td>Cost changes against text changes; evergreen baselines; acquisitions</td><td><span class="pill p-ic">costs</span> <span class="pill p-un">not original</span></td></tr>
+    <tr><td><b>Q10</b></td><td>Is the agent's portfolio templated or high-risk?</td><td>Exact passages shared across clients; process signals</td><td><span class="pill p-ag">agent</span></td></tr>
+  </table>
+  <div class="foot"><span class="tag">Prototype on synthetic data</span><span>kg/queries/Q01–Q10 · each case page shows the query behind it · 5</span></div>
+</section></div>
+
+<!-- 6 DOUBLE COUNTING: CONNECTIONS -->
+<div class="wrap"><section class="slide" id="s6" aria-label="Slide 6: double counting, connected parties">
+  <div class="cols">
+    <div class="text">
+      <p class="kicker">Challenge 1 · Double counting</p>
+      <h2>Who else is behind this claim?</h2>
+      <p class="lede small" style="font-size:18px!important">C09 Holt Data Labs (ERIS, £118,499 relief) is rank 1 of 259 on the worklist.</p>
+      <div class="box"><h3>What the caseworker sees</h3><p>Two other claimants, C08 and C10, share three people and the same Wakefield address. The network shows it in one picture.</p></div>
+      <div class="box"><h3>Why it matters</h3><p>Three "separate" companies may be one group splitting the same work. Each link opens the other return.</p></div>
+      <div class="box law"><h3>Legal basis</h3><p>Connected persons, CTA 2010 s.1122. Connected companies count together in the ERIS intensity test, CTA 2009 s.1045ZA(8).</p></div>
+      <p class="tiny">People match only when another link (address, bank, supplier, employer, references) corroborates them, so common names do not create false links.</p>
+    </div>
+    <div class="shots">
+      <a class="shot" href="img/c09-connections.png" target="_blank"><img src="img/c09-connections.png" alt="Q2 Connected parties for C09: R01 same people in C08 and C10; R02 same address; network graph of Holt companies, people, address and shared references"></a>
+      <p class="cap">Case page C09, section Q2 (live UI).</p>
+    </div>
+  </div>
+  <div class="foot"><span class="tag">Prototype on synthetic data</span><span>case/C09.html#connections · 6</span></div>
+</section></div>
+
+<!-- 7 DOUBLE COUNTING: SAME WORK -->
+<div class="wrap"><section class="slide" id="s7" aria-label="Slide 7: double counting, same work claimed twice">
+  <div class="cols">
+    <div class="text">
+      <p class="kicker">Challenge 1 · Double counting</p>
+      <h2>The same work, claimed twice</h2>
+      <div class="box"><h3>What the caseworker sees</h3><p>Two people claimed at 90% here and 95% at C10: <b>185% of their time</b>. 16 invoice and ticket references also appear in C10. C09 pays C10 £140,000 as a subcontractor, and C10 claims too. 107 passages of text are shared.</p></div>
+      <div class="box"><h3>Why it matters</h3><p>Each fact alone could be innocent. Together, in one panel, they make the case for a check.</p></div>
+      <div class="box law"><h3>Legal basis</h3><p>Only the "appropriate proportion" of a person's time counts: CTA 2009 s.1124. A contractor cannot also claim R&amp;D contracted to it: s.1042D(4). Connected subcontracts: s.1134.</p></div>
+    </div>
+    <div class="shots">
+      <a class="shot" href="img/c09-same-work.png" target="_blank"><img src="img/c09-same-work.png" alt="Q3 Same work claimed twice for C09: R03 shared invoices, R04 subcontractor also claims, R05 staff employed by another claimant, R06 same person over 100%, R07 same project claimed by linked company, R18 connected subcontractor"></a>
+      <p class="cap">Case page C09, section Q3. C08 and C10 show the mirror image.</p>
+    </div>
+  </div>
+  <div class="foot"><span class="tag">Prototype on synthetic data</span><span>case/C09.html#same-work · 7</span></div>
+</section></div>
+
+<!-- 8 ACQUISITION -->
+<div class="wrap"><section class="slide" id="s8" aria-label="Slide 8: acquisition double count">
+  <div class="cols">
+    <div class="text">
+      <p class="kicker">Challenge 1 · Double counting, large companies</p>
+      <h2>An acquisition, claimed by both sides</h2>
+      <div class="box"><h3>What the caseworker sees</h3><p>Ostmark's 2021-22 return (OST-2022, £39m relief) has three HELIX battery projects that closely match Voltaine's VOL-2021 projects (similarity 0.71–0.82). The periods overlap and the companies are linked.</p></div>
+      <div class="box"><h3>Why it matters</h3><p>Ostmark's own text says it took over HELIX on 1 October 2021. Voltaine's calendar-year return runs to 31 December 2021. Who claimed October to December?</p></div>
+      <div class="box law"><h3>Legal basis</h3><p>A company may claim only R&amp;D it undertakes itself (s.1042D and s.1052 Condition A). Arrangements to inflate relief: s.1112I.</p></div>
+    </div>
+    <div class="shots">
+      <a class="shot" href="img/ost2022-same-work.png" target="_blank"><img src="img/ost2022-same-work.png" alt="Q3 for OST-2022: R07 three HELIX projects closely match VOL-2021 projects with similarity 0.82, 0.71 and 0.8"></a>
+      <p class="cap">Case page OST-2022, section Q3. "Compare advance sought" opens both texts side by side.</p>
+      <div class="box warn" style="margin-top:14px;width:100%"><h3>From the return's own baseline (OST-2022)</h3><p style="font-style:italic">"the HELIX chemistry, acquired with Voltaine Energy Storage's cell-R&amp;D division on 1 October 2021 and directed by Ostmark as OAS-HELIX from completion…"</p></div>
+      <p class="tiny">Embedding similarity alone does not prove the same work (same-topic claims can score 0.84). The rule also needs overlapping periods and a company link.</p>
+    </div>
+  </div>
+  <div class="foot"><span class="tag">Prototype on synthetic data</span><span>case/OST-2022.html#same-work · rule R07 · 8</span></div>
+</section></div>
+
+<!-- 9 EVERGREEN -->
+<div class="wrap"><section class="slide" id="s9" aria-label="Slide 9: evergreen projects">
+  <div class="cols">
+    <div class="text">
+      <p class="kicker">Challenge 2 · Not original</p>
+      <h2>The same project, every year</h2>
+      <div class="box"><h3>What the caseworker sees</h3><p>KES-2020: "Talon dynamic asset streaming" is in its fifth year. 19% of its baseline and 23% of its uncertainties repeat last year's words. Other continuing projects repeat 1–4%.</p></div>
+      <div class="box"><h3>Why it matters</h3><p>If the starting point has not moved, the uncertainty may already be resolved. The bar chart makes the odd one out obvious.</p></div>
+      <div class="box law"><h3>Legal basis</h3><p>R&amp;D ends when the uncertainty is resolved or the knowledge is codified (DSIT Guidelines paras 33–34). Fine-tuning is not an advance (para 14).</p></div>
+    </div>
+    <div class="shots">
+      <a class="shot" href="img/kes2020-history.png" target="_blank"><img src="img/kes2020-history.png" alt="Q9 History for KES-2020: R33 project baseline unchanged from last year, 19% of baseline wording repeats KES-2019, year 5"></a>
+      <a class="shot" href="img/kes2020-continuations.png" target="_blank"><img src="img/kes2020-continuations.png" alt="Table of projects continued from last year with baseline and uncertainty repetition; Talon dynamic asset streaming stands out at 19% and 23%"></a>
+      <p class="cap">Case page KES-2020, section Q9. Threshold set from data: continuing projects normally repeat under 8%; 12% or more is flagged.</p>
+    </div>
+  </div>
+  <div class="foot"><span class="tag">Prototype on synthetic data</span><span>case/KES-2020.html#history · rule R33 · 9</span></div>
+</section></div>
+
+<!-- 10 NOT R&D -->
+<div class="wrap"><section class="slide" id="s10" aria-label="Slide 10: not R&D">
+  <div class="cols">
+    <div class="text">
+      <p class="kicker">Challenge 2 · Not R&amp;D</p>
+      <h2>A business project dressed as R&amp;D</h2>
+      <div class="box"><h3>What the caseworker sees</h3><p>C11 Excelcion: one project is a common data model across the firm's ERP. The machine reading says the advance reads as a product goal, the uncertainty as routine integration, and the core is a vendor platform. Each line quotes the return.</p></div>
+      <div class="box"><h3>Why it matters</h3><p>The other three projects raise no concern, so the caseworker can focus on one project, not the whole claim.</p></div>
+      <div class="box law"><h3>Legal basis</h3><p>The advance must be in science or technology, not the company's own capability (DSIT paras 6, 15A). Routine adaptation is not an advance (paras 12, 22). Commercial steps do not count (para 28).</p></div>
+    </div>
+    <div class="shots">
+      <a class="shot" href="img/c11-is-it-rd.png" target="_blank"><img src="img/c11-is-it-rd.png" alt="Q4 Is it R&amp;D for C11: R09 advance in commercial terms, R10 uncertainty routine, R12 built around third-party product, each with a quote"></a>
+      <p class="cap">Case page C11, section Q4. Below the findings, each project gets a test-by-test table (DSIT and Frascati) with quotes.</p>
+      <p class="tiny" style="margin-top:8px">Machine reading is an indicator, not a decision: a quote that is not found in the return is discarded before it reaches the graph.</p>
+    </div>
+  </div>
+  <div class="foot"><span class="tag">Prototype on synthetic data</span><span>case/C11.html#is-it-rd · rules R09, R10, R12 · 10</span></div>
+</section></div>
+
+<!-- 11 AMENDMENTS -->
+<div class="wrap"><section class="slide" id="s11" aria-label="Slide 11: inflated amendments">
+  <div class="cols">
+    <div class="text">
+      <p class="kicker">Challenge 3 · Inflated costs</p>
+      <h2>An amendment that adds money, not R&amp;D</h2>
+      <div class="box"><h3>What the caseworker sees</h3><p>N067 replaces N017. Qualifying costs rise 20%, software triples (£4,000 to £12,277) and a project is added, while half the wording is unchanged. It is rank 2 on the worklist.</p></div>
+      <div class="box"><h3>Why it matters</h3><p>The before-and-after table answers "what changed?" at a glance. N077 shows the other pattern: costs +38%, staff R&amp;D shares up 23 points, 84% of the text unchanged.</p></div>
+      <div class="box law"><h3>Legal basis</h3><p>Claims may be amended within the window in FA 1998 Sch 18 para 83E. HMRC's CIRD182000: a new AIF for material changes "may reduce the risk of compliance intervention".</p></div>
+    </div>
+    <div class="shots">
+      <a class="shot" href="img/n067-history.png" target="_blank"><img src="img/n067-history.png" alt="Q9 History for N067: R26 costs up 20% with 51% wording unchanged, R27 software multiplied 3.1 times, R29 project added; returns table and cost changes table"></a>
+      <p class="cap">Case page N067, section Q9.</p>
+    </div>
+  </div>
+  <div class="foot"><span class="tag">Prototype on synthetic data</span><span>case/N067.html#history, case/N077.html#history · rules R26–R29 · 11</span></div>
+</section></div>
+
+<!-- 12 OVERSEAS -->
+<div class="wrap"><section class="slide" id="s12" aria-label="Slide 12: ineligible costs, overseas work">
+  <div class="cols">
+    <div class="text">
+      <p class="kicker">Challenge 3 · Ineligible costs</p>
+      <h2>R&amp;D done abroad, hidden in the prose</h2>
+      <div class="box"><h3>What the caseworker sees</h3><p>OST-2025 (merged scheme, £341.2m of costs). The cost table looks normal. But two projects describe work by a Wroclaw engineering centre, quoted from the text.</p></div>
+      <div class="box"><h3>Why it matters</h3><p>Overseas costs are not a separate box on the form. Reading the narrative finds them, and the cost table shows the law for each category.</p></div>
+      <div class="box law"><h3>Legal basis</h3><p>From April 2024, contracted-out and externally provided work abroad qualifies only if the conditions cannot be found in the UK; cost and worker availability do not count (CTA 2009 s.1138A).</p></div>
+    </div>
+    <div class="shots">
+      <a class="shot" href="img/ost2025-costs.png" target="_blank"><img src="img/ost2025-costs.png" alt="Q6 Cost eligibility for OST-2025: R36 narrative places R&amp;D work at Wroclaw, with quotes; qualifying expenditure by statutory category with the legal basis of each"></a>
+      <p class="cap">Case page OST-2025, section Q6. Own employees abroad are not restricted, so this is a question to ask, not a disallowance.</p>
+    </div>
+  </div>
+  <div class="foot"><span class="tag">Prototype on synthetic data</span><span>case/OST-2025.html#costs · rule R36 · 12</span></div>
+</section></div>
+
+<!-- 13 INVALID -->
+<div class="wrap"><section class="slide" id="s13" aria-label="Slide 13: invalid claims">
+  <div class="cols">
+    <div class="text">
+      <p class="kicker">Challenge 4 · Invalid claim</p>
+      <h2>Filed three days late</h2>
+      <div class="box"><h3>What the caseworker sees</h3><p>C05: claim notification filed 3 February 2026, deadline 31 January 2026. C06: a first claim, with notification recorded as "not required". The claim pack's own words are quoted.</p></div>
+      <div class="box"><h3>Why it matters</h3><p>A claim without a valid notification is invalid, whatever its R&amp;D. This check takes seconds and can close a case early.</p></div>
+      <div class="box law"><h3>Legal basis</h3><p>A company with no R&amp;D claim in the previous three years must notify within six months of the period end, or the claim is invalid: CTA 2009 s.1042C(2), s.1045A, s.1142A.</p></div>
+    </div>
+    <div class="shots">
+      <a class="shot" href="img/c05-scheme.png" target="_blank"><img src="img/c05-scheme.png" alt="Q8 Scheme and procedure for C05: R25 notification filed 2026-02-03 after the 2026-01-31 deadline; tests table and quote from the claim pack"></a>
+      <a class="shot" href="img/c06-scheme.png" target="_blank"><img src="img/c06-scheme.png" alt="Q8 for C06: R25 first claim but notification recorded as not required, deadline 2025-09-30"></a>
+      <p class="cap">Case pages C05 and C06, section Q8.</p>
+    </div>
+  </div>
+  <div class="foot"><span class="tag">Prototype on synthetic data</span><span>case/C05.html#scheme, case/C06.html#scheme · rule R25 · 13</span></div>
+</section></div>
+
+<!-- 14 AGENT -->
+<div class="wrap"><section class="slide" id="s14" aria-label="Slide 14: templated agent claims">
+  <div class="cols">
+    <div class="text">
+      <p class="kicker">Challenge 5 · Templated agent claims</p>
+      <h2>One agent, one template, three "different" projects</h2>
+      <div class="box"><h3>What the caseworker sees</h3><p>C04, a kitchen maker, shares 66 distinctive passages with a joinery firm (C06) and 61 with a groundworks firm (C05). Same agent. That agent's returns have a median triage score of 26; across all returns it is 4.</p></div>
+      <div class="box"><h3>Why it matters</h3><p>Copied text is weak evidence of a project-specific advance. It also points to the agent's other clients.</p></div>
+      <div class="box law"><h3>Legal basis</h3><p>No rule bans templates. The AIF must describe each project (FA 1998 Sch 18 para 83EA), and the advance must be shown (DSIT paras 6, 13). HMRC collects agent details to act on agent misconduct.</p></div>
+    </div>
+    <div class="shots">
+      <a class="shot" href="img/c04-agent.png" target="_blank"><img src="img/c04-agent.png" alt="Q10 Agent portfolio for C04: R32 66 passages shared with C06 and 61 with C05, same agent Quorlane R&amp;D Partners; agent's three returns with findings"></a>
+      <p class="cap">Case page C04, section Q10. Agent names are invented.</p>
+    </div>
+  </div>
+  <div class="foot"><span class="tag">Prototype on synthetic data</span><span>case/C04.html#agent · rule R37 · 14</span></div>
+</section></div>
+
+<!-- 15 SIMPLE WORKFLOW -->
+<div class="wrap"><section class="slide" id="s15" aria-label="Slide 15: the caseworker workflow">
+  <p class="kicker">Simple to use</p>
+  <h2>Worklist → case → evidence → case note</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-top:14px">
+    <div><p class="small" style="margin:0 0 6px"><b>1. Worklist.</b> 259 returns ranked by triage score, with the main reasons. Filter by challenge or severity.</p>
+      <a class="shot" href="img/worklist.png" target="_blank"><img src="img/worklist.png" alt="Worklist: 259 returns, 81 with a high-severity finding, 11 with signs of double counting, 863 findings; table led by C09, N067, C08"></a></div>
+    <div><p class="small" style="margin:0 0 6px"><b>2. Case summary.</b> Findings grouped by challenge, plain-English, each linking to its panel and the related returns.</p>
+      <a class="shot" href="img/c09-summary.png" target="_blank"><img src="img/c09-summary.png" alt="C09 case summary: triage score 43, rank 1 of 259, findings grouped as same R&amp;D claimed twice, inflated costs, templated agent practice"></a></div>
+    <div><p class="small" style="margin:0 0 6px"><b>3. How this was found.</b> Every panel opens the rules that fired, their legal basis and the SPARQL query.</p>
+      <a class="shot" href="img/c09-how-found.png" target="_blank"><img src="img/c09-how-found.png" alt="How this was found: rules R01 and R02 with explanation and legal basis, then the SPARQL query Q02 connections"></a></div>
+  </div>
+  <div class="cols" style="margin-top:16px;gap:20px;align-items:flex-start">
+    <div class="box" style="flex:1"><h3>4. Case note</h3><p>"Copy case summary" puts every finding with its rule and legal basis, plus the caseworker's notes, on the clipboard. "Copy draft information request" lists the documents to ask for.</p></div>
+    <div class="box" style="flex:1"><h3>And when nothing is wrong</h3><p>N012 scores 0 (rank 202 of 259): "No risk rule fired on this return." 58 returns score 0, so the caseworker can move on.</p></div>
+  </div>
+  <div class="foot"><span class="tag">Prototype on synthetic data</span><span>index.html · case/C09.html · case/N012.html · 15</span></div>
+</section></div>
+
+<!-- 16 LATEST DATA -->
+<div class="wrap"><section class="slide" id="s16" aria-label="Slide 16: backed by the latest data">
+  <div class="cols">
+    <div class="text" style="flex-basis:520px">
+      <p class="kicker">Backed by the latest data</p>
+      <h2>Rebuild in minutes, query live</h2>
+      <pre style="background:var(--ink);color:#fff;padding:12px 14px;font-size:14px;line-height:1.5;margin:10px 0 14px">uv run kg/build.py    <span style="color:#b1b4b6"># graph + 37 rules (~1-2 min)</span>
+uv run kg/export.py   <span style="color:#b1b4b6"># caseworker site (~75 s)</span>
+uv run kg/serve.py    <span style="color:#b1b4b6"># site + SPARQL endpoint</span></pre>
+      <table class="t" style="margin-bottom:12px">
+        <tr><td>Returns</td><td><b>259</b> (171 AIF + 88 large-company years)</td></tr>
+        <tr><td>Facts in the graph</td><td><b>277,164</b> triples</td></tr>
+        <tr><td>Wikipedia concepts / mentions</td><td><b>1,390</b> / <b>7,907</b></td></tr>
+        <tr><td>Similarity links · benchmarks</td><td><b>14,232</b> · <b>2,101</b></td></tr>
+        <tr><td>Project continuations across years</td><td><b>498</b></td></tr>
+        <tr><td>Findings from 37 rules</td><td><b>863</b></td></tr>
+      </table>
+      <p class="small">New returns flow through the same pipeline. Embeddings and machine reading are cached, so a rebuild only pays for what is new. The query console lets an analyst ask questions the ten panels do not.</p>
+    </div>
+    <div class="shots">
+      <a class="shot" href="img/query-console.png" target="_blank"><img src="img/query-console.png" alt="Query console: example 'People claimed above 100% across companies', SPARQL text, Run query, 4 rows: Dr Simon Achterberg and Natasha Grieve at 185% across C09 and C10"></a>
+      <p class="cap">query.html, live /sparql endpoint. Graph built 2026-12-01 05:10.</p>
+    </div>
+  </div>
+  <div class="foot"><span class="tag">Prototype on synthetic data</span><span>kg/out/build_meta.json · kg/README.md · 16</span></div>
+</section></div>
+
+<!-- 17 EVALUATION -->
+<div class="wrap"><section class="slide" id="s17" aria-label="Slide 17: does it work">
+  <p class="kicker">Does it work?</p>
+  <h2>Validation on synthetic data with planted issues</h2>
+  <div class="stats" style="margin-top:12px">
+    <div class="stat"><b>0.90</b><span>triage ROC-AUC (259 returns, 92 overclaimed)</span></div>
+    <div class="stat"><b>88%</b><span>of the top 20% of the worklist are true overclaims</span></div>
+    <div class="stat"><b>151 / 169</b><span>planted issues found (89%)</span></div>
+    <div class="stat"><b>1 vs 11</b><span>median triage score: compliant vs overclaimed</span></div>
+  </div>
+  <div class="cols" style="gap:28px">
+    <div style="flex:0 0 770px">
+      <p class="small" style="margin:0 0 6px"><b>Recall by planted issue type</b> (found / planted)</p>
+      <div class="bars" role="list">
+        <div class="bar" role="listitem"><span>Apportionment uplift</span><span class="track"><span class="fill" style="--v:1"></span></span><span class="n">16/16</span></div>
+        <div class="bar" role="listitem"><span>Scope creep</span><span class="track"><span class="fill" style="--v:1"></span></span><span class="n">16/16</span></div>
+        <div class="bar" role="listitem"><span>Fix plus padding</span><span class="track"><span class="fill" style="--v:1"></span></span><span class="n">16/16</span></div>
+        <div class="bar" role="listitem"><span>Category stuffing</span><span class="track"><span class="fill" style="--v:1"></span></span><span class="n">14/14</span></div>
+        <div class="bar" role="listitem"><span>ERIS gaming</span><span class="track"><span class="fill" style="--v:1"></span></span><span class="n">12/12</span></div>
+        <div class="bar" role="listitem"><span>Boilerplate rewrite</span><span class="track"><span class="fill" style="--v:1"></span></span><span class="n">12/12</span></div>
+        <div class="bar" role="listitem"><span>AI rebadging</span><span class="track"><span class="fill" style="--v:1"></span></span><span class="n">6/6</span></div>
+        <div class="bar" role="listitem"><span>R&amp;D intensity misstated</span><span class="track"><span class="fill" style="--v:1"></span></span><span class="n">6/6</span></div>
+        <div class="bar" role="listitem"><span>Evergreen project</span><span class="track"><span class="fill" style="--v:1"></span></span><span class="n">5/5</span></div>
+        <div class="bar" role="listitem"><span>Holt duplicate (C08–C10)</span><span class="track"><span class="fill" style="--v:1"></span></span><span class="n">3/3</span></div>
+        <div class="bar" role="listitem"><span>Agent boilerplate (C04–C06)</span><span class="track"><span class="fill" style="--v:1"></span></span><span class="n">3/3</span></div>
+        <div class="bar" role="listitem"><span>Overseas (cohort 1)</span><span class="track"><span class="fill" style="--v:1"></span></span><span class="n">3/3</span></div>
+        <div class="bar" role="listitem"><span>Not R&amp;D work (cohort 1)</span><span class="track"><span class="fill" style="--v:1"></span></span><span class="n">3/3</span></div>
+        <div class="bar" role="listitem"><span>Cloud costs in production</span><span class="track"><span class="fill" style="--v:1"></span></span><span class="n">3/3</span></div>
+        <div class="bar" role="listitem"><span>Invalid notification</span><span class="track"><span class="fill" style="--v:1"></span></span><span class="n">2/2</span></div>
+        <div class="bar" role="listitem"><span>Overseas costs after Apr 2024</span><span class="track"><span class="fill" style="--v:1"></span></span><span class="n">2/2</span></div>
+        <div class="bar" role="listitem"><span>Post-resolution production</span><span class="track"><span class="fill" style="--v:1"></span></span><span class="n">1/1</span></div>
+        <div class="bar" role="listitem"><span>Contracted-out double claim</span><span class="track"><span class="fill" style="--v:1"></span></span><span class="n">1/1</span></div>
+        <div class="bar" role="listitem"><span>Acquisition double count</span><span class="track"><span class="fill" style="--v:0.857"></span></span><span class="n">6/7</span></div>
+        <div class="bar" role="listitem"><span>Ineligible cost included</span><span class="track"><span class="fill" style="--v:0.824"></span></span><span class="n">14/17</span></div>
+        <div class="bar low" role="listitem"><span>Qualifying cost omitted</span><span class="track"><span class="fill" style="--v:0.667"></span></span><span class="n">6/9</span></div>
+        <div class="bar low" role="listitem"><span>Ineligible items (cohort 1)</span><span class="track"><span class="fill" style="--v:0.25"></span></span><span class="n">1/4</span></div>
+        <div class="bar low" role="listitem"><span>Staff cost arithmetic error</span><span class="track"><span class="fill" style="--v:0"></span></span><span class="n">0/6</span></div>
+        <div class="bar low" role="listitem"><span>Methodology drift</span><span class="track"><span class="fill" style="--v:0"></span></span><span class="n">0/1</span></div>
+        <div class="bar low" role="listitem"><span>ERIS intensity gamed (C07)</span><span class="track"><span class="fill" style="--v:0"></span></span><span class="n">0/1</span></div>
+      </div>
+    </div>
+    <div style="flex:1">
+      <p class="small" style="margin:0 0 6px"><b>Honest misses</b></p>
+      <ul class="small" style="padding-left:18px">
+        <li class="small">Staff arithmetic errors: the staff table matches the stated figure, so the data cannot show them.</li>
+        <li class="small">Methodology drift (CIN-2019): hidden by headcount growth.</li>
+        <li class="small">C07's intensity gaming is only in the pack's prose.</li>
+      </ul>
+      <p class="small" style="margin:10px 0 6px"><b>Caveats</b></p>
+      <ul class="small" style="padding-left:18px">
+        <li class="small">Synthetic data; real returns will be messier.</li>
+        <li class="small">Findings are indicators, not decisions.</li>
+        <li class="small">Machine-read quotes are checked against the text.</li>
+        <li class="small">Name collisions: a person match needs a second link.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span class="tag">Prototype on synthetic data</span><span>docs/findings/kg-evaluation.md (organiser-only ground truth; the UI never reads it) · 17</span></div>
+</section></div>
+
+<!-- 18 NEXT STEPS -->
+<div class="wrap"><section class="slide" id="s18" aria-label="Slide 18: next steps">
+  <p class="kicker">Next steps</p>
+  <h2>From prototype to a caseworker's tool</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;margin-top:20px">
+    <div class="box"><h3>Real AIF feed</h3><p>Load submitted AIFs and claim notifications as they arrive, so the worklist is always current.</p></div>
+    <div class="box"><h3>Entity resolution with official data</h3><p>Companies House officers and PSCs, PAYE and VAT records. Stronger links than names and addresses in the text.</p></div>
+    <div class="box"><h3>Group and agreement records</h3><p>Customer compliance manager agreements and known group structures, so expected links are not flagged as risks.</p></div>
+    <div class="box"><h3>Case management integration</h3><p>Send the case summary, evidence and legal basis straight into the case file; record outcomes.</p></div>
+    <div class="box"><h3>Human labelling to tune thresholds</h3><p>Caseworkers mark findings useful or not. Use that to set thresholds and weights on real data, not planted issues.</p></div>
+    <div class="box"><h3>Close the known gaps</h3><p>Staff arithmetic needs payroll data; methodology drift needs per-head trends; prose-only signals need deeper pack reading.</p></div>
+  </div>
+  <p style="margin-top:22px;font-size:17px;color:var(--muted)">Everything shown runs locally: open <code>caseworker/site/index.html</code> or run <code>uv run kg/serve.py</code>. Plan and log: <code>docs/plans/tax-knowledge-graph.md</code>.</p>
+  <div class="foot"><span class="tag">Prototype on synthetic data</span><span>18</span></div>
+</section></div>
+
+</main>
+
+<nav id="nav" aria-label="Slide navigation" hidden>
+  <button type="button" id="prev" aria-label="Previous slide">←</button>
+  <span id="pos" aria-live="polite">1 / 18</span>
+  <button type="button" id="next" aria-label="Next slide">→</button>
+  <button type="button" id="mode" title="Switch between slide and scroll view (S)">Scroll view</button>
+</nav>
+
+<script>
+(function () {
+  var W = 1280, H = 720;
+  var wraps = Array.prototype.slice.call(document.querySelectorAll('.wrap'));
+  var n = wraps.length, i = 0;
+  var body = document.body, nav = document.getElementById('nav'), pos = document.getElementById('pos');
+  var modeBtn = document.getElementById('mode');
+  nav.hidden = false;
+  var stored = null; try { stored = localStorage.getItem('rdkg-mode'); } catch (e) {}
+  var deck = !/[?&]scroll/.test(location.search) && stored !== 'scroll';
+
+  function fromHash() { var m = /^#s(\d+)$/.exec(location.hash); return m ? Math.min(n, Math.max(1, +m[1])) - 1 : 0; }
+
+  function layout() {
+    var vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    wraps.forEach(function (w) {
+      var s = w.firstElementChild, k;
+      if (deck) {
+        k = Math.min(vw / W, vh / H);
+        w.style.width = W * k + 'px'; w.style.height = H * k + 'px';
+        w.style.left = (vw - W * k) / 2 + 'px'; w.style.top = (vh - H * k) / 2 + 'px';
+      } else {
+        k = Math.min(1.25, (vw - 32) / W);
+        w.style.width = W * k + 'px'; w.style.height = H * k + 'px'; w.style.left = ''; w.style.top = '';
+      }
+      s.style.transform = 'scale(' + k + ')';
+    });
+  }
+
+  function show(j, push) {
+    i = Math.max(0, Math.min(n - 1, j));
+    wraps.forEach(function (w, k) { w.classList.toggle('on', k === i); });
+    pos.textContent = (i + 1) + ' / ' + n;
+    if (push !== false) history.replaceState(null, '', '#s' + (i + 1));
+    if (!deck) wraps[i].scrollIntoView({ block: 'start' });
+  }
+
+  function setMode(d, remember) {
+    deck = d;
+    body.classList.toggle('deck', deck); body.classList.toggle('scroll', !deck);
+    modeBtn.textContent = deck ? 'Scroll view' : 'Slide view';
+    if (remember) { try { localStorage.setItem('rdkg-mode', deck ? 'deck' : 'scroll'); } catch (e) {} }
+    layout(); show(i, false);
+  }
+
+  document.getElementById('prev').onclick = function () { show(i - 1); };
+  document.getElementById('next').onclick = function () { show(i + 1); };
+  modeBtn.onclick = function () { setMode(!deck, true); };
+
+  document.addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var k = e.key;
+    if (k === 's' || k === 'S') { setMode(!deck, true); return; }
+    if (!deck) return;
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'ArrowDown') { e.preventDefault(); show(i + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'ArrowUp') { e.preventDefault(); show(i - 1); }
+    else if (k === 'Home') { show(0); } else if (k === 'End') { show(n - 1); }
+  });
+
+  // click on the slide (not on a link or button) moves on; left fifth goes back
+  document.getElementById('deck').addEventListener('click', function (e) {
+    if (!deck || e.target.closest('a, button, pre, code, table')) return;
+    var w = wraps[i].getBoundingClientRect();
+    show(e.clientX < w.left + w.width / 5 ? i - 1 : i + 1);
+  });
+
+  // in scroll view, keep the counter in step with the slide in view
+  window.addEventListener('scroll', function () {
+    if (deck) return;
+    var mid = window.innerHeight / 2;
+    for (var k = 0; k < n; k++) { var r = wraps[k].getBoundingClientRect(); if (r.top <= mid && r.bottom >= mid) { i = k; pos.textContent = (i + 1) + ' / ' + n; break; } }
+  }, { passive: true });
+
+  window.addEventListener('resize', layout);
+  window.addEventListener('hashchange', function () { show(fromHash(), false); });
+  i = fromHash();
+  setMode(deck);
+})();
+</script>
+</body>
+</html>

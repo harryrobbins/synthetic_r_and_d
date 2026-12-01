@@ -1,0 +1,22 @@
+# @id R35
+# @title Staff cost per R&D head jumps from last year
+# @challenge InflatedCosts
+# @severity 2
+# @usecase Q9
+# @legal CTA 2009 s.1124 (apportionment of staff costs); a change of apportionment method should be explained and, for large businesses, agreed with the Customer Compliance Manager
+# @ask The time-recording or sampling method in each year and any agreement with the CCM.
+# @explain Staffing costs per R&D employee rose much faster than pay growth. Often a change in time-recording or sampling method that has not been explained.
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+INSERT {
+  ?f a rdt:Finding ; rdt:rule <https://rdtax.example/id/rule/R35> ; rdt:aboutClaim ?cl ; rdt:message ?msg .
+  ?f rdt:relatedClaim ?cl0 .
+}
+WHERE {
+  ?cl rdt:claimId ?cid ; rdt:previousYearClaim ?cl0 ; rdt:rdHeadcount ?h1 ; rdt:hasCostLine ?l1 . ?l1 rdt:category "staffing_costs" ; rdt:amount ?s1 .
+  ?cl0 rdt:claimId ?cid0 ; rdt:rdHeadcount ?h0 ; rdt:hasCostLine ?l0 . ?l0 rdt:category "staffing_costs" ; rdt:amount ?s0 .
+  BIND((?s1 / ?h1) / (?s0 / ?h0) - 1 AS ?g) FILTER(?g >= 0.12)
+  BIND(CONCAT("Staffing cost per R&D head +", STR(xsd:integer(ROUND(?g*100))), "% vs ", ?cid0, " (£", STR(xsd:integer(?s0 / ?h0)), " to £", STR(xsd:integer(?s1 / ?h1)), ").") AS ?msg)
+  BIND(IRI(CONCAT("https://rdtax.example/id/finding/R35/", ?cid, "/", MD5(STR(?cl)))) AS ?f)
+}

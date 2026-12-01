@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}R&amp;D relief casework{% endblock %} – R&amp;D relief casework (prototype)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="{{ root|default('') }}static/govuk/govuk-frontend.min.css">
+  <link rel="stylesheet" href="{{ root|default('') }}static/app.css">
+</head>
+<body class="govuk-template__body">
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+  <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+  <header class="app-header" role="banner">
+    <div class="govuk-width-container app-header__inner">
+      <a href="{{ root|default('') }}index.html" class="app-header__service">R&amp;D relief casework</a>
+      <span class="app-header__tag">Knowledge graph prototype</span>
+      <nav aria-label="Menu" class="app-header__nav">
+        <a href="{{ root|default('') }}index.html" {% if page == 'worklist' %}aria-current="page"{% endif %}>Worklist</a>
+        <a href="{{ root|default('') }}rules.html" {% if page == 'rules' %}aria-current="page"{% endif %}>Risk rules</a>
+        <a href="{{ root|default('') }}concepts.html" {% if page == 'concepts' %}aria-current="page"{% endif %}>Concepts</a>
+        <a href="{{ root|default('') }}explorer/index.html">Concept map</a>
+        <a href="{{ root|default('') }}ontology.html" {% if page == 'ontology' %}aria-current="page"{% endif %}>Ontology</a>
+        <a href="{{ root|default('') }}query.html" {% if page == 'query' %}aria-current="page"{% endif %}>Query the graph</a>
+        <a href="{{ root|default('') }}about.html" {% if page == 'about' %}aria-current="page"{% endif %}>About</a>
+      </nav>
+    </div>
+  </header>
+  <div class="govuk-width-container{% if wide %} app-wide{% endif %}">
+    <div class="govuk-phase-banner">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag">Prototype</strong>
+        <span class="govuk-phase-banner__text">Synthetic test data only. Every company, person and figure is invented. Not a real HMRC service.
+          Graph built {{ build.built[:16].replace('T', ' ') }} ({{ '{:,}'.format(build.triples) }} triples).</span>
+      </p>
+    </div>
+    {% block before %}{% endblock %}
+    <main class="govuk-main-wrapper" id="main-content" role="main">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  <footer class="govuk-footer" role="contentinfo">
+    <div class="govuk-width-container">
+      <p class="govuk-body-s">Prototype for an R&amp;D tax relief hackathon. Built from synthetic claims; findings are risk indicators for a caseworker to test, never decisions.
+        Ontology grounded in CTA 2009 Part 13, CTA 2010 ss.1122 and 1138, the DSIT Guidelines on the meaning of R&amp;D for tax purposes, HMRC's CIRD manual and the OECD Frascati Manual 2015.</p>
+    </div>
+  </footer>
+  <script src="{{ root|default('') }}static/govuk/govuk-frontend.min.js" type="module"></script>
+  <script type="module">import { initAll } from '{{ root|default('./') }}static/govuk/govuk-frontend.min.js'; initAll();</script>
+  <script src="{{ root|default('') }}static/app.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

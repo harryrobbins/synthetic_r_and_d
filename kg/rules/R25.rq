@@ -1,0 +1,24 @@
+# @id R25
+# @title Claim notification missing or late
+# @challenge SchemeProcedure
+# @severity 3
+# @usecase Q8
+# @legal CTA 2009 s.1042C(2) and s.1045A, notification period in s.1142A (F(No.2)A 2023): for periods beginning on or after 1 April 2023, a first-time claimant, or one with no claim in the previous 3 years, must notify within 6 months of the period end or the claim is invalid (exempt if an R&D claim was made in the 3 years ending on the last day of the notification period, s.1045A(1)(a)); gov.uk says notification is not needed for claims made on or after 1 April 2027 (statutory basis not yet verified)
+# @ask Proof of the claim notification (submission receipt) and of any R&D claim in the previous three years.
+# @explain A notification was required (a first claim, or no claim in the previous three years) but is recorded as not made or not required, or it was filed after the six-month deadline. Without a valid notification nothing is payable, whatever the merits.
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+INSERT {
+  ?f a rdt:Finding ; rdt:rule <https://rdtax.example/id/rule/R25> ; rdt:aboutClaim ?cl ; rdt:message ?msg .
+  ?f rdt:evidence ?n .
+}
+WHERE {
+  ?cl rdt:claimId ?cid ; rdt:periodStart ?ps ; rdt:notificationDeadline ?dl ; rdt:hasNotification ?n . FILTER(?ps >= "2023-04-01"^^xsd:date)
+  ?n rdt:notificationStatus ?st . OPTIONAL { ?n rdt:notificationDate ?nd }
+  OPTIONAL { ?cl rdt:firstTimeClaimant ?first }
+  FILTER((BOUND(?nd) && ?nd > ?dl && COALESCE(?first, true) = true && ?st != "not_required") || (COALESCE(?first, false) = true && ?st IN ("not_required", "not_submitted")))
+  BIND(IF(BOUND(?nd) && ?nd > ?dl, CONCAT("Notification filed ", STR(?nd), ", after the deadline of ", STR(?dl), "."),
+          CONCAT("First claim, but notification recorded as '", REPLACE(?st, "_", " "), "' (deadline ", STR(?dl), ").")) AS ?msg)
+  BIND(IRI(CONCAT("https://rdtax.example/id/finding/R25/", ?cid, "/", MD5(STR(?cl)))) AS ?f)
+}

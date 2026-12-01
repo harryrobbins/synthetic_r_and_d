@@ -1,0 +1,61 @@
+{
+ "cache_id": "L020",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "f198e94ec1840b38",
+ "created": "2026-12-01T04:17:29+0000",
+ "seconds": 11.7,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Pharmaceuticals & biotech. Accounting period: 2024-04-01 to 2025-03-31.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: AMBIENT-HS lyophilised room-temperature-stable immunoassay conjugate reagent\n[field_science_technology] Biotechnology: protein formulation and lyophilisation (freeze-drying) of antibody-fragment-enzyme conjugates for in-vitro diagnostics.\n[knowledge_at_start] Tarrowmere set out to go beyond the state of the art in ambient-stable diagnostic reagents. Today's best-in-class immunoassay detection reagents are supplied as liquids or lyophilised cakes needing storage at 2–8°C, using conventional sucrose, trehalose, mannitol, phosphate, histidine and polysorbate systems. These work for individual enzymes and full-length antibodies, but the Company found no commercial or published formulation able to hold its covalently linked nanobody-alkaline phosphatase conjugate at 25°C for twelve months. Tarrowmere's own conventional sucrose-mannitol-phosphate formulation lost more than 35% of its signal after six weeks at 40°C and needed a cold chain, which is the benchmark the project had to beat.\n[advance_sought] A bespoke, cutting-edge dried formulation system delivering a single-vial nanobody-enzyme conjugate reagent that retains at least 90% of its initial specific signal and binding after twelve months at 25°C and 60% relative humidity, with vial-to-vial coefficient of variation below 8% and reconstitution within 60 seconds. That would let the Company's high-sensitivity troponin I assay be shipped and stored without refrigeration, and it would advance the field's knowledge of how covalent nanobody-enzyme conjugates can be stabilised in a dried glass, well beyond an incremental product improvement.\n[uncertainties] The principal uncertainty was whether the target could be achieved at all, and whether it could be achieved within time and budget. Specific technical uncertainties were: whether any glass-forming excipient system could prevent aggregation of the conjugate during primary and secondary drying, given its hydrophobic linker; whether a freeze-drying cycle of practical length could be designed below the collapse temperature while reaching residual moisture under 1.5%; whether vial-to-vial variability could be brought below 8%; and whether accelerated-temperature stability data would predict real-time behaviour at 25°C for a moisture-sensitive conjugate. None of these could be resolved by a competent professional from published knowledge.\n[work_to_overcome_uncertainties] Between April 2024 and March 2025 the team ran three formulation iterations using designed experiments (April to November 2024), specialist thermal characterisation by differential scanning calorimetry and freeze-drying microscopy (June 2024), a proprietary molecular dynamics modelling study (October 2024), a controlled-nucleation freeze-drying study (November 2024) and a three-lot stability study (from December 2024). A binary trehalose-dextran 40 glass with histidine buffer and low-moisture stoppers (TBL-F7) retained 93.4% of signal at 12 weeks at 25°C and 60% relative humidity with a vial-to-vial CV of 6.1%. Twelve-month real-time data complete after the end of the period."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "TkoOa9OgEMjNnsEPg_6SwAc",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 996,
+  "prompt_tokens": 1289,
+  "total_tokens": 2285,
+  "completion_tokens_details": {
+   "reasoning_tokens": 652,
+   "text_tokens": 344
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1289
+  }
+ },
+ "raw_content": "```json\n{\"projects\": [{\"index\": 0,\n  \"advance_type\": \"scientific_or_technological\",\n  \"advance_quote\": \"advance the field's knowledge of how covalent nanobody-enzyme conjugates can be stabilised in a dried glass, well beyond an incremental product improvement.\",\n  \"uncertainty_type\": \"technological\",\n  \"uncertainty_quote\": \"whether any glass-forming excipient system could prevent aggregation of the conjugate during primary and secondary drying, given its hydrophobic linker\",\n  \"baseline_specificity\": \"specific\",\n  \"baseline_quote\": \"Today's best-in-class immunoassay detection reagents are supplied as liquids or lyophilised cakes needing storage at 2–8°C, using conventional sucrose, trehalose, mannitol, phosphate, histidine and polysorbate systems.\",\n  \"systematic_evidence\": \"strong\",\n  \"systematic_quote\": \"the team ran three formulation iterations using designed experiments (April to November 2024), specialist thermal characterisation by differential scanning calorimetry and freeze-drying microscopy\",\n  \"third_party_integration\": false,\n  \"third_party_quote\": null,\n  \"customer_directed\": false,\n  \"customer_quote\": null,\n  \"continues_after_resolution\": false,\n  \"after_resolution_quote\": null,\n  \"resources\": [],\n  \"summary\": \"The project aims to develop a room-temperature-stable lyophilised formulation for a covalently linked nanobody-enzyme conjugate to eliminate cold-chain storage requirements for diagnostic assays.\"}]}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "advance the field's knowledge of how covalent nanobody-enzyme conjugates can be stabilised in a dried glass, well beyond an incremental product improvement.",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "whether any glass-forming excipient system could prevent aggregation of the conjugate during primary and secondary drying, given its hydrophobic linker",
+    "baseline_specificity": "specific",
+    "baseline_quote": "Today's best-in-class immunoassay detection reagents are supplied as liquids or lyophilised cakes needing storage at 2–8°C, using conventional sucrose, trehalose, mannitol, phosphate, histidine and polysorbate systems.",
+    "systematic_evidence": "strong",
+    "systematic_quote": "the team ran three formulation iterations using designed experiments (April to November 2024), specialist thermal characterisation by differential scanning calorimetry and freeze-drying microscopy",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [],
+    "summary": "The project aims to develop a room-temperature-stable lyophilised formulation for a covalently linked nanobody-enzyme conjugate to eliminate cold-chain storage requirements for diagnostic assays."
+   }
+  ]
+ }
+}

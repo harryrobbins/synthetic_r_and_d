@@ -1,0 +1,88 @@
+{
+ "projects": [
+  {
+   "index": 0,
+   "advance_type": "scientific_or_technological",
+   "advance_quote": "We sought a learned query router that selected sparse, dense or cascade retrieval per query and allocated a fixed 4,096-token context window without exceeding 800 ms p95.",
+   "uncertainty_type": "technological",
+   "uncertainty_quote": "It was uncertain whether a lightweight classifier could separate table-heavy from prose queries before retrieval, because our labelled query set had only 1,200 examples and class imbalance 7:1.",
+   "baseline_specificity": "specific",
+   "baseline_quote": "On our 1,200-question internal benchmark, recall@10 was 0.62, answer exact match 31%, unsupported-answer rate 18% and p95 latency 1.9 s on an 8-vCPU worker.",
+   "systematic_evidence": "strong",
+   "systematic_quote": "In June 2023 the first classifier collapsed rare table intents and recall fell to 0.58. In August a cascade reached 0.69 recall at 2.4 s p95, failing latency.",
+   "third_party_integration": false,
+   "third_party_quote": null,
+   "customer_directed": false,
+   "customer_quote": null,
+   "continues_after_resolution": false,
+   "after_resolution_quote": null,
+   "resources": [],
+   "summary": "The project aims to develop a learned query router that dynamically selects retrieval methods to improve recall and latency for a retrieval-augmented assistant."
+  },
+  {
+   "index": 1,
+   "advance_type": "scientific_or_technological",
+   "advance_quote": "We sought tenant-scoped retrieval with pre-filtering before vector search and a prompt-injection classifier that blocked cross-tenant leakage without destroying answer utility.",
+   "uncertainty_type": "technological",
+   "uncertainty_quote": "It was uncertain whether per-tenant filtering before vector search would prevent side-channel leakage, because the HNSW graph connects neighbours across tenants and approximate search can expose snippets through distance scores.",
+   "baseline_specificity": "specific",
+   "baseline_quote": "On a 600-document multi-tenant test set, cross-tenant leakage rate was 4.2% under adversarial prompts, PII recall 71% and false-positive rate 9%; p95 authorisation overhead was 120 ms.",
+   "systematic_evidence": "strong",
+   "systematic_quote": "In July 2023 post-filtering failed, with leakage 1.8% because nearest-neighbour lists exposed snippets. In August pre-filtering raised recall but overhead reached 340 ms.",
+   "third_party_integration": false,
+   "third_party_quote": null,
+   "customer_directed": false,
+   "customer_quote": null,
+   "continues_after_resolution": false,
+   "after_resolution_quote": null,
+   "resources": [
+    {
+     "item": "materials and consumables used up in trials",
+     "category": "consumables",
+     "concern": "none",
+     "quote": "materials and consumables used up in trials were consumed in the R&D work"
+    }
+   ],
+   "summary": "The project aims to develop tenant-isolated vector retrieval and prompt-injection detection to prevent cross-tenant data leakage in an LLM assistant."
+  },
+  {
+   "index": 2,
+   "advance_type": "scientific_or_technological",
+   "advance_quote": "We sought a 4-bit quantisation and deployment pipeline that preserved answer accuracy while fitting a 7B-parameter assistant into a 10 GB memory budget.",
+   "uncertainty_type": "technological",
+   "uncertainty_quote": "It was uncertain whether mixed-precision per-layer allocation would preserve rare technical terms, because activation outliers varied by layer and prompt type in our evaluation.",
+   "baseline_specificity": "specific",
+   "baseline_quote": "On our 2,000-question support set, naive round-to-nearest produced a 6.8% exact-match drop and degraded numeric table answers by 12%.",
+   "systematic_evidence": "strong",
+   "systematic_quote": "In June 2023 round-to-nearest lost 9.1% exact match. In August GPTQ-style group quantisation recovered to a 3.2% drop but memory was 13 GB.",
+   "third_party_integration": false,
+   "third_party_quote": null,
+   "customer_directed": false,
+   "customer_quote": null,
+   "continues_after_resolution": false,
+   "after_resolution_quote": null,
+   "resources": [],
+   "summary": "The project aims to create a mixed-precision quantisation pipeline to deploy a 7B-parameter LLM within a 10 GB memory budget without unacceptable accuracy loss."
+  },
+  {
+   "index": 3,
+   "advance_type": "scientific_or_technological",
+   "advance_quote": "We sought a calibrated evaluator combining human-labelled rubrics, a small language-model judge and a confidence model that flagged unsupported claims.",
+   "uncertainty_type": "technological",
+   "uncertainty_quote": "It was uncertain whether calibration could transfer across document types, because our human labels were clustered by three annotators and 40% of questions required table arithmetic.",
+   "baseline_specificity": "specific",
+   "baseline_quote": "Human agreement on correctness was only κ=0.41, and 18% of accepted answers contained unsupported claims.",
+   "systematic_evidence": "strong",
+   "systematic_quote": "In June 2023 a pairwise judge showed 9% position bias and κ=0.52. In September rubric prompting improved κ to 0.61 but unsupported-claim recall fell to 68%.",
+   "third_party_integration": false,
+   "third_party_quote": null,
+   "customer_directed": false,
+   "customer_quote": null,
+   "continues_after_resolution": false,
+   "after_resolution_quote": null,
+   "resources": [],
+   "summary": "The project aims to develop a calibrated evaluation system using a distilled model judge to reliably evaluate retrieval-augmented answers across varied document types."
+  }
+ ],
+ "_unverified": 0
+}

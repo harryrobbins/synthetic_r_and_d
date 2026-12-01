@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Ontology{% endblock %}
+{% block content %}
+<h1 class="govuk-heading-xl">The R&amp;D tax relief ontology</h1>
+<p class="govuk-body-l">The knowledge graph's vocabulary. Every class carries the statute, guideline or manual page it comes from, so a finding can always be traced back to the law.</p>
+<p class="govuk-body">Source: <code>kg/ontology/rdtax.ttl</code> (OWL, Turtle) and <code>kg/ontology/ford.ttl</code>. Namespace <code>https://rdtax.example/ontology#</code>. Full citations: <code>docs/kg/legal-basis.md</code>.</p>
+<div class="app-layers">
+  <div class="app-layer"><h3 class="govuk-heading-s">Parties</h3><p class="govuk-body-s">Company, Person, Tax agent, Address, Bank account, Identifier. Connected persons (CTA 2010 s.1122).</p></div>
+  <div class="app-layer"><h3 class="govuk-heading-s">Claim</h3><p class="govuk-body-s">R&amp;D claim by scheme (legacy SME, RDEC, merged, ERIS), period, notification, AIF, versions (supersedes) and years.</p></div>
+  <div class="app-layer"><h3 class="govuk-heading-s">R&amp;D substance</h3><p class="govuk-body-s">Project and its AIF statements: baseline, advance, uncertainty, systematic work, field. Tested against DSIT and Frascati criteria.</p></div>
+  <div class="app-layer"><h3 class="govuk-heading-s">Money</h3><p class="govuk-body-s">Cost lines in the statutory categories (CTA 2009 ss.1123-1126A, 1127-1136), staff allocations, suppliers.</p></div>
+  <div class="app-layer"><h3 class="govuk-heading-s">Evidence</h3><p class="govuk-body-s">Wikipedia concepts and technology areas (mapped to FORD), similarity links, machine readings with quotes.</p></div>
+  <div class="app-layer"><h3 class="govuk-heading-s">Findings</h3><p class="govuk-body-s">Risk rules and the findings they write, each with its challenge, severity, evidence and legal basis.</p></div>
+</div>
+
+<h2 class="govuk-heading-l">R&amp;D criteria: DSIT Guidelines and the Frascati Manual</h2>
+<table class="govuk-table app-small">
+  <thead><tr class="govuk-table__row"><th class="govuk-table__header">Criterion</th><th class="govuk-table__header">Meaning</th><th class="govuk-table__header">UK tax (DSIT, CIRD)</th><th class="govuk-table__header">Frascati 2015</th></tr></thead>
+  <tbody>{% for c in criteria|sort(attribute='label') %}<tr class="govuk-table__row"><td class="govuk-table__cell"><strong>{{ c.label }}</strong></td><td class="govuk-table__cell">{{ c.def or '' }}</td><td class="govuk-table__cell">{{ c.legal|legal if c.legal else '–' }}</td><td class="govuk-table__cell">{{ c.fr or '–' }}</td></tr>{% endfor %}</tbody>
+</table>
+
+<h2 class="govuk-heading-l">Technology areas and Frascati fields of R&amp;D</h2>
+<p class="govuk-body">Concepts linked from the returns' text fall into nine areas, each mapped to Frascati FORD fields. The grey area is outside science for UK tax.</p>
+<table class="govuk-table app-small">
+  <thead><tr class="govuk-table__row"><th class="govuk-table__header">Area</th><th class="govuk-table__header">FORD fields</th><th class="govuk-table__header">Science for UK tax?</th><th class="govuk-table__header govuk-table__header--numeric">Concepts</th></tr></thead>
+  <tbody>{% for a in areas %}<tr class="govuk-table__row"><td class="govuk-table__cell">{{ a.label }}</td><td class="govuk-table__cell">{{ a.ford }}</td><td class="govuk-table__cell">{{ 'No (DSIT para 15A)' if a.out else 'Yes' }}</td><td class="govuk-table__cell govuk-table__cell--numeric">{{ a.nc }}</td></tr>{% endfor %}</tbody>
+</table>
+
+<h2 class="govuk-heading-l">Classes</h2>
+<table class="govuk-table app-small">
+  <thead><tr class="govuk-table__row"><th class="govuk-table__header">Class</th><th class="govuk-table__header">Description</th><th class="govuk-table__header">Legal basis</th><th class="govuk-table__header govuk-table__header--numeric">Instances</th></tr></thead>
+  <tbody>{% for c in classes|unique(attribute='c') %}<tr class="govuk-table__row"><td class="govuk-table__cell"><strong>{{ c.label }}</strong>{% if c.parent %}<br><span class="app-muted">a kind of {{ c.parent }}</span>{% endif %}</td><td class="govuk-table__cell">{{ c.comment or '' }}{% if c.fr %}<br><span class="app-muted">{{ c.fr }}</span>{% endif %}</td><td class="govuk-table__cell">{{ c.legal|legal if c.legal else '' }}</td><td class="govuk-table__cell govuk-table__cell--numeric">{{ '{:,}'.format(c.n) }}</td></tr>{% endfor %}</tbody>
+</table>
+{% endblock %}

@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["duckdb>=1.2", "numpy>=1.26", "scipy>=1.11", "umap-learn>=0.5.6"]
+# dependencies = ["duckdb>=1.2", "numpy>=1.26", "scipy>=1.11", "umap-learn>=0.5.6", "scikit-learn>=1.4"]
 # ///
 """Data for the claim concept explorer (explorer/): layouts, claims placed on them, similarity.
 
@@ -46,6 +46,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import graph as G  # noqa: E402
 import link as L  # noqa: E402
+import link_more as LM  # noqa: E402
 
 OUT = HERE / "explorer"
 BACKBONE_K = 6
@@ -132,12 +133,17 @@ def cmd_build(a):
     LX = (l_xyz - l_med) / l_sc
 
     # ---- claims, sections, mentions
-    recs = L.load_records()
+    recs = L.load_records() + LM.large_records()
     cid = [r["claim_id"] for r in recs]
     ci_of = {c: i for i, c in enumerate(cid)}
-    conc = [json.loads(x) for x in (HERE / "concepts.jsonl").open(encoding="utf-8")]
+    conc = [json.loads(x) for f in ("concepts.jsonl", "concepts_large.jsonl") for x in (HERE / f).open(encoding="utf-8")]
     ment = defaultdict(list)          # (claim, project) -> [(field_k, start, end, node, how)]
-    for o in conc:
+    # SIC codes and trade descriptions: documents of their own, keyed "SIC:62012" / "T:C08", project None
+    other = [json.loads(x) for f in ("concepts_sic.jsonl", "concepts_trade.jsonl") if (HERE / f).exists()
+             for x in (HERE / f).open(encoding="utf-8")]
+    for o in other:
+        o["claim_id"] = o["claim_id"] if o["source"] == "sic" else "T:" + o["claim_id"]
+    for o in conc + other:
         for m in o["mentions"]:
             pid = m["page_id"] if m["how"] in ("unambiguous", "embedding") else m.get("generic") if m["how"] == "generic" else None
             if pid in idx:
@@ -148,12 +154,17 @@ def cmd_build(a):
         seen = {x[3] for (cc, _), ms in ment.items() if cc == c for x in ms}
         df.update(seen)
     NC = len(cid)
-    idf = {u: max(0.1, math.log(NC / k)) for u, k in df.items()}
+    sic_ids = [o["claim_id"] for o in other if o["source"] == "sic"]
+    trade_ids = [o["claim_id"] for o in other if o["source"] == "trade"]
+    for c in sic_ids:   # document frequency over claims and SIC codes together, so "Manufacturing" weighs little
+        df.update({x[3] for x in ment[(c, None)]})
+    ND = NC + len(sic_ids)
+    idf = {u: max(0.1, math.log(ND / k)) for u, k in df.items()}
 
     def weights(ms):
         cnt = Counter(x[3] for x in ms)
         gen = {x[3] for x in ms if x[4] == "generic"}
-        return {u: c * idf[u] * (GENERIC_WEIGHT if u in gen else 1) for u, c in cnt.items()}
+        return {u: c * idf.get(u, math.log(ND)) * (GENERIC_WEIGHT if u in gen else 1) for u, c in cnt.items()}
 
     sections = []   # {key, claim, project, field, weights}
     for r in recs:
@@ -165,6 +176,9 @@ def cmd_build(a):
             for k in range(len(L.FIELDS)):
                 sections.append({"key": f"{c}/{p}/{k}", "claim": c, "project": p, "field": k,
                                  "w": weights([x for x in ment[(c, p)] if x[0] == k])})
+    for c in sic_ids + trade_ids:
+        sections.append({"key": c, "claim": None, "project": None, "field": None,
+                         "w": weights(ment[(c, None)])})
     # weighted concept centroids -> positions, spread, outliers, area mix
     area = np.array([r[6] for r in nodes])
     n_areas = con.execute("SELECT count(*) FROM area").fetchone()[0]
@@ -194,23 +208,26 @@ def cmd_build(a):
     rs = np.asarray(Wm.sum(1)).ravel()
     Pt = (sparse.diags(1 / np.maximum(rs, 1e-12)) @ Wm).T.tocsr()
     ppr_secs = [j for j, sec in enumerate(sections) if sec["field"] is None and sec["w"]]
-    X0 = np.zeros((n, len(ppr_secs)))
-    for k, j in enumerate(ppr_secs):
-        for u, wt in sections[j]["w"].items():
-            X0[u, k] = wt
-    X0 /= X0.sum(0, keepdims=True)
-    X = X0.copy()
-    for _ in range(40):
-        X = 0.2 * X0 + 0.8 * (Pt @ X)
-    # related: among the 300 pages the walk reaches most, the 15 closest in meaning to the section's concepts
-    # (PageRank alone favours well-linked but off-topic pages such as Stakeholder (corporate))
-    for k, j in enumerate(ppr_secs):
-        sc = X[:, k].copy()
-        sc[list(sections[j]["w"])] = -1
-        top = np.argsort(-sc)[:300]
-        top = top[sc[top] > 0]
-        cos = V[top] @ CM[j]
-        sections[j]["related"] = [int(u) for u in top[np.argsort(-cos)[:15]]]
+    Pt = Pt.astype(np.float32)
+    for c0 in range(0, len(ppr_secs), 300):   # in chunks: claims, projects, SIC codes and trades are ~2,500 seeds
+        chunk = ppr_secs[c0:c0 + 300]
+        X0 = np.zeros((n, len(chunk)), np.float32)
+        for k, j in enumerate(chunk):
+            for u, wt in sections[j]["w"].items():
+                X0[u, k] = wt
+        X0 /= X0.sum(0, keepdims=True)
+        X = X0.copy()
+        for _ in range(40):
+            X = 0.2 * X0 + 0.8 * (Pt @ X)
+        # related: among the 300 pages the walk reaches most, the 15 closest in meaning to the section's concepts
+        # (PageRank alone favours well-linked but off-topic pages such as Stakeholder (corporate))
+        for k, j in enumerate(chunk):
+            sc = X[:, k].copy()
+            sc[list(sections[j]["w"])] = -1
+            top = np.argsort(-sc)[:300]
+            top = top[sc[top] > 0]
+            cos = V[top] @ CM[j]
+            sections[j]["related"] = [int(u) for u in top[np.argsort(-cos)[:15]]]
     print(f"PageRank for {len(ppr_secs)} claims and projects ({time.time() - t0:.0f}s)")
 
     # ---- text embeddings: one per field; claims and projects use the mean of their fields
@@ -245,6 +262,104 @@ def cmd_build(a):
             Cv[i, u] = wt
     Cv = unit(Cv)
     ccos = Cv @ Cv.T
+
+    # ---- SIC codes and trade descriptions: text embeddings, closest articles, fit with each claim
+    sic = {x["code"]: x for x in json.loads((L.ROOT / "data/sic/sic2007.json").read_text())}
+    sic_codes = sorted(sic)
+    # Companies House status codes (non-trading, dormant, residents' management) describe no activity: never a "best fit"
+    no_activity = np.array([c in ("74990", "98000", "99999") for c in sic_codes])
+    trade = {p.stem: json.loads(p.read_text()) for p in sorted((L.ROOT / "kg/data/trade").glob("*.json"))}
+    trade = {k: v for k, v in trade.items() if v.get("trade") and k in ci_of}
+    ST = unit(cache.get([sic_text(sic[c]) for c in sic_codes]).astype(np.float32))
+    TT = unit(cache.get([L.norm_text(trade[k]["trade"]) for k in trade]).astype(np.float32)) if trade else np.zeros((0, V.shape[1]), np.float32)
+    print(f"SIC and trade embeddings: {cache.api_calls} API calls so far, {cache.tokens_this_run:,} tokens")
+    for key, v in list(zip(["SIC:" + c for c in sic_codes], ST)) + list(zip(["T:" + k for k in trade], TT)):
+        j = sec_lookup(sections, key)
+        if j is not None:
+            sections[j]["about"] = [int(u) for u in np.argsort(-(V @ v))[:10]]
+    # text fit: both sides centred on their own corpus mean (claims and SIC notes are different genres)
+    CTc, STc = unit(CT - CT.mean(0)), unit(ST - ST.mean(0))
+    TTc = unit(TT - CT.mean(0)) if len(TT) else TT
+    tfit = CTc @ STc.T                       # claims x SIC
+    trfit = TTc @ STc.T if len(TT) else None   # trades x SIC
+    best_t = np.where(no_activity, -9, tfit)   # for ranking the best codes only; the registered code keeps its own score
+    best_tr = np.where(no_activity, -9, trfit) if trfit is not None else None
+    # concept fit: IDF-weighted concept vectors (shared concepts are the explanation)
+    def cvec(key):
+        v = np.zeros(n, np.float32)
+        j = sec_lookup(sections, key)
+        if j is not None:
+            for u, wt in sections[j]["w"].items():
+                v[u] = wt
+        return v
+    SCv = unit(np.array([cvec("SIC:" + c) for c in sic_codes]))
+    cfit = unit(Cv.astype(np.float32)) @ SCv.T if len(sic_codes) else None
+    # word fit: TF-IDF over plain words, the baseline that knows nothing of meaning
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    ctext = {r["claim_id"]: " ".join(L.norm_text(str(pr.get(f) or "")) for pr in r["projects"] for f in L.FIELDS) for r in recs}
+    from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
+    tv = TfidfVectorizer(stop_words=sorted(ENGLISH_STOP_WORDS | {"company", "companies", "ltd", "limited", "plc"}), sublinear_tf=True, min_df=2, token_pattern=r"(?u)\b[a-zA-Z][a-zA-Z-]+\b")
+    tv.fit([ctext[c] for c in cid] + [sic_text(sic[c]) for c in sic_codes])
+    Wc, Ws = tv.transform([ctext[c] for c in cid]), tv.transform([sic_text(sic[c]) for c in sic_codes])
+    wfit = (Wc @ Ws.T).toarray()
+    best_w = np.where(no_activity, -9, wfit)
+    vocab = np.array(tv.get_feature_names_out())
+
+    def word_drivers(i, k, top=5):
+        prod = Wc[i].multiply(Ws[k]).tocoo()
+        order = np.argsort(-prod.data)[:top]
+        return [str(vocab[prod.col[o]]) for o in order]
+
+    surf = surfaces_by_doc(conc + other, idx)   # doc key -> {word: {node}} and {node: {word}}
+
+    def word_sense(a_key, b_key):
+        """Words both texts use whose linked senses differ, and concepts both name in different words."""
+        (aw, an), (bw, bn) = surf.get(a_key, ({}, {})), surf.get(b_key, ({}, {}))
+        clash = [[w, sorted(aw[w])[0], sorted(bw[w])[0]] for w in sorted(set(aw) & set(bw)) if not (aw[w] & bw[w])]
+        hidden = [[u, sorted(an[u])[0], sorted(bn[u])[0]] for u in sorted(set(an) & set(bn)) if not (an[u] & bn[u])]
+        return clash[:8], hidden[:8]
+
+    def fit_row(i, k, trade_key=None):
+        a_key = cid[i] if trade_key is None else trade_key
+        shared = sorted(set(sections[sec_lookup(sections, a_key)]["w"]) & set(sections[sec_lookup(sections, "SIC:" + sic_codes[k])]["w"]),
+                        key=lambda u: -min(sections[sec_lookup(sections, a_key)]["w"][u], sections[sec_lookup(sections, "SIC:" + sic_codes[k])]["w"][u]))
+        clash, hidden = word_sense(a_key, "SIC:" + sic_codes[k])
+        return {"code": sic_codes[k], "text": r2(tfit[i, k] if trade_key is None else trfit[list(trade).index(trade_key[2:]), k]),
+                "con": r2(cfit[i, k]) if trade_key is None else None, "shared": [int(u) for u in shared[:8]],
+                "clash": clash, "hidden": hidden}
+
+    fits = {}
+    reg_ranks = []
+    for i, c in enumerate(cid):
+        r = recs[i]
+        order = np.argsort(-best_t[i])
+        o = {"best": [fit_row(i, k) for k in order[:5]],
+             "words": [{"code": sic_codes[k], "w": r2(wfit[i, k]), "drivers": word_drivers(i, k)} for k in np.argsort(-best_w[i])[:3]]}
+        reg = r.get("sic_code")
+        if reg in sic:
+            k = sic_codes.index(reg)
+            o["reg"] = fit_row(i, k)
+            o["reg"]["rank"] = int((tfit[i] > tfit[i, k]).sum()) + 1
+            o["reg"]["word_rank"] = int((wfit[i] > wfit[i, k]).sum()) + 1
+            reg_ranks.append(o["reg"]["rank"])
+        if c in trade:
+            t = list(trade).index(c)
+            tord = np.argsort(-best_tr[t])
+            o["trade"] = {"quote": trade[c]["trade"], "sic_stated": trade[c].get("sic_stated"),
+                          "best": [fit_row(i, k, "T:" + c) for k in tord[:3]]}
+            # how the claim fits the trade description itself
+            tv_ = TTc[t]
+            o["trade"]["claim_fit"] = r2(float(CTc[i] @ tv_))
+            o["trade"]["claim_fit_pct"] = r2(float((CTc @ tv_ < CTc[i] @ tv_).mean()))
+            if "T:" + c in surf:
+                cl, hd = word_sense(c, "T:" + c)
+                o["trade"]["clash"], o["trade"]["hidden"] = cl, hd
+        fits[c] = o
+    rr = np.array(reg_ranks)
+    rank_pct = {q: int(np.percentile(rr, q)) for q in (50, 75, 90, 95)} if len(rr) else {}
+    print(f"SIC fit: registered code's rank among {len(sic_codes)}: median {rank_pct.get(50)}, p90 {rank_pct.get(90)}")
+    # claims nearest each SIC code (for the SIC panel)
+    sic_claims = {c: [cid[i] for i in np.argsort(-tfit[:, k])[:6]] for k, c in enumerate(sic_codes)}
 
     # ---- similar claims and projects
     def shared(c1, c2, k=8):
@@ -309,6 +424,7 @@ def cmd_build(a):
             "employees": r.get("employees"), "turnover": r.get("turnover"),
             "qe": r.get("total_qualifying_expenditure"), "benefit": r.get("claimed_benefit"), "costs": r.get("costs"),
             "agent_firm": r.get("agent_firm"), "projects": projects, "similar": similar[c],
+            "cohort": "large" if r.get("cohort") == "large" else "sme", "sic": r.get("sic_code"), "fit": fits[c],
         })
     secs = {}
     for j, sec in enumerate(sections):
@@ -326,11 +442,120 @@ def cmd_build(a):
         "fields": [FIELD_LABEL[f] for f in L.FIELDS], "claims": claims, "sections": secs,
         "sem_pct": dict(zip(["p50", "p90", "p95", "p99", "p999"], pct)),
         "sem": [[int(round(x * 100)) for x in row] for row in sem],
+        "sic_rank_pct": rank_pct, "n_sic": len(sic_codes),
     })
+    wd = json.loads((L.ROOT / "data/sic/wikidata_nace.json").read_text()) if (L.ROOT / "data/sic/wikidata_nace.json").exists() else {}
+    title_node = {r[2]: i for i, r in enumerate(nodes)}
+    reg_count = Counter(r.get("sic_code") for r in recs)
+    write(OUT / "data" / "sic.json", {"codes": [{
+        "code": c, "title": sic[c]["title"], "section": (sic[c].get("section") or {}).get("title"),
+        "division": (sic[c].get("division") or {}).get("title"), "class": (sic[c].get("class") or {}).get("title"),
+        "includes": (sic[c].get("includes") or "")[:1200], "excludes": (sic[c].get("excludes") or "")[:600],
+        "index": (sic[c].get("index_entries") or [])[:40], "n_reg": reg_count.get(c, 0), "near": sic_claims[c],
+        "wikidata": [{"title": x["title"], "route": x["route"], "via": x["via"], "level": x["level"],
+                      "node": title_node.get(x["title"])} for x in wd.get(c, [])][:12],
+    } for c in sic_codes]})
+    write(OUT / "data" / "disambig.json", build_disambig(conc + other, recs, sic, trade, idx, nodes))
     print(f"done in {time.time() - t0:.0f}s")
 
 
 _SEC_INDEX = {}
+
+
+def build_disambig(objs, recs, sic, trade, idx, nodes):
+    """Corpus view of what linking to Wikipedia adds, with no change to any company's text.
+    words:    a word the documents use in two or more linked senses (each sense with examples in context);
+              ranked by how many documents use each sense and whether the senses fall in different areas.
+    concepts: a concept reached from three or more different wordings (synonyms, spellings, abbreviations)."""
+    text = {}
+    for r in recs:
+        for p, pr in enumerate(r["projects"]):
+            for k, f in enumerate(L.FIELDS):
+                text[(r["claim_id"], p, k)] = L.norm_text(str(pr.get(f) or ""))
+    for d in LM.sic_docs():
+        for k, (_, t) in enumerate(d["paras"]):
+            text[(d["claim_id"], None, k)] = t
+    for c, t in trade.items():
+        text[("T:" + c, None, 0)] = L.norm_text(t["trade"])
+    senses = defaultdict(lambda: defaultdict(list))    # word -> node -> [(doc, project, para, span)]
+    forms = defaultdict(lambda: defaultdict(set))     # node -> word -> {doc}
+    for o in objs:
+        for m in o["mentions"]:
+            if m["how"] in ("unambiguous", "embedding") and m["page_id"] in idx:
+                w, u = word_key(m["surface"]), idx[m["page_id"]]
+                senses[w][u].append((o["claim_id"], o["project"], m["para"], m["span"], m["how"]))
+                forms[u][w].add(o["claim_id"])
+
+    def snippet(doc, p, k, span, width=90):
+        t = text.get((doc, p, k), "")
+        a, b = span
+        lo, hi = max(0, a - width), min(len(t), b + width)
+        return [("…" if lo else "") + t[lo:a], t[a:b], t[b:hi] + ("…" if hi < len(t) else "")]
+
+    words = []
+    for w, by in senses.items():
+        docs = {u: {x[0] for x in xs} for u, xs in by.items()}
+        if len(by) < 2 or sum(len(d) >= 2 for d in docs.values()) < 2:
+            continue   # a second sense used once may be a linking slip; need two senses each in 2+ documents
+        areas = {int(nodes[u][6]) for u in by}
+        sens = []
+        for u, xs in sorted(by.items(), key=lambda t: -len(docs[t[0]])):
+            ex, seen = [], set()
+            for doc, p, k, span, how in xs:
+                if doc not in seen and len(ex) < 3:
+                    seen.add(doc)
+                    ex.append({"doc": doc, "p": p, "k": k, "s": snippet(doc, p, k, span), "how": how[0]})
+            sens.append({"node": int(u), "docs": len(docs[u]), "ex": ex,
+                         "sic": sorted({d for d in docs[u] if d.startswith("SIC:")})[:5]})
+        score = sum(sorted((len(d) for d in docs.values()), reverse=True)[:2]) * (2 if len(areas) > 1 else 1)
+        words.append({"w": w, "senses": sens[:5], "cross_area": len(areas) > 1, "score": score})
+    words.sort(key=lambda x: -x["score"])
+    concepts = []
+    for u, ws in forms.items():
+        if len(ws) >= 3:
+            docs = set().union(*ws.values())
+            concepts.append({"node": int(u), "forms": sorted(([w, len(d)] for w, d in ws.items()), key=lambda t: -t[1])[:10],
+                             "docs": len(docs)})
+    concepts.sort(key=lambda x: -(len(x["forms"]) * x["docs"]))
+    return {"words": words[:150], "concepts": concepts[:150],
+            "n_words_multi": len(words), "n_concepts_multi": len(concepts)}
+
+
+def sec_lookup(sections, key):
+    """Index of the section with this key, or None."""
+    try:
+        return sec_index(sections, key)
+    except KeyError:
+        return None
+
+
+def sic_text(x):
+    """What a SIC code is about: its title, the explanatory note's 'includes' text and the ONS index entries.
+    The 'excludes' text is left out: it describes other codes' activities."""
+    parts = [x["title"]]
+    if x.get("includes"):
+        parts.append(x["includes"])
+    if x.get("index_entries"):
+        parts.append("Index: " + "; ".join(x["index_entries"]))
+    return L.norm_text(". ".join(parts))[:L.MAX_CHARS]
+
+
+def word_key(surface):
+    w = surface.lower().replace("-", " ").strip()
+    return w[:-1] if len(w) > 4 and w.endswith("s") and not w.endswith("ss") else w
+
+
+def surfaces_by_doc(objs, idx):
+    """doc key -> ({word: {node}}, {node: {word}}) over linked (not generic) mentions. Claims aggregate projects."""
+    out = {}
+    for o in objs:
+        wd, nd = out.setdefault(o["claim_id"], (defaultdict(set), defaultdict(set)))
+        for m in o["mentions"]:
+            if m["how"] in ("unambiguous", "embedding") and m["page_id"] in idx:
+                w, u = word_key(m["surface"]), idx[m["page_id"]]
+                wd[w].add(u)
+                nd[u].add(w)
+    return out
 
 
 def sec_index(sections, key):

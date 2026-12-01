@@ -1,0 +1,100 @@
+{
+ "cache_id": "N088",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "644830c1e70a8b0c",
+ "created": "2026-12-01T04:15:34+0000",
+ "seconds": 9.6,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Automotive & transport. Accounting period: 2023-09-01 to 2024-08-31.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Advanced Thermal Management for High-Voltage Battery Packs\n[field_science_technology] Battery thermal management, computational fluid dynamics and phase-change materials for automotive battery packs\n[knowledge_at_start] 1. At commencement in September 2023, Voltaris Dynamics Ltd reviewed published work on phase-change materials (PCMs) and liquid cooling for high-voltage battery packs against the targets for the modular platform. 2. The baseline was the measured performance of air-cooled and indirect liquid-cooled packs available at that date, which did not meet the target temperature uniformity or thermal-runaway propagation resistance for large-format cells. 3. Prior internal work had established concept architectures only; the company had not established validated methods for combining PCMs with liquid channels in a production-representative pack. 4. Published literature gave limited data on PCM stability under repeated fast-charge cycles and on propagation between large-format cells. 5. The project therefore set out to generate the missing thermal, material and control knowledge through modelling, bench testing and prototype pack validation, with the aim of demonstrating a pack-level thermal management design by the end of the R&D phase.\n[advance_sought] 1. The advance sought was a pack-level thermal management system that combined PCM elements with liquid cooling and adaptive control, demonstrated on the modular battery pack platform. 2. The target capability gap was a 20% improvement in temperature uniformity across the pack and a 30% reduction in peak cell temperature during fast charging, measured against the baseline air-cooled pack. 3. The project also sought to show that the design could be integrated within the existing pack envelope without increasing mass beyond the platform target. 4. Control algorithms were to be developed to adjust cooling and PCM use across defined drive and charge cycles. 5. Evidence was to comprise CFD and finite element results, bench measurements on cell modules and full-pack testing of a prototype. 6. The R&D endpoint was a demonstrated prototype and validated models; series production engineering, tooling and commercial deployment were to follow outside the project.\n[uncertainties] 1. It was uncertain whether PCM elements could be integrated with liquid-cooling channels without excessive thermal resistance or blockage, because published correlations for such hybrid channels in production-representative packs were limited. 2. There were no established validated methods for predicting thermal-runaway propagation between large-format cells in this pack architecture; cell-level data did not scale reliably to pack level. 3. The behaviour of PCMs under repeated fast-charge cycles was uncertain, particularly the extent of phase segregation and changes in effective conductivity. 4. It was not known whether adaptive control could maintain temperature uniformity across different drive and charge profiles without causing control instability or excessive actuator use. 5. The repeatability of prototype manufacture for test articles was uncertain, since the assembly route for PCM-filled modules had not been qualified. 6. These matters could only be resolved by combined modelling, material testing and instrumented prototype trials.\n[work_to_overcome_uncertainties] 1. The work began in September 2023 with a review of PCM and liquid-cooling data, followed by CFD and finite element models of candidate pack architectures. 2. The team built module-level and full-pack prototypes and tested them in the company's instrumented test cell, measuring temperature distribution, heat flux and pressure drop under controlled charge and drive cycles. 3. Design of experiments was used to vary PCM composition, fill fraction and channel geometry; results were fed back into the models and prototypes in successive iterations. 4. Control algorithms were developed and validated through hardware-in-the-loop testing before integration on the prototype pack. 5. Regular technical reviews compared measured performance with the 20% uniformity and 30% peak-temperature targets. 6. The R&D phase concluded in August 2024 with a validated prototype and correlated models; production tooling, vehicle-level homologation and commercial deployment were subsequent activities outside the project.\n\n### Project 1: Lightweight Battery Enclosure with Integrated Crash Structure\n[field_science_technology] Lightweight composite materials, structural engineering and crashworthiness for automotive battery enclosures\n[knowledge_at_start] 1. At start in September 2023, Voltaris Dynamics Ltd reviewed published work on composite battery enclosures and integrated crash structures against the requirements of the modular platform. 2. The baseline was the current aluminium and steel enclosure practice, which met crash requirements but added mass and limited range. 3. Published studies described continuous-fibre composites and energy-absorbing foams, but did not provide validated design rules for a combined enclosure and crash structure in this geometry. 4. The company's prior work was limited to conventional metal structures; it had not established composite crashworthiness methods, material allowables or a repeatable moulding route. 5. The project therefore sought to generate the missing structural, material and manufacturing knowledge through simulation, coupon testing and prototype crash testing, with the aim of demonstrating a full-scale enclosure by the end of the R&D phase.\n[advance_sought] 1. The advance sought was a composite battery enclosure with an integrated crash structure that achieved a 40% mass reduction against the conventional steel baseline while maintaining or improving crashworthiness. 2. The design was to absorb impact energy through continuous-fibre composite sections and energy-absorbing foam inserts, within the packaging constraints of the modular battery pack. 3. Targets were set for torsional stiffness, intrusion under quasi-static loading and dynamic crash performance, together with a production-representative moulding route. 4. Evidence was to come from finite element analysis, coupon and element tests, and quasi-static and dynamic crash tests on full-scale prototypes. 5. The R&D endpoint was a tested prototype enclosure and validated models; production tooling, process qualification and vehicle programme commercialisation were to follow outside the project.\n[uncertainties] 1. It was uncertain whether continuous-fibre composite sections could be formed into the required crash geometry without fibre wrinkling or resin-rich zones that reduced energy absorption, because published forming data did not cover this section thickness and curvature. 2. There were limited validated data on the crash behaviour of composite enclosures with foam inserts, and coupon results did not reliably predict full-scale failure modes. 3. The interaction between the enclosure and the battery modules under impact was not well understood, particularly whether local deformation could intrude into cell space while meeting stiffness targets. 4. It was not known whether a repeatable resin transfer moulding route could achieve the required fibre volume fraction and void content in the integrated crash features. 5. These matters could only be resolved through material characterisation, simulation and instrumented crash testing of prototypes.\n[work_to_overcome_uncertainties] 1. The work began in September 2023 with material selection and a review of composite crash data, followed by finite element analysis to size the enclosure and integrated crash structure. 2. Coupons and element-level specimens were moulded by resin transfer moulding and tested to establish material allowables and failure modes. 3. Several prototypes were manufactured and subjected to quasi-static and dynamic testing, with academic partners providing specialised test facilities and composite crashworthiness expertise. 4. A design of experiments varied fibre orientation, ply sequence and foam density; results were used to refine the design and the moulding route in successive iterations. 5. Regular technical reviews tracked progress against the stiffness, intrusion and 40% mass-reduction targets. 6. The R&D phase concluded in August 2024 with a full-scale prototype and correlated models; production tooling, process qualification, vehicle homologation and commercial deployment were subsequent activities outside the project."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "3UkOa52MFbrYxs0Px_TI4QU",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 1396,
+  "prompt_tokens": 2201,
+  "total_tokens": 3597,
+  "completion_tokens_details": {
+   "reasoning_tokens": 564,
+   "text_tokens": 832
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 2201
+  }
+ },
+ "raw_content": "```json\n{\n  \"projects\": [\n    {\n      \"index\": 0,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"The advance sought was a pack-level thermal management system that combined PCM elements with liquid cooling and adaptive control, demonstrated on the modular battery pack platform.\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"It was uncertain whether PCM elements could be integrated with liquid-cooling channels without excessive thermal resistance or blockage, because published correlations for such hybrid channels in production-representative packs were limited.\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"The baseline was the measured performance of air-cooled and indirect liquid-cooled packs available at that date, which did not meet the target temperature uniformity\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"Design of experiments was used to vary PCM composition, fill fraction and channel geometry; results were fed back into the models and prototypes in successive iterations.\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [\n        {\n          \"item\": \"module-level and full-pack prototypes\",\n          \"category\": \"consumables\",\n          \"concern\": \"none\",\n          \"quote\": \"The team built module-level and full-pack prototypes and tested them in the company's instrumented test cell\"\n        }\n      ],\n      \"summary\": \"The project aims to develop a hybrid phase-change material and liquid-cooling thermal management system with adaptive control for high-voltage battery packs.\"\n    },\n    {\n      \"index\": 1,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"The advance sought was a composite battery enclosure with an integrated crash structure that achieved a 40% mass reduction against the conventional steel baseline while maintaining or improving crashworthiness.\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"It was uncertain whether continuous-fibre composite sections could be formed into the required crash geometry without fibre wrinkling or resin-rich zones that reduced energy absorption\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"The baseline was the current aluminium and steel enclosure practice, which met crash requirements but added mass and limited range.\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"A design of experiments varied fibre orientation, ply sequence and foam density; results were used to refine the design and the moulding route in successive iterations.\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [\n        {\n          \"item\": \"academic testing and composite crashworthiness partners\",\n          \"category\": \"subcontract\",\n          \"concern\": \"none\",\n          \"quote\": \"academic partners providing specialised test facilities and composite crashworthiness expertise.\"\n        },\n        {\n          \"item\": \"test coupons and prototype enclosures\",\n          \"category\": \"consumables\",\n          \"concern\": \"none\",\n          \"quote\": \"Several prototypes were manufactured and subjected to quasi-static and dynamic testing\"\n        }\n      ],\n      \"summary\": \"The project aims to develop a lightweight continuous-fibre composite battery enclosure with integrated energy-absorbing foam crash structures.\"\n    }\n  ]\n}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "The advance sought was a pack-level thermal management system that combined PCM elements with liquid cooling and adaptive control, demonstrated on the modular battery pack platform.",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "It was uncertain whether PCM elements could be integrated with liquid-cooling channels without excessive thermal resistance or blockage, because published correlations for such hybrid channels in production-representative packs were limited.",
+    "baseline_specificity": "specific",
+    "baseline_quote": "The baseline was the measured performance of air-cooled and indirect liquid-cooled packs available at that date, which did not meet the target temperature uniformity",
+    "systematic_evidence": "strong",
+    "systematic_quote": "Design of experiments was used to vary PCM composition, fill fraction and channel geometry; results were fed back into the models and prototypes in successive iterations.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "module-level and full-pack prototypes",
+      "category": "consumables",
+      "concern": "none",
+      "quote": "The team built module-level and full-pack prototypes and tested them in the company's instrumented test cell"
+     }
+    ],
+    "summary": "The project aims to develop a hybrid phase-change material and liquid-cooling thermal management system with adaptive control for high-voltage battery packs."
+   },
+   {
+    "index": 1,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "The advance sought was a composite battery enclosure with an integrated crash structure that achieved a 40% mass reduction against the conventional steel baseline while maintaining or improving crashworthiness.",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "It was uncertain whether continuous-fibre composite sections could be formed into the required crash geometry without fibre wrinkling or resin-rich zones that reduced energy absorption",
+    "baseline_specificity": "specific",
+    "baseline_quote": "The baseline was the current aluminium and steel enclosure practice, which met crash requirements but added mass and limited range.",
+    "systematic_evidence": "strong",
+    "systematic_quote": "A design of experiments varied fibre orientation, ply sequence and foam density; results were used to refine the design and the moulding route in successive iterations.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "academic testing and composite crashworthiness partners",
+      "category": "subcontract",
+      "concern": "none",
+      "quote": "academic partners providing specialised test facilities and composite crashworthiness expertise."
+     },
+     {
+      "item": "test coupons and prototype enclosures",
+      "category": "consumables",
+      "concern": "none",
+      "quote": "Several prototypes were manufactured and subjected to quasi-static and dynamic testing"
+     }
+    ],
+    "summary": "The project aims to develop a lightweight continuous-fibre composite battery enclosure with integrated energy-absorbing foam crash structures."
+   }
+  ]
+ }
+}

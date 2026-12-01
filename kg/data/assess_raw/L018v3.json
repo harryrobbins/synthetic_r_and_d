@@ -1,0 +1,99 @@
+{
+ "cache_id": "L018v3",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "64e8b56dd4b15a5a",
+ "created": "2026-12-01T04:17:39+0000",
+ "seconds": 24.1,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Advanced manufacturing. Accounting period: 2023-11-01 to 2024-10-31.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: STRATA, residual-stress-aware adaptive machining of thin-walled aerospace casings\n[field_science_technology] Covers manufacturing engineering in the precision machining of Inconel 718 and Ti-6Al-4V, plus computational mechanics (FE) and metrology.\n[knowledge_at_start] At 1 November 2023, residual stress in a blank could be mapped only by contour, slitting and diffraction methods, and only on sacrificial parts. FE element-deactivation models existed but assumed the initial stress field. Commercial CAM offered fixed offsets and stress-relief cycles, with no non-destructive method for inferring stress on each blank. Company best practice (anneal, symmetric roughing, manual CMM-led finishing) on 1.2 to 2.0 mm wall casings of 310 to 480 mm diameter produced 71% first-pass conformance, 14% scrap and 15% rework (310 casings, Nov 2022 to Oct 2023).\n[advance_sought] Distortion prediction and compensation for each blank. Targets: stress inference within 40 MPa RMS; FE circularity prediction within 0.02 mm RMS; first-pass conformance of 92% or more (circularity 0.05 mm, flatness 0.04 mm); scrap of 3% or less; Ra of 1.6 µm or less with no chatter. Nothing of this kind was in the literature or commercial software.\n[uncertainties] The three open questions were: - (1) Whether the initial stress of a ring-rolled blank could be inferred to 40 MPa without destroying the part, since texture and grain size confound acoustoelastic methods. - (2) Whether FE could predict final distortion to 0.02 mm when initial stress, machined-layer stress, fixture compliance and clamp sequence interact in a 1.2 mm wall. - (3) Whether adaptive toolpath offsets could be applied between roughing and finishing without chatter, given modal frequency shifts as the wall thins.\n[work_to_overcome_uncertainties] Resolution ran from 1 Nov 2023 to 25 Oct 2024. The 24-casing baseline reached 70.8% first-pass. Contour measurement on 6 blanks (Jan to Feb 2024) gave a peak hoop stress of 310 MPa and 2.1x lot variation. The ultrasonic route fell short (r-squared 0.41, 112 MPa RMS) and was dropped; the slot-release route passed (r-squared 0.83, 38 MPa RMS). FE error reached 0.094, 0.046 and 0.026 mm RMS across versions 1 to 3 (Apr to Jun 2024). Stability lobes and spindle-speed modulation cleared the chatter (Jun to Jul 2024). Verification of 40 casings (Aug 2024) reached 85.0% first-pass, followed by recalibration (Sep 2024). Validation of 60 casings (Oct 2024) reached 93.3% first-pass, 1.7% scrap and 0.019 mm RMS. Resolved 25 Oct 2024.\n\n### Project 1: TOOLX, dedicated fixture, gauge and tool set for customer variant HX-310V\n[field_science_technology] Manufacturing engineering, meaning workholding, tooling design and dimensional metrology for precision machining.\n[knowledge_at_start] HX-310 casings have been made since 2021 with modular fixturing and a standard gauge set. Variant HX-310V (Vantor Propulsion Ltd, contract VP-4471) brought a revised bore datum scheme and a 100% inspection regime. For variants the company normally modifies existing fixtures, which gives a changeover of 14 hours and gauge R&R of about 18% of tolerance.\n[advance_sought] A dedicated fixture, gauge and cutting tool set for HX-310V, with changeover of 6 hours or less, gauge R&R of 10% of tolerance or less, and first articles within 14 weeks of contract award, where a typical job takes 20 weeks.\n[uncertainties] Four questions were open: - (1) Could a dedicated fixture hold the revised datum scheme without a new machine pallet interface? - (2) Could the customer's 100% inspection regime be integrated with the company's CMM routine within cycle time? - (3) Could the tooling be designed, made and proved within the 14-week customer timescale? - (4) Could operators use the fixture without additional training?\n[work_to_overcome_uncertainties] From 5 Feb to 13 Sep 2024, three fixture revisions were built: Rev A (Mar 2024), Rev B (May 2024) and Rev C (Jul 2024). Rev B held the datum scheme on a standard pallet interface. 12 trial casings proved the integrated inspection routine (Jul 2024). Changeover reached 5.2 hours, and gauge R&R 8.7%. The tooling was proved and first articles were delivered 13 weeks 4 days after the revised drawing release. The customer accepted the first article inspection report on 13 Sep 2024.\n\n### Project 2: CTS-VB, customer-specific tooling and gauging for valve body variant DV-220C\n[field_science_technology] Manufacturing engineering, spanning tooling, workholding and metrology for valve body machining.\n[knowledge_at_start] Since 2019 the company has machined the DV-220 valve body on horizontal machining centres, using standard soft-jaw fixtures and go/no-go gauges. Customer variant DV-220C (Dunmore Fluid Controls, order DFC-2208) changes the port layout and adds a cross-drilled gallery. A new variant normally means bespoke soft jaws and a gauge set repurposed from another variant, and proving takes 9 to 11 weeks.\n[advance_sought] A dedicated cutting-tool, fixture and gauge set for DV-220C, with cycle time of 38 minutes or less (the DV-220 route takes 52), no more than one fixture re-grip, gauge R&R of 10% or less, and proving completed in 6 weeks.\n[uncertainties] Four questions were open: - (1) Could the cross-drilled gallery be machined in one setup with a dedicated fixture? - (2) Would tool selection and toolpaths verified in simulation transfer to the machine without proving iterations? - (3) Was the customer's delivery timescale achievable? - (4) Would the tooling integrate with the existing pallet pool and operator routines?\n[work_to_overcome_uncertainties] 12 Mar to 18 Oct 2024. Fixture revisions were built in three steps: Rev A (Apr 2024), Rev B (Jun 2024) and Rev C (Aug 2024). 15 trial bodies proved single-setup machining (Aug 2024). Cycle time came to 36 minutes, with one re-grip and gauge R&R of 8.1%. Proving took 5 weeks 3 days, and the customer accepted the first article on 18 Oct 2024."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "S0oOa5SBDdi9nsEPtJi5uQc",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 3465,
+  "prompt_tokens": 2257,
+  "total_tokens": 5722,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2235,
+   "text_tokens": 1230
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 2257
+  }
+ },
+ "raw_content": "```json\n{\n  \"projects\": [\n    {\n      \"index\": 0,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"Distortion prediction and compensation for each blank. Targets: stress inference within 40 MPa RMS; FE circularity prediction within 0.02 mm RMS; first-pass conformance of 92% or more\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"Whether the initial stress of a ring-rolled blank could be inferred to 40 MPa without destroying the part, since texture and grain size confound acoustoelastic methods.\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"residual stress in a blank could be mapped only by contour, slitting and diffraction methods, and only on sacrificial parts. FE element-deactivation models existed but assumed the initial stress field.\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"The ultrasonic route fell short (r-squared 0.41, 112 MPa RMS) and was dropped; the slot-release route passed (r-squared 0.83, 38 MPa RMS).\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [],\n      \"summary\": \"The project developed non-destructive blank residual stress inference and adaptive finite element toolpath compensation to prevent distortion during thin-walled aerospace casing machining.\"\n    },\n    {\n      \"index\": 1,\n      \"advance_type\": \"commercial_or_product\",\n      \"advance_quote\": \"A dedicated fixture, gauge and cutting tool set for HX-310V, with changeover of 6 hours or less, gauge R&R of 10% of tolerance or less\",\n      \"uncertainty_type\": \"routine_engineering\",\n      \"uncertainty_quote\": \"Could a dedicated fixture hold the revised datum scheme without a new machine pallet interface? - (2) Could the customer's 100% inspection regime be integrated with the company's CMM routine within cycle time?\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"HX-310 casings have been made since 2021 with modular fixturing and a standard gauge set. Variant HX-310V (Vantor Propulsion Ltd, contract VP-4471) brought a revised bore datum scheme\",\n      \"systematic_evidence\": \"some\",\n      \"systematic_quote\": \"From 5 Feb to 13 Sep 2024, three fixture revisions were built: Rev A (Mar 2024), Rev B (May 2024) and Rev C (Jul 2024).\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": true,\n      \"customer_quote\": \"Variant HX-310V (Vantor Propulsion Ltd, contract VP-4471) brought a revised bore datum scheme and a 100% inspection regime.\",\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [],\n      \"summary\": \"The project designed and proved a bespoke fixture, gauge, and tool set to accommodate a customer-specified datum scheme and inspection regime for casing variant HX-310V.\"\n    },\n    {\n      \"index\": 2,\n      \"advance_type\": \"commercial_or_product\",\n      \"advance_quote\": \"A dedicated cutting-tool, fixture and gauge set for DV-220C, with cycle time of 38 minutes or less (the DV-220 route takes 52), no more than one fixture re-grip\",\n      \"uncertainty_type\": \"routine_engineering\",\n      \"uncertainty_quote\": \"Could the cross-drilled gallery be machined in one setup with a dedicated fixture? - (2) Would tool selection and toolpaths verified in simulation transfer to the machine without proving iterations?\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"Since 2019 the company has machined the DV-220 valve body on horizontal machining centres, using standard soft-jaw fixtures and go/no-go gauges.\",\n      \"systematic_evidence\": \"some\",\n      \"systematic_quote\": \"Fixture revisions were built in three steps: Rev A (Apr 2024), Rev B (Jun 2024) and Rev C (Aug 2024). 15 trial bodies proved single-setup machining\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": true,\n      \"customer_quote\": \"Customer variant DV-220C (Dunmore Fluid Controls, order DFC-2208) changes the port layout and adds a cross-drilled gallery.\",\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [],\n      \"summary\": \"The project configured dedicated workholding, cutting tools, and gauging to machine a customer-specific valve body variant with a modified gallery layout in reduced cycle time.\"\n    }\n  ]\n}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "Distortion prediction and compensation for each blank. Targets: stress inference within 40 MPa RMS; FE circularity prediction within 0.02 mm RMS; first-pass conformance of 92% or more",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "Whether the initial stress of a ring-rolled blank could be inferred to 40 MPa without destroying the part, since texture and grain size confound acoustoelastic methods.",
+    "baseline_specificity": "specific",
+    "baseline_quote": "residual stress in a blank could be mapped only by contour, slitting and diffraction methods, and only on sacrificial parts. FE element-deactivation models existed but assumed the initial stress field.",
+    "systematic_evidence": "strong",
+    "systematic_quote": "The ultrasonic route fell short (r-squared 0.41, 112 MPa RMS) and was dropped; the slot-release route passed (r-squared 0.83, 38 MPa RMS).",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [],
+    "summary": "The project developed non-destructive blank residual stress inference and adaptive finite element toolpath compensation to prevent distortion during thin-walled aerospace casing machining."
+   },
+   {
+    "index": 1,
+    "advance_type": "commercial_or_product",
+    "advance_quote": "A dedicated fixture, gauge and cutting tool set for HX-310V, with changeover of 6 hours or less, gauge R&R of 10% of tolerance or less",
+    "uncertainty_type": "routine_engineering",
+    "uncertainty_quote": "Could a dedicated fixture hold the revised datum scheme without a new machine pallet interface? - (2) Could the customer's 100% inspection regime be integrated with the company's CMM routine within cycle time?",
+    "baseline_specificity": "specific",
+    "baseline_quote": "HX-310 casings have been made since 2021 with modular fixturing and a standard gauge set. Variant HX-310V (Vantor Propulsion Ltd, contract VP-4471) brought a revised bore datum scheme",
+    "systematic_evidence": "some",
+    "systematic_quote": "From 5 Feb to 13 Sep 2024, three fixture revisions were built: Rev A (Mar 2024), Rev B (May 2024) and Rev C (Jul 2024).",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": true,
+    "customer_quote": "Variant HX-310V (Vantor Propulsion Ltd, contract VP-4471) brought a revised bore datum scheme and a 100% inspection regime.",
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [],
+    "summary": "The project designed and proved a bespoke fixture, gauge, and tool set to accommodate a customer-specified datum scheme and inspection regime for casing variant HX-310V."
+   },
+   {
+    "index": 2,
+    "advance_type": "commercial_or_product",
+    "advance_quote": "A dedicated cutting-tool, fixture and gauge set for DV-220C, with cycle time of 38 minutes or less (the DV-220 route takes 52), no more than one fixture re-grip",
+    "uncertainty_type": "routine_engineering",
+    "uncertainty_quote": "Could the cross-drilled gallery be machined in one setup with a dedicated fixture? - (2) Would tool selection and toolpaths verified in simulation transfer to the machine without proving iterations?",
+    "baseline_specificity": "specific",
+    "baseline_quote": "Since 2019 the company has machined the DV-220 valve body on horizontal machining centres, using standard soft-jaw fixtures and go/no-go gauges.",
+    "systematic_evidence": "some",
+    "systematic_quote": "Fixture revisions were built in three steps: Rev A (Apr 2024), Rev B (Jun 2024) and Rev C (Aug 2024). 15 trial bodies proved single-setup machining",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": true,
+    "customer_quote": "Customer variant DV-220C (Dunmore Fluid Controls, order DFC-2208) changes the port layout and adds a cross-drilled gallery.",
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [],
+    "summary": "The project configured dedicated workholding, cutting tools, and gauging to machine a customer-specific valve body variant with a modified gallery layout in reduced cycle time."
+   }
+  ]
+ }
+}

@@ -1,0 +1,21 @@
+# @id R28
+# @title Amended claim raises staff R&D time shares
+# @challenge InflatedCosts
+# @severity 2
+# @usecase Q9
+# @legal CTA 2009 s.1124(2)-(4) (only the appropriate proportion of staff costs); CIRD84000 (apportionment must be just and reasonable)
+# @ask Timesheets or time-recording evidence supporting the higher R&D shares.
+# @explain The same people are now said to have spent markedly more of their time on R&D than in the original claim for the same period.
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+INSERT {
+  ?f a rdt:Finding ; rdt:rule <https://rdtax.example/id/rule/R28> ; rdt:aboutClaim ?cl ; rdt:message ?msg .
+  ?f rdt:relatedClaim ?o .
+}
+WHERE {
+  ?cl rdt:claimId ?cid ; rdt:supersedes ?o ; rdt:meanRdShareChange ?d . FILTER(?d >= 0.10)
+  ?o rdt:claimId ?oid .
+  BIND(CONCAT("Average R&D share up ", STR(xsd:integer(ROUND(?d*100))), " percentage points vs ", ?oid, ".") AS ?msg)
+  BIND(IRI(CONCAT("https://rdtax.example/id/finding/R28/", ?cid, "/", MD5(STR(?cl)))) AS ?f)
+}

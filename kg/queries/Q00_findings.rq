@@ -1,0 +1,20 @@
+# @title Findings
+# @question All findings on this claim with their rules and legal basis.
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+# Every finding on this return, with its rule, the use cases (Q2-Q10) that show it, the information to ask for,
+# the qualifying expenditure it puts in question, and sample passages where the evidence is shared text.
+SELECT ?f ?rid ?title ?sev ?challenge (GROUP_CONCAT(DISTINCT ?uc; separator=" ") AS ?usecases) ?msg ?legal ?explain ?ask
+       ?project ?related ?relatedCompany ?value (GROUP_CONCAT(DISTINCT ?sample; separator=" ||| ") AS ?samples) WHERE {
+  ?f rdt:aboutClaim $claim ; rdt:rule ?r ; rdt:message ?msg .
+  ?r rdt:ruleId ?rid ; rdfs:label ?title ; rdt:severity ?sev ; rdt:addresses ?ch ; rdt:useCase ?uc ; rdt:legalBasis ?legal ; rdt:explanation ?explain .
+  OPTIONAL { ?r rdt:informationRequest ?ask }
+  BIND(STRAFTER(STR(?ch), "#") AS ?challenge)
+  OPTIONAL { ?f rdt:aboutProject/rdt:projectIndex ?project }
+  OPTIONAL { ?f rdt:relatedClaim ?rc . ?rc rdt:claimId ?related ; rdt:claimant/rdfs:label ?relatedCompany }
+  OPTIONAL { ?f rdt:valueAtStake ?value }
+  OPTIONAL { ?f rdt:evidence/rdt:samplePassage ?sample }
+}
+GROUP BY ?f ?rid ?title ?sev ?challenge ?msg ?legal ?explain ?ask ?project ?related ?relatedCompany ?value
+ORDER BY DESC(?sev) ?rid

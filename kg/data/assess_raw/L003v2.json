@@ -1,0 +1,61 @@
+{
+ "cache_id": "L003v2",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "e60d3c28f4728e6f",
+ "created": "2026-12-01T04:16:13+0000",
+ "seconds": 6.3,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Software & AI. Accounting period: 2024-07-01 to 2025-06-30.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: KEYSTONE\n[field_science_technology] Information security: cryptographic access control and data protection in distributed streaming data platforms.\n[knowledge_at_start] When the project began, streaming data platforms protected data by encrypting it in transit and at rest with envelope encryption, backed by a cloud key management service, and enforced access control in the query layer. In that setup the query engine works on plaintext, so compromising the engine exposes every tenant's data. Searchable and property-preserving encryption schemes appeared in academic work, yet they were thought to leak under frequency and inference attacks, and no ready-made product could handle windowed grouping and joins over encrypted data at streaming speed. Existing platforms also lacked online rotation of tenant keys inside a running state store and a verifiable audit trail that held up through partition rebalancing.\n[advance_sought] The company aimed for a meaningful advance in general knowledge and ability in information security, by building a new, leading-edge streaming database feature in which tenant data stays encrypted inside the query engine and its state stores. The goal was to run windowed aggregation and join operations over encrypted keys, with information leakage measured and kept within bounds, at no less than 60% of plaintext throughput; to rotate tenant keys online with a 99th percentile latency under 500 milliseconds; and to keep a tamper-evident audit log verifiable through partition rebalancing. The advance lies in information security rather than being a gain for the company alone.\n[uncertainties] At the outset it was unclear whether leakage from deterministic grouping tags could be held to a level that resists inference attack while still allowing joins between neighbouring windows. It was also unknown whether tag derivation could be made quick enough to hit the throughput target. Whether keys could be rotated online in a log-structured state store, without stalling processing or leaving segments undecryptable after a failure, was uncertain, as was whether a hash-chained audit log could stay verifiable when partition ownership changed. A competent professional could not easily have predicted in advance whether the combined capability could be achieved. The published literature and no available product could settle these questions.\n[work_to_overcome_uncertainties] A methodical programme of design, prototyping, adversarial testing and measurement, running from 1 July 2024 to 27 June 2025, resolved the uncertainties. From July to September 2024 the company compared static and per-window deterministic tags against an inference-attack harness (QDS-BM-01). From October 2024 to January 2025 it built bridge tokens and vectorised tag derivation, reaching 64% of plaintext throughput (QDS-BM-03, 29 January 2025). From January to March 2025 it designed and tested online key rotation driven by compaction, which met the latency target (QDS-BM-05, 28 March 2025). From April to June 2025 it developed and checked the audit log across 500 rebalancing events (QDS-BM-07, 12 June 2025). The advance was reached and the uncertainties were settled by 27 June 2025."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "B0oOa5bAGKuyvdIPxe6F2QY",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 953,
+  "prompt_tokens": 1267,
+  "total_tokens": 2220,
+  "completion_tokens_details": {
+   "reasoning_tokens": 608,
+   "text_tokens": 345
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1267
+  }
+ },
+ "raw_content": "```json\n{\n  \"projects\": [\n    {\n      \"index\": 0,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"aimed for a meaningful advance in general knowledge and ability in information security, by building a new, leading-edge streaming database feature\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"it was unclear whether leakage from deterministic grouping tags could be held to a level that resists inference attack while still allowing joins between neighbouring windows.\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"Searchable and property-preserving encryption schemes appeared in academic work, yet they were thought to leak under frequency and inference attacks, and no ready-made product could handle\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"A methodical programme of design, prototyping, adversarial testing and measurement, running from 1 July 2024 to 27 June 2025, resolved the uncertainties.\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [],\n      \"summary\": \"The project seeks to develop cryptographic access control and query processing capabilities that enable windowed aggregations and joins over encrypted streaming data without exposing plaintext in the query engine.\"\n    }\n  ]\n}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "aimed for a meaningful advance in general knowledge and ability in information security, by building a new, leading-edge streaming database feature",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "it was unclear whether leakage from deterministic grouping tags could be held to a level that resists inference attack while still allowing joins between neighbouring windows.",
+    "baseline_specificity": "specific",
+    "baseline_quote": "Searchable and property-preserving encryption schemes appeared in academic work, yet they were thought to leak under frequency and inference attacks, and no ready-made product could handle",
+    "systematic_evidence": "strong",
+    "systematic_quote": "A methodical programme of design, prototyping, adversarial testing and measurement, running from 1 July 2024 to 27 June 2025, resolved the uncertainties.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [],
+    "summary": "The project seeks to develop cryptographic access control and query processing capabilities that enable windowed aggregations and joins over encrypted streaming data without exposing plaintext in the query engine."
+   }
+  ]
+ }
+}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ c.cid }} claim pack{% endblock %}
+{% block before %}
+<nav class="govuk-breadcrumbs" aria-label="Breadcrumb">
+  <ol class="govuk-breadcrumbs__list">
+    <li class="govuk-breadcrumbs__list-item"><a class="govuk-breadcrumbs__link" href="../index.html">Worklist</a></li>
+    <li class="govuk-breadcrumbs__list-item"><a class="govuk-breadcrumbs__link" href="{{ c.cid }}.html">{{ c.cid }}</a></li>
+    <li class="govuk-breadcrumbs__list-item">Claim pack</li>
+  </ol>
+</nav>
+{% endblock %}
+{% block content %}
+<span class="govuk-caption-l">Return {{ c.cid }} · evidence</span>
+<h1 class="govuk-heading-xl">Claim pack as submitted: {{ c.row.company }}</h1>
+<div class="govuk-inset-text">The company's own document, shown unchanged. Links from findings open this page with the passage they rest on highlighted. <a class="govuk-link" href="{{ c.cid }}.html">Back to the case</a></div>
+<div class="app-pack govuk-body" id="pack">{{ body }}</div>
+<p class="govuk-body-s app-muted">Source file: {{ src }}</p>
+{% endblock %}
+{% block scripts %}<script>App.evidence();</script>{% endblock %}

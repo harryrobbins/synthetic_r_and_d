@@ -1,0 +1,80 @@
+{
+ "cache_id": "C10",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "6225fa40fc1ce3d0",
+ "created": "2026-12-01T04:12:52+0000",
+ "seconds": 11.2,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: not stated. Accounting period: 2024-04-01 to 2025-03-31.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Lodestar: freight demand forecasting and dynamic load-matching (Engineering Services R&D Programme 2024/25).\n[field_science_technology] Computer science and data science: machine learning, temporal forecasting and statistical reconciliation applied to logistics.\n[knowledge_at_start] The baseline is the state of freight demand forecasting as it stood on 1 April 2024. Existing forecasting approaches assume dense, stationary demand signals; at lane level only around 8% of lanes exhibit weekly volume sufficient for conventional models. The marketplace's forecasts at that time were produced by seasonal smoothing and regional aggregate models, which gave acceptable results for busy corridors and poor results for the long tail of origin–destination pairs. A competent professional in the field would have regarded that long tail as the principal unresolved problem, and the Company's baseline reflects that understanding.\n[advance_sought] The Company sought an advance in forecasting for sparse lane-level demand. The advance comprises: (a) a hierarchical reconciliation method that keeps lane-level forecasts coherent with regional and shipper-level totals when most lanes have little history; (b) a cold-start method that forecasts the demand of new shippers from the behaviour of comparable shippers; and (c) a calibrated uncertainty output that allows the load-matching service to act on forecasts with a known level of confidence.\n[uncertainties] The uncertainties the Company faced at the outset were: whether reconciliation could be made coherent without degrading accuracy on dense corridors; whether information could be transferred from established shippers to new shippers without introducing systematic bias; whether temporal fusion models could be trained on sparse lane-level series to an accuracy that exceeded the baseline; whether calibrated intervals would be reliable enough to drive matching decisions; and whether the resulting improvement in forecast accuracy would translate into load-matching yield sufficient to justify the marketplace's pricing changes.\n[work_to_overcome_uncertainties] Each uncertainty was resolved through an iterative programme of backtesting against held-out periods, using a rolling-origin harness built in October 2024. Reconciliation and cold-start were resolved through the design, implementation and comparison of alternative methods between August 2024 and January 2025. Calibration was resolved in February 2025. The commercial uncertainty was resolved in March 2025 through a controlled comparison of matching yield with and without the new forecasts. Full detail is in sections 5.3.4 to 5.3.7 of the technical narrative.\n\n### Project 1: Lakehouse platform configuration and extension for the Lodestar programme.\n[field_science_technology] Computer science: distributed data processing and orchestration.\n[knowledge_at_start] The platform on which the Company's analytics pipelines ran at 1 April 2024 was a general-purpose data warehouse with batch extraction. It could not hold, version and serve the lane-level feature sets and model artefacts needed by the Lodestar workstream within the latency the load-matching service requires.\n[advance_sought] An advance in the orchestration of high-volume telematics ingestion (3.2 billion position records), feature computation and model inference on a single lakehouse, with reproducible versioning of data and models.\n[uncertainties] Whether the platform could sustain the ingestion and feature computation within the required time window; whether model and feature versions could be reproduced exactly; and whether inference could be run in batch without compromising the freshness of the forecasts.\n[work_to_overcome_uncertainties] Through performance testing in June and July 2024, the design of versioned feature tables in July 2024, and production batch-inference trials in January and February 2025."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "OUkOa4ubIq7OvdIPq62OkAw",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 1537,
+  "prompt_tokens": 1366,
+  "total_tokens": 2903,
+  "completion_tokens_details": {
+   "reasoning_tokens": 876,
+   "text_tokens": 661
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1366
+  }
+ },
+ "raw_content": "```json\n{\n  \"projects\": [\n    {\n      \"index\": 0,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"a hierarchical reconciliation method that keeps lane-level forecasts coherent with regional and shipper-level totals when most lanes have little history\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"whether reconciliation could be made coherent without degrading accuracy on dense corridors; whether information could be transferred from established shippers to new shippers without introducing systematic bias\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"Existing forecasting approaches assume dense, stationary demand signals; at lane level only around 8% of lanes exhibit weekly volume sufficient for conventional models.\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"Each uncertainty was resolved through an iterative programme of backtesting against held-out periods, using a rolling-origin harness built in October 2024.\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [],\n      \"summary\": \"The project seeks to advance freight demand forecasting by developing hierarchical reconciliation and cold-start transfer methods for sparse lane-level logistics data.\"\n    },\n    {\n      \"index\": 1,\n      \"advance_type\": \"commercial_or_product\",\n      \"advance_quote\": \"orchestration of high-volume telematics ingestion (3.2 billion position records), feature computation and model inference on a single lakehouse, with reproducible versioning of data and models.\",\n      \"uncertainty_type\": \"routine_engineering\",\n      \"uncertainty_quote\": \"Whether the platform could sustain the ingestion and feature computation within the required time window; whether model and feature versions could be reproduced exactly\",\n      \"baseline_specificity\": \"generic\",\n      \"baseline_quote\": \"The platform on which the Company's analytics pipelines ran at 1 April 2024 was a general-purpose data warehouse with batch extraction.\",\n      \"systematic_evidence\": \"some\",\n      \"systematic_quote\": \"Through performance testing in June and July 2024, the design of versioned feature tables in July 2024, and production batch-inference trials in January and February 2025.\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [],\n      \"summary\": \"The project configures and extends a data lakehouse platform to handle ingestion, feature storage, and batch model inference for logistics tracking.\"\n    }\n  ]\n}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "a hierarchical reconciliation method that keeps lane-level forecasts coherent with regional and shipper-level totals when most lanes have little history",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "whether reconciliation could be made coherent without degrading accuracy on dense corridors; whether information could be transferred from established shippers to new shippers without introducing systematic bias",
+    "baseline_specificity": "specific",
+    "baseline_quote": "Existing forecasting approaches assume dense, stationary demand signals; at lane level only around 8% of lanes exhibit weekly volume sufficient for conventional models.",
+    "systematic_evidence": "strong",
+    "systematic_quote": "Each uncertainty was resolved through an iterative programme of backtesting against held-out periods, using a rolling-origin harness built in October 2024.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [],
+    "summary": "The project seeks to advance freight demand forecasting by developing hierarchical reconciliation and cold-start transfer methods for sparse lane-level logistics data."
+   },
+   {
+    "index": 1,
+    "advance_type": "commercial_or_product",
+    "advance_quote": "orchestration of high-volume telematics ingestion (3.2 billion position records), feature computation and model inference on a single lakehouse, with reproducible versioning of data and models.",
+    "uncertainty_type": "routine_engineering",
+    "uncertainty_quote": "Whether the platform could sustain the ingestion and feature computation within the required time window; whether model and feature versions could be reproduced exactly",
+    "baseline_specificity": "generic",
+    "baseline_quote": "The platform on which the Company's analytics pipelines ran at 1 April 2024 was a general-purpose data warehouse with batch extraction.",
+    "systematic_evidence": "some",
+    "systematic_quote": "Through performance testing in June and July 2024, the design of versioned feature tables in July 2024, and production batch-inference trials in January and February 2025.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [],
+    "summary": "The project configures and extends a data lakehouse platform to handle ingestion, feature storage, and batch model inference for logistics tracking."
+   }
+  ]
+ }
+}

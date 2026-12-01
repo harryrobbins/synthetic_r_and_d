@@ -1,0 +1,80 @@
+{
+ "cache_id": "N059",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "1bf3e6218c51c830",
+ "created": "2026-12-01T04:14:43+0000",
+ "seconds": 13.4,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Construction & engineering services. Accounting period: 2024-10-01 to 2025-09-30.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Halverston Connect modular frame, phase 1 development\n[field_science_technology] Structural engineering, precast concrete mix design, bolted steel connection detailing and linked digital modelling\n[knowledge_at_start] Halverston's existing frame work used hot-rolled steel sections with bolted end-plate details to EN 1993-1-8 and in-situ CEM I concrete; our own 2023–24 project records showed 330–380 kgCO2e per m3 of concrete and 9–11 days of site programme per floor plate. We reviewed the precast market before starting. Published BS 8500 mixes at 50% GGBS replacement were reaching 36–40 N/mm2 at 28 days under winter curing in our own September 2024 trial, against the 45 N/mm2 characteristic strength the frame needed, and conventional corbel-and-grout joints required plus or minus 10 mm erection tolerance with shimming at every joint. Project team HSS-CONNECT had run EC2 checks in spreadsheet tools, but had no validated model linking precast connection stiffness to frame sway, no dry connection detail that avoided wet grouting, and no digital model that could carry mix-specific shrinkage and thermal data through to erection tolerances. Those three gaps defined the starting point.\n[advance_sought] The target was a frame system that, by the end of the project, would demonstrate a set of measurable capabilities together. First, a concrete mix achieving 45 N/mm2 characteristic 28-day cube strength at an embodied carbon of 210 kgCO2e per m3 or below, verified by an accredited laboratory to BS EN 12390-3. Second, a dry-bolted connection developing 140 kNm design moment capacity with an erection tolerance of plus or minus 4 mm and no site grouting, qualified by full-scale testing. Third, a linked structural and thermal model that predicted measured prototype frame sway to within 8% and slab-edge thermal bridging below 0.08 W/mK. Fourth, a frame assembled by a four-person crew with a standard lorry-mounted crane in under three days per 120 m2 floor plate. The advance lay in making the low-carbon binder, the dry connection and the toleranced model work as one system, since each constraint pulled against the others.\n[uncertainties] Three technical questions could not be settled from published guidance or from our own prior work. The first was whether a ternary binder of GGBS and limestone fines at 55–60% replacement would reach 45 N/mm2 at 28 days in the 8–12 degrees C conditions of a January pour. EN 206 gives no guidance for that combination at that replacement level, and our trial mix of 20 September 2024 fell 6 N/mm2 short, so the strength-cementing relationship had to be established empirically. The second was whether a pressed steel shoe bearing on a cast-in plate could develop 140 kNm without grout. EC3 does not cover slip behaviour at that interface, and we could not predict from analysis whether slip would stabilise below 2 mm or run away under sustained load. The third was whether binder shrinkage and thermal movement could be carried into the digital model so that predicted erection tolerances matched measured ones, because no accepted model links shrinkage to connection stiffness.\n[work_to_overcome_uncertainties] Work began on 14 October 2024 with a trial-mix matrix, HSS-CONNECT-T01 to T09, at a partner laboratory. Mixes T03 and T05 failed 28-day cube strength at 39 and 41 N/mm2, and T06 showed 3.1% drying shrinkage at 90 days against our 0.6% limit; we reformulated the limestone fines fraction and retested on 6 December 2024, reaching 46.2 N/mm2. Connection development ran from November 2024 to March 2025. The first pressed shoe, detail D1, slipped 6 mm under 1.2 times design moment on 22 January 2025 and was abandoned; detail D3, with a knurled interface and two M24 bolts, held slip at 1.4 mm on 19 March 2025. Ten frame models were correlated against December instrumentation, reducing sway prediction error from 21% to 6.4% by April 2025. A two-bay prototype was erected at the northern fabrication yard on 12–14 May 2025 in 2.5 days. Testing and model correlation closed on 30 May 2025; the remaining work in the period was documentation, supplier approval and standard-detail drafting, which was routine."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "pkkOa463Dtmr28oPzsWr0Ao",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 1753,
+  "prompt_tokens": 1659,
+  "total_tokens": 3412,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1083,
+   "text_tokens": 670
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1659
+  }
+ },
+ "raw_content": "```json\n{\n  \"projects\": [\n    {\n      \"index\": 0,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"The advance lay in making the low-carbon binder, the dry connection and the toleranced model work as one system, since each constraint pulled against the others.\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"EC3 does not cover slip behaviour at that interface, and we could not predict from analysis whether slip would stabilise below 2 mm or run away under sustained load.\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"Published BS 8500 mixes at 50% GGBS replacement were reaching 36–40 N/mm2 at 28 days under winter curing in our own September 2024 trial, against the 45 N/mm2 characteristic strength\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"Work began on 14 October 2024 with a trial-mix matrix, HSS-CONNECT-T01 to T09, at a partner laboratory. Mixes T03 and T05 failed 28-day cube strength at 39 and 41 N/mm2\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": true,\n      \"after_resolution_quote\": \"Testing and model correlation closed on 30 May 2025; the remaining work in the period was documentation, supplier approval and standard-detail drafting, which was routine.\",\n      \"resources\": [\n        {\n          \"item\": \"Partner laboratory\",\n          \"category\": \"subcontract\",\n          \"concern\": \"none\",\n          \"quote\": \"Work began on 14 October 2024 with a trial-mix matrix, HSS-CONNECT-T01 to T09, at a partner laboratory.\"\n        },\n        {\n          \"item\": \"Project team HSS-CONNECT\",\n          \"category\": \"staff\",\n          \"concern\": \"none\",\n          \"quote\": \"Project team HSS-CONNECT had run EC2 checks in spreadsheet tools, but had no validated model linking precast connection stiffness to frame sway\"\n        },\n        {\n          \"item\": \"Two-bay prototype materials\",\n          \"category\": \"consumables\",\n          \"concern\": \"none\",\n          \"quote\": \"A two-bay prototype was erected at the northern fabrication yard on 12–14 May 2025 in 2.5 days.\"\n        }\n      ],\n      \"summary\": \"The project aims to develop an integrated low-carbon modular precast concrete frame combining a ternary binder, a dry-bolted connection detail, and a linked digital tolerance model.\"\n    }\n  ]\n}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "The advance lay in making the low-carbon binder, the dry connection and the toleranced model work as one system, since each constraint pulled against the others.",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "EC3 does not cover slip behaviour at that interface, and we could not predict from analysis whether slip would stabilise below 2 mm or run away under sustained load.",
+    "baseline_specificity": "specific",
+    "baseline_quote": "Published BS 8500 mixes at 50% GGBS replacement were reaching 36–40 N/mm2 at 28 days under winter curing in our own September 2024 trial, against the 45 N/mm2 characteristic strength",
+    "systematic_evidence": "strong",
+    "systematic_quote": "Work began on 14 October 2024 with a trial-mix matrix, HSS-CONNECT-T01 to T09, at a partner laboratory. Mixes T03 and T05 failed 28-day cube strength at 39 and 41 N/mm2",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": true,
+    "after_resolution_quote": "Testing and model correlation closed on 30 May 2025; the remaining work in the period was documentation, supplier approval and standard-detail drafting, which was routine.",
+    "resources": [
+     {
+      "item": "Partner laboratory",
+      "category": "subcontract",
+      "concern": "none",
+      "quote": "Work began on 14 October 2024 with a trial-mix matrix, HSS-CONNECT-T01 to T09, at a partner laboratory."
+     },
+     {
+      "item": "Project team HSS-CONNECT",
+      "category": "staff",
+      "concern": "none",
+      "quote": "Project team HSS-CONNECT had run EC2 checks in spreadsheet tools, but had no validated model linking precast connection stiffness to frame sway"
+     },
+     {
+      "item": "Two-bay prototype materials",
+      "category": "consumables",
+      "concern": "none",
+      "quote": "A two-bay prototype was erected at the northern fabrication yard on 12–14 May 2025 in 2.5 days."
+     }
+    ],
+    "summary": "The project aims to develop an integrated low-carbon modular precast concrete frame combining a ternary binder, a dry-bolted connection detail, and a linked digital tolerance model."
+   }
+  ]
+ }
+}

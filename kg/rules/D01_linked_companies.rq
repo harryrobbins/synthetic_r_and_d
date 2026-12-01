@@ -1,0 +1,18 @@
+# Derivation (not a risk rule): companies linked by evidence other than a person's name.
+# A shared name alone is weak (no NINO in the data, and names recur); a person match counts as corroborated only
+# when the two companies are also linked by one of these.
+PREFIX rdt: <https://rdtax.example/ontology#>
+INSERT { ?a rdt:linkedCompany ?b . ?b rdt:linkedCompany ?a . ?a rdt:linkedVia ?how }
+WHERE {
+  ?a a rdt:Company . ?b a rdt:Company . FILTER(?a != ?b)
+  { ?a rdt:hasAddress ?x . ?b rdt:hasAddress ?x . BIND("address" AS ?how) }
+  UNION { ?a rdt:hasBankAccount ?x . ?b rdt:hasBankAccount ?x . BIND("bank" AS ?how) }
+  UNION { ?a rdt:ownedBy ?x . ?b rdt:ownedBy ?x . BIND("owner" AS ?how) }
+  UNION { ?a rdt:ownedBy ?b . BIND("owner" AS ?how) }
+  UNION { ?a rdt:relatedCompany ?b . BIND("related" AS ?how) }
+  UNION { ?b rdt:relatedCompany ?a . BIND("related" AS ?how) }
+  UNION { ?cl rdt:claimant ?a ; rdt:hasSupplyArrangement/rdt:supplier ?b . BIND("supplier" AS ?how) }
+  UNION { ?cl rdt:claimant ?a ; rdt:hasStaffAllocation/(rdt:employer|rdt:secondedFrom) ?b . BIND("employer" AS ?how) }
+  UNION { ?cl rdt:claimant ?a ; rdt:workForCustomer ?b . BIND("customer" AS ?how) }
+  UNION { ?cl rdt:claimant ?a ; rdt:hasIdentifier ?x . ?cl2 rdt:claimant ?b ; rdt:hasIdentifier ?x . ?x rdt:identifierKind ?k . FILTER(?k IN ("ticket","invoice","subscription","contract")) BIND("reference" AS ?how) }
+}

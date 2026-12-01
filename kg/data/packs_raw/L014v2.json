@@ -1,0 +1,507 @@
+{
+ "cache_id": "L014v2",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "bd5ecca9471872cb",
+ "created": "2026-12-01T04:13:54+0000",
+ "seconds": 22.5,
+ "attempt": 1,
+ "meta": {
+  "pack": "claims/L014v2-wexcombe-precision-resub/claim.md"
+ },
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You extract facts from a UK R&D tax relief claim pack into JSON for a case-management knowledge graph.\nCopy names, identifiers and dates exactly as written. Amounts are integers in pounds. Percentages are fractions (40% -> 0.4).\nNever infer or invent: if the pack does not state something, use null (or an empty list). Return only the JSON object."
+   },
+   {
+    "role": "user",
+    "content": "Extract this claim pack. Schema (types are guidance; use null when not stated):\n{\n \"company\": {\"name\": str, \"company_number\": str, \"utr\": str, \"incorporation_date\": \"YYYY-MM-DD\"|null,\n             \"registered_office\": str|null, \"trading_address\": str|null, \"vat_number\": str|null, \"paye_reference\": str|null,\n             \"bank_sort_code\": str|null, \"bank_account_ending\": str|null, \"turnover\": int|null, \"employees\": int|null,\n             \"website\": str|null, \"email_domain\": str|null, \"phone\": str|null},\n \"claim_notification\": {\"status\": \"submitted\"|\"not_submitted\"|\"not_required\"|\"unclear\",\n             \"date\": \"YYYY-MM-DD\"|null, \"submitted_by\": str|null, \"quote\": str  (<=40 words copied from the pack)},\n \"first_claim\": true|false|null,\n \"agent\": {\"firm\": str|null, \"address\": str|null, \"contact_name\": str|null, \"fee_basis\": str|null},\n \"senior_officer\": {\"name\": str|null, \"position\": str|null},\n \"competent_professional\": {\"name\": str|null, \"role\": str|null},\n \"directors\": [str],\n \"owners\": [{\"name\": str, \"company_number\": str|null, \"kind\": \"person\"|\"company\"}],\n \"related_companies\": [{\"name\": str, \"company_number\": str|null, \"relationship\": str}],\n \"staff\": [{\"name\": str|null, \"role\": str, \"employer\": str|null, \"seconded_from\": str|null,\n            \"salary\": int|null, \"rd_pct\": float|null, \"claimed\": int|null}],\n \"subcontractors\": [{\"name\": str, \"connected\": true|false|null, \"country\": str|null, \"amount\": int|null, \"description\": str}],\n \"epw_providers\": [{\"name\": str, \"connected\": true|false|null, \"country\": str|null, \"amount\": int|null, \"description\": str}],\n \"cost_lines\": [{\"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"other\",\n                 \"description\": str, \"supplier\": str|null, \"country\": str|null, \"amount\": int|null}],\n \"excluded_costs\": [{\"description\": str, \"amount\": int|null, \"reason\": str}],\n \"references\": [{\"kind\": \"ticket\"|\"invoice\"|\"subscription\"|\"purchase_order\"|\"experiment\"|\"batch\"|\"contract\"|\"grant\"|\"other\",\n                 \"value\": str, \"context\": str (<=15 words)}],\n \"projects\": [{\"name\": str, \"start\": \"YYYY-MM\"|null, \"end\": \"YYYY-MM\"|null, \"status\": str|null}],\n \"grants_or_subsidies\": [{\"name\": str, \"amount\": int|null}],\n \"contracted_out_by_customer\": [{\"customer\": str, \"description\": str}]\n}\n\nRules:\n- staff: every individual or role in the staff cost schedule (and any named seconded/recharged person), with the R&D % claimed.\n- references: identifiers that could link to other records: Jira/ticket keys, invoice numbers, cloud subscription or\n  tenant ids, purchase orders, experiment or batch codes, contract numbers. Up to 40, most distinctive first.\n- cost_lines: the rows of the cost schedules (section 6 or equivalent), not the totals.\n- contracted_out_by_customer: work the company says it does for, or on behalf of, a customer.\n\nCLAIM PACK:\n<<<\n> SYNTHETIC TEST DATA – FICTIONAL COMPANY – PREPARED FOR HMRC HACKATHON – NOT A REAL TAX CLAIM\n\n## 1. Cover Sheet and Claim Summary\n\n### Amended claim: supersedes the claim filed on 14 May 2025\n\n**Claimant:** Wexcombe Precision Ltd\n**Company number:** ZZ431516\n**Corporation tax UTR:** 9999918957\n**Registered office:** Unit 6, Calder Reach Works, Pennick Lane, Hallowby ZZ31 6RD\n**VAT registration:** GB 999 4417 28\n**PAYE reference:** 999/ZZ41207\n**Accounting period:** 1 June 2023 to 31 May 2024\n**Relief scheme:** SME R&D relief (profit-making company)\n**Company size:** Micro enterprise, 5 employees\n**Agent:** Claimwise Innovation Ltd (contact: Dani Marchetti, Senior R&D Consultant)\n**Senior officer:** Rosalind Keld, Managing Director\n**Date of this amended claim:** 21 May 2026\n\nThis amended claim takes the place in full of the claim for the same accounting period lodged on 14 May 2025 by the company's earlier adviser, Pellow & Strand Chartered Accountants. After Claimwise Innovation Ltd went through the company's R&D activities and costs in detail, the company restated its claim so that the whole range of its inventive work, and the qualifying spend that supports it, is properly recorded. The projects, people, dates and evidence in the original claim have not changed. Section 06 sets out the figures that differ from the earlier claim.\n\n### Claim at a glance\n\n| Item | Figure |\n|---|---|\n| Total qualifying expenditure | £105,957 |\n| Total relevant expenditure for the period | £590,000 |\n| R&D intensity (qualifying expenditure / total relevant expenditure) | 18.0% |\n| Turnover | £660,000 |\n| Trading profit before the R&D additional deduction | £70,000 |\n| Additional deduction (86% of qualifying expenditure) | £91,123 |\n| Corporation tax value of the additional deduction at 25% | £22,781 |\n\n### A bespoke engineering programme: the four projects\n\nWexcombe Precision is a five-person manufacturer of high-specification parts, and it wins work by tackling problems its competitors cannot solve. Over the period it carried out four bespoke, leading-edge R&D projects, each described in section 05.\n\n1. **TPL-P1 \"TW-STABLE\"** (Mechanical engineering): high-rate, stable machining of thin-walled titanium housings, with spindle speed varied under live vibration feedback.\n2. **TPL-P2 \"CLAD-AL\"** (Materials science): hard, crack-free laser-clad coatings laid directly onto aluminium bores.\n3. **TPL-P3 \"OOA-VOID\"** (Materials science): void content held below 1% in curved carbon-epoxy panels cured outside an autoclave.\n4. **TPL-P4 \"FIX-COMP\"** (Mechanical engineering): forecasting and offsetting residual-stress distortion in thin 7075-T7351 aluminium parts.\n\n### Cost categories\n\n| Category | Claimed |\n|---|---:|\n| Staff costs | £62,857 |\n| Externally provided workers | £5,000 |\n| Contracted-out R&D (subcontractors) | £5,800 |\n| Consumables | £16,800 |\n| Software | £14,800 |\n| Data licences and cloud computing | £700 |\n| Other | £0 |\n| **Total qualifying expenditure** | **£105,957** |\n\n### Basis of the claim\n\n1. All of the work took place in the United Kingdom, at the company's Hallowby workshop and laboratory.\n2. Each project was led by a competent professional: Dr Martin Ashgrove (Technical Director) or Dr Priya Valsden (Principal Scientist/Engineer), both of whom hold doctorates.\n3. The company is a micro-enterprise SME, so no claim notification was needed (section 02).\n4. Relief is claimed through an amended company tax return together with a new Additional Information Form, lodged within the amendment window.\n\n---\n\n## 2. Claim Notification\n\n**Status: not required.**\n\nWexcombe Precision Ltd has made R&D relief claims in earlier periods: most recently for the period ended 31 May 2023, and before that for the period ended 31 May 2022. Because a claim was made within the three accounting periods before this one, the company does not have to file a claim notification form. Nothing has changed on this point since the original claim of 14 May 2025.\n\n| Item | Detail |\n|---|---|\n| Company | Wexcombe Precision Ltd |\n| Company number | ZZ431516 |\n| UTR | 9999918957 |\n| Period of claim | 1 June 2023 to 31 May 2024 |\n| Most recent previous claim | Period ended 31 May 2023 |\n| Claim notification required | No |\n| Original claim filed | 14 May 2025 (Pellow & Strand Chartered Accountants) |\n| Amended claim filed | 21 May 2026 (Claimwise Innovation Ltd) |\n| Method | Amendment to the company tax return (CT600) with a new Additional Information Form submitted through the HMRC online service |\n\nThis amended claim falls within two years of the close of the accounting period, which ends on 31 May 2026. Claimwise Innovation Ltd has acted as the company's agent since 3 April 2026. The bank account for repayments is the same as in the original claim.\n\n---\n\n## 3. Additional Information Form\n\n### 3.1 Company details\n\n| Field | Entry |\n|---|---|\n| Company name | Wexcombe Precision Ltd |\n| Company registration number | ZZ431516 |\n| Corporation tax UTR | 9999918957 |\n| Registered address | Unit 6, Calder Reach Works, Pennick Lane, Hallowby ZZ31 6RD |\n| SIC code | 32990 (other manufacturing not elsewhere classified) |\n| Accounting period | 1 June 2023 to 31 May 2024 |\n| Nature of business | Advanced precision manufacturing: high-specification machined, composite and surface-engineered components for aerospace, instrumentation and motorsport |\n| Relief claimed | SME scheme (profit-making) |\n| Number of employees | 5 |\n| Turnover | £660,000 |\n| Claim notification | Not required (previous claim within three years) |\n| Amended claim | Yes: supersedes the claim filed on 14 May 2025 |\n\n### 3.2 Company contact\n\n| Field | Entry |\n|---|---|\n| Name | Rosalind Keld |\n| Position | Managing Director |\n| Telephone | 0161 999 0142 |\n| Email | rosalind.keld@wexcombe-precision.example |\n\n### 3.3 Agent details\n\n| Field | Entry |\n|---|---|\n| Agent | Claimwise Innovation Ltd |\n| Address | Suite 14, Meridian House, 40 Lathe Street, Bradnor ZZ14 8LQ |\n| Contact | Dani Marchetti, Senior R&D Consultant |\n| Telephone | 0113 999 0850 |\n| Email | d.marchetti@claimwise.example |\n| Fee basis | Contingent: 28% of the relief obtained |\n| Agent authorised by company | Yes, from 3 April 2026 |\n\nThe only agent named on this form is Claimwise Innovation Ltd.\n\n### 3.4 Senior officer\n\n| Field | Entry |\n|---|---|\n| Name | Rosalind Keld |\n| Position | Managing Director |\n| Role in the claim | Approved the amended claim and confirmed that the information is correct |\n\n### 3.5 Cost totals by category\n\n| Category | Claimed |\n|---|---:|\n| Staff costs | £62,857 |\n| Externally provided workers | £5,000 |\n| Contracted-out R&D (subcontractors) | £5,800 |\n| Consumables | £16,800 |\n| Software | £14,800 |\n| Data licences and cloud computing | £700 |\n| Other | £0 |\n| **Total qualifying expenditure** | **£105,957** |\n\n### 3.6 Projects\n\n#### Project 1: TW-STABLE – Stable machining of thin-walled titanium housings\n\n**Main field of science or technology.** Mechanical engineering (machining dynamics and intelligent manufacturing process control).\n\n**Baseline.** Chatter avoidance today relies on stability lobe diagrams built from tap tests, which treat the workpiece's dynamics as frozen for the length of the cut. The published work on spindle-speed variation concerns mostly stiff workpieces and laboratory turning, and the commercial chatter-monitoring packages we looked at respond to chatter by cutting feed or speed, which costs output. For the company's own 0.8 mm wall, 120 mm tall Ti-6Al-4V housings, best practice was a cautious finishing pass at roughly 3.5 cm³/min, Ra 2.4 µm and ±0.06 mm wall variation, with about one part in three scrapped. Neither an off-the-shelf nor a published solution could keep cutting free of chatter while a thin wall's dynamics change during material removal.\n\n**Advance sought.** A bespoke, leading-edge machining approach that keeps the cut free of chatter along the full wall height, giving Ra of 1.6 µm or better, wall thickness within ±0.03 mm and a metal removal rate at least 60% higher (5.6 cm³/min or more). The company's proprietary method modulates spindle speed in real time, with the settings adjusted by vibration feedback from an accelerometer mounted on the workpiece.\n\n**Uncertainties.** (1) Whether any modulation settings could suppress chatter as the first bending mode moved from roughly 1.8 kHz to 3.4 kHz. (2) Whether chatter onset could be told apart from tooth-passing harmonics within 20 ms. (3) Whether the machine's spindle drive could track ±10–15% modulation at 1–2 Hz without faults or overheating. (4) Whether tool life and surface integrity in titanium would remain acceptable. Overall, it was uncertain whether the capability could be reached within the time and budget available, since none of these answers could be drawn from the literature or supplier data.\n\n**How and when the uncertainties were resolved.** Between 12 June 2023 and 20 September 2023, 22 test cuts showed that fixed modulation could not cover the full wall height. A feedback routine was developed from 9 October 2023 to 14 December 2023, reducing detection time from 41 ms to 14 ms. Drive tests in November 2023 set the limits at ±10% and 1.5 Hz. Closed-loop trials started on 8 January 2024, and validation on 20 housings (26 February 2024 to 28 March 2024) reached Ra 1.2 µm, wall tolerance on 17 of 20 parts and 6.1 cm³/min (a 74% gain), with no extra tool wear. Work ended on 28 March 2024.\n\n#### Project 2: CLAD-AL – Laser-clad wear-resistant coatings on aluminium bores\n\n**Main field of science or technology.** Materials science (advanced surface engineering and laser metallurgy).\n\n**Baseline.** Laser cladding is well established on steel but is still a frontier problem on aluminium. The substrate reflects the beam, conducts heat away quickly and melts at about 580–650 °C, well below the iron- and nickel-based clad powders, which encourages heavy dilution, cracking and brittle Al-Fe and Al-Ni intermetallics. Published aluminium claddings rely on soft aluminium-silicon powders (about 150 HV) or on cold spray with limited bond strength. Hard anodising reaches about 400 HV on 6082 but cracked under point loading in the customer's test. The company's existing alternative, a pressed-in steel sleeve, adds weight and wall thickness.\n\n**Advance sought.** A direct, bespoke laser-clad layer 0.8–1.2 mm thick on the bore of 6082-T6 parts (60 mm bore, 4 mm wall), with hardness of at least 450 HV0.5, dilution under 10%, no through-thickness cracks, substrate softening limited to 3 mm from the interface and a bore roundness change below 0.05 mm. The advance lies in the proprietary process route: powder choice, bond layer, power profile and path strategy.\n\n**Uncertainties.** (1) Whether a metallurgical bond could form without a continuous brittle intermetallic layer. (2) Whether dilution could be kept under 10% on a substrate that conducts heat so readily. (3) Whether cracking could be prevented given the thermal expansion mismatch. (4) Whether a 4 mm wall bore could stay within the roundness limit. It was also unclear whether a workable route could be reached within the time and budget the customer's programme allowed.\n\n**How and when the uncertainties were resolved.** Fifty-eight single-track trials (3 July 2023 to 29 September 2023) showed 35–60% dilution and brittle interface phases with direct deposition. From 2 October 2023 to 19 December 2023 a thin nickel bond layer, an iron-based top layer and pulsed power brought dilution down to 7–9%. Fourteen multi-track coupons (8 January 2024 to 16 February 2024) showed that a 120 °C preheat eliminated cracking in 10 of 12 coupons. Four bore demonstrators (19 February 2024 to 15 March 2024) reached 480–520 HV0.5 and a 0.04 mm roundness change. Work ended on 15 March 2024.\n\n#### Project 3: OOA-VOID – Low-void out-of-autoclave cure of curved carbon-epoxy panels\n\n**Main field of science or technology.** Materials science (advanced polymer matrix composites).\n\n**Baseline.** Autoclave cure gives void content below 1%, but at a cost the customer would not accept, and the company has no autoclave. Out-of-autoclave prepregs are rated by their makers at 1–2% voids on flat laminates under vacuum alone. On the customer's 3 mm thick doubly curved panel (250 mm radius, with ply drops), the maker's recommended cycle produced a mean of 3.1% voids across three initial panels. Resin-flow and cure-kinetics models in the literature have been checked mainly on flat or thin laminates, and we found no data for predicting gel time and void behaviour in thick curved parts cured under vacuum alone.\n\n**Advance sought.** A novel cure cycle and bagging layout that gives a mean void content below 1% (maximum 1.5%) on the customer's curved panel in an oven under vacuum only, together with a validated, proprietary cure-kinetics and viscosity model that predicts gel time within 5 minutes, so that cycles can be adjusted to new shapes without exhaustive trials.\n\n**Uncertainties.** (1) Whether a staged cycle, with a low-temperature debulk dwell and a slower ramp, could draw out trapped air and volatiles before gelation through 3 mm. (2) Whether a breather and edge-dam layout could keep gas paths open where the prepreg bridges across the curve. (3) Whether a model built from calorimetry and rheometry data would predict gel time on the part to ±5 minutes. It was also uncertain whether the target could be met within the programme's time and budget.\n\n**How and when the uncertainties were resolved.** Calorimetry, rheology and simulation ran from 4 September 2023 to 30 November 2023. Trials 1 to 8 (6 November 2023 to 15 December 2023) found that a 3-hour 80 °C dwell with a 0.5 °C/min ramp cut voids from 3.1% to 1.6%. A revised breather and dam layout (5 March 2024 to 12 April 2024) reduced voids further and brought the gel time error down to 6 minutes. Five confirmation panels, scanned by an external university laboratory (15 to 26 April 2024), averaged 0.7% with a maximum of 0.9%. Work ended on 26 April 2024.\n\n#### Project 4: FIX-COMP – Residual-stress-based distortion compensation for thin aluminium plate parts\n\n**Main field of science or technology.** Mechanical engineering (advanced manufacturing processes and structural mechanics).\n\n**Baseline.** 7075-T7351 plate is stretched to relieve stress, but residual stress remains and shifts as material is machined, bending thin pocketed parts out of shape. Standard practice is to rough, release, re-fixture and finish, which adds set-ups and scrap. Contour-method measurement and finite element distortion prediction have been published mainly for large aerospace forgings and billets; we found no practice for small-batch parts where the supplier gives no stress data and measurements have to be few. The company's 600 × 300 × 6 mm parts showed flatness errors of 0.4–0.9 mm, averaged three set-ups per part and had about 20% scrap, and thermal stress relief was not acceptable to the customer.\n\n**Advance sought.** A bespoke, data-driven method for each plate lot that (1) measures residual stress by incremental hole drilling at nine points, (2) forecasts distortion with a calibrated finite element model that includes material removal, and (3) compensates through toolpath offsets and clamping settings, reaching flatness of 0.10 mm or better with no intermediate stress relief. The plate-specific calibration is the company's proprietary know-how.\n\n**Uncertainties.** (1) Whether nine hole-drilling points could describe the stress field well enough to predict distortion. (2) Whether the model could predict flatness to within 0.05 mm of the measured value. (3) Whether toolpath compensation would hold without the cutting itself introducing new stress. (4) Whether torque-controlled clamps would be repeatable enough to act as a compensation variable. It was also uncertain whether all of this could be done within the time and budget available.\n\n**How and when the uncertainties were resolved.** Measurements on eight plates (11 September 2023 to 24 November 2023) showed stress varying by up to 40% between plates in one lot. Recalibrating the model with plate-specific stress data (11 December 2023 to 9 February 2024) brought prediction error below 0.06 mm on 14 of 16 validation plates. Compensated machining of 12 parts (19 February 2024 to 17 May 2024) gave a mean flatness of 0.08 mm and a maximum of 0.12 mm, within target on 10 of 12. Work ended on 17 May 2024.\n\n---\n\n## 4. Company Background\n\n### 4.1 An innovation-led precision manufacturer\n\nWexcombe Precision Ltd (company number ZZ431516) was incorporated on 14 March 2017 and works from Unit 6, Calder Reach Works, Pennick Lane, Hallowby. It is a small, technically ambitious maker of high-specification parts for aerospace, scientific instrumentation and motorsport customers. Turnover for the year ended 31 May 2024 was £660,000.\n\nThe company's edge comes from accepting parts that other workshops turn down. Its capabilities, and the technology roadmap that shapes its development work, fall into three areas:\n\n1. high-precision CNC machining of titanium, aluminium and nickel alloys, including thin-walled and pocketed parts;\n2. lightweight carbon-fibre composite panels and housings, laid up and cured in the company's own ovens;\n3. surface engineering, including laser cladding and the finishing of bores and flanges.\n\nEach of the four projects in this claim started as a customer requirement that the company's current capability, and the wider market, could not meet. Instead of declining the work, the company committed to a bespoke development programme.\n\n### 4.2 Ownership and group structure\n\n| Shareholder | Holding |\n|---|---|\n| Rosalind Keld | 45% |\n| Dr Martin Ashgrove | 40% |\n| Wexcombe Employee Ownership Trust | 15% |\n\nThe company has no subsidiaries and is not part of a group. No person or entity other than the two directors holds 25% or more of the capital or voting rights, and neither director has a 25% or greater interest in another business in a similar trade. The company is an autonomous enterprise with fewer than 10 employees, turnover below €2 million and a balance sheet total below €2 million, so it is a micro enterprise and an SME for the SME scheme.\n\n### 4.3 Funding\n\nThe company's activity is paid for from retained profits and a five-year bank term loan taken out in 2021 for equipment. No grant funding, public loan or other subsidy was received towards the projects in this claim, and no notified state aid has been received in respect of the same expenditure.\n\n### 4.4 A small, highly specialist team\n\nFive people were employed by the company in the period.\n\n| Name | Role | Involvement in R&D |\n|---|---|---|\n| Dr Martin Ashgrove | Technical Director | Director and competent professional for projects 1 and 4; supervised projects 2 and 3 |\n| Dr Priya Valsden | Principal Scientist/Engineer | Competent professional for projects 2 and 3; carried out most of the experimental work on all four projects |\n| Rosalind Keld | Managing Director | Commercial and financial management; no R&D time claimed |\n| Tom Hesketh | Lead Machinist | Production machining; carried out some trial cuts as part of production; no time claimed |\n| Jenna Orr | Operations and Administration | No R&D time claimed |\n\nFor project 1 the company supplemented its team with an externally provided CNC programmer, supplied by Brindle Technical Resourcing Ltd.\n\n### 4.5 Facilities and capability\n\nThe company rents a 420 m² workshop and laboratory. The facilities supporting the R&D, none of which has its capital cost claimed, are:\n\n1. a three-axis vertical machining centre (Kestrel VMC-500) with a 12,000 rpm spindle, used on projects 1 and 4;\n2. a 3 kW diode laser cladding cell with powder-feed head, installed in 2021 and used on project 2;\n3. a bench oven with vacuum manifold, a bench differential scanning calorimeter and a cone-and-plate rheometer, used on project 3;\n4. a coordinate measuring machine, hardness tester, metallographic preparation equipment and an incremental hole-drilling stress measurement rig, used across the projects;\n5. an engineering workstation running the company's CAD/CAM, simulation and finite element software.\n\nWhere the company needs analysis it cannot carry out itself, it buys it in from specialists. In this period, micro-computed tomography of composite panels was done by the Northmere University Materials Characterisation Facility.\n\n### 4.6 R&D culture and governance\n\nR&D is part of how the company operates. It made R&D claims for the periods ended 31 May 2022 and 31 May 2023 and has invested steadily in machining and composite-cure development. Dr Ashgrove is in charge of technical direction. Each project begins with a one-page project record (TPL-PR) that sets out the target, the measurable success criteria and the lead. Results go into numbered, bound laboratory notebooks (TPL-LB), and test data are kept on the company server under the project code (TPL-DAT). Staff log their time weekly against project codes (TPL-TS), as section 06 explains.\n\n### 4.7 Change of agent\n\nClaimwise Innovation Ltd was engaged in April 2026 to review the company's R&D tax position and has prepared this amended claim. The original claim of 14 May 2025 was prepared by the company's previous adviser, Pellow & Strand Chartered Accountants.\n\n---\n\n## 5. Technical Narrative\n\nThe four projects below are bespoke engineering programmes at the frontier of what small-batch precision manufacturing can do. For each, we set out the baseline, the advance, the technical uncertainties, the dated work log, the outcome, the project boundaries and the competent professional. Evidence references are indexed in section 7.\n\n### Project 1: TW-STABLE (TPL-P1) – Stable machining of thin-walled titanium housings\n\n**Field:** Mechanical engineering. **Competent professional:** Dr Martin Ashgrove. **Dates of R&D:** 12 June 2023 to 28 March 2024.\n\n#### 5.1.1 The challenge and the baseline\n\nIn May 2023 a scientific instrumentation customer asked the company to quote for a family of Ti-6Al-4V housings with a 0.8 mm wall, 120 mm tall, machined from solid bar. It is among the most demanding machining jobs in the metals sector. Titanium conducts heat poorly, and a wall this slender acts like a moving target, because its stiffness and natural frequency keep changing as the wall is thinned.\n\nLike most of the industry, the company chooses a spindle speed from a stability lobe diagram measured by tap test. That approach assumes the workpiece dynamics stay constant. A review of the literature and of two commercial chatter-monitoring packages (TPL-RPT-P1-01) found that spindle-speed variation had been shown only on stiff parts and in turning, and that the packages react to chatter by reducing feed, speed or depth, which gives up productivity. No source reported chatter-free cutting over the full height of a wall this slender in titanium.\n\nUsing the existing method, the best finishing pass reached a removal rate of 3.5 cm³/min, Ra 2.4 µm and wall variation of ±0.06 mm, with about one part in three scrapped.\n\n#### 5.1.2 The advance sought\n\nA bespoke machining strategy giving chatter-free cutting over the entire wall height, with Ra of 1.6 µm or better, wall thickness within ±0.03 mm and a removal rate at least 60% above baseline (5.6 cm³/min). It uses spindle-speed variation whose settings are tuned in real time from vibration feedback.\n\n#### 5.1.3 Technical uncertainties\n\n1. Whether any modulation amplitude and frequency could suppress chatter across the whole change in wall dynamics (first bending mode expected to move from about 1.8 kHz to 3.4 kHz).\n2. Whether chatter onset could be separated from tooth-passing harmonics in the accelerometer signal quickly enough, targeting 20 ms, for a control routine to act on it.\n3. Whether the machine's spindle drive could follow the modulation without faults or overheating.\n4. Whether tool life and surface integrity would remain acceptable in titanium.\n\nA further, project-level question was whether all of this could be achieved within the time and budget available.\n\n#### 5.1.4 Work log\n\n| Date | Work | Evidence |\n|---|---|---|\n| 12 June 2023 | Project record opened; baseline cuts on three blanks confirm the starting figures | TPL-LB-0101 to 0104 |\n| 26 June to 14 July 2023 | Tap testing of the wall at five heights and stability lobe diagrams; first bending mode 1.9 kHz at full height, rising to 3.3 kHz at 25% height | TPL-LB-0105 to 0112 |\n| 17 July to 20 September 2023 | 22 test cuts with fixed modulation (5–20%, 0.5–3 Hz): chatter suppressed in the upper half of the wall but returning below mid-height every time, so fixed settings were ruled out | TPL-LB-0113 to 0141, TPL-DAT-P1-001 |\n| 9 October 2023 | Externally provided CNC programmer starts, writing controller macros under the direction of Dr Valsden and Dr Ashgrove | TPL-LB-0142 |\n| 9 October to 14 December 2023 | Workpiece accelerometer with band-pass and tooth-pass notch filtering tested offline on logged data; first detector took 41 ms, too slow; replaced with a short-window energy ratio at 14 ms; modulation then adjusted in steps | TPL-LB-0143 to 0178, TPL-DAT-P1-002 |\n| 21 to 24 November 2023 | Spindle drive tracking tests: ±10% at 1.5 Hz tracked cleanly; ±15% at 2 Hz tripped the overload twice; limits set at ±10% and 1.5 Hz | TPL-LB-0166 to 0169 |\n| 8 January to 22 February 2024 | Closed-loop trials on 12 blanks: chatter-free on 9; three showed chatter near the wall top following a spurious filter trigger; threshold revised | TPL-LB-0179 to 0211 |\n| 26 February to 28 March 2024 | Validation on 20 housings: mean Ra 1.2 µm, wall within ±0.03 mm on 17 of 20 parts, 6.1 cm³/min; no increase in flank wear against baseline | TPL-LB-0212 to 0244, TPL-RPT-P1-02 |\n\n#### 5.1.5 Outcome\n\nA feedback routine that adjusts modulation in steps within ±10% and 1.5 Hz delivered chatter-free cutting over the full wall height. Mean Ra was 1.2 µm, and the ±0.03 mm wall tolerance was met on 17 of 20 parts. The removal rate of 6.1 cm³/min is 74% above baseline. The three out-of-tolerance parts showed chatter marks near the wall top caused by a filter delay; these were recorded but not resolved before work ended.\n\n#### 5.1.6 Boundaries\n\nR&D started on 12 June 2023 with the baseline cuts and finished on 28 March 2024, when the validation report was signed. Production of the customer's housings, the titanium used in production and first-article samples made after the signed report are excluded.\n\n#### 5.1.7 Competent professional\n\nDr Ashgrove holds a doctorate in machining dynamics and has 21 years' experience in the field. He set the experiments, reviewed each stage and signed the final report (CV in section 7).\n\n### Project 2: CLAD-AL (TPL-P2) – Laser-clad wear-resistant coatings on aluminium bores\n\n**Field:** Materials science. **Competent professional:** Dr Priya Valsden. **Dates of R&D:** 3 July 2023 to 15 March 2024.\n\n#### 5.2.1 The challenge and the baseline\n\nA motorsport customer needed a lightweight 6082-T6 housing with a 60 mm bore and a 4 mm wall that could resist sliding wear against a steel shaft, without a pressed-in steel sleeve.\n\nLaser cladding with iron- and nickel-based powders is established on steel. Aluminium is a different proposition. The surface reflects the laser, the substrate carries heat away and melts at far lower temperatures than the powder, and the result is typically heavy dilution, cracking and brittle intermetallic phases. The literature review (TPL-RPT-P2-01) found published aluminium claddings made from soft aluminium-silicon powders (about 150 HV) or by cold spray (limited bond strength), and no route to 450 HV or harder by direct cladding on 6082. Hard anodising gave around 400 HV but cracked under point loading in the customer's own test.\n\n#### 5.2.2 The advance sought\n\nA cladded layer 0.8–1.2 mm thick on the bore, with hardness of at least 450 HV0.5, dilution below 10%, no through-thickness cracking, substrate softening confined to 3 mm from the interface and a bore roundness change below 0.05 mm.\n\n#### 5.2.3 Technical uncertainties\n\n1. Whether a metallurgical bond could form without a continuous brittle intermetallic layer.\n2. Whether dilution could be held below 10% on a rapidly conducting substrate.\n3. Whether cracking could be avoided given the thermal expansion mismatch.\n4. Whether bore roundness could be held on a 4 mm wall.\n\nIt was also uncertain whether a viable route could be found within the time and budget of the customer's programme.\n\n#### 5.2.4 Work log\n\n| Date | Work | Evidence |\n|---|---|---|\n| 3 July 2023 | Project record opened; powders and 6082 bar ordered | TPL-LB-0301 |\n| 10 July to 29 September 2023 | 58 single-track trials on flat coupons with iron- and nickel-based powders, varying power (1.0–2.4 kW), speed and feed; dilution 35–60% with continuous brittle phases in every track; direct cladding rejected | TPL-LB-0302 to 0361, TPL-DAT-P2-001 |\n| 2 October to 3 November 2023 | Nickel-based bond layer (0.3 mm) with iron-based top layer; top-layer dilution fell to 12–15% in continuous-wave mode | TPL-LB-0362 to 0384 |\n| 6 November to 19 December 2023 | Pulsed power profile introduced; dilution 7–9% on flat coupons; interface phases reduced to isolated particles | TPL-LB-0385 to 0413 |\n| 8 January to 16 February 2024 | Fourteen multi-track coupons; cracks in the first eight; a 120 °C substrate preheat removed cracking in 10 of 12 later coupons | TPL-LB-0414 to 0449, TPL-DAT-P2-002 |\n| 19 February to 15 March 2024 | Four bore demonstrators: 480–520 HV0.5, dilution 7–9%, roundness change 0.04 mm using an alternating-direction spiral path; softening confined to 2.5 mm | TPL-LB-0450 to 0477, TPL-RPT-P2-02 |\n\n#### 5.2.5 Outcome\n\nThe combination of a nickel bond layer, an iron-based top layer, pulsed power, a 120 °C preheat and an alternating spiral path met the hardness, dilution, softening and roundness targets on all four demonstrators. Fine cracks remained in two of the twelve later coupons. The route is judged suitable for the customer's loading, though not yet fully repeatable.\n\n#### 5.2.6 Boundaries\n\nR&D started on 3 July 2023 and finished on 15 March 2024 with the demonstrator report. Final machining of clad bores for the customer and the capital cost of the cladding cell are excluded.\n\n#### 5.2.7 Competent professional\n\nDr Valsden holds a doctorate in materials science and has 14 years' experience in polymer composites and surface engineering. She designed the experiment programme, carried out the metallography and wrote both reports.\n\n---\n\n### Project 3: OOA-VOID (TPL-P3) – Low-void out-of-autoclave cure of curved carbon-epoxy panels\n\n**Field:** Materials science. **Competent professional:** Dr Priya Valsden. **Dates of R&D:** 4 September 2023 to 26 April 2024.\n\n#### 5.3.1 The challenge and the baseline\n\nA motorsport customer required doubly curved carbon-epoxy panels, 400 × 300 mm and 3 mm thick, with a 250 mm radius and ply drops. Void content had to be below 1%, and the cure could not carry the cost of an autoclave. The company has no autoclave.\n\nAutoclave cure normally delivers sub-1% voids, whereas out-of-autoclave prepregs are rated by their manufacturers at 1–2% on flat laminates under vacuum only. On the customer's geometry, the manufacturer's recommended cycle gave a mean void content of 3.1% across three initial panels (TPL-LB-0501 to 0510). The literature (TPL-RPT-P3-01) offers resin-flow and cure-kinetics models validated on flat or thin laminates, but no data on predicting gel time and void behaviour in thick curved parts cured under vacuum alone. The prepreg used in the trials was out-of-life material supplied free by the customer, and its cost is not claimed.\n\n#### 5.3.2 The advance sought\n\nA cure cycle and bagging arrangement giving mean void content below 1% (maximum 1.5%) on the customer's panel under vacuum only, together with a cure-kinetics and viscosity model that predicts gel time to within 5 minutes, so that cycles can be adapted to new geometries without exhaustive trials.\n\n#### 5.3.3 Technical uncertainties\n\n1. Whether a staged cycle (low-temperature debulk dwell, then a slower ramp) could remove entrapped air and volatiles before gelation through 3 mm.\n2. Whether a breather and edge-dam arrangement could keep gas paths open where the prepreg bridges in the curved region.\n3. Whether a model built from bench calorimetry and rheometry would predict gel time on the part to ±5 minutes.\n\nIt was also uncertain whether the target could be achieved within the time and budget of the programme.\n\n#### 5.3.4 Work log\n\n| Date | Work | Evidence |\n|---|---|---|\n| 4 September 2023 | Project record opened; initial panels made and sectioned (void 3.1%) | TPL-LB-0501 to 0510 |\n| 4 September to 27 October 2023 | Isothermal and dynamic calorimetry at five temperatures; rheometer viscosity curves at four ramp rates; kinetic parameters fitted | TPL-LB-0511 to 0540, TPL-DAT-P3-001 |\n| 30 October to 30 November 2023 | Simulation of candidate cycles, predicting that at least 2.5 hours at 80 °C would keep viscosity low enough for air removal until gelation | TPL-LB-0541 to 0556 |\n| 6 November to 15 December 2023 | Trials 1 to 8 with staged cycles; micro-CT at Northmere University; voids fell from 3.1% to 1.6% with a 3-hour 80 °C dwell and 0.5 °C/min ramp | TPL-LB-0557 to 0598, TPL-DAT-P3-002 |\n| 8 January to 23 February 2024 | Trials 9 to 11 on breather layouts; CT images showed gas channels crushed in the curved region and voids clustered at ply drops; gel time error 11 minutes, so the model was refitted with a different cure-rate dependence on conversion | TPL-LB-0599 to 0634 |\n| 5 March to 12 April 2024 | Revised layout with edge breather and a pin-prick pattern at ply drops; gel time error down to 6 minutes on average | TPL-LB-0635 to 0667 |\n| 15 to 26 April 2024 | Five confirmation panels scanned: mean void 0.7%, maximum 0.9%; report signed | TPL-LB-0668 to 0682, TPL-RPT-P3-02 |\n\n#### 5.3.5 Outcome\n\nA 3-hour 80 °C dwell, 0.5 °C/min ramp, edge breather and pin-prick layout gave a mean void content of 0.7% (maximum 0.9%) on five confirmation panels. The model predicts gel time to within 6 minutes on average against a 5-minute target and is used as a guide, with a confirmation panel for each new geometry.\n\n#### 5.3.6 Boundaries\n\nR&D began on 4 September 2023 and finished on 26 April 2024, when the report was signed. Production panels, production prepreg and the capital cost of the oven, calorimeter and rheometer are excluded.\n\n#### 5.3.7 Competent professional\n\nDr Valsden led the project, designed the characterisation programme, interpreted the CT images and fitted the model.\n\n### Project 4: FIX-COMP (TPL-P4) – Residual-stress-based distortion compensation for thin aluminium plate parts\n\n**Field:** Mechanical engineering. **Competent professional:** Dr Martin Ashgrove. **Dates of R&D:** 11 September 2023 to 17 May 2024.\n\n#### 5.4.1 The challenge and the baseline\n\nA scientific instrumentation customer needed thin pocketed panels, 600 × 300 × 6 mm, in 7075-T7351, with flatness of 0.10 mm.\n\nPlate in this temper is stress-relieved by stretching, which reduces but does not eliminate residual stress. As material is removed from one side, the remaining stress redistributes and the part distorts. The company's existing practice (rough, release, re-fixture, finish) gave flatness errors of 0.4–0.9 mm, an average of three set-ups per part and about 20% scrap. Thermal stress relief was unacceptable to the customer because it changes the temper.\n\nThe literature (TPL-RPT-P4-01) shows contour-method and finite element prediction of machining distortion, demonstrated mainly on large aerospace forgings and billets. We found no published practice for small-batch parts where the supplier provides no stress data and measurements must be limited.\n\n#### 5.4.2 The advance sought\n\nA method for each plate lot that (1) measures residual stress by incremental hole drilling at nine points, (2) predicts distortion with a calibrated finite element model including material removal, and (3) compensates through toolpath offsets and clamping settings, to give flatness of 0.10 mm or better with no intermediate stress relief.\n\n#### 5.4.3 Technical uncertainties\n\n1. Whether nine hole-drilling points could characterise the stress field well enough to predict distortion.\n2. Whether the model could predict flatness within 0.05 mm of measured values.\n3. Whether toolpath compensation would hold without the cutting itself introducing new stresses.\n4. Whether torque-controlled clamps would be repeatable enough to serve as a compensation variable.\n\nIt was also uncertain whether the whole method could be delivered within the time and budget available.\n\n#### 5.4.4 Work log\n\n| Date | Work | Evidence |\n|---|---|---|\n| 11 September 2023 | Project record opened; eight plates from two lots received | TPL-LB-0701 |\n| 18 September to 24 November 2023 | Hole-drilling at nine points on each of eight plates, then machining and CMM flatness measurement; stress differed by up to 40% between plates of the same lot, beyond the assumption of a lot-average state | TPL-LB-0702 to 0745, TPL-DAT-P4-001 |\n| 27 November to 8 December 2023 | First FE model with a lot-average stress field; average prediction error 0.21 mm | TPL-LB-0746 to 0759 |\n| 11 December 2023 to 9 February 2024 | Model recalibrated with plate-specific stress data interpolated from the nine points and element deactivation matched to the actual toolpath; error below 0.06 mm on 14 of 16 validation plates; batch FE runs on rented cloud compute (invoice SCC-0112) | TPL-LB-0760 to 0811, TPL-DAT-P4-002 |\n| 19 February to 27 March 2024 | Compensation trials on six parts with toolpath offsets from predicted distortion; flatness improved to 0.15–0.20 mm; remaining error traced to clamp force variation, with torque-controlled clamps repeatable to ±8% | TPL-LB-0812 to 0836 |\n| 2 April to 17 May 2024 | Clamp sequence and torque written into the work instruction; 12 compensated parts machined: mean flatness 0.08 mm, maximum 0.12 mm, within target on 10 of 12; report signed | TPL-LB-0837 to 0866, TPL-RPT-P4-02 |\n\n#### 5.4.5 Outcome\n\nThe combined method of nine-point hole drilling, plate-specific FE modelling and compensated toolpaths and clamping gave a mean flatness of 0.08 mm and met the 0.10 mm target on 10 of 12 parts. Model prediction error was below 0.06 mm on 14 of 16 validation plates, slightly above the 0.05 mm target.\n\n#### 5.4.6 Boundaries\n\nR&D began on 11 September 2023 and ended on 17 May 2024. Production plate and machining of customer parts after the report was signed are excluded.\n\n#### 5.4.7 Competent professional\n\nDr Ashgrove directed the project and specified the measurement plan. He reviewed the FE results with Dr Valsden, who carried out the hole-drilling measurements.\n\n### 5.5 Summary\n\nAcross all four projects the company set out to achieve what neither its own existing practice nor the published literature or suppliers could deliver. In each, a competent professional judged at the outset that the outcome could not be known in advance, and the project records, notebooks and data indexed in section 7 show how the uncertainties were resolved. Routine production, customer samples and rework are excluded from the claim.\n\n---\n\n## 6. Costs and Relief Computation\n\n### 6.1 Basis of preparation\n\n1. This section restates the costs of the original claim of 14 May 2025 as reviewed by Claimwise Innovation Ltd. The costs were incurred and paid in the accounting period 1 June 2023 to 31 May 2024 on the four bespoke R&D projects described in section 05, from each project's start to its end.\n2. The figures come from payroll records, the purchase ledger and bank statements. Every amount claimed was paid before the claim was made.\n3. All work took place in the United Kingdom. Each subcontractor and externally provided worker is unconnected with the company and UK based.\n4. The company is a micro enterprise and claims under the SME scheme. It received no grant or other subsidy for the projects.\n\n### 6.2 Staff costs\n\nStaff costs are made up of gross salary, employer's Class 1 National Insurance contributions and employer pension contributions for the two employees who worked directly on the R&D. No bonus, benefit-in-kind or director's dividend is included.\n\n| Ref | Name | Role | Salary | Er NIC | Er pension | Total | R&D % | Claimed |\n|---|---|---|---:|---:|---:|---:|---:|---:|\n| S01 | Dr Martin Ashgrove | Technical Director | £94,500 | £11,785 | £4,725 | £111,010 | 20% | £22,202 |\n| S02 | Dr Priya Valsden | Principal Scientist/Engineer | £69,500 | £8,335 | £3,475 | £81,310 | 50% | £40,655 |\n| **Total staff** | | | | | | | | **£62,857** |\n\n**Apportionment (unchanged from the original claim).**\n\n1. Each of the two employees logs time weekly on a timesheet, using project codes TPL-P1 to TPL-P4 plus codes for production, sales and administration. Entries are made in half-hour units on Fridays and approved by the Managing Director.\n2. Timesheet hours for the period were totalled for the R&D codes. Dr Ashgrove logged 360 hours on R&D and Dr Valsden 900 hours, against a notional 1,800 working hours each (a 20% and a 50% share respectively).\n3. Dr Ashgrove's non-R&D time is mainly spent on managing production, customer technical enquiries, quoting and recruitment. Dr Valsden's non-R&D time is mainly spent on quality control of production composites and on supplier audits.\n4. Project staff costs were worked out by multiplying each person's recorded project hours by their hourly cost (total employment cost divided by 1,800 hours). Differences of under £25 per project caused by rounding of hours were absorbed, so that project totals reconcile to the claimed total.\n\n| Project | Dr Ashgrove hours | Dr Valsden hours | Staff cost allocated |\n|---|---:|---:|---:|\n| TPL-P1 TW-STABLE | 100 | 251 | £17,502 |\n| TPL-P2 CLAD-AL | 70 | 242 | £15,254 |\n| TPL-P3 OOA-VOID | 80 | 156 | £12,001 |\n| TPL-P4 FIX-COMP | 110 | 251 | £18,100 |\n| **Total** | **360** | **900** | **£62,857** |\n\nThe employees' time was not spent on any activity excluded from the claim as a qualifying indirect activity or on production. Time spent by Mr Hesketh and Ms Orr on trial cuts and on logistics has not been claimed.\n\n### 6.3 Externally provided workers\n\n| Supplier | Description | Invoices | Gross | Qualifying (65%) |\n|---|---|---|---:|---:|\n| Brindle Technical Resourcing Ltd | CNC programmer (Callum Reith), 9 October 2023 to 8 December 2023, project 1 | BTR-2231 (£3,846), BTR-2268 (£3,846) | £7,692 | £5,000 |\n\nThe worker was supplied by an agency and worked under the day-to-day supervision of Dr Valsden and Dr Ashgrove at the company's premises; they were paid through the agency. The qualifying amount is 65% of the amount paid for the services; 65% of £7,692 is £5,000 to the nearest pound. The payroll of Brindle Technical Resourcing is subject to PAYE in the United Kingdom.\n\n### 6.4 Contracted-out R&D\n\n| Supplier | Description | Invoice | Gross | Qualifying (65%) |\n|---|---|---|---:|---:|\n| Northmere University Materials Characterisation Facility | Micro-CT scanning and void analysis of trial composite panels, project 3 | NUM-INV-0391 (18 December 2023) | £5,200 | |\n| Northmere University Materials Characterisation Facility | Micro-CT scanning of five confirmation panels, project 3 | NUM-INV-0447 (30 April 2024) | £3,723 | |\n| **Total** | | | **£8,923** | **£5,800** |\n\nThe company set the scan protocol and interpreted the results, and the work was carried out in the United Kingdom by a body unconnected with the company. The qualifying amount is 65% of the payments: 65% of £8,923 is £5,800 to the nearest pound.\n\n### 6.5 Consumables\n\nConsumables are materials that were used up or transformed in the R&D and cannot be recovered. Items that became saleable parts have been excluded.\n\n| Project | Item | Supplier | Amount |\n|---|---|---|---:|\n| P1 | Ti-6Al-4V bar and plate test blanks | Dunmoor Metals Ltd | £2,950 |\n| P1 | Carbide end mills and inserts used in the trials | Ferrow Tooling Ltd | £1,420 |\n| P1 | Accelerometer studs, mounting wax, fixture consumables | various | £430 |\n| P2 | Iron-based clad powder | Halden Powders Ltd | £3,150 |\n| P2 | Nickel-based clad powder | Halden Powders Ltd | £2,480 |\n| P2 | 6082-T6 bar for coupons and demonstrators | Dunmoor Metals Ltd | £1,120 |\n| P2 | Argon, sectioning and polishing consumables | various | £550 |\n| P3 | Vacuum bagging, breather and edge-dam materials | Sheppey Composite Supplies | £310 |\n| P3 | Release film and pin-prick tooling | Sheppey Composite Supplies | £170 |\n| P4 | 7075-T7351 plate blanks | Dunmoor Metals Ltd | £2,540 |\n| P4 | Strain-gauge rosettes and hole-drilling cutters | Calder Measurement Ltd | £980 |\n| P4 | Fixture stock and clamps consumed in trials | various | £700 |\n| **Total** | | | **£16,800** |\n\n### 6.6 Software\n\nSoftware licences used by the R&D team across the four projects.\n\n| Supplier | Item | Invoice | Amount |\n|---|---|---|---:|\n| Meridian CAM Ltd | CAD/CAM suite, 12-month subscription from 1 June 2023 | MCL-INV-2231 | £9,600 |\n| Halcyon Engineering Software Ltd | Multiphysics and finite element package, 12-month licence from 1 August 2023 | HES-55120 | £3,400 |\n| Ardent Simulation Ltd | CureSim cure-kinetics module, three-month licence from 1 October 2023 | ASL-7714 | £1,800 |\n| **Total** | | | **£14,800** |\n\n### 6.7 Data licences and cloud computing\n\n| Supplier | Item | Invoice | Amount |\n|---|---|---|---:|\n| Skerry Cloud Compute Ltd | Batch FE runs for project 4 | SCC-0112 | £700 |\n| **Total** | | | **£700** |\n\n### 6.8 Summary and project analysis\n\n| Category | Claimed |\n|---|---:|\n| Staff costs | £62,857 |\n| Externally provided workers | £5,000 |\n| Contracted-out R&D (subcontractors) | £5,800 |\n| Consumables | £16,800 |\n| Software | £14,800 |\n| Data licences and cloud computing | £700 |\n| Other | £0 |\n| **Total qualifying expenditure** | **£105,957** |\n\n| Project | Staff | EPW | Subcontract | Consumables | Software | Cloud | Total |\n|---|---:|---:|---:|---:|---:|---:|---:|\n| P1 TW-STABLE | £17,502 | £5,000 | | £4,800 | | | £27,302 |\n| P2 CLAD-AL | £15,254 | | | £7,300 | | | £22,554 |\n| P3 OOA-VOID | £12,001 | | £5,800 | £480 | £1,800 | | £20,081 |\n| P4 FIX-COMP | £18,100 | | | £4,220 | | £700 | £23,020 |\n| Other software licences (CAD/CAM and finite element) | | | | | £13,000 | | £13,000 |\n| **Total** | £62,857 | £5,000 | £5,800 | £16,800 | £14,800 | £700 | £105,957 |\n\n### 6.8.1 Comparison with the claim of 14 May 2025\n\n| Category | Original claim | Amended claim |\n|---|---:|---:|\n| Staff costs | £62,857 | £62,857 |\n| Externally provided workers | £5,000 | £5,000 |\n| Contracted-out R&D (subcontractors) | £5,800 | £5,800 |\n| Consumables | £16,800 | £16,800 |\n| Software | £1,800 | £14,800 |\n| Data licences and cloud computing | £700 | £700 |\n| Other | £0 | £0 |\n| **Total qualifying expenditure** | **£92,957** | **£105,957** |\n| Additional deduction at 86% | £79,943 | £91,123 |\n| Corporation tax value at 25% | £19,986 | £22,781 |\n\n### 6.9 Relief computation\n\n1. Total relevant expenditure for the period (all of the business's costs, including the R&D costs) was £590,000. Qualifying expenditure of £105,957 is 18.0% of this.\n2. Turnover was £660,000. Trading profit before the R&D additional deduction, after the original deduction of the R&D costs as incurred, was £70,000.\n3. For accounting periods beginning on or after 1 April 2023, the SME additional deduction is 86% of qualifying expenditure.\n\n| Step | Amount |\n|---|---:|\n| Qualifying expenditure | £105,957 |\n| Additional deduction at 86% | £91,123 |\n| Corporation tax value at the 25% main rate | £22,781 |\n\n4. The company is profit-making, so the relief is taken as a deduction from profits rather than by surrendering a loss. Any part of the additional deduction in excess of the year's profit creates a trading loss, which is relieved under the usual rules; the figure of £22,781 is the value of the deduction at the main rate and is the benefit claimed.\n\n---\n\n## 7. Appendices\n\n### Appendix A: Competent professionals\n\n**Dr Martin Ashgrove, Technical Director (S01).**\n\n1. Doctorate (PhD) in Mechanical Engineering, specialising in machining dynamics and chatter, Hallowby Institute of Technology, 2004; MEng (Hons) in Mechanical Engineering, 2000.\n2. From 2004 to 2009 he was a research engineer at Brannock Machine Tools Ltd, carrying out dynamic testing of machining centres and writing a published study on stability in slender-wall milling.\n3. Between 2009 and 2016 he managed manufacturing engineering at Orrel Aerospace Components Ltd, overseeing thin-wall machining of titanium and aluminium structures.\n4. Since 2017 he has been co-founder and Technical Director of Wexcombe Precision Ltd. He is a Chartered Engineer and a Fellow of the Institution of Manufacturing Technologists.\n5. In total he has 21 years of relevant experience.\n\n**Dr Priya Valsden, Principal Scientist/Engineer (S02).**\n\n1. Doctorate in Materials Science (polymer matrix composites) from Northmere University, 2010, and an MSc in Materials Science, 2006.\n2. From 2010 to 2014 she was a research associate at the Northmere University Materials Characterisation Facility, working on cure monitoring and void formation in composites.\n3. Between 2014 and 2018 she worked as a materials engineer at Kellswick Motorsport Composites Ltd, developing cure cycles and surface treatments.\n4. Since 2018 she has been Principal Scientist/Engineer at Wexcombe Precision Ltd. She is a Chartered Scientist and a Member of the Institute of Materials, Minerals and Mining.\n5. Overall she has 14 years of relevant experience.\n\n### Appendix B: Evidence index\n\n| Reference | Date | Description |\n|---|---|---|\n| TPL-PR-P1 to P4 | 12 June, 3 July, 4 September, 11 September 2023 | Project records (one page each): objective, success criteria, responsible person |\n| TPL-LB-0101 to 0244 | 12 June 2023 to 28 March 2024 | Laboratory notebook pages, project 1 |\n| TPL-LB-0301 to 0477 | 3 July 2023 to 15 March 2024 | Laboratory notebook pages, project 2 |\n| TPL-LB-0501 to 0682 | 4 September 2023 to 26 April 2024 | Laboratory notebook pages, project 3 |\n| TPL-LB-0701 to 0866 | 11 September 2023 to 17 May 2024 | Laboratory notebook pages, project 4 |\n| TPL-DAT-P1-001, 002 | 20 September and 14 December 2023 | Vibration logs and detection-time data, project 1 |\n| TPL-DAT-P2-001, 002 | 29 September 2023 and 16 February 2024 | Hardness traverses, dilution measurements and metallography images, project 2 |\n| TPL-DAT-P3-001, 002 | 27 October and 15 December 2023 | Calorimetry and rheometry data; micro-CT reports, project 3 |\n| TPL-DAT-P4-001, 002 | 24 November 2023 and 9 February 2024 | Hole-drilling data, CMM flatness data and FE model files, project 4 |\n| TPL-RPT-P1-01 | 30 June 2023 | Literature and product review: chatter suppression |\n| TPL-RPT-P1-02 | 28 March 2024 | Validation report, project 1 |\n| TPL-RPT-P2-01 | 14 July 2023 | Literature review: cladding on aluminium |\n| TPL-RPT-P2-02 | 15 March 2024 | Demonstrator report, project 2 |\n| TPL-RPT-P3-01 | 22 September 2023 | Literature review: out-of-autoclave cure |\n| TPL-RPT-P3-02 | 26 April 2024 | Confirmation report, project 3 |\n| TPL-RPT-P4-01 | 6 October 2023 | Literature review: residual stress and distortion |\n| TPL-RPT-P4-02 | 17 May 2024 | Compensation report, project 4 |\n| TPL-TS-2023-06 to TPL-TS-2024-05 | Monthly | Weekly timesheets with monthly summaries (S01, S02) |\n| TPL-INV-* | See Appendix D | Supplier invoices (including the software licence invoices MCL-INV-2231 and HES-55120) |\n| TPL-PAY-2023-24 | Year to 31 May 2024 | Payroll summary: salary, NIC and pension for S01 and S02 |\n\n### Appendix C: Timesheet extract\n\nHours recorded on R&D project codes, by month. Each month's figure is the total of that month's weekly timesheets.\n\n| Month | S01 Dr Ashgrove | S02 Dr Valsden |\n|---|---:|---:|\n| June 2023 | 24 | 68 |\n| July 2023 | 28 | 74 |\n| August 2023 | 31 | 80 |\n| September 2023 | 35 | 82 |\n| October 2023 | 30 | 78 |\n| November 2023 | 33 | 76 |\n| December 2023 | 34 | 84 |\n| January 2024 | 29 | 80 |\n| February 2024 | 32 | 72 |\n| March 2024 | 28 | 70 |\n| April 2024 | 30 | 70 |\n| May 2024 | 26 | 66 |\n| **Total** | **360** | **900** |\n\nProject-by-project hours for the full period appear in section 6.2. The April and May 2024 entries cover projects 3 and 4 alone.\n\n### Appendix D: Invoice and supplier list\n\n| Supplier | Reference | Date | Description | Amount |\n|---|---|---|---|---:|\n| Brindle Technical Resourcing Ltd | BTR-2231 | 3 November 2023 | CNC programmer, 9 Oct to 8 Nov 2023 | £3,846 |\n| Brindle Technical Resourcing Ltd | BTR-2268 | 8 December 2023 | CNC programmer, 9 Nov to 8 Dec 2023 | £3,846 |\n| Northmere University Materials Characterisation Facility | NUM-INV-0391 | 18 December 2023 | Micro-CT scanning, trial panels | £5,200 |\n| Northmere University Materials Characterisation Facility | NUM-INV-0447 | 30 April 2024 | Micro-CT scanning, confirmation panels | £3,723 |\n| Dunmoor Metals Ltd | DM-40871, DM-41233, DM-42018, DM-43390 | June 2023 to January 2024 | Titanium, 6082 and 7075 stock | £6,610 |\n| Ferrow Tooling Ltd | FT-9921, FT-10230 | July and October 2023 | Carbide end mills and inserts | £1,420 |\n| Halden Powders Ltd | HP-3318, HP-3402 | July and November 2023 | Clad powders | £5,630 |\n| Sheppey Composite Supplies | SCS-77102 | 28 September 2023 | Bagging, breather, release film | £480 |\n| Calder Measurement Ltd | CM-6140 | 2 October 2023 | Strain gauges and hole-drilling cutters | £980 |\n| Various | Petty cash and card, see ledger | June 2023 to April 2024 | Fixture stock, studs, argon, sectioning consumables | £1,680 |\n| Meridian CAM Ltd | MCL-INV-2231 | 1 June 2023 | CAD/CAM suite, 12-month subscription | £9,600 |\n| Halcyon Engineering Software Ltd | HES-55120 | 1 August 2023 | Multiphysics and finite element package, 12-month licence | £3,400 |\n| Ardent Simulation Ltd | ASL-7714 | 1 October 2023 | CureSim cure-kinetics module licence | £1,800 |\n| Skerry Cloud Compute Ltd | SCC-0112 | 12 January 2024 | Cloud compute | £700 |\n\nThe consumables entries here add up to £16,800, matching section 6.5, and the three software entries add up to £14,800, matching section 6.6.\n\n### Appendix E: Director's declaration\n\nI confirm on behalf of Wexcombe Precision Ltd that:\n\n1. I have read this amended claim and the new Additional Information Form submitted with it.\n2. To the best of my knowledge and belief, the information in them is correct and complete.\n3. The R&D described was carried out in the accounting period 1 June 2023 to 31 May 2024, in the United Kingdom, by or on behalf of the company.\n4. The costs claimed were incurred and paid, and have not been claimed under any other scheme.\n5. The company is a small or medium-sized enterprise for the period.\n6. This amended claim supersedes the claim filed on 14 May 2025.\n\nSigned: Rosalind Keld, Managing Director\nDate: 19 May 2026\n\nAgent's confirmation: Dani Marchetti, Senior R&D Consultant, for Claimwise Innovation Ltd\nDate: 20 May 2026\n\n>>>"
+   }
+  ],
+  "max_tokens": 12000
+ },
+ "response_id": "a0kOa5KjPJWLkdUPyvnguQs",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 4313,
+  "prompt_tokens": 17113,
+  "total_tokens": 21426,
+  "completion_tokens_details": {
+   "text_tokens": 4313
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 17113
+  }
+ },
+ "raw_content": "```json\n{\n \"company\": {\n  \"name\": \"Wexcombe Precision Ltd\",\n  \"company_number\": \"ZZ431516\",\n  \"utr\": \"9999918957\",\n  \"incorporation_date\": \"2017-03-14\",\n  \"registered_office\": \"Unit 6, Calder Reach Works, Pennick Lane, Hallowby ZZ31 6RD\",\n  \"trading_address\": null,\n  \"vat_number\": \"GB 999 4417 28\",\n  \"paye_reference\": \"999/ZZ41207\",\n  \"bank_sort_code\": null,\n  \"bank_account_ending\": null,\n  \"turnover\": 660000,\n  \"employees\": 5,\n  \"website\": null,\n  \"email_domain\": \"wexcombe-precision.example\",\n  \"phone\": \"0161 999 0142\"\n },\n \"claim_notification\": {\n  \"status\": \"not_required\",\n  \"date\": null,\n  \"submitted_by\": null,\n  \"quote\": \"Because a claim was made within the three accounting periods before this one, the company does not have to file a claim notification form.\"\n },\n \"first_claim\": false,\n \"agent\": {\n  \"firm\": \"Claimwise Innovation Ltd\",\n  \"address\": \"Suite 14, Meridian House, 40 Lathe Street, Bradnor ZZ14 8LQ\",\n  \"contact_name\": \"Dani Marchetti\",\n  \"fee_basis\": \"Contingent: 28% of the relief obtained\"\n },\n \"senior_officer\": {\n  \"name\": \"Rosalind Keld\",\n  \"position\": \"Managing Director\"\n },\n \"competent_professional\": {\n  \"name\": \"Dr Martin Ashgrove\",\n  \"role\": \"Technical Director\"\n },\n \"directors\": [\n  \"Rosalind Keld\",\n  \"Dr Martin Ashgrove\"\n ],\n \"owners\": [\n  {\n   \"name\": \"Rosalind Keld\",\n   \"company_number\": null,\n   \"kind\": \"person\"\n  },\n  {\n   \"name\": \"Dr Martin Ashgrove\",\n   \"company_number\": null,\n   \"kind\": \"person\"\n  },\n  {\n   \"name\": \"Wexcombe Employee Ownership Trust\",\n   \"company_number\": null,\n   \"kind\": \"company\"\n  }\n ],\n \"related_companies\": [],\n \"staff\": [\n  {\n   \"name\": \"Dr Martin Ashgrove\",\n   \"role\": \"Technical Director\",\n   \"employer\": null,\n   \"seconded_from\": null,\n   \"salary\": 94500,\n   \"rd_pct\": 0.2,\n   \"claimed\": 22202\n  },\n  {\n   \"name\": \"Dr Priya Valsden\",\n   \"role\": \"Principal Scientist/Engineer\",\n   \"employer\": null,\n   \"seconded_from\": null,\n   \"salary\": 69500,\n   \"rd_pct\": 0.5,\n   \"claimed\": 40655\n  }\n ],\n \"subcontractors\": [\n  {\n   \"name\": \"Northmere University Materials Characterisation Facility\",\n   \"connected\": false,\n   \"country\": \"United Kingdom\",\n   \"amount\": 5800,\n   \"description\": \"Micro-CT scanning and void analysis of trial composite panels, and micro-CT scanning of five confirmation panels, project 3\"\n  }\n ],\n \"epw_providers\": [\n  {\n   \"name\": \"Brindle Technical Resourcing Ltd\",\n   \"connected\": false,\n   \"country\": \"United Kingdom\",\n   \"amount\": 5000,\n   \"description\": \"CNC programmer (Callum Reith), 9 October 2023 to 8 December 2023, project 1\"\n  }\n ],\n \"cost_lines\": [\n  {\n   \"category\": \"staff\",\n   \"description\": \"Gross salary, employer's NIC and employer pension - Dr Martin Ashgrove\",\n   \"supplier\": null,\n   \"country\": null,\n   \"amount\": 22202\n  },\n  {\n   \"category\": \"staff\",\n   \"description\": \"Gross salary, employer's NIC and employer pension - Dr Priya Valsden\",\n   \"supplier\": null,\n   \"country\": null,\n   \"amount\": 40655\n  },\n  {\n   \"category\": \"epw\",\n   \"description\": \"CNC programmer (Callum Reith), 9 October 2023 to 8 December 2023, project 1 (65% of £7,692)\",\n   \"supplier\": \"Brindle Technical Resourcing Ltd\",\n   \"country\": \"United Kingdom\",\n   \"amount\": 5000\n  },\n  {\n   \"category\": \"subcontract\",\n   \"description\": \"Micro-CT scanning and void analysis of trial composite panels and confirmation panels, project 3 (65% of £8,923)\",\n   \"supplier\": \"Northmere University Materials Characterisation Facility\",\n   \"country\": \"United Kingdom\",\n   \"amount\": 5800\n  },\n  {\n   \"category\": \"consumables\",\n   \"description\": \"Ti-6Al-4V bar and plate test blanks\",\n   \"supplier\": \"Dunmoor Metals Ltd\",\n   \"country\": null,\n   \"amount\": 2950\n  },\n  {\n   \"category\": \"consumables\",\n   \"description\": \"Carbide end mills and inserts used in the trials\",\n   \"supplier\": \"Ferrow Tooling Ltd\",\n   \"country\": null,\n   \"amount\": 1420\n  },\n  {\n   \"category\": \"consumables\",\n   \"description\": \"Accelerometer studs, mounting wax, fixture consumables\",\n   \"supplier\": \"various\",\n   \"country\": null,\n   \"amount\": 430\n  },\n  {\n   \"category\": \"consumables\",\n   \"description\": \"Iron-based clad powder\",\n   \"supplier\": \"Halden Powders Ltd\",\n   \"country\": null,\n   \"amount\": 3150\n  },\n  {\n   \"category\": \"consumables\",\n   \"description\": \"Nickel-based clad powder\",\n   \"supplier\": \"Halden Powders Ltd\",\n   \"country\": null,\n   \"amount\": 2480\n  },\n  {\n   \"category\": \"consumables\",\n   \"description\": \"6082-T6 bar for coupons and demonstrators\",\n   \"supplier\": \"Dunmoor Metals Ltd\",\n   \"country\": null,\n   \"amount\": 1120\n  },\n  {\n   \"category\": \"consumables\",\n   \"description\": \"Argon, sectioning and polishing consumables\",\n   \"supplier\": \"various\",\n   \"country\": null,\n   \"amount\": 550\n  },\n  {\n   \"category\": \"consumables\",\n   \"description\": \"Vacuum bagging, breather and edge-dam materials\",\n   \"supplier\": \"Sheppey Composite Supplies\",\n   \"country\": null,\n   \"amount\": 310\n  },\n  {\n   \"category\": \"consumables\",\n   \"description\": \"Release film and pin-prick tooling\",\n   \"supplier\": \"Sheppey Composite Supplies\",\n   \"country\": null,\n   \"amount\": 170\n  },\n  {\n   \"category\": \"consumables\",\n   \"description\": \"7075-T7351 plate blanks\",\n   \"supplier\": \"Dunmoor Metals Ltd\",\n   \"country\": null,\n   \"amount\": 2540\n  },\n  {\n   \"category\": \"consumables\",\n   \"description\": \"Strain-gauge rosettes and hole-drilling cutters\",\n   \"supplier\": \"Calder Measurement Ltd\",\n   \"country\": null,\n   \"amount\": 980\n  },\n  {\n   \"category\": \"consumables\",\n   \"description\": \"Fixture stock and clamps consumed in trials\",\n   \"supplier\": \"various\",\n   \"country\": null,\n   \"amount\": 700\n  },\n  {\n   \"category\": \"software\",\n   \"description\": \"CAD/CAM suite, 12-month subscription from 1 June 2023\",\n   \"supplier\": \"Meridian CAM Ltd\",\n   \"country\": null,\n   \"amount\": 9600\n  },\n  {\n   \"category\": \"software\",\n   \"description\": \"Multiphysics and finite element package, 12-month licence from 1 August 2023\",\n   \"supplier\": \"Halcyon Engineering Software Ltd\",\n   \"country\": null,\n   \"amount\": 3400\n  },\n  {\n   \"category\": \"software\",\n   \"description\": \"CureSim cure-kinetics module, three-month licence from 1 October 2023\",\n   \"supplier\": \"Ardent Simulation Ltd\",\n   \"country\": null,\n   \"amount\": 1800\n  },\n  {\n   \"category\": \"data_cloud\",\n   \"description\": \"Batch FE runs for project 4\",\n   \"supplier\": \"Skerry Cloud Compute Ltd\",\n   \"country\": null,\n   \"amount\": 700\n  }\n ],\n \"excluded_costs\": [],\n \"references\": [\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"BTR-2231\",\n   \"context\": \"CNC programmer invoice 9 Oct to 8 Nov 2023\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"BTR-2268\",\n   \"context\": \"CNC programmer invoice 9 Nov to 8 Dec 2023\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"NUM-INV-0391\",\n   \"context\": \"Micro-CT scanning trial panels invoice\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"NUM-INV-0447\",\n   \"context\": \"Micro-CT scanning confirmation panels invoice\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"MCL-INV-2231\",\n   \"context\": \"CAD/CAM suite 12-month subscription invoice\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"HES-55120\",\n   \"context\": \"Multiphysics and FE package licence invoice\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"ASL-7714\",\n   \"context\": \"CureSim cure-kinetics module licence invoice\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"SCC-0112\",\n   \"context\": \"Cloud compute batch FE runs invoice\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"DM-40871\",\n   \"context\": \"Dunmoor Metals stock invoice\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"DM-41233\",\n   \"context\": \"Dunmoor Metals stock invoice\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"DM-42018\",\n   \"context\": \"Dunmoor Metals stock invoice\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"DM-43390\",\n   \"context\": \"Dunmoor Metals stock invoice\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"FT-9921\",\n   \"context\": \"Ferrow Tooling carbide end mills invoice\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"FT-10230\",\n   \"context\": \"Ferrow Tooling carbide end mills invoice\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"HP-3318\",\n   \"context\": \"Halden Powders clad powders invoice\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"HP-3402\",\n   \"context\": \"Halden Powders clad powders invoice\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"SCS-77102\",\n   \"context\": \"Sheppey Composite Supplies bagging invoice\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"CM-6140\",\n   \"context\": \"Calder Measurement strain gauges invoice\"\n  },\n  {\n   \"kind\": \"other\",\n   \"value\": \"TPL-PR-P1\",\n   \"context\": \"Project 1 record\"\n  },\n  {\n   \"kind\": \"other\",\n   \"value\": \"TPL-PR-P2\",\n   \"context\": \"Project 2 record\"\n  },\n  {\n   \"kind\": \"other\",\n   \"value\": \"TPL-PR-P3\",\n   \"context\": \"Project 3 record\"\n  },\n  {\n   \"kind\": \"other\",\n   \"value\": \"TPL-PR-P4\",\n   \"context\": \"Project 4 record\"\n  },\n  {\n   \"kind\": \"other\",\n   \"value\": \"TPL-RPT-P1-01\",\n   \"context\": \"Literature and product review chatter suppression\"\n  },\n  {\n   \"kind\": \"other\",\n   \"value\": \"TPL-RPT-P1-02\",\n   \"context\": \"Validation report project 1\"\n  },\n  {\n   \"kind\": \"other\",\n   \"value\": \"TPL-RPT-P2-01\",\n   \"context\": \"Literature review cladding on aluminium\"\n  },\n  {\n   \"kind\": \"other\",\n   \"value\": \"TPL-RPT-P2-02\",\n   \"context\": \"Demonstrator report project 2\"\n  },\n  {\n   \"kind\": \"other\",\n   \"value\": \"TPL-RPT-P3-01\",\n   \"context\": \"Literature review out-of-autoclave cure\"\n  },\n  {\n   \"kind\": \"other\",\n   \"value\": \"TPL-RPT-P3-02\",\n   \"context\": \"Confirmation report project 3\"\n  },\n  {\n   \"kind\": \"other\",\n   \"value\": \"TPL-RPT-P4-01\",\n   \"context\": \"Literature review residual stress and distortion\"\n  },\n  {\n   \"kind\": \"other\",\n   \"value\": \"TPL-RPT-P4-02\",\n   \"context\": \"Compensation report project 4\"\n  },\n  {\n   \"kind\": \"other\",\n   \"value\": \"TPL-DAT-P1-001\",\n   \"context\": \"Vibration logs and detection-time data\"\n  },\n  {\n   \"kind\": \"other\",\n   \"value\": \"TPL-DAT-P1-002\",\n   \"context\": \"Vibration logs and detection-time data\"\n  },\n  {\n   \"kind\": \"other\",\n   \"value\": \"TPL-DAT-P2-001\",\n   \"context\": \"Hardness traverses and dilution measurements\"\n  },\n  {\n   \"kind\": \"other\",\n   \"value\": \"TPL-DAT-P2-002\",\n   \"context\": \"Hardness traverses and metallography images\"\n  },\n  {\n   \"kind\": \"other\",\n   \"value\": \"TPL-DAT-P3-001\",\n   \"context\": \"Calorimetry and rheometry data\"\n  },\n  {\n   \"kind\": \"other\",\n   \"value\": \"TPL-DAT-P3-002\",\n   \"context\": \"Micro-CT reports\"\n  },\n  {\n   \"kind\": \"other\",\n   \"value\": \"TPL-DAT-P4-001\",\n   \"context\": \"Hole-drilling and CMM flatness data\"\n  },\n  {\n   \"kind\": \"other\",\n   \"value\": \"TPL-DAT-P4-002\",\n   \"context\": \"CMM flatness data and FE model files\"\n  },\n  {\n   \"kind\": \"other\",\n   \"value\": \"TPL-PAY-2023-24\",\n   \"context\": \"Payroll summary for S01 and S02\"\n  }\n ],\n \"projects\": [\n  {\n   \"name\": \"TPL-P1 \\\"TW-STABLE\\\" (Mechanical engineering): high-rate, stable machining of thin-walled titanium housings, with spindle speed varied under live vibration feedback\",\n   \"start\": \"2023-06\",\n   \"end\": \"2024-03\",\n   \"status\": null\n  },\n  {\n   \"name\": \"TPL-P2 \\\"CLAD-AL\\\" (Materials science): hard, crack-free laser-clad coatings laid directly onto aluminium bores\",\n   \"start\": \"2023-07\",\n   \"end\": \"2024-03\",\n   \"status\": null\n  },\n  {\n   \"name\": \"TPL-P3 \\\"OOA-VOID\\\" (Materials science): void content held below 1% in curved carbon-epoxy panels cured outside an autoclave\",\n   \"start\": \"2023-09\",\n   \"end\": \"2024-04\",\n   \"status\": null\n  },\n  {\n   \"name\": \"TPL-P4 \\\"FIX-COMP\\\" (Mechanical engineering): forecasting and offsetting residual-stress distortion in thin 7075-T7351 aluminium parts\",\n   \"start\": \"2023-09\",\n   \"end\": \"2024-05\",\n   \"status\": null\n  }\n ],\n \"grants_or_subsidies\": [],\n \"contracted_out_by_customer\": []\n}\n```",
+ "result": {
+  "company": {
+   "name": "Wexcombe Precision Ltd",
+   "company_number": "ZZ431516",
+   "utr": "9999918957",
+   "incorporation_date": "2017-03-14",
+   "registered_office": "Unit 6, Calder Reach Works, Pennick Lane, Hallowby ZZ31 6RD",
+   "trading_address": null,
+   "vat_number": "GB 999 4417 28",
+   "paye_reference": "999/ZZ41207",
+   "bank_sort_code": null,
+   "bank_account_ending": null,
+   "turnover": 660000,
+   "employees": 5,
+   "website": null,
+   "email_domain": "wexcombe-precision.example",
+   "phone": "0161 999 0142"
+  },
+  "claim_notification": {
+   "status": "not_required",
+   "date": null,
+   "submitted_by": null,
+   "quote": "Because a claim was made within the three accounting periods before this one, the company does not have to file a claim notification form."
+  },
+  "first_claim": false,
+  "agent": {
+   "firm": "Claimwise Innovation Ltd",
+   "address": "Suite 14, Meridian House, 40 Lathe Street, Bradnor ZZ14 8LQ",
+   "contact_name": "Dani Marchetti",
+   "fee_basis": "Contingent: 28% of the relief obtained"
+  },
+  "senior_officer": {
+   "name": "Rosalind Keld",
+   "position": "Managing Director"
+  },
+  "competent_professional": {
+   "name": "Dr Martin Ashgrove",
+   "role": "Technical Director"
+  },
+  "directors": [
+   "Rosalind Keld",
+   "Dr Martin Ashgrove"
+  ],
+  "owners": [
+   {
+    "name": "Rosalind Keld",
+    "company_number": null,
+    "kind": "person"
+   },
+   {
+    "name": "Dr Martin Ashgrove",
+    "company_number": null,
+    "kind": "person"
+   },
+   {
+    "name": "Wexcombe Employee Ownership Trust",
+    "company_number": null,
+    "kind": "company"
+   }
+  ],
+  "related_companies": [],
+  "staff": [
+   {
+    "name": "Dr Martin Ashgrove",
+    "role": "Technical Director",
+    "employer": null,
+    "seconded_from": null,
+    "salary": 94500,
+    "rd_pct": 0.2,
+    "claimed": 22202
+   },
+   {
+    "name": "Dr Priya Valsden",
+    "role": "Principal Scientist/Engineer",
+    "employer": null,
+    "seconded_from": null,
+    "salary": 69500,
+    "rd_pct": 0.5,
+    "claimed": 40655
+   }
+  ],
+  "subcontractors": [
+   {
+    "name": "Northmere University Materials Characterisation Facility",
+    "connected": false,
+    "country": "United Kingdom",
+    "amount": 5800,
+    "description": "Micro-CT scanning and void analysis of trial composite panels, and micro-CT scanning of five confirmation panels, project 3"
+   }
+  ],
+  "epw_providers": [
+   {
+    "name": "Brindle Technical Resourcing Ltd",
+    "connected": false,
+    "country": "United Kingdom",
+    "amount": 5000,
+    "description": "CNC programmer (Callum Reith), 9 October 2023 to 8 December 2023, project 1"
+   }
+  ],
+  "cost_lines": [
+   {
+    "category": "staff",
+    "description": "Gross salary, employer's NIC and employer pension - Dr Martin Ashgrove",
+    "supplier": null,
+    "country": null,
+    "amount": 22202
+   },
+   {
+    "category": "staff",
+    "description": "Gross salary, employer's NIC and employer pension - Dr Priya Valsden",
+    "supplier": null,
+    "country": null,
+    "amount": 40655
+   },
+   {
+    "category": "epw",
+    "description": "CNC programmer (Callum Reith), 9 October 2023 to 8 December 2023, project 1 (65% of £7,692)",
+    "supplier": "Brindle Technical Resourcing Ltd",
+    "country": "United Kingdom",
+    "amount": 5000
+   },
+   {
+    "category": "subcontract",
+    "description": "Micro-CT scanning and void analysis of trial composite panels and confirmation panels, project 3 (65% of £8,923)",
+    "supplier": "Northmere University Materials Characterisation Facility",
+    "country": "United Kingdom",
+    "amount": 5800
+   },
+   {
+    "category": "consumables",
+    "description": "Ti-6Al-4V bar and plate test blanks",
+    "supplier": "Dunmoor Metals Ltd",
+    "country": null,
+    "amount": 2950
+   },
+   {
+    "category": "consumables",
+    "description": "Carbide end mills and inserts used in the trials",
+    "supplier": "Ferrow Tooling Ltd",
+    "country": null,
+    "amount": 1420
+   },
+   {
+    "category": "consumables",
+    "description": "Accelerometer studs, mounting wax, fixture consumables",
+    "supplier": "various",
+    "country": null,
+    "amount": 430
+   },
+   {
+    "category": "consumables",
+    "description": "Iron-based clad powder",
+    "supplier": "Halden Powders Ltd",
+    "country": null,
+    "amount": 3150
+   },
+   {
+    "category": "consumables",
+    "description": "Nickel-based clad powder",
+    "supplier": "Halden Powders Ltd",
+    "country": null,
+    "amount": 2480
+   },
+   {
+    "category": "consumables",
+    "description": "6082-T6 bar for coupons and demonstrators",
+    "supplier": "Dunmoor Metals Ltd",
+    "country": null,
+    "amount": 1120
+   },
+   {
+    "category": "consumables",
+    "description": "Argon, sectioning and polishing consumables",
+    "supplier": "various",
+    "country": null,
+    "amount": 550
+   },
+   {
+    "category": "consumables",
+    "description": "Vacuum bagging, breather and edge-dam materials",
+    "supplier": "Sheppey Composite Supplies",
+    "country": null,
+    "amount": 310
+   },
+   {
+    "category": "consumables",
+    "description": "Release film and pin-prick tooling",
+    "supplier": "Sheppey Composite Supplies",
+    "country": null,
+    "amount": 170
+   },
+   {
+    "category": "consumables",
+    "description": "7075-T7351 plate blanks",
+    "supplier": "Dunmoor Metals Ltd",
+    "country": null,
+    "amount": 2540
+   },
+   {
+    "category": "consumables",
+    "description": "Strain-gauge rosettes and hole-drilling cutters",
+    "supplier": "Calder Measurement Ltd",
+    "country": null,
+    "amount": 980
+   },
+   {
+    "category": "consumables",
+    "description": "Fixture stock and clamps consumed in trials",
+    "supplier": "various",
+    "country": null,
+    "amount": 700
+   },
+   {
+    "category": "software",
+    "description": "CAD/CAM suite, 12-month subscription from 1 June 2023",
+    "supplier": "Meridian CAM Ltd",
+    "country": null,
+    "amount": 9600
+   },
+   {
+    "category": "software",
+    "description": "Multiphysics and finite element package, 12-month licence from 1 August 2023",
+    "supplier": "Halcyon Engineering Software Ltd",
+    "country": null,
+    "amount": 3400
+   },
+   {
+    "category": "software",
+    "description": "CureSim cure-kinetics module, three-month licence from 1 October 2023",
+    "supplier": "Ardent Simulation Ltd",
+    "country": null,
+    "amount": 1800
+   },
+   {
+    "category": "data_cloud",
+    "description": "Batch FE runs for project 4",
+    "supplier": "Skerry Cloud Compute Ltd",
+    "country": null,
+    "amount": 700
+   }
+  ],
+  "excluded_costs": [],
+  "references": [
+   {
+    "kind": "invoice",
+    "value": "BTR-2231",
+    "context": "CNC programmer invoice 9 Oct to 8 Nov 2023"
+   },
+   {
+    "kind": "invoice",
+    "value": "BTR-2268",
+    "context": "CNC programmer invoice 9 Nov to 8 Dec 2023"
+   },
+   {
+    "kind": "invoice",
+    "value": "NUM-INV-0391",
+    "context": "Micro-CT scanning trial panels invoice"
+   },
+   {
+    "kind": "invoice",
+    "value": "NUM-INV-0447",
+    "context": "Micro-CT scanning confirmation panels invoice"
+   },
+   {
+    "kind": "invoice",
+    "value": "MCL-INV-2231",
+    "context": "CAD/CAM suite 12-month subscription invoice"
+   },
+   {
+    "kind": "invoice",
+    "value": "HES-55120",
+    "context": "Multiphysics and FE package licence invoice"
+   },
+   {
+    "kind": "invoice",
+    "value": "ASL-7714",
+    "context": "CureSim cure-kinetics module licence invoice"
+   },
+   {
+    "kind": "invoice",
+    "value": "SCC-0112",
+    "context": "Cloud compute batch FE runs invoice"
+   },
+   {
+    "kind": "invoice",
+    "value": "DM-40871",
+    "context": "Dunmoor Metals stock invoice"
+   },
+   {
+    "kind": "invoice",
+    "value": "DM-41233",
+    "context": "Dunmoor Metals stock invoice"
+   },
+   {
+    "kind": "invoice",
+    "value": "DM-42018",
+    "context": "Dunmoor Metals stock invoice"
+   },
+   {
+    "kind": "invoice",
+    "value": "DM-43390",
+    "context": "Dunmoor Metals stock invoice"
+   },
+   {
+    "kind": "invoice",
+    "value": "FT-9921",
+    "context": "Ferrow Tooling carbide end mills invoice"
+   },
+   {
+    "kind": "invoice",
+    "value": "FT-10230",
+    "context": "Ferrow Tooling carbide end mills invoice"
+   },
+   {
+    "kind": "invoice",
+    "value": "HP-3318",
+    "context": "Halden Powders clad powders invoice"
+   },
+   {
+    "kind": "invoice",
+    "value": "HP-3402",
+    "context": "Halden Powders clad powders invoice"
+   },
+   {
+    "kind": "invoice",
+    "value": "SCS-77102",
+    "context": "Sheppey Composite Supplies bagging invoice"
+   },
+   {
+    "kind": "invoice",
+    "value": "CM-6140",
+    "context": "Calder Measurement strain gauges invoice"
+   },
+   {
+    "kind": "other",
+    "value": "TPL-PR-P1",
+    "context": "Project 1 record"
+   },
+   {
+    "kind": "other",
+    "value": "TPL-PR-P2",
+    "context": "Project 2 record"
+   },
+   {
+    "kind": "other",
+    "value": "TPL-PR-P3",
+    "context": "Project 3 record"
+   },
+   {
+    "kind": "other",
+    "value": "TPL-PR-P4",
+    "context": "Project 4 record"
+   },
+   {
+    "kind": "other",
+    "value": "TPL-RPT-P1-01",
+    "context": "Literature and product review chatter suppression"
+   },
+   {
+    "kind": "other",
+    "value": "TPL-RPT-P1-02",
+    "context": "Validation report project 1"
+   },
+   {
+    "kind": "other",
+    "value": "TPL-RPT-P2-01",
+    "context": "Literature review cladding on aluminium"
+   },
+   {
+    "kind": "other",
+    "value": "TPL-RPT-P2-02",
+    "context": "Demonstrator report project 2"
+   },
+   {
+    "kind": "other",
+    "value": "TPL-RPT-P3-01",
+    "context": "Literature review out-of-autoclave cure"
+   },
+   {
+    "kind": "other",
+    "value": "TPL-RPT-P3-02",
+    "context": "Confirmation report project 3"
+   },
+   {
+    "kind": "other",
+    "value": "TPL-RPT-P4-01",
+    "context": "Literature review residual stress and distortion"
+   },
+   {
+    "kind": "other",
+    "value": "TPL-RPT-P4-02",
+    "context": "Compensation report project 4"
+   },
+   {
+    "kind": "other",
+    "value": "TPL-DAT-P1-001",
+    "context": "Vibration logs and detection-time data"
+   },
+   {
+    "kind": "other",
+    "value": "TPL-DAT-P1-002",
+    "context": "Vibration logs and detection-time data"
+   },
+   {
+    "kind": "other",
+    "value": "TPL-DAT-P2-001",
+    "context": "Hardness traverses and dilution measurements"
+   },
+   {
+    "kind": "other",
+    "value": "TPL-DAT-P2-002",
+    "context": "Hardness traverses and metallography images"
+   },
+   {
+    "kind": "other",
+    "value": "TPL-DAT-P3-001",
+    "context": "Calorimetry and rheometry data"
+   },
+   {
+    "kind": "other",
+    "value": "TPL-DAT-P3-002",
+    "context": "Micro-CT reports"
+   },
+   {
+    "kind": "other",
+    "value": "TPL-DAT-P4-001",
+    "context": "Hole-drilling and CMM flatness data"
+   },
+   {
+    "kind": "other",
+    "value": "TPL-DAT-P4-002",
+    "context": "CMM flatness data and FE model files"
+   },
+   {
+    "kind": "other",
+    "value": "TPL-PAY-2023-24",
+    "context": "Payroll summary for S01 and S02"
+   }
+  ],
+  "projects": [
+   {
+    "name": "TPL-P1 \"TW-STABLE\" (Mechanical engineering): high-rate, stable machining of thin-walled titanium housings, with spindle speed varied under live vibration feedback",
+    "start": "2023-06",
+    "end": "2024-03",
+    "status": null
+   },
+   {
+    "name": "TPL-P2 \"CLAD-AL\" (Materials science): hard, crack-free laser-clad coatings laid directly onto aluminium bores",
+    "start": "2023-07",
+    "end": "2024-03",
+    "status": null
+   },
+   {
+    "name": "TPL-P3 \"OOA-VOID\" (Materials science): void content held below 1% in curved carbon-epoxy panels cured outside an autoclave",
+    "start": "2023-09",
+    "end": "2024-04",
+    "status": null
+   },
+   {
+    "name": "TPL-P4 \"FIX-COMP\" (Mechanical engineering): forecasting and offsetting residual-stress distortion in thin 7075-T7351 aluminium parts",
+    "start": "2023-09",
+    "end": "2024-05",
+    "status": null
+   }
+  ],
+  "grants_or_subsidies": [],
+  "contracted_out_by_customer": []
+ }
+}

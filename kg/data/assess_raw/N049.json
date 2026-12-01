@@ -1,0 +1,68 @@
+{
+ "cache_id": "N049",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "85f807859bfda699",
+ "created": "2026-12-01T04:14:18+0000",
+ "seconds": 8.5,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Software & AI. Accounting period: 2023-08-01 to 2024-07-31.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Project Kestrel: cross-jurisdictional regulatory change impact mapping\n[field_science_technology] Natural language processing and machine learning applied to legal and regulatory text\n[knowledge_at_start] At the start of the accounting period (August 2023), we had a working contract-analysis prototype (PRJ-CA-17) built on a fine-tuned open-source language model and a rules engine for clause classification. In July 2023 baseline testing on a 4,200-document internal corpus achieved 0.71 F1 for clause extraction but only 48% recall on obligations introduced by amendments across two or more instruments. Regulatory change tracking relied on keyword alerts and analyst triage; in a timed exercise, analysts took an average of 37 minutes per instrument to identify affected clauses, with high inter-analyst variance. Published legal retrieval benchmarks reported strong results on single-jurisdiction retrieval but did not provide a reliable method for mapping cross-jurisdictional amendments to specific contractual obligations. We had no validated approach for propagating a change in one regime (for example, an update to the UK money-laundering regulations) through to affected clauses in third-country supply contracts. The baseline was therefore a mixture of a prototype extractor and manual processes, with no integrated impact map.\n[advance_sought] The project sought to advance from the July 2023 baseline to a system that could, by the end of the period, process a set of regulatory instruments across three jurisdictions (UK, EU, Singapore) and produce an auditable impact map linking each material change to affected contract clauses. The specific advance was a capability to reach at least 85% recall on a held-out set of 300 manually curated novel obligations while maintaining precision at or above 0.80, and to reduce analyst review time for a 60-instrument batch from 37 minutes per instrument to under 12 minutes. We also sought a deterministic, versioned mapping layer that could reproduce the same clause-to-obligation links for a given instrument version, with an audit trail. The advance was not a general chatbot or a search interface; it was the combination of cross-jurisdictional obligation extraction, amendment propagation and reproducible impact mapping in one pipeline. Success would be demonstrated by benchmark runs on an independent labelled set and by a shadow-mode pilot with the compliance operations team.\n[uncertainties] At the outset it was uncertain whether a transformer-based extractor trained primarily on English contract language could generalise to EU and Singapore regulatory drafting without a large new labelled corpus, because the obligation phrasing and modality differ (for example, 'shall ensure' versus 'must take reasonable steps'). It was also unclear whether graph-based propagation of amendments could be made deterministic enough for audit when instruments reference each other through exceptions and transitional provisions. A further uncertainty was how to resolve the same legal entity or obligation concept when it appears under different identifiers across instruments without inflating false positives. Published work on legal named-entity recognition offered no clear guidance on cross-jurisdictional entity alignment at the precision we needed. Finally, we did not know whether the rule-evaluation engine could scale to a 100,000-clause corpus within the existing pipeline latency, because prior prototypes had only been tested on 4,200 documents. These uncertainties were technical and could not be resolved by reading standards or choosing an off-the-shelf product.\n[work_to_overcome_uncertainties] Work began in August 2023 with a hypothesis that a two-stage approach (obligation extraction followed by graph-based linking) would outperform a single end-to-end model. We built a labelled set of 1,100 obligations from UK and EU instruments by October 2023 and ran four extraction architectures; the best single-stage model reached 76% recall in November 2023 but precision fell to 0.68 when Singapore instruments were added. In January 2024 we introduced a jurisdiction-aware adapter layer and a deterministic rule evaluation pass, which improved recall to 82% but exposed non-deterministic ordering in the graph traversal. We reworked the traversal to use stable sorting and versioned edges by March 2024. A shadow-mode pilot in May 2024 on a 60-instrument batch showed analyst review time at 15 minutes per instrument, short of the 12-minute target. Specialist simulation and analysis software licences were used for stress-testing the rule-evaluation engine during Q3. A further iteration in June 2024 added entity alignment heuristics, taking recall to 86% and precision to 0.81 on the held-out set; the pilot time reduced to 13 minutes. R&D stopped in July 2024 when the pipeline met the recall and precision thresholds and the remaining work moved to production hardening."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "kkkOa7vyFZSDxN8P27XimQ8",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 1182,
+  "prompt_tokens": 1625,
+  "total_tokens": 2807,
+  "completion_tokens_details": {
+   "reasoning_tokens": 762,
+   "text_tokens": 420
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1625
+  }
+ },
+ "raw_content": "```json\n{\"projects\": [{\"index\": 0,\n  \"advance_type\": \"scientific_or_technological\",\n  \"advance_quote\": \"The specific advance was a capability to reach at least 85% recall on a held-out set of 300 manually curated novel obligations while maintaining precision at or above 0.80\",\n  \"uncertainty_type\": \"technological\",\n  \"uncertainty_quote\": \"At the outset it was uncertain whether a transformer-based extractor trained primarily on English contract language could generalise to EU and Singapore regulatory drafting without a large new labelled corpus\",\n  \"baseline_specificity\": \"specific\",\n  \"baseline_quote\": \"In July 2023 baseline testing on a 4,200-document internal corpus achieved 0.71 F1 for clause extraction but only 48% recall on obligations introduced by amendments across two or more instruments.\",\n  \"systematic_evidence\": \"strong\",\n  \"systematic_quote\": \"We built a labelled set of 1,100 obligations from UK and EU instruments by October 2023 and ran four extraction architectures; the best single-stage model reached 76% recall\",\n  \"third_party_integration\": false,\n  \"third_party_quote\": null,\n  \"customer_directed\": false,\n  \"customer_quote\": null,\n  \"continues_after_resolution\": false,\n  \"after_resolution_quote\": null,\n  \"resources\": [{\"item\": \"Specialist simulation and analysis software licences\",\n                 \"category\": \"software\",\n                 \"concern\": \"none\",\n                 \"quote\": \"Specialist simulation and analysis software licences were used for stress-testing the rule-evaluation engine during Q3.\"}],\n  \"summary\": \"The project aims to develop an NLP and graph-based pipeline to map regulatory amendments across multiple jurisdictions to impacted contractual obligations.\"}]}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "The specific advance was a capability to reach at least 85% recall on a held-out set of 300 manually curated novel obligations while maintaining precision at or above 0.80",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "At the outset it was uncertain whether a transformer-based extractor trained primarily on English contract language could generalise to EU and Singapore regulatory drafting without a large new labelled corpus",
+    "baseline_specificity": "specific",
+    "baseline_quote": "In July 2023 baseline testing on a 4,200-document internal corpus achieved 0.71 F1 for clause extraction but only 48% recall on obligations introduced by amendments across two or more instruments.",
+    "systematic_evidence": "strong",
+    "systematic_quote": "We built a labelled set of 1,100 obligations from UK and EU instruments by October 2023 and ran four extraction architectures; the best single-stage model reached 76% recall",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "Specialist simulation and analysis software licences",
+      "category": "software",
+      "concern": "none",
+      "quote": "Specialist simulation and analysis software licences were used for stress-testing the rule-evaluation engine during Q3."
+     }
+    ],
+    "summary": "The project aims to develop an NLP and graph-based pipeline to map regulatory amendments across multiple jurisdictions to impacted contractual obligations."
+   }
+  ]
+ }
+}

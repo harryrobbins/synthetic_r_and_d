@@ -1,0 +1,95 @@
+{
+ "projects": [
+  {
+   "index": 0,
+   "advance_type": "scientific_or_technological",
+   "advance_quote": "a per-zone occupancy probability at 15-minute resolution achieving F1 of at least 0.90 and a false-positive rate no higher than 15% over a 24-hour horizon",
+   "uncertainty_type": "technological",
+   "uncertainty_quote": "CO2 transport lag measured between 8 and 22 minutes in our pilot zones, depending on air-change rate, might impose a hard ceiling on detecting short vacancies",
+   "baseline_specificity": "specific",
+   "baseline_quote": "Published work on environmental-sensor occupancy detection reported F1 scores in the 0.70 to 0.82 range, predominantly on single-zone residential datasets sampled every minute.",
+   "systematic_evidence": "strong",
+   "systematic_quote": "We compared gradient-boosted trees on engineered features against a temporal convolutional network and a compact transformer over 6-hour windows, using leave-one-building-out cross-validation.",
+   "third_party_integration": false,
+   "third_party_quote": null,
+   "customer_directed": false,
+   "customer_quote": null,
+   "continues_after_resolution": false,
+   "after_resolution_quote": null,
+   "resources": [
+    {
+     "item": "reference-grade CO2 and PIR loggers",
+     "category": "equipment",
+     "concern": "none",
+     "quote": "instrumented three pilot sites (two offices and one mixed-use building) with reference-grade CO2 and PIR loggers and integrated door-counter exports"
+    }
+   ],
+   "summary": "The project aims to develop a sequence-modelling approach using multi-sensor environmental telemetry to infer commercial office zone occupancy at high accuracy without dense dedicated sensing."
+  },
+  {
+   "index": 1,
+   "advance_type": "scientific_or_technological",
+   "advance_quote": "The target was a 24-hour-ahead half-hourly electricity demand forecast achieving MAPE of 10% or better across the managed portfolio, together with a change-point detector",
+   "uncertainty_type": "technological",
+   "uncertainty_quote": "with whole-building half-hourly meters and only partial sub-metering, a chiller fault and an occupancy change can produce near-identical signatures.",
+   "baseline_specificity": "specific",
+   "baseline_quote": "Published methods for commercial building load forecasting reported MAPE of 6 to 12% using gradient boosting with sub-hourly weather inputs and complete sub-metering; most of our sites have neither",
+   "systematic_evidence": "strong",
+   "systematic_quote": "We compared a regularised degree-day model, gradient-boosted regression with weather and calendar features, and a global sequence model with building embeddings.",
+   "third_party_integration": false,
+   "third_party_quote": null,
+   "customer_directed": false,
+   "customer_quote": null,
+   "continues_after_resolution": false,
+   "after_resolution_quote": null,
+   "resources": [],
+   "summary": "The project aims to create a machine learning model to accurately forecast building energy demand and automatically attribute anomalous consumption deviations despite sparse telemetry."
+  },
+  {
+   "index": 2,
+   "advance_type": "scientific_or_technological",
+   "advance_quote": "We sought a bespoke gateway design delivering deterministic 5-second polling across 400 points, zero-loss store-and-forward for 72 hours, ingest latency at the 99th percentile of 1 second or less",
+   "uncertainty_type": "technological",
+   "uncertainty_quote": "whether BACnet devices from different manufacturers would sustain 5-second polling across 400 points without missed responses or firmware resets, and what back-off strategy would be needed",
+   "baseline_specificity": "specific",
+   "baseline_quote": "The vendor gateways we evaluated buffered for 2 to 4 hours and reordered readings on reconnect without indicating that they had done so.",
+   "systematic_evidence": "strong",
+   "systematic_quote": "We fuzz-tested network partitions from 30 seconds to 96 hours using a network emulator, and replayed captured Modbus and BACnet traffic to reproduce device-level timeouts.",
+   "third_party_integration": true,
+   "third_party_quote": "whether BACnet devices from different manufacturers would sustain 5-second polling across 400 points without missed responses or firmware resets",
+   "customer_directed": false,
+   "customer_quote": null,
+   "continues_after_resolution": false,
+   "after_resolution_quote": null,
+   "resources": [
+    {
+     "item": "Raspberry Pi 4 and industrial ARM boards",
+     "category": "equipment",
+     "concern": "none",
+     "quote": "built prototype gateways on a Raspberry Pi 4 and an industrial ARM board with 512 MB RAM and ran them against two live sites"
+    }
+   ],
+   "summary": "The project aims to engineer an edge gateway capable of deterministic high-frequency BMS telemetry polling and lossless long-duration buffering under strict hardware memory constraints."
+  },
+  {
+   "index": 3,
+   "advance_type": "scientific_or_technological",
+   "advance_quote": "a closed-loop setpoint recommendation service delivering at least a 12% reduction in gas consumption against the weather-normalised baseline while keeping predicted mean vote within plus or minus 0.5",
+   "uncertainty_type": "technological",
+   "uncertainty_quote": "whether thermal models could be fitted per zone from 6 to 10 weeks of data with the excitation available under normal operation, or whether we would need to inject setpoint perturbations",
+   "baseline_specificity": "specific",
+   "baseline_quote": "Published work on model-predictive control for commercial buildings reports savings of 10 to 25%, but typically assumes detailed building models, full BMS write access and dense comfort sensing",
+   "systematic_evidence": "strong",
+   "systematic_quote": "identified resistance-capacitance models per zone using grey-box parameter estimation and validated them against held-out weeks, rejecting 9 of 34 zones where prediction error exceeded 1.2 degrees Celsius",
+   "third_party_integration": false,
+   "third_party_quote": null,
+   "customer_directed": false,
+   "customer_quote": null,
+   "continues_after_resolution": false,
+   "after_resolution_quote": null,
+   "resources": [],
+   "summary": "The project aims to develop a model-predictive control service for HVAC setpoint optimisation using grey-box thermal modelling derived from sparse operational data while guaranteeing occupant comfort."
+  }
+ ],
+ "_unverified": 0
+}

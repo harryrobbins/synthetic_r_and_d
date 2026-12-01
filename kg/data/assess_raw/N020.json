@@ -1,0 +1,80 @@
+{
+ "cache_id": "N020",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "3b7285b6c5e29390",
+ "created": "2026-12-01T04:13:34+0000",
+ "seconds": 14.9,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Automotive & transport. Accounting period: 2023-11-01 to 2024-10-31.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Thermal management integration for modular EV battery packs\n[field_science_technology] Mechanical engineering, particularly thermal management and structural integration of lithium-ion battery packs for commercial electric vehicles.\n[knowledge_at_start] At the start of the project in November 2023, Kestrel Automotive Systems Ltd had extensive experience in automotive mechanical design but limited knowledge of battery pack thermal management for commercial electric vehicles. Industry-standard packs typically use indirect liquid cooling with aluminium cold plates, but published data indicated that cell-to-cell temperature variation can exceed 5°C under high-load duty cycles, accelerating degradation. No readily available solution existed for a modular pack architecture that could accommodate different cell formats while maintaining thermal uniformity. The team understood the principles of heat transfer and fluid dynamics, but the specific interaction between coolant flow distribution, pack structural stiffness and cell expansion was not well characterised. Existing computational models were based on steady-state assumptions and did not capture transient heat generation during fast charging. The company had not previously designed a production-intent battery pack, so the baseline performance of its proposed modular concept was unproven. The project therefore sought to establish a robust baseline through simulation and bench testing before committing to detailed design.\n[advance_sought] The project sought to achieve an appreciable advance in the thermal and structural performance of modular battery packs for commercial electric vehicles. The target was to develop a pack architecture that maintained cell temperature uniformity within ±2°C across all modules under a 2C continuous discharge and a 30-minute fast charge from 20% to 80% state of charge. This represented a significant improvement over the baseline, where temperature variation of 5–8°C was typical. In addition, the design was required to reduce pack mass by at least 12% compared with the company's previous steel-intensive prototype while maintaining torsional stiffness above 8 kNm/deg. The advance was not merely incremental: it required a novel integration of coolant channels directly into the structural composite floor, eliminating separate cold plates. The company also aimed to demonstrate that the modular concept could be assembled with standard automotive tooling and validated through a full-scale physical prototype by the end of the accounting period. Success would provide an industry-leading platform for the next generation of electric commercial vehicles.\n[uncertainties] The principal technical uncertainty was whether a composite floor with integrated coolant channels could provide sufficient heat transfer while maintaining structural integrity. It was not known whether the channel geometry that achieved the target temperature uniformity would introduce excessive pressure drop, leading to excessive pump power consumption. Furthermore, the interaction between the coolant fluid, the composite laminate and the battery cells under thermal cycling was poorly understood; published literature on similar architectures was limited to small-format cells and low flow rates. A second uncertainty was whether the modular interface between adjacent packs could maintain sealing integrity under repeated assembly and disassembly. The team also lacked validated simulation methods to predict transient thermal behaviour during fast charging, so the required coolant flow rate and channel dimensions could not be determined analytically. These uncertainties could not be resolved through routine engineering or reference to existing standards; they required a dedicated programme of simulation, bench testing and prototype validation.\n[work_to_overcome_uncertainties] Work commenced in November 2023 with a series of computational fluid dynamics (CFD) simulations using a fictionalised solver, ThermoFlow v4.2, to evaluate five coolant channel geometries. By January 2024, the team had identified that a serpentine channel with variable cross-section offered the best compromise between heat transfer and pressure drop, but predicted temperature uniformity was still ±3.5°C, outside the target. A first physical test rig, built in February 2024, used a 12-cell module with embedded thermocouples and a controlled coolant loop. Initial results showed a hot spot near the module centre, with a temperature variation of 6.2°C at 2C discharge; the cause was maldistribution in the inlet manifold. In March 2024, the manifold was redesigned with a tapered plenum, which reduced variation to 2.8°C. Further iterations in April and May 2024 refined the channel depth and flow rate, achieving 1.9°C uniformity by 14 June 2024. Structural testing of the composite floor revealed delamination at the channel edges after 500 thermal cycles, leading to a revised layup and adhesive specification. By September 2024, a full-scale prototype passed both thermal and structural targets. R&D stopped in October 2024 when the design was frozen and routine production engineering began."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "X0kOa_CVKOb6nsEP6bXr-Q0",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 2328,
+  "prompt_tokens": 1547,
+  "total_tokens": 3875,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1775,
+   "text_tokens": 553
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1547
+  }
+ },
+ "raw_content": "```json\n{\n  \"projects\": [\n    {\n      \"index\": 0,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"The project sought to achieve an appreciable advance in the thermal and structural performance of modular battery packs for commercial electric vehicles.\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"The principal technical uncertainty was whether a composite floor with integrated coolant channels could provide sufficient heat transfer while maintaining structural integrity.\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"Industry-standard packs typically use indirect liquid cooling with aluminium cold plates, but published data indicated that cell-to-cell temperature variation can exceed 5°C under high-load duty cycles\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"Work commenced in November 2023 with a series of computational fluid dynamics (CFD) simulations using a fictionalised solver, ThermoFlow v4.2, to evaluate five coolant channel geometries.\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [\n        {\n          \"item\": \"ThermoFlow v4.2 CFD solver\",\n          \"category\": \"software\",\n          \"concern\": \"none\",\n          \"quote\": \"computational fluid dynamics (CFD) simulations using a fictionalised solver, ThermoFlow v4.2, to evaluate five coolant channel geometries.\"\n        },\n        {\n          \"item\": \"12-cell module test rig\",\n          \"category\": \"consumables\",\n          \"concern\": \"none\",\n          \"quote\": \"A first physical test rig, built in February 2024, used a 12-cell module with embedded thermocouples and a controlled coolant loop.\"\n        },\n        {\n          \"item\": \"Full-scale prototype\",\n          \"category\": \"consumables\",\n          \"concern\": \"none\",\n          \"quote\": \"By September 2024, a full-scale prototype passed both thermal and structural targets.\"\n        }\n      ],\n      \"summary\": \"The project aims to develop a modular commercial EV battery pack architecture integrating coolant channels directly into a structural composite floor to improve thermal uniformity and reduce weight.\"\n    }\n  ]\n}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "The project sought to achieve an appreciable advance in the thermal and structural performance of modular battery packs for commercial electric vehicles.",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "The principal technical uncertainty was whether a composite floor with integrated coolant channels could provide sufficient heat transfer while maintaining structural integrity.",
+    "baseline_specificity": "specific",
+    "baseline_quote": "Industry-standard packs typically use indirect liquid cooling with aluminium cold plates, but published data indicated that cell-to-cell temperature variation can exceed 5°C under high-load duty cycles",
+    "systematic_evidence": "strong",
+    "systematic_quote": "Work commenced in November 2023 with a series of computational fluid dynamics (CFD) simulations using a fictionalised solver, ThermoFlow v4.2, to evaluate five coolant channel geometries.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "ThermoFlow v4.2 CFD solver",
+      "category": "software",
+      "concern": "none",
+      "quote": "computational fluid dynamics (CFD) simulations using a fictionalised solver, ThermoFlow v4.2, to evaluate five coolant channel geometries."
+     },
+     {
+      "item": "12-cell module test rig",
+      "category": "consumables",
+      "concern": "none",
+      "quote": "A first physical test rig, built in February 2024, used a 12-cell module with embedded thermocouples and a controlled coolant loop."
+     },
+     {
+      "item": "Full-scale prototype",
+      "category": "consumables",
+      "concern": "none",
+      "quote": "By September 2024, a full-scale prototype passed both thermal and structural targets."
+     }
+    ],
+    "summary": "The project aims to develop a modular commercial EV battery pack architecture integrating coolant channels directly into a structural composite floor to improve thermal uniformity and reduce weight."
+   }
+  ]
+ }
+}

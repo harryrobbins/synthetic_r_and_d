@@ -1,0 +1,61 @@
+{
+ "cache_id": "L010v2",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "44d44c1a17cd03e5",
+ "created": "2026-12-01T04:16:44+0000",
+ "seconds": 5.8,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Pharmaceuticals & biotech. Accounting period: 2024-04-01 to 2025-03-31.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: AMBIENT-HS lyophilised room-temperature-stable immunoassay conjugate reagent\n[field_science_technology] Biotechnology: formulating and freeze-drying antibody-fragment-enzyme conjugates for in-vitro diagnostics.\n[knowledge_at_start] Enzyme-labelled antibody reagents for immunoassays currently reach the market either as liquids or as freeze-dried cakes, and both need storage at 2–8°C. The usual stabilisers are sugars (sucrose, trehalose), bulking agents (mannitol), buffers (phosphate, histidine, Tris) and polysorbate 20 surfactant. These methods are thoroughly documented for single enzymes and whole antibodies. Tarrowmere's existing reagent, built on a conventional sucrose-mannitol-phosphate mix, loses more than 35% of its signal after six weeks at 40°C and so relies on a cold chain. Neither a commercial reagent nor a published formulation was located that keeps the covalently linked nanobody-alkaline phosphatase conjugate the Company uses stable at 25°C for a year.\n[advance_sought] The aim is a freeze-dried, single-vial nanobody-enzyme conjugate reagent that keeps at least 90% of its starting specific signal and binding after a year at 25°C and 60% relative humidity, shows a vial-to-vial coefficient of variation under 8%, and reconstitutes in under 60 seconds. That would let the high-sensitivity troponin I assay ship and sit on shelves without refrigeration. The result would move forward general knowledge of how covalent nanobody-enzyme conjugates are formulated, rather than amounting to a refinement of one product alone.\n[uncertainties] (1) Whether any glass-forming excipient mix could stop the conjugate aggregating through primary and secondary drying, given the hydrophobic linker and the low glass transition of the frozen concentrate. (2) Whether a freeze-drying cycle of workable length could be built that stays below collapse temperature while reaching residual moisture under 1.5%. (3) Whether shelf-to-shelf vial variability could be pulled below 8%. (4) Whether accelerated-temperature stability data would forecast real-time behaviour at 25°C, given the conjugate's sensitivity to moisture. A competent professional could not settle these from existing knowledge.\n[work_to_overcome_uncertainties] Between April 2024 and March 2025 the Company carried out three formulation iterations using designed experiments (April to November 2024), thermal characterisation by differential scanning calorimetry and freeze-drying microscopy (June 2024), a controlled-nucleation freeze-drying study (November 2024) and a three-lot stability study (from December 2024). A binary trehalose-dextran 40 glass with histidine buffer and low-moisture stoppers (formulation TBL-F7) retained 93.4% of signal at 12 weeks at 25°C and 60% relative humidity, with a vial-to-vial CV of 6.1%. Twelve-month real-time data will complete after the end of the period."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "JkoOa-yiENWH28oPtLTAmAw",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 676,
+  "prompt_tokens": 1265,
+  "total_tokens": 1941,
+  "completion_tokens_details": {
+   "reasoning_tokens": 360,
+   "text_tokens": 316
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1265
+  }
+ },
+ "raw_content": "```json\n{\"projects\": [{\"index\": 0,\n  \"advance_type\": \"scientific_or_technological\", \"advance_quote\": \"The result would move forward general knowledge of how covalent nanobody-enzyme conjugates are formulated, rather than amounting to a refinement of one product alone.\",\n  \"uncertainty_type\": \"technological\", \"uncertainty_quote\": \"Whether any glass-forming excipient mix could stop the conjugate aggregating through primary and secondary drying, given the hydrophobic linker and the low glass transition\",\n  \"baseline_specificity\": \"specific\", \"baseline_quote\": \"Neither a commercial reagent nor a published formulation was located that keeps the covalently linked nanobody-alkaline phosphatase conjugate the Company uses stable at 25°C for a year.\",\n  \"systematic_evidence\": \"strong\", \"systematic_quote\": \"carried out three formulation iterations using designed experiments (April to November 2024), thermal characterisation by differential scanning calorimetry and freeze-drying microscopy\",\n  \"third_party_integration\": false, \"third_party_quote\": null,\n  \"customer_directed\": false, \"customer_quote\": null,\n  \"continues_after_resolution\": false, \"after_resolution_quote\": null,\n  \"resources\": [],\n  \"summary\": \"The project aims to develop a lyophilised nanobody-alkaline phosphatase conjugate formulation that maintains diagnostic stability and performance at room temperature for up to a year.\"}]}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "The result would move forward general knowledge of how covalent nanobody-enzyme conjugates are formulated, rather than amounting to a refinement of one product alone.",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "Whether any glass-forming excipient mix could stop the conjugate aggregating through primary and secondary drying, given the hydrophobic linker and the low glass transition",
+    "baseline_specificity": "specific",
+    "baseline_quote": "Neither a commercial reagent nor a published formulation was located that keeps the covalently linked nanobody-alkaline phosphatase conjugate the Company uses stable at 25°C for a year.",
+    "systematic_evidence": "strong",
+    "systematic_quote": "carried out three formulation iterations using designed experiments (April to November 2024), thermal characterisation by differential scanning calorimetry and freeze-drying microscopy",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [],
+    "summary": "The project aims to develop a lyophilised nanobody-alkaline phosphatase conjugate formulation that maintains diagnostic stability and performance at room temperature for up to a year."
+   }
+  ]
+ }
+}

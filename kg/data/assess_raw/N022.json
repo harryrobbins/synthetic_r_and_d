@@ -1,0 +1,132 @@
+{
+ "cache_id": "N022",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "50d869bc0dc22e70",
+ "created": "2026-12-01T04:13:40+0000",
+ "seconds": 19.2,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Energy & clean tech. Accounting period: 2023-05-01 to 2024-04-30.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Retrofit sorption thermal battery for domestic heat pumps\n[field_science_technology] Energy engineering; sorption thermal storage and heat pump integration\n[knowledge_at_start] At the outset in April 2023, domestic thermal storage was dominated by sensible water cylinders and a small number of phase-change units. Published manufacturer data for phase-change stores indicated usable volumetric densities of around 45 to 55 kWh/m³, with discharge temperatures falling below 45°C after roughly 20 minutes at a 3 kW draw. Our own bench work in February 2023 on a zeolite–water pair had achieved 38 kWh/m³ and 14 minutes of useful discharge. We understood that sorption storage could raise density, but we had no reliable data for retrofit-sized units operating on a domestic heat-pump circuit. The baseline was therefore a measured 38 kWh/m³ and a discharge profile that would not meet a typical UK heating season without a significant buffer.\n[advance_sought] The project sought a step change in usable volumetric energy density for a retrofit sorption store, from the 38 kWh/m³ baseline to a target of 90 kWh/m³, while maintaining a delivery temperature above 50°C for at least 40 minutes at a 3 kW draw. We also set a target of 500 charge–discharge cycles with less than 10% degradation in capacity. This represented a capability gap of more than twofold in density and a materially longer useful discharge period than the phase-change and sensible stores we had tested. Success would allow a store to fit within the footprint of a standard 210-litre cylinder cupboard while reducing the need for supplementary immersion heating on cold days.\n[uncertainties] The principal technical uncertainty lay in how the selected sorption pair would behave under part-load operation and the humidity range found in UK dwellings. We did not know whether heat and mass transfer through a 150 mm diameter bed could be maintained without pressure drops that exceeded the fan budget. There was also uncertainty around the risk of salt migration and corrosion of the aluminium heat exchanger over repeated cycles. These were not matters that could be resolved by reference to published data alone, because the available literature covered larger industrial beds rather than compact retrofit units. We needed to establish whether the bed design could deliver the target density without unacceptable parasitic loads.\n[work_to_overcome_uncertainties] Work began in May 2023 with the design and build of a bench-scale sorption store and an automated charge–discharge rig. We ran a test matrix across three bed geometries and two sorption pairs between June and September 2023, recording 14 complete cycles. Early results in July showed pressure drops above the fan budget, so we redesigned the distributor plate and repeated the tests in August. A second iteration in October improved discharge stability but still fell short of the 50°C target at minute 40. We integrated the revised bed with a commercial air-source heat pump in January and February 2024 and ran 22 further cycles. The design was frozen in March 2024, after which routine validation and preparation for field trials began.\n\n### Project 1: Grid-support inverter control for clustered heat pumps\n[field_science_technology] Electrical engineering; power electronics and grid-interactive control\n[knowledge_at_start] In November 2023 we reviewed the behaviour of our existing heat-pump inverter under simulated grid disturbances. The unit used a conventional unity-power-factor control scheme and recovered from a 20% voltage dip in around 120 ms, with no intentional ride-through. G99 requirements for small-scale embedded generation were understood in general terms, but our product was a load rather than a generator and the applicable fault ride-through behaviour for a cluster of heat pumps was not well defined in our test data. We had no grid simulator on site and had previously relied on a 3 kW programmable supply, which could not reproduce the impedance and harmonic conditions of a weak network. The baseline was therefore a 120 ms recovery and no controlled reactive power capability.\n[advance_sought] The project aimed to give the heat-pump controller active grid-support capability, targeting fault ride-through for at least 500 ms, continuous reactive power capability between 0.9 leading and 0.9 lagging power factor, and current total harmonic distortion below 5%. We also sought stable operation at a short-circuit ratio of 2.5, which was beyond the capability of the existing control scheme. The advance was measurable against the November 2023 baseline of 120 ms recovery and unity-power-factor operation. Achieving these targets would allow a cluster of heat pumps to remain connected during network disturbances and to provide reactive support without additional hardware.\n[uncertainties] The main uncertainty was how the compressor inverter would interact with grid impedance at low short-circuit ratios, particularly whether the current-limiting strategy would remain stable during a voltage dip. We did not know whether the existing sensorless islanding detection would nuisance-trip under weak-grid conditions or whether the control loop could maintain harmonic performance while providing reactive current. There was also uncertainty around the thermal behaviour of the inverter during repeated ride-through events. These were not questions that could be answered from datasheets or standard test reports, because the combination of a modulating compressor load and a weak network was not covered by the published G99 test regimes available to us.\n[work_to_overcome_uncertainties] Between December 2023 and March 2024 we designed a new control layer and built a test rig. As part of the R&D work we specified and purchased a 30 kW bidirectional grid simulator, delivered on 12 January 2024, together with a 12-channel power analyser. The simulator allowed us to reproduce weak-grid conditions down to a short-circuit ratio of 2.5. We ran 40 fault scenarios and iterated the current-limiting strategy three times. A first attempt in February caused overcurrent trips at 0.8 power factor; a revised feed-forward term resolved this in March. The control design was fixed at the end of March 2024 and routine type-testing began in April.\n\n### Project 2: Electrochemical corrosion sensor for sorption store brine\n[field_science_technology] Electrochemistry; electrochemical impedance sensors for corrosion monitoring\n[knowledge_at_start] At the start of this project in January 2024, corrosion monitoring in our sorption store relied on periodic sampling and visual inspection of test coupons. We had no continuous method for detecting changes in the lithium chloride brine at 80°C. A literature review suggested that electrochemical impedance spectroscopy could be used, but the available probes were bench-top instruments unsuited to continuous immersion in concentrated brine. Our own preliminary tests in December 2023 with a commercial laboratory probe showed signal drift of around 15% over 48 hours. The baseline was therefore a manual monthly coupon check with no real-time indication of corrosion rate.\n[advance_sought] The project sought a continuous electrochemical sensor capable of detecting a 10 ppm change in chloride concentration in lithium chloride brine at 80°C, with drift below 5% over 500 hours and a form factor suitable for the store's brine loop. The baseline of monthly coupon inspection gave no dynamic measurement and could not resolve changes occurring over days. We also targeted a sensor that would survive 500 thermal cycles between 40°C and 80°C without seal failure. The measurable advance was therefore a shift from offline, monthly inspection to continuous detection at the 10 ppm level, with a stability target that would allow the sensor to be used for control rather than simple alarm indication.\n[uncertainties] The main uncertainty was whether a stable reference electrode could be maintained in concentrated lithium chloride at 80°C, and whether fouling of the sensing electrodes would mask the corrosion signal. We did not know if the impedance response could be translated into a corrosion rate without frequent recalibration. There was also uncertainty about the effect of thermal cycling on the electrode seal and on the reference junction potential. These issues could not be resolved from manufacturer data because no off-the-shelf sensor existed for this environment, and the published corrosion studies we reviewed used diluted brines at much lower temperatures than the store's operating range.\n[work_to_overcome_uncertainties] Work started in January 2024 with a screen of four electrode materials and two reference systems. We built 12 prototype sensors and tested them in a recirculating brine loop at 60°C and 80°C between February and April 2024. The first prototypes in February showed seal leakage after 100 hours; a revised compression seal was tested in March. A second iteration in April reduced drift to around 6% over 300 hours. We also developed a calibration routine using known corrosion rates from coupon weight loss. The sensor design was frozen in April 2024 and the project moved to routine endurance testing."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "YUkOa72IC5iTxN8P2vqq-Qg",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 3051,
+  "prompt_tokens": 2522,
+  "total_tokens": 5573,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1621,
+   "text_tokens": 1430
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 2522
+  }
+ },
+ "raw_content": "```json\n{\n  \"projects\": [\n    {\n      \"index\": 0,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"sought a step change in usable volumetric energy density for a retrofit sorption store, from the 38 kWh/m³ baseline to a target of 90 kWh/m³\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"We did not know whether heat and mass transfer through a 150 mm diameter bed could be maintained without pressure drops that exceeded the fan budget.\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"Our own bench work in February 2023 on a zeolite–water pair had achieved 38 kWh/m³ and 14 minutes of useful discharge.\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"We ran a test matrix across three bed geometries and two sorption pairs between June and September 2023, recording 14 complete cycles.\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": true,\n      \"after_resolution_quote\": \"The design was frozen in March 2024, after which routine validation and preparation for field trials began.\",\n      \"resources\": [\n        {\n          \"item\": \"Bench-scale sorption store and automated charge–discharge rig\",\n          \"category\": \"equipment\",\n          \"concern\": \"none\",\n          \"quote\": \"design and build of a bench-scale sorption store and an automated charge–discharge rig.\"\n        },\n        {\n          \"item\": \"Commercial air-source heat pump\",\n          \"category\": \"equipment\",\n          \"concern\": \"none\",\n          \"quote\": \"integrated the revised bed with a commercial air-source heat pump in January and February 2024\"\n        }\n      ],\n      \"summary\": \"The project aims to develop a high-density, compact sorption thermal battery to provide domestic heat pump storage that fits standard cylinder cupboard dimensions.\"\n    },\n    {\n      \"index\": 1,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"aimed to give the heat-pump controller active grid-support capability, targeting fault ride-through for at least 500 ms, continuous reactive power capability\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"The main uncertainty was how the compressor inverter would interact with grid impedance at low short-circuit ratios, particularly whether the current-limiting strategy would remain stable\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"The unit used a conventional unity-power-factor control scheme and recovered from a 20% voltage dip in around 120 ms, with no intentional ride-through.\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"We ran 40 fault scenarios and iterated the current-limiting strategy three times. A first attempt in February caused overcurrent trips\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": true,\n      \"after_resolution_quote\": \"The control design was fixed at the end of March 2024 and routine type-testing began in April.\",\n      \"resources\": [\n        {\n          \"item\": \"30 kW bidirectional grid simulator\",\n          \"category\": \"equipment\",\n          \"concern\": \"capital_asset\",\n          \"quote\": \"specified and purchased a 30 kW bidirectional grid simulator, delivered on 12 January 2024\"\n        },\n        {\n          \"item\": \"12-channel power analyser\",\n          \"category\": \"equipment\",\n          \"concern\": \"capital_asset\",\n          \"quote\": \"purchased a 30 kW bidirectional grid simulator, delivered on 12 January 2024, together with a 12-channel power analyser.\"\n        }\n      ],\n      \"summary\": \"The project aims to create an advanced inverter control system allowing clustered heat pumps to provide active fault ride-through and reactive power support on weak electrical grids.\"\n    },\n    {\n      \"index\": 2,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"sought a continuous electrochemical sensor capable of detecting a 10 ppm change in chloride concentration in lithium chloride brine at 80°C\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"The main uncertainty was whether a stable reference electrode could be maintained in concentrated lithium chloride at 80°C, and whether fouling of the sensing electrodes would mask the corrosion signal.\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"Our own preliminary tests in December 2023 with a commercial laboratory probe showed signal drift of around 15% over 48 hours.\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"We built 12 prototype sensors and tested them in a recirculating brine loop at 60°C and 80°C between February and April 2024.\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": true,\n      \"after_resolution_quote\": \"The sensor design was frozen in April 2024 and the project moved to routine endurance testing.\",\n      \"resources\": [\n        {\n          \"item\": \"12 prototype sensors\",\n          \"category\": \"consumables\",\n          \"concern\": \"none\",\n          \"quote\": \"We built 12 prototype sensors and tested them in a recirculating brine loop at 60°C and 80°C between February and April 2024.\"\n        }\n      ],\n      \"summary\": \"The project aims to engineer an in-line electrochemical impedance sensor for real-time corrosion monitoring in hot, concentrated lithium chloride brine loops.\"\n    }\n  ]\n}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "sought a step change in usable volumetric energy density for a retrofit sorption store, from the 38 kWh/m³ baseline to a target of 90 kWh/m³",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "We did not know whether heat and mass transfer through a 150 mm diameter bed could be maintained without pressure drops that exceeded the fan budget.",
+    "baseline_specificity": "specific",
+    "baseline_quote": "Our own bench work in February 2023 on a zeolite–water pair had achieved 38 kWh/m³ and 14 minutes of useful discharge.",
+    "systematic_evidence": "strong",
+    "systematic_quote": "We ran a test matrix across three bed geometries and two sorption pairs between June and September 2023, recording 14 complete cycles.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": true,
+    "after_resolution_quote": "The design was frozen in March 2024, after which routine validation and preparation for field trials began.",
+    "resources": [
+     {
+      "item": "Bench-scale sorption store and automated charge–discharge rig",
+      "category": "equipment",
+      "concern": "none",
+      "quote": "design and build of a bench-scale sorption store and an automated charge–discharge rig."
+     },
+     {
+      "item": "Commercial air-source heat pump",
+      "category": "equipment",
+      "concern": "none",
+      "quote": "integrated the revised bed with a commercial air-source heat pump in January and February 2024"
+     }
+    ],
+    "summary": "The project aims to develop a high-density, compact sorption thermal battery to provide domestic heat pump storage that fits standard cylinder cupboard dimensions."
+   },
+   {
+    "index": 1,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "aimed to give the heat-pump controller active grid-support capability, targeting fault ride-through for at least 500 ms, continuous reactive power capability",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "The main uncertainty was how the compressor inverter would interact with grid impedance at low short-circuit ratios, particularly whether the current-limiting strategy would remain stable",
+    "baseline_specificity": "specific",
+    "baseline_quote": "The unit used a conventional unity-power-factor control scheme and recovered from a 20% voltage dip in around 120 ms, with no intentional ride-through.",
+    "systematic_evidence": "strong",
+    "systematic_quote": "We ran 40 fault scenarios and iterated the current-limiting strategy three times. A first attempt in February caused overcurrent trips",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": true,
+    "after_resolution_quote": "The control design was fixed at the end of March 2024 and routine type-testing began in April.",
+    "resources": [
+     {
+      "item": "30 kW bidirectional grid simulator",
+      "category": "equipment",
+      "concern": "capital_asset",
+      "quote": "specified and purchased a 30 kW bidirectional grid simulator, delivered on 12 January 2024"
+     },
+     {
+      "item": "12-channel power analyser",
+      "category": "equipment",
+      "concern": "capital_asset",
+      "quote": "purchased a 30 kW bidirectional grid simulator, delivered on 12 January 2024, together with a 12-channel power analyser."
+     }
+    ],
+    "summary": "The project aims to create an advanced inverter control system allowing clustered heat pumps to provide active fault ride-through and reactive power support on weak electrical grids."
+   },
+   {
+    "index": 2,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "sought a continuous electrochemical sensor capable of detecting a 10 ppm change in chloride concentration in lithium chloride brine at 80°C",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "The main uncertainty was whether a stable reference electrode could be maintained in concentrated lithium chloride at 80°C, and whether fouling of the sensing electrodes would mask the corrosion signal.",
+    "baseline_specificity": "specific",
+    "baseline_quote": "Our own preliminary tests in December 2023 with a commercial laboratory probe showed signal drift of around 15% over 48 hours.",
+    "systematic_evidence": "strong",
+    "systematic_quote": "We built 12 prototype sensors and tested them in a recirculating brine loop at 60°C and 80°C between February and April 2024.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": true,
+    "after_resolution_quote": "The sensor design was frozen in April 2024 and the project moved to routine endurance testing.",
+    "resources": [
+     {
+      "item": "12 prototype sensors",
+      "category": "consumables",
+      "concern": "none",
+      "quote": "We built 12 prototype sensors and tested them in a recirculating brine loop at 60°C and 80°C between February and April 2024."
+     }
+    ],
+    "summary": "The project aims to engineer an in-line electrochemical impedance sensor for real-time corrosion monitoring in hot, concentrated lithium chloride brine loops."
+   }
+  ]
+ }
+}

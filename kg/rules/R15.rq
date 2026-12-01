@@ -1,0 +1,24 @@
+# @id R15
+# @title A cost described in the narrative is not claimed
+# @challenge Underclaim
+# @severity 1
+# @usecase Q6
+# @legal CTA 2009 ss.1123-1126A (qualifying categories)
+# @ask Whether the described cost was incurred; it may be added by amendment if it qualifies.
+# @explain The text describes a qualifying resource (for example consumables or cloud computing used in the experiments) but nothing is claimed in that category. Possibly an underclaim; possibly the description is not accurate.
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+INSERT {
+  ?f a rdt:Finding ; rdt:rule <https://rdtax.example/id/rule/R15> ; rdt:aboutClaim ?cl ; rdt:message ?msg .
+  ?f rdt:aboutProject ?p ; rdt:evidence ?r .
+}
+WHERE {
+  ?cl rdt:claimId ?cid ; rdt:hasProject ?p ; rdt:periodStart ?ps . ?p rdt:mentionsResource ?r ; rdfs:label ?pl .
+  ?r rdt:concern "none" ; rdt:category ?rc ; rdt:item ?it ; rdt:quote ?q .
+  VALUES (?rc ?cc) { ("consumables" "consumables") ("software" "software") ("data_cloud" "cloud_computing") ("epw" "externally_provided_workers") ("subcontract" "contracted_out_rd") }
+  ?cl rdt:hasCostLine ?line . ?line rdt:category ?cc ; rdt:amount 0.0 .
+  FILTER(?rc != "data_cloud" || ?ps >= "2023-04-01"^^xsd:date)
+  BIND(CONCAT("'", ?pl, "': ", ?it, " is described but £0 is claimed for ", REPLACE(?cc, "_", " "), ".") AS ?msg)
+  BIND(IRI(CONCAT("https://rdtax.example/id/finding/R15/", ?cid, "/", MD5(STR(?r)))) AS ?f)
+}

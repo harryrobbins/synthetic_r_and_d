@@ -1,0 +1,16 @@
+# @title Same work claimed twice
+# @question Is this R&D, or these people, also claimed by another company?
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+# For each project, the closest projects in other companies' claims (embedding of baseline, advance, uncertainties
+# and work), whether their periods overlap and whether the companies are linked by other evidence.
+SELECT ?project ?pname ?ocid ?ocompany ?opname ?score ?pct ?overlap ?linked WHERE {
+  $claim rdt:hasProject ?p ; rdt:claimant ?co ; rdt:periodStart ?s1 ; rdt:periodEnd ?e1 . ?p rdfs:label ?pname ; rdt:projectIndex ?project .
+  ?ln rdt:method "embedding-project" ; rdt:source ?p ; rdt:target ?p2 ; rdt:score ?score ; rdt:percentile ?pct ; rdt:crossCompany true .
+  ?oc rdt:hasProject ?p2 ; rdt:claimId ?ocid ; rdt:claimant ?co2 ; rdt:periodStart ?s2 ; rdt:periodEnd ?e2 . ?co2 rdfs:label ?ocompany . ?p2 rdfs:label ?opname .
+  BIND(?s1 <= ?e2 && ?s2 <= ?e1 AS ?overlap)
+  BIND(EXISTS { ?co rdt:linkedCompany ?co2 } AS ?linked)
+  FILTER(?score >= 0.45)
+}
+ORDER BY ?project DESC(?score)

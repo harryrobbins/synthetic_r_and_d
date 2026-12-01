@@ -1,0 +1,86 @@
+{
+ "cache_id": "N012",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "104f871c8068f807",
+ "created": "2026-12-01T04:13:19+0000",
+ "seconds": 12.9,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Energy & clean tech. Accounting period: 2024-03-01 to 2025-02-28.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Adaptive defrost control for HX5 cold-climate heat pump\n[field_science_technology] Heat pump control engineering, refrigerant-side sensing and reverse-cycle defrost scheduling\n[knowledge_at_start] At 1 March 2024 the team reviewed BS EN 14511-3:2018 and EN 14825:2022 and the incumbent HX5 defrost algorithm. The baseline controller used a fixed 45-minute maximum interval and a 7-minute reverse-cycle defrost once coil temperature fell below −8 °C; in our own 2023 lab logs it lost 18–23% of heating capacity between defrosts at 2 °C dry-bulb/1 °C wet-bulb and imposed a 14% seasonal defrost energy penalty at 87% relative humidity. Published frost-growth correlations for louvered fins were derived for dry coils and did not cover the wet, draining conditions of a UK retrofit. The existing controller had no humidity input, no frost-onset prediction and no adaptive termination; it relied on a fixed timeout after the reversing valve switched. We had two HX5 test units, a calibrated psychrometric chamber and a 2023 baseline dataset from 38 defrost cycles. The open question was whether a low-cost sensor set could predict frost onset and terminate defrost earlier without leaving residual frost.\n[advance_sought] The advance sought was a controller that cuts the defrost energy penalty from 14% to below 7% of seasonal space heating energy at 2 °C/87% RH, while holding 95% of nominal heating capacity between defrosts and keeping supply-temperature deviation below 0.5 K. At the start, no commercial controller in the HX5 class combined humidity, coil-temperature rate-of-change and adaptive termination; the measurable capability gap was therefore a 3–5 minute earlier frost-onset prediction and a reverse-cycle defrost of 3 minutes or less with less than 2% residual frost. We set acceptance criteria: at least 90% correct defrost triggers over 100 cycles; no more than two false triggers per 24 hours; and no compressor trip at −5 °C ambient. The target was not a general product improvement but a specific control law that could be demonstrated on the two instrumented units and then transferred to the HX7 platform. Success would be a repeatable test result, not a market claim.\n[uncertainties] At the outset we could not readily resolve three technical uncertainties. First, whether a fin-mounted thermistor plus a heated capacitive humidity sensor could predict frost onset 3–5 minutes before coil saturation, because the incumbent algorithm used only return-air temperature and published correlations assumed dry fins; the risk was that wet fins would give false positives at 6–8 °C and 70–80% RH. Second, whether a 3-minute reverse-cycle defrost would clear residual frost without oil migration or compressor trip, since the manufacturer’s 7-minute cycle had been set to protect the compressor and we had no data on shorter cycles at low ambient. Third, whether the controller could distinguish frost from drainage-pan ice during recovery, because pan ice mimics a cold coil and could cause repeated defrosts. These were not commercial uncertainties: we had a test chamber and a route to certification, but the sensor physics and the defrost termination criterion could only be established by experiment.\n[work_to_overcome_uncertainties] Work started 4 March 2024. Hypothesis H1—coil-to-air ΔT alone predicts frost—failed in May: at 6 °C/70% RH it produced 6 false defrosts in 10 hours. We switched to H2, adding dT/dt and humidity; the June chamber run achieved 82% correct prediction at 2 °C/87% RH but still gave 3 false triggers in 10 hours. In August we built a −2 °C to 8 °C wind-tunnel rig and found a 2.5-minute reverse cycle left 12% residual frost; a 30-second compressor-off pause before reversal reduced this to below 2% by 12 September. The October field trial failed when the humidity sensor condensed at 0 °C, causing 9 false triggers; we replaced it with a heated capacitive element on 4 November. The January 2025 algorithm used a 3-minute reverse cycle with 45-second pause and adaptive termination. R&D stopped on 14 February 2025 when the acceptance criteria were met on 112 cycles; routine integration, certification and HX7 transfer began 17 February 2025."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "UkkOa42tK8fjkdUPvZvo0Ao",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 1824,
+  "prompt_tokens": 1600,
+  "total_tokens": 3424,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1171,
+   "text_tokens": 653
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1600
+  }
+ },
+ "raw_content": "```json\n{\n  \"projects\": [\n    {\n      \"index\": 0,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"The advance sought was a controller that cuts the defrost energy penalty from 14% to below 7% of seasonal space heating energy at 2 °C/87% RH\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"whether a fin-mounted thermistor plus a heated capacitive humidity sensor could predict frost onset 3–5 minutes before coil saturation, because the incumbent algorithm used only return-air temperature\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"The baseline controller used a fixed 45-minute maximum interval and a 7-minute reverse-cycle defrost once coil temperature fell below −8 °C; in our own 2023 lab logs it lost 18–23%\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"Hypothesis H1—coil-to-air ΔT alone predicts frost—failed in May: at 6 °C/70% RH it produced 6 false defrosts in 10 hours. We switched to H2\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [\n        {\n          \"item\": \"HX5 test units\",\n          \"category\": \"consumables\",\n          \"concern\": \"none\",\n          \"quote\": \"We had two HX5 test units, a calibrated psychrometric chamber and a 2023 baseline dataset\"\n        },\n        {\n          \"item\": \"Calibrated psychrometric chamber\",\n          \"category\": \"equipment\",\n          \"concern\": \"none\",\n          \"quote\": \"We had two HX5 test units, a calibrated psychrometric chamber and a 2023 baseline dataset\"\n        },\n        {\n          \"item\": \"Wind-tunnel rig\",\n          \"category\": \"equipment\",\n          \"concern\": \"none\",\n          \"quote\": \"In August we built a −2 °C to 8 °C wind-tunnel rig and found a 2.5-minute reverse cycle left 12% residual frost\"\n        },\n        {\n          \"item\": \"Heated capacitive humidity sensor element\",\n          \"category\": \"consumables\",\n          \"concern\": \"none\",\n          \"quote\": \"we replaced it with a heated capacitive element on 4 November.\"\n        }\n      ],\n      \"summary\": \"The project aims to develop an adaptive defrost control algorithm using multi-sensor inputs to halve defrost energy penalties in cold-climate heat pumps.\"\n    }\n  ]\n}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "The advance sought was a controller that cuts the defrost energy penalty from 14% to below 7% of seasonal space heating energy at 2 °C/87% RH",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "whether a fin-mounted thermistor plus a heated capacitive humidity sensor could predict frost onset 3–5 minutes before coil saturation, because the incumbent algorithm used only return-air temperature",
+    "baseline_specificity": "specific",
+    "baseline_quote": "The baseline controller used a fixed 45-minute maximum interval and a 7-minute reverse-cycle defrost once coil temperature fell below −8 °C; in our own 2023 lab logs it lost 18–23%",
+    "systematic_evidence": "strong",
+    "systematic_quote": "Hypothesis H1—coil-to-air ΔT alone predicts frost—failed in May: at 6 °C/70% RH it produced 6 false defrosts in 10 hours. We switched to H2",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "HX5 test units",
+      "category": "consumables",
+      "concern": "none",
+      "quote": "We had two HX5 test units, a calibrated psychrometric chamber and a 2023 baseline dataset"
+     },
+     {
+      "item": "Calibrated psychrometric chamber",
+      "category": "equipment",
+      "concern": "none",
+      "quote": "We had two HX5 test units, a calibrated psychrometric chamber and a 2023 baseline dataset"
+     },
+     {
+      "item": "Wind-tunnel rig",
+      "category": "equipment",
+      "concern": "none",
+      "quote": "In August we built a −2 °C to 8 °C wind-tunnel rig and found a 2.5-minute reverse cycle left 12% residual frost"
+     },
+     {
+      "item": "Heated capacitive humidity sensor element",
+      "category": "consumables",
+      "concern": "none",
+      "quote": "we replaced it with a heated capacitive element on 4 November."
+     }
+    ],
+    "summary": "The project aims to develop an adaptive defrost control algorithm using multi-sensor inputs to halve defrost energy penalties in cold-climate heat pumps."
+   }
+  ]
+ }
+}

@@ -1,0 +1,21 @@
+# @id R09
+# @title Advance described in commercial, product or design terms
+# @challenge NotRD
+# @severity 2
+# @usecase Q4
+# @legal CTA 2010 s.1138; DSIT Guidelines paras 6-9 and 15A (advance in science or technology), paras 28(a)-(b), 37, 42-43 (commercial and aesthetic work is not R&D)
+# @ask A statement of the scientific or technological advance sought, separate from the product or business goal.
+# @explain Machine reading of the advance-sought statement: the improvement is to a product, a business outcome or a user experience rather than to scientific or technological knowledge or capability.
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+INSERT {
+  ?f a rdt:Finding ; rdt:rule <https://rdtax.example/id/rule/R09> ; rdt:aboutClaim ?cl ; rdt:message ?msg .
+  ?f rdt:aboutProject ?p ; rdt:evidence ?a .
+}
+WHERE {
+  ?cl rdt:claimId ?cid ; rdt:hasProject ?p . ?p rdt:hasAssessment ?a ; rdfs:label ?pl .
+  ?a rdt:advanceType ?t . FILTER(?t IN ("commercial_or_product","aesthetic_or_ux")) OPTIONAL { ?a rdt:advanceQuote ?q }
+  BIND(CONCAT("'", ?pl, "': advance reads as ", REPLACE(?t, "_", " "), COALESCE(CONCAT(" - \"", ?q, "\""), "")) AS ?msg)
+  BIND(IRI(CONCAT("https://rdtax.example/id/finding/R09/", ?cid, "/", MD5(STR(?p)))) AS ?f)
+}

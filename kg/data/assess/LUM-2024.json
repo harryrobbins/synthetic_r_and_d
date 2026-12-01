@@ -1,0 +1,319 @@
+{
+ "projects": [
+  {
+   "index": 0,
+   "advance_type": "scientific_or_technological",
+   "advance_quote": "The advance sought was a multi-chiplet inference accelerator architecture that sustains a materially higher fraction of peak HBM bandwidth during autoregressive decode than published accelerators achieve",
+   "uncertainty_type": "technological",
+   "uncertainty_quote": "The first uncertainty was how to restructure the on-chip network so that eight compute chiplets do not saturate it. Traffic from weight streaming, KV-cache reads and cache coherence interact",
+   "baseline_specificity": "specific",
+   "baseline_quote": "CAIRN-1 simulation achieved 68% sustained bandwidth efficiency with up to four compute chiplets. That figure rested on two components developed in FY2023",
+   "systematic_evidence": "strong",
+   "systematic_quote": "In August 2023 the team traced saturation in simulation across five to eight compute chiplets and established the mechanism: weight and KV traffic converged on the same central links",
+   "third_party_integration": false,
+   "third_party_quote": null,
+   "customer_directed": false,
+   "customer_quote": null,
+   "continues_after_resolution": false,
+   "after_resolution_quote": null,
+   "resources": [
+    {
+     "item": "Architecture and design leads",
+     "category": "staff",
+     "concern": "none",
+     "quote": "Dr Helena Strand and Dr Chidi Anyanwu framed the FY2024 work."
+    },
+    {
+     "item": "Compute-chiplet test vehicle",
+     "category": "consumables",
+     "concern": "none",
+     "quote": "compute-chiplet test vehicle, containing two compute chiplets and one HBM3 stack, was taped out in December 2023."
+    }
+   ],
+   "summary": "The project aims to develop a multi-chiplet inference accelerator architecture that achieves high sustained HBM bandwidth efficiency during LLM autoregressive decode without network saturation."
+  },
+  {
+   "index": 1,
+   "advance_type": "scientific_or_technological",
+   "advance_quote": "The advance sought was a directory-based coherence protocol valid for a fabric of up to eight chiplets that could be shown, rather than asserted, to be free of deadlock.",
+   "uncertainty_type": "technological",
+   "uncertainty_quote": "Whether a proof could scale to eight dies was genuinely uncertain, since state-space growth had confined earlier checks to four dies.",
+   "baseline_specificity": "specific",
+   "baseline_quote": "It used distributed home nodes, with directory state held across chiplets rather than in a single central home, and had been evaluated in cycle-accurate simulation at up to eight dies",
+   "systematic_evidence": "strong",
+   "systematic_quote": "In August 2023 Dr Chidi Anyanwu's team revised the protocol to place request, snoop and data traffic on three separate virtual channels with credit reservation",
+   "third_party_integration": false,
+   "third_party_quote": null,
+   "customer_directed": false,
+   "customer_quote": null,
+   "continues_after_resolution": false,
+   "after_resolution_quote": null,
+   "resources": [
+    {
+     "item": "Protocol design and formal verification engineers",
+     "category": "staff",
+     "concern": "none",
+     "quote": "In October 2023 Dr Mei-Lin Zhou completed a formal proof of deadlock freedom using a parametrised abstraction"
+    },
+    {
+     "item": "Silicon test vehicle dies",
+     "category": "consumables",
+     "concern": "none",
+     "quote": "a two-die implementation ran on the CAIRN-1 compute-chiplet test vehicle and operated correctly over 10^11 transactions"
+    }
+   ],
+   "summary": "The project aims to develop and formally verify a deadlock-free directory-based cache coherence protocol across an eight-chiplet fabric with bounded latency and bandwidth overhead."
+  },
+  {
+   "index": 2,
+   "advance_type": "scientific_or_technological",
+   "advance_quote": "The project sought to establish, by building and measuring it, that a single datapath could execute block-scaled FP4, FP6 and FP8 arithmetic at the full throughput of CAIRN's FP8-only inference pipeline",
+   "uncertainty_type": "technological",
+   "uncertainty_quote": "The first was whether block-scale handling could be built into the datapath without loss of throughput. Under the specification every thirty-two operands share one eight-bit exponent-only scale",
+   "baseline_specificity": "specific",
+   "baseline_quote": "The industry microscaling specification published in September 2023 set out block-scaled formats in which thirty-two values share one eight-bit power-of-two scale",
+   "systematic_evidence": "strong",
+   "systematic_quote": "By October 2023 the team had completed an MX datapath with block-scale alignment placed at the input of the multiplier array, and the first estimate put its area 8 per cent above",
+   "third_party_integration": false,
+   "third_party_quote": null,
+   "customer_directed": false,
+   "customer_quote": null,
+   "continues_after_resolution": false,
+   "after_resolution_quote": null,
+   "resources": [
+    {
+     "item": "Lead Numerics Architect and programme lead",
+     "category": "staff",
+     "concern": "none",
+     "quote": "Work began in September 2023, immediately after publication of the microscaling specification, under Dr Ruth Abernethy as Lead Numerics Architect with Dr Helena Strand as programme lead."
+    },
+    {
+     "item": "Compute-chiplet test vehicle silicon",
+     "category": "consumables",
+     "concern": "none",
+     "quote": "The datapath was included in the CAIRN-1 compute-chiplet test vehicle, the first CAIRN compute chiplet committed to silicon, which taped out in December 2023"
+    }
+   ],
+   "summary": "The project aims to design and validate in silicon a matrix datapath supporting block-scaled FP4, FP6, and FP8 arithmetic at full FP8 throughput while evaluating model accuracy."
+  },
+  {
+   "index": 3,
+   "advance_type": "scientific_or_technological",
+   "advance_quote": "The advance sought was a small transformer executing entirely on a digital edge NPU, in integer arithmetic, at accuracy and efficiency that made host offload unnecessary.",
+   "uncertainty_type": "technological",
+   "uncertainty_quote": "It was not established whether a table of practical size, refined with range-dependent segmentation, could bring the aggregate loss below 0.5% without an unacceptable increase in on-chip memory",
+   "baseline_specificity": "specific",
+   "baseline_quote": "ORRERY-2, the previous generation, achieved 8.3 TOPS/W on convolutional networks but only 9% utilisation on vision transformers, because softmax and layer normalisation were offloaded to the host CPU",
+   "systematic_evidence": "strong",
+   "systematic_quote": "In July 2023 Dr Ruth Abernethy and the numerics team refined the softmax lookup table, replacing uniform segmentation with range-dependent segments that allocated resolution to the large-magnitude inputs",
+   "third_party_integration": false,
+   "third_party_quote": null,
+   "customer_directed": false,
+   "customer_quote": null,
+   "continues_after_resolution": false,
+   "after_resolution_quote": null,
+   "resources": [
+    {
+     "item": "Numerics and chip bring-up engineering staff",
+     "category": "staff",
+     "concern": "none",
+     "quote": "Silicon returned and was brought up in November 2023 under Dr Joaquim Ferreira, who served as competent professional for the project"
+    },
+    {
+     "item": "ORRERY-3 test chip fabrication",
+     "category": "consumables",
+     "concern": "none",
+     "quote": "The ORRERY-3 test chip was taped out in August 2023. Silicon returned and was brought up in November 2023"
+    }
+   ],
+   "summary": "The project aims to create an edge NPU executing small transformer models entirely in integer arithmetic without host offload while achieving target accuracy and energy efficiency."
+  },
+  {
+   "index": 4,
+   "advance_type": "scientific_or_technological",
+   "advance_quote": "The advance sought was a compiler capability for large-model inference across chiplets in which partitioning decisions are made against a contention-aware cost model and then lowered to microscaling low-precision formats",
+   "uncertainty_type": "technological",
+   "uncertainty_quote": "A chiplet link carries weight traffic, KV-cache traffic and coherence traffic whose interactions are non-linear: two flows that are each tolerable alone can contend severely when they overlap",
+   "baseline_specificity": "specific",
+   "baseline_quote": "The FY2023 partitioner under-predicted die-to-die contention by about 30% and over-used tensor parallelism across dies, so plans that looked efficient in the cost model did not survive",
+   "systematic_evidence": "strong",
+   "systematic_quote": "The work began in September 2023 with a flow-overlap contention model that represented concurrent weight, KV and coherence flows on each chiplet link.",
+   "third_party_integration": false,
+   "third_party_quote": null,
+   "customer_directed": false,
+   "customer_quote": null,
+   "continues_after_resolution": false,
+   "after_resolution_quote": null,
+   "resources": [
+    {
+     "item": "Compiler, architecture, and numerics staff",
+     "category": "staff",
+     "concern": "none",
+     "quote": "For the FOXGLOVE team led by Dr Benedikt Aldous, with Dr Helena Strand's CAIRN architecture group and Dr Ruth Abernethy's numerics group"
+    }
+   ],
+   "summary": "The project aims to develop a contention-aware compiler cost model and lowering path to partition large transformer models across chiplets with microscaling low-precision formats."
+  },
+  {
+   "index": 5,
+   "advance_type": "scientific_or_technological",
+   "advance_quote": "The advance sought was a standard-package organic-substrate die-to-die physical interface operating at 16 GT/s per lane at an energy cost below 0.5 pJ/bit",
+   "uncertainty_type": "technological",
+   "uncertainty_quote": "The question was whether the canceller would reduce the crosstalk contribution sufficiently at 16 GT/s across the process window, or whether residual crosstalk would keep the eye closed on some lanes.",
+   "baseline_specificity": "specific",
+   "baseline_quote": "Lumarch's first PHY silicon, measured before the FY2024 phase, reached 12 GT/s at 0.44 pJ/bit. At 16 GT/s the eye closed.",
+   "systematic_evidence": "strong",
+   "systematic_quote": "In September 2023 the team, led by Dr Chidi Anyanwu with Dr Pawel Grabowski responsible for the high-speed mixed-signal measurements, measured 30 parts at rates from 12 to 17 GT/s.",
+   "third_party_integration": false,
+   "third_party_quote": null,
+   "customer_directed": false,
+   "customer_quote": null,
+   "continues_after_resolution": false,
+   "after_resolution_quote": null,
+   "resources": [
+    {
+     "item": "Interconnect and mixed-signal design engineering staff",
+     "category": "staff",
+     "concern": "none",
+     "quote": "In September 2023 the team, led by Dr Chidi Anyanwu with Dr Pawel Grabowski responsible for the high-speed mixed-signal measurements"
+    },
+    {
+     "item": "Second test chip silicon parts",
+     "category": "consumables",
+     "concern": "none",
+     "quote": "The FY2024 phase began with the second test chip taped out in April 2023 and returned for measurement."
+    }
+   ],
+   "summary": "The project aims to design and validate an organic-substrate die-to-die physical interface operating at 16 GT/s per lane below 0.5 pJ/bit with low bit error rate and UCIe compliance."
+  },
+  {
+   "index": 6,
+   "advance_type": "scientific_or_technological",
+   "advance_quote": "The advance sought was a threefold increase in CAIRN's on-chip SRAM capacity by hybrid-bonded stacking, achieved without a thermal or power-delivery penalty that would negate the benefit",
+   "uncertainty_type": "technological",
+   "uncertainty_quote": "The governing quantity is the thermal resistance of the hybrid-bonded interface under high heat flux, together with the effective through-plane conductivity of the thinned SRAM die and its backside stack.",
+   "baseline_specificity": "specific",
+   "baseline_quote": "Products already in the market had used it to place a 64 MB SRAM cache die directly on a CPU compute die, and conference papers from 3D integration consortia described bonded test structures",
+   "systematic_evidence": "strong",
+   "systematic_quote": "In March 2024 a thermal test vehicle was assembled in which the compute die was replaced by a heater die reproducing the CAIRN power map, bonded to a thinned SRAM die",
+   "third_party_integration": false,
+   "third_party_quote": null,
+   "customer_directed": false,
+   "customer_quote": null,
+   "continues_after_resolution": false,
+   "after_resolution_quote": null,
+   "resources": [
+    {
+     "item": "Thermal, interconnect, and memory subsystem leads",
+     "category": "staff",
+     "concern": "none",
+     "quote": "Work began in October 2023 under Dr Stefan Brandauer, with Dr Chidi Anyanwu as CANTILEVER lead and Dr Kojo Amankwah responsible for the memory subsystem."
+    },
+    {
+     "item": "Thermal test vehicle assemblies",
+     "category": "consumables",
+     "concern": "none",
+     "quote": "In March 2024 a thermal test vehicle was assembled in which the compute die was replaced by a heater die"
+    }
+   ],
+   "summary": "The project aims to achieve a threefold increase in on-chip SRAM capacity via hybrid-bonded 3D stacking on high-power inference compute dies while managing thermal hotspots and power delivery."
+  },
+  {
+   "index": 7,
+   "advance_type": "scientific_or_technological",
+   "advance_quote": "The advance sought in the FY2024 phase was a masked lattice post-quantum accelerator whose protection could be demonstrated on silicon rather than inferred from a programmable fabric",
+   "uncertainty_type": "technological",
+   "uncertainty_quote": "In an ASIC, hazard glitches on reconvergent combinational paths can combine shares of a secret within a single clock cycle, producing first-order leakage that is invisible in the FPGA mapping",
+   "baseline_specificity": "specific",
+   "baseline_quote": "That masked implementation had shown no first-order leakage at 10 million traces on FPGA, occupied 2.35x the area of the unmasked design and preserved constant-time rejection sampling",
+   "systematic_evidence": "strong",
+   "systematic_quote": "In November 2023 the returned test chip was measured on the bench using test-vector leakage assessment at 50 million traces, five times the depth of the FY2023 FPGA campaign.",
+   "third_party_integration": false,
+   "third_party_quote": null,
+   "customer_directed": false,
+   "customer_quote": null,
+   "continues_after_resolution": false,
+   "after_resolution_quote": null,
+   "resources": [
+    {
+     "item": "Hardware security and verification leads",
+     "category": "staff",
+     "concern": "none",
+     "quote": "In September 2023 the team, led by Dr Ailsa Mackintosh with Dr Mei-Lin Zhou directing verification, ran the masked datapath"
+    },
+    {
+     "item": "Returned test chip silicon",
+     "category": "consumables",
+     "concern": "none",
+     "quote": "In November 2023 the returned test chip was measured on the bench using test-vector leakage assessment"
+    },
+    {
+     "item": "FPGA prototyping boards",
+     "category": "equipment",
+     "concern": "none",
+     "quote": "In June 2024 implementation on FPGA began and remained in progress at the year end"
+    }
+   ],
+   "summary": "The project aims to develop a masked, constant-time lattice post-quantum cryptography hardware accelerator demonstrating side-channel resistance on silicon and compact higher-order masking."
+  },
+  {
+   "index": 8,
+   "advance_type": "scientific_or_technological",
+   "advance_quote": "The project sought a hardware memory subsystem for CAIRN inference accelerators that would make long-context decoding practical at high batch by paging and compressing the KV cache in hardware.",
+   "uncertainty_type": "technological",
+   "uncertainty_quote": "A decode step is memory-bound and every additional lookup sits on the critical path. The project could not deduce from published software paging what the lookup latency would be",
+   "baseline_specificity": "specific",
+   "baseline_quote": "Published software paging work in 2023 had demonstrated virtual-memory-style allocation of KV blocks on GPUs, reducing fragmentation and allowing non-contiguous sequences to share a pool of pages.",
+   "systematic_evidence": "strong",
+   "systematic_quote": "In October 2023 Dr Kojo Amankwah's team had designed a hardware page table in that path, with per-sequence page directories, a translation cache for recently used pages",
+   "third_party_integration": false,
+   "third_party_quote": null,
+   "customer_directed": false,
+   "customer_quote": null,
+   "continues_after_resolution": false,
+   "after_resolution_quote": null,
+   "resources": [
+    {
+     "item": "Memory subsystem, architecture, and numerics staff",
+     "category": "staff",
+     "concern": "none",
+     "quote": "Dr Kojo Amankwah, Dr Helena Strand and Dr Ruth Abernethy treated these as hypotheses to be tested by simulation and benchmark"
+    }
+   ],
+   "summary": "The project aims to design a hardware memory subsystem combining low-overhead KV-cache paging and fine-grained 4-bit compression for long-context transformer inference."
+  },
+  {
+   "index": 9,
+   "advance_type": "scientific_or_technological",
+   "advance_quote": "The advance sought in this phase was a mutual attestation and runtime root of trust operating between dies inside a single package rather than between boards or servers",
+   "uncertainty_type": "technological",
+   "uncertainty_quote": "Compromise models for such keys in a multi-die package were untested. A competent professional could reason about them at a whiteboard, but could not conclude without building the scheme",
+   "baseline_specificity": "specific",
+   "baseline_quote": "The FY2023 BASTION emulation achieved boot attestation of a multi-die configuration in 4 ms, and runtime re-attestation in 3 ms using public-key operations",
+   "systematic_evidence": "strong",
+   "systematic_quote": "Silicon work followed in April 2024, when boot attestation was run on the CAIRN-1 compute-chiplet test vehicle and completed in 3.6 ms against the 5 ms target",
+   "third_party_integration": false,
+   "third_party_quote": null,
+   "customer_directed": false,
+   "customer_quote": null,
+   "continues_after_resolution": false,
+   "after_resolution_quote": null,
+   "resources": [
+    {
+     "item": "Interconnect and security staff",
+     "category": "staff",
+     "concern": "none",
+     "quote": "In May 2024 Dr Chidi Anyanwu's interconnect work characterised link interference during attestation, measuring overhead under 0.1% of bandwidth"
+    },
+    {
+     "item": "Silicon test vehicle dies",
+     "category": "consumables",
+     "concern": "none",
+     "quote": "Silicon work followed in April 2024, when boot attestation was run on the CAIRN-1 compute-chiplet test vehicle"
+    }
+   ],
+   "summary": "The project aims to develop a mutual attestation and runtime root-of-trust scheme for multi-chiplet in-package architectures with fast re-attestation and minimal die-to-die link interference."
+  }
+ ],
+ "_unverified": 0
+}

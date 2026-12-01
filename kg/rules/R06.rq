@@ -1,0 +1,26 @@
+# @id R06
+# @title The same person is claimed for more than 100% of their time
+# @challenge DoubleCounting
+# @severity 3
+# @usecase Q3
+# @legal CTA 2009 s.1124(2)-(4) (only the "appropriate proportion" of a worker's costs qualifies); CIRD84000
+# @ask Timesheets for the named people from every company that claims them, for the overlapping months.
+# @explain Across claims by different companies for overlapping periods, the R&D shares of one named person (the companies are linked by other evidence, so it is the same person, not a namesake) add up to more than their whole working time.
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+INSERT {
+  ?f a rdt:Finding ; rdt:rule <https://rdtax.example/id/rule/R06> ; rdt:aboutClaim ?cl ; rdt:message ?msg .
+  ?f rdt:evidence ?p ; rdt:relatedClaim ?cl2 .
+}
+WHERE {
+  ?cl rdt:claimId ?cid ; rdt:claimant ?co ; rdt:periodStart ?s1 ; rdt:periodEnd ?e1 ; rdt:hasStaffAllocation ?a1 .
+  ?a1 rdt:worker ?p ; rdt:rdShare ?x1 .
+  ?cl2 rdt:claimant ?co2 ; rdt:periodStart ?s2 ; rdt:periodEnd ?e2 ; rdt:hasStaffAllocation ?a2 ; rdt:claimId ?cid2 .
+  ?a2 rdt:worker ?p ; rdt:rdShare ?x2 .
+  ?co rdt:linkedCompany ?co2 .
+  FILTER(?co != ?co2 && ?s1 <= ?e2 && ?s2 <= ?e1 && ?x1 + ?x2 > 1.0)
+  ?p rdfs:label ?pl . ?co2 rdfs:label ?co2l .
+  BIND(CONCAT(?pl, ": ", STR(xsd:integer(ROUND(?x1*100))), "% here and ", STR(xsd:integer(ROUND(?x2*100))), "% at ", ?co2l, " (", ?cid2, "), ", STR(xsd:integer(ROUND((?x1+?x2)*100))), "% in total.") AS ?msg)
+  BIND(IRI(CONCAT("https://rdtax.example/id/finding/R06/", ?cid, "/", MD5(STR(CONCAT(STR(?p), STR(?cl2)))))) AS ?f)
+}

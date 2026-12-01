@@ -1,0 +1,68 @@
+{
+ "cache_id": "N096",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "d5c5ce07145a1460",
+ "created": "2026-12-01T04:15:54+0000",
+ "seconds": 16.8,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Software & AI. Accounting period: 2025-01-01 to 2025-12-31.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Anomaly detection engine for encrypted endpoint telemetry\n[field_science_technology] Applied machine learning and network traffic analysis for endpoint cyber security\n[knowledge_at_start] At 6 January 2025 Vantrell's endpoint detection stack combined signature rules, static threshold alerts and a supervised malware classifier trained on labelled command-and-control flows. Published endpoint detection and response benchmarks describe false-positive rates that degrade sharply beyond a few hundred monitored hosts, and standard flow features discard payload-derived indicators once TLS 1.3 is in use. Isolation forests, robust covariance estimators and sequence autoencoders are well documented, but their published evaluations rest largely on unencrypted benchmark traffic or host sets of a few dozen machines. On 12 December 2024 the team measured the existing rule set across a 60-host laboratory range: 38 alerts per host per week, of which 11% were triaged as genuine, and no coverage of beaconing confined to encrypted sessions. The team held a validated supervised baseline for known families but no method for unsupervised detection of novel beaconing and host-to-host lateral movement across TLS 1.3.\n[advance_sought] The project pursued a measurable capability: detection of novel command-and-control beaconing and host-to-host lateral movement inside TLS 1.3 sessions without decrypting payloads. The quantified targets were at least 85% recall on a curated 40-host pilot range, no more than 0.5 false positives per endpoint per day, and p95 scoring latency under 250 ms on a 5,000-event-per-second stream. The detector also had to hold calibration for 30 days without retraining and emit, for every alert, an evidence bundle that a tier-one analyst could action without access to decrypted content. No published combination of flow metadata, JA4-style fingerprints, certificate attributes and timing features had been shown to meet those limits on an estate resembling Vantrell's. The advance sought was a calibrated, operational detection pipeline for encrypted endpoint telemetry with quantified detection and latency thresholds, rather than a research prototype.\n[uncertainties] It was uncertain whether flow-level features retained enough discriminating signal once TLS 1.3 padding, connection multiplexing and CDN fronting were present; published results conflicted, and Vantrell held no labelled corpus of novel attacks from which to estimate achievable recall. It was unknown whether one unsupervised model could generalise across Windows, Linux and container endpoints without per-platform tuning, since the earlier supervised classifier had needed separate feature sets for each. Operational calibration was a third open question: whether drift in benign traffic would push the false-positive rate past the pilot threshold inside a 30-day window, and whether an evidence bundle could be produced at all without storing payload content. None of these could be settled by literature review or vendor comparison, because the traffic mix, endpoint estate and privacy constraints were specific to Vantrell's pilot customers.\n[work_to_overcome_uncertainties] Work started on 20 January 2025 with capture of benign and red-team traffic from a 40-host range, yielding 2.3 million labelled flows by 14 March. The team built a feature store over flow timing, packet-size distributions, TLS fingerprints and certificate metadata, then benchmarked isolation forest, robust covariance and a sequence autoencoder. The first autoencoder, trained on 18 March, collapsed onto a trivial threshold and missed 62% of beaconing cases; root-cause analysis showed the loss was dominated by bulk transfer sessions. A contrastive objective introduced on 22 April raised recall to 71% but produced 2.1 false positives per endpoint per day. Per-platform normalisation and a drift monitor were added from 9 June, giving 86% recall at 0.4 false positives per endpoint per day by 18 August. A 30-day shadow pilot ran from 2 September to 1 October. R&D ended on 17 October 2025; the work that followed was routine hardening, interface integration and documentation."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "6UkOa9OoJbP7xs0PrPODgQk",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 2088,
+  "prompt_tokens": 1466,
+  "total_tokens": 3554,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1656,
+   "text_tokens": 432
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1466
+  }
+ },
+ "raw_content": "```json\n{\"projects\": [{\"index\": 0,\n  \"advance_type\": \"scientific_or_technological\",\n  \"advance_quote\": \"The project pursued a measurable capability: detection of novel command-and-control beaconing and host-to-host lateral movement inside TLS 1.3 sessions without decrypting payloads.\",\n  \"uncertainty_type\": \"technological\",\n  \"uncertainty_quote\": \"It was uncertain whether flow-level features retained enough discriminating signal once TLS 1.3 padding, connection multiplexing and CDN fronting were present; published results conflicted\",\n  \"baseline_specificity\": \"specific\",\n  \"baseline_quote\": \"On 12 December 2024 the team measured the existing rule set across a 60-host laboratory range: 38 alerts per host per week, of which 11% were triaged as genuine\",\n  \"systematic_evidence\": \"strong\",\n  \"systematic_quote\": \"The first autoencoder, trained on 18 March, collapsed onto a trivial threshold and missed 62% of beaconing cases; root-cause analysis showed the loss was dominated by bulk transfer sessions.\",\n  \"third_party_integration\": false,\n  \"third_party_quote\": null,\n  \"customer_directed\": false,\n  \"customer_quote\": null,\n  \"continues_after_resolution\": false,\n  \"after_resolution_quote\": null,\n  \"resources\": [\n    {\n      \"item\": \"Internal technical team\",\n      \"category\": \"staff\",\n      \"concern\": \"none\",\n      \"quote\": \"The team built a feature store over flow timing, packet-size distributions, TLS fingerprints and certificate metadata\"\n    }\n  ],\n  \"summary\": \"The project aims to develop an unsupervised anomaly detection engine capable of identifying novel command-and-control beaconing and lateral movement in encrypted TLS 1.3 endpoint traffic without decrypting payloads.\"}]}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "The project pursued a measurable capability: detection of novel command-and-control beaconing and host-to-host lateral movement inside TLS 1.3 sessions without decrypting payloads.",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "It was uncertain whether flow-level features retained enough discriminating signal once TLS 1.3 padding, connection multiplexing and CDN fronting were present; published results conflicted",
+    "baseline_specificity": "specific",
+    "baseline_quote": "On 12 December 2024 the team measured the existing rule set across a 60-host laboratory range: 38 alerts per host per week, of which 11% were triaged as genuine",
+    "systematic_evidence": "strong",
+    "systematic_quote": "The first autoencoder, trained on 18 March, collapsed onto a trivial threshold and missed 62% of beaconing cases; root-cause analysis showed the loss was dominated by bulk transfer sessions.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "Internal technical team",
+      "category": "staff",
+      "concern": "none",
+      "quote": "The team built a feature store over flow timing, packet-size distributions, TLS fingerprints and certificate metadata"
+     }
+    ],
+    "summary": "The project aims to develop an unsupervised anomaly detection engine capable of identifying novel command-and-control beaconing and lateral movement in encrypted TLS 1.3 endpoint traffic without decrypting payloads."
+   }
+  ]
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "cache_id": "N033",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "f21219bd4f4c1d06",
+ "created": "2026-12-01T04:14:23+0000",
+ "seconds": 43.4,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Software & AI. Accounting period: 2024-12-01 to 2025-11-30.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Brindlewick Halo AI Energy Optimisation Programme\n[field_science_technology] Computer science, machine learning and IoT sensor fusion for commercial building energy management\n[knowledge_at_start] At the start of the programme in December 2024, our team had a working prototype of a building telemetry dashboard and experience integrating Modbus and MQTT sensors across a small portfolio. Commercial building energy management was dominated by rule-based BMS scheduling and static setpoints; published building-services guidance offered general control strategies but no open, validated method for combining occupancy, weather and sub-metered energy data into a single optimisation loop. Vendor platforms we reviewed used proprietary algorithms and typically reported single-digit to low-double-digit savings in controlled pilots, but their data models were closed and not transferable to our estate. We had not previously built a closed-loop recommender that could operate across mixed HVAC plant, nor had we fused high-frequency sensor streams with billing-grade meter data at portfolio scale. The baseline was therefore a mixture of manual schedules, monthly reporting and a bespoke dashboard, with no proven route to automated, room-level optimisation.\n[advance_sought] The advance sought was a bespoke, cutting-edge platform that could ingest live building telemetry, fuse sensor streams and proprietary AI models, and generate HVAC control recommendations that reduced energy use by 18–25% against the December 2024 baseline while keeping predicted mean vote (PMV) comfort within ±0.5. The platform had to operate across at least three plant archetypes (variable air volume, fan coil and radiator systems) and support 500 concurrent building gateways with sub-minute data latency. We aimed to demonstrate a closed-loop optimisation service that could be deployed to live customer buildings, including production hosting, and that would learn from operator feedback without destabilising plant. The roadmap also covered automated fault detection, tariff-aware scheduling and a customer-facing savings dashboard. Success would be measured by measured energy reduction, comfort compliance, gateway uptime above 99.5% and a reduction in manual commissioning effort. This was a substantial advance beyond static schedules and dashboard-only analytics, and it required new models, data pipelines and operational tooling to be developed together.\n[uncertainties] A central uncertainty was whether the sensor-fusion and proprietary AI approach could achieve the targeted energy savings without compromising occupant comfort across the varied plant we serviced. It was unclear whether low-cost IoT sensors would provide sufficient data quality, or whether missing and drifting readings would force a more expensive metering upgrade. We did not know whether a single model could generalise across VAV, fan coil and radiator systems, or whether each archetype would need separate training and commissioning. There was also uncertainty about whether the platform could be achieved within the time and budget set by our product roadmap and customer commitments, particularly given the need to host production workloads for live customers while models were still being tuned. Finally, we were unsure how operators would respond to automated recommendations and whether the feedback loop could be made safe and predictable in real buildings.\n[work_to_overcome_uncertainties] We began in January 2025 with the hypothesis that a gradient-boosted model using occupancy, weather and sub-metered electricity would outperform static schedules. The first fusion prototype, tested in March 2025 on two pilot buildings, failed to beat the baseline because sensor timestamps drifted and occupancy counts were noisy. We rebuilt the ingestion layer with a bespoke time-alignment service and added Kalman filtering for temperature and CO2 streams; a second iteration in June 2025 achieved 12% savings on one site but only 4% on another, showing poor generalisation. We then split the model into plant-specific feature sets and introduced a safety envelope that constrained setpoint changes. In September 2025 a third iteration reached 19% savings across three archetypes with PMV within ±0.4. Throughout this work we ran production hosting for live customers as part of the programme, using their telemetry to test the pipeline and deployment tooling. By October 2025 the optimisation loop was stable and the remaining work moved to routine monitoring and customer onboarding."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "dEkOa8GeFcXinsEPstm8gAs",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 6797,
+  "prompt_tokens": 1454,
+  "total_tokens": 8251,
+  "completion_tokens_details": {
+   "reasoning_tokens": 6333,
+   "text_tokens": 464
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1454
+  }
+ },
+ "raw_content": "```json\n{\n  \"projects\": [\n    {\n      \"index\": 0,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"a bespoke, cutting-edge platform that could ingest live building telemetry, fuse sensor streams and proprietary AI models, and generate HVAC control recommendations that reduced energy use by 18–25%\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"We did not know whether a single model could generalise across VAV, fan coil and radiator systems, or whether each archetype would need separate training and commissioning.\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"published building-services guidance offered general control strategies but no open, validated method for combining occupancy, weather and sub-metered energy data into a single optimisation loop.\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"We began in January 2025 with the hypothesis that a gradient-boosted model using occupancy, weather and sub-metered electricity would outperform static schedules.\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": true,\n      \"after_resolution_quote\": \"By October 2025 the optimisation loop was stable and the remaining work moved to routine monitoring and customer onboarding.\",\n      \"resources\": [\n        {\n          \"item\": \"Production hosting for live customers\",\n          \"category\": \"data_cloud\",\n          \"concern\": \"production_or_live\",\n          \"quote\": \"Throughout this work we ran production hosting for live customers as part of the programme, using their telemetry to test the pipeline and deployment tooling.\"\n        }\n      ],\n      \"summary\": \"The project aims to develop an AI and IoT sensor-fusion system capable of generating automated, closed-loop HVAC control recommendations across multiple commercial building plant archetypes to reduce energy consumption while maintaining comfort levels.\"\n    }\n  ]\n}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "a bespoke, cutting-edge platform that could ingest live building telemetry, fuse sensor streams and proprietary AI models, and generate HVAC control recommendations that reduced energy use by 18–25%",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "We did not know whether a single model could generalise across VAV, fan coil and radiator systems, or whether each archetype would need separate training and commissioning.",
+    "baseline_specificity": "specific",
+    "baseline_quote": "published building-services guidance offered general control strategies but no open, validated method for combining occupancy, weather and sub-metered energy data into a single optimisation loop.",
+    "systematic_evidence": "strong",
+    "systematic_quote": "We began in January 2025 with the hypothesis that a gradient-boosted model using occupancy, weather and sub-metered electricity would outperform static schedules.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": true,
+    "after_resolution_quote": "By October 2025 the optimisation loop was stable and the remaining work moved to routine monitoring and customer onboarding.",
+    "resources": [
+     {
+      "item": "Production hosting for live customers",
+      "category": "data_cloud",
+      "concern": "production_or_live",
+      "quote": "Throughout this work we ran production hosting for live customers as part of the programme, using their telemetry to test the pipeline and deployment tooling."
+     }
+    ],
+    "summary": "The project aims to develop an AI and IoT sensor-fusion system capable of generating automated, closed-loop HVAC control recommendations across multiple commercial building plant archetypes to reduce energy consumption while maintaining comfort levels."
+   }
+  ]
+ }
+}

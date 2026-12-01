@@ -1,0 +1,22 @@
+# @id R32
+# @title Shares exact passages with another company's return (different agents)
+# @challenge SharedText
+# @severity 1
+# @usecase Q10 Q3
+# @legal AIF answers must describe the company's own project (FA 1998 Sch. 18 para 83EA; SI 2023/813; CIRD182000); copied text is weak evidence of a project-specific advance (DSIT Guidelines paras 6 and 13)
+# @ask Confirmation of who wrote the narrative, and the company's own project records.
+# @explain The claim shares many distinctive 8-word passages (phrases no more than three companies use) with a different company's claim: 60+ across full claim packs, or 4+ across AIF answers. Either one adviser's template, or two companies describing the same work.
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+INSERT {
+  ?f a rdt:Finding ; rdt:rule <https://rdtax.example/id/rule/R32> ; rdt:aboutClaim ?cl ; rdt:message ?msg .
+  ?f rdt:evidence ?ln ; rdt:relatedClaim ?cl2 .
+}
+WHERE {
+  ?ln rdt:method ?m ; rdt:score ?n ; rdt:source ?cl ; rdt:target ?cl2 . FILTER(STRSTARTS(?m, "shared-phrases"))
+  ?cl rdt:claimId ?cid . ?cl2 rdt:claimId ?cid2 ; rdt:claimant/rdfs:label ?co2l .
+  FILTER NOT EXISTS { ?cl rdt:preparedBy ?ag . ?cl2 rdt:preparedBy ?ag }
+  BIND(CONCAT(STR(xsd:integer(?n)), " distinctive passages shared with ", ?co2l, " (", ?cid2, IF(CONTAINS(?m, "pack"), ", full claim pack", ", AIF answers"), ")", "; prepared by different agents. Open the samples: standard methodology wording is harmless; project detail is not.") AS ?msg)
+  BIND(IRI(CONCAT("https://rdtax.example/id/finding/R32/", ?cid, "/", MD5(STR(?ln)))) AS ?f)
+}

@@ -1,0 +1,61 @@
+{
+ "cache_id": "L002v3",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "9ee7af4abe72b485",
+ "created": "2026-12-01T04:16:13+0000",
+ "seconds": 10.6,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Software & AI. Accounting period: 2023-10-01 to 2024-09-30.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: RegDelta – Regulatory Change Intelligence Engine\n[field_science_technology] Computer science, specifically artificial intelligence, natural language processing and machine learning applied to legal and regulatory text.\n[knowledge_at_start] Before this work, no system in the industry could automatically establish how amendments to regulatory instruments alter the legal obligations beneath them. Regtech products relied on compliance professionals reading text manually, or on simple text comparison that reveals a wording change without saying what it means for the regulated firm. Pre-trained language models, including transformer-based ones, and natural language processing libraries existed, but they were general-purpose and had not been shown to suit the structure of UK and EU regulatory amendments. The Company's earlier platform found changes using rules and regular expressions and could not cover the full range of amendments. At the start of the period, then, the industry's best practice was manual work supplemented by basic automated comparison.\n[advance_sought] The aim was to advance how well machine-learning systems can interpret amending regulatory instruments, and to work out automatically which obligations on regulated firms had changed, including knock-on changes that come through cross-references. The Company proposed a cutting-edge system combining deep learning, graph-based methods and model compression, so that the full solution could run inside the hardware limits of customers' secure environments. Compared with what the industry had, this would be a significant improvement, with accuracy high enough for compliance teams to use. The advance was in the underlying technology and was not limited to the user-facing product.\n[uncertainties] At the outset it was not known whether a competent professional could achieve the following. It was unclear whether a machine-learning model could reliably convert the wording of amendment instructions, compound and nested ones included, into exact changes to the base text. It was also unclear how to determine automatically whether changing one provision altered the obligations in other provisions that cross-refer to it, without producing large numbers of false alerts. Whether models could handle long legal provisions and their cross-referenced text without losing important conditions and exceptions was another open question. The last was whether the resulting models could be made small and fast enough for customer hardware while remaining accurate. These uncertainties involved technologies including Python, PyTorch, Hugging Face Transformers, spaCy, Neo4j, ONNX Runtime and Kubernetes.\n[work_to_overcome_uncertainties] From October 2023 to September 2024 the Company ran a systematic programme of experiments, recorded in its experiment log and Jira tickets. Each uncertainty had several approaches tried against it, and failed approaches were discarded. A sequence-to-sequence method for amendment instructions was replaced by a span-tagging method with constrained decoding, which was working by early 2024. A graph-based model with features describing the type of cross-reference was built in spring 2024, and it settled the cross-reference uncertainty. A hierarchical model for long provisions was finished by mid-2024. The model was distilled and quantised in August 2024. In September 2024 final end-to-end testing against held-out regulatory instruments was completed; the targets set at the start had been met, and R&D stopped at that point. The later productionisation work and user interface build were not R&D and are not claimed."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "AkoOa52pOqCWvdIPzfiOqQ8",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 1610,
+  "prompt_tokens": 1284,
+  "total_tokens": 2894,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1270,
+   "text_tokens": 340
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1284
+  }
+ },
+ "raw_content": "```json\n{\n  \"projects\": [\n    {\n      \"index\": 0,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"The aim was to advance how well machine-learning systems can interpret amending regulatory instruments, and to work out automatically which obligations on regulated firms had changed\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"It was unclear whether a machine-learning model could reliably convert the wording of amendment instructions, compound and nested ones included, into exact changes to the base text.\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"Regtech products relied on compliance professionals reading text manually, or on simple text comparison that reveals a wording change without saying what it means for the regulated firm.\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"From October 2023 to September 2024 the Company ran a systematic programme of experiments, recorded in its experiment log and Jira tickets.\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [],\n      \"summary\": \"The project aims to develop machine-learning and graph-based models capable of automatically interpreting regulatory amendment texts and determining changes to underlying legal obligations.\"\n    }\n  ]\n}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "The aim was to advance how well machine-learning systems can interpret amending regulatory instruments, and to work out automatically which obligations on regulated firms had changed",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "It was unclear whether a machine-learning model could reliably convert the wording of amendment instructions, compound and nested ones included, into exact changes to the base text.",
+    "baseline_specificity": "specific",
+    "baseline_quote": "Regtech products relied on compliance professionals reading text manually, or on simple text comparison that reveals a wording change without saying what it means for the regulated firm.",
+    "systematic_evidence": "strong",
+    "systematic_quote": "From October 2023 to September 2024 the Company ran a systematic programme of experiments, recorded in its experiment log and Jira tickets.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [],
+    "summary": "The project aims to develop machine-learning and graph-based models capable of automatically interpreting regulatory amendment texts and determining changes to underlying legal obligations."
+   }
+  ]
+ }
+}

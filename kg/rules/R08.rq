@@ -1,0 +1,25 @@
+# @id R08
+# @title The advance was already sought in an earlier claim by another company
+# @challenge Unoriginal
+# @severity 2
+# @usecase Q5
+# @legal DSIT Guidelines paras 6, 20, 22 (an advance in overall knowledge, not new only to the company) and paras 12-13 (readily deducible); Frascati 2015 para 2.14 (novel)
+# @ask What the company knew of the earlier work; why the advance was not readily deducible from it.
+# @explain The advance-sought statement is among the closest 0.1% of cross-company pairs to one in a claim for an earlier period. If that work succeeded, the knowledge may already exist, so this company's 'advance' may be readily deducible.
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+INSERT {
+  ?f a rdt:Finding ; rdt:rule <https://rdtax.example/id/rule/R08> ; rdt:aboutClaim ?cl ; rdt:message ?msg .
+  ?f rdt:aboutProject ?p ; rdt:evidence ?ln ; rdt:relatedClaim ?cl2 .
+}
+WHERE {
+  ?ln rdt:method "embedding-advance" ; rdt:crossCompany true ; rdt:percentile ?pc ; rdt:score ?sc ; rdt:source ?p ; rdt:target ?p2 .
+  FILTER(?pc >= 0.999)
+  ?cl rdt:hasProject ?p ; rdt:claimId ?cid ; rdt:periodStart ?s1 .
+  ?cl2 rdt:hasProject ?p2 ; rdt:claimId ?cid2 ; rdt:periodEnd ?e2 ; rdt:claimant/rdfs:label ?co2l . FILTER(?e2 < ?s1)
+  ?cl rdt:claimant ?co . ?cl2 rdt:claimant ?co2 . FILTER NOT EXISTS { ?co rdt:linkedCompany ?co2 }
+  ?p rdfs:label ?pl .
+  BIND(CONCAT("Advance in '", ?pl, "' was sought earlier by ", ?co2l, " (", ?cid2, ", period ending ", STR(?e2), ").") AS ?msg)
+  BIND(IRI(CONCAT("https://rdtax.example/id/finding/R08/", ?cid, "/", MD5(STR(CONCAT(STR(?p), STR(?p2)))))) AS ?f)
+}

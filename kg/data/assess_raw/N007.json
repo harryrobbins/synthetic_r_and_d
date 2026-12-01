@@ -1,0 +1,106 @@
+{
+ "cache_id": "N007",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "ce6940ef3b1803f8",
+ "created": "2026-12-01T04:13:15+0000",
+ "seconds": 20.1,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Software & AI. Accounting period: 2023-04-01 to 2024-03-31.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Tamper-evident audit ledger for multi-tenant regulatory monitoring\n[field_science_technology] Information security, specifically tamper-evident audit logging and tenant isolation in cloud software\n[knowledge_at_start] At the commencement of the project in May 2023, the company's RegulaTrack platform relied upon conventional database audit tables and role-based access controls to record user and system activity. We had reviewed published approaches to tamper-evident logging, including hash-chained records and write-once-read-many storage, and had tested a prototype hash chain that verified approximately 10,000 events in 4.2 seconds on a single tenant. This performance was considered unlikely to scale to the event volumes anticipated for multi-tenant operation, and the existing design did not permit an independent auditor to verify the completeness of a tenant's log without access to the platform's internal database. Published work on Merkle trees and cryptographic accumulators suggested possible alternatives, but their behaviour under concurrent writes, tenant-specific encryption keys and retention periods of several years had not been established for our context. We also lacked a reliable method for proving that no events had been omitted between checkpoints, and it was unclear whether standard cloud key-management services could support the required rotation frequency without invalidating historical proofs.\n[advance_sought] The advance sought was a tamper-evident audit mechanism that would allow an independent third party to verify the integrity and completeness of at least 500,000 regulatory events per tenant within 30 seconds, while preserving tenant-specific encryption keys and supporting key rotation at least every 90 days. The mechanism was required to operate without degrading normal write throughput by more than 15 per cent under a concurrent load of 50 events per second, and to retain verifiable proofs for a period of seven years. In addition, the company sought a method by which a tenant could export a compact proof bundle that an external auditor could validate using open-source tooling and a published verification procedure, without relying on the company's own systems. Success was to be measured against a defined test harness that simulated out-of-order event arrival, partial tenant deletion and key compromise scenarios. The intended outcome was a capability that did not exist in the platform at the start of the project and that could not be achieved by straightforward configuration of existing database audit features.\n[uncertainties] It was uncertain whether a Merkle-tree structure could be maintained efficiently when events arrive out of order and across multiple application services, since the published algorithms generally assume an append-only, single-writer stream. The overhead of per-tenant encryption and key rotation on write latency was not predictable from first principles, and it was unclear whether a key rotation could be performed without invalidating previously issued proofs or requiring a full re-computation. The company also could not readily determine whether cryptographic accumulators would provide acceptable proof sizes for retention periods of seven years, or whether their verification would remain practical for an external auditor using commodity hardware. A further uncertainty concerned the treatment of deleted or redacted events: it was not known how to preserve completeness proofs while satisfying data minimisation requirements. Finally, the interaction between the proposed verification service and the platform's existing role-based access controls had not been characterised, and it was unclear whether independent verification could be achieved without exposing tenant metadata.\n[work_to_overcome_uncertainties] Work began in June 2023 with a review of hash-chain and Merkle-tree designs, followed by the construction of a benchmark harness that simulated 20 tenants and 50 events per second. A first prototype using a single global hash chain per tenant was completed in July 2023 but failed to meet the verification-time target when events arrived out of order, because the chain required serialisation. In August 2023 the team implemented a Merkle tree over fixed-size event batches, which reduced verification time to 18 seconds for 500,000 events but produced large proofs when a tenant's events spanned many batches. A second iteration in October 2023 introduced a compact accumulator for batch roots and a separate index for redacted events; this design met the 30-second target in isolation but caused a 22 per cent degradation in write throughput under concurrent load. In December 2023 the team separated the audit write path from the verification path using an asynchronous queue and a dedicated proof service, which recovered throughput while preserving the verification target. Testing concluded in February 2024, at which point the design was documented and handed to the engineering team for routine integration.\n\n### Project 1: Automated mapping of regulatory changes to contract clauses\n[field_science_technology] Software engineering, specifically natural language processing for obligation extraction and clause alignment\n[knowledge_at_start] At the start of the project in April 2023, the company's RegulaTrack platform used regular expressions and keyword matching to identify regulatory obligations, and a TF-IDF cosine similarity method to propose corresponding contract clauses. On an internal corpus of 200 regulatory paragraphs drawn from UK financial services publications, the existing approach achieved a precision of 62 per cent and a recall of 48 per cent when assessed against manually labelled mappings. Clause segmentation relied upon a fixed list of headings and numbering patterns, which performed poorly on contracts with unusual structures or cross-references. We had reviewed published work on transformer-based sentence embeddings and named-entity recognition for legal text, but the available models had been trained predominantly on US case law and contracts, and their transferability to UK regulatory language was not known. The company had not previously attempted domain adaptation of a language model, and it was unclear whether the volume of labelled data available internally would be sufficient to fine-tune a model without overfitting. The existing platform also lacked a mechanism for explaining why a particular clause had been selected, which was considered important for user trust.\n[advance_sought] The advance sought was a software capability that could automatically extract obligations from a regulatory update and align each obligation to one or more contract clauses with a precision of at least 85 per cent and a recall of at least 75 per cent on a held-out test set of 150 documents. The capability was required to process a typical 20-page regulatory publication and a 60-page contract in under 20 seconds on the company's existing cloud infrastructure, and to provide a ranked list of candidate clauses with a short natural-language explanation for each match. It was also intended that the system would identify obligations for which no corresponding clause existed, and would classify the type of obligation (for example, reporting, record-keeping or notification) with an accuracy of at least 80 per cent. Success was to be measured against a manually annotated gold standard created by two legal analysts, with inter-annotator agreement recorded. The intended outcome was a measurable improvement over the rule-based baseline that would be sufficient to support a human-in-the-loop review workflow, and that could not be achieved by simple configuration of existing open-source libraries.\n[uncertainties] It was uncertain whether a transformer-based model fine-tuned on a relatively small internal corpus of UK regulatory and contract text would generalise to the held-out documents, particularly given the long input lengths and the presence of cross-references that span multiple clauses. The company could not readily determine whether sentence-level embeddings would preserve enough context to distinguish between similar obligation types, or whether a hierarchical document representation would be necessary. The behaviour of the chosen model under domain shift from financial services regulation to other sectors was not known. A further uncertainty concerned clause segmentation: it was unclear whether a data-driven segmenter could outperform the existing rule-based approach on contracts with unusual formatting, and how segmentation errors would propagate to alignment precision. The company also did not know whether the available computational budget would permit fine-tuning and inference within the required latency, or whether model distillation would be needed. Finally, the method for generating explanations that were both faithful to the model's decision and comprehensible to legal analysts had not been established.\n[work_to_overcome_uncertainties] Work commenced in May 2023 with the construction of a labelled corpus of 350 regulatory paragraphs and 220 contract clauses, annotated by two legal analysts. A first prototype, completed in June 2023, used an off-the-shelf sentence embedding model with a nearest-neighbour classifier; it achieved 71 per cent precision and 58 per cent recall on an internal validation set, which was below the target. In August 2023 the team fine-tuned a smaller language model on the annotated corpus and introduced a rule-based post-processor for obligation type classification; precision rose to 79 per cent but recall remained at 61 per cent, and error analysis showed that cross-references were a major source of false negatives. A hierarchical model that encoded the contract at paragraph level was implemented in October 2023, which improved recall to 72 per cent but increased inference time to 38 seconds per document. In December 2023 the team applied model distillation and a caching layer, reducing inference time to 16 seconds while maintaining precision at 84 per cent and recall at 74 per cent. Further tuning in January 2024 reached the target thresholds on the held-out test set. Work concluded in February 2024, after which integration into the product was routine."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "R0kOa7GpI5OakdUPmM3i8A0",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 3712,
+  "prompt_tokens": 2573,
+  "total_tokens": 6285,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2763,
+   "text_tokens": 949
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 2573
+  }
+ },
+ "raw_content": "```json\n{\n  \"projects\": [\n    {\n      \"index\": 0,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"a tamper-evident audit mechanism that would allow an independent third party to verify the integrity and completeness of at least 500,000 regulatory events per tenant within 30 seconds\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"It was uncertain whether a Merkle-tree structure could be maintained efficiently when events arrive out of order and across multiple application services\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"tested a prototype hash chain that verified approximately 10,000 events in 4.2 seconds on a single tenant.\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"Work began in June 2023 with a review of hash-chain and Merkle-tree designs, followed by the construction of a benchmark harness that simulated 20 tenants and 50 events per second.\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [\n        {\n          \"item\": \"Development team\",\n          \"category\": \"staff\",\n          \"concern\": \"none\",\n          \"quote\": \"In August 2023 the team implemented a Merkle tree over fixed-size event batches\"\n        }\n      ],\n      \"summary\": \"The project aims to develop a scalable, multi-tenant tamper-evident audit ledger capable of rapid independent verification and key rotation under concurrent write loads.\"\n    },\n    {\n      \"index\": 1,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"automatically extract obligations from a regulatory update and align each obligation to one or more contract clauses with a precision of at least 85 per cent\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"It was uncertain whether a transformer-based model fine-tuned on a relatively small internal corpus of UK regulatory and contract text would generalise to the held-out documents\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"existing approach achieved a precision of 62 per cent and a recall of 48 per cent when assessed against manually labelled mappings.\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"Work commenced in May 2023 with the construction of a labelled corpus of 350 regulatory paragraphs and 220 contract clauses, annotated by two legal analysts.\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [\n        {\n          \"item\": \"Legal analysts\",\n          \"category\": \"staff\",\n          \"concern\": \"none\",\n          \"quote\": \"annotated by two legal analysts. A first prototype, completed in June 2023, used an off-the-shelf sentence embedding model\"\n        },\n        {\n          \"item\": \"Development team\",\n          \"category\": \"staff\",\n          \"concern\": \"none\",\n          \"quote\": \"In August 2023 the team fine-tuned a smaller language model on the annotated corpus and introduced a rule-based post-processor\"\n        },\n        {\n          \"item\": \"Cloud infrastructure\",\n          \"category\": \"data_cloud\",\n          \"concern\": \"none\",\n          \"quote\": \"process a typical 20-page regulatory publication and a 60-page contract in under 20 seconds on the company's existing cloud infrastructure\"\n        }\n      ],\n      \"summary\": \"The project aims to develop an NLP pipeline using fine-tuned and hierarchical language models to extract regulatory obligations and align them accurately with contract clauses.\"\n    }\n  ]\n}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "a tamper-evident audit mechanism that would allow an independent third party to verify the integrity and completeness of at least 500,000 regulatory events per tenant within 30 seconds",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "It was uncertain whether a Merkle-tree structure could be maintained efficiently when events arrive out of order and across multiple application services",
+    "baseline_specificity": "specific",
+    "baseline_quote": "tested a prototype hash chain that verified approximately 10,000 events in 4.2 seconds on a single tenant.",
+    "systematic_evidence": "strong",
+    "systematic_quote": "Work began in June 2023 with a review of hash-chain and Merkle-tree designs, followed by the construction of a benchmark harness that simulated 20 tenants and 50 events per second.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "Development team",
+      "category": "staff",
+      "concern": "none",
+      "quote": "In August 2023 the team implemented a Merkle tree over fixed-size event batches"
+     }
+    ],
+    "summary": "The project aims to develop a scalable, multi-tenant tamper-evident audit ledger capable of rapid independent verification and key rotation under concurrent write loads."
+   },
+   {
+    "index": 1,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "automatically extract obligations from a regulatory update and align each obligation to one or more contract clauses with a precision of at least 85 per cent",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "It was uncertain whether a transformer-based model fine-tuned on a relatively small internal corpus of UK regulatory and contract text would generalise to the held-out documents",
+    "baseline_specificity": "specific",
+    "baseline_quote": "existing approach achieved a precision of 62 per cent and a recall of 48 per cent when assessed against manually labelled mappings.",
+    "systematic_evidence": "strong",
+    "systematic_quote": "Work commenced in May 2023 with the construction of a labelled corpus of 350 regulatory paragraphs and 220 contract clauses, annotated by two legal analysts.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "Legal analysts",
+      "category": "staff",
+      "concern": "none",
+      "quote": "annotated by two legal analysts. A first prototype, completed in June 2023, used an off-the-shelf sentence embedding model"
+     },
+     {
+      "item": "Development team",
+      "category": "staff",
+      "concern": "none",
+      "quote": "In August 2023 the team fine-tuned a smaller language model on the annotated corpus and introduced a rule-based post-processor"
+     },
+     {
+      "item": "Cloud infrastructure",
+      "category": "data_cloud",
+      "concern": "none",
+      "quote": "process a typical 20-page regulatory publication and a 60-page contract in under 20 seconds on the company's existing cloud infrastructure"
+     }
+    ],
+    "summary": "The project aims to develop an NLP pipeline using fine-tuned and hierarchical language models to extract regulatory obligations and align them accurately with contract clauses."
+   }
+  ]
+ }
+}

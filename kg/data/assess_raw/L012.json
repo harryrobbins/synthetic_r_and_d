@@ -1,0 +1,61 @@
+{
+ "cache_id": "L012",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "599d13c2baa0deb4",
+ "created": "2026-12-01T04:16:56+0000",
+ "seconds": 9.9,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Software & AI. Accounting period: 2023-10-01 to 2024-09-30.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: RegDelta – obligation-level change attribution in amended regulatory text\n[field_science_technology] Computer science: natural language processing, specifically structured information extraction from legal text, long-context sequence modelling and graph-based relevance prediction, together with neural network compression for constrained deployment.\n[knowledge_at_start] As at 16 October 2023, published work on amendment-instruction extraction reported exact-application rates of 88% to 93% on single-operation instructions (substitute, omit, insert) but, on the Company's measurements, a grammar-based parser achieved 74.3% exact application on a fixed evaluation set of 412 UK and EU amendment instructions, falling to 51.2% on the 127 compound or ordinally anchored instructions. Sentence-level obligation extraction with BERT-style encoders was reported at F1 0.78 to 0.85, limited to 512 tokens; the Company's provisions averaged 1,940 tokens once cross-referenced text was included, with a maximum of 7,380. Following every cross-reference to propagate change flagged a mean of 14.6 provisions per amended provision, of which 11% were genuinely affected. No published method addressed whether a change propagates across a reference.\n[advance_sought] A system that converts an amending instrument and its base text into obligation-level change records with: at least 97% exact application of amendment instructions; micro-F1 of at least 0.92 for obligation-level change detection on provisions of up to 8,000 tokens; precision of at least 0.60 at recall of at least 0.90 for attributing change across cross-references; and execution within 16 GB of GPU memory at a 95th-percentile latency of no more than 4 seconds per page, with no more than 1.5 points of F1 lost to compression. These figures exceeded the baseline in each dimension.\n[uncertainties] (1) Whether constrained span selection could resolve compound and ordinally anchored instructions to exact base-text spans at 97% when only about 1,900 annotated instructions were available for training, given that free generation was expected to introduce text absent from the base. (2) Whether a model could learn which cross-references transmit a change in meaning, rather than merely mention a changed provision, when the first-order structural signal (graph proximity) was known to be weak. (3) Whether an encoder fitting in 16 GB could retain conditions and exceptions distributed across provisions of up to 7,380 tokens, where truncation was expected to discard them. (4) Whether quantisation and distillation of the resulting model would remain within 1.5 points of F1, since post-training 4-bit quantisation of comparable encoders was known to degrade structured prediction.\n[work_to_overcome_uncertainties] Uncertainty 1: free generation (16 to 22 November 2023, CLS-EXP-07 to 11) reached 83.1% exact application with 9.1% of outputs containing text absent from the base; span pointing with constrained decoding (December 2023) reached 91.4% overall but 58.0% on ordinal anchors; a learned anchor-resolution component (January to early February 2024) gave 97.1% on the 412-instruction evaluation set, confirmed on 9 February 2024. Uncertainty 2: depth-limited closure gave precision 0.29 at recall 0.64; graph attention over text embeddings gave 0.47 at recall 0.90; adding four reference-type features gave 0.63 at recall 0.91 on 15 April 2024. Uncertainty 3: truncation gave F1 0.81, sliding windows 0.84, a hierarchical encoder 0.90, and condition-aware pooling 0.925 on 12 June 2024. Uncertainty 4: 4-bit post-training quantisation lost 3.9 points; distillation with quantisation-aware training lost 1.1 points at 9.2 GB and 3.4 seconds on 21 August 2024. Validation on 6 September 2024 gave micro-F1 0.921 (0.932 uncompressed) and 97.4% exact application. R&D ended on that date."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "LkoOa6CVEe2xvdIPsdrRmQg",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 1532,
+  "prompt_tokens": 1588,
+  "total_tokens": 3120,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1114,
+   "text_tokens": 418
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1588
+  }
+ },
+ "raw_content": "```json\n{\n  \"projects\": [\n    {\n      \"index\": 0,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"A system that converts an amending instrument and its base text into obligation-level change records with: at least 97% exact application of amendment instructions; micro-F1 of at least 0.92\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"Whether constrained span selection could resolve compound and ordinally anchored instructions to exact base-text spans at 97% when only about 1,900 annotated instructions were available for training\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"published work on amendment-instruction extraction reported exact-application rates of 88% to 93% on single-operation instructions (substitute, omit, insert) but, on the Company's measurements, a grammar-based parser achieved 74.3%\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"free generation (16 to 22 November 2023, CLS-EXP-07 to 11) reached 83.1% exact application with 9.1% of outputs containing text absent from the base; span pointing with constrained decoding\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [],\n      \"summary\": \"The project aims to develop a natural language processing system capable of accurately extracting, resolving, and attributing obligation-level changes across cross-referenced regulatory texts within constrained GPU memory.\"\n    }\n  ]\n}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "A system that converts an amending instrument and its base text into obligation-level change records with: at least 97% exact application of amendment instructions; micro-F1 of at least 0.92",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "Whether constrained span selection could resolve compound and ordinally anchored instructions to exact base-text spans at 97% when only about 1,900 annotated instructions were available for training",
+    "baseline_specificity": "specific",
+    "baseline_quote": "published work on amendment-instruction extraction reported exact-application rates of 88% to 93% on single-operation instructions (substitute, omit, insert) but, on the Company's measurements, a grammar-based parser achieved 74.3%",
+    "systematic_evidence": "strong",
+    "systematic_quote": "free generation (16 to 22 November 2023, CLS-EXP-07 to 11) reached 83.1% exact application with 9.1% of outputs containing text absent from the base; span pointing with constrained decoding",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [],
+    "summary": "The project aims to develop a natural language processing system capable of accurately extracting, resolving, and attributing obligation-level changes across cross-referenced regulatory texts within constrained GPU memory."
+   }
+  ]
+ }
+}

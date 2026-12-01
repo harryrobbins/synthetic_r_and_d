@@ -1,0 +1,80 @@
+{
+ "cache_id": "N082",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "21ede0f736e76c78",
+ "created": "2026-12-01T04:15:25+0000",
+ "seconds": 8.9,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Software & AI. Accounting period: 2023-07-01 to 2024-06-30.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Secure Data Platform for Clinical Triage\n[field_science_technology] Information security and applied cryptography for a multi-tenant clinical triage and patient-flow SaaS platform\n[knowledge_at_start] At the outset, the organisation had a good understanding of information security good practice in a healthcare setting, having operated the CarePath platform in production for several years. The team was familiar with the NHS data security and protection toolkit, Cyber Essentials Plus and the wider ISO 27001 framework, and had implemented conventional controls such as role-based access, encryption at rest and audit logging. What we did not have was a modern, cutting-edge approach to protecting patient data across a highly distributed, multi-tenant estate. We reviewed the market and found no solution that met our requirements for a seamless, AI-powered security layer that could be applied to existing clinical workflows without disruption to users. Requirements were becoming more demanding as more trusts asked for assurances around data segregation. Our architects had limited prior experience of zero-trust design at this scale, and there was uncertainty about how quickly the team could build the necessary knowledge and whether the approach would be adopted by customers.\n[advance_sought] The advance we sought was a step change in the security posture of the CarePath platform, moving from a conventional perimeter-based architecture to an innovative, zero-trust model in which every request is continuously authenticated and authorised. We wanted to deliver a bespoke security layer that would be seamless for clinicians, so that strong protection of patient data would not come at the cost of speed at the point of triage. In practical terms, the aim was to reduce the attack surface of the platform, provide granular, role-aware access to patient records across tenant boundaries, and give our customers verifiable assurance that segregation is enforced by design rather than by configuration alone. We also wanted to demonstrate compliance more efficiently to NHS customers and to shorten the security assurance process during procurement. The advance would be measured through internal security testing, penetration test findings and customer feedback, and would position the platform as market-leading in information security for healthtech SaaS.\n[uncertainties] At the start of the work we were uncertain whether a zero-trust approach could be delivered within a reasonable timeframe and at acceptable cost, given the size of the engineering team and the competing demands of the product roadmap. We did not know whether the additional authentication steps would be acceptable to clinicians, or whether the resulting latency and change to workflow would lead to reduced adoption. There was further uncertainty about budget, because the cloud infrastructure costs of a token-based model were hard to predict in advance. Commercially, we were unsure whether customers would value the additional assurance sufficiently to pay for it, and how quickly the sales team could communicate the benefits. As a relatively new organisation in this market, we also had uncertainty about our own capacity to design and operate an identity-centric architecture, and about which of several vendor products would integrate with our stack.\n[work_to_overcome_uncertainties] We addressed these uncertainties through a programme of iterative design, prototyping and testing that ran across the year. The team worked in short cycles, building prototype services, running internal security reviews and commissioning independent penetration testing to validate each increment. We engaged specialist contractors to support the identity and access management work and ran a series of design workshops with clinical users to understand how the new authentication steps would affect triage and patient-flow tasks. Where an approach did not perform as expected, we revisited the design and tried alternatives, and each iteration was reviewed at the monthly architecture forum. Towards the end of the period we ran a pilot with a small number of users and used their feedback to refine the user experience. The output was a set of production-ready security components now being rolled out across the platform."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "1EkOa8nzKdmYkdUPwu26qAo",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 1314,
+  "prompt_tokens": 1360,
+  "total_tokens": 2674,
+  "completion_tokens_details": {
+   "reasoning_tokens": 839,
+   "text_tokens": 475
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1360
+  }
+ },
+ "raw_content": "```json\n{\"projects\": [{\"index\": 0,\n  \"advance_type\": \"commercial_or_product\",\n  \"advance_quote\": \"The advance we sought was a step change in the security posture of the CarePath platform, moving from a conventional perimeter-based architecture to an innovative, zero-trust model\",\n  \"uncertainty_type\": \"commercial_time_or_budget\",\n  \"uncertainty_quote\": \"At the start of the work we were uncertain whether a zero-trust approach could be delivered within a reasonable timeframe and at acceptable cost\",\n  \"baseline_specificity\": \"generic\",\n  \"baseline_quote\": \"Our architects had limited prior experience of zero-trust design at this scale, and there was uncertainty about how quickly the team could build the necessary knowledge\",\n  \"systematic_evidence\": \"some\",\n  \"systematic_quote\": \"The team worked in short cycles, building prototype services, running internal security reviews and commissioning independent penetration testing to validate each increment.\",\n  \"third_party_integration\": true,\n  \"third_party_quote\": \"and about which of several vendor products would integrate with our stack.\",\n  \"customer_directed\": false,\n  \"customer_quote\": null,\n  \"continues_after_resolution\": true,\n  \"after_resolution_quote\": \"The output was a set of production-ready security components now being rolled out across the platform.\",\n  \"resources\": [\n    {\"item\": \"Internal engineering team\", \"category\": \"staff\", \"concern\": \"none\", \"quote\": \"given the size of the engineering team and the competing demands of the product roadmap.\"},\n    {\"item\": \"Specialist contractors\", \"category\": \"subcontract\", \"concern\": \"none\", \"quote\": \"We engaged specialist contractors to support the identity and access management work\"},\n    {\"item\": \"Cloud infrastructure\", \"category\": \"data_cloud\", \"concern\": \"none\", \"quote\": \"cloud infrastructure costs of a token-based model were hard to predict in advance.\"}\n  ],\n  \"summary\": \"The project aims to update a clinical triage platform's architecture to a zero-trust security model without disrupting clinician workflows.\"}]}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "commercial_or_product",
+    "advance_quote": "The advance we sought was a step change in the security posture of the CarePath platform, moving from a conventional perimeter-based architecture to an innovative, zero-trust model",
+    "uncertainty_type": "commercial_time_or_budget",
+    "uncertainty_quote": "At the start of the work we were uncertain whether a zero-trust approach could be delivered within a reasonable timeframe and at acceptable cost",
+    "baseline_specificity": "generic",
+    "baseline_quote": "Our architects had limited prior experience of zero-trust design at this scale, and there was uncertainty about how quickly the team could build the necessary knowledge",
+    "systematic_evidence": "some",
+    "systematic_quote": "The team worked in short cycles, building prototype services, running internal security reviews and commissioning independent penetration testing to validate each increment.",
+    "third_party_integration": true,
+    "third_party_quote": "and about which of several vendor products would integrate with our stack.",
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": true,
+    "after_resolution_quote": "The output was a set of production-ready security components now being rolled out across the platform.",
+    "resources": [
+     {
+      "item": "Internal engineering team",
+      "category": "staff",
+      "concern": "none",
+      "quote": "given the size of the engineering team and the competing demands of the product roadmap."
+     },
+     {
+      "item": "Specialist contractors",
+      "category": "subcontract",
+      "concern": "none",
+      "quote": "We engaged specialist contractors to support the identity and access management work"
+     },
+     {
+      "item": "Cloud infrastructure",
+      "category": "data_cloud",
+      "concern": "none",
+      "quote": "cloud infrastructure costs of a token-based model were hard to predict in advance."
+     }
+    ],
+    "summary": "The project aims to update a clinical triage platform's architecture to a zero-trust security model without disrupting clinician workflows."
+   }
+  ]
+ }
+}

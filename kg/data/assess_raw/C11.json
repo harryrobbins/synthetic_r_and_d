@@ -1,0 +1,124 @@
+{
+ "cache_id": "C11",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "2fc4543cc4fbdffe",
+ "created": "2026-12-01T04:12:37+0000",
+ "seconds": 9.0,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: not stated. Accounting period: 2025-04-01 to 2026-03-31.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: EDITH: an engineering reasoning engine for verified calculation checking (GF-25-014)\n[field_science_technology] Computer science and information systems: software engineering and the verification of calculations. Civil and structural engineering: code compliance.\n[knowledge_at_start] Structural and hydraulic calculations are checked by a second engineer against the design code. The check is slow, depends on the reviewer's experience, and is applied unevenly across a large and growing volume of calculation work. No existing tool available to the company verified calculations against design codes with a documented reliability, and the published tools the company examined could not reliably interpret free-text calculation steps.\n[advance_sought] Development of a deterministic checker that parses a calculation into a symbolic representation and re-evaluates it against code-clause rules, including Eurocode-style load combinations. The advance is the proprietary engineering reasoning capability that results from this work, and the methods used to bring the assistant into the firm's calculation workflow.\n[uncertainties] Whether free-text calculation steps, as written by engineers and by the approved assistant, can be canonicalised reliably enough for symbolic re-evaluation. Whether a rule set built from a small number of code clauses extends to the range of calculations in practice. Whether the checker's output can be trusted without a second manual check.\n[work_to_overcome_uncertainties] The parse rate was measured on successive calculation sets from April 2025. The rate reached 71% of steps parsed by November 2025, against a target of 90%. The uncertainty on canonicalisation is not yet fully resolved, and work to close the gap continues. The reliability of the rule evaluation was tested against pilot calculation sets in June and July 2025.\n\n### Project 1: Machine-learning surrogate models for real-time fluvial flood forecasting (GF-24-031)\n[field_science_technology] Environmental engineering: hydraulics and flood risk. Computer science: machine learning, graph neural networks and scientific computing.\n[knowledge_at_start] Two-dimensional hydrodynamic models of river and floodplain behaviour take between two and six hours to run for a single event. That is too slow for operational forecasting during a flood. Machine-learning surrogates published in the literature reproduce the outputs of such models, but they fail to generalise to catchments not seen in training, and they perform poorly where embankments overtop.\n[advance_sought] A physics-informed graph surrogate, trained on 4,100 synthetic events across six catchments, that reproduces water levels at the resolution of the hydrodynamic model. The target is a root mean square error under 0.15 m on unseen events, with run times under 40 seconds per event.\n[uncertainties] Whether a surrogate trained on a set of catchments generalises to unseen catchments. Whether the surrogate can represent embankment overtopping, where the flow is discontinuous. Whether the error remains within the target on defended floodplains.\n[work_to_overcome_uncertainties] A convolutional surrogate was tested from April 2025 and failed on overtopping events. A graph-based surrogate was adopted in September 2025 and validated on unseen events from November 2025 to February 2026. The target was met in four of the six catchments. Work on the remaining catchments continues in the next programme phase.\n\n### Project 2: Two-phase immersion cooling heat rejection for high-density compute halls\n[field_science_technology] Mechanical engineering: heat transfer and two-phase flow. Building services engineering: data centre cooling.\n[knowledge_at_start] Published correlations for boiling heat-transfer coefficients in dielectric fluids were developed at lower heat fluxes than those now proposed for high-density compute halls. At elevated rack densities the correlations diverge, and the designer has no reliable basis for sizing the heat rejection plant at the design load.\n[advance_sought] Measured boiling heat-transfer coefficients for a dielectric fluid at elevated heat fluxes, from a purpose-built test rig, and a design approach that carries those coefficients into cooling strategy selection for high-density halls.\n[uncertainties] Which of the available correlations, if any, represents the measured behaviour at elevated densities. Whether the coefficients measured at rig scale apply to a full-scale immersion tank. Whether the strategy approach can be applied across the range of design loads.\n[work_to_overcome_uncertainties] The rig was commissioned in April and May 2025. Measurements were taken on test sheets XC-IMM-01 to XC-IMM-22 between July 2025 and February 2026. The divergence between correlations was confirmed in December 2025. The full-scale question remains open and is noted as an uncertainty for future work.\n\n### Project 3: Common project data model and automated project set-up (Excelcion 2030 digital programme)\n[field_science_technology] Computer science and information systems: data engineering, data modelling and workflow automation.\n[knowledge_at_start] Project records at Excelcion are held across several systems. Setting up a new project requires manual re-entry of client, programme, cost and design data, which takes time, introduces error and delays the start of design work. Legacy project data in Ledgerline and Keystone does not share a common structure.\n[advance_sought] A common project data model for the firm, and automated project set-up that populates a new project from that model across the Keystone ERP and the Lighthouse data platform.\n[uncertainties] Whether heterogeneous legacy project data can be integrated into a single model at enterprise scale without loss of meaning. Whether automated set-up can be relied upon across the range of project types the firm delivers.\n[work_to_overcome_uncertainties] A first version of the common model was tested against legacy data from June 2025. A pilot of automated set-up ran in three business units from January 2026. The integration approach was confirmed in March 2026, and work to extend it across the firm is planned for the next period."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "LEkOa63bJNuqkdUP6qjA6Q0",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 1413,
+  "prompt_tokens": 1896,
+  "total_tokens": 3309,
+  "completion_tokens_details": {
+   "text_tokens": 1413
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1896
+  }
+ },
+ "raw_content": "```json\n{\"projects\": [\n  {\n    \"index\": 0,\n    \"advance_type\": \"scientific_or_technological\",\n    \"advance_quote\": \"Development of a deterministic checker that parses a calculation into a symbolic representation and re-evaluates it against code-clause rules\",\n    \"uncertainty_type\": \"technological\",\n    \"uncertainty_quote\": \"Whether free-text calculation steps, as written by engineers and by the approved assistant, can be canonicalised reliably enough for symbolic re-evaluation.\",\n    \"baseline_specificity\": \"specific\",\n    \"baseline_quote\": \"No existing tool available to the company verified calculations against design codes with a documented reliability, and the published tools the company examined could not reliably interpret free-text calculation steps.\",\n    \"systematic_evidence\": \"strong\",\n    \"systematic_quote\": \"The parse rate was measured on successive calculation sets from April 2025. The rate reached 71% of steps parsed by November 2025\",\n    \"third_party_integration\": false,\n    \"third_party_quote\": null,\n    \"customer_directed\": false,\n    \"customer_quote\": null,\n    \"continues_after_resolution\": false,\n    \"after_resolution_quote\": null,\n    \"resources\": [],\n    \"summary\": \"Developing a deterministic engineering reasoning engine to parse free-text calculation steps into symbolic representations and verify them against design codes.\"\n  },\n  {\n    \"index\": 1,\n    \"advance_type\": \"scientific_or_technological\",\n    \"advance_quote\": \"A physics-informed graph surrogate, trained on 4,100 synthetic events across six catchments, that reproduces water levels at the resolution of the hydrodynamic model.\",\n    \"uncertainty_type\": \"technological\",\n    \"uncertainty_quote\": \"Whether a surrogate trained on a set of catchments generalises to unseen catchments. Whether the surrogate can represent embankment overtopping, where the flow is discontinuous.\",\n    \"baseline_specificity\": \"specific\",\n    \"baseline_quote\": \"Machine-learning surrogates published in the literature reproduce the outputs of such models, but they fail to generalise to catchments not seen in training, and they perform poorly where embankments overtop.\",\n    \"systematic_evidence\": \"strong\",\n    \"systematic_quote\": \"A convolutional surrogate was tested from April 2025 and failed on overtopping events. A graph-based surrogate was adopted in September 2025 and validated on unseen events\",\n    \"third_party_integration\": false,\n    \"third_party_quote\": null,\n    \"customer_directed\": false,\n    \"customer_quote\": null,\n    \"continues_after_resolution\": false,\n    \"after_resolution_quote\": null,\n    \"resources\": [],\n    \"summary\": \"Developing a physics-informed graph neural network surrogate model to provide fast, generalisable hydrodynamic predictions for real-time flood forecasting.\"\n  },\n  {\n    \"index\": 2,\n    \"advance_type\": \"scientific_or_technological\",\n    \"advance_quote\": \"Measured boiling heat-transfer coefficients for a dielectric fluid at elevated heat fluxes, from a purpose-built test rig, and a design approach that carries those coefficients into cooling strategy selection\",\n    \"uncertainty_type\": \"technological\",\n    \"uncertainty_quote\": \"Which of the available correlations, if any, represents the measured behaviour at elevated densities. Whether the coefficients measured at rig scale apply to a full-scale immersion tank.\",\n    \"baseline_specificity\": \"specific\",\n    \"baseline_quote\": \"Published correlations for boiling heat-transfer coefficients in dielectric fluids were developed at lower heat fluxes than those now proposed for high-density compute halls. At elevated rack densities the correlations diverge\",\n    \"systematic_evidence\": \"strong\",\n    \"systematic_quote\": \"The rig was commissioned in April and May 2025. Measurements were taken on test sheets XC-IMM-01 to XC-IMM-22 between July 2025 and February 2026.\",\n    \"third_party_integration\": false,\n    \"third_party_quote\": null,\n    \"customer_directed\": false,\n    \"customer_quote\": null,\n    \"continues_after_resolution\": false,\n    \"after_resolution_quote\": null,\n    \"resources\": [\n      {\n        \"item\": \"purpose-built test rig\",\n        \"category\": \"equipment\",\n        \"concern\": \"none\",\n        \"quote\": \"Measured boiling heat-transfer coefficients for a dielectric fluid at elevated heat fluxes, from a purpose-built test rig\"\n      }\n    ],\n    \"summary\": \"Measuring boiling heat-transfer coefficients in dielectric fluids at elevated heat fluxes using a test rig to establish reliable design parameters for two-phase immersion cooling.\"\n  },\n  {\n    \"index\": 3,\n    \"advance_type\": \"commercial_or_product\",\n    \"advance_quote\": \"A common project data model for the firm, and automated project set-up that populates a new project from that model across the Keystone ERP and the Lighthouse data platform.\",\n    \"uncertainty_type\": \"routine_engineering\",\n    \"uncertainty_quote\": \"Whether heterogeneous legacy project data can be integrated into a single model at enterprise scale without loss of meaning.\",\n    \"baseline_specificity\": \"generic\",\n    \"baseline_quote\": \"Project records at Excelcion are held across several systems. Setting up a new project requires manual re-entry of client, programme, cost and design data\",\n    \"systematic_evidence\": \"some\",\n    \"systematic_quote\": \"A first version of the common model was tested against legacy data from June 2025. A pilot of automated set-up ran in three business units from January 2026.\",\n    \"third_party_integration\": true,\n    \"third_party_quote\": \"populates a new project from that model across the Keystone ERP and the Lighthouse data platform.\",\n    \"customer_directed\": false,\n    \"customer_quote\": null,\n    \"continues_after_resolution\": false,\n    \"after_resolution_quote\": null,\n    \"resources\": [],\n    \"summary\": \"Developing an internal common project data model and automated setup workflows across legacy enterprise applications.\"\n  }\n]}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "Development of a deterministic checker that parses a calculation into a symbolic representation and re-evaluates it against code-clause rules",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "Whether free-text calculation steps, as written by engineers and by the approved assistant, can be canonicalised reliably enough for symbolic re-evaluation.",
+    "baseline_specificity": "specific",
+    "baseline_quote": "No existing tool available to the company verified calculations against design codes with a documented reliability, and the published tools the company examined could not reliably interpret free-text calculation steps.",
+    "systematic_evidence": "strong",
+    "systematic_quote": "The parse rate was measured on successive calculation sets from April 2025. The rate reached 71% of steps parsed by November 2025",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [],
+    "summary": "Developing a deterministic engineering reasoning engine to parse free-text calculation steps into symbolic representations and verify them against design codes."
+   },
+   {
+    "index": 1,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "A physics-informed graph surrogate, trained on 4,100 synthetic events across six catchments, that reproduces water levels at the resolution of the hydrodynamic model.",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "Whether a surrogate trained on a set of catchments generalises to unseen catchments. Whether the surrogate can represent embankment overtopping, where the flow is discontinuous.",
+    "baseline_specificity": "specific",
+    "baseline_quote": "Machine-learning surrogates published in the literature reproduce the outputs of such models, but they fail to generalise to catchments not seen in training, and they perform poorly where embankments overtop.",
+    "systematic_evidence": "strong",
+    "systematic_quote": "A convolutional surrogate was tested from April 2025 and failed on overtopping events. A graph-based surrogate was adopted in September 2025 and validated on unseen events",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [],
+    "summary": "Developing a physics-informed graph neural network surrogate model to provide fast, generalisable hydrodynamic predictions for real-time flood forecasting."
+   },
+   {
+    "index": 2,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "Measured boiling heat-transfer coefficients for a dielectric fluid at elevated heat fluxes, from a purpose-built test rig, and a design approach that carries those coefficients into cooling strategy selection",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "Which of the available correlations, if any, represents the measured behaviour at elevated densities. Whether the coefficients measured at rig scale apply to a full-scale immersion tank.",
+    "baseline_specificity": "specific",
+    "baseline_quote": "Published correlations for boiling heat-transfer coefficients in dielectric fluids were developed at lower heat fluxes than those now proposed for high-density compute halls. At elevated rack densities the correlations diverge",
+    "systematic_evidence": "strong",
+    "systematic_quote": "The rig was commissioned in April and May 2025. Measurements were taken on test sheets XC-IMM-01 to XC-IMM-22 between July 2025 and February 2026.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "purpose-built test rig",
+      "category": "equipment",
+      "concern": "none",
+      "quote": "Measured boiling heat-transfer coefficients for a dielectric fluid at elevated heat fluxes, from a purpose-built test rig"
+     }
+    ],
+    "summary": "Measuring boiling heat-transfer coefficients in dielectric fluids at elevated heat fluxes using a test rig to establish reliable design parameters for two-phase immersion cooling."
+   },
+   {
+    "index": 3,
+    "advance_type": "commercial_or_product",
+    "advance_quote": "A common project data model for the firm, and automated project set-up that populates a new project from that model across the Keystone ERP and the Lighthouse data platform.",
+    "uncertainty_type": "routine_engineering",
+    "uncertainty_quote": "Whether heterogeneous legacy project data can be integrated into a single model at enterprise scale without loss of meaning.",
+    "baseline_specificity": "generic",
+    "baseline_quote": "Project records at Excelcion are held across several systems. Setting up a new project requires manual re-entry of client, programme, cost and design data",
+    "systematic_evidence": "some",
+    "systematic_quote": "A first version of the common model was tested against legacy data from June 2025. A pilot of automated set-up ran in three business units from January 2026.",
+    "third_party_integration": true,
+    "third_party_quote": "populates a new project from that model across the Keystone ERP and the Lighthouse data platform.",
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [],
+    "summary": "Developing an internal common project data model and automated setup workflows across legacy enterprise applications."
+   }
+  ]
+ }
+}

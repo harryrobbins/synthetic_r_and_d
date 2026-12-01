@@ -1,0 +1,19 @@
+# @title Is the advance new?
+# @question Has this advance already been sought, or is it established knowledge?
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+# For each project's advance: the closest advances sought by other companies in EARLIER periods, and the Wikipedia
+# concepts it names with how many claims in the corpus name them too (common concepts = well-trodden ground).
+SELECT ?project ?pname ?kind ?other ?ocid ?operiod ?score ?concept ?df WHERE {
+  $claim rdt:hasProject ?p ; rdt:periodStart ?s1 ; rdt:claimant ?co . ?p rdt:projectIndex ?project ; rdfs:label ?pname .
+  {
+    ?ln rdt:method "embedding-advance" ; rdt:source ?p ; rdt:target ?p2 ; rdt:score ?score ; rdt:crossCompany true .
+    ?oc rdt:hasProject ?p2 ; rdt:claimId ?ocid ; rdt:periodEnd ?operiod ; rdt:claimant ?co2 . FILTER(?operiod < ?s1)
+    ?p2 rdfs:label ?op . ?co2 rdfs:label ?ocn . BIND(CONCAT(?ocn, ": ", ?op) AS ?other) BIND("earlier advance" AS ?kind)
+  } UNION {
+    ?p rdt:hasStatement ?st . ?st a rdt:AdvanceSought ; rdt:mentions ?c . ?c rdfs:label ?concept ; rdt:documentFrequency ?df .
+    BIND("concept" AS ?kind)
+  }
+}
+ORDER BY ?project ?kind DESC(?score) DESC(?df)

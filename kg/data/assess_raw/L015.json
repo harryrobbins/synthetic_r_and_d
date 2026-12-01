@@ -1,0 +1,106 @@
+{
+ "cache_id": "L015",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "fae6f6de966982ff",
+ "created": "2026-12-01T04:17:16+0000",
+ "seconds": 20.5,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Automotive & transport. Accounting period: 2024-11-01 to 2025-10-31.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: VOLTAMESH – proprietary cell-level state estimation and active balancing for a 400 V pack\n[field_science_technology] Electrical engineering: battery state estimation, embedded real-time control and power electronics.\n[knowledge_at_start] Today's production battery management systems estimate state of charge for a 96-cell-series pack by coulomb counting with open-circuit-voltage correction, which drifts to 4% to 6% error as cells age at different rates. The cutting-edge academic observers need a temperature sensor on every cell, or a full thermal model too heavy for an automotive controller. Commercial active balancers rated at 3 A stand more than 20 mm tall and need shielding to pass CISPR 25 class 4. Our review of 31 papers, two purchased competitor units and six balancing integrated circuits found nothing offering cell-level accuracy from one sensor per twelve cells, in real time, with a slim, shield-free balancer.\n[advance_sought] A bespoke estimator combining an electro-thermal observer with a proprietary AI correction network, running in 8 ms on a 300 MHz automotive microcontroller, to deliver 1.5% RMS cell state-of-charge error and 2.0 K core-temperature error across -10 °C to 45 °C and 20% fade; plus a 3 A bidirectional balancer at 91% efficiency or better, within 14 mm, passing class 4 emissions unshielded. This leaps beyond the state of the art in compact battery management: fewer sensors, lower mass, less wasted energy, and a system that stays accurate as a pack ages, which no commercially available management system does today.\n[uncertainties] It was uncertain whether the sparse-sensing observer could ever be made observable enough to hold 2 K through transients and ageing; whether adaptive parameters and the learned correction would remain stable under noise and still fit the 8 ms budget; and whether a slim 3 A converter could be achieved at 91% efficiency and within emissions limits, and delivered within the time and budget available. Each question interacts with the others: reducing balancer height raises switching frequency and couples the power stage to the sensing harness, while richer estimation consumes the computing budget. These could not be resolved by a competent professional from published data or by calculation alone, and needed experimental work on real cells and hardware.\n[work_to_overcome_uncertainties] From November 2024 to September 2025 the team characterised 240 cells, iterated four observer generations (4.8 K, 3.1 K, 2.3 K and finally 1.9 K on the hardware-in-the-loop bench by April 2025), solved an adaptation divergence by covariance bounding, and pruned the learned correction from 11.4 ms to 7.2 ms. The balancer went through three board revisions between February and June 2025, reaching 91.6% efficiency and a 1.5 dB emissions margin, independently measured. The 96-cell demonstrator, run on a drive-cycle rig with two aged modules at 15% and 20% fade, confirmed 1.3% RMS state-of-charge error and 1.8 K temperature error in August 2025. The programme was reviewed and closed by the technical steering group on 25 September 2025.\n\n### Project 1: COLDSPINE – bespoke lightweight structural pack enclosure with integrated cooling and propagation barriers\n[field_science_technology] Mechanical engineering: thermal management, composite and metal structures, and thermal runaway barrier design.\n[knowledge_at_start] The incumbent 62 kWh enclosure uses a welded steel tray, a separate brazed aluminium cold plate and 3 mm module barriers, at 55 kg and a 5.4 K cell temperature spread at 2C charge. The published literature treats composite structure and cooling separately, uses constant-width channels in metal, and reports thin barriers (aerogel, mica, ceramic paper) delaying but not stopping module-level propagation. No source we found describes a composite-aluminium joint carrying a coolant path through -40 °C to 85 °C cycling. Existing composite enclosures are bespoke one-offs for premium vehicles, and none combines structure, cooling and barriers in one moulding at this mass.\n[advance_sought] A cutting-edge, integrated enclosure and cooling system at or below 41 kg (a 25% reduction), holding cell spread to 3 K at 2C charge within 8 L/min and 40 kPa, with 1.2 mm barriers giving at least 20 minutes without propagation at module level, and a composite-aluminium joint keeping IP67 and coolant sealing through 3,000 thermal cycles and ISO 16750-3 vibration. Achieving all four together would deliver a step-change in pack energy density and safety for commercial vehicles, and sets a new benchmark for compact structural battery enclosures.\n[uncertainties] It was uncertain whether a 1.2 mm barrier could resist propagation without choking normal heat extraction; whether channels moulded into a composite floor could balance temperatures within the pressure budget; and whether the joint would hold its seal over 3,000 cycles, in each case whether the target could be achieved within the available time and budget. Barrier insulation and heat extraction pull the material properties in opposite directions, the composite floor moulding is unlike any published cooling geometry, and the joint has to carry both structure and coolant. Competent professionals could not deduce the answers from existing knowledge, so the answers were sought by designing, building and testing prototypes in an ordered series of iterations.\n[work_to_overcome_uncertainties] Hot-plate and three-cell testing in February 2025 showed aerogel propagating at 6 minutes and a mica-intumescent laminate at 11; a mica, ceramic-fibre and phase-change laminate (B3) achieved 24 minutes at module level in May 2025. Cold plate C2 reached 3.4 K and 38 kPa by March 2025, improved by a manifold baffle and larger plate contact area. A bonded and clinched joint passed 3,000 cycles on coupons in April 2025. The final prototype pack passed thermal cycling and vibration and delivered a 2.8 K spread and 40.3 kg in September to October 2025; design freeze followed on 17 October 2025. Mass fell 27% against the incumbent and pressure drop was 37 kPa, so every element of the advance was met."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "OEoOa4DrG4OsvdIPkr3yoQw",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 3145,
+  "prompt_tokens": 2013,
+  "total_tokens": 5158,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2211,
+   "text_tokens": 934
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 2013
+  }
+ },
+ "raw_content": "```json\n{\"projects\": [{\"index\": 0,\n  \"advance_type\": \"scientific_or_technological\",\n  \"advance_quote\": \"A bespoke estimator combining an electro-thermal observer with a proprietary AI correction network, running in 8 ms on a 300 MHz automotive microcontroller\",\n  \"uncertainty_type\": \"technological\",\n  \"uncertainty_quote\": \"It was uncertain whether the sparse-sensing observer could ever be made observable enough to hold 2 K through transients and ageing\",\n  \"baseline_specificity\": \"specific\",\n  \"baseline_quote\": \"Our review of 31 papers, two purchased competitor units and six balancing integrated circuits found nothing offering cell-level accuracy from one sensor per twelve cells\",\n  \"systematic_evidence\": \"strong\",\n  \"systematic_quote\": \"the team characterised 240 cells, iterated four observer generations (4.8 K, 3.1 K, 2.3 K and finally 1.9 K on the hardware-in-the-loop bench by April 2025)\",\n  \"third_party_integration\": false,\n  \"third_party_quote\": null,\n  \"customer_directed\": false,\n  \"customer_quote\": null,\n  \"continues_after_resolution\": false,\n  \"after_resolution_quote\": null,\n  \"resources\": [\n    {\"item\": \"240 test cells\", \"category\": \"consumables\", \"concern\": \"none\", \"quote\": \"From November 2024 to September 2025 the team characterised 240 cells, iterated four observer generations\"},\n    {\"item\": \"balancer prototype boards\", \"category\": \"consumables\", \"concern\": \"none\", \"quote\": \"The balancer went through three board revisions between February and June 2025, reaching 91.6% efficiency\"}\n  ],\n  \"summary\": \"The project aims to develop an electro-thermal observer with neural network correction alongside a low-profile active balancer to achieve accurate cell-level battery management from sparse sensing.\"\n},\n{\"index\": 1,\n  \"advance_type\": \"scientific_or_technological\",\n  \"advance_quote\": \"A cutting-edge, integrated enclosure and cooling system at or below 41 kg (a 25% reduction), holding cell spread to 3 K at 2C charge within 8 L/min\",\n  \"uncertainty_type\": \"technological\",\n  \"uncertainty_quote\": \"It was uncertain whether a 1.2 mm barrier could resist propagation without choking normal heat extraction; whether channels moulded into a composite floor could balance temperatures\",\n  \"baseline_specificity\": \"specific\",\n  \"baseline_quote\": \"The incumbent 62 kWh enclosure uses a welded steel tray, a separate brazed aluminium cold plate and 3 mm module barriers, at 55 kg\",\n  \"systematic_evidence\": \"strong\",\n  \"systematic_quote\": \"Hot-plate and three-cell testing in February 2025 showed aerogel propagating at 6 minutes and a mica-intumescent laminate at 11; a mica, ceramic-fibre and phase-change laminate (B3) achieved 24 minutes\",\n  \"third_party_integration\": false,\n  \"third_party_quote\": null,\n  \"customer_directed\": false,\n  \"customer_quote\": null,\n  \"continues_after_resolution\": false,\n  \"after_resolution_quote\": null,\n  \"resources\": [\n    {\"item\": \"joint test coupons\", \"category\": \"consumables\", \"concern\": \"none\", \"quote\": \"A bonded and clinched joint passed 3,000 cycles on coupons in April 2025.\"},\n    {\"item\": \"final prototype pack\", \"category\": \"consumables\", \"concern\": \"none\", \"quote\": \"The final prototype pack passed thermal cycling and vibration and delivered a 2.8 K spread and 40.3 kg in September to October 2025\"}\n  ],\n  \"summary\": \"The project aims to develop a lightweight composite battery enclosure integrating moulded coolant channels, thin thermal runaway barriers, and durable composite-to-metal joints.\"\n}]}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "A bespoke estimator combining an electro-thermal observer with a proprietary AI correction network, running in 8 ms on a 300 MHz automotive microcontroller",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "It was uncertain whether the sparse-sensing observer could ever be made observable enough to hold 2 K through transients and ageing",
+    "baseline_specificity": "specific",
+    "baseline_quote": "Our review of 31 papers, two purchased competitor units and six balancing integrated circuits found nothing offering cell-level accuracy from one sensor per twelve cells",
+    "systematic_evidence": "strong",
+    "systematic_quote": "the team characterised 240 cells, iterated four observer generations (4.8 K, 3.1 K, 2.3 K and finally 1.9 K on the hardware-in-the-loop bench by April 2025)",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "240 test cells",
+      "category": "consumables",
+      "concern": "none",
+      "quote": "From November 2024 to September 2025 the team characterised 240 cells, iterated four observer generations"
+     },
+     {
+      "item": "balancer prototype boards",
+      "category": "consumables",
+      "concern": "none",
+      "quote": "The balancer went through three board revisions between February and June 2025, reaching 91.6% efficiency"
+     }
+    ],
+    "summary": "The project aims to develop an electro-thermal observer with neural network correction alongside a low-profile active balancer to achieve accurate cell-level battery management from sparse sensing."
+   },
+   {
+    "index": 1,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "A cutting-edge, integrated enclosure and cooling system at or below 41 kg (a 25% reduction), holding cell spread to 3 K at 2C charge within 8 L/min",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "It was uncertain whether a 1.2 mm barrier could resist propagation without choking normal heat extraction; whether channels moulded into a composite floor could balance temperatures",
+    "baseline_specificity": "specific",
+    "baseline_quote": "The incumbent 62 kWh enclosure uses a welded steel tray, a separate brazed aluminium cold plate and 3 mm module barriers, at 55 kg",
+    "systematic_evidence": "strong",
+    "systematic_quote": "Hot-plate and three-cell testing in February 2025 showed aerogel propagating at 6 minutes and a mica-intumescent laminate at 11; a mica, ceramic-fibre and phase-change laminate (B3) achieved 24 minutes",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "joint test coupons",
+      "category": "consumables",
+      "concern": "none",
+      "quote": "A bonded and clinched joint passed 3,000 cycles on coupons in April 2025."
+     },
+     {
+      "item": "final prototype pack",
+      "category": "consumables",
+      "concern": "none",
+      "quote": "The final prototype pack passed thermal cycling and vibration and delivered a 2.8 K spread and 40.3 kg in September to October 2025"
+     }
+    ],
+    "summary": "The project aims to develop a lightweight composite battery enclosure integrating moulded coolant channels, thin thermal runaway barriers, and durable composite-to-metal joints."
+   }
+  ]
+ }
+}

@@ -1,0 +1,22 @@
+# @title History
+# @question What changed between versions and years, and is it explained?
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+# Every claim by the same company (versions, wording variants and other years), with its figures; for amendments,
+# the change against the version it replaces; and project continuations with how much of the baseline repeats.
+SELECT ?kind ?ocid ?start ?version ?scheme ?qe ?benefit ?supersedes ?qeChange ?textSame ?category ?before ?after ?pname ?prevcid ?baseRepeat ?uncRepeat ?years WHERE {
+  $claim rdt:claimant ?co .
+  {
+    ?oc rdt:claimant ?co ; rdt:claimId ?ocid ; rdt:periodStart ?start ; rdt:schemeCode ?scheme ; rdt:totalQualifyingExpenditure ?qe ; rdt:version ?version .
+    OPTIONAL { ?oc rdt:claimedBenefit ?benefit } OPTIONAL { ?oc rdt:supersedes/rdt:claimId ?supersedes }
+    OPTIONAL { ?oc rdt:qeChangePct ?qeChange } OPTIONAL { ?oc rdt:textJaccardVsSuperseded ?textSame }
+    BIND("claim" AS ?kind)
+  } UNION {
+    $claim rdt:hasCostChange ?d . ?d rdt:category ?category ; rdt:before ?before ; rdt:after ?after . BIND("cost change" AS ?kind)
+  } UNION {
+    $claim rdt:hasProject ?p . ?p rdt:continues ?p0 ; rdfs:label ?pname ; rdt:baselineJaccardPrev ?baseRepeat ; rdt:uncertaintyJaccardPrev ?uncRepeat ; rdt:yearsClaimedToDate ?years .
+    ?c0 rdt:hasProject ?p0 ; rdt:claimId ?prevcid . BIND("continuation" AS ?kind)
+  }
+}
+ORDER BY ?kind ?start ?version

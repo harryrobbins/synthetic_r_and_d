@@ -1,0 +1,74 @@
+{
+ "cache_id": "N004",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "328b576747b8297d",
+ "created": "2026-12-01T04:13:20+0000",
+ "seconds": 28.2,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Pharmaceuticals & biotech. Accounting period: 2023-04-01 to 2024-03-31.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Sustained-release biologic tablet formulation and stability assay\n[field_science_technology] Pharmaceutical formulation science, dissolution testing and stability-indicating analytical assay development\n[knowledge_at_start] At project start on 12 April 2023, the company had an immediate-release capsule presentation and an in-house reverse-phase HPLC-UV assay validated to ICH Q2(R1) for assay and related substances. Published USP <711> dissolution testing in pH 6.8 phosphate buffer showed less than 65% release at 8 hours for the capsule, and forced-degradation work in March 2023 gave a 9.4% loss of the peptide marker at 40°C/75% RH after four weeks. Existing enteric-coated tablet prototypes from a contract manufacturer released more than 20% in simulated gastric fluid over 2 hours, which was above the project target. The company had not previously developed a matrix tablet intended to release a biologic over 12 hours, and its stability-indicating method had only been qualified for the capsule matrix. The Technical Director and one technician were assigned to the work, with the technician carrying out the majority of bench experiments.\n[advance_sought] The project sought to establish a 12-hour sustained-release matrix tablet for the peptide biologic that would remain chemically and physically stable for at least 12 months at 25°C/60% RH. The target profile required 20–40% release at 2 hours and more than 80% at 12 hours in pH 6.8 buffer, no more than 5.0% degradation by stability-indicating HPLC, and assay precision below 2.0% RSD across three validation batches. A further advance was a dissolution method able to discriminate between 10% and 30% methacrylate copolymer content without interference from the peptide. The work aimed to move from a capsule with incomplete 8-hour release to a tablet presenting a controlled release profile suitable for once-daily dosing, while retaining peptide integrity through wet granulation and compression. Success was to be judged against those measured release, degradation and precision thresholds rather than against a single prototype batch.\n[uncertainties] It was uncertain whether a methacrylate copolymer matrix could suppress gastric release while maintaining useful release at 12 hours, because the peptide’s solubility and the polymer’s pH-dependent erosion were expected to compete in the 1.2–6.8 pH range. It was also unclear whether wet granulation with a PVP binder would cause aggregation or deamidation of the peptide; the capsule process offered no direct evidence, and published stability data for this peptide were limited. The separation of the peptide from hydroxypropyl methylcellulose and methacrylate excipients by HPLC was not predictable from the existing capsule method, so co-elution of degradation products was a real risk. Finally, scale-up from 500 g laboratory batches to 5 kg pilot batches could change granule density and tablet hardness enough to alter the dissolution profile. Each of these required experimental resolution because no established formulation or analytical method covered the combination.\n[work_to_overcome_uncertainties] April–May 2023: screened methacrylate copolymer at 10%, 20% and 30% w/w in 500 g batches. The 30% batch formed a gel layer that ruptured by 8 hours, giving erratic release, so the hypothesis was revised to a lower polymer level with a PVP binder. June 2023: wet granulation trials reduced assay recovery to 82% in the first batch; changing binder addition time and granulation end-point restored recovery to 94%. July 2023: a 4-week stability timepoint showed 8.2% degradation at 25°C/60% RH, traced to a peroxide impurity in one excipient lot. August–October 2023: repeated with a lower-peroxide excipient grade and 0.5% antioxidant; degradation fell to 4.1% at the 6-month timepoint. November 2023–January 2024: dissolution method development separated the peptide from excipients and achieved 1.6% RSD. Director dividends were treated as salary within the project labour records to reflect the Technical Director’s time on these formulation and assay trials. By 26 January 2024 the 5 kg pilot batch met the release and degradation targets, and further work moved to routine stability monitoring."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "REkOa9mPF7OjvdIPysn-4AY",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 3727,
+  "prompt_tokens": 1546,
+  "total_tokens": 5273,
+  "completion_tokens_details": {
+   "reasoning_tokens": 3248,
+   "text_tokens": 479
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1546
+  }
+ },
+ "raw_content": "```json\n{\n  \"projects\": [\n    {\n      \"index\": 0,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"The project sought to establish a 12-hour sustained-release matrix tablet for the peptide biologic that would remain chemically and physically stable for at least 12 months\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"It was uncertain whether a methacrylate copolymer matrix could suppress gastric release while maintaining useful release at 12 hours\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"Published USP <711> dissolution testing in pH 6.8 phosphate buffer showed less than 65% release at 8 hours for the capsule\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"screened methacrylate copolymer at 10%, 20% and 30% w/w in 500 g batches. The 30% batch formed a gel layer that ruptured by 8 hours\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [\n        {\n          \"item\": \"Technical Director\",\n          \"category\": \"staff\",\n          \"concern\": \"dividend\",\n          \"quote\": \"Director dividends were treated as salary within the project labour records to reflect the Technical Director’s time on these formulation and assay trials.\"\n        },\n        {\n          \"item\": \"Technician\",\n          \"category\": \"staff\",\n          \"concern\": \"none\",\n          \"quote\": \"The Technical Director and one technician were assigned to the work, with the technician carrying out the majority of bench experiments.\"\n        }\n      ],\n      \"summary\": \"The project aims to develop a 12-hour sustained-release matrix tablet formulation and a discriminating stability-indicating analytical assay for a peptide biologic.\"\n    }\n  ]\n}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "The project sought to establish a 12-hour sustained-release matrix tablet for the peptide biologic that would remain chemically and physically stable for at least 12 months",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "It was uncertain whether a methacrylate copolymer matrix could suppress gastric release while maintaining useful release at 12 hours",
+    "baseline_specificity": "specific",
+    "baseline_quote": "Published USP <711> dissolution testing in pH 6.8 phosphate buffer showed less than 65% release at 8 hours for the capsule",
+    "systematic_evidence": "strong",
+    "systematic_quote": "screened methacrylate copolymer at 10%, 20% and 30% w/w in 500 g batches. The 30% batch formed a gel layer that ruptured by 8 hours",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "Technical Director",
+      "category": "staff",
+      "concern": "dividend",
+      "quote": "Director dividends were treated as salary within the project labour records to reflect the Technical Director’s time on these formulation and assay trials."
+     },
+     {
+      "item": "Technician",
+      "category": "staff",
+      "concern": "none",
+      "quote": "The Technical Director and one technician were assigned to the work, with the technician carrying out the majority of bench experiments."
+     }
+    ],
+    "summary": "The project aims to develop a 12-hour sustained-release matrix tablet formulation and a discriminating stability-indicating analytical assay for a peptide biologic."
+   }
+  ]
+ }
+}

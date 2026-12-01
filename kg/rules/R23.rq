@@ -1,0 +1,19 @@
+# @id R23
+# @title ERIS claimed without a trading loss
+# @challenge SchemeProcedure
+# @severity 3
+# @usecase Q8
+# @legal CTA 2009 s.1044 (ERIS conditions: Condition E, a trading loss) and s.1045ZA (intensity); CIRD123000
+# @ask The trading result before the R&D deduction; reclaim under the merged scheme if profitable.
+# @explain ERIS is only for loss-making companies. A profit-making SME should claim under the merged scheme.
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+INSERT {
+  ?f a rdt:Finding ; rdt:rule <https://rdtax.example/id/rule/R23> ; rdt:aboutClaim ?cl ; rdt:message ?msg .
+}
+WHERE {
+  ?cl a rdt:ERISClaim ; rdt:claimId ?cid ; rdt:tradingProfitLoss ?p . FILTER(?p >= 0)
+  BIND(CONCAT("ERIS claimed with a trading profit of £", STR(xsd:integer(?p)), ".") AS ?msg)
+  BIND(IRI(CONCAT("https://rdtax.example/id/finding/R23/", ?cid, "/", MD5(STR(?cl)))) AS ?f)
+}

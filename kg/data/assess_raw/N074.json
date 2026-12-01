@@ -1,0 +1,80 @@
+{
+ "cache_id": "N074",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "a0466541a3a0a210",
+ "created": "2026-12-01T04:15:19+0000",
+ "seconds": 17.3,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Software & AI. Accounting period: 2023-06-01 to 2024-05-31.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Adaptive Spoken Language Assessment Engine\n[field_science_technology] Computer science — speech recognition and machine learning applied to automated language assessment\n[knowledge_at_start] Position at the outset. When the period began, the Asteria platform marked written work using a rules-based engine, while spoken assessment depended on a third-party cloud speech-to-text service. That service was benchmarked by the team in May 2023 against a sample of 420 recorded pupil responses from children aged 6 to 11, returning a word error rate of approximately 19% in quiet conditions and 27% under typical classroom noise; pronunciation and fluency were still marked by hand. Published work on adult read-speech recognition did not transfer reliably to children's speech, and no UK-accented, child-specific acoustic model was commercially available. A scoping study concluded in June 2023 identified two areas requiring experimental work: domain adaptation of acoustic models and automatic prosodic scoring. The team was fluent in Python, PyTorch and cloud infrastructure but had no prior experience of training speech models on children's audio.\n[advance_sought] Objective and success criteria. The project set out to establish whether an in-house speech assessment engine could score spoken reading and repetition tasks for primary-age pupils at an accuracy comparable to a human examiner. The advance sought was measurable on three fronts: reduce word error rate on the internal classroom test set from the 27% baseline to below 12%; generate automatic scores for pronunciation, fluency and prosody that correlated with two independent human examiners at a coefficient of at least 0.80; and return a score within 1.8 seconds of a response being submitted, so that assessment could run inside a lesson. Delivering this meant moving beyond the vendor API to a model adapted to children's speech and UK regional accents, together with a scoring layer calibrated against examiner judgements rather than fixed thresholds. Performance would be judged on held-out pupil recordings not used in training.\n[uncertainties] Points of genuine technical uncertainty. It was uncertain whether a model trained on the limited labelled corpus the team could assemble would generalise to unseen schools, accents and recording equipment. Nor was it known whether self-supervised pretraining on unlabelled classroom audio would improve accuracy enough to justify the compute, or whether fine-tuning an existing open model would suffice. The relationship between acoustic features and examiner judgements of fluency was poorly understood: which prosodic measures would remain stable across age groups and accents was unclear, as was how to calibrate a continuous score to the examiner scale without overfitting to the small number of human-rated samples. Whether the latency target could be met with a larger acoustic model, while keeping inference within the platform's existing cloud environment, was a further open question. Published benchmarks, dominated by adult read speech, offered no route to resolving any of this.\n[work_to_overcome_uncertainties] Programme of work.\n1. June to August 2023: assembled and annotated a corpus of 6,400 pupil responses drawn from partner schools, with double marking by two examiners on a 2,000-response subset to establish inter-rater reliability.\n2. September to October 2023: fine-tuned an open acoustic model; the first evaluation in October returned a 16% word error rate, short of target, with errors concentrated on connected speech and non-standard pronunciations.\n3. November 2023 to January 2024: introduced speed and noise perturbation alongside accent-stratified sampling, bringing word error rate to 12.4% by January. A trial of self-supervised pretraining on 90 hours of unlabelled audio produced no improvement and was discontinued.\n4. February to March 2024: replaced fixed prosody thresholds with a calibrated regression layer trained against examiner scores, reaching a correlation of 0.83 on held-out data in March.\n5. April 2024: optimised inference, cutting median scoring latency to 1.6 seconds. The experimental programme closed on 30 April 2024; integration and monitoring thereafter were routine engineering."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "xUkOa-erM_-vnsEP49Sk2A4",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 2798,
+  "prompt_tokens": 1470,
+  "total_tokens": 4268,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2273,
+   "text_tokens": 525
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1470
+  }
+ },
+ "raw_content": "```json\n{\n  \"projects\": [\n    {\n      \"index\": 0,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"reduce word error rate on the internal classroom test set from the 27% baseline to below 12%; generate automatic scores for pronunciation, fluency and prosody\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"The relationship between acoustic features and examiner judgements of fluency was poorly understood: which prosodic measures would remain stable across age groups and accents was unclear\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"returning a word error rate of approximately 19% in quiet conditions and 27% under typical classroom noise; pronunciation and fluency were still marked by hand.\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"A trial of self-supervised pretraining on 90 hours of unlabelled audio produced no improvement and was discontinued.\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [\n        {\n          \"item\": \"Internal development team\",\n          \"category\": \"staff\",\n          \"concern\": \"none\",\n          \"quote\": \"The team was fluent in Python, PyTorch and cloud infrastructure but had no prior experience of training speech models on children's audio.\"\n        },\n        {\n          \"item\": \"Human examiners\",\n          \"category\": \"subcontract\",\n          \"concern\": \"none\",\n          \"quote\": \"double marking by two examiners on a 2,000-response subset to establish inter-rater reliability.\"\n        },\n        {\n          \"item\": \"Cloud infrastructure for inference and experimentation\",\n          \"category\": \"data_cloud\",\n          \"concern\": \"none\",\n          \"quote\": \"keeping inference within the platform's existing cloud environment, was a further open question.\"\n        }\n      ],\n      \"summary\": \"The project aims to develop an automated speech recognition and prosodic scoring engine specifically adapted to UK primary school children's voices in noisy classroom environments.\"\n    }\n  ]\n}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "reduce word error rate on the internal classroom test set from the 27% baseline to below 12%; generate automatic scores for pronunciation, fluency and prosody",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "The relationship between acoustic features and examiner judgements of fluency was poorly understood: which prosodic measures would remain stable across age groups and accents was unclear",
+    "baseline_specificity": "specific",
+    "baseline_quote": "returning a word error rate of approximately 19% in quiet conditions and 27% under typical classroom noise; pronunciation and fluency were still marked by hand.",
+    "systematic_evidence": "strong",
+    "systematic_quote": "A trial of self-supervised pretraining on 90 hours of unlabelled audio produced no improvement and was discontinued.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "Internal development team",
+      "category": "staff",
+      "concern": "none",
+      "quote": "The team was fluent in Python, PyTorch and cloud infrastructure but had no prior experience of training speech models on children's audio."
+     },
+     {
+      "item": "Human examiners",
+      "category": "subcontract",
+      "concern": "none",
+      "quote": "double marking by two examiners on a 2,000-response subset to establish inter-rater reliability."
+     },
+     {
+      "item": "Cloud infrastructure for inference and experimentation",
+      "category": "data_cloud",
+      "concern": "none",
+      "quote": "keeping inference within the platform's existing cloud environment, was a further open question."
+     }
+    ],
+    "summary": "The project aims to develop an automated speech recognition and prosodic scoring engine specifically adapted to UK primary school children's voices in noisy classroom environments."
+   }
+  ]
+ }
+}

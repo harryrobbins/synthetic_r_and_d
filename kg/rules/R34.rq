@@ -1,0 +1,21 @@
+# @id R34
+# @title Work done for a customer under the merged scheme
+# @challenge Entitlement
+# @severity 2
+# @usecase Q3
+# @legal CTA 2009 s.1042D(4), s.1042E and s.1133(2)(c) (merged scheme: where R&D is contracted out, the customer that intended or contemplated it claims, not the contractor); CIRD84200
+# @ask The customer contract: who specified the work, owns the results and bears the risk.
+# @explain The text says the work was specified or commissioned by a customer. Under the merged scheme the decision-maker claims; a contractor claiming the same work risks a double claim.
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+INSERT {
+  ?f a rdt:Finding ; rdt:rule <https://rdtax.example/id/rule/R34> ; rdt:aboutClaim ?cl ; rdt:message ?msg .
+  ?f rdt:aboutProject ?p ; rdt:evidence ?a .
+}
+WHERE {
+  ?cl a rdt:MergedSchemeClaim ; rdt:claimId ?cid ; rdt:hasProject ?p . ?p rdt:hasAssessment ?a ; rdfs:label ?pl .
+  ?a rdt:customerDirected true . OPTIONAL { ?a rdt:customerQuote ?q }
+  BIND(CONCAT("'", ?pl, "': done for a customer", COALESCE(CONCAT(" - \"", ?q, "\""), "")) AS ?msg)
+  BIND(IRI(CONCAT("https://rdtax.example/id/finding/R34/", ?cid, "/", MD5(STR(?p)))) AS ?f)
+}

@@ -1,0 +1,61 @@
+{
+ "cache_id": "L009v2",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "c7f92896fc70c801",
+ "created": "2026-12-01T04:16:46+0000",
+ "seconds": 10.4,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Software & AI. Accounting period: 2024-01-01 to 2024-12-31.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Project CONCORD, privacy-preserving cross-carrier load consolidation\n[field_science_technology] Information security, covering applied cryptography (secure multi-party computation), confidential computing in trusted execution environments, and measuring information leakage in optimisation workloads. Combinatorial optimisation under restricted information also featured, but only as a way of testing the security results, not as an objective in its own right.\n[knowledge_at_start] When the project started, published work on computing over data held by mutually distrusting parties fell into three families. Generic secret-sharing and garbled-circuit frameworks give strong confidentiality but run every pairwise comparison inside the secure protocol. Property-preserving encryption, meaning deterministic and order-preserving schemes, scales well but leaks equality and order, and published inference attacks exploit that leakage. Trusted-broker designs work, but they need a third party that carriers will not accept. The company benchmarked a leading open-source MPC framework (TLV-BM-001): it took 41 minutes to assess shipment compatibility for three parties with 500 shipments each, and the cost grows quadratically. No published protocol produced a consolidation plan for several thousand shipments per party inside a daily planning window while limiting what each party learns.\n[advance_sought] The aim was a protocol and reference implementation that lets three to eight competing carriers, each holding up to 5,000 shipments per planning window, compute a joint load-consolidation plan in under 20 minutes. Each party would learn only its own assignments and a quantified, bounded leakage profile, and the design would stay secure against a malicious participant with abort. The novelty was the combination of leakage-bounded pruning, an access-pattern-oblivious solver in a trusted execution environment, and low-overhead active-security checking. Together, these were expected to shift the achievable operating point by roughly two orders of magnitude.\n[uncertainties] Nobody knew whether coarse spatio-temporal bucketing with padding could cut compatibility evaluations by at least 100 times while keeping leakage inside a formally stated bound, given that padding and pruning work against each other. Nobody knew whether a local-search solver, whose memory accesses vary with the data, could run in an enclave without revealing adjacency structure through those accesses, or whether hiding that structure would cost only a practical multiple of plaintext runtime. It was also unclear whether active-security checking could be added for less than twice the semi-honest cost, and whether plan quality under these constraints would stay within 5% of an unconstrained optimum. A competent professional could not work out these outcomes from the published literature.\n[work_to_overcome_uncertainties] From January to December 2024 the company ran fourteen controlled experiments, logged as TLV-BM-001 to TLV-BM-012 and TLV-ATK-001 to TLV-ATK-004. Fixed-grid bucketing (March to April) failed the leakage test. Adaptive hierarchical buckets with padding (May to June) pruned 140 times within the target bound. Enclave solver variants (June to September) went from a 310-fold slowdown to 3.4-fold, with a 3.8% plan-quality gap against plaintext. Active-security checking (September to October) fell from 6.2 times to 1.7 times overhead. Integrated benchmarks in November and December reached 19 minutes 40 seconds for eight parties with 5,000 shipments each, and the final specification TLV-DES-009 was signed off on 13 December 2024."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "I0oOa4PHOr7cxs0PxdTw0AU",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 1389,
+  "prompt_tokens": 1349,
+  "total_tokens": 2738,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1001,
+   "text_tokens": 388
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1349
+  }
+ },
+ "raw_content": "```json\n{\n  \"projects\": [\n    {\n      \"index\": 0,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"The novelty was the combination of leakage-bounded pruning, an access-pattern-oblivious solver in a trusted execution environment, and low-overhead active-security checking.\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"Nobody knew whether coarse spatio-temporal bucketing with padding could cut compatibility evaluations by at least 100 times while keeping leakage inside a formally stated bound\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"The company benchmarked a leading open-source MPC framework (TLV-BM-001): it took 41 minutes to assess shipment compatibility for three parties with 500 shipments each\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"From January to December 2024 the company ran fourteen controlled experiments, logged as TLV-BM-001 to TLV-BM-012 and TLV-ATK-001 to TLV-ATK-004.\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [],\n      \"summary\": \"The project aims to develop a privacy-preserving protocol and reference implementation enabling competing logistics carriers to jointly compute load-consolidation plans within a daily planning window without revealing sensitive shipment data.\"\n    }\n  ]\n}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "The novelty was the combination of leakage-bounded pruning, an access-pattern-oblivious solver in a trusted execution environment, and low-overhead active-security checking.",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "Nobody knew whether coarse spatio-temporal bucketing with padding could cut compatibility evaluations by at least 100 times while keeping leakage inside a formally stated bound",
+    "baseline_specificity": "specific",
+    "baseline_quote": "The company benchmarked a leading open-source MPC framework (TLV-BM-001): it took 41 minutes to assess shipment compatibility for three parties with 500 shipments each",
+    "systematic_evidence": "strong",
+    "systematic_quote": "From January to December 2024 the company ran fourteen controlled experiments, logged as TLV-BM-001 to TLV-BM-012 and TLV-ATK-001 to TLV-ATK-004.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [],
+    "summary": "The project aims to develop a privacy-preserving protocol and reference implementation enabling competing logistics carriers to jointly compute load-consolidation plans within a daily planning window without revealing sensitive shipment data."
+   }
+  ]
+ }
+}

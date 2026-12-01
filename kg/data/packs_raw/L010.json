@@ -1,0 +1,396 @@
+{
+ "cache_id": "L010",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "551da154ff33f059",
+ "created": "2026-12-01T04:12:49+0000",
+ "seconds": 17.6,
+ "attempt": 1,
+ "meta": {
+  "pack": "claims/L010-tarrowmere/claim.md"
+ },
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You extract facts from a UK R&D tax relief claim pack into JSON for a case-management knowledge graph.\nCopy names, identifiers and dates exactly as written. Amounts are integers in pounds. Percentages are fractions (40% -> 0.4).\nNever infer or invent: if the pack does not state something, use null (or an empty list). Return only the JSON object."
+   },
+   {
+    "role": "user",
+    "content": "Extract this claim pack. Schema (types are guidance; use null when not stated):\n{\n \"company\": {\"name\": str, \"company_number\": str, \"utr\": str, \"incorporation_date\": \"YYYY-MM-DD\"|null,\n             \"registered_office\": str|null, \"trading_address\": str|null, \"vat_number\": str|null, \"paye_reference\": str|null,\n             \"bank_sort_code\": str|null, \"bank_account_ending\": str|null, \"turnover\": int|null, \"employees\": int|null,\n             \"website\": str|null, \"email_domain\": str|null, \"phone\": str|null},\n \"claim_notification\": {\"status\": \"submitted\"|\"not_submitted\"|\"not_required\"|\"unclear\",\n             \"date\": \"YYYY-MM-DD\"|null, \"submitted_by\": str|null, \"quote\": str  (<=40 words copied from the pack)},\n \"first_claim\": true|false|null,\n \"agent\": {\"firm\": str|null, \"address\": str|null, \"contact_name\": str|null, \"fee_basis\": str|null},\n \"senior_officer\": {\"name\": str|null, \"position\": str|null},\n \"competent_professional\": {\"name\": str|null, \"role\": str|null},\n \"directors\": [str],\n \"owners\": [{\"name\": str, \"company_number\": str|null, \"kind\": \"person\"|\"company\"}],\n \"related_companies\": [{\"name\": str, \"company_number\": str|null, \"relationship\": str}],\n \"staff\": [{\"name\": str|null, \"role\": str, \"employer\": str|null, \"seconded_from\": str|null,\n            \"salary\": int|null, \"rd_pct\": float|null, \"claimed\": int|null}],\n \"subcontractors\": [{\"name\": str, \"connected\": true|false|null, \"country\": str|null, \"amount\": int|null, \"description\": str}],\n \"epw_providers\": [{\"name\": str, \"connected\": true|false|null, \"country\": str|null, \"amount\": int|null, \"description\": str}],\n \"cost_lines\": [{\"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"other\",\n                 \"description\": str, \"supplier\": str|null, \"country\": str|null, \"amount\": int|null}],\n \"excluded_costs\": [{\"description\": str, \"amount\": int|null, \"reason\": str}],\n \"references\": [{\"kind\": \"ticket\"|\"invoice\"|\"subscription\"|\"purchase_order\"|\"experiment\"|\"batch\"|\"contract\"|\"grant\"|\"other\",\n                 \"value\": str, \"context\": str (<=15 words)}],\n \"projects\": [{\"name\": str, \"start\": \"YYYY-MM\"|null, \"end\": \"YYYY-MM\"|null, \"status\": str|null}],\n \"grants_or_subsidies\": [{\"name\": str, \"amount\": int|null}],\n \"contracted_out_by_customer\": [{\"customer\": str, \"description\": str}]\n}\n\nRules:\n- staff: every individual or role in the staff cost schedule (and any named seconded/recharged person), with the R&D % claimed.\n- references: identifiers that could link to other records: Jira/ticket keys, invoice numbers, cloud subscription or\n  tenant ids, purchase orders, experiment or batch codes, contract numbers. Up to 40, most distinctive first.\n- cost_lines: the rows of the cost schedules (section 6 or equivalent), not the totals.\n- contracted_out_by_customer: work the company says it does for, or on behalf of, a customer.\n\nCLAIM PACK:\n<<<\n> SYNTHETIC TEST DATA – FICTIONAL COMPANY – PREPARED FOR HMRC HACKATHON – NOT A REAL TAX CLAIM\n\n## 1. Cover Sheet and Claim Summary\n\n**Claimant:** Tarrowmere Biologics Ltd\n**Company number:** ZZ861665\n**Corporation tax UTR:** 9999913119\n**Registered office:** Unit 4, Hallam Bridge Biopark, Quarry Lane, Penmarsh ZZ46 5KG\n**Accounting period:** 1 April 2024 to 31 March 2025\n**Relief scheme:** Merged research and development expenditure credit scheme (merged RDEC)\n**Company status:** Small or medium-sized enterprise, loss-making\n**Agent:** Northgate Grant & Tax Ltd (Client Manager: Dean Holroyd)\n**Senior officer:** Rupert Calloway, Chief Executive Officer and director\n**Date of this claim pack:** 30 July 2025\n\n### Claim at a glance\n\n| Item | Figure |\n|---|---|\n| Total qualifying expenditure (as claimed) | £186,116 |\n| Total relevant expenditure (R&D intensity denominator) | £682,000 |\n| R&D intensity (as stated) | 27.3% |\n| Turnover | £1,780,000 |\n| Trading loss before R&D relief | £950,000 |\n| R&D expenditure credit (20% of qualifying expenditure) | £37,223 |\n| Net benefit after notional tax deduction | £30,151 |\n\n### Project claimed\n\nThe Company carried out one research and development project in the period. It is described in full in section 05.\n\n1. **TBL-P1 \"AMBIENT-HS\"**: development of a lyophilised, room-temperature-stable nanobody-enzyme conjugate reagent for a quantitative point-of-care high-sensitivity cardiac troponin I assay, retaining at least 90% of initial signal after storage at 25°C and 60% relative humidity, without a cold chain.\n\n### Cost categories\n\nStaff costs of £126,116 relate to three employees whose time was apportioned to the project on the basis of project-coded timesheets. Other qualifying expenditure of £60,000 comprises externally provided workers (£4,300), contracted-out R&D (£21,300), consumables (£28,100), software (£3,300) and data licences and cloud computing (£3,000). The full schedules are in section 06.\n\n### Basis of the claim\n\nThe Company is a loss-making small or medium-sized enterprise. Its R&D intensity for the period, calculated as qualifying expenditure divided by total relevant expenditure, is 27.3%, which is below the 30% threshold for the enhanced R&D intensive support scheme. The claim is therefore made under the merged RDEC scheme. The work was carried out in the United Kingdom, at the Company's laboratory in Penmarsh, under the direction of a competent professional with a doctorate in protein biochemistry. The advance sought, the uncertainties faced and the systematic approach taken to resolve them are set out in the Additional Information Form (section 03) and the technical narrative (section 05).\n\n### Declaration\n\nThe figures in this pack have been prepared from the Company's accounting records, purchase ledger, payroll records and laboratory timesheets. The director's declaration is set out in section 07.\n\n---\n\n## 2. Claim Notification\n\nA claim notification form was not required for this accounting period. The Company has made claims for research and development relief in each of the accounting periods ended 31 March 2022, 31 March 2023 and 31 March 2024. Each of those claims was made within the three years before the start of the period to which this claim relates, and none of them was withdrawn. The exemption from the notification requirement for companies that have claimed in the previous three years therefore applies.\n\nFor the avoidance of doubt, the claim is made on the corporation tax return for the period ended 31 March 2025, and the Additional Information Form in section 03 was submitted digitally before or at the time of that return. The return was filed on 30 July 2025, which is within the time limits for the return and for the claim. The first-time-claimant requirements do not apply.\n\n| Item | Detail |\n|---|---|\n| Notification required | No |\n| Reason | Claims made in each of the previous three accounting periods |\n| Previous claim periods | Years ended 31 March 2022, 2023 and 2024 |\n| Date claim filed | 30 July 2025 |\n| Accounting period end | 31 March 2025 |\n| Months between period end and claim | Four |\n\n---\n\n## 3. Additional Information Form\n\n### 3.1 Company details\n\n| Field | Entry |\n|---|---|\n| Company name | Tarrowmere Biologics Ltd |\n| Company number | ZZ861665 |\n| Corporation tax UTR | 9999913119 |\n| Registered office | Unit 4, Hallam Bridge Biopark, Quarry Lane, Penmarsh ZZ46 5KG |\n| Laboratory address | As registered office (310 m² laboratory, including a freeze-drying suite) |\n| Date of incorporation | 9 September 2019 |\n| Accounting period | 1 April 2024 to 31 March 2025 |\n| Standard Industrial Classification | 21200 (manufacture of pharmaceutical preparations) |\n| VAT registration | GB 999 8616 52 |\n| PAYE reference | 999/ZZ86166 |\n| Bank sort code and account for refunds | 00-00-31, account ending 8616 |\n| Scheme claimed | Merged RDEC |\n| Staff headcount at period end | 20 |\n| Turnover | £1,780,000 |\n\n### 3.2 Company contact\n\n| Field | Entry |\n|---|---|\n| Name | Gillian Ashdown |\n| Role | Finance and Operations Manager |\n| Telephone | 01632 960 861 |\n| Email | accounts@tarrowmere-bio.example |\n\n### 3.3 Agent\n\n| Field | Entry |\n|---|---|\n| Firm | Northgate Grant & Tax Ltd |\n| Client Manager | Dean Holroyd |\n| Agent reference | NGT/TBL/2025-01 |\n| Telephone | 01632 960 300 |\n| Fee basis | Contingent, 30% of the relief obtained |\n\n### 3.4 Senior officer\n\n| Field | Entry |\n|---|---|\n| Name | Rupert Calloway |\n| Position | Chief Executive Officer and director |\n| Responsibility | Senior officer for this claim |\n\n### 3.5 Competent professional\n\nDr Ingrid Valtonen, Principal Scientist, holds a doctorate in protein biochemistry and has fourteen years of experience in protein formulation, lyophilisation and immunoassay reagent development. Her curriculum vitae is in section 07.\n\n### 3.6 Cost totals by category\n\n| Category | Amount claimed |\n|---|---:|\n| Staff costs | £126,116 |\n| Externally provided workers | £4,300 |\n| Contracted-out R&D (subcontractors) | £21,300 |\n| Consumables | £28,100 |\n| Software | £3,300 |\n| Data licences and cloud computing | £3,000 |\n| Other | £0 |\n| **Total qualifying expenditure** | **£186,116** |\n\n### 3.7 Projects\n\nThe Company claims for one project in the period.\n\n#### Project 1: AMBIENT-HS lyophilised room-temperature-stable immunoassay conjugate reagent\n\n**Main field of science or technology.** Biotechnology: protein formulation and lyophilisation (freeze-drying) of antibody-fragment-enzyme conjugates for in-vitro diagnostics.\n\n**Baseline.** The industry currently supplies enzyme-labelled antibody reagents for immunoassays as liquid reagents or lyophilised cakes that require storage at 2–8°C. Standard stabilisation uses sugars such as sucrose and trehalose, bulking agents such as mannitol, buffers such as phosphate, histidine and Tris, and surfactants such as polysorbate 20. These approaches are well documented for individual enzymes and full-length antibodies. The Company's own existing reagent, which uses a conventional sucrose-mannitol-phosphate formulation, loses more than 35% of its signal after six weeks at 40°C and requires a cold chain. No commercially available reagent or published formulation was found to stabilise the covalently linked nanobody-alkaline phosphatase conjugate used by the Company at 25°C for twelve months.\n\n**Advance sought.** To achieve a lyophilised, single-vial nanobody-enzyme conjugate reagent that retains at least 90% of its initial specific signal and binding after twelve months at 25°C and 60% relative humidity, with vial-to-vial coefficient of variation below 8% and reconstitution within 60 seconds, so that the high-sensitivity troponin I assay can be shipped and stored without refrigeration. This would be an advance in the overall knowledge of formulation of covalent nanobody-enzyme conjugates, not merely an improvement to one product.\n\n**Uncertainties.** (1) Whether any glass-forming excipient system could prevent aggregation of the conjugate during primary and secondary drying, given the hydrophobic linker and the low glass transition temperature of the frozen concentrate. (2) Whether a freeze-drying cycle of practical length could be designed that stayed below the collapse temperature while achieving residual moisture below 1.5%. (3) Whether the vial-to-vial variability seen across the shelf could be reduced below 8%. (4) Whether accelerated-temperature stability data would predict real-time behaviour at 25°C, given the moisture sensitivity of the conjugate. These could not be resolved by a competent professional from existing knowledge.\n\n**How and when the uncertainties were resolved.** Between April 2024 and March 2025 the Company ran three formulation iterations using designed experiments (April to November 2024), thermal characterisation by differential scanning calorimetry and freeze-drying microscopy (June 2024), a controlled-nucleation freeze-drying study (November 2024) and a three-lot stability study (from December 2024). A binary trehalose-dextran 40 glass with histidine buffer and low-moisture stoppers (formulation TBL-F7) retained 93.4% of signal at 12 weeks at 25°C and 60% relative humidity with a vial-to-vial CV of 6.1%. Twelve-month real-time data will complete after the end of the period.\n\n---\n\n## 4. Company Background\n\n### 4.1 The Company\n\nTarrowmere Biologics Ltd (\"the Company\") was incorporated on 9 September 2019 and is based in Penmarsh, where it occupies a 310 m² laboratory and office unit at the Hallam Bridge Biopark. The Company develops and supplies immunoassay reagents, protein standards and assay development services to in-vitro diagnostic manufacturers and clinical research laboratories. The Company is a trading company within the charge to UK corporation tax. At 31 March 2025 it employed 20 people, of whom 12 work in laboratory or technical roles.\n\nThe Company's revenue for the year ended 31 March 2025 was £1,780,000. It arises from three sources: sales of catalogue reagents and calibrators (about 41%), contract assay development and transfer work for diagnostic manufacturers (about 46%) and a small amount of grant and consultancy income (the balance). The Company recorded a trading loss before research and development relief of £950,000 for the period.\n\n### 4.2 Ownership and group structure\n\nThe Company is owned by its two founders (together 54% of the ordinary shares), by eleven private investors who subscribed in two rounds in 2020 and 2022 (together 38%) and by an employee share option pool (8%). No single investor holds more than 25% of the voting rights, and no person or group of connected persons controls the Company. The Company has no subsidiaries, no parent company and no partnerships. It is not part of a group, and no enterprise is linked to it or partnered with it for the purposes of the small or medium-sized enterprise definition. The Company has fewer than 500 employees and its turnover and balance sheet are below the relevant ceilings.\n\n### 4.3 Funding and subsidies\n\nThe Company's activities in the period were funded from revenue, from the proceeds of the 2022 investment round and from a bank loan of £250,000 taken out in 2023. The Company did not receive grant funding, loans from public bodies, or other notified State aid towards the project described in this claim. A small innovation voucher received in an earlier year related to a different product and is not connected with the claim.\n\n### 4.4 Management and staff\n\n| Name | Position | Notes |\n|---|---|---|\n| Rupert Calloway | Chief Executive Officer and director | Co-founder; commercial lead; senior officer for the claim |\n| Dr Marian Ashgrove | Technical Director and director | Co-founder; oversees product and project portfolio |\n| Dr Ingrid Valtonen | Principal Scientist | Leads the formulation and lyophilisation team; competent professional |\n| Dr Callum Rhydderch | Senior Scientist | Day-to-day experimental lead for the project |\n| Gillian Ashdown | Finance and Operations Manager | Payroll, ledger and timesheet administration |\n| Other staff (15) | Scientists, technicians, quality, sales and administration | Not claimed in the period |\n\nThe remaining fifteen staff include four laboratory technicians who work on catalogue reagent production and customer contract work, a quality manager, three customer-facing and sales staff, and administrative staff. Their costs are not included in the claim.\n\n### 4.5 Facilities and equipment\n\nThe Company's laboratory includes a protein chemistry and conjugation suite, a controlled-environment stability room, a benchtop freeze-dryer with a shelf-temperature programmer, a pilot-scale freeze-dryer with a pressure-controlled nucleation module, an HPLC and size-exclusion chromatography platform, a dynamic light scattering instrument, a coulometric Karl Fischer titrator and a plate-reader suite. The stability room holds three controlled chambers running at 5°C, 25°C with 60% relative humidity and 40°C with 75% relative humidity. Specialist thermal characterisation and small-angle X-ray scattering were obtained from the University of Penmarsh's pharmaceutical characterisation unit, as described in section 06.\n\n### 4.6 Research and development at the Company\n\nThe Company's research and development is organised around a short list of technical programmes, reviewed each quarter by the Technical Director and the Chief Executive Officer. Each programme has a project code, a named technical lead, a technical objective and a set of measurable acceptance criteria. The only programme meeting the definition of research and development in the period was TBL-P1 \"AMBIENT-HS\". Other work in the period, including catalogue reagent production, routine customer assay transfers, calibrator value-assignment, documentation for the Company's quality system and sales support, was routine and is excluded from the claim.\n\nWork on all Company projects is recorded on project-coded timesheets, completed weekly in the Company's time-recording system, and laboratory work is recorded in numbered laboratory notebooks, referenced in this claim in the form TBL-LB-nnnn. Designed-experiment files, stability study protocols and instrument data are held on the Company's laboratory information store.\n\n### 4.7 Previous research and development\n\nThe Company has claimed research and development relief in respect of earlier periods. The earlier claims related to the development of the Company's catalogue conjugates and its first-generation liquid reagent. The earlier work established that the nanobody-alkaline phosphatase conjugate, designated TBL-C3, could be produced consistently and that the troponin I assay built from it met its sensitivity targets when stored at 2–8°C. The project claimed here begins on 1 April 2024, after the sensitivity work was complete, and addresses a distinct technical problem: the stability of the reagent without refrigeration. No costs relating to the earlier work are included.\n\n### 4.8 Commercial context\n\nThe Company's customers have asked for point-of-care troponin reagent that does not need a cold chain, to be used in decentralised settings. That commercial context explains why the work was commissioned, but the technical problem the Company set out to solve does not depend on any particular customer, and the Company has no obligation to any customer to deliver a particular formulation. The project was funded and directed by the Company itself.\n\n---\n\n## 5. Technical Narrative\n\n### 5.1 Introduction and structure of this report\n\nThis section sets out the technical work carried out by Tarrowmere Biologics Ltd (\"the Company\") in the accounting period from 1 April 2024 to 31 March 2025 on project TBL-P1 \"AMBIENT-HS\". It describes the baseline against which the work was assessed, the advance in science or technology sought, the technical uncertainties encountered, the methodology used to resolve them, a dated log of the work, the outcome, and the boundaries of the project. The report has been prepared with reference to the Department for Science, Innovation and Technology Guidelines on the meaning of research and development for tax purposes.\n\nThe project was carried out in the United Kingdom, in the Company's laboratory in Penmarsh, by employees under the direction of Dr Ingrid Valtonen, Principal Scientist, who is the competent professional for the purposes of the claim. References in square brackets are to the evidence index in section 07.\n\n### 5.2 Project summary\n\nThe Company manufactures a nanobody-alkaline phosphatase conjugate, designated TBL-C3, which is used as the detection reagent in a quantitative, high-sensitivity point-of-care cardiac troponin I assay. In its existing form, the reagent is supplied as a lyophilised cake that must be stored at 2–8°C. Project TBL-P1 sought to develop a formulation and freeze-drying process that would allow the reagent to be stored at 25°C and 60% relative humidity for twelve months with no more than 10% loss of signal, in a single-vial format, so that the assay could be stored and shipped without a cold chain.\n\nThe project began on 1 April 2024. It followed the Company's earlier work on the conjugate itself and the assay, which was completed in the previous financial year and is not part of this claim. The project continued beyond the end of the period, because the twelve-month real-time stability study started in December 2024 will not complete until December 2025.\n\n### 5.3 Technology background and baseline\n\n**Field.** The project sits within protein formulation and lyophilisation for in-vitro diagnostics. The technologies in the field include freeze-drying, spray-drying, vacuum foam drying, glass-forming sugars (sucrose, trehalose, raffinose), polyols (mannitol, sorbitol), polymers (dextran, polyvinylpyrrolidone, hydroxyethyl starch), amino acids (arginine, glycine, histidine), non-ionic surfactants (polysorbate 20 and 80, poloxamer 188), buffers (phosphate, Tris, histidine, citrate), differential scanning calorimetry, freeze-drying microscopy, Karl Fischer titration, size-exclusion chromatography and dynamic light scattering.\n\n**State of the art.** The industry standard for lyophilised immunoassay reagents is a sucrose or trehalose glass with a crystalline bulking agent, buffered at neutral pH, and stored at 2–8°C. For full-length antibodies and for certain individual enzymes, published work and commercial products show that room-temperature storage over several months is achievable. The industry has also used accelerated-temperature storage at 40°C as a standard predictor of long-term stability, typically analysed with an Arrhenius model.\n\n**What was not known.** The Company searched for any published, commercial or competitor formulation capable of stabilising a covalently linked nanobody-alkaline phosphatase conjugate at 25°C for twelve months. It reviewed the scientific literature, patent databases, the product literature of the leading diagnostic reagent suppliers, and the stability claims in publicly available instructions for use of comparable assays. It found no formulation that was reported to do so for a conjugate with the same architecture. The conjugate is linked through a succinimidyl-cyclohexane maleimide (SMCC-type) bridge, which introduces a hydrophobic patch at the nanobody-enzyme junction. Conjugates of this type are known in the field to be prone to aggregation on drying. The industry's standard formulations, when applied to TBL-C3, did not meet the target, as the Company's own baseline work showed.\n\n**The Company's baseline measurement.** The Company's existing formulation, designated TBL-F1 (5% sucrose, 2% mannitol, 20 mM phosphate, pH 7.4), was tested at the start of the project. After six weeks at 40°C and 75% relative humidity, it retained 64% of the initial signal in the Company's reference assay, a loss of 36%. Size-exclusion chromatography showed 11.2% of the conjugate as high-molecular-weight species at six weeks, against 1.4% at time zero. Residual moisture in the cake was 2.9%. These measurements, recorded in notebook pages TBL-LB-0101 to TBL-LB-0108, are the starting point from which the advance is assessed.\n\n### 5.4 The advance sought\n\nThe advance sought was a lyophilised nanobody-enzyme conjugate reagent that would meet all of the following acceptance criteria, which were set by Dr Valtonen and approved by the Technical Director on 28 March 2024 and recorded in the project protocol [TBL-DOC-P1-001].\n\n| Criterion | Target |\n|---|---|\n| Retained specific signal after 12 months at 25°C / 60% RH | at least 90% of initial |\n| Retained signal after 12 weeks at 40°C / 75% RH | at least 85% of initial |\n| High-molecular-weight species by SEC after storage | no more than 3% |\n| Residual moisture of the cake | no more than 1.5% |\n| Vial-to-vial coefficient of variation of signal | below 8% |\n| Reconstitution time | under 60 seconds |\n| Total freeze-drying cycle time | under 72 hours |\n\nAchieving this would be an advance in overall knowledge or capability in the field of protein formulation, namely the stabilisation of a covalent nanobody-enzyme conjugate with a hydrophobic bridge in a dried glass at ambient temperature. It is not merely an advance in the Company's own products, because the formulation principles and the cycle design that were needed are not available in the public domain and could not be readily deduced.\n\n### 5.5 Technological uncertainties\n\nThe following technological uncertainties were present at the start of the project. A competent professional working in the field could not have known, or readily deduced, the answers.\n\n**Uncertainty 1: aggregation of the conjugate during drying.** It was not known whether any combination of glass-forming sugars, polymers, amino acids and surfactants could prevent aggregation of TBL-C3 during freezing and primary and secondary drying, given the hydrophobic SMCC bridge. Preferential exclusion theory predicts that sugars protect a protein by water replacement, but the behaviour of a chemically modified, two-domain conjugate with an exposed hydrophobic patch is not predicted by the models that exist for single proteins.\n\n**Uncertainty 2: the cycle window.** It was not known whether a freeze-drying cycle could be designed that remained below the collapse temperature of the concentrate while producing a cake with residual moisture below 1.5% in less than 72 hours. The collapse temperature of any candidate formulation was unknown until measured, and increasing the proportion of glass-forming material that protected the conjugate was expected to lower it.\n\n**Uncertainty 3: vial-to-vial variability.** It was not known whether the large vial-to-vial variability expected from random ice nucleation could be reduced below an 8% coefficient of variation in a manner that was compatible with the cycle and with a practical production process.\n\n**Uncertainty 4: predictive value of accelerated stability.** It was not known whether stability at 40°C would predict stability at 25°C for a conjugate whose degradation depends on moisture in the cake as well as on temperature. If accelerated data could not be extrapolated reliably, the Company would have no means of establishing a twelve-month result within the project's timescale.\n\n### 5.6 Methodology\n\nThe Company adopted a systematic approach in four stages, which were planned in the project protocol and followed throughout.\n\n1. **Baseline and screening.** Measurement of the existing formulation, followed by a screening designed experiment across excipient classes, using a fractional factorial design analysed in the Company's statistical design software.\n2. **Thermal characterisation and cycle design.** Measurement of the glass transition of the maximally freeze-concentrated solution (Tg') and collapse temperature of the leading candidates, followed by design of cycles with shelf temperature and chamber pressure set from those measurements.\n3. **Mechanistic investigation and redesign.** Where a candidate failed, the failure was characterised, a hypothesis recorded and the next formulation designed to test it, including by molecular dynamics simulation of the conjugate and excipients.\n4. **Stability confirmation.** A three-lot study at three storage conditions, with predefined time points, and statistical analysis of the degradation kinetics.\n\nEach experiment was recorded in a numbered laboratory notebook and had a recorded hypothesis, a predefined acceptance criterion and a result. Negative results were recorded in the same way as positive ones. The Technical Director reviewed progress in monthly project reviews, and the minutes of those reviews are held as TBL-MIN-2024-04 to TBL-MIN-2025-03.\n\nThe primary analytical readout was the specific signal of the reconstituted conjugate in the Company's reference sandwich assay at a defined troponin I concentration, expressed as a percentage of the time-zero value of the same lot. Aggregation was measured by size-exclusion chromatography and dynamic light scattering. Residual moisture was measured by coulometric Karl Fischer titration. Cake appearance and reconstitution time were recorded visually and by stopwatch.\n\n### 5.7 Work log: first formulation iteration (April to June 2024)\n\n**1 to 12 April 2024: baseline characterisation.** Dr Callum Rhydderch measured the existing formulation TBL-F1 and recorded the results above [TBL-LB-0101 to 0108]. The result confirmed that the existing approach fell short of the target by a wide margin and that aggregation, rather than loss of enzymatic activity alone, accompanied the loss of signal.\n\n**15 April to 24 May 2024: screening designed experiment.** A 48-run fractional factorial experiment explored three glass formers (sucrose, trehalose, raffinose), three bulking agents (none, mannitol, glycine), two buffers (phosphate, histidine) and two surfactant levels. The design and analysis are in file TBL-DOE-0001, with notebook pages TBL-LB-0112 to 0149. Candidate formulations TBL-F2, TBL-F3 and TBL-F4 were selected for further study. After four weeks at 40°C, signal retained ranged from 41% to 71%. The best, TBL-F4 (6% trehalose, 1% glycine, 20 mM histidine, 0.01% polysorbate 20), retained 71% but with 8.9% high-molecular-weight species. Crystalline bulking agents were found to be associated with the worst results, which the Company had not predicted, since mannitol and glycine are the usual choice to give cake elegance in this field.\n\n**3 to 14 June 2024: thermal characterisation.** The Company sent samples of TBL-F2, F3 and F4 to the University of Penmarsh pharmaceutical characterisation unit for differential scanning calorimetry and freeze-drying microscopy [invoice UW-2024-118, report UW-R-0457]. The measured Tg' values were between −35°C and −32°C. The collapse temperature of TBL-F4 was −31°C, a figure lower than the Company's earlier assumptions of about −27°C for similar concentrates. The result excluded the cycle that had been used in the first screening runs, because the shelf temperature in primary drying had been set at a product temperature that was above the collapse point, and explained the partial collapse in some vials seen in the screening runs.\n\n**Outcome of iteration 1.** The first formulation iteration showed that aggregation on drying was the dominant failure mode, that crystalline bulking agents harmed the conjugate, and that the collapse temperature was lower than assumed. None of the candidates came close to the 85% target at 40°C. A change of approach was needed to address the aggregation, and the Technical Director approved a second iteration at the monthly review of 28 June 2024 [TBL-MIN-2024-06].\n\n### 5.8 Work log: second formulation iteration and cycle development (July to September 2024)\n\n**1 to 26 July 2024: amorphous-only formulations with aggregation suppressors.** Dr Valtonen's hypothesis, recorded at TBL-LB-0171, was that the hydrophobic SMCC bridge was promoting self-association during the concentration of the unfrozen fraction, and that an amino acid known to suppress protein-protein association in solution, arginine, together with a higher surfactant level, would reduce it. Formulations TBL-F5 (5% trehalose, 50 mM arginine glutamate, 20 mM histidine, 0.02% polysorbate 20) and TBL-F6 (the same with sucrose) were prepared with no crystalline component. Results after four weeks at 40°C: TBL-F5 retained 82% of signal, with 4.7% high-molecular-weight species, and TBL-F6 retained 78%. This was a significant improvement over iteration 1, but still short of the 85% target. The arginine appeared to depress the collapse temperature further, to −34°C for TBL-F5.\n\n**5 August to 20 September 2024: freeze-drying cycle development.** Twelve lyophilisation runs were made on the benchtop freeze-dryer using TBL-F5 and TBL-F6, varying shelf temperature, chamber pressure, ramp rate and the use of an annealing step [TBL-LB-0186 to 0231]. Three of the twelve runs resulted in collapsed cakes and were discarded. A conservative primary drying at a shelf temperature of −32°C and a pressure of 8 Pa gave elegant cakes but a primary drying time of 61 hours and residual moisture of 2.4%, outside the target. Introducing an annealing hold at −20°C for three hours before primary drying and a secondary drying ramp to 30°C reduced the residual moisture to 1.6% but extended the total cycle to 78 hours, which did not meet the 72-hour target. Increasing shelf temperature to shorten the cycle brought back partial collapse on the shelf edges.\n\nThe Company concluded from these runs that the arginine-based formulations could not be dried quickly enough without a higher collapse temperature, and that a different way of raising the glass transition of the dried matrix, without a crystalline component, was needed.\n\n---\n\n### 5.9 Work log: third formulation iteration (October to November 2024)\n\n**1 to 31 October 2024: molecular dynamics study.** To understand why the glass formers failed to protect the hydrophobic bridge, the Company built an atomistic model of the conjugate and ran simulations of the conjugate in amorphous trehalose, sucrose and trehalose-dextran mixtures, using rented GPU capacity on a cloud computing service [invoices CLD-2024-10 and CLD-2024-11]. The simulations were analysed by Dr Rhydderch and Dr Valtonen. They suggested that small sugars were excluded from the neighbourhood of the hydrophobic patch, leaving it exposed, and that a higher-molecular-weight polymer in the glass would reduce the mobility of the patch and raise the glass transition of the dried matrix. The result was a hypothesis, not a proof, and it needed testing by experiment [TBL-LB-0244 to 0262; simulation files TBL-SIM-0001 to 0014].\n\n**4 to 22 November 2024: binary glass formulation TBL-F7.** On the strength of the simulations, the Company prepared TBL-F7 (4% trehalose, 2% dextran 40, 25 mM arginine glutamate, 20 mM histidine, 0.02% polysorbate 20). Freeze-drying microscopy at the university [invoice UW-2024-203] gave a collapse temperature of −26°C, some eight degrees higher than TBL-F5, which allowed a shelf temperature of −24°C in primary drying and reduced the primary drying time to 38 hours. Small-angle X-ray scattering on the same invoice showed a homogeneous glass with no phase separation between trehalose and dextran in the dried cake. The total cycle time fell to 64 hours with residual moisture of 1.2%. After four weeks at 40°C, TBL-F7 retained 90.6% of signal with 2.1% high-molecular-weight species.\n\n**Vial-to-vial variability.** Although the mean performance of TBL-F7 met the target, the coefficient of variation of signal between vials in a single run was 14.2%, with a clear pattern: vials at the front of the shelf, which froze earliest, differed from those at the back. The Company recognised that this was probably a result of random ice nucleation giving different pore structures and different drying rates. It trialled a controlled-nucleation step, in which the chamber is depressurised rapidly after a hold at −5°C, on the pilot-scale freeze-dryer in three runs on 18, 20 and 22 November 2024 [TBL-LB-0281 to 0290]. The coefficient of variation fell to 6.1% with controlled nucleation. A fourth run, with a slightly lower nucleation temperature (−3°C), gave a coefficient of variation of 9.8% and showed that the effect was sensitive to the nucleation conditions, which were fixed at −5°C.\n\n### 5.10 Work log: stability study and prediction of long-term behaviour (December 2024 to March 2025)\n\n**2 December 2024: study start.** Three lots of TBL-F7 were manufactured on the pilot freeze-dryer using the controlled-nucleation cycle (lots TBL-F7-A, -B and -C) and placed on stability at 5°C, 25°C with 60% relative humidity, and 40°C with 75% relative humidity, with 30 vials per lot per condition per time point. The protocol [TBL-DOC-P1-004] specified testing at time zero and at 4, 8, 12, 26 and 52 weeks. Testing from 4 weeks onwards was done by an agency analytical scientist engaged for the period, working to the Company's methods under the supervision of Dr Rhydderch, to relieve pressure on the Company's own analytical capacity [invoices AGY-2024-117 and AGY-2025-009].\n\n**30 December 2024 and 27 January 2025: 4-week and 8-week time points.** All lots met every criterion except the cake moisture measurement at 40°C, which showed a rise from 1.2% to 1.7% in lot A.\n\n**24 February 2025: 12-week time point.** Results are summarised below.\n\n| Condition | Mean signal retained (3 lots) | HMW species | Residual moisture |\n|---|---:|---:|---:|\n| 5°C | 98.1% | 1.3% | 1.2% |\n| 25°C / 60% RH | 93.4% | 2.2% | 1.4% |\n| 40°C / 75% RH (lots A and B) | 81.2% | 3.9% | 2.1% |\n\nThe 40°C result was lower than the Company's Arrhenius extrapolation from the 4-week and 8-week points, which had predicted about 88%. The unexpected shortfall at 40°C, while the 25°C data remained within target, was the subject of an investigation recorded at TBL-LB-0330 to 0344. The investigation found that vials stoppered with the standard chlorobutyl stopper gained mass at 40°C and 75% relative humidity over the study, consistent with moisture ingress, and that moisture content correlated with signal loss across individual vials (a coefficient of determination of 0.84). It showed that the degradation at 40°C was not purely thermal: a moisture-dependent term, which was absent at lower humidity, was driving the shortfall. A purely Arrhenius model was therefore unreliable as a predictor for this product.\n\n**3 to 28 March 2025: stopper change and a moisture-corrected model.** The Company manufactured a fourth lot (TBL-F7-D) with a bromobutyl stopper of lower moisture-vapour transmission. At 40°C and 75% relative humidity, after four weeks, TBL-F7-D retained 94.1% of signal compared with 90.3% for lots A to C at the same point, which supports the explanation. The Company fitted a two-term kinetic model, with a thermal and a moisture term, to data from all four lots, using the statistical software and a stability modelling package [licences SW-2024-03 and SW-2024-07]. The fitted model, when used with the 25°C data to 12 weeks, predicts a signal retention of 91.5% (with a 95% prediction interval of 89.8% to 93.0%) at twelve months at 25°C and 60% relative humidity. The 26-week and 52-week points will confirm or contradict that prediction, and they fall after the end of the accounting period.\n\n### 5.11 Outcomes at the end of the period\n\nBy 31 March 2025 the project had achieved the following against the acceptance criteria.\n\n| Criterion | Target | Result at 31 March 2025 |\n|---|---|---|\n| Signal at 12 months at 25°C / 60% RH | at least 90% | 93.4% at 12 weeks; 91.5% predicted at 12 months (real-time continuing) |\n| Signal at 12 weeks at 40°C / 75% RH | at least 85% | 81.2% (chlorobutyl stopper); 89.2% projected for bromobutyl stopper, confirmed at 4 weeks only |\n| HMW species | no more than 3% | 2.2% at 25°C |\n| Residual moisture | no more than 1.5% | 1.2% to 1.4% |\n| Vial-to-vial CV | below 8% | 6.1% with controlled nucleation |\n| Reconstitution time | under 60 seconds | 34 seconds mean |\n| Cycle time | under 72 hours | 64 hours |\n\nFormulation TBL-F7, the controlled-nucleation freeze-drying cycle and the bromobutyl stopper together form the formulation system that the Company will carry forward. The principal technical learnings were that a crystalline component should be avoided for this class of conjugate, that a binary trehalose-dextran glass raised the collapse temperature enough to allow a practical cycle, that controlled nucleation was needed for acceptable uniformity, and that accelerated stability at 40°C is not a reliable predictor for a conjugate whose degradation depends on moisture ingress, unless moisture is controlled or modelled explicitly.\n\n### 5.12 Project boundaries\n\n**Start.** The project began on 1 April 2024 with the baseline characterisation in section 5.7. Work on the conjugate itself and on the assay's analytical sensitivity, which preceded it, is not claimed.\n\n**End or continuation.** The project is continuing at the end of the period. The 26-week and 52-week stability points, and any refinement of the stopper and cycle that they may require, will be carried out in the next period.\n\n**Excluded activities.** The following activities, carried out during the period, were not part of the project and no cost has been included for them: routine production of catalogue conjugates and reagents; customer assay-transfer projects; clinical performance evaluation and sample collection for the assay; preparation of regulatory documentation for the in-vitro diagnostic device, including technical file and instructions for use; production scale-up for commercial supply; and sales and marketing support for the reagent.\n\n### 5.13 Competent professional statement\n\nDr Ingrid Valtonen directed the project. She holds a doctorate in protein biochemistry from the University of Calderbridge and has fourteen years' experience of protein formulation and lyophilisation, including six years in the formulation group of a diagnostic reagent manufacturer. She set the acceptance criteria and the experimental plan, reviewed all results, and is satisfied that the advance sought was not readily deducible by a competent professional in the field. In her professional judgment, based on her knowledge of the literature and of commercial practice, the uncertainties described in section 5.5 were genuine, were not resolvable from published sources, and required the experimental programme described in this report to resolve them. Her curriculum vitae is in section 07.\n\n### 5.14 Systematic approach and records\n\nThe work was done in accordance with a written protocol, with predefined acceptance criteria, recorded hypotheses and monthly review. The records that support this report are: laboratory notebooks TBL-LB-0101 to TBL-LB-0344; designed-experiment file TBL-DOE-0001; simulation files TBL-SIM-0001 to TBL-SIM-0014; stability protocol TBL-DOC-P1-004 and results files TBL-STB-0001 to TBL-STB-0040; third-party reports from the University of Penmarsh; and monthly project review minutes. An index is in section 07.\n\n---\n\n## 6. Costs\n\n### 6.1 Basis of preparation\n\nThis section sets out the qualifying expenditure claimed for the accounting period from 1 April 2024 to 31 March 2025. The figures are taken from the Company's payroll records, purchase ledger, supplier invoices and project-coded timesheets, and have been reconciled to the management accounts for the period. Employer's National Insurance is calculated on the 2024-25 basis. The relief is claimed under the merged RDEC scheme, and the computation is in section 6.6.\n\n### 6.2 Staff costs\n\nThree employees worked on project TBL-P1 for a material part of their time. The salary, employer's National Insurance contribution and employer's pension contribution are taken from payroll for the year, and the total is the sum of the three. The R&D percentage is the proportion of recorded time that was directed to project TBL-P1. The claimed amount is the total multiplied by that percentage, rounded to the nearest pound.\n\n| Ref | Name | Role | Salary | Er NIC | Er pension | Total | R&D % | Claimed |\n|---|---|---|---:|---:|---:|---:|---:|---:|\n| S01 | Dr Marian Ashgrove | Technical Director | £86,500 | £10,681 | £4,325 | £101,506 | 30% | £30,452 |\n| S02 | Dr Callum Rhydderch | Senior Scientist | £55,500 | £6,403 | £2,775 | £64,678 | 80% | £51,742 |\n| S03 | Dr Ingrid Valtonen | Principal Scientist | £75,000 | £9,094 | £3,750 | £87,844 | 50% | £43,922 |\n| | **Total staff** | | | | | | | **£126,116** |\n\n### 6.3 Other qualifying expenditure\n\n| Category | Description | Claimed |\n|---|---|---:|\n| Externally provided workers | Agency analytical scientist (unconnected): invoices of £6,615 x 65% | £4,300 |\n| Contracted-out R&D | University of Penmarsh pharmaceutical characterisation unit (UK, unconnected): invoices of £32,769 x 65% | £21,300 |\n| Consumables | Conjugate production reagents, excipients and buffers, vials and stoppers, columns and standards | £28,100 |\n| Software | Statistical design of experiments licence and stability modelling licence | £3,300 |\n| Data licences and cloud computing | Cloud GPU capacity for molecular dynamics | £3,000 |\n| Other | None | £0 |\n| **Total other** | | **£60,000** |\n\n### 6.4 Total qualifying expenditure\n\n| | Amount |\n|---|---:|\n| Staff costs | £126,116 |\n| Externally provided workers | £4,300 |\n| Contracted-out R&D (subcontractors) | £21,300 |\n| Consumables | £28,100 |\n| Software | £3,300 |\n| Data licences and cloud computing | £3,000 |\n| Other | £0 |\n| **Total qualifying expenditure** | **£186,116** |\n\n### 6.5 Apportionment and methodology\n\n**Staff time.** Each employee records time weekly against project codes in the Company's time-recording system. The Finance and Operations Manager exports the records at each month end and the Technical Director reviews them against the project plan and the laboratory notebooks. For the year, the totals were: Dr Ashgrove 495 hours of 1,650 available (30%), Dr Rhydderch 1,320 hours (80%) and Dr Valtonen 825 hours (50%). The Technical Director's time reflects project direction, protocol approval and the monthly reviews, together with his work on the formulation strategy. Dr Valtonen's remaining time was spent on catalogue reagent quality, customer assay transfer and training. Dr Rhydderch's remaining time was spent on routine analytical support. A monthly extract is in section 07.\n\n**Externally provided workers.** The agency analytical scientist worked on site, under the supervision of Dr Rhydderch and to the Company's methods, on the stability study. The agency's invoices totalled £6,615 for the period (invoice AGY-2024-117, £3,150; invoice AGY-2025-009, £3,465). Because the worker is unconnected with the Company and was supplied under a staff-provision contract, 65% of the payment is claimed, which is £4,300 when rounded to the nearest pound.\n\n**Contracted-out research and development.** The University of Penmarsh's pharmaceutical characterisation unit carried out differential scanning calorimetry, freeze-drying microscopy and small-angle X-ray scattering to the Company's specification and under the Company's direction. The Company decided what was to be measured, which formulations were to be sent and how the results were to be used. The unit is unconnected with the Company. The invoices were UW-2024-118 (£14,200), UW-2024-203 (£10,969) and UW-2025-031 (£7,600), a total of £32,769. 65% of that total is claimed, which is £21,300 when rounded.\n\n**Consumables.** Consumables are materials consumed or transformed in the course of the project. The schedule is as follows.\n\n| Item | Supplier invoices | Amount |\n|---|---|---:|\n| Conjugate production reagents (nanobody expression and conjugation) | PUR-24-0412, PUR-24-0611, PUR-24-0902, PUR-25-0114 | £11,400 |\n| Excipients and buffers (sugars, dextran, amino acids, surfactant) | PUR-24-0319, PUR-24-0706, PUR-24-1008 | £4,900 |\n| Glass vials and stoppers | PUR-24-0502, PUR-24-0915, PUR-25-0210 | £3,800 |\n| Size-exclusion and analytical columns | PUR-24-0508, PUR-24-1105 | £4,600 |\n| Troponin I standards and assay reagents for the reference assay | PUR-24-0404, PUR-24-0821, PUR-24-1204 | £3,400 |\n| **Total** | | **£28,100** |\n\n**Software.** The Company took a licence for statistical design-of-experiments software (£1,900, invoice SW-2024-03) and a licence for stability modelling software (£1,400, invoice SW-2024-07). Both were used only on project TBL-P1.\n\n**Data licences and cloud computing.** The Company rented cloud GPU capacity for the molecular dynamics study (invoice CLD-2024-10, £1,850; invoice CLD-2024-11, £1,150). No production or general hosting costs are included.\n\n### 6.6 Relief computation\n\n**R&D intensity.** The Company is a loss-making small or medium-sized enterprise. For the purposes of the enhanced R&D intensive support scheme, intensity is qualifying expenditure divided by total relevant expenditure.\n\n| | Amount |\n|---|---:|\n| Qualifying expenditure | £186,116 |\n| Total relevant expenditure | £682,000 |\n| R&D intensity | 27.3% |\n| Threshold for periods beginning on or after 1 April 2024 | 30% |\n\nTotal relevant expenditure of £682,000 is the Company's total expenditure charged in arriving at profit before tax for the period, as shown in the statutory accounts. Intensity is below the 30% threshold, so the Company does not qualify for the enhanced scheme and claims under the merged scheme.\n\n**Merged RDEC computation.**\n\n| | Amount |\n|---|---:|\n| Qualifying expenditure | £186,116 |\n| R&D expenditure credit at 20% | £37,223 |\n| Less notional tax at 19% | (£7,072) |\n| **Net benefit** | **£30,151** |\n\nThe Company's turnover for the period was £1,780,000 and its trading loss before research and development relief was £950,000. The credit is applied first against any corporation tax liability, and the remainder, after the notional tax deduction, is claimed as a payable credit.\n\n### 6.7 Exclusions\n\nNo cost has been included for the Company's routine reagent production, customer assay-transfer work, quality-system documentation, sales activities or the earlier development of the conjugate. Payroll costs of other staff are excluded. No expenditure has been subsidised or funded by a grant. No costs from overseas suppliers are included.\n\n---\n\n## 7. Appendices\n\n### 7.1 Competent professional: Dr Ingrid Valtonen\n\n**Position:** Principal Scientist, Tarrowmere Biologics Ltd (since January 2021)\n**Qualifications:** PhD in protein biochemistry, University of Calderbridge (2011); MSc in biochemistry, University of Penmarsh (2007)\n\n**Experience.**\n- January 2021 to date: Principal Scientist, Tarrowmere Biologics Ltd. Leads formulation, conjugation and stability work.\n- 2015 to 2020: Senior Formulation Scientist, formulation group, Haldane Diagnostics Ltd (reagent manufacturer). Developed lyophilised enzyme-conjugate reagents for lateral-flow and plate-based immunoassays.\n- 2011 to 2015: Postdoctoral Research Fellow, University of Calderbridge, protein stability and excipient interactions.\n\n**Publications and patents.** Eleven peer-reviewed publications on protein stabilisation in the dried state and on conjugate stability; two granted patents on lyophilised reagent formulations (names omitted).\n\n**Professional membership.** Member of a learned society for biochemistry; chair of a regional formulation interest group (2022 to date).\n\n### 7.2 Evidence index\n\n| Reference | Date | Description |\n|---|---|---|\n| TBL-DOC-P1-001 | 28 March 2024 | Project protocol and acceptance criteria |\n| TBL-LB-0101 to 0108 | 1 to 12 April 2024 | Baseline characterisation of TBL-F1 |\n| TBL-DOE-0001 | 15 April to 24 May 2024 | Screening design of experiments and analysis |\n| TBL-LB-0112 to 0149 | 15 April to 24 May 2024 | Screening notebook pages |\n| UW-R-0457 | 14 June 2024 | University characterisation report (DSC and freeze-drying microscopy) |\n| TBL-MIN-2024-06 | 28 June 2024 | Monthly review: approval of second iteration |\n| TBL-LB-0171 | 1 July 2024 | Aggregation hypothesis for arginine formulations |\n| TBL-LB-0186 to 0231 | 5 August to 20 September 2024 | Freeze-drying cycle development runs |\n| TBL-SIM-0001 to 0014 | October 2024 | Molecular dynamics simulation files |\n| TBL-LB-0244 to 0262 | October 2024 | Simulation analysis and formulation redesign |\n| UW-2024-203 | November 2024 | University SAXS and freeze-drying microscopy of TBL-F7 |\n| TBL-LB-0281 to 0290 | 18 to 22 November 2024 | Controlled nucleation runs |\n| TBL-DOC-P1-004 | 2 December 2024 | Three-lot stability protocol |\n| TBL-STB-0001 to 0040 | December 2024 to March 2025 | Stability results files |\n| TBL-LB-0330 to 0344 | February to March 2025 | Moisture-ingress investigation |\n| TBL-MIN-2024-04 to TBL-MIN-2025-03 | Monthly | Project review minutes |\n\n### 7.3 Timesheet extract: hours recorded against project TBL-P1\n\n| Month | S01 Ashgrove | S02 Rhydderch | S03 Valtonen |\n|---|---:|---:|---:|\n| April 2024 | 42 | 112 | 70 |\n| May 2024 | 42 | 114 | 72 |\n| June 2024 | 40 | 108 | 68 |\n| July 2024 | 42 | 112 | 70 |\n| August 2024 | 36 | 100 | 62 |\n| September 2024 | 42 | 114 | 72 |\n| October 2024 | 44 | 112 | 70 |\n| November 2024 | 44 | 116 | 74 |\n| December 2024 | 34 | 96 | 56 |\n| January 2025 | 42 | 112 | 70 |\n| February 2025 | 44 | 116 | 72 |\n| March 2025 | 43 | 108 | 69 |\n| **Total** | **495** | **1,320** | **825** |\n| Share of 1,650 available hours | 30% | 80% | 50% |\n\n### 7.4 Supplier and invoice list\n\n| Supplier | Invoice | Date | Description | Amount |\n|---|---|---|---|---:|\n| University of Penmarsh characterisation unit | UW-2024-118 | June 2024 | DSC and freeze-drying microscopy | £14,200 |\n| University of Penmarsh characterisation unit | UW-2024-203 | November 2024 | SAXS and freeze-drying microscopy | £10,969 |\n| University of Penmarsh characterisation unit | UW-2025-031 | January 2025 | Stability-sample thermal analysis | £7,600 |\n| Agency analytical staffing | AGY-2024-117 | December 2024 | Analytical scientist, stability testing | £3,150 |\n| Agency analytical staffing | AGY-2025-009 | February 2025 | Analytical scientist, stability testing | £3,465 |\n| Statistical software vendor | SW-2024-03 | April 2024 | Design-of-experiments licence | £1,900 |\n| Stability modelling software vendor | SW-2024-07 | June 2024 | Stability modelling licence | £1,400 |\n| Cloud computing provider | CLD-2024-10 | October 2024 | GPU capacity | £1,850 |\n| Cloud computing provider | CLD-2024-11 | November 2024 | GPU capacity | £1,150 |\n\nConsumable purchase invoices are as listed in section 6.5.\n\n### 7.5 Director's declaration\n\nI, Rupert Calloway, Chief Executive Officer and director of Tarrowmere Biologics Ltd, confirm that to the best of my knowledge and belief the information in this claim is correct and complete, that the project described was carried out by the Company in the United Kingdom in the accounting period from 1 April 2024 to 31 March 2025, and that the costs claimed were incurred by the Company, are not subsidised, and relate to the project described.\n\nSigned: R. Calloway\nDate: 30 July 2025\n\n>>>"
+   }
+  ],
+  "max_tokens": 12000
+ },
+ "response_id": "MEkOa_WvBf6E7M8P2O-AmQ4",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 3251,
+  "prompt_tokens": 14507,
+  "total_tokens": 17758,
+  "completion_tokens_details": {
+   "text_tokens": 3251
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 14507
+  }
+ },
+ "raw_content": "```json\n{\n \"company\": {\n  \"name\": \"Tarrowmere Biologics Ltd\",\n  \"company_number\": \"ZZ861665\",\n  \"utr\": \"9999913119\",\n  \"incorporation_date\": \"2019-09-09\",\n  \"registered_office\": \"Unit 4, Hallam Bridge Biopark, Quarry Lane, Penmarsh ZZ46 5KG\",\n  \"trading_address\": \"Unit 4, Hallam Bridge Biopark, Quarry Lane, Penmarsh ZZ46 5KG\",\n  \"vat_number\": \"GB 999 8616 52\",\n  \"paye_reference\": \"999/ZZ86166\",\n  \"bank_sort_code\": \"00-00-31\",\n  \"bank_account_ending\": \"8616\",\n  \"turnover\": 1780000,\n  \"employees\": 20,\n  \"website\": null,\n  \"email_domain\": \"tarrowmere-bio.example\",\n  \"phone\": \"01632 960 861\"\n },\n \"claim_notification\": {\n  \"status\": \"not_required\",\n  \"date\": null,\n  \"submitted_by\": null,\n  \"quote\": \"A claim notification form was not required for this accounting period. The Company has made claims for research and development relief in each of the accounting periods ended 31 March 2022, 31 March 2023 and 31 March 2024.\"\n },\n \"first_claim\": false,\n \"agent\": {\n  \"firm\": \"Northgate Grant & Tax Ltd\",\n  \"address\": null,\n  \"contact_name\": \"Dean Holroyd\",\n  \"fee_basis\": \"Contingent, 30% of the relief obtained\"\n },\n \"senior_officer\": {\n  \"name\": \"Rupert Calloway\",\n  \"position\": \"Chief Executive Officer and director\"\n },\n \"competent_professional\": {\n  \"name\": \"Dr Ingrid Valtonen\",\n  \"role\": \"Principal Scientist\"\n },\n \"directors\": [\n  \"Rupert Calloway\",\n  \"Dr Marian Ashgrove\"\n ],\n \"owners\": [],\n \"related_companies\": [],\n \"staff\": [\n  {\n   \"name\": \"Dr Marian Ashgrove\",\n   \"role\": \"Technical Director\",\n   \"employer\": null,\n   \"seconded_from\": null,\n   \"salary\": 86500,\n   \"rd_pct\": 0.3,\n   \"claimed\": 30452\n  },\n  {\n   \"name\": \"Dr Callum Rhydderch\",\n   \"role\": \"Senior Scientist\",\n   \"employer\": null,\n   \"seconded_from\": null,\n   \"salary\": 55500,\n   \"rd_pct\": 0.8,\n   \"claimed\": 51742\n  },\n  {\n   \"name\": \"Dr Ingrid Valtonen\",\n   \"role\": \"Principal Scientist\",\n   \"employer\": null,\n   \"seconded_from\": null,\n   \"salary\": 75000,\n   \"rd_pct\": 0.5,\n   \"claimed\": 43922\n  }\n ],\n \"subcontractors\": [\n  {\n   \"name\": \"University of Penmarsh\",\n   \"connected\": false,\n   \"country\": \"United Kingdom\",\n   \"amount\": 21300,\n   \"description\": \"University of Penmarsh pharmaceutical characterisation unit: differential scanning calorimetry, freeze-drying microscopy and small-angle X-ray scattering\"\n  }\n ],\n \"epw_providers\": [\n  {\n   \"name\": \"Agency analytical staffing\",\n   \"connected\": false,\n   \"country\": \"United Kingdom\",\n   \"amount\": 4300,\n   \"description\": \"Agency analytical scientist working on site on the stability study\"\n  }\n ],\n \"cost_lines\": [\n  {\n   \"category\": \"staff\",\n   \"description\": \"Dr Marian Ashgrove (Technical Director) - 30% R&D\",\n   \"supplier\": null,\n   \"country\": null,\n   \"amount\": 30452\n  },\n  {\n   \"category\": \"staff\",\n   \"description\": \"Dr Callum Rhydderch (Senior Scientist) - 80% R&D\",\n   \"supplier\": null,\n   \"country\": null,\n   \"amount\": 51742\n  },\n  {\n   \"category\": \"staff\",\n   \"description\": \"Dr Ingrid Valtonen (Principal Scientist) - 50% R&D\",\n   \"supplier\": null,\n   \"country\": null,\n   \"amount\": 43922\n  },\n  {\n   \"category\": \"epw\",\n   \"description\": \"Agency analytical scientist (unconnected): invoices of £6,615 x 65%\",\n   \"supplier\": \"Agency analytical staffing\",\n   \"country\": \"United Kingdom\",\n   \"amount\": 4300\n  },\n  {\n   \"category\": \"subcontract\",\n   \"description\": \"University of Penmarsh pharmaceutical characterisation unit (UK, unconnected): invoices of £32,769 x 65%\",\n   \"supplier\": \"University of Penmarsh characterisation unit\",\n   \"country\": \"United Kingdom\",\n   \"amount\": 21300\n  },\n  {\n   \"category\": \"consumables\",\n   \"description\": \"Conjugate production reagents (nanobody expression and conjugation)\",\n   \"supplier\": null,\n   \"country\": null,\n   \"amount\": 11400\n  },\n  {\n   \"category\": \"consumables\",\n   \"description\": \"Excipients and buffers (sugars, dextran, amino acids, surfactant)\",\n   \"supplier\": null,\n   \"country\": null,\n   \"amount\": 4900\n  },\n  {\n   \"category\": \"consumables\",\n   \"description\": \"Glass vials and stoppers\",\n   \"supplier\": null,\n   \"country\": null,\n   \"amount\": 3800\n  },\n  {\n   \"category\": \"consumables\",\n   \"description\": \"Size-exclusion and analytical columns\",\n   \"supplier\": null,\n   \"country\": null,\n   \"amount\": 4600\n  },\n  {\n   \"category\": \"consumables\",\n   \"description\": \"Troponin I standards and assay reagents for the reference assay\",\n   \"supplier\": null,\n   \"country\": null,\n   \"amount\": 3400\n  },\n  {\n   \"category\": \"software\",\n   \"description\": \"Statistical design of experiments licence and stability modelling licence\",\n   \"supplier\": null,\n   \"country\": null,\n   \"amount\": 3300\n  },\n  {\n   \"category\": \"data_cloud\",\n   \"description\": \"Cloud GPU capacity for molecular dynamics\",\n   \"supplier\": \"Cloud computing provider\",\n   \"country\": null,\n   \"amount\": 3000\n  }\n ],\n \"excluded_costs\": [],\n \"references\": [\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"UW-2024-118\",\n   \"context\": \"University of Penmarsh DSC and freeze-drying microscopy invoice\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"UW-2024-203\",\n   \"context\": \"University of Penmarsh SAXS and freeze-drying microscopy invoice\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"UW-2025-031\",\n   \"context\": \"University of Penmarsh stability-sample thermal analysis invoice\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"AGY-2024-117\",\n   \"context\": \"Agency analytical staffing invoice for analytical scientist\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"AGY-2025-009\",\n   \"context\": \"Agency analytical staffing invoice for analytical scientist\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"SW-2024-03\",\n   \"context\": \"Design-of-experiments software licence invoice\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"SW-2024-07\",\n   \"context\": \"Stability modelling software licence invoice\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"CLD-2024-10\",\n   \"context\": \"Cloud computing provider GPU capacity invoice\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"CLD-2024-11\",\n   \"context\": \"Cloud computing provider GPU capacity invoice\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"PUR-24-0412\",\n   \"context\": \"Conjugate production reagents purchase invoice\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"PUR-24-0611\",\n   \"context\": \"Conjugate production reagents purchase invoice\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"PUR-24-0902\",\n   \"context\": \"Conjugate production reagents purchase invoice\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"PUR-25-0114\",\n   \"context\": \"Conjugate production reagents purchase invoice\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"PUR-24-0319\",\n   \"context\": \"Excipients and buffers purchase invoice\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"PUR-24-0706\",\n   \"context\": \"Excipients and buffers purchase invoice\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"PUR-24-1008\",\n   \"context\": \"Excipients and buffers purchase invoice\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"PUR-24-0502\",\n   \"context\": \"Glass vials and stoppers purchase invoice\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"PUR-24-0915\",\n   \"context\": \"Glass vials and stoppers purchase invoice\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"PUR-25-0210\",\n   \"context\": \"Glass vials and stoppers purchase invoice\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"PUR-24-0508\",\n   \"context\": \"Size-exclusion and analytical columns purchase invoice\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"PUR-24-1105\",\n   \"context\": \"Size-exclusion and analytical columns purchase invoice\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"PUR-24-0404\",\n   \"context\": \"Troponin I standards and assay reagents purchase invoice\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"PUR-24-0821\",\n   \"context\": \"Troponin I standards and assay reagents purchase invoice\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"PUR-24-1204\",\n   \"context\": \"Troponin I standards and assay reagents purchase invoice\"\n  },\n  {\n   \"kind\": \"contract\",\n   \"value\": \"NGT/TBL/2025-01\",\n   \"context\": \"Agent reference Northgate Grant & Tax Ltd\"\n  },\n  {\n   \"kind\": \"experiment\",\n   \"value\": \"TBL-DOC-P1-001\",\n   \"context\": \"Project protocol and acceptance criteria\"\n  },\n  {\n   \"kind\": \"experiment\",\n   \"value\": \"TBL-DOC-P1-004\",\n   \"context\": \"Three-lot stability protocol\"\n  },\n  {\n   \"kind\": \"experiment\",\n   \"value\": \"TBL-DOE-0001\",\n   \"context\": \"Screening design of experiments and analysis\"\n  },\n  {\n   \"kind\": \"other\",\n   \"value\": \"UW-R-0457\",\n   \"context\": \"University characterisation report DSC and freeze-drying microscopy\"\n  },\n  {\n   \"kind\": \"batch\",\n   \"value\": \"TBL-F7-A\",\n   \"context\": \"Lot manufactured for stability study\"\n  },\n  {\n   \"kind\": \"batch\",\n   \"value\": \"TBL-F7-B\",\n   \"context\": \"Lot manufactured for stability study\"\n  },\n  {\n   \"kind\": \"batch\",\n   \"value\": \"TBL-F7-C\",\n   \"context\": \"Lot manufactured for stability study\"\n  },\n  {\n   \"kind\": \"batch\",\n   \"value\": \"TBL-F7-D\",\n   \"context\": \"Lot manufactured with bromobutyl stopper\"\n  }\n ],\n \"projects\": [\n  {\n   \"name\": \"AMBIENT-HS\",\n   \"start\": \"2024-04\",\n   \"end\": null,\n   \"status\": \"active\"\n  }\n ],\n \"grants_or_subsidies\": [],\n \"contracted_out_by_customer\": []\n}\n```",
+ "result": {
+  "company": {
+   "name": "Tarrowmere Biologics Ltd",
+   "company_number": "ZZ861665",
+   "utr": "9999913119",
+   "incorporation_date": "2019-09-09",
+   "registered_office": "Unit 4, Hallam Bridge Biopark, Quarry Lane, Penmarsh ZZ46 5KG",
+   "trading_address": "Unit 4, Hallam Bridge Biopark, Quarry Lane, Penmarsh ZZ46 5KG",
+   "vat_number": "GB 999 8616 52",
+   "paye_reference": "999/ZZ86166",
+   "bank_sort_code": "00-00-31",
+   "bank_account_ending": "8616",
+   "turnover": 1780000,
+   "employees": 20,
+   "website": null,
+   "email_domain": "tarrowmere-bio.example",
+   "phone": "01632 960 861"
+  },
+  "claim_notification": {
+   "status": "not_required",
+   "date": null,
+   "submitted_by": null,
+   "quote": "A claim notification form was not required for this accounting period. The Company has made claims for research and development relief in each of the accounting periods ended 31 March 2022, 31 March 2023 and 31 March 2024."
+  },
+  "first_claim": false,
+  "agent": {
+   "firm": "Northgate Grant & Tax Ltd",
+   "address": null,
+   "contact_name": "Dean Holroyd",
+   "fee_basis": "Contingent, 30% of the relief obtained"
+  },
+  "senior_officer": {
+   "name": "Rupert Calloway",
+   "position": "Chief Executive Officer and director"
+  },
+  "competent_professional": {
+   "name": "Dr Ingrid Valtonen",
+   "role": "Principal Scientist"
+  },
+  "directors": [
+   "Rupert Calloway",
+   "Dr Marian Ashgrove"
+  ],
+  "owners": [],
+  "related_companies": [],
+  "staff": [
+   {
+    "name": "Dr Marian Ashgrove",
+    "role": "Technical Director",
+    "employer": null,
+    "seconded_from": null,
+    "salary": 86500,
+    "rd_pct": 0.3,
+    "claimed": 30452
+   },
+   {
+    "name": "Dr Callum Rhydderch",
+    "role": "Senior Scientist",
+    "employer": null,
+    "seconded_from": null,
+    "salary": 55500,
+    "rd_pct": 0.8,
+    "claimed": 51742
+   },
+   {
+    "name": "Dr Ingrid Valtonen",
+    "role": "Principal Scientist",
+    "employer": null,
+    "seconded_from": null,
+    "salary": 75000,
+    "rd_pct": 0.5,
+    "claimed": 43922
+   }
+  ],
+  "subcontractors": [
+   {
+    "name": "University of Penmarsh",
+    "connected": false,
+    "country": "United Kingdom",
+    "amount": 21300,
+    "description": "University of Penmarsh pharmaceutical characterisation unit: differential scanning calorimetry, freeze-drying microscopy and small-angle X-ray scattering"
+   }
+  ],
+  "epw_providers": [
+   {
+    "name": "Agency analytical staffing",
+    "connected": false,
+    "country": "United Kingdom",
+    "amount": 4300,
+    "description": "Agency analytical scientist working on site on the stability study"
+   }
+  ],
+  "cost_lines": [
+   {
+    "category": "staff",
+    "description": "Dr Marian Ashgrove (Technical Director) - 30% R&D",
+    "supplier": null,
+    "country": null,
+    "amount": 30452
+   },
+   {
+    "category": "staff",
+    "description": "Dr Callum Rhydderch (Senior Scientist) - 80% R&D",
+    "supplier": null,
+    "country": null,
+    "amount": 51742
+   },
+   {
+    "category": "staff",
+    "description": "Dr Ingrid Valtonen (Principal Scientist) - 50% R&D",
+    "supplier": null,
+    "country": null,
+    "amount": 43922
+   },
+   {
+    "category": "epw",
+    "description": "Agency analytical scientist (unconnected): invoices of £6,615 x 65%",
+    "supplier": "Agency analytical staffing",
+    "country": "United Kingdom",
+    "amount": 4300
+   },
+   {
+    "category": "subcontract",
+    "description": "University of Penmarsh pharmaceutical characterisation unit (UK, unconnected): invoices of £32,769 x 65%",
+    "supplier": "University of Penmarsh characterisation unit",
+    "country": "United Kingdom",
+    "amount": 21300
+   },
+   {
+    "category": "consumables",
+    "description": "Conjugate production reagents (nanobody expression and conjugation)",
+    "supplier": null,
+    "country": null,
+    "amount": 11400
+   },
+   {
+    "category": "consumables",
+    "description": "Excipients and buffers (sugars, dextran, amino acids, surfactant)",
+    "supplier": null,
+    "country": null,
+    "amount": 4900
+   },
+   {
+    "category": "consumables",
+    "description": "Glass vials and stoppers",
+    "supplier": null,
+    "country": null,
+    "amount": 3800
+   },
+   {
+    "category": "consumables",
+    "description": "Size-exclusion and analytical columns",
+    "supplier": null,
+    "country": null,
+    "amount": 4600
+   },
+   {
+    "category": "consumables",
+    "description": "Troponin I standards and assay reagents for the reference assay",
+    "supplier": null,
+    "country": null,
+    "amount": 3400
+   },
+   {
+    "category": "software",
+    "description": "Statistical design of experiments licence and stability modelling licence",
+    "supplier": null,
+    "country": null,
+    "amount": 3300
+   },
+   {
+    "category": "data_cloud",
+    "description": "Cloud GPU capacity for molecular dynamics",
+    "supplier": "Cloud computing provider",
+    "country": null,
+    "amount": 3000
+   }
+  ],
+  "excluded_costs": [],
+  "references": [
+   {
+    "kind": "invoice",
+    "value": "UW-2024-118",
+    "context": "University of Penmarsh DSC and freeze-drying microscopy invoice"
+   },
+   {
+    "kind": "invoice",
+    "value": "UW-2024-203",
+    "context": "University of Penmarsh SAXS and freeze-drying microscopy invoice"
+   },
+   {
+    "kind": "invoice",
+    "value": "UW-2025-031",
+    "context": "University of Penmarsh stability-sample thermal analysis invoice"
+   },
+   {
+    "kind": "invoice",
+    "value": "AGY-2024-117",
+    "context": "Agency analytical staffing invoice for analytical scientist"
+   },
+   {
+    "kind": "invoice",
+    "value": "AGY-2025-009",
+    "context": "Agency analytical staffing invoice for analytical scientist"
+   },
+   {
+    "kind": "invoice",
+    "value": "SW-2024-03",
+    "context": "Design-of-experiments software licence invoice"
+   },
+   {
+    "kind": "invoice",
+    "value": "SW-2024-07",
+    "context": "Stability modelling software licence invoice"
+   },
+   {
+    "kind": "invoice",
+    "value": "CLD-2024-10",
+    "context": "Cloud computing provider GPU capacity invoice"
+   },
+   {
+    "kind": "invoice",
+    "value": "CLD-2024-11",
+    "context": "Cloud computing provider GPU capacity invoice"
+   },
+   {
+    "kind": "invoice",
+    "value": "PUR-24-0412",
+    "context": "Conjugate production reagents purchase invoice"
+   },
+   {
+    "kind": "invoice",
+    "value": "PUR-24-0611",
+    "context": "Conjugate production reagents purchase invoice"
+   },
+   {
+    "kind": "invoice",
+    "value": "PUR-24-0902",
+    "context": "Conjugate production reagents purchase invoice"
+   },
+   {
+    "kind": "invoice",
+    "value": "PUR-25-0114",
+    "context": "Conjugate production reagents purchase invoice"
+   },
+   {
+    "kind": "invoice",
+    "value": "PUR-24-0319",
+    "context": "Excipients and buffers purchase invoice"
+   },
+   {
+    "kind": "invoice",
+    "value": "PUR-24-0706",
+    "context": "Excipients and buffers purchase invoice"
+   },
+   {
+    "kind": "invoice",
+    "value": "PUR-24-1008",
+    "context": "Excipients and buffers purchase invoice"
+   },
+   {
+    "kind": "invoice",
+    "value": "PUR-24-0502",
+    "context": "Glass vials and stoppers purchase invoice"
+   },
+   {
+    "kind": "invoice",
+    "value": "PUR-24-0915",
+    "context": "Glass vials and stoppers purchase invoice"
+   },
+   {
+    "kind": "invoice",
+    "value": "PUR-25-0210",
+    "context": "Glass vials and stoppers purchase invoice"
+   },
+   {
+    "kind": "invoice",
+    "value": "PUR-24-0508",
+    "context": "Size-exclusion and analytical columns purchase invoice"
+   },
+   {
+    "kind": "invoice",
+    "value": "PUR-24-1105",
+    "context": "Size-exclusion and analytical columns purchase invoice"
+   },
+   {
+    "kind": "invoice",
+    "value": "PUR-24-0404",
+    "context": "Troponin I standards and assay reagents purchase invoice"
+   },
+   {
+    "kind": "invoice",
+    "value": "PUR-24-0821",
+    "context": "Troponin I standards and assay reagents purchase invoice"
+   },
+   {
+    "kind": "invoice",
+    "value": "PUR-24-1204",
+    "context": "Troponin I standards and assay reagents purchase invoice"
+   },
+   {
+    "kind": "contract",
+    "value": "NGT/TBL/2025-01",
+    "context": "Agent reference Northgate Grant & Tax Ltd"
+   },
+   {
+    "kind": "experiment",
+    "value": "TBL-DOC-P1-001",
+    "context": "Project protocol and acceptance criteria"
+   },
+   {
+    "kind": "experiment",
+    "value": "TBL-DOC-P1-004",
+    "context": "Three-lot stability protocol"
+   },
+   {
+    "kind": "experiment",
+    "value": "TBL-DOE-0001",
+    "context": "Screening design of experiments and analysis"
+   },
+   {
+    "kind": "other",
+    "value": "UW-R-0457",
+    "context": "University characterisation report DSC and freeze-drying microscopy"
+   },
+   {
+    "kind": "batch",
+    "value": "TBL-F7-A",
+    "context": "Lot manufactured for stability study"
+   },
+   {
+    "kind": "batch",
+    "value": "TBL-F7-B",
+    "context": "Lot manufactured for stability study"
+   },
+   {
+    "kind": "batch",
+    "value": "TBL-F7-C",
+    "context": "Lot manufactured for stability study"
+   },
+   {
+    "kind": "batch",
+    "value": "TBL-F7-D",
+    "context": "Lot manufactured with bromobutyl stopper"
+   }
+  ],
+  "projects": [
+   {
+    "name": "AMBIENT-HS",
+    "start": "2024-04",
+    "end": null,
+    "status": "active"
+   }
+  ],
+  "grants_or_subsidies": [],
+  "contracted_out_by_customer": []
+ }
+}

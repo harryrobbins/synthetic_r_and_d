@@ -1,0 +1,68 @@
+{
+ "cache_id": "L017v3",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "e6b7f79434bd67ed",
+ "created": "2026-12-01T04:17:18+0000",
+ "seconds": 14.3,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Software & AI. Accounting period: 2024-11-01 to 2025-10-31.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: CAIRN, replicated clinical-state layer for intermittently connected hospital sites\n[field_science_technology] Computer science: distributed systems, covering data replication, resilience and fault tolerance for healthcare software.\n[knowledge_at_start] No solution existed in the industry when the project began that provided a resilient, always-available and safe replicated clinical-state capability for hospital sites with intermittent connectivity. Replication approaches already in use, including strongly consistent stores and convergent data types, did not meet the needs of the healthcare sector and were unsuitable for the company's use case. Across the field as a whole, knowledge and capability offered no readily available approach that combined the availability, safety and performance the company needed.\n[advance_sought] The project set out to deliver a cutting-edge, scalable and resilient replication layer that would take distributed systems for healthcare further. The advance is a novel platform capability that lets hospital sites go on operating safely during network disruption while keeping clinical data intact across sites. The resulting architecture is robust, extensible and built to operate at scale, and it marks a step change in what the industry can offer.\n[uncertainties] The project faced significant technological uncertainty about whether the system could meet its goals. The open questions included how to achieve high availability and strong data integrity at the same time; how to ensure safe behaviour when sites were disconnected; how to manage the growth of replicated data over time; how to cope with unreliable timing on hospital devices; and how to reach acceptable performance and reconciliation speed on constrained networks. It was not known whether these goals could be achieved together in a production-ready solution, and a competent professional could not readily have determined how to do so.\n[work_to_overcome_uncertainties] Between November 2024 and October 2025, the project team carried out a structured programme of design, prototyping, formal modelling and testing. The architecture went through many iterations, each evaluated, with failed approaches discarded and successful ones taken forward. Testing under simulated network failures, together with independent academic verification, showed that the uncertainties had been resolved and that the system met its objectives. The research phase was completed in early October 2025, and the design was handed to the product team for deployment. The evidence is held in design notes, model-checking records, test run logs and project management systems."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "P0oOa_ayO-if3boPqLfViQM",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 1997,
+  "prompt_tokens": 1073,
+  "total_tokens": 3070,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1610,
+   "text_tokens": 387
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1073
+  }
+ },
+ "raw_content": "```json\n{\n  \"projects\": [\n    {\n      \"index\": 0,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"The advance is a novel platform capability that lets hospital sites go on operating safely during network disruption while keeping clinical data intact across sites.\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"The open questions included how to achieve high availability and strong data integrity at the same time; how to ensure safe behaviour when sites were disconnected;\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"Replication approaches already in use, including strongly consistent stores and convergent data types, did not meet the needs of the healthcare sector and were unsuitable\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"The architecture went through many iterations, each evaluated, with failed approaches discarded and successful ones taken forward. Testing under simulated network failures, together with independent academic verification,\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [\n        {\n          \"item\": \"Project team\",\n          \"category\": \"staff\",\n          \"concern\": \"none\",\n          \"quote\": \"the project team carried out a structured programme of design, prototyping, formal modelling and testing.\"\n        }\n      ],\n      \"summary\": \"The project aimed to develop a replicated clinical-state layer allowing distributed hospital sites to safely maintain and reconcile clinical data during intermittent network connectivity.\"\n    }\n  ]\n}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "The advance is a novel platform capability that lets hospital sites go on operating safely during network disruption while keeping clinical data intact across sites.",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "The open questions included how to achieve high availability and strong data integrity at the same time; how to ensure safe behaviour when sites were disconnected;",
+    "baseline_specificity": "specific",
+    "baseline_quote": "Replication approaches already in use, including strongly consistent stores and convergent data types, did not meet the needs of the healthcare sector and were unsuitable",
+    "systematic_evidence": "strong",
+    "systematic_quote": "The architecture went through many iterations, each evaluated, with failed approaches discarded and successful ones taken forward. Testing under simulated network failures, together with independent academic verification,",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "Project team",
+      "category": "staff",
+      "concern": "none",
+      "quote": "the project team carried out a structured programme of design, prototyping, formal modelling and testing."
+     }
+    ],
+    "summary": "The project aimed to develop a replicated clinical-state layer allowing distributed hospital sites to safely maintain and reconcile clinical data during intermittent network connectivity."
+   }
+  ]
+ }
+}

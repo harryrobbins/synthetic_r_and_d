@@ -1,0 +1,19 @@
+# @id R21
+# @title R&D intensity only just clears the ERIS threshold
+# @challenge SchemeProcedure
+# @severity 2
+# @usecase Q8
+# @legal CTA 2009 s.1045ZA (ERIS: R&D intensity of at least 30% for periods beginning on or after 1 April 2024; the legacy 40% test applied to periods ending on or after 1 April 2023, FA 2024 Sch. 1 para 21 as amended by FA 2025 s.30); s.1044(2A)(b) (one-year grace if the previous 12-month period met the test); CIRD123000
+# @ask The intensity computation, including connected companies, and the accounts it uses.
+# @explain The stated intensity is between 30% and 33%. A small change to the denominator (total relevant expenditure, including connected companies) moves the claim out of ERIS, unless the one-year grace applies (the previous 12-month period met the test and was claimed under ERIS).
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+INSERT {
+  ?f a rdt:Finding ; rdt:rule <https://rdtax.example/id/rule/R21> ; rdt:aboutClaim ?cl ; rdt:message ?msg .
+}
+WHERE {
+  ?cl a rdt:ERISClaim ; rdt:claimId ?cid ; rdt:rdIntensity ?i . FILTER(?i >= 0.30 && ?i < 0.33)
+  BIND(CONCAT("Stated R&D intensity ", STR(ROUND(?i*1000)/10), "% (threshold 30%).") AS ?msg)
+  BIND(IRI(CONCAT("https://rdtax.example/id/finding/R21/", ?cid, "/", MD5(STR(?cl)))) AS ?f)
+}

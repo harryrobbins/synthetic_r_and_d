@@ -1,0 +1,36 @@
+# @id R38
+# @title Does the R&D relate to the company's trade? The work fits other industries better than the registered one
+# @challenge Entitlement
+# @severity 1
+# @usecase Q4
+# @legal CTA 2009 s.1042 (relevant R&D: R&D related to the company's trade, or from which a trade it intends to carry on will be derived); CTA 2010 s.1042 (R&D related to a trade includes R&D that may lead to or facilitate an extension of it); DSIT Guidelines para 12 (new to the company's trade is not an advance)
+# @ask The company's current trade and how this R&D relates to it, or the trade intended to be derived from it; whether the registered SIC code is still current.
+# @explain The claim's text was compared with all 731 UK SIC 2007 codes (ONS title, explanatory note and index entries, in embedding space). The company's registered code ranks among the worst-fitting 10% of claims, and the best-fitting codes are in a different SIC section; or, with no SIC code, the work is unlike the company's own description of its trade. SIC codes are self-declared and often out of date, and R&D may extend a trade: this is a question, not a finding.
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+INSERT {
+  ?f a rdt:Finding ; rdt:rule <https://rdtax.example/id/rule/R38> ; rdt:aboutClaim ?cl ; rdt:message ?msg ;
+     rdt:evidence ?fit .
+}
+WHERE {
+  {
+    ?cl rdt:claimId ?cid ; rdt:claimant ?co ; rdt:hasIndustryFit ?fit .
+    ?co rdt:registeredActivity ?reg . ?reg rdfs:label ?regl .
+    ?fit rdt:registeredCodeRank ?rank ; rdt:registeredRankPercentile ?pct ; rdt:sameSection false .
+    FILTER(?pct >= 0.9)
+    {
+      SELECT ?fit (SAMPLE(?bl) AS ?best) WHERE { ?fit rdt:bestFitCode ?b . ?b rdfs:label ?bl }
+      GROUP BY ?fit
+    }
+    BIND(CONCAT("Registered as ", ?regl, ": that code ranks ", STR(?rank),
+                " of 731 for the work described. Closest fit: ", ?best, ".") AS ?msg)
+  } UNION {
+    ?cl rdt:claimId ?cid ; rdt:claimant ?co ; rdt:hasIndustryFit ?fit .
+    FILTER NOT EXISTS { ?co rdt:registeredActivity ?any }
+    ?fit rdt:tradeFitPercentile ?tp . FILTER(?tp <= 0.1)
+    ?co rdt:tradeDescription ?trade .
+    BIND(CONCAT("No SIC code in the return. The work is less like the company's own description of its trade (\"",
+                SUBSTR(?trade, 1, 160), "\") than 90% of claims are.") AS ?msg)
+  }
+  BIND(IRI(CONCAT("https://rdtax.example/id/finding/R38/", ?cid)) AS ?f)
+}

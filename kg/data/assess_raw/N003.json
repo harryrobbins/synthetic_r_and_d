@@ -1,0 +1,80 @@
+{
+ "cache_id": "N003",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "23e4f16b34aa6c42",
+ "created": "2026-12-01T04:12:58+0000",
+ "seconds": 9.2,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Software & AI. Accounting period: 2023-04-01 to 2024-03-31.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Next-generation AI threat detection platform\n[field_science_technology] Computer science and artificial intelligence applied to cyber security anomaly detection\n[knowledge_at_start] At the outset of the project in April 2023, the team reviewed the cyber security market and found no solution on the market that combined AI-powered anomaly detection with an easy-to-use interface for small and medium-sized businesses. Existing tools were either too complex, too expensive for our target customers, or produced overwhelming numbers of alerts. We wanted to build a bespoke platform that would make advanced threat detection accessible and seamless. We carried out customer interviews and desk research, and identified a clear gap for a product that could learn normal behaviour and flag genuine threats without generating noise. The team had a good understanding of cyber security fundamentals from previous work, and we were confident that modern machine learning techniques could be applied to this problem. We set out to create an innovative solution that would give SMEs enterprise-grade protection.\n[advance_sought] Our aim was to develop a cutting-edge, AI-powered platform that would detect anomalies and malware in real time and present them through a seamless dashboard. The advance sought was a practical product that could be deployed quickly by organisations with limited security expertise, reducing alert fatigue and improving overall security posture. We wanted the platform to learn from customer environments and continuously improve its detection accuracy, while remaining easy to configure and maintain. Success would be measured by our ability to onboard pilot customers and demonstrate a clear reduction in false positives compared with their existing tools, alongside faster identification of genuine threats. The platform would also include automated response playbooks and a simple reporting suite, making it a complete solution for SMEs. We believed this would be a significant step forward from the manual, rules-based approaches that many small organisations rely on, and would position our product as a leader in the market.\n[uncertainties] We faced a range of uncertainties throughout the project. Technically, it was unclear whether our chosen machine learning approach would generalise across different customer environments and data sets, and whether we could achieve the detection accuracy needed without excessive false positives. Commercially, we were unsure whether customers would adopt a new platform from a small supplier, and how quickly we could build a sales pipeline. We also had limited prior experience of running large-scale AI training and cloud infrastructure, so there was uncertainty about the time and budget required to reach a production-ready product. We were not certain which features would resonate most with users, or how much training and support they would need. There was also uncertainty around the best pricing model and go-to-market strategy, and whether we could secure enough pilot customers to validate the product within the accounting period. These factors made it difficult to predict how the project would progress and what the final solution would look like.\n[work_to_overcome_uncertainties] We tackled these uncertainties through an iterative development programme running from April 2023 through to March 2024. The team worked in two-week sprints, building prototypes and testing them with a small group of beta customers. We used cloud computing to train and evaluate models, and refined our algorithms based on feedback and observed performance. When initial models produced too many false positives, we re-engineered the feature extraction and added a feedback loop so that analysts could label alerts and improve the model over time. We also ran customer workshops to understand adoption barriers and simplify the user interface. To support collaborative development and customer relationship management, we purchased company-wide productivity and CRM licences and integrated these into our project workflows, using them to track pilot feedback and manage beta onboarding. We documented our experiments and held regular reviews to decide which approaches to take forward. By the end of the period we had a working prototype and several pilot deployments, and we began planning the transition to routine product development and commercial rollout."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "QEkOa7PlNczo7M8P3OLy8Qo",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 1506,
+  "prompt_tokens": 1379,
+  "total_tokens": 2885,
+  "completion_tokens_details": {
+   "reasoning_tokens": 997,
+   "text_tokens": 509
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1379
+  }
+ },
+ "raw_content": "```json\n{\"projects\": [{\"index\": 0,\n  \"advance_type\": \"commercial_or_product\",\n  \"advance_quote\": \"The advance sought was a practical product that could be deployed quickly by organisations with limited security expertise, reducing alert fatigue and improving overall security posture.\",\n  \"uncertainty_type\": \"technological\",\n  \"uncertainty_quote\": \"it was unclear whether our chosen machine learning approach would generalise across different customer environments and data sets, and whether we could achieve the detection accuracy needed without excessive false positives.\",\n  \"baseline_specificity\": \"generic\",\n  \"baseline_quote\": \"the team reviewed the cyber security market and found no solution on the market that combined AI-powered anomaly detection with an easy-to-use interface for small and medium-sized businesses.\",\n  \"systematic_evidence\": \"some\",\n  \"systematic_quote\": \"When initial models produced too many false positives, we re-engineered the feature extraction and added a feedback loop so that analysts could label alerts and improve the model over time.\",\n  \"third_party_integration\": false,\n  \"third_party_quote\": null,\n  \"customer_directed\": false,\n  \"customer_quote\": null,\n  \"continues_after_resolution\": false,\n  \"after_resolution_quote\": null,\n  \"resources\": [\n    {\"item\": \"Internal technical team\",\n     \"category\": \"staff\",\n     \"concern\": \"none\",\n     \"quote\": \"The team worked in two-week sprints, building prototypes and testing them with a small group of beta customers.\"},\n    {\"item\": \"Cloud computing for model training\",\n     \"category\": \"data_cloud\",\n     \"concern\": \"none\",\n     \"quote\": \"We used cloud computing to train and evaluate models, and refined our algorithms based on feedback and observed performance.\"},\n    {\"item\": \"Productivity and CRM software licences\",\n     \"category\": \"software\",\n     \"concern\": \"general_business_software\",\n     \"quote\": \"we purchased company-wide productivity and CRM licences and integrated these into our project workflows, using them to track pilot feedback and manage beta onboarding.\"}\n  ],\n  \"summary\": \"The project seeks to develop an AI-powered anomaly detection and threat response platform tailored for small and medium-sized businesses.\"}]}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "commercial_or_product",
+    "advance_quote": "The advance sought was a practical product that could be deployed quickly by organisations with limited security expertise, reducing alert fatigue and improving overall security posture.",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "it was unclear whether our chosen machine learning approach would generalise across different customer environments and data sets, and whether we could achieve the detection accuracy needed without excessive false positives.",
+    "baseline_specificity": "generic",
+    "baseline_quote": "the team reviewed the cyber security market and found no solution on the market that combined AI-powered anomaly detection with an easy-to-use interface for small and medium-sized businesses.",
+    "systematic_evidence": "some",
+    "systematic_quote": "When initial models produced too many false positives, we re-engineered the feature extraction and added a feedback loop so that analysts could label alerts and improve the model over time.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "Internal technical team",
+      "category": "staff",
+      "concern": "none",
+      "quote": "The team worked in two-week sprints, building prototypes and testing them with a small group of beta customers."
+     },
+     {
+      "item": "Cloud computing for model training",
+      "category": "data_cloud",
+      "concern": "none",
+      "quote": "We used cloud computing to train and evaluate models, and refined our algorithms based on feedback and observed performance."
+     },
+     {
+      "item": "Productivity and CRM software licences",
+      "category": "software",
+      "concern": "general_business_software",
+      "quote": "we purchased company-wide productivity and CRM licences and integrated these into our project workflows, using them to track pilot feedback and manage beta onboarding."
+     }
+    ],
+    "summary": "The project seeks to develop an AI-powered anomaly detection and threat response platform tailored for small and medium-sized businesses."
+   }
+  ]
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "cache_id": "N077",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "ef084f5002d0c2f2",
+ "created": "2026-12-01T04:15:13+0000",
+ "seconds": 8.4,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Software & AI. Accounting period: 2023-05-01 to 2024-04-30.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: End-to-end dynamic multi-drop dispatch optimisation under stochastic service windows\n[field_science_technology] Operations research, stochastic programming and machine learning for end-to-end vehicle routing and dispatch optimisation\n[knowledge_at_start] At the outset of the project on 8 May 2023, the state of the art we assessed comprised Solomon benchmark-tuned adaptive large neighbourhood search and an open-source guided local search solver; the published results of these methods for 100-customer vehicle-routing problems with time windows typically report optimality gaps in the low single-digit percentages, but they assume known, deterministic travel times and hard service windows. Our own replay of 1,148 historical multi-drop jobs from January to March 2023 using a deterministic guided local search baseline with fixed fifteen-minute service windows achieved 78.4% on-time arrival and required manual dispatcher intervention on 31.2% of routes. The stochastic vehicle-routing literature reviewed in April 2023 reported expected-tardiness improvements of 17–23% over deterministic adaptive large neighbourhood search, although those results were obtained on smaller instances and did not report dispatcher intervention rates or planning latency for routes of 120 stops. We therefore regarded the published evidence as insufficient to establish what performance could be achieved on our own operational data, and we treated the end-to-end dispatch platform — spanning forecasting, optimisation and re-planning across all engineering workstreams — as requiring empirical resolution rather than straightforward application of published methods.\n[advance_sought] The advance sought was an end-to-end dispatch capability, across the platform and all engineering workstreams, that could plan multi-drop routes against stochastic service windows and travel-time distributions while holding on-time arrival above 94% on a held-out set of at least 2,500 historical jobs, without dispatcher intervention on more than 5% of routes, and producing plans within 90 seconds for 120-stop routes on commodity cloud hardware. At the outset, no combination of adaptive large neighbourhood search, scenario-based stochastic programming and learned duration models in our assessment had demonstrated those thresholds on our data. The nearest published stochastic vehicle-routing results improved expected tardiness by 17–23% over deterministic adaptive large neighbourhood search but did not report intervention rates or 120-stop latency. The gap was therefore both algorithmic and operational: it concerned converting distributional travel-time forecasts into route decisions that remained stable under real-time re-planning across the platform, rather than merely improving a deterministic route objective.\n[uncertainties] At the outset, it was uncertain whether learned travel-time quantiles could be embedded within an adaptive large neighbourhood search destroy-and-repair loop without destroying the method’s convergence properties, because the published stochastic vehicle-routing literature generally assumes known probability distributions rather than quantile forecasts trained on sparse historical traces. It was likewise unresolved whether a scenario-based stochastic programme could meet the 90-second target at 120 stops, since the computational complexity of scenario generation grows with the number of service-window constraints and no published benchmark reported latency at that scale. A further uncertainty concerned non-stationarity: it could not be determined from the literature whether a model calibrated on January–March 2023 dispatch data would retain calibration under the summer parcel-volume shift, or whether the resulting route plans would become unstable and require more, rather than less, dispatcher intervention across the platform. Finally, we did not know whether a hybrid objective combining expected tardiness and route stability would trade away too much travel distance to be operationally acceptable.\n[work_to_overcome_uncertainties] Work began on 15 May 2023 with the hypothesis that quantile regression forests trained on fourteen weeks of GPS and depot scan data could supply tenth, fiftieth and ninetieth percentile travel times for each arc. The first prototype, completed on 30 June 2023, embedded those quantiles in a scenario-based adaptive large neighbourhood search; it failed the 120-stop latency target, taking 410 seconds, and produced route instability on 18.7% of re-plans. In August 2023 we replaced full scenario enumeration with a sample-average approximation using thirty-two scenarios and a warm start from the deterministic solver, which reduced median plan time to 74 seconds but still breached the intervention threshold at 9.4%. A September 2023 attempt to add a stability penalty to the adaptive large neighbourhood search objective reduced intervention to 5.8% but increased distance by 12.1%, which we judged operationally unacceptable. Between October 2023 and January 2024 we iterated on a two-stage stochastic programme with learned quantiles and a rolling-horizon repair heuristic across all engineering workstreams; the February 2024 evaluation on 2,612 held-out jobs achieved 94.6% on-time arrival, 4.2% intervention and 86 seconds for 120 stops. R&D stopped on 29 February 2024; the remaining work was routine engineering to integrate the chosen end-to-end configuration into the production dispatch service."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "yEkOa9WrMcHYxs0Pj4zPuAc",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 1298,
+  "prompt_tokens": 1702,
+  "total_tokens": 3000,
+  "completion_tokens_details": {
+   "reasoning_tokens": 933,
+   "text_tokens": 365
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1702
+  }
+ },
+ "raw_content": "```json\n{\n  \"projects\": [\n    {\n      \"index\": 0,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"converting distributional travel-time forecasts into route decisions that remained stable under real-time re-planning across the platform, rather than merely improving a deterministic route objective.\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"uncertain whether learned travel-time quantiles could be embedded within an adaptive large neighbourhood search destroy-and-repair loop without destroying the method’s convergence properties\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"deterministic guided local search baseline with fixed fifteen-minute service windows achieved 78.4% on-time arrival and required manual dispatcher intervention on 31.2% of routes.\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"The first prototype, completed on 30 June 2023, embedded those quantiles in a scenario-based adaptive large neighbourhood search; it failed the 120-stop latency target\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [],\n      \"summary\": \"The project seeks to develop an algorithmic dispatch system that embeds learned travel-time quantiles into stochastic vehicle routing heuristics to maintain schedule stability and latency under real-time conditions.\"\n    }\n  ]\n}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "converting distributional travel-time forecasts into route decisions that remained stable under real-time re-planning across the platform, rather than merely improving a deterministic route objective.",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "uncertain whether learned travel-time quantiles could be embedded within an adaptive large neighbourhood search destroy-and-repair loop without destroying the method’s convergence properties",
+    "baseline_specificity": "specific",
+    "baseline_quote": "deterministic guided local search baseline with fixed fifteen-minute service windows achieved 78.4% on-time arrival and required manual dispatcher intervention on 31.2% of routes.",
+    "systematic_evidence": "strong",
+    "systematic_quote": "The first prototype, completed on 30 June 2023, embedded those quantiles in a scenario-based adaptive large neighbourhood search; it failed the 120-stop latency target",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [],
+    "summary": "The project seeks to develop an algorithmic dispatch system that embeds learned travel-time quantiles into stochastic vehicle routing heuristics to maintain schedule stability and latency under real-time conditions."
+   }
+  ]
+ }
+}

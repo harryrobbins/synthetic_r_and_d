@@ -1,0 +1,23 @@
+# @id R03
+# @title Same ticket, invoice or subscription references as another company's claim
+# @challenge DoubleCounting
+# @severity 3
+# @usecase Q3
+# @legal CTA 2009 s.1042D(4), s.1042E, s.1133(2)(c) (only one party can claim the same R&D); CIRD84200
+# @ask The underlying tickets, invoices or contracts, showing which company commissioned and paid for the work.
+# @explain Work-tracking keys, cloud invoices or contract numbers are specific to one body of work. Finding them in two companies' claims means the same activity or the same bill is being claimed twice.
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+INSERT {
+  ?f a rdt:Finding ; rdt:rule <https://rdtax.example/id/rule/R03> ; rdt:aboutClaim ?cl ; rdt:message ?msg .
+  ?f rdt:evidence ?via ; rdt:relatedClaim ?cl2 .
+}
+WHERE {
+  ?cl rdt:claimId ?cid ; rdt:claimant ?co ; rdt:hasIdentifier ?via .
+  ?cl2 rdt:claimant ?co2 ; rdt:hasIdentifier ?via . FILTER(?co != ?co2)
+  ?via rdt:identifierKind ?kind . FILTER(?kind IN ("ticket","invoice","subscription","purchase_order","contract","batch","experiment"))
+  ?via rdfs:label ?vl . ?co2 rdfs:label ?co2l . ?cl2 rdt:claimId ?cid2 .
+  BIND(CONCAT(?kind, " ", ?vl, " also appears in ", ?co2l, " claim ", ?cid2, ".") AS ?msg)
+  BIND(IRI(CONCAT("https://rdtax.example/id/finding/R03/", ?cid, "/", MD5(STR(CONCAT(STR(?via), STR(?cl2)))))) AS ?f)
+}

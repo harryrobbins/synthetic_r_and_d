@@ -1,0 +1,23 @@
+# @id R04
+# @title Pays a subcontractor or staff provider that itself claims R&D relief
+# @challenge DoubleCounting
+# @severity 3
+# @usecase Q3
+# @legal CTA 2009 s.1042D(4) and s.1042E (merged scheme: the customer that intends or contemplates the R&D claims; the contractor cannot); s.1129(2) and s.1134(2) (connected parties: lower of payment and the payee's relevant expenditure); CIRD84200
+# @ask The contract with the payee; who decided to undertake the R&D and bore its risk; whether the payee claims for the same work.
+# @explain The payee is also a claimant in this data. If both claim for the same work, the relief is taken twice. Where they are connected, the payer can claim at most the payee's own relevant costs.
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+INSERT {
+  ?f a rdt:Finding ; rdt:rule <https://rdtax.example/id/rule/R04> ; rdt:aboutClaim ?cl ; rdt:message ?msg .
+  ?f rdt:evidence ?s ; rdt:relatedClaim ?cl2 ; rdt:valueAtStake ?amt .
+}
+WHERE {
+  ?cl rdt:claimId ?cid ; rdt:claimant ?co ; rdt:hasSupplyArrangement ?s .
+  ?s rdt:supplier ?sup ; rdt:arrangementType ?t . OPTIONAL { ?s rdt:amount ?amt0 } BIND(COALESCE(?amt0, 0) AS ?amt)
+  ?cl2 rdt:claimant ?sup ; rdt:claimId ?cid2 . FILTER(?sup != ?co)
+  ?sup rdfs:label ?supl .
+  BIND(CONCAT("Pays ", ?supl, " (", ?t, ", £", STR(xsd:integer(?amt)), "), which claims R&D relief itself in ", ?cid2, ".") AS ?msg)
+  BIND(IRI(CONCAT("https://rdtax.example/id/finding/R04/", ?cid, "/", MD5(STR(CONCAT(STR(?s), STR(?cl2)))))) AS ?f)
+}

@@ -1,0 +1,106 @@
+{
+ "projects": [
+  {
+   "index": 0,
+   "advance_type": "scientific_or_technological",
+   "advance_quote": "We sought to develop a learned query router that would select sparse, dense or cascade retrieval on a per-query basis and allocate a fixed 4,096-token context window",
+   "uncertainty_type": "technological",
+   "uncertainty_quote": "It could not be assumed that a lightweight classifier would separate table-heavy from prose queries ahead of retrieval, since our labelled query set contained only 1,200 examples",
+   "baseline_specificity": "specific",
+   "baseline_quote": "Measured on our internal benchmark of 1,200 questions, recall@10 stood at 0.62, answer exact match at 31%, the unsupported-answer rate at 18% and p95 latency at 1.9 s",
+   "systematic_evidence": "strong",
+   "systematic_quote": "The hypothesis we adopted was that a two-stage router drawing on query length and entity density would outperform a single hybrid index.",
+   "third_party_integration": false,
+   "third_party_quote": null,
+   "customer_directed": false,
+   "customer_quote": null,
+   "continues_after_resolution": false,
+   "after_resolution_quote": null,
+   "resources": [],
+   "summary": "The project aims to develop a learned query router that dynamically selects sparse, dense, or cascade retrieval to improve retrieval accuracy and latency for long-document assistants."
+  },
+  {
+   "index": 1,
+   "advance_type": "scientific_or_technological",
+   "advance_quote": "We sought to establish tenant-scoped retrieval, with pre-filtering applied ahead of vector search, together with a prompt-injection classifier that would block cross-tenant leakage without destroying answer utility.",
+   "uncertainty_type": "technological",
+   "uncertainty_quote": "It was by no means certain that per-tenant filtering ahead of vector search would prevent side-channel leakage, given that the HNSW graph connects neighbours across tenants",
+   "baseline_specificity": "specific",
+   "baseline_quote": "On a multi-tenant test set of 600 documents, the cross-tenant leakage rate under adversarial prompting was measured at 4.2%, PII recall at 71% and the false-positive rate at 9%",
+   "systematic_evidence": "strong",
+   "systematic_quote": "The hypothesis was that tenant-scoped HNSW together with a feature-based prompt classifier would stop leakage without unacceptable latency.",
+   "third_party_integration": false,
+   "third_party_quote": null,
+   "customer_directed": false,
+   "customer_quote": null,
+   "continues_after_resolution": false,
+   "after_resolution_quote": null,
+   "resources": [
+    {
+     "item": "two engineers",
+     "category": "staff",
+     "concern": "none",
+     "quote": "bench trials run by two engineers, in which consumable items were wholly consumed and not carried forward"
+    },
+    {
+     "item": "pre-paid inference capacity",
+     "category": "data_cloud",
+     "concern": "none",
+     "quote": "pre-paid inference capacity drawn down by 1,860 adversarial prompt runs"
+    },
+    {
+     "item": "single-use sandbox tenant instances",
+     "category": "data_cloud",
+     "concern": "none",
+     "quote": "single-use sandbox tenant instances provisioned and destroyed for each trial batch"
+    },
+    {
+     "item": "disposable canary-token corpora",
+     "category": "consumables",
+     "concern": "none",
+     "quote": "disposable canary-token corpora seeded into the test documents"
+    }
+   ],
+   "summary": "The project aims to develop tenant-isolated retrieval and a prompt-injection classifier to prevent cross-tenant data leakage in retrieval-augmented language model assistants."
+  },
+  {
+   "index": 2,
+   "advance_type": "scientific_or_technological",
+   "advance_quote": "We sought a 4-bit quantisation and deployment pipeline that would preserve answer accuracy while fitting a seven-billion-parameter assistant within a 10 GB memory budget.",
+   "uncertainty_type": "technological",
+   "uncertainty_quote": "It was uncertain whether mixed-precision per-layer allocation would preserve rare technical terms, given that activation outliers varied by layer and by prompt type within our evaluation.",
+   "baseline_specificity": "specific",
+   "baseline_quote": "Applied to our support set of 2,000 questions, naive round-to-nearest quantisation produced a 6.8% fall in exact match and degraded numeric table answers by 12%.",
+   "systematic_evidence": "strong",
+   "systematic_quote": "The hypothesis was that layer-wise sensitivity combined with outlier-channel preservation would permit a mixed 3-bit/4-bit model within the memory budget.",
+   "third_party_integration": false,
+   "third_party_quote": null,
+   "customer_directed": false,
+   "customer_quote": null,
+   "continues_after_resolution": false,
+   "after_resolution_quote": null,
+   "resources": [],
+   "summary": "The project aims to develop a 4-bit quantisation pipeline with mixed-precision allocation to run a seven-billion-parameter language model within a 10 GB memory budget."
+  },
+  {
+   "index": 3,
+   "advance_type": "scientific_or_technological",
+   "advance_quote": "We sought a calibrated evaluator that would combine human-labelled rubrics, a small language-model judge and a confidence model capable of flagging unsupported claims.",
+   "uncertainty_type": "technological",
+   "uncertainty_quote": "It was uncertain whether calibration would transfer across document types, because our human labels were clustered by three annotators and 40% of the questions required table arithmetic.",
+   "baseline_specificity": "specific",
+   "baseline_quote": "Agreement with human judgement of correctness stood at only κ=0.41, and 18% of accepted answers contained claims unsupported by the cited passages.",
+   "systematic_evidence": "strong",
+   "systematic_quote": "The hypothesis was that a distilled judge with table-aware features and an abstention policy would outperform pairwise prompting on both agreement and throughput.",
+   "third_party_integration": false,
+   "third_party_quote": null,
+   "customer_directed": false,
+   "customer_quote": null,
+   "continues_after_resolution": false,
+   "after_resolution_quote": null,
+   "resources": [],
+   "summary": "The project aims to develop a calibrated language-model evaluation system with table-aware features to reliably assess correctness and detect unsupported claims in retrieval-augmented question answering."
+  }
+ ],
+ "_unverified": 0
+}

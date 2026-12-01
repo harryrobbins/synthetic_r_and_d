@@ -1,0 +1,23 @@
+# @id R05
+# @title Claims staff employed by another claimant company
+# @challenge DoubleCounting
+# @severity 3
+# @usecase Q3 Q6
+# @legal CTA 2009 ss.1123-1124 (staffing costs are the claimant's own employees and directors); ss.1127-1132A (externally provided workers); CIRD84000
+# @ask Employment contracts, secondment agreements and recharge invoices for the named workers.
+# @explain Workers seconded or recharged from a group company are not staffing costs of the claimant; at best they are externally provided workers. When the employer claims them too, the same salaries are relieved twice.
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+INSERT {
+  ?f a rdt:Finding ; rdt:rule <https://rdtax.example/id/rule/R05> ; rdt:aboutClaim ?cl ; rdt:message ?msg .
+  ?f rdt:evidence ?sa ; rdt:relatedClaim ?cl2 .
+}
+WHERE {
+  ?cl rdt:claimId ?cid ; rdt:claimant ?co ; rdt:hasStaffAllocation ?sa .
+  ?sa rdt:employer|rdt:secondedFrom ?emp . FILTER(?emp != ?co)
+  ?cl2 rdt:claimant ?emp ; rdt:claimId ?cid2 .
+  ?emp rdfs:label ?empl . OPTIONAL { ?sa rdt:worker/rdfs:label ?wl }
+  BIND(CONCAT(COALESCE(?wl, "A worker"), " is employed by ", ?empl, ", which also claims (", ?cid2, ").") AS ?msg)
+  BIND(IRI(CONCAT("https://rdtax.example/id/finding/R05/", ?cid, "/", MD5(STR(CONCAT(STR(?sa), STR(?cl2)))))) AS ?f)
+}

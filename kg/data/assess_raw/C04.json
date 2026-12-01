@@ -1,0 +1,113 @@
+{
+ "cache_id": "C04",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "fe5bb37211d8e8b5",
+ "created": "2026-12-01T04:13:00+0000",
+ "seconds": 18.8,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: not stated. Accounting period: 2024-04-01 to 2025-03-31.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Development of novel fermentation-led flavour systems for a seasonal tasting menu\n[field_science_technology] Food science and technology: fermentation, flavour chemistry and culinary process development.\n[knowledge_at_start] The baseline is the Company's established practice in traditional restaurant techniques, as applied to its seasonal menus before April 2024. Dishes were built from conventional stocks, braises, cures and pickles, with flavour balance adjusted by experienced chefs through tasting. Fermented ingredients were used only in limited, well-established forms.\n[advance_sought] The Company sought to advance the state of knowledge and capability in producing bold, umami-forward flavour systems from koji, garums and lacto-fermented vegetables, and in applying them repeatably across a multi-course seasonal tasting menu.\n[uncertainties] The principal uncertainties were whether diners would accept bold umami-forward profiles at the Company's price point, and achieving consistent flavour across batches of fermented ingredients produced over several weeks.\n[work_to_overcome_uncertainties] The uncertainties were addressed through a structured series of trial batches between April 2024 and March 2025, with each batch assessed by the kitchen brigade and the competent professional against a written flavour specification. Consistency was resolved through controlled fermentation conditions and recorded batch parameters. The question of guest acceptance was resolved by evaluating feedback across four seasonal menu launches, the last of which was introduced on 3 March 5​2025.\n\n### Project 1: Advanced sous-vide protein texturisation programme\n[field_science_technology] Food science and technology: protein texture, thermal processing and sous-vide cookery.\n[knowledge_at_start] The baseline is conventional braising and roasting of short rib and octopus in the Company's kitchens, supported by published sous-vide cookery guidance for commercial kitchens. Texture was controlled by the chef's experience, with no recorded time and temperature standard for the Company's specific cuts.\n[advance_sought] The Company sought to establish time and temperature regimes that deliver a predictable, restaurant-quality texture in short rib and octopus, including at the volumes required across three sites.\n[uncertainties] The uncertainties were whether octopus could be textured to a consistent tenderness at service scale, and whether a short-rib regime could hold its texture through the hold periods required by the service pattern. There was also uncertainty about whether the resulting dishes would be commercially viable at the Company's food cost margins.\n[work_to_overcome_uncertainties] Trials were conducted between 11 July 2024 and 14 January 2025, with each run recorded by temperature, time and texture assessment. Octopus was resolved by a pre-tenderising step combined with a revised regime, validated in November 2024. Short-rib hold periods were resolved in January 2025.\n\n### Project 2: Shelf-life extension for chilled retail range\n[field_science_technology] Food science and technology: food preservation, microbiology and packaging.\n[knowledge_at_start] The baseline is the Company's documented shelf life for its chilled braised dish, which was five days at refrigeration temperature, based on in-house sensory and microbiological records. Hurdle technology in the form of refrigeration and standard packaging was used. No modified-atmosphere packaging or natural antimicrobial had been applied to the product.\n[advance_sought] The Company sought to extend the shelf life of the chilled braised dish from five days to twelve days, while maintaining microbiological safety and the sensory profile of the dish, through a combination of modified-atmosphere packaging and a natural antimicrobial.\n[uncertainties] The uncertainties were whether a combination of modified-atmosphere packaging and cultured dextrose would control the growth of *Listeria monocytogenes* and other spoilage organisms over a twelve-day chilled life, and whether the product would retain acceptable flavour and texture under the proposed packaging conditions.\n[work_to_overcome_uncertainties] Challenge testing was undertaken with an external accredited laboratory. Three runs were completed between October 2024 and February 2025. The third run confirmed that the product met the protocol limits for *Listeria monocytogenes* growth at twelve days under abuse temperature conditions, with water activity and pH held within the specified range. The final shelf-life position was confirmed on 28 February 2025."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "OUkOa4GcIqLDvdIPqL_ugQk",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 2997,
+  "prompt_tokens": 1516,
+  "total_tokens": 4513,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1878,
+   "text_tokens": 1119
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1516
+  }
+ },
+ "raw_content": "```json\n{\n  \"projects\": [\n    {\n      \"index\": 0,\n      \"advance_type\": \"commercial_or_product\",\n      \"advance_quote\": \"producing bold, umami-forward flavour systems from koji, garums and lacto-fermented vegetables, and in applying them repeatably across a multi-course seasonal tasting menu.\",\n      \"uncertainty_type\": \"commercial_time_or_budget\",\n      \"uncertainty_quote\": \"The principal uncertainties were whether diners would accept bold umami-forward profiles at the Company's price point, and achieving consistent flavour across batches\",\n      \"baseline_specificity\": \"generic\",\n      \"baseline_quote\": \"The baseline is the Company's established practice in traditional restaurant techniques, as applied to its seasonal menus before April 2024.\",\n      \"systematic_evidence\": \"some\",\n      \"systematic_quote\": \"addressed through a structured series of trial batches between April 2024 and March 2025, with each batch assessed by the kitchen brigade\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [\n        {\n          \"item\": \"Kitchen brigade and competent professional\",\n          \"category\": \"staff\",\n          \"concern\": \"none\",\n          \"quote\": \"each batch assessed by the kitchen brigade and the competent professional against a written flavour specification.\"\n        }\n      ],\n      \"summary\": \"The project seeks to develop umami-forward fermented flavour profiles and apply them consistently across a seasonal restaurant tasting menu.\"\n    },\n    {\n      \"index\": 1,\n      \"advance_type\": \"commercial_or_product\",\n      \"advance_quote\": \"establish time and temperature regimes that deliver a predictable, restaurant-quality texture in short rib and octopus, including at the volumes required across three sites.\",\n      \"uncertainty_type\": \"routine_engineering\",\n      \"uncertainty_quote\": \"uncertainties were whether octopus could be textured to a consistent tenderness at service scale, and whether a short-rib regime could hold its texture\",\n      \"baseline_specificity\": \"generic\",\n      \"baseline_quote\": \"The baseline is conventional braising and roasting of short rib and octopus in the Company's kitchens, supported by published sous-vide cookery guidance\",\n      \"systematic_evidence\": \"some\",\n      \"systematic_quote\": \"Trials were conducted between 11 July 2024 and 14 January 2025, with each run recorded by temperature, time and texture assessment.\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [],\n      \"summary\": \"The project aims to establish sous-vide cooking parameters for octopus and short rib to maintain consistent texture across multiple restaurant kitchens.\"\n    },\n    {\n      \"index\": 2,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"extend the shelf life of the chilled braised dish from five days to twelve days, while maintaining microbiological safety and the sensory profile of the dish\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"whether a combination of modified-atmosphere packaging and cultured dextrose would control the growth of Listeria monocytogenes and other spoilage organisms over a twelve-day chilled life\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"baseline is the Company's documented shelf life for its chilled braised dish, which was five days at refrigeration temperature, based on in-house sensory and microbiological records.\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"Challenge testing was undertaken with an external accredited laboratory. Three runs were completed between October 2024 and February 2025.\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [\n        {\n          \"item\": \"External accredited laboratory for challenge testing\",\n          \"category\": \"subcontract\",\n          \"concern\": \"none\",\n          \"quote\": \"Challenge testing was undertaken with an external accredited laboratory. Three runs were completed between October 2024 and February 2025.\"\n        }\n      ],\n      \"summary\": \"The project aims to extend the chilled shelf life of a prepared dish to twelve days using modified-atmosphere packaging and natural antimicrobials validated by microbiological challenge testing.\"\n    }\n  ]\n}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "commercial_or_product",
+    "advance_quote": "producing bold, umami-forward flavour systems from koji, garums and lacto-fermented vegetables, and in applying them repeatably across a multi-course seasonal tasting menu.",
+    "uncertainty_type": "commercial_time_or_budget",
+    "uncertainty_quote": "The principal uncertainties were whether diners would accept bold umami-forward profiles at the Company's price point, and achieving consistent flavour across batches",
+    "baseline_specificity": "generic",
+    "baseline_quote": "The baseline is the Company's established practice in traditional restaurant techniques, as applied to its seasonal menus before April 2024.",
+    "systematic_evidence": "some",
+    "systematic_quote": "addressed through a structured series of trial batches between April 2024 and March 2025, with each batch assessed by the kitchen brigade",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "Kitchen brigade and competent professional",
+      "category": "staff",
+      "concern": "none",
+      "quote": "each batch assessed by the kitchen brigade and the competent professional against a written flavour specification."
+     }
+    ],
+    "summary": "The project seeks to develop umami-forward fermented flavour profiles and apply them consistently across a seasonal restaurant tasting menu."
+   },
+   {
+    "index": 1,
+    "advance_type": "commercial_or_product",
+    "advance_quote": "establish time and temperature regimes that deliver a predictable, restaurant-quality texture in short rib and octopus, including at the volumes required across three sites.",
+    "uncertainty_type": "routine_engineering",
+    "uncertainty_quote": "uncertainties were whether octopus could be textured to a consistent tenderness at service scale, and whether a short-rib regime could hold its texture",
+    "baseline_specificity": "generic",
+    "baseline_quote": "The baseline is conventional braising and roasting of short rib and octopus in the Company's kitchens, supported by published sous-vide cookery guidance",
+    "systematic_evidence": "some",
+    "systematic_quote": "Trials were conducted between 11 July 2024 and 14 January 2025, with each run recorded by temperature, time and texture assessment.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [],
+    "summary": "The project aims to establish sous-vide cooking parameters for octopus and short rib to maintain consistent texture across multiple restaurant kitchens."
+   },
+   {
+    "index": 2,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "extend the shelf life of the chilled braised dish from five days to twelve days, while maintaining microbiological safety and the sensory profile of the dish",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "whether a combination of modified-atmosphere packaging and cultured dextrose would control the growth of Listeria monocytogenes and other spoilage organisms over a twelve-day chilled life",
+    "baseline_specificity": "specific",
+    "baseline_quote": "baseline is the Company's documented shelf life for its chilled braised dish, which was five days at refrigeration temperature, based on in-house sensory and microbiological records.",
+    "systematic_evidence": "strong",
+    "systematic_quote": "Challenge testing was undertaken with an external accredited laboratory. Three runs were completed between October 2024 and February 2025.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "External accredited laboratory for challenge testing",
+      "category": "subcontract",
+      "concern": "none",
+      "quote": "Challenge testing was undertaken with an external accredited laboratory. Three runs were completed between October 2024 and February 2025."
+     }
+    ],
+    "summary": "The project aims to extend the chilled shelf life of a prepared dish to twelve days using modified-atmosphere packaging and natural antimicrobials validated by microbiological challenge testing."
+   }
+  ]
+ }
+}

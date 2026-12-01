@@ -1,0 +1,68 @@
+{
+ "cache_id": "N100",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "8351b9cc9ba10549",
+ "created": "2026-12-01T04:16:01+0000",
+ "seconds": 13.4,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Software & AI. Accounting period: 2024-08-01 to 2025-07-31.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Mentara Adaptive Engine Distributed Architecture Programme\n[field_science_technology] Distributed systems architecture for a cloud-hosted adaptive learning and automated assessment engine\n[knowledge_at_start] At the outset of the programme in August 2024, the Mentara platform operated on a single-region service model that could not meet the responsiveness and personalisation requirements we had observed in schools. A review of the available market offerings indicated no integrated solution combining adaptive learning, automated marking and speech assessment at the scale we envisaged, and we therefore treated the architecture as something we would have to develop in-house. Our existing infrastructure coped with modest cohorts, but we judged it inadequate for the planned personalisation and assessment workload. The team had limited prior experience of multi-region orchestration and low-latency model serving, and we drew on published practice in cloud-native systems and distributed machine-learning serving to frame an initial design. That review supported the view that a purpose-built distributed engine was the appropriate direction and gave us a route to the learner experience we intended to bring to market.\n[advance_sought] We set out to establish an adaptive engine that would scale across regions and provide real-time personalisation and automated feedback to learners. The advance sought was a step change in responsiveness and reliability, moving from a single-region deployment to a resilient distributed architecture able to serve large cohorts of schools concurrently. We intended the engine to adapt learning pathways dynamically, mark work automatically with high confidence and assess spoken responses within a coherent learner experience. The programme boundary was the design, implementation and evaluation of the architecture and its components: we would validate behaviour under representative multi-region loads in controlled test environments. The programme would conclude once the architecture and its components had been evaluated. Deployment into live service and routine operational work were treated as subsequent commercial engineering. Delivering the advance would give us a platform that competitors could not readily match and would support our engagement with larger school groups and multi-academy trusts.\n[uncertainties] At the outset it was genuinely uncertain whether a distributed adaptive engine of this kind could be achieved. We did not know whether the architecture would perform consistently across regions, whether automated marking and speech assessment could be integrated without degrading the learner experience, or how much engineering effort the whole would require. There was also commercial uncertainty: school budgets are constrained and procurement cycles long, so we could not be sure the market would adopt the platform quickly enough to justify the investment. We were unsure whether the team could deliver within the window we had set, given limited prior experience of distributed systems at this scale. The balance between technical ambition and the time and cost of the programme was a persistent challenge, and we recognised that a misstep could set the product back considerably. These questions were not resolvable by reference to published methods alone, because they depended on our own architecture and on market conditions.\n[work_to_overcome_uncertainties] We addressed these uncertainties through an iterative development programme running from August 2024 to July 2025. The team worked in short sprints, prototyping distributed components, testing the adaptive engine against learner data and refining the automated marking and speech assessment pipelines. We evaluated multi-region behaviour in controlled test environments using representative workload traces, feeding observations back into the architecture. The wider engineering team supported instrumentation, data preparation and test-harness work. Each iteration helped resolve open questions about performance and integration, and we adjusted the design as evidence accumulated. We also engaged with schools and academy groups to understand adoption barriers and shape the commercial approach. The programme concluded in July 2025 with the architecture and its components evaluated against the target capability; deployment into live service and routine operational work were then taken forward as commercial engineering outside the R&D boundary. We remain confident that the programme has established the basis for the learner experience we set out to achieve."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "9EkOa7nBJ_KSvdIPwPPo4A4",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 1702,
+  "prompt_tokens": 1374,
+  "total_tokens": 3076,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1314,
+   "text_tokens": 388
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1374
+  }
+ },
+ "raw_content": "```json\n{\"projects\": [{\"index\": 0,\n  \"advance_type\": \"commercial_or_product\",\n  \"advance_quote\": \"The advance sought was a step change in responsiveness and reliability, moving from a single-region deployment to a resilient distributed architecture able to serve large cohorts of schools concurrently.\",\n  \"uncertainty_type\": \"commercial_time_or_budget\",\n  \"uncertainty_quote\": \"There was also commercial uncertainty: school budgets are constrained and procurement cycles long, so we could not be sure the market would adopt the platform quickly enough to justify the investment.\",\n  \"baseline_specificity\": \"generic\",\n  \"baseline_quote\": \"The team had limited prior experience of multi-region orchestration and low-latency model serving, and we drew on published practice in cloud-native systems and distributed machine-learning serving to frame an initial design.\",\n  \"systematic_evidence\": \"some\",\n  \"systematic_quote\": \"The team worked in short sprints, prototyping distributed components, testing the adaptive engine against learner data and refining the automated marking and speech assessment pipelines.\",\n  \"third_party_integration\": false,\n  \"third_party_quote\": null,\n  \"customer_directed\": false,\n  \"customer_quote\": null,\n  \"continues_after_resolution\": false,\n  \"after_resolution_quote\": null,\n  \"resources\": [\n    {\"item\": \"Wider engineering team\", \"category\": \"staff\", \"concern\": \"none\", \"quote\": \"The wider engineering team supported instrumentation, data preparation and test-harness work.\"}\n  ],\n  \"summary\": \"The project aimed to re-architect an educational platform from a single-region deployment into a multi-region distributed system integrating adaptive learning and automated assessment.\"}]}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "commercial_or_product",
+    "advance_quote": "The advance sought was a step change in responsiveness and reliability, moving from a single-region deployment to a resilient distributed architecture able to serve large cohorts of schools concurrently.",
+    "uncertainty_type": "commercial_time_or_budget",
+    "uncertainty_quote": "There was also commercial uncertainty: school budgets are constrained and procurement cycles long, so we could not be sure the market would adopt the platform quickly enough to justify the investment.",
+    "baseline_specificity": "generic",
+    "baseline_quote": "The team had limited prior experience of multi-region orchestration and low-latency model serving, and we drew on published practice in cloud-native systems and distributed machine-learning serving to frame an initial design.",
+    "systematic_evidence": "some",
+    "systematic_quote": "The team worked in short sprints, prototyping distributed components, testing the adaptive engine against learner data and refining the automated marking and speech assessment pipelines.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "Wider engineering team",
+      "category": "staff",
+      "concern": "none",
+      "quote": "The wider engineering team supported instrumentation, data preparation and test-harness work."
+     }
+    ],
+    "summary": "The project aimed to re-architect an educational platform from a single-region deployment into a multi-region distributed system integrating adaptive learning and automated assessment."
+   }
+  ]
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "cache_id": "N069",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "aca139699ea73d85",
+ "created": "2026-12-01T04:15:03+0000",
+ "seconds": 10.1,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Advanced manufacturing. Accounting period: 2024-12-01 to 2025-11-30.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Distortion control in thin-wall additive manufactured metering housings\n[field_science_technology] Additive manufacturing, laser powder bed fusion, residual stress control and precision metrology\n[knowledge_at_start] At the start of the project in late 2024, Corranvale's sealed metering housings were produced by conventional machining from stainless bar, which imposed a practical minimum wall thickness and a cost structure the business needed to move away from. Additive manufacturing was identified as the route to a thinner-walled, lighter housing, but no solution existed in the industry for housings of this geometry at the wall thickness we required; published guidance and supplier data stopped well short of our target, and initial trial parts from an external build service showed levels of ovality and bore taper far outside what the bore could accept. The bore had to be produced as-built, because any subsequent machining would have removed the commercial benefit the project was created to capture. Our existing modelling tools were not calibrated for the thin-wall regime, so we could not specify a process window with confidence.\n[advance_sought] The project set out to establish an end-to-end additive manufacturing route for thin-walled metering housings, delivering a step-change in as-built dimensional capability so that the bore could be used without post-machining. The goal was a robust, repeatable process producing walls significantly thinner than the machined design, with roundness, straightness and surface finish held within the tolerances required by the valve assembly, at a build rate suitable for production. The advance was to be proven through a capability study across multiple builds, supported by a controlled process specification and an in-process monitoring approach that would flag non-conforming builds before they reached downstream operations. A further objective was to embed the know-how so that the process could be transferred to a production machine and run routinely by the manufacturing team.\n[uncertainties] At the outset it was not known whether the residual stress generated in very thin walls could be controlled to the level the bore tolerance demanded, or whether distortion would remain inherent to the process at that wall thickness. It was also uncertain whether the melt pool would remain stable at the layer thickness needed for the required surface finish, or whether a different layer thickness would be needed, which would in turn alter the thermal cycle. A third question was whether the monitoring data available from the machine could be used to discriminate reliably between conforming and non-conforming builds, since the supplier's own detection capability was aimed at porosity rather than distortion. Alongside these technical questions, the team needed to establish whether the process could be made economic at production volumes and whether the required skills and equipment could be brought together within the programme timescales.\n[work_to_overcome_uncertainties] Work began in December 2024 with a series of designed experiments on the in-house laser powder bed fusion system, exploring scan strategy, hatch spacing and island size, and evaluating the resulting distortion on thin-wall coupons. Early builds showed collapse at the top edge and unacceptable ovality; the team hypothesised that contour overlap was insufficient and introduced an offset that resolved the collapse, though distortion remained above target. A programme of thermal modelling and build trials followed through the early part of 2025, with baseplate preheat investigated as a means of reducing residual stress; preheat proved effective but caused powder handling difficulties, so the level was optimised. Further iterations on laser power and scan vector length brought the parts progressively closer to the bore requirement, and by mid-2025 the target roundness and taper had been demonstrated. Monitoring thresholds and the process specification were finalised in the summer of 2025, after which builds transferred to routine production.\n\n### Project 1: Adaptive thermal compensation for precision boring of aluminium valve bodies\n[field_science_technology] Machine tool metrology, thermal error compensation, sensor fusion and closed-loop CNC control\n[knowledge_at_start] At the start of the project in late 2024, finish boring of aluminium valve bodies on our horizontal machining centre was subject to diameter drift over the course of a shift as the machine and part warmed through, which required a warm-up period each morning and periodic re-setting during the day. Measurements taken with the in-spindle probe against a reference ring confirmed the drift, but no solution existed in the industry that would hold the bore within the tolerance we needed across a full unattended run on a shop floor whose temperature varied considerably through the day. Published compensation methods were aimed at larger parts and tightly controlled environments, and our own attempt at a fixed warm-up offset removed only part of the drift and could not cope with day-to-day variation. The machine offered limited feedback, so any solution had to work from the sensors we could fit to it.\n[advance_sought] The project set out to develop an adaptive compensation capability that would hold the bore of aluminium valve bodies within a narrow tolerance band across a full unattended production run, on a shop floor with significant temperature variation, and with no warm-up period beyond the first part. The advance sought was a step-change in dimensional stability against the prevailing baseline, together with the elimination of the morning warm-up and the manual re-setting that went with it. The system also needed to distinguish thermal growth from tool wear, which produces a similar but slower change in bore size, and to correct the machine without scrapping the part in cut. Success was to be demonstrated through a capability study over several production days, with the compensation model and sensor set documented well enough for a second machine to be commissioned without repeating the development.\n[uncertainties] At the outset it was not known how the overall drift divided between spindle growth, ball-screw growth and thermal expansion of the workpiece itself, and our earlier fixed-offset attempt suggested that the published assumption of a dominant spindle effect did not hold for this machine. It was also uncertain whether a low-cost sensor set could give sufficient observability to predict the drift accurately, or whether additional feedback would be required that the machine did not have. A third question was whether thermal drift could be separated from tool wear, given that both change bore diameter slowly and in the same direction. Alongside these technical questions, the team needed to establish whether the solution could be deployed cost-effectively across the machine shop and whether the development could be completed within the programme window alongside existing production commitments.\n[work_to_overcome_uncertainties] Work started in January 2025 with an instrumented test in which temperatures around the machine structure, the coolant and the bore measurements were logged continuously through a full production day. The data showed that the ball-screw contributed more of the drift than had been assumed, and an early model built on the published assumption gave only a modest improvement. The team then developed a lumped-capacitance model with separate time constants for screw and spindle, which performed well in steady conditions but became unstable when shop doors were opened, as the air-temperature step was interpreted as a spindle event. A first-order filter on the air-temperature input resolved this and brought the error within the target band. A subsequent trial exposed confusion between tool wear and thermal drift, corrected by adding a spindle-load signal and a cut-by-cut regression. Capability was demonstrated in mid-2025 and the compensation became a standard production setting thereafter."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "vUkOa939OKyzvdIP4M6N-Qc",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 890,
+  "prompt_tokens": 2101,
+  "total_tokens": 2991,
+  "completion_tokens_details": {
+   "text_tokens": 890
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 2101
+  }
+ },
+ "raw_content": "```json\n{\"projects\": [\n  {\n    \"index\": 0,\n    \"advance_type\": \"scientific_or_technological\",\n    \"advance_quote\": \"delivering a step-change in as-built dimensional capability so that the bore could be used without post-machining\",\n    \"uncertainty_type\": \"technological\",\n    \"uncertainty_quote\": \"it was not known whether the residual stress generated in very thin walls could be controlled to the level the bore tolerance demanded\",\n    \"baseline_specificity\": \"specific\",\n    \"baseline_quote\": \"published guidance and supplier data stopped well short of our target, and initial trial parts from an external build service showed levels of ovality and bore taper far outside\",\n    \"systematic_evidence\": \"strong\",\n    \"systematic_quote\": \"designed experiments on the in-house laser powder bed fusion system, exploring scan strategy, hatch spacing and island size, and evaluating the resulting distortion on thin-wall coupons\",\n    \"third_party_integration\": false,\n    \"third_party_quote\": null,\n    \"customer_directed\": false,\n    \"customer_quote\": null,\n    \"continues_after_resolution\": false,\n    \"after_resolution_quote\": null,\n    \"resources\": [\n      {\n        \"item\": \"in-house laser powder bed fusion system\",\n        \"category\": \"equipment\",\n        \"concern\": \"none\",\n        \"quote\": \"designed experiments on the in-house laser powder bed fusion system, exploring scan strategy, hatch spacing and island size\"\n      },\n      {\n        \"item\": \"thin-wall test coupons and build powder\",\n        \"category\": \"consumables\",\n        \"concern\": \"none\",\n        \"quote\": \"evaluating the resulting distortion on thin-wall coupons. Early builds showed collapse at the top edge\"\n      }\n    ],\n    \"summary\": \"Developing an end-to-end laser powder bed fusion process to control residual stress and achieve tight dimensional tolerances on thin-walled metering housings without post-machining.\"\n  },\n  {\n    \"index\": 1,\n    \"advance_type\": \"scientific_or_technological\",\n    \"advance_quote\": \"develop an adaptive compensation capability that would hold the bore of aluminium valve bodies within a narrow tolerance band across a full unattended production run\",\n    \"uncertainty_type\": \"technological\",\n    \"uncertainty_quote\": \"it was not known how the overall drift divided between spindle growth, ball-screw growth and thermal expansion of the workpiece itself\",\n    \"baseline_specificity\": \"specific\",\n    \"baseline_quote\": \"Published compensation methods were aimed at larger parts and tightly controlled environments, and our own attempt at a fixed warm-up offset removed only part of the drift\",\n    \"systematic_evidence\": \"strong\",\n    \"systematic_quote\": \"instrumented test in which temperatures around the machine structure, the coolant and the bore measurements were logged continuously through a full production day\",\n    \"third_party_integration\": false,\n    \"third_party_quote\": null,\n    \"customer_directed\": false,\n    \"customer_quote\": null,\n    \"continues_after_resolution\": false,\n    \"after_resolution_quote\": null,\n    \"resources\": [\n      {\n        \"item\": \"sensors fitted to horizontal machining centre\",\n        \"category\": \"equipment\",\n        \"concern\": \"none\",\n        \"quote\": \"temperatures around the machine structure, the coolant and the bore measurements were logged continuously through a full production day\"\n      },\n      {\n        \"item\": \"in-spindle probe\",\n        \"category\": \"equipment\",\n        \"concern\": \"none\",\n        \"quote\": \"Measurements taken with the in-spindle probe against a reference ring confirmed the drift\"\n      }\n    ],\n    \"summary\": \"Developing an adaptive thermal error compensation system combining sensor data and dynamic modelling to prevent bore diameter drift during unattended CNC boring of aluminium valve bodies.\"\n  }\n]}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "delivering a step-change in as-built dimensional capability so that the bore could be used without post-machining",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "it was not known whether the residual stress generated in very thin walls could be controlled to the level the bore tolerance demanded",
+    "baseline_specificity": "specific",
+    "baseline_quote": "published guidance and supplier data stopped well short of our target, and initial trial parts from an external build service showed levels of ovality and bore taper far outside",
+    "systematic_evidence": "strong",
+    "systematic_quote": "designed experiments on the in-house laser powder bed fusion system, exploring scan strategy, hatch spacing and island size, and evaluating the resulting distortion on thin-wall coupons",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "in-house laser powder bed fusion system",
+      "category": "equipment",
+      "concern": "none",
+      "quote": "designed experiments on the in-house laser powder bed fusion system, exploring scan strategy, hatch spacing and island size"
+     },
+     {
+      "item": "thin-wall test coupons and build powder",
+      "category": "consumables",
+      "concern": "none",
+      "quote": "evaluating the resulting distortion on thin-wall coupons. Early builds showed collapse at the top edge"
+     }
+    ],
+    "summary": "Developing an end-to-end laser powder bed fusion process to control residual stress and achieve tight dimensional tolerances on thin-walled metering housings without post-machining."
+   },
+   {
+    "index": 1,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "develop an adaptive compensation capability that would hold the bore of aluminium valve bodies within a narrow tolerance band across a full unattended production run",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "it was not known how the overall drift divided between spindle growth, ball-screw growth and thermal expansion of the workpiece itself",
+    "baseline_specificity": "specific",
+    "baseline_quote": "Published compensation methods were aimed at larger parts and tightly controlled environments, and our own attempt at a fixed warm-up offset removed only part of the drift",
+    "systematic_evidence": "strong",
+    "systematic_quote": "instrumented test in which temperatures around the machine structure, the coolant and the bore measurements were logged continuously through a full production day",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "sensors fitted to horizontal machining centre",
+      "category": "equipment",
+      "concern": "none",
+      "quote": "temperatures around the machine structure, the coolant and the bore measurements were logged continuously through a full production day"
+     },
+     {
+      "item": "in-spindle probe",
+      "category": "equipment",
+      "concern": "none",
+      "quote": "Measurements taken with the in-spindle probe against a reference ring confirmed the drift"
+     }
+    ],
+    "summary": "Developing an adaptive thermal error compensation system combining sensor data and dynamic modelling to prevent bore diameter drift during unattended CNC boring of aluminium valve bodies."
+   }
+  ]
+ }
+}

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% from "_macros.html" import sevtag %}
+{% set wide = True %}
+{% block title %}Worklist{% endblock %}
+{% block content %}
+<span class="govuk-caption-l">Q1 · Triage</span>
+<h1 class="govuk-heading-xl">R&amp;D relief returns to review</h1>
+<p class="govuk-body-l">{{ rows|length }} returns, ranked by the risk rules that fired in the knowledge graph. Open a return to see why, with the evidence and the legal basis.</p>
+
+<div class="app-stats">
+  {% set hi = rows|selectattr('high')|list|length %}
+  <div class="app-stat"><span class="app-stat__n">{{ rows|length }}</span><span class="app-stat__l">returns</span></div>
+  <div class="app-stat"><span class="app-stat__n">{{ hi }}</span><span class="app-stat__l">with a high-severity finding</span></div>
+  <div class="app-stat"><span class="app-stat__n">{{ n_dc }}</span><span class="app-stat__l">with signs of double counting</span></div>
+  <div class="app-stat"><span class="app-stat__n">{{ rows|map(attribute='findings')|sum }}</span><span class="app-stat__l">findings in total</span></div>
+</div>
+
+<div class="app-filters" role="search">
+  <div class="govuk-form-group">
+    <label class="govuk-label govuk-label--s" for="f-text">Search</label>
+    <input class="govuk-input govuk-input--width-20" id="f-text" type="search" placeholder="Claim id, company or agent">
+  </div>
+  <div class="govuk-form-group">
+    <label class="govuk-label govuk-label--s" for="f-challenge">Challenge</label>
+    <select class="govuk-select" id="f-challenge">
+      <option value="">Any</option>
+      {% for k, v in challenges.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="govuk-form-group">
+    <label class="govuk-label govuk-label--s" for="f-sev">Highest severity</label>
+    <select class="govuk-select" id="f-sev">
+      <option value="0">Any</option><option value="3">High</option><option value="2">Medium or high</option>
+    </select>
+  </div>
+  <div class="govuk-form-group">
+    <label class="govuk-label govuk-label--s" for="f-cohort">Population</label>
+    <select class="govuk-select" id="f-cohort">
+      <option value="">All</option><option value="small">SME returns (AIF cohorts)</option><option value="large">Large companies (10 years)</option>
+    </select>
+  </div>
+  <p class="govuk-body-s app-filters__count" aria-live="polite"><span id="f-count">{{ rows|length }}</span> shown</p>
+</div>
+
+<table class="govuk-table app-worklist" id="worklist">
+  <caption class="govuk-table__caption govuk-visually-hidden">Returns ranked by triage score</caption>
+  <thead class="govuk-table__head">
+    <tr class="govuk-table__row">
+      <th scope="col" class="govuk-table__header">Return</th>
+      <th scope="col" class="govuk-table__header">Company and period</th>
+      <th scope="col" class="govuk-table__header">Scheme</th>
+      <th scope="col" class="govuk-table__header govuk-table__header--numeric" aria-sort="none"><button type="button" class="app-sort" data-key="qe">Qualifying expenditure</button></th>
+      <th scope="col" class="govuk-table__header govuk-table__header--numeric" aria-sort="none"><button type="button" class="app-sort" data-key="benefit">Relief claimed</button></th>
+      <th scope="col" class="govuk-table__header govuk-table__header--numeric" aria-sort="descending"><button type="button" class="app-sort" data-key="score">Score</button></th>
+      <th scope="col" class="govuk-table__header">Main reasons</th>
+    </tr>
+  </thead>
+  <tbody class="govuk-table__body">
+  {% for r in rows %}
+    <tr class="govuk-table__row" data-text="{{ (r.cid ~ ' ' ~ r.company ~ ' ' ~ (r.agent or ''))|lower }}" data-ch="{{ r.challenge_list|join(' ') }}"
+        data-sev="{{ 3 if r.high else (2 if r.medium else (1 if r.note else 0)) }}" data-cohort="{{ 'large' if r.cohort == 'large' else 'small' }}" data-qe="{{ r.qe }}" data-benefit="{{ r.benefit or 0 }}" data-score="{{ r.score }}">
+      <td class="govuk-table__cell"><a class="govuk-link govuk-!-font-weight-bold" href="case/{{ r.cid }}.html">{{ r.cid }}</a></td>
+      <td class="govuk-table__cell">{{ r.company }}<br><span class="app-muted">{{ r.start|ukdate }} to {{ r.end|ukdate }}</span>
+        {% if r.amends %}<br><span class="app-link-note">Amends <a class="govuk-link" href="case/{{ r.amends }}.html">{{ r.amends }}</a></span>{% endif %}
+        {% if r.linked %}<br><span class="app-link-note">Linked: {% for l in r.linked %}<a class="govuk-link" href="case/{{ l }}.html">{{ l }}</a>{{ ', ' if not loop.last }}{% endfor %}</span>{% endif %}</td>
+      <td class="govuk-table__cell">{{ r.scheme_label }}</td>
+      <td class="govuk-table__cell govuk-table__cell--numeric">{{ r.qe|money }}</td>
+      <td class="govuk-table__cell govuk-table__cell--numeric">{{ r.benefit|money }}</td>
+      <td class="govuk-table__cell govuk-table__cell--numeric"><span class="app-score">{{ r.score }}</span></td>
+      <td class="govuk-table__cell">
+        {% for rid, t, sev in r.reasons %}<span class="app-reason">{{ sevtag(sev) }} {{ t }}</span>{% else %}<span class="app-muted">No findings</span>{% endfor %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p class="govuk-body-s app-muted">Score: for each distinct rule that fired, 6 if high, 3 if medium, 1 if a note. It orders the queue; it is not a probability of error.</p>
+{% endblock %}
+{% block scripts %}<script>App.worklist();</script>{% endblock %}

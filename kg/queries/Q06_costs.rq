@@ -1,0 +1,23 @@
+# @title Cost eligibility
+# @question Are the costs allowed for this period and of this type?
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+# Cost lines by statutory category with the legal basis of each category, the pack's detailed lines (supplier,
+# country, connection), and the resources the narrative describes with any concern.
+SELECT ?kind ?category ?amount ?cls ?basis ?desc ?supplier ?country ?connected ?concern ?quote ?pname WHERE {
+  {
+    $claim rdt:hasCostLine ?l . ?l rdt:category ?category ; rdt:amount ?amount ; a ?c . FILTER(?c != rdt:CostLine)
+    ?c rdfs:label ?cls . OPTIONAL { ?c rdt:legalBasis ?basis } BIND("line" AS ?kind)
+  } UNION {
+    $claim rdt:hasCostDetail ?d . ?d rdt:category ?category . OPTIONAL { ?d rdt:amount ?amount } OPTIONAL { ?d rdt:description ?desc }
+    OPTIONAL { ?d rdt:supplier/rdfs:label ?supplier } OPTIONAL { ?d rdt:country ?country } BIND("detail" AS ?kind)
+  } UNION {
+    $claim rdt:hasSupplyArrangement ?s . ?s rdt:arrangementType ?category . OPTIONAL { ?s rdt:amount ?amount }
+    OPTIONAL { ?s rdt:description ?desc } OPTIONAL { ?s rdt:supplier/rdfs:label ?supplier } OPTIONAL { ?s rdt:country ?country }
+    OPTIONAL { ?s rdt:connectedSupplier ?connected } BIND("supplier" AS ?kind)
+  } UNION {
+    $claim rdt:hasProject ?p . ?p rdt:mentionsResource ?r ; rdfs:label ?pname . ?r rdt:category ?category ; rdt:item ?desc ; rdt:concern ?concern ; rdt:quote ?quote .
+    BIND("resource" AS ?kind)
+  }
+}

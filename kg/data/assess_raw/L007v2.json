@@ -1,0 +1,61 @@
+{
+ "cache_id": "L007v2",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "fc24cd758f353aa4",
+ "created": "2026-12-01T04:16:38+0000",
+ "seconds": 13.8,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Software & AI. Accounting period: 2024-11-01 to 2025-10-31.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: CAIRN, replicated clinical-state layer for intermittently connected hospital sites\n[field_science_technology] Computer science, specifically distributed systems (replication, consistency models and fault tolerance). Within that area, the project addresses invariant-preserving convergent replication under network partition.\n[knowledge_at_start] As at 1 November 2024 there were two publicly known families of technique. Strongly consistent replicated stores (Raft and Paxos derivatives, plus Spanner-style commit-wait systems) keep invariants such as \"a bed is held by one patient\", but they halt writes at any site that cannot reach a quorum. Convergent replicated data types (state-based and delta-state CRDTs, with causal broadcast) accept writes everywhere and converge, yet cannot by themselves enforce a global uniqueness or capacity limit. Published work on escrow and bounded counters addresses numeric budgets, not the exclusive assignment of named resources. Published hybrid logical clocks assume skew on the order of 100 ms to 1 s. We found no published design that kept a clinical triage queue and a named-bed allocation both available through multi-hour partitions, and invariant-safe on rejoin, on ward devices with clock skew above 4 s.\n[advance_sought] The company sought a replication layer in which every hospital site stays writable through a partition lasting up to six hours. It must never allocate one bed to two patients, never lose or downgrade a clinical escalation, and converge within 2 s (median) and 10 s (99th percentile) of a link returning. It must do this for 2,000 concurrent patient records across 40 sites, with state growth capped at 10 MB per site per day. The advance is a transferable design for exclusive-resource allocation over convergent state, together with a proof of its safety properties.\n[uncertainties] (1) Whether exclusive allocation of named beds could be made tolerant of partitions by using pre-allocated reservation ranges, while keeping utilisation above 90% of the bed pool. Published escrow schemes did not cover named, heterogeneous resources. (2) Whether delta-state CRDT metadata could be garbage-collected safely when sites are down for hours and causal stability cannot be established. Initial prototypes grew state at 38 MB per site per day. (3) Whether hybrid logical clocks could give a usable causal ordering with ward-device skew of up to ±4.2 s without breaking the escalation-monotonicity invariant. (4) Whether anti-entropy reconciliation could meet the 10 s rejoin target on constrained hospital links, such as the 2 Mbit/s uplinks at some community sites.\n[work_to_overcome_uncertainties] Work ran from 4 November 2024 to 3 October 2025. Uncertainty 1 was settled on 21 February 2025 with a two-level reservation scheme (site quota ranges with lease-based recall). It was model-checked in TLA+ (2.1 billion states, no violation) and then run for 400 fault-injection hours, which recorded zero double allocations after the fix, compared with 0.7% of runs before it. Uncertainty 2 was settled on 27 March 2025 with a garbage collector that needs no causal-stability proof, using epoch fences; growth fell to 6.4 MB per site per day. Uncertainty 3 was settled on 16 May 2025 by limiting clock influence to a skew-tolerant tie-break only. Uncertainty 4 was settled on 18 July 2025 with Merkle-range anti-entropy; 99th percentile rejoin was 7.8 s at 40 sites."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "GEoOa7_8HfqvvdIP3v-l6Aw",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 2234,
+  "prompt_tokens": 1372,
+  "total_tokens": 3606,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1898,
+   "text_tokens": 336
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1372
+  }
+ },
+ "raw_content": "```json\n{\n  \"projects\": [\n    {\n      \"index\": 0,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"The advance is a transferable design for exclusive-resource allocation over convergent state, together with a proof of its safety properties.\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"Whether exclusive allocation of named beds could be made tolerant of partitions by using pre-allocated reservation ranges, while keeping utilisation above 90% of the bed pool.\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"Published work on escrow and bounded counters addresses numeric budgets, not the exclusive assignment of named resources.\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"It was model-checked in TLA+ (2.1 billion states, no violation) and then run for 400 fault-injection hours, which recorded zero double allocations after the fix\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [],\n      \"summary\": \"The project aims to develop a distributed replication architecture that maintains invariant-safe exclusive resource allocations and triage ordering across intermittently connected hospital sites during multi-hour network partitions.\"\n    }\n  ]\n}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "The advance is a transferable design for exclusive-resource allocation over convergent state, together with a proof of its safety properties.",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "Whether exclusive allocation of named beds could be made tolerant of partitions by using pre-allocated reservation ranges, while keeping utilisation above 90% of the bed pool.",
+    "baseline_specificity": "specific",
+    "baseline_quote": "Published work on escrow and bounded counters addresses numeric budgets, not the exclusive assignment of named resources.",
+    "systematic_evidence": "strong",
+    "systematic_quote": "It was model-checked in TLA+ (2.1 billion states, no violation) and then run for 400 fault-injection hours, which recorded zero double allocations after the fix",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [],
+    "summary": "The project aims to develop a distributed replication architecture that maintains invariant-safe exclusive resource allocations and triage ordering across intermittently connected hospital sites during multi-hour network partitions."
+   }
+  ]
+ }
+}

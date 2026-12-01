@@ -1,0 +1,74 @@
+{
+ "cache_id": "N040",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "af99c7a4201b532f",
+ "created": "2026-12-01T04:14:03+0000",
+ "seconds": 9.9,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Automotive & transport. Accounting period: 2024-03-01 to 2025-02-28.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: 48 V pack cold-plate bond-line reliability\n[field_science_technology] Thermal and electrical engineering of 48 V lithium-ion battery packs with bonded cold-plates\n[knowledge_at_start] At project start in March 2024, 48 V lithium-ion packs for light commercial vehicles used aluminium cold-plates with commercial gap pads and mechanical clamping. Supplier data for 1.5–2.5 mm pads quoted 1.0–3.0 W/mK, but in our own 2C continuous tests on a 5.5 kWh pack the cell-to-coolant delta-T settled at 5–7 K, with bond-line voiding above 5% after 400 thermal cycles between −20 °C and 60 °C. Published automotive thermal-management papers described similar stacks but did not quantify clamp-load loss or gap-pad pump-out under vibration. Our team of two R&D engineers had a climatic chamber, a 30 kW cycler rig and a thermal-imaging bench, but no validated method for measuring bond-line thickness in situ. The target vehicle duty required repeated 4C pulses from 20 °C ambient, and the existing construction could not hold cell delta-T within the 4 K envelope assumed in our system model. We therefore needed to characterise how plate flatness, adhesive thickness and compression interact before selecting a construction.\n[advance_sought] The advance sought was a bonded cold-plate construction that held maximum cell-to-coolant delta-T below 3 K at 2C continuous and below 4 K during 4C pulses, with a measured bond-line thermal resistance below 0.25 K/W, and that survived 1,200 thermal cycles from −20 °C to 60 °C with voiding below 2% by area. At the start, the best mechanically clamped build gave 5.2 K continuous delta-T and 0.45 K/W, with void growth to 12% after 500 cycles. The target was therefore a step change in both heat-spreading and mechanical durability, not an incremental pad upgrade. The advance required a new plate geometry, a sprayable dielectric bond layer and a compression scheme that maintained contact pressure after thermal cycling. Success was defined by bench measurement on a full-size 5.5 kWh pack, not by simulation alone, because our finite-element model could not represent gap-pad creep or coolant-side fouling with acceptable confidence.\n[uncertainties] We could not determine from first principles whether a thin sprayed bond layer would remain intact when the aluminium plate and prismatic cells moved differentially under thermal cycling. The through-thickness CTE mismatch was roughly 21 µm/mK between the plate and cell can, giving sub-millimetre shear strain over the 2.2 m plate length, but the peel and shear strength of the candidate dielectric at 60 °C and after coolant exposure was unknown. It was also unclear whether the required 0.25 K/W could be reached without a metallic shim, because the candidate coating's bulk conductivity was only 0.9 W/mK and its practical bond thickness under 0.2 MPa clamp load had not been measured. A further uncertainty was whether the cooling circuit's 45 °C coolant and 4C pulse profile would cause local dry-out or coating degradation that accelerated void growth. These could not be resolved by literature review or supplier data sheets; they required instrumented builds and cyclic testing.\n[work_to_overcome_uncertainties] Work began on 14 March 2024 with a design-of-experiments matrix covering plate flatness (0.1–0.3 mm), bond thickness (0.08–0.25 mm) and clamp pressure (0.1–0.3 MPa). The first sprayed build, tested on 22 April 2024, showed 9% voiding at the plate centre and a 5.2 K continuous delta-T; sectioning showed the coating had sagged before cure. A second iteration in June used a laser-cut shim and a higher-viscosity coating, but the shim edges initiated peel after 300 cycles at −20 °C to 60 °C. In August we abandoned the shim route and moved to a plasma-etched plate with a two-pass spray, which reduced voiding to 4% but still exceeded the 2% target after 800 cycles. The breakthrough came in October 2024 when we changed to a phosphate surface pretreatment and a 0.15 mm bond line with a controlled 0.18 MPa clamp. The January 2025 build achieved 2.8 K continuous delta-T, 3.6 K at 4C pulses, 0.22 K/W and 1.5% voiding after 1,200 cycles. R&D stopped on 31 January 2025; the remaining activity was routine validation and tooling release."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "gUkOa6m0FZernsEP1LnQ6Qs",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 1388,
+  "prompt_tokens": 1678,
+  "total_tokens": 3066,
+  "completion_tokens_details": {
+   "reasoning_tokens": 890,
+   "text_tokens": 498
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1678
+  }
+ },
+ "raw_content": "```json\n{\"projects\": [{\"index\": 0,\n  \"advance_type\": \"scientific_or_technological\",\n  \"advance_quote\": \"The advance sought was a bonded cold-plate construction that held maximum cell-to-coolant delta-T below 3 K at 2C continuous and below 4 K during 4C pulses\",\n  \"uncertainty_type\": \"technological\",\n  \"uncertainty_quote\": \"We could not determine from first principles whether a thin sprayed bond layer would remain intact when the aluminium plate and prismatic cells moved differentially under thermal cycling.\",\n  \"baseline_specificity\": \"specific\",\n  \"baseline_quote\": \"At project start in March 2024, 48 V lithium-ion packs for light commercial vehicles used aluminium cold-plates with commercial gap pads and mechanical clamping.\",\n  \"systematic_evidence\": \"strong\",\n  \"systematic_quote\": \"Work began on 14 March 2024 with a design-of-experiments matrix covering plate flatness (0.1–0.3 mm), bond thickness (0.08–0.25 mm) and clamp pressure (0.1–0.3 MPa).\",\n  \"third_party_integration\": false,\n  \"third_party_quote\": null,\n  \"customer_directed\": false,\n  \"customer_quote\": null,\n  \"continues_after_resolution\": false,\n  \"after_resolution_quote\": null,\n  \"resources\": [\n    {\"item\": \"R&D engineers\", \"category\": \"staff\", \"concern\": \"none\", \"quote\": \"Our team of two R&D engineers had a climatic chamber, a 30 kW cycler rig and a thermal-imaging bench\"},\n    {\"item\": \"Climatic chamber, cycler rig, and thermal-imaging bench\", \"category\": \"equipment\", \"concern\": \"capital_asset\", \"quote\": \"had a climatic chamber, a 30 kW cycler rig and a thermal-imaging bench, but no validated method\"}\n  ],\n  \"summary\": \"The project aims to develop a bonded cold-plate construction for 48 V lithium-ion battery packs to reduce thermal resistance and withstand cyclic thermal strain without bond-line voiding.\"}]}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "The advance sought was a bonded cold-plate construction that held maximum cell-to-coolant delta-T below 3 K at 2C continuous and below 4 K during 4C pulses",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "We could not determine from first principles whether a thin sprayed bond layer would remain intact when the aluminium plate and prismatic cells moved differentially under thermal cycling.",
+    "baseline_specificity": "specific",
+    "baseline_quote": "At project start in March 2024, 48 V lithium-ion packs for light commercial vehicles used aluminium cold-plates with commercial gap pads and mechanical clamping.",
+    "systematic_evidence": "strong",
+    "systematic_quote": "Work began on 14 March 2024 with a design-of-experiments matrix covering plate flatness (0.1–0.3 mm), bond thickness (0.08–0.25 mm) and clamp pressure (0.1–0.3 MPa).",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "R&D engineers",
+      "category": "staff",
+      "concern": "none",
+      "quote": "Our team of two R&D engineers had a climatic chamber, a 30 kW cycler rig and a thermal-imaging bench"
+     },
+     {
+      "item": "Climatic chamber, cycler rig, and thermal-imaging bench",
+      "category": "equipment",
+      "concern": "capital_asset",
+      "quote": "had a climatic chamber, a 30 kW cycler rig and a thermal-imaging bench, but no validated method"
+     }
+    ],
+    "summary": "The project aims to develop a bonded cold-plate construction for 48 V lithium-ion battery packs to reduce thermal resistance and withstand cyclic thermal strain without bond-line voiding."
+   }
+  ]
+ }
+}

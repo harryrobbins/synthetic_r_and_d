@@ -1,0 +1,21 @@
+# @id R16
+# @title Data or cloud costs claimed for a period before they qualified
+# @challenge IneligibleCosts
+# @severity 3
+# @usecase Q6
+# @legal CTA 2009 s.1125(1)(aa)-(ab) and s.1126ZA, inserted by F(No.2)A 2023 Sch. 1: data licences and cloud computing qualify only for accounting periods beginning on or after 1 April 2023; CIRD135000
+# @ask Confirmation of the accounting period start; removal of the data and cloud costs if before 1 April 2023.
+# @explain Cloud computing and data licence costs are claimed, but the accounting period began before 1 April 2023.
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+INSERT {
+  ?f a rdt:Finding ; rdt:rule <https://rdtax.example/id/rule/R16> ; rdt:aboutClaim ?cl ; rdt:message ?msg .
+  ?f rdt:evidence ?line ; rdt:valueAtStake ?amt .
+}
+WHERE {
+  ?cl rdt:claimId ?cid ; rdt:periodStart ?ps ; rdt:hasCostLine ?line . ?line rdt:category "cloud_computing" ; rdt:amount ?amt .
+  FILTER(?amt > 0 && ?ps < "2023-04-01"^^xsd:date)
+  BIND(CONCAT("£", STR(xsd:integer(?amt)), " of data/cloud costs in a period starting ", STR(?ps), ".") AS ?msg)
+  BIND(IRI(CONCAT("https://rdtax.example/id/finding/R16/", ?cid, "/", MD5(STR(?line)))) AS ?f)
+}

@@ -1,0 +1,65 @@
+{% macro sevtag(sev) -%}
+<strong class="govuk-tag app-sev app-sev--{{ sev }}">{{ sev_label[sev] }}</strong>
+{%- endmacro %}
+
+{% macro finding_list(items, show_rule=True, sec='') -%}
+{% if items %}
+<ul class="app-findings">
+  {% for rid, group in items|groupby('rid') %}
+  {% set x = group[0] %}
+  <li class="app-finding app-finding--{{ x.sev }}"{% if sec %} id="f-{{ rid }}-{{ sec }}"{% endif %}>
+    {{ sevtag(x.sev) }}
+    <span class="app-finding__title">{{ x.title }}</span>
+    {% if show_rule %}<span class="app-finding__rule">{{ x.rid }}{% if group|length > 1 %} · {{ group|length }} findings{% endif %}</span>{% endif %}
+    {% for y in group[:3] %}
+    <p class="govuk-body-s app-finding__msg">{{ y.msg }}{% if y.related %} <a class="govuk-link" href="{{ y.related }}.html">Open {{ y.related }}<span class="govuk-visually-hidden">, {{ y.relatedCompany }}</span></a>{% endif %}</p>
+    {% endfor %}
+    {% set ev = [] %}{% for y in group %}{% for e in (y.evidence or []) %}{% if e not in ev and ev|length < 6 %}{% set _ = ev.append(e) %}{% endif %}{% endfor %}{% endfor %}
+    {% if ev %}<ul class="app-evidence" aria-label="Evidence for {{ x.title }}">{% for e in ev %}
+      <li><span class="app-evidence__label">{{ e.label }}:</span>
+        {% if e.quote %}<q>{{ e.quote|truncate(220, True, '…') }}</q>{% if e.text %} <span class="app-muted">({{ e.text }})</span>{% endif %}{% else %}{{ e.text }}{% endif %}
+        <span class="app-evidence__src"><strong>Source:</strong> {{ e.cite or e.where or 'this return' }}{% if e.href %} · <a class="govuk-link" href="{{ e.href }}">show it<span class="govuk-visually-hidden"> ({{ e.label }})</span></a>{% endif %}</span>
+        {% if e.prov %}<span class="app-evidence__prov">{{ e.prov }}</span>{% endif %}</li>{% endfor %}</ul>{% endif %}
+    <p class="app-finding__ref">Ref {{ x.ref }} · rule <a class="govuk-link" href="../rules.html#{{ rid }}">{{ rid }}</a>{% if x.trace %} · <a class="govuk-link" href="{{ x.trace }}">trace in the graph</a>{% endif %}</p>
+    {% set smp = group|selectattr('samples')|list %}
+    {% if smp %}<details class="govuk-details app-mini"><summary class="govuk-details__summary"><span class="govuk-details__summary-text">Show shared passages</span></summary>
+      <div class="govuk-details__text">{% for y in smp[:3] %}<p class="govuk-body-s"><strong>With {{ y.related }}:</strong></p>{% for p in y.samples %}<blockquote class="app-quote">“…{{ p }}…”</blockquote>{% endfor %}{% endfor %}</div></details>{% endif %}
+    {% if group|length > 3 %}
+    <details class="govuk-details app-mini"><summary class="govuk-details__summary"><span class="govuk-details__summary-text">{{ group|length - 3 }} more</span></summary>
+      <div class="govuk-details__text">{% for y in group[3:] %}<p class="govuk-body-s app-finding__msg">{{ y.msg }}{% if y.related %} <a class="govuk-link" href="{{ y.related }}.html">Open {{ y.related }}<span class="govuk-visually-hidden">, {{ y.relatedCompany }}</span></a>{% endif %}</p>{% endfor %}</div></details>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+{%- endmacro %}
+
+{% macro howfound(qnames, rule_items) -%}
+<details class="govuk-details app-how">
+  <summary class="govuk-details__summary"><span class="govuk-details__summary-text">How this was found: queries, rules and legal basis</span></summary>
+  <div class="govuk-details__text">
+    {% set rs = {} %}
+    {% for x in rule_items %}{% set _ = rs.update({x.rid: x}) %}{% endfor %}
+    {% if rs %}
+    <h3 class="govuk-heading-s">Rules that fired</h3>
+    <dl class="app-rules">
+      {% for rid, x in rs|dictsort %}
+      <dt><a class="govuk-link" href="../rules.html#{{ rid }}">{{ rid }}</a> {{ x.title }}</dt>
+      <dd><p class="govuk-body-s">{{ x.explain }}</p><p class="govuk-body-s app-legal"><strong>Legal basis:</strong> {{ x.legal|legal }}</p>{% if x.ask %}<p class="govuk-body-s"><strong>Ask for:</strong> {{ x.ask }}</p>{% endif %}</dd>
+      {% endfor %}
+    </dl>
+    {% endif %}
+    {% for q in qnames %}
+    <h3 class="govuk-heading-s">SPARQL: {{ queries[q].title }} <code>kg/queries/{{ q }}.rq</code></h3>
+    <pre class="app-code">{{ queries[q].text }}</pre>
+    {% endfor %}
+  </div>
+</details>
+{%- endmacro %}
+
+{% macro status(s) -%}
+{% if s == 'ok' %}<strong class="govuk-tag govuk-tag--green app-status">No concern found</strong>
+{% elif s == 'warn' %}<strong class="govuk-tag govuk-tag--orange app-status">Concern</strong>
+{% elif s == 'info' %}<strong class="govuk-tag govuk-tag--grey app-status">For information</strong>
+{% else %}<strong class="govuk-tag govuk-tag--grey app-status">Not assessed</strong>{% endif %}
+{%- endmacro %}

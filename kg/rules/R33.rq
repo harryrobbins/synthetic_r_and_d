@@ -1,0 +1,23 @@
+# @id R33
+# @title Baseline largely repeats last year's
+# @challenge Unoriginal
+# @severity 3
+# @usecase Q9
+# @legal DSIT Guidelines paras 33-34 (R&D ends when the uncertainty is resolved or knowledge is codified), para 35 (routine fault fixing); paras 6-9 (each year's advance is measured against the knowledge at the start of that work)
+# @ask What was achieved in the previous year and the new uncertainty this year.
+# @explain The same project is claimed again with a knowledge-at-start or uncertainties statement that repeats last year's far more than year-to-year updates normally do (12%+ of 3-word sequences, against under 8% for other continuing projects). If last year's work advanced anything, the baseline should have moved.
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+INSERT {
+  ?f a rdt:Finding ; rdt:rule <https://rdtax.example/id/rule/R33> ; rdt:aboutClaim ?cl ; rdt:message ?msg .
+  ?f rdt:aboutProject ?p ; rdt:relatedClaim ?cl0 .
+}
+WHERE {
+  ?cl rdt:claimId ?cid ; rdt:hasProject ?p . ?p rdt:continues ?p0 ; rdt:baselineJaccardPrev ?jb ; rdfs:label ?pl ; rdt:yearsClaimedToDate ?n .
+  OPTIONAL { ?p rdt:uncertaintyJaccardPrev ?ju }
+  FILTER(?jb >= 0.12 || COALESCE(?ju, 0) >= 0.12)
+  ?cl0 rdt:hasProject ?p0 ; rdt:claimId ?cid0 .
+  BIND(CONCAT("'", ?pl, "': ", STR(xsd:integer(ROUND(?jb*100))), "% of the baseline wording (", STR(xsd:integer(ROUND(COALESCE(?ju,0)*100))), "% of the uncertainties) repeats ", ?cid0, " (year ", STR(?n), " of this project).") AS ?msg)
+  BIND(IRI(CONCAT("https://rdtax.example/id/finding/R33/", ?cid, "/", MD5(STR(?p)))) AS ?f)
+}

@@ -1,0 +1,29 @@
+# @title Is it R&D?
+# @question Does each project meet the DSIT Guidelines and Frascati tests?
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+# Machine reading of each project against the tests, with the verbatim quote behind each answer, and the share of
+# the concepts in its advance and uncertainty statements that fall in each technology area (and FORD field).
+SELECT ?project ?pname ?field ?advType ?advQ ?uncType ?uncQ ?baseSpec ?baseQ ?sysEv ?sysQ ?thirdParty ?thirdQ ?summary
+       ?cp (GROUP_CONCAT(DISTINCT CONCAT(?area, "=", STR(?n)); separator="|") AS ?areas)
+WHERE {
+  $claim rdt:hasProject ?p . ?p rdt:projectIndex ?project ; rdfs:label ?pname .
+  OPTIONAL { ?p rdt:hasStatement ?fs . ?fs a rdt:FieldStatement ; rdt:text ?field }
+  OPTIONAL { $claim rdt:competentProfessional/rdfs:label ?cp }
+  OPTIONAL { ?p rdt:hasAssessment ?a .
+    OPTIONAL { ?a rdt:advanceType ?advType } OPTIONAL { ?a rdt:advanceQuote ?advQ }
+    OPTIONAL { ?a rdt:uncertaintyType ?uncType } OPTIONAL { ?a rdt:uncertaintyQuote ?uncQ }
+    OPTIONAL { ?a rdt:baselineSpecificity ?baseSpec } OPTIONAL { ?a rdt:baselineQuote ?baseQ }
+    OPTIONAL { ?a rdt:systematicEvidence ?sysEv } OPTIONAL { ?a rdt:systematicQuote ?sysQ }
+    OPTIONAL { ?a rdt:thirdPartyIntegration ?thirdParty } OPTIONAL { ?a rdt:thirdPartyQuote ?thirdQ }
+    OPTIONAL { ?a rdt:summary ?summary } }
+  OPTIONAL {
+    SELECT ?p ?area (COUNT(?c) AS ?n) WHERE {
+      ?p rdt:hasStatement ?st . ?st a ?k . FILTER(?k IN (rdt:AdvanceSought, rdt:TechnologicalUncertainty))
+      ?st rdt:mentions ?c . ?c rdt:inArea/<http://www.w3.org/2004/02/skos/core#prefLabel> ?area .
+      FILTER NOT EXISTS { ?c rdt:generic true }
+    } GROUP BY ?p ?area }
+}
+GROUP BY ?project ?pname ?field ?advType ?advQ ?uncType ?uncQ ?baseSpec ?baseQ ?sysEv ?sysQ ?thirdParty ?thirdQ ?summary ?cp
+ORDER BY ?project

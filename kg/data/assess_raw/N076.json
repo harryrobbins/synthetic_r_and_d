@@ -1,0 +1,61 @@
+{
+ "cache_id": "N076",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "99cad9a15cd824b7",
+ "created": "2026-12-01T04:15:18+0000",
+ "seconds": 14.0,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Pharmaceuticals & biotech. Accounting period: 2024-10-01 to 2025-09-30.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Thermostable oral peptide tablet formulation\n[field_science_technology] Pharmaceutical formulation science for thermostable oral peptide delivery\n[knowledge_at_start] At the commencement of the accounting period on 1 October 2024, the established baseline comprised conventional vial lyophilisation with trehalose or sucrose, enteric coating with methacrylic acid copolymers, and direct compression of peptide–excipient blends. Harrowgate Biopharmaceuticals Ltd is a research-led, R&D-intensive organisation focused on oral peptide delivery. Published stability studies indicated that lyophilised peptides retained no more than 60% potency after 12 weeks at 30 °C/65% RH, while enteric-coated oral peptide tablets achieved less than 2% bioavailability in published pharmacokinetic work; compression-induced aggregation was reported above 10 kN. Our own preliminary work in September 2024 showed that a trehalose-stabilised peptide lyophilisate lost 22% potency after four weeks at 40 °C/75% RH. No published method combined a thermostable lyophilisate with a compression-resistant enteric matrix at a 50 mg peptide load, and the available literature on peptide–polymer interactions at this load was limited to model proteins. In short, no readily available solution existed for the intended thermostable oral peptide tablet, and we therefore treated the starting position as a measured capability limit rather than merely an absence of a marketed product.\n[advance_sought] The project sought to achieve an appreciable advance in formulation capability that did not exist in the published literature or in our portfolio: a directly compressible, thermostable oral peptide tablet that retained at least 90% peptide potency after 26 weeks at 30 °C/65% RH, released at least 80% of the peptide within 60 minutes at pH 6.8, and showed no more than 5% aggregation by size-exclusion chromatography, while achieving at least 5% apparent permeability in a validated Caco-2 model. Relative to the baseline, this represented an increase from 60% potency at 12 weeks to 90% at 26 weeks, a reduction in aggregation from 22% at four weeks to no more than 5%, and an improvement in oral absorption potential from below 2% to at least 5% in vitro. The capability gap was therefore defined by stability, aggregation and permeability thresholds rather than by a commercial specification, and each threshold was selected to be verifiable by compendial and in-house methods. The intended outcome was a novel, industry-leading tablet platform with a clearly measurable performance envelope.\n[uncertainties] Three technical uncertainties could not be resolved readily by a competent professional at the outset. First, it was uncertain whether trehalose and a methacrylic acid copolymer would interact during compression to promote peptide aggregation at a 50 mg load; no published phase diagram or compression data existed for this combination, and the available models addressed small molecules or model proteins at tenfold higher loads. Second, it was uncertain whether a bilayer tablet could maintain gastric protection while releasing the peptide at intestinal pH; compendial dissolution at USP II 50 rpm had shown peptide adsorption to the apparatus in our September 2024 work, so the measured release was not predictive. Third, it was uncertain whether aggregation at 0.5% w/w could be quantified reliably in the tablet matrix, because size-exclusion chromatography lacked resolution in the presence of the enteric polymer and no validated extraction method existed. These uncertainties were technical and required experimental resolution rather than additional routine analysis; no readily available solution existed for any of them, and resolving them was essential to the novel platform.\n[work_to_overcome_uncertainties] Work began in October 2024 with a hypothesis that a trehalose–hydroxypropyl methylcellulose acetate succinate matrix would suppress compression-induced aggregation. Twelve stabiliser combinations were screened by November 2024. The first bilayer tablets, compressed at 10 kN in December 2024, failed stability testing with 18% aggregation after four weeks at 30 °C/65% RH, contrary to the hypothesis and attributed to local moisture. A spray-dried mannitol intermediate tested in January 2025 capped at 15 kN, and roller compaction in February 2025 caused a 14% potency loss. In March 2025 we introduced low-moisture granulation and a pH-sensitive enteric subcoat, which reduced aggregation to 4% at 12 weeks. Compression force was optimised to 8 kN in May 2025, and by June 2025 the tablet retained 92% potency at 26 weeks, released 82% at pH 6.8, and gave 5.8% apparent permeability. A July 2025 replicate failed due to apparatus adsorption, which was resolved with 0.1% polysorbate 80 in the dissolution medium. The R&D endpoint was 29 August 2025; routine formulation development and scale-up began on 1 September 2025. This iterative programme was pursued to achieve an appreciable advance and to deliver the novel, industry-leading performance envelope sought."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "yEkOa7zMIJKN28oPm5ufmAw",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 1529,
+  "prompt_tokens": 1699,
+  "total_tokens": 3228,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1143,
+   "text_tokens": 386
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1699
+  }
+ },
+ "raw_content": "```json\n{\"projects\": [{\"index\": 0,\n  \"advance_type\": \"scientific_or_technological\",\n  \"advance_quote\": \"a directly compressible, thermostable oral peptide tablet that retained at least 90% peptide potency after 26 weeks at 30 °C/65% RH, released at least 80% of the peptide\",\n  \"uncertainty_type\": \"technological\",\n  \"uncertainty_quote\": \"uncertain whether trehalose and a methacrylic acid copolymer would interact during compression to promote peptide aggregation at a 50 mg load; no published phase diagram or compression data existed\",\n  \"baseline_specificity\": \"specific\",\n  \"baseline_quote\": \"Published stability studies indicated that lyophilised peptides retained no more than 60% potency after 12 weeks at 30 °C/65% RH, while enteric-coated oral peptide tablets achieved less than 2% bioavailability\",\n  \"systematic_evidence\": \"strong\",\n  \"systematic_quote\": \"The first bilayer tablets, compressed at 10 kN in December 2024, failed stability testing with 18% aggregation after four weeks at 30 °C/65% RH, contrary to the hypothesis\",\n  \"third_party_integration\": false,\n  \"third_party_quote\": null,\n  \"customer_directed\": false,\n  \"customer_quote\": null,\n  \"continues_after_resolution\": false,\n  \"after_resolution_quote\": null,\n  \"resources\": [],\n  \"summary\": \"The project aims to develop a directly compressible, thermostable oral bilayer tablet formulation that maintains peptide stability, enteric protection, and enhanced intestinal permeability at a 50 mg load.\"}]}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "a directly compressible, thermostable oral peptide tablet that retained at least 90% peptide potency after 26 weeks at 30 °C/65% RH, released at least 80% of the peptide",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "uncertain whether trehalose and a methacrylic acid copolymer would interact during compression to promote peptide aggregation at a 50 mg load; no published phase diagram or compression data existed",
+    "baseline_specificity": "specific",
+    "baseline_quote": "Published stability studies indicated that lyophilised peptides retained no more than 60% potency after 12 weeks at 30 °C/65% RH, while enteric-coated oral peptide tablets achieved less than 2% bioavailability",
+    "systematic_evidence": "strong",
+    "systematic_quote": "The first bilayer tablets, compressed at 10 kN in December 2024, failed stability testing with 18% aggregation after four weeks at 30 °C/65% RH, contrary to the hypothesis",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [],
+    "summary": "The project aims to develop a directly compressible, thermostable oral bilayer tablet formulation that maintains peptide stability, enteric protection, and enhanced intestinal permeability at a 50 mg load."
+   }
+  ]
+ }
+}

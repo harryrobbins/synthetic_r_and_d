@@ -1,0 +1,68 @@
+{
+ "cache_id": "N035",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "f96faefa3dff95a0",
+ "created": "2026-12-01T04:13:50+0000",
+ "seconds": 6.7,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Food & agritech. Accounting period: 2024-12-01 to 2025-11-30.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Microbial shelf-life of fermented plant-protein matrices\n[field_science_technology] Food microbiology and fermentation science for plant-based protein shelf-life\n[knowledge_at_start] At the commencement of the project in January 2025, we reviewed the published literature on biopreservation of plant-based protein matrices, including studies on lactic acid bacteria (LAB) and protective cultures in legume and cereal fermentations. Existing commercial approaches rely on thermal processing, pH reduction or modified atmosphere packaging, but these methods often produce inconsistent results when applied to high-protein plant emulsions; reported shelf-lives range from 7 to 14 days at chilled temperatures. Our internal baseline trials in November and December 2024, using a pea and faba bean protein blend fermented with a commercial LAB starter, achieved 9–11 days before visible spoilage and off-flavour development. We identified that the interaction between fermentation metabolites, residual sugars and protein aggregation was poorly characterised, and that predictive models for spoilage onset in these matrices were lacking. The team therefore set out to establish a systematic understanding of the microbial ecology and physicochemical changes during storage, with a view to defining a robust process window.\n[advance_sought] The advance sought was a validated fermentation and downstream stabilisation protocol that would extend the chilled shelf-life of the plant-protein matrix to at least 21 days at 4 °C, compared with the 9–11 day baseline, while maintaining sensory acceptability and achieving a reduction of targeted spoilage organisms by at least 2 log CFU/g. This represented a capability gap because published biopreservation strategies for plant proteins rarely exceed 14 days and seldom provide mechanistic models linking metabolite profiles to spoilage. We aimed to deliver a predictive model for shelf-life based on pH, water activity, organic acid profile and viable LAB counts, together with a defined set of process parameters (inoculation rate, fermentation temperature, time and stabilisation treatment). Success would be demonstrated by three independent replicate trials meeting the shelf-life and microbiological targets, and by a model that predicted spoilage onset within ±2 days across a validation set. The work was intended to move the company beyond empirical trial-and-error towards a design-led approach for its fermented ingredient platform.\n[uncertainties] A central uncertainty was whether the spoilage of the fermented plant-protein matrix was primarily driven by outgrowth of Bacillus spores or by acid-tolerant psychrotrophic LAB, and how the choice of starter culture would affect the outcome. Although the literature reports both mechanisms, no study had systematically compared them in a high-protein pea–faba emulsion under the chilled conditions used by the company. We were also uncertain about the relationship between fermentation end-products (lactic and acetic acid, diacetyl) and the perception of off-flavours, since sensory thresholds for these compounds in plant proteins are poorly documented. A third uncertainty concerned the predictive modelling: it was not clear whether a simple kinetic model, calibrated on pH and viable counts, could forecast spoilage onset within ±2 days, or whether a more complex metabolic profile would be required. These questions could not be resolved by reference to existing published data alone, because the specific matrix and process conditions had not been characterised, and because the company’s own baseline trials in late 2024 had shown high batch-to-batch variability (9–11 days), suggesting that multiple factors were interacting.\n[work_to_overcome_uncertainties] The work was organised as a sequence of designed experiments. From February to April 2025, we screened six commercial LAB starter cultures (fictionalised vendor names) in 2 L bioreactors, measuring pH, viable counts, organic acids and sensory attributes over 28 days at 4 °C. Two cultures consistently failed to suppress spoilage beyond 12 days, and one trial in March 2025 showed off-flavour development within 8 days, which we traced to excessive acetic acid production. In April 2025 we switched to a two-strain consortium and introduced a mild heat shock (55 °C for 15 min) before fermentation; this extended shelf-life to 16–18 days in two out of three replicates. During May and June 2025, we built a kinetic model using pH and LAB counts, but it under-predicted spoilage in high-protein batches, prompting us to add water activity and residual sugar as predictors. The project team, including director time remunerated through dividends treated as salary, coordinated the analytical and sensory work. By August 2025, a revised protocol achieved 21–23 days in three consecutive validation trials, and the model predicted spoilage within ±1.5 days. The R&D phase concluded in September 2025, after which the protocol was transferred to the pilot plant for routine scale-up."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "d0kOa9iuG5WLkdUPyvnguQs",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 939,
+  "prompt_tokens": 1612,
+  "total_tokens": 2551,
+  "completion_tokens_details": {
+   "reasoning_tokens": 538,
+   "text_tokens": 401
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1612
+  }
+ },
+ "raw_content": "```json\n{\"projects\": [{\"index\": 0,\n  \"advance_type\": \"scientific_or_technological\",\n  \"advance_quote\": \"validated fermentation and downstream stabilisation protocol that would extend the chilled shelf-life of the plant-protein matrix to at least 21 days at 4 °C, compared with the 9–11 day baseline\",\n  \"uncertainty_type\": \"technological\",\n  \"uncertainty_quote\": \"uncertainty was whether the spoilage of the fermented plant-protein matrix was primarily driven by outgrowth of Bacillus spores or by acid-tolerant psychrotrophic LAB\",\n  \"baseline_specificity\": \"specific\",\n  \"baseline_quote\": \"internal baseline trials in November and December 2024, using a pea and faba bean protein blend fermented with a commercial LAB starter, achieved 9–11 days\",\n  \"systematic_evidence\": \"strong\",\n  \"systematic_quote\": \"screened six commercial LAB starter cultures (fictionalised vendor names) in 2 L bioreactors, measuring pH, viable counts, organic acids and sensory attributes over 28 days\",\n  \"third_party_integration\": false,\n  \"third_party_quote\": null,\n  \"customer_directed\": false,\n  \"customer_quote\": null,\n  \"continues_after_resolution\": false,\n  \"after_resolution_quote\": null,\n  \"resources\": [{\"item\": \"Director remuneration via dividends\",\n                 \"category\": \"staff\",\n                 \"concern\": \"dividend\",\n                 \"quote\": \"director time remunerated through dividends treated as salary\"}],\n  \"summary\": \"The project aims to develop a validated fermentation protocol and predictive model to extend the chilled shelf-life of a fermented pea-faba protein matrix to at least 21 days.\"}]}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "validated fermentation and downstream stabilisation protocol that would extend the chilled shelf-life of the plant-protein matrix to at least 21 days at 4 °C, compared with the 9–11 day baseline",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "uncertainty was whether the spoilage of the fermented plant-protein matrix was primarily driven by outgrowth of Bacillus spores or by acid-tolerant psychrotrophic LAB",
+    "baseline_specificity": "specific",
+    "baseline_quote": "internal baseline trials in November and December 2024, using a pea and faba bean protein blend fermented with a commercial LAB starter, achieved 9–11 days",
+    "systematic_evidence": "strong",
+    "systematic_quote": "screened six commercial LAB starter cultures (fictionalised vendor names) in 2 L bioreactors, measuring pH, viable counts, organic acids and sensory attributes over 28 days",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "Director remuneration via dividends",
+      "category": "staff",
+      "concern": "dividend",
+      "quote": "director time remunerated through dividends treated as salary"
+     }
+    ],
+    "summary": "The project aims to develop a validated fermentation protocol and predictive model to extend the chilled shelf-life of a fermented pea-faba protein matrix to at least 21 days."
+   }
+  ]
+ }
+}

@@ -14,7 +14,8 @@ articles, with structure, meaning, layouts and labels. Feeds explorer/ (see expl
     uv run fingerprint/wikiconcepts/graph.py areas       each meaning cluster to one area (the 'fast' model; embeddings as fallback)
     uv run fingerprint/wikiconcepts/graph.py all         every step in order
 
-Reads   concepts.jsonl (core = every article a claim links to, generic ones included and flagged)
+Reads   concepts*.jsonl (core = every article a claim, SIC code or trade description links to; generic flagged)
+        data/sic/wikidata_nace.json (articles Wikidata links to industry codes, also core)
         ~/data/enwiki-20261101/enwiki.duckdb (pagelinks, linktarget, lt_canon; read-only)
         ~/data/wikipedia/20261101/aliases.sqlite (article titles, short descriptions, page lengths)
 Writes  ~/data/wikipedia/20261101/claimgraph/graph.duckdb plus .npy files (not in git; rebuilt by this script)
@@ -67,16 +68,42 @@ def duck(read_only=False):
     return con
 
 
+CONCEPT_FILES = ["concepts.jsonl", "concepts_large.jsonl", "concepts_sic.jsonl", "concepts_trade.jsonl"]
+
+
 def core_pages():
-    """page_id -> generic flag, for every article a claim links to (AIF concepts.jsonl)."""
+    """page_id -> generic flag, for every article a document links to: the AIF claims (concepts.jsonl), the
+    large-company returns, the UK SIC 2007 codes and the companies' trade descriptions (link_more.py), where
+    present, plus the Wikipedia articles Wikidata links to NACE codes (data/sic/wikidata_nace.json)."""
     core = {}
-    for line in (HERE / "concepts.jsonl").open(encoding="utf-8"):
-        for m in json.loads(line)["mentions"]:
-            if m["how"] in ("unambiguous", "embedding") and m["page_id"]:
-                core[m["page_id"]] = core.get(m["page_id"], False)
-            elif m["how"] == "generic" and m.get("generic"):
-                core.setdefault(m["generic"], True)
+    for name in CONCEPT_FILES:
+        if not (HERE / name).exists():
+            continue
+        for line in (HERE / name).open(encoding="utf-8"):
+            for m in json.loads(line)["mentions"]:
+                if m["how"] in ("unambiguous", "embedding") and m["page_id"]:
+                    core[m["page_id"]] = core.get(m["page_id"], False)
+                elif m["how"] == "generic" and m.get("generic"):
+                    core.setdefault(m["generic"], True)
+    for pid in wikidata_pages().values():
+        core.setdefault(pid, False)
     return core
+
+
+def wikidata_pages():
+    """Title -> page_id for the articles Wikidata links to NACE / ISIC codes (redirects followed)."""
+    p = L.ROOT / "data/sic/wikidata_nace.json"
+    if not p.exists():
+        return {}
+    titles = sorted({x["title"] for rows in json.loads(p.read_text()).values() for x in rows})
+    db = sqlite3.connect(f"file:{ALIASES}?mode=ro", uri=True)
+    out = {}
+    for t in titles:   # the alias table is indexed on norm; a title is an alias of its own article (or a redirect)
+        rows = db.execute("SELECT orig, page_id, source FROM alias WHERE norm = ?", (t.lower(),)).fetchall()
+        hit = [pid for orig, pid, src in sorted(rows, key=lambda r: r[2]) if orig == t]
+        if hit:
+            out[t] = hit[0]
+    return out
 
 
 def articles():

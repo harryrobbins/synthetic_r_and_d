@@ -1,0 +1,120 @@
+{
+ "cache_id": "N079",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "f625b63301b3e026",
+ "created": "2026-12-01T04:15:44+0000",
+ "seconds": 32.6,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Construction & engineering services. Accounting period: 2023-12-01 to 2024-11-30.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Retrofit heat-pump manifold with passive low-differential balancing\n[field_science_technology] Building services engineering; hydronic heating, heat-pump integration and low-temperature distribution control.\n[knowledge_at_start] The baseline was established on 12 January 2024 from BS EN 1264-3, CIBSE Guide B and Ventherm Ltd’s published manifold curves. Those sources showed that a fixed-orifice manifold could achieve ±1.5 K room control only with 55 °C flow and a 20 kPa design differential. At 40 °C flow, bypass recirculation raised return temperature by 8–10 K on a four-radiator test rig. Our retrofit logs from a 1970s semi-detached house recorded a 3.2 K spread over six radiators with the heat pump set to 40 °C. No published curve addressed 40 °C flow, a 3 kPa available differential and six loops of unequal length. The existing method therefore comprised fixed orifices, manual commissioning and one supply-temperature sensor; it could balance a high-differential system but had no demonstrated basis for stable room control or low pump demand in a retrofit.\n[advance_sought] The objective was a manifold and control arrangement that would keep each of six unequal radiators within ±0.8 K at 40 °C flow, 3 kPa available differential and a 5 K design drop, without fitting a powered actuator to every branch. We also set targets of flow noise below 25 dB(A) at 1 m and at least 25% lower pump electrical demand than the fixed-balance baseline at equal heat output. The capability gap was the simultaneous combination of low differential, low flow temperature and six-loop imbalance: published approaches either required about 20 kPa or accepted ±2 K. The proof point was a 14-day test-bay run with no manual rebalancing, using one passive cartridge family across all six branch sizes. The advance would be demonstrated only if that run held the temperature band and the noise and pump-demand targets.\n[uncertainties] The unresolved issue was whether passive balance could remain stable when the shortest loop had less than one-third the pressure loss of the longest. Published sources did not show whether thermosiphon effects would produce low-demand oscillation, or whether a fixed orifice could be shaped to give shear-thinning behaviour over 0.02–0.12 l/s without audible noise. Orifice geometry, cavitation onset and flow noise interacted non-linearly, and the CFD model had no validated damping data above 50 Hz. We also could not establish whether a single supply-temperature sensor would infer branch flow within ±10% when pipe lengths were unknown, or whether a passive cartridge would stay in balance after 14 days of thermal cycling. Each question needed physical measurement; the standards and manufacturer curves did not contain the answer.\n[work_to_overcome_uncertainties] The working hypothesis was that a passive flow-limiting cartridge and a shaped orifice would hold balance at 3 kPa. The first bench rig on 8 February 2024 failed when the shortest loop reversed at low demand, giving a 2.1 K spread. The orifice was redesigned on 4 April and a second prototype was tested on 16 May; it oscillated at 0.03 l/s because the cartridge spring was too soft. On 7 June a FlowTrim 40 cartridge was fitted with a 0.8 mm bypass bleed. The 19 July test reached ±0.9 K across six loops at 40 °C and 3 kPa, with noise at 23 dB(A). A 14-day test-bay run began on 9 October and confirmed ±0.8 K on 8 November. R&D stopped on 15 November 2024; the following work was production drawing and supplier quotation.\n\n### Project 1: Low-cement permeation grout for same-day underpinning in made ground\n[field_science_technology] Civil engineering; ground engineering, low-carbon cementitious grouts and permeation grouting.\n[knowledge_at_start] The starting position was set on 5 December 2023 by BS EN 12715, BS 8500 and CIRIA C574, read against our made-ground underpinning records. Published Portland-cement permeation grouts at 0.55 water/cement reached 32 MPa at 28 days, but showed 4% bleed and 0.08% shrinkage at 7 days. A 50% GGBS blend fell below 0.5 MPa at 18 hours and would not penetrate 2–6 mm voids under a 1.5 m head. Our earlier basement site in made ground had recorded 12% grout-take refusal and 8 mm settlement. No published mix data covered 60% GGBS with limestone fines at the gradations proposed, and the established method required 24 hours before load. That method, a conventional OPC grout placed by two-stage injection, could reach 28-day strength but gave no basis for same-day load transfer or controlled bleed at high replacement.\n[advance_sought] The aim was a low-carbon grout reaching at least 1.5 MPa at 18 hours and 30 MPa at 28 days, with bleed below 0.5%, stable permeation through 2–6 mm voids at 1.5 m head, and at least 60% GGBS plus limestone fines. The measurable gap was early strength at high replacement: published blends either gained strength too slowly for same-day underpinning or became too thixotropic to penetrate. The proof point was a 4 m column in made ground under a 1.5 m head, with an 18-hour load check and a 28-day core strength check. The advance would let the same underpinning sequence proceed without the 24-hour wait while lowering embodied carbon. Success also required no filter cake at the void entrance and no shrinkage crack above 0.05 mm.\n[uncertainties] The central uncertainty was whether 1.5 MPa at 18 hours could be achieved at 60% GGBS without alkali activators that would risk efflorescence or sulphate attack in groundwater. Published data did not establish whether limestone fines would control bleed without filtering out at the void entrance, nor whether the mix would remain shear-thinning when diluted by groundwater. Retarder dose, early heat and set time interacted non-linearly, and our rheometer could not reproduce the 2–6 mm void geometry under a 1.5 m head. We also did not know whether shrinkage cracking would remain below 0.05 mm at 60% replacement, or whether a filter cake would form as fines graded finer under injection pressure. These points needed physical column tests; no standard mix-design curve covers these waste fines at these ratios.\n[work_to_overcome_uncertainties] We hypothesised that 60% GGBS, 30% OPC and 10% limestone fines with a polycarboxylate dispersant would meet the 18-hour target. Mix M1 on 15 January 2024 failed at 0.7 MPa with 2.8% bleed. M3 on 26 February, with 12% limestone fines, reached 1.2 MPa but set in 45 minutes. M5 on 12 April included a retarder and lost strength at 18 hours. M7 on 3 June, with 65% GGBS and 0.3% Cemflow XR, achieved 1.6 MPa at 18 hours and 0.3% bleed. The 4 m column test on 20 August blocked at 1.8 m head through filter-cake formation; the fines were regraded on 9 September and the test repeated on 22 October, reaching 1.4 MPa at 18 hours and 31 MPa at 28 days. R&D stopped on 1 November 2024 and moved to trial batching for a live site.\n\n### Project 2: Low-frequency acoustic mounts for rooftop heat pumps on modular roofs\n[field_science_technology] Building services engineering; acoustics, vibration isolation and rooftop plant integration.\n[knowledge_at_start] The baseline was fixed on 8 January 2024 from CIBSE Guide B, BS 8233 and AcoustiBase Ltd’s published mount data for rooftop heat pumps on lightweight modular roofs. Those mounts gave 18 dB insertion loss above 40 Hz, but only 6 dB at 31.5 Hz; one data set showed +4 dB amplification where mount resonance met a 31.5 Hz roof mode. A modal test on our 1.2 m × 2.4 m cassette gave a first mode at 29 Hz with 3.1% damping. No published data covered a 25 kg unit on a cassette of that modal frequency with a 1.5 kN point-load limit. The existing arrangement was a 60 Shore A elastomer pad with a 10 mm steel spreader plate. It could isolate mid frequencies but had no demonstrated ability to avoid low-frequency amplification or to keep static deflection within the roof’s serviceability limit.\n[advance_sought] The target was at least 15 dB insertion loss from 31.5 Hz to 125 Hz for a 25 kg rooftop heat-pump unit, with static deflection below 8 mm and no roof penetration beyond four M10 fixings. The measurable gap was low-frequency isolation without a concrete inertia base: published compact mounts either amplified at 31.5 Hz or needed more than 40 kg per unit. The proof point was shaker testing at 31.5 Hz, 63 Hz and 125 Hz on the 1.2 m × 2.4 m cassette, followed by a 6-week creep check under 25 kg. We also set a maximum structure-borne level of 42 dB(A) in the room below at the heat pump’s normal operating point. Success required the same mount to work at cassette edges and mid-span without site-specific stiffening.\n[uncertainties] The uncertainty was whether a compact tuned mount could move system resonance below 20 Hz without exceeding the 1.5 kN point load or the 8 mm static deflection limit. Published data did not show how a 45 Shore A elastomer would behave when coupled to a 29 Hz roof mode, nor whether a tuned mass inside the mount would drift with temperature. Cassette damping had been measured only at low amplitude, and we had no validated model of elastomer creep over a 10-year life. We also did not know whether multiple units on one cassette would couple through the roof and reduce isolation at 31.5 Hz, or whether the tuned mass would detune after repeated thermal cycles. These required physical shaker testing because the finite element model had no measured damping above 50 Hz.\n[work_to_overcome_uncertainties] We hypothesised that a 45 Shore A elastomer with a 4 kg steel inertia base and a tuned mass would shift resonance to 18 Hz and give 15 dB at 31.5 Hz. The first prototype on 6 February 2024, using 60 Shore A elastomer, amplified 31.5 Hz by 4 dB. On 20 March we changed to 45 Shore A and added the inertia base; the 18 April test gave 9 dB at 63 Hz but only 2 dB at 31.5 Hz. A 0.8 kg tuned mass added on 30 May improved 31.5 Hz to 11 dB, but it drifted after 20 cycles. The 11 July field test found 2.5 mm creep after six weeks. We redesigned with Elastomer HD45 and a captive spring on 17 September; the 24 October shaker test achieved 16 dB at 31.5 Hz and 21 dB at 63 Hz. R&D stopped on 8 November 2024; production detailing began."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "z0kOa9PGLtCkvdIP3eefyAU",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 4678,
+  "prompt_tokens": 3233,
+  "total_tokens": 7911,
+  "completion_tokens_details": {
+   "reasoning_tokens": 3435,
+   "text_tokens": 1243
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 3233
+  }
+ },
+ "raw_content": "```json\n{\"projects\": [\n  {\n    \"index\": 0,\n    \"advance_type\": \"scientific_or_technological\",\n    \"advance_quote\": \"The objective was a manifold and control arrangement that would keep each of six unequal radiators within ±0.8 K at 40 °C flow\",\n    \"uncertainty_type\": \"technological\",\n    \"uncertainty_quote\": \"The unresolved issue was whether passive balance could remain stable when the shortest loop had less than one-third the pressure loss of the longest.\",\n    \"baseline_specificity\": \"specific\",\n    \"baseline_quote\": \"The baseline was established on 12 January 2024 from BS EN 1264-3, CIBSE Guide B and Ventherm Ltd’s published manifold curves.\",\n    \"systematic_evidence\": \"strong\",\n    \"systematic_quote\": \"The working hypothesis was that a passive flow-limiting cartridge and a shaped orifice would hold balance at 3 kPa.\",\n    \"third_party_integration\": false,\n    \"third_party_quote\": null,\n    \"customer_directed\": false,\n    \"customer_quote\": null,\n    \"continues_after_resolution\": false,\n    \"after_resolution_quote\": null,\n    \"resources\": [\n      {\n        \"item\": \"FlowTrim 40 cartridge\",\n        \"category\": \"consumables\",\n        \"concern\": \"none\",\n        \"quote\": \"On 7 June a FlowTrim 40 cartridge was fitted with a 0.8 mm bypass bleed.\"\n      }\n    ],\n    \"summary\": \"Developing a passive low-differential hydronic balancing manifold and shaped orifice arrangement for low-temperature heat-pump retrofit installations.\"\n  },\n  {\n    \"index\": 1,\n    \"advance_type\": \"scientific_or_technological\",\n    \"advance_quote\": \"The aim was a low-carbon grout reaching at least 1.5 MPa at 18 hours and 30 MPa at 28 days, with bleed below 0.5%\",\n    \"uncertainty_type\": \"technological\",\n    \"uncertainty_quote\": \"The central uncertainty was whether 1.5 MPa at 18 hours could be achieved at 60% GGBS without alkali activators that would risk efflorescence\",\n    \"baseline_specificity\": \"specific\",\n    \"baseline_quote\": \"The starting position was set on 5 December 2023 by BS EN 12715, BS 8500 and CIRIA C574, read against our made-ground underpinning records.\",\n    \"systematic_evidence\": \"strong\",\n    \"systematic_quote\": \"We hypothesised that 60% GGBS, 30% OPC and 10% limestone fines with a polycarboxylate dispersant would meet the 18-hour target.\",\n    \"third_party_integration\": false,\n    \"third_party_quote\": null,\n    \"customer_directed\": false,\n    \"customer_quote\": null,\n    \"continues_after_resolution\": false,\n    \"after_resolution_quote\": null,\n    \"resources\": [\n      {\n        \"item\": \"Cemflow XR\",\n        \"category\": \"consumables\",\n        \"concern\": \"none\",\n        \"quote\": \"M7 on 3 June, with 65% GGBS and 0.3% Cemflow XR, achieved 1.6 MPa at 18 hours and 0.3% bleed.\"\n      }\n    ],\n    \"summary\": \"Formulating a high-GGBS, low-bleed permeation grout capable of achieving early strength for same-day underpinning in made ground.\"\n  },\n  {\n    \"index\": 2,\n    \"advance_type\": \"scientific_or_technological\",\n    \"advance_quote\": \"The target was at least 15 dB insertion loss from 31.5 Hz to 125 Hz for a 25 kg rooftop heat-pump unit\",\n    \"uncertainty_type\": \"technological\",\n    \"uncertainty_quote\": \"The uncertainty was whether a compact tuned mount could move system resonance below 20 Hz without exceeding the 1.5 kN point load\",\n    \"baseline_specificity\": \"specific\",\n    \"baseline_quote\": \"The baseline was fixed on 8 January 2024 from CIBSE Guide B, BS 8233 and AcoustiBase Ltd’s published mount data\",\n    \"systematic_evidence\": \"strong\",\n    \"systematic_quote\": \"We hypothesised that a 45 Shore A elastomer with a 4 kg steel inertia base and a tuned mass would shift resonance to 18 Hz\",\n    \"third_party_integration\": false,\n    \"third_party_quote\": null,\n    \"customer_directed\": false,\n    \"customer_quote\": null,\n    \"continues_after_resolution\": false,\n    \"after_resolution_quote\": null,\n    \"resources\": [\n      {\n        \"item\": \"Elastomer HD45\",\n        \"category\": \"consumables\",\n        \"concern\": \"none\",\n        \"quote\": \"We redesigned with Elastomer HD45 and a captive spring on 17 September; the 24 October shaker test achieved 16 dB\"\n      }\n    ],\n    \"summary\": \"Designing a compact, tuned low-frequency acoustic mount to isolate lightweight rooftop heat pumps on modular roof cassettes without concrete inertia bases.\"\n  }\n]}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "The objective was a manifold and control arrangement that would keep each of six unequal radiators within ±0.8 K at 40 °C flow",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "The unresolved issue was whether passive balance could remain stable when the shortest loop had less than one-third the pressure loss of the longest.",
+    "baseline_specificity": "specific",
+    "baseline_quote": "The baseline was established on 12 January 2024 from BS EN 1264-3, CIBSE Guide B and Ventherm Ltd’s published manifold curves.",
+    "systematic_evidence": "strong",
+    "systematic_quote": "The working hypothesis was that a passive flow-limiting cartridge and a shaped orifice would hold balance at 3 kPa.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "FlowTrim 40 cartridge",
+      "category": "consumables",
+      "concern": "none",
+      "quote": "On 7 June a FlowTrim 40 cartridge was fitted with a 0.8 mm bypass bleed."
+     }
+    ],
+    "summary": "Developing a passive low-differential hydronic balancing manifold and shaped orifice arrangement for low-temperature heat-pump retrofit installations."
+   },
+   {
+    "index": 1,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "The aim was a low-carbon grout reaching at least 1.5 MPa at 18 hours and 30 MPa at 28 days, with bleed below 0.5%",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "The central uncertainty was whether 1.5 MPa at 18 hours could be achieved at 60% GGBS without alkali activators that would risk efflorescence",
+    "baseline_specificity": "specific",
+    "baseline_quote": "The starting position was set on 5 December 2023 by BS EN 12715, BS 8500 and CIRIA C574, read against our made-ground underpinning records.",
+    "systematic_evidence": "strong",
+    "systematic_quote": "We hypothesised that 60% GGBS, 30% OPC and 10% limestone fines with a polycarboxylate dispersant would meet the 18-hour target.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "Cemflow XR",
+      "category": "consumables",
+      "concern": "none",
+      "quote": "M7 on 3 June, with 65% GGBS and 0.3% Cemflow XR, achieved 1.6 MPa at 18 hours and 0.3% bleed."
+     }
+    ],
+    "summary": "Formulating a high-GGBS, low-bleed permeation grout capable of achieving early strength for same-day underpinning in made ground."
+   },
+   {
+    "index": 2,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "The target was at least 15 dB insertion loss from 31.5 Hz to 125 Hz for a 25 kg rooftop heat-pump unit",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "The uncertainty was whether a compact tuned mount could move system resonance below 20 Hz without exceeding the 1.5 kN point load",
+    "baseline_specificity": "specific",
+    "baseline_quote": "The baseline was fixed on 8 January 2024 from CIBSE Guide B, BS 8233 and AcoustiBase Ltd’s published mount data",
+    "systematic_evidence": "strong",
+    "systematic_quote": "We hypothesised that a 45 Shore A elastomer with a 4 kg steel inertia base and a tuned mass would shift resonance to 18 Hz",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "Elastomer HD45",
+      "category": "consumables",
+      "concern": "none",
+      "quote": "We redesigned with Elastomer HD45 and a captive spring on 17 September; the 24 October shaker test achieved 16 dB"
+     }
+    ],
+    "summary": "Designing a compact, tuned low-frequency acoustic mount to isolate lightweight rooftop heat pumps on modular roof cassettes without concrete inertia bases."
+   }
+  ]
+ }
+}

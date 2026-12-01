@@ -1,0 +1,579 @@
+{
+ "cache_id": "L002v3",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "c25c64f78229607e",
+ "created": "2026-12-01T04:12:57+0000",
+ "seconds": 25.3,
+ "attempt": 3,
+ "meta": {
+  "pack": "claims/L002v3-calderlaw/claim.md"
+ },
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You extract facts from a UK R&D tax relief claim pack into JSON for a case-management knowledge graph.\nCopy names, identifiers and dates exactly as written. Amounts are integers in pounds. Percentages are fractions (40% -> 0.4).\nNever infer or invent: if the pack does not state something, use null (or an empty list). Return only the JSON object."
+   },
+   {
+    "role": "user",
+    "content": "Extract this claim pack. Schema (types are guidance; use null when not stated):\n{\n \"company\": {\"name\": str, \"company_number\": str, \"utr\": str, \"incorporation_date\": \"YYYY-MM-DD\"|null,\n             \"registered_office\": str|null, \"trading_address\": str|null, \"vat_number\": str|null, \"paye_reference\": str|null,\n             \"bank_sort_code\": str|null, \"bank_account_ending\": str|null, \"turnover\": int|null, \"employees\": int|null,\n             \"website\": str|null, \"email_domain\": str|null, \"phone\": str|null},\n \"claim_notification\": {\"status\": \"submitted\"|\"not_submitted\"|\"not_required\"|\"unclear\",\n             \"date\": \"YYYY-MM-DD\"|null, \"submitted_by\": str|null, \"quote\": str  (<=40 words copied from the pack)},\n \"first_claim\": true|false|null,\n \"agent\": {\"firm\": str|null, \"address\": str|null, \"contact_name\": str|null, \"fee_basis\": str|null},\n \"senior_officer\": {\"name\": str|null, \"position\": str|null},\n \"competent_professional\": {\"name\": str|null, \"role\": str|null},\n \"directors\": [str],\n \"owners\": [{\"name\": str, \"company_number\": str|null, \"kind\": \"person\"|\"company\"}],\n \"related_companies\": [{\"name\": str, \"company_number\": str|null, \"relationship\": str}],\n \"staff\": [{\"name\": str|null, \"role\": str, \"employer\": str|null, \"seconded_from\": str|null,\n            \"salary\": int|null, \"rd_pct\": float|null, \"claimed\": int|null}],\n \"subcontractors\": [{\"name\": str, \"connected\": true|false|null, \"country\": str|null, \"amount\": int|null, \"description\": str}],\n \"epw_providers\": [{\"name\": str, \"connected\": true|false|null, \"country\": str|null, \"amount\": int|null, \"description\": str}],\n \"cost_lines\": [{\"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"other\",\n                 \"description\": str, \"supplier\": str|null, \"country\": str|null, \"amount\": int|null}],\n \"excluded_costs\": [{\"description\": str, \"amount\": int|null, \"reason\": str}],\n \"references\": [{\"kind\": \"ticket\"|\"invoice\"|\"subscription\"|\"purchase_order\"|\"experiment\"|\"batch\"|\"contract\"|\"grant\"|\"other\",\n                 \"value\": str, \"context\": str (<=15 words)}],\n \"projects\": [{\"name\": str, \"start\": \"YYYY-MM\"|null, \"end\": \"YYYY-MM\"|null, \"status\": str|null}],\n \"grants_or_subsidies\": [{\"name\": str, \"amount\": int|null}],\n \"contracted_out_by_customer\": [{\"customer\": str, \"description\": str}]\n}\n\nRules:\n- staff: every individual or role in the staff cost schedule (and any named seconded/recharged person), with the R&D % claimed.\n- references: identifiers that could link to other records: Jira/ticket keys, invoice numbers, cloud subscription or\n  tenant ids, purchase orders, experiment or batch codes, contract numbers. Up to 40, most distinctive first.\n- cost_lines: the rows of the cost schedules (section 6 or equivalent), not the totals.\n- contracted_out_by_customer: work the company says it does for, or on behalf of, a customer.\n\nCLAIM PACK:\n<<<\n> SYNTHETIC TEST DATA – FICTIONAL COMPANY – PREPARED FOR HMRC HACKATHON – NOT A REAL TAX CLAIM\n\n## 1. Cover Sheet and Claim Summary\n\n**Claimant:** Calderlaw Systems Ltd\n**Company number:** ZZ541228\n**Corporation tax UTR:** 9999991348\n**Registered office:** Floor 2, Tannery Wharf, Mill Lane, Harnby ZZ42 7PB\n**Accounting period:** 1 October 2023 to 30 September 2024\n**Relief scheme:** SME research and development relief (profit-making company)\n**Company status:** Small or medium-sized enterprise, trading profit before R&D relief\n**Agent:** Northgate Grant & Tax Ltd (Claims Executive: Darren Holloway)\n**Senior officer:** Edmund Ashdown-Pryce, Chief Executive Officer\n**Date of this claim pack:** 5 April 2025\n\n### Claim at a glance\n\n| Item | Figure |\n|---|---|\n| Total qualifying expenditure (as claimed) | £431,952 |\n| Turnover for the period | £2,680,000 |\n| Trading profit before R&D relief | £201,000 |\n| R&D intensity (as stated) | 17.4% (qualifying expenditure £431,952 / total relevant expenditure £2,479,000) |\n| Additional deduction rate | 86% |\n| Additional deduction | £371,479 |\n| Corporation tax rate applied | 25% |\n| Claimed benefit | £92,870 |\n\n### Project claimed\n\nDuring the period, the company's one R&D project was CLS-P1 \"RegDelta\", in computer science. Calderlaw Systems Ltd operates in legal and regulatory technology, and the project built a new machine-learning engine for spotting and attributing obligation-level changes in regulatory text. Section 05 covers it in full.\n\n### Cost categories\n\n| Category | Claimed |\n|---|---:|\n| Staff costs | £319,552 |\n| Externally provided workers | £54,600 |\n| Contracted-out R&D (subcontractors) | £3,200 |\n| Consumables | £1,300 |\n| Software | £20,300 |\n| Data licences and cloud computing | £33,000 |\n| Other | £0 |\n| **Total qualifying expenditure** | **£431,952** |\n\nThe staff figure covers seven employees, whose time was apportioned to R&D using project time records. Every other category is backed by supplier invoices, which section 07 lists, and the full schedules are in section 06.\n\n### Basis of the claim\n\nRegulatory intelligence software for compliance teams is what the Company provides. The R&D set out to advance what machine-learning systems can do when they interpret amendments to legal instruments. A competent professional directed the work, which took place in the United Kingdom at the Harnby office and on both owned and hired compute. For the baseline, the advance, the uncertainties and the systematic approach, see the Additional Information Form (section 03) and the technical narrative (section 05).\n\n### Declaration\n\nThe Company makes the claim, and the figures are drawn from its payroll records, purchase ledger and project time records. Section 07 contains the director's declaration.\n\n---\n\n## 2. Claim Notification\n\nNo claim notification form was required for this claim.\n\nThis is not the Company's first R&D claim. An earlier claim was made on 14 June 2024 for the accounting period 1 October 2022 to 30 September 2023, which falls within the three years before the present period began. Because the Company has claimed R&D relief in one of the three preceding years, the claim notification rules do not require it to tell HMRC in advance.\n\n| Item | Detail |\n|---|---|\n| Previous R&D claim | Accounting period 1 October 2022 to 30 September 2023 |\n| Date previous claim made | 14 June 2024 |\n| Accounting period of this claim | 1 October 2023 to 30 September 2024 |\n| Notification required | No |\n| Reason | Claim made within the previous three years |\n\nThe corporation tax return for the period, including the R&D supplementary pages, is submitted with this claim, and the additional information form in section 03 is meant to accompany it. According to the agent, the Additional Information Form went to HMRC through the online service before the corporation tax return was filed, as the process requires. The senior officer named in section 03 has been identified to HMRC as responsible for the claim, and approved the Additional Information Form before it was sent.\n\n---\n\n## 3. Additional Information Form\n\n### 3.1 Company details\n\n| Field | Entry |\n|---|---|\n| Company name | Calderlaw Systems Ltd |\n| Company number | ZZ541228 |\n| Corporation tax UTR | 9999991348 |\n| Registered office | Floor 2, Tannery Wharf, Mill Lane, Harnby ZZ42 7PB |\n| Date of incorporation | 9 June 2016 |\n| SIC code | 63110 (Data processing, hosting and related activities) |\n| Accounting period | 1 October 2023 to 30 September 2024 |\n| VAT registration | GB 999 541 228 |\n| PAYE reference | 999/ZZ54122 |\n| Bank sort code and account for refunds | 00-00-54, account ending 1228 |\n| Scheme claimed | SME relief (profit-making) |\n| Staff headcount at period end | 27 |\n| Claim notification | Not required (claim made within previous three years) |\n\n### 3.2 Company contact\n\n| Field | Entry |\n|---|---|\n| Name | Marian Whitcombe |\n| Role | Finance Director |\n| Telephone | 01632 960 541 |\n| Email | finance@calderlaw.example |\n\n### 3.3 Agent\n\n| Field | Entry |\n|---|---|\n| Firm | Northgate Grant & Tax Ltd |\n| Contact | Darren Holloway, Claims Executive |\n| Agent reference | NGT/CLS/2025-0417 |\n| Telephone | 01632 960 880 |\n| Fee basis | Contingent, 25% of relief obtained |\n| Agents listed on this AIF | Northgate Grant & Tax Ltd |\n\n### 3.4 Senior officer\n\n| Field | Entry |\n|---|---|\n| Name | Edmund Ashdown-Pryce |\n| Position | Chief Executive Officer and director |\n| Responsibility | Senior officer for this claim |\n\n### 3.5 Competent professional\n\nRhys Ottoway, the CTO, supported Dr Anneliese Brandt, who leads the ML work. She holds a doctorate in computational linguistics and has more than ten years in natural language processing. Full details are in section 07.\n\n### 3.6 Cost totals by category\n\n| Category | Claimed |\n|---|---:|\n| Staff costs | £319,552 |\n| Externally provided workers | £54,600 |\n| Contracted-out R&D (subcontractors) | £3,200 |\n| Consumables | £1,300 |\n| Software | £20,300 |\n| Data licences and cloud computing | £33,000 |\n| Other | £0 |\n| **Total qualifying expenditure** | **£431,952** |\n\n### 3.7 Project details\n\nOnly one project was undertaken in the period.\n\n#### Project 1: RegDelta – Regulatory Change Intelligence Engine\n\n**Main field of science or technology.** Computer science, specifically artificial intelligence, natural language processing and machine learning applied to legal and regulatory text.\n\n**Baseline.** Before this work, no system in the industry could automatically establish how amendments to regulatory instruments alter the legal obligations beneath them. Regtech products relied on compliance professionals reading text manually, or on simple text comparison that reveals a wording change without saying what it means for the regulated firm. Pre-trained language models, including transformer-based ones, and natural language processing libraries existed, but they were general-purpose and had not been shown to suit the structure of UK and EU regulatory amendments. The Company's earlier platform found changes using rules and regular expressions and could not cover the full range of amendments. At the start of the period, then, the industry's best practice was manual work supplemented by basic automated comparison.\n\n**Advance sought.** The aim was to advance how well machine-learning systems can interpret amending regulatory instruments, and to work out automatically which obligations on regulated firms had changed, including knock-on changes that come through cross-references. The Company proposed a cutting-edge system combining deep learning, graph-based methods and model compression, so that the full solution could run inside the hardware limits of customers' secure environments. Compared with what the industry had, this would be a significant improvement, with accuracy high enough for compliance teams to use. The advance was in the underlying technology and was not limited to the user-facing product.\n\n**Uncertainties.** At the outset it was not known whether a competent professional could achieve the following. It was unclear whether a machine-learning model could reliably convert the wording of amendment instructions, compound and nested ones included, into exact changes to the base text. It was also unclear how to determine automatically whether changing one provision altered the obligations in other provisions that cross-refer to it, without producing large numbers of false alerts. Whether models could handle long legal provisions and their cross-referenced text without losing important conditions and exceptions was another open question. The last was whether the resulting models could be made small and fast enough for customer hardware while remaining accurate. These uncertainties involved technologies including Python, PyTorch, Hugging Face Transformers, spaCy, Neo4j, ONNX Runtime and Kubernetes.\n\n**How and when the uncertainties were resolved.** From October 2023 to September 2024 the Company ran a systematic programme of experiments, recorded in its experiment log and Jira tickets. Each uncertainty had several approaches tried against it, and failed approaches were discarded. A sequence-to-sequence method for amendment instructions was replaced by a span-tagging method with constrained decoding, which was working by early 2024. A graph-based model with features describing the type of cross-reference was built in spring 2024, and it settled the cross-reference uncertainty. A hierarchical model for long provisions was finished by mid-2024. The model was distilled and quantised in August 2024. In September 2024 final end-to-end testing against held-out regulatory instruments was completed; the targets set at the start had been met, and R&D stopped at that point. The later productionisation work and user interface build were not R&D and are not claimed.\n\n---\n\n## 4. Company Background\n\n### 4.1 Business and history\n\nSoftware for compliance, legal and risk teams at banks, insurers, asset managers and payment firms is what Calderlaw Systems Ltd supplies. It was incorporated on 9 June 2016 and is based in Harnby. Its main product, Statute Watch, follows changes to legislation and regulatory rules in the United Kingdom and the European Union, and alerts customers to the changes that affect them.\n\nBefore founding the Company, Edmund Ashdown-Pryce and Rhys Ottoway had worked in legal publishing and financial services compliance. The business has grown steadily since 2016 and had 27 employees on 30 September 2024. In the accounting period turnover was £2,680,000, and before R&D relief the Company made a trading profit of £201,000.\n\n### 4.2 Products and revenue\n\nAnnual subscriptions to Statute Watch generate most of the revenue. The rest comes from implementation and configuration services for larger customers, and from a smaller stream of bespoke horizon-scanning reports. The Company had 64 subscription customers at 30 September 2024. Revenue is recognised over the subscription term.\n\nThree layers make up the platform. Regulatory documents are gathered from official publication sources and licensed data feeds by the content layer. The analysis layer processes those documents to find changes and relevant obligations, and the R&D described in this claim sits there. The delivery layer presents alerts and reports through a web application, an application programming interface and email. The content and delivery layers are mature and were not the subject of any R&D claim for this period.\n\n### 4.3 Ownership and group structure\n\nThe Company is independent, with no subsidiaries and no group. The ordinary shares are held as follows.\n\n| Shareholder | Holding |\n|---|---:|\n| Edmund Ashdown-Pryce | 34% |\n| Rhys Ottoway | 24% |\n| Brightholm Ventures LLP | 18% |\n| Employee share option pool and other employees | 14% |\n| Other private investors (none above 5%) | 10% |\n\nNo single shareholder, alone or with connected persons, holds 25% or more of the capital or voting rights of another enterprise in a way that would link the Company to it or affect its status. With fewer than 500 staff, turnover well below €100 million and a balance sheet total below €86 million, the Company qualifies as a small or medium-sized enterprise.\n\n### 4.4 Funding\n\nTrading income and a seed investment round completed in 2019 fund the Company. It has received no grant funding, and no part of the expenditure in this claim was met by a grant, subsidy or customer contribution. No customer has paid for the R&D described in this claim or holds rights in it.\n\n### 4.5 Staff and organisation\n\nThe 27 staff at 30 September 2024 were split into engineering and data (11), product (3), content and research analysts (6), customer success and sales (5), and finance and administration (2). R&D staff are drawn from the engineering and data team, and seven employees recorded time against the R&D project.\n\n| Ref | Name | Role |\n|---|---|---|\n| S01 | Rhys Ottoway | Chief Technology Officer |\n| S02 | Dr Anneliese Brandt | ML Engineer |\n| S03 | Kavita Moorcroft | ML Engineer |\n| S04 | Joel Pentreath | Software Engineer |\n| S05 | Oluwaseun Adebayo-Hale | Senior Software Engineer |\n| S06 | Callum Rudgley | DevOps Engineer |\n| S07 | Fiona Tarbert | Product Manager |\n\nFerncroft Talent Ltd supplied two externally provided workers, who were machine-learning engineers on the project under the CTO's direction. A university-based team reviewed annotation guidelines under a contract described in section 06.\n\n### 4.6 Facilities and tools\n\nThe Harnby office is where staff work. The Company owns an on-premise GPU workstation with four 24 GB graphics cards, used for model experiments and for testing the memory limits of customer environments. Larger training runs used rented GPU capacity from a commercial cloud provider. The source code is in a private repository, tasks are tracked in Jira, and experiments are recorded in a hosted experiment-tracking service and in a shared experiment log.\n\n### 4.7 Research and development at the Company\n\nResearch and development recurs in the Company's work. Earlier claims covered document classification and entity extraction. The present claim relates to one project, begun in October 2023, which addresses a different problem from those earlier claims. Governance for RegDelta runs through a fortnightly sprint review, attended by the CTO, the lead ML engineer and the Product Manager. Quality management and development practice are described in the engineering handbook, and sprint review minutes are referenced in section 07.\n\n### 4.8 Premises and location of work\n\nEvery part of the R&D took place in the United Kingdom: at the Harnby office, at the homes of staff who work remotely for part of the week in the United Kingdom, and on cloud computing resources in United Kingdom data centres. No R&D was carried out outside the United Kingdom, and no overseas contractors or workers were used.\n\n---\n\n## 5. Technical Narrative\n\n### 5.1 Introduction\n\nThe research and development that Calderlaw Systems Ltd (\"the Company\") carried out in the accounting period 1 October 2023 to 30 September 2024 is described here. The Company ran one qualifying project, CLS-P1 \"RegDelta\". The report follows the DSIT Guidelines on the meaning of research and development for tax purposes, and covers the baseline, the advance sought, the technological uncertainties, the work done to resolve them and the project boundaries.\n\nInvesting in new technology is a constant need for a regulatory technology business working in a fast-moving sector. In the period the Company put substantial resources into artificial intelligence and machine learning in pursuit of a cutting-edge way to interpret regulatory change. A competent professional led the project. Its approach was structured and systematic: hypotheses were formed, experiments designed and run, and the results analysed and written down.\n\nThe evidence sits in the Company's Jira project RDX (tickets referenced RDX-nnn), its experiment log (entries CLS-EXP-nn), sprint review minutes (CLS-SR-yyyy-mm) and design documents (CLS-DD-nn). Section 07 indexes all of it.\n\n### 5.2 Project CLS-P1 \"RegDelta\": overview\n\nRegDelta builds a new machine-learning engine that reads amending regulatory instruments and determines on its own which legal obligations have changed. Amending instruments are how UK and EU regulators and legislators publish changes. They carry instructions to substitute words, insert provisions or omit paragraphs. To understand what an instruction does, one has to apply it to the existing text and also look at the other provisions that refer to the changed text.\n\nBefore the project, the Company's platform detected changes using rules, regular expressions and standard text comparison. That could not handle the range of amendment styles met in practice, so compliance teams still had to read each instrument manually to see what had changed for their firm. RegDelta set out to do this automatically, accurately and inside the customer's own secure environment.\n\nThe project began on 16 October 2023, and its R&D phase ended on 6 September 2024. Python, PyTorch, Hugging Face Transformers, spaCy, Neo4j, ONNX Runtime, Docker and Kubernetes were among the technologies used, alongside GPU computing both on-premise and in the cloud.\n\n### 5.3 Baseline\n\nAs the project started, the industry's state of the art looked like this. Commercial regulatory change products provided alerting and horizon scanning through manual review by analysts. Where automation was used, it was simple text comparison between two versions of a document. That shows where the wording differs but not whether an obligation was added, removed or changed. Official sources publish consolidated legislation only some time after an amendment, so comparing consolidated versions could not give timely alerts.\n\nBERT-style transformer models and other pre-trained language models were widely available, and had been applied to general legal text classification and entity extraction. No commercial or open source system existed that applied amendment instructions to the base text and produced obligation-level change records. The available models were not built for the particular structure and length of regulatory provisions. Graph analysis tools were around too, but none was designed to decide which cross-references carry a change in meaning.\n\nA competent professional with access to these tools could not have built the required system without further research and experimentation.\n\n### 5.4 Advance sought\n\nThe advance sought was a new capability in machine learning for the legal domain. Given an amending instrument and the existing text, the system would automatically list the changed obligations, including indirect changes. It had to be accurate enough for compliance teams and small enough to fit within customers' hardware limits. The Company intended to reach this by combining deep learning, graph-based methods and model compression.\n\nThis is an advance in computer science, not just existing software pointed at a new data set. The system had to handle instruments of varied structure and length, and its accuracy had to be strong enough for users to rely on it without reading the full text.\n\n### 5.5 Technological uncertainties\n\nA competent professional could not readily resolve the following technological uncertainties when the project began.\n\n**Uncertainty 1: interpreting amendment instructions.** It was uncertain whether a machine-learning model could reliably turn amendment instruction wording into exact changes to the base text, especially for compound and nested instructions. The most effective model architecture was not known.\n\n**Uncertainty 2: cross-reference impact.** It was uncertain how to establish automatically whether a change to one provision changed the meaning of provisions that refer to it. Methods that followed every cross-reference generated large numbers of false alerts, and whether a model could learn to separate genuine effects from incidental references was not known.\n\n**Uncertainty 3: long provisions.** It was uncertain whether language models could process long provisions along with the text they refer to, without losing the conditions and exceptions that determine the obligation. Standard models cap the amount of text they can process.\n\n**Uncertainty 4: deployment constraints.** It was uncertain whether the models could be made small and fast enough for customers' hardware while keeping adequate accuracy. Compression techniques are known, but their effect on this task was unknown.\n\n### 5.6 Methodology\n\nThe project was organised as work packages, one per uncertainty, followed by integration and validation. For each work package the team set a measurable target, formed hypotheses, built prototypes, tested them on a labelled data set, and logged the results in the experiment log. When an experiment missed its target, it was analysed and a new hypothesis formed. The project produced a gold-standard data set of annotated amending instruments, and an academic team reviewed the annotation guidelines. Test instruments were kept out of training.\n\nThe engineering and data team did the work, with two externally provided machine-learning engineers working under the Company's direction. The CTO supervised. The lead ML engineer, the competent professional for the project, designed the experiments and reviewed the results. The Product Manager helped define the evaluation protocol and coordinated annotation, and the DevOps Engineer built and ran the experiment infrastructure.\n\n---\n\n### 5.7 Work carried out\n\n#### Work package 1: baseline assessment and data set creation (October to November 2023)\n\nThe first phase assessed existing approaches and built the gold-standard data set. Available models and tools were reviewed, and annotated amendment instructions were gathered from official publications. A university team reviewed the annotation guidelines and the annotators were trained. The existing rule-based approach and a number of standard methods were then tested against the data set. The rule-based approach failed on many of the instructions, which confirmed the need for new research. The results are in experiment log entries CLS-EXP-01 to CLS-EXP-06.\n\n#### Work package 2: amendment instruction interpretation (November 2023 to February 2024)\n\nThe first hypothesis was that a sequence-to-sequence transformer could generate the structured edit straight from the instruction wording. It was trained and tested between November and December 2023 (CLS-EXP-07 to CLS-EXP-11). The outputs were not good enough: the model sometimes produced text absent from the base provision, and its accuracy was too low for use. The approach was abandoned.\n\nA second hypothesis followed. The model would select spans of text from the base provision instead of generating text, with constrained decoding to keep outputs valid. This was tested in December 2023 (CLS-EXP-12 to CLS-EXP-18). Accuracy went up considerably, although instructions that located a position in the text by ordinal count stayed difficult. A separate component was designed to resolve those positional anchors and was tested in January 2024 (CLS-EXP-19 to CLS-EXP-24). Together the approach reached the target on held-out instructions, and the uncertainty was resolved in February 2024.\n\n#### Work package 3: cross-reference impact (February to April 2024)\n\nUsing Neo4j and spaCy, the Company built a graph of provisions and the references between them. The first hypothesis was that following references to a limited depth would find the affected provisions. That produced too many false alerts (CLS-EXP-25 to CLS-EXP-29). The second hypothesis was a graph neural network that used the text of connected provisions to learn which references mattered. It improved results, but not by enough (CLS-EXP-30 to CLS-EXP-34). Analysis of the errors then showed that the type of reference, whether a definition, a condition, an exemption or a procedural link, was a strong sign of impact. Features describing reference type reached the target in April 2024 (CLS-EXP-35 to CLS-EXP-37).\n\n#### Work package 4: long provisions (April to June 2024)\n\nSimple truncation and sliding windows of text were tried first. Both lost conditions and exceptions and gave unsatisfactory accuracy (CLS-EXP-38 to CLS-EXP-42). A hierarchical model was then designed, encoding each clause on its own and combining the clause representations, which improved results (CLS-EXP-43 to CLS-EXP-46). Conditions and exceptions were given particular weight in the model's pooling layer, which improved results further (CLS-EXP-47 to CLS-EXP-49). The target was reached in June 2024.\n\n#### Work package 5: compression and deployment (June to August 2024)\n\nThe question was whether the models could run within customer hardware limits. Standard quantisation after training cut memory use but also cut accuracy too far (CLS-EXP-50 to CLS-EXP-53). The team then trained a smaller model by distilling the larger one and applied quantisation-aware training (CLS-EXP-54 to CLS-EXP-60). The resulting model met the memory and speed targets, losing only a little accuracy. The work was achieved in August 2024.\n\n#### Work package 6: integration and validation (August to September 2024)\n\nThe components were assembled into one pipeline and tested end to end on instruments that had never been used in development. The overall results met the targets set at the start of the project, and validation was completed on 6 September 2024.\n\n### 5.8 Outcome\n\nThe project delivered what it set out to do. The Company now has a working system that interprets amending instructions, identifies directly and indirectly affected obligations, and runs within customer hardware limits. It is a significant technical improvement on the Company's earlier approach and on anything the industry had available.\n\n### 5.9 Project boundaries\n\nR&D began on 16 October 2023, when the baseline assessment started, and ended on 6 September 2024, when end-to-end validation showed the targets had been met. Excluded as not R&D were: design and build of the Statute Watch user interface and alerting features; integration with customer systems and single sign-on; content operations, including routine collection and tagging of documents; marketing, sales and customer support; and productionisation, scaling and monitoring of the system after validation. None of the staff time on these activities was included in the cost apportionment.\n\n### 5.10 Competent professional statement\n\nDr Anneliese Brandt, with a doctorate in computational linguistics and over ten years in natural language processing, directed the project. The CTO, Rhys Ottoway, supported her. In their professional judgement, a competent professional in the field using readily available knowledge could not have resolved the uncertainties described here, and the project sought an advance in science or technology as the DSIT Guidelines define it. Section 07 has their details.\n\n---\n\n## 6. Costs\n\n### 6.1 Basis of preparation\n\nHere is the qualifying expenditure claimed for the accounting period 1 October 2023 to 30 September 2024. Payroll records, the purchase ledger and supplier invoices supply the figures, along with project time records held in Jira. They were reconciled to the management accounts. The claim uses the SME scheme for a profit-making company, and the computation is in section 6.5.\n\n### 6.2 Staff costs\n\n| Ref | Name | Role | Salary | Er NIC | Er pension | Total | R&D % | Claimed |\n|---|---|---|---:|---:|---:|---:|---:|---:|\n| S01 | Rhys Ottoway | CTO | £113,500 | £14,407 | £5,675 | £133,582 | 40% | £53,433 |\n| S02 | Dr Anneliese Brandt | ML Engineer | £73,000 | £8,818 | £3,650 | £85,468 | 50% | £42,734 |\n| S03 | Kavita Moorcroft | ML Engineer | £65,000 | £7,714 | £3,250 | £75,964 | 90% | £68,368 |\n| S04 | Joel Pentreath | Software Engineer | £46,500 | £5,161 | £2,325 | £53,986 | 60% | £32,392 |\n| S05 | Oluwaseun Adebayo-Hale | Senior Software Engineer | £81,000 | £9,922 | £4,050 | £94,972 | 60% | £56,983 |\n| S06 | Callum Rudgley | DevOps Engineer | £64,500 | £7,645 | £3,225 | £75,370 | 50% | £37,685 |\n| S07 | Fiona Tarbert | Product Manager | £79,500 | £9,715 | £3,975 | £93,190 | 30% | £27,957 |\n| **Total staff** | | | | | | | | **£319,552** |\n\nThe table lists every employee whose time was apportioned to R&D. Each total is salary plus employer's National Insurance and employer's pension, all taken from payroll for the period. The claimed amount is that total times the R&D percentage (the share of time spent on CLS-P1), rounded to the nearest pound.\n\n### 6.3 Other qualifying expenditure\n\n| Category | Claimed | Supporting detail |\n|---|---:|---|\n| Externally provided workers | £54,600 | Ferncroft Talent Ltd, two machine-learning engineers; payments £84,000 at 65% |\n| Contracted-out R&D (subcontractors) | £3,200 | Harnby University Centre for Law and Language; payment £4,923 at 65% |\n| Consumables | £1,300 | Electricity attributable to the on-premise GPU workstation |\n| Software | £20,300 | Annotation platform, experiment tracking, document parsing and graph database licences |\n| Data licences and cloud computing | £33,000 | GPU cloud computing £24,600; regulatory text data licence £8,400 |\n| Other | £0 | None |\n\nIndividual invoices appear in section 07.\n\n### 6.4 Totals\n\n| Category | Claimed |\n|---|---:|\n| Staff costs | £319,552 |\n| Externally provided workers | £54,600 |\n| Contracted-out R&D (subcontractors) | £3,200 |\n| Consumables | £1,300 |\n| Software | £20,300 |\n| Data licences and cloud computing | £33,000 |\n| Other | £0 |\n| **Total qualifying expenditure** | **£431,952** |\n\n### 6.5 Relief computation\n\n- Scheme claimed: SME relief, profit-making company\n- Total qualifying expenditure: £431,952\n- Turnover: £2,680,000\n- Trading profit before R&D relief: £201,000\n- R&D intensity as stated: 17.4% (qualifying expenditure £431,952 divided by total relevant expenditure £2,479,000)\n- Additional deduction at 86%: £371,479\n- Corporation tax saving at 25% of the additional deduction: £92,870\n- **Claimed benefit: £92,870**\n\n### 6.6 Staff apportionment\n\nEngineers log their time weekly in Jira against ticket codes. RegDelta tickets carry the label CLS-P1, and other work carries other labels. The Engineering Manager pulls hours by person and label at each month end, and the CTO reviews the totals. A person's R&D percentage is their CLS-P1 hours divided by their total working hours for the period.\n\nThe percentages in section 6.2 are the ones agreed with the records for the seven employees concerned. The CTO's share covers his supervision of the experimental programme and his participation in design reviews, and the balance of his time went on management, hiring, customer meetings and other products. The Product Manager's share covers her work on the evaluation protocol, annotation coordination and acceptance testing against the project targets; her work on the product roadmap, customer requirements and commercial planning is excluded. The DevOps Engineer's share covers experiment infrastructure and the deployment benchmark environment, with production operations excluded. Software engineers' time on user interface, customer integration and production features is excluded.\n\n### 6.7 Externally provided workers\n\nFerncroft Talent Ltd, an unconnected staff provider, supplied two machine-learning engineers for the whole period. They took direction and control from the Company's CTO and lead ML engineer, worked at the Harnby office and remotely from the United Kingdom, and were paid through the provider's PAYE scheme. All of their time went on CLS-P1. The payments are included in full, with the 65% restriction applied to the amount paid. Total payments to the provider for the period were £84,000, so the qualifying amount is £84,000 × 65% = £54,600.\n\n### 6.8 Contracted-out R&D\n\nThe Company hired the Harnby University Centre for Law and Language to review the annotation guidelines and carry out an agreement audit on the gold-standard data. The Company decided the work was needed, set its scope and directed the experimental programme. The university performed the work in the United Kingdom. The payment was £4,923, and 65% of that, £3,200, is the qualifying amount.\n\n### 6.9 Consumables, software, data and cloud\n\nConsumables are the electricity the on-premise GPU workstation drew while running project experiments, calculated from metered consumption and the tariff paid. Software covers licences for R&D tools such as annotation and experiment-tracking products. Data licence and cloud costs are for GPU computing time used in training and testing, plus a licence to use historic regulatory text as training data. Section 07 lists each invoice.\n\n### 6.10 Exclusions\n\nThis claim does not include costs of product development, user interface work, customer integration, content operations, sales and marketing, or the production hosting of the Statute Watch platform.\n\n---\n\n## 7. Appendices\n\n### 7.1 Competent professionals\n\n**Dr Anneliese Brandt, ML Engineer (Lead) (S02).** Holds a PhD in computational linguistics. Ten years in natural language processing: four of those at a legal publisher working on information extraction from legislation, and three at Calderlaw. Co-author of four papers on legal text processing. She designed the experimental programme for CLS-P1 and reviewed its results.\n\n**Rhys Ottoway, Chief Technology Officer (S01).** Has an MEng in computer science and seventeen years in software engineering, eight of them in regulatory technology. Co-founder of the Company, he supervised the project and chaired the sprint reviews.\n\n### 7.2 Evidence index\n\n| Reference | Date | Description |\n|---|---|---|\n| CLS-DD-01 | 16 Oct 2023 | Project initiation and measurable targets for RegDelta |\n| CLS-DD-02 | 10 Nov 2023 | Gold-standard data set specification and annotation guidelines |\n| CLS-EXP-01 to 06 | Oct–Nov 2023 | Baseline assessment of rule-based and standard approaches |\n| CLS-SR-2023-11 | 30 Nov 2023 | Sprint review: baseline results |\n| CLS-EXP-07 to 11 | Nov–Dec 2023 | Sequence-to-sequence approach to amendment instructions |\n| CLS-EXP-12 to 18 | Dec 2023 | Span-selection approach with constrained decoding |\n| CLS-EXP-19 to 24 | Jan 2024 | Positional anchor resolution component |\n| CLS-SR-2024-02 | 9 Feb 2024 | Sprint review: amendment interpretation target met |\n| CLS-DD-03 | 14 Feb 2024 | Design of the provision reference graph |\n| CLS-EXP-25 to 29 | Feb–Mar 2024 | Depth-limited reference following |\n| CLS-EXP-30 to 34 | Mar 2024 | Graph neural network over reference graph |\n| CLS-EXP-35 to 37 | Apr 2024 | Reference-type features |\n| CLS-SR-2024-04 | 15 Apr 2024 | Sprint review: cross-reference target met |\n| CLS-EXP-38 to 42 | Apr–May 2024 | Truncation and sliding-window baselines |\n| CLS-EXP-43 to 49 | May–Jun 2024 | Hierarchical model and condition-aware pooling |\n| CLS-SR-2024-06 | 12 Jun 2024 | Sprint review: long-provision target met |\n| CLS-EXP-50 to 60 | Jun–Aug 2024 | Quantisation, distillation and quantisation-aware training |\n| CLS-SR-2024-08 | 21 Aug 2024 | Sprint review: deployment targets met |\n| CLS-DD-04 | 6 Sep 2024 | End-to-end validation report |\n| RDX-1 to RDX-212 | Oct 2023–Sep 2024 | Jira tickets for the project |\n\n### 7.3 Timesheet extract\n\nThe table gives hours logged against project label CLS-P1, by quarter of the accounting period. Total working hours per person are taken as 1,650 for the period.\n\n| Ref | Name | Q1 (Oct–Dec 2023) | Q2 (Jan–Mar 2024) | Q3 (Apr–Jun 2024) | Q4 (Jul–Sep 2024) | Total R&D hours | R&D % |\n|---|---|---:|---:|---:|---:|---:|---:|\n| S01 | Rhys Ottoway | 165 | 165 | 165 | 165 | 660 | 40% |\n| S02 | Dr Anneliese Brandt | 207 | 206 | 206 | 206 | 825 | 50% |\n| S03 | Kavita Moorcroft | 372 | 371 | 371 | 371 | 1,485 | 90% |\n| S04 | Joel Pentreath | 248 | 247 | 248 | 247 | 990 | 60% |\n| S05 | Oluwaseun Adebayo-Hale | 248 | 247 | 248 | 247 | 990 | 60% |\n| S06 | Callum Rudgley | 207 | 206 | 206 | 206 | 825 | 50% |\n| S07 | Fiona Tarbert | 124 | 124 | 124 | 123 | 495 | 30% |\n\n### 7.4 Invoice and supplier list\n\n| Reference | Supplier | Description | Date | Amount | Claimed |\n|---|---|---|---|---:|---:|\n| CLX-INV-101 | Ferncroft Talent Ltd | Contract ML engineers, Oct–Dec 2023 | 5 Jan 2024 | £21,000 | |\n| CLX-INV-102 | Ferncroft Talent Ltd | Contract ML engineers, Jan–Mar 2024 | 4 Apr 2024 | £21,000 | |\n| CLX-INV-103 | Ferncroft Talent Ltd | Contract ML engineers, Apr–Jun 2024 | 4 Jul 2024 | £21,000 | |\n| CLX-INV-104 | Ferncroft Talent Ltd | Contract ML engineers, Jul–Sep 2024 | 4 Oct 2024 | £21,000 | |\n| | | Externally provided workers: £84,000 × 65% | | £84,000 | £54,600 |\n| CLX-INV-140 | Harnby University Centre for Law and Language | Annotation guideline review and agreement audit | 28 Nov 2023 | £4,923 | £3,200 |\n| CLX-INV-150 | Metered electricity schedule | GPU workstation, Q1 | 31 Dec 2023 | | £325 |\n| CLX-INV-151 | Metered electricity schedule | GPU workstation, Q2 | 31 Mar 2024 | | £325 |\n| CLX-INV-152 | Metered electricity schedule | GPU workstation, Q3 | 30 Jun 2024 | | £325 |\n| CLX-INV-153 | Metered electricity schedule | GPU workstation, Q4 | 30 Sep 2024 | | £325 |\n| CLX-INV-160 | AnnoteLoom Ltd | Annotation platform licence | 12 Oct 2023 | £6,800 | £6,800 |\n| CLX-INV-161 | TrialBench Software | Experiment-tracking subscription | 16 Oct 2023 | £4,500 | £4,500 |\n| CLX-INV-162 | ParseForge Systems | Document parsing library licence | 23 Oct 2023 | £5,200 | £5,200 |\n| CLX-INV-163 | Graphwell Databases | Graph database licence | 1 Nov 2023 | £3,800 | £3,800 |\n| CLX-INV-170 | Stratus Compute Ltd | GPU cloud computing, Q1 | 5 Jan 2024 | £5,200 | £5,200 |\n| CLX-INV-171 | Stratus Compute Ltd | GPU cloud computing, Q2 | 4 Apr 2024 | £6,400 | £6,400 |\n| CLX-INV-172 | Stratus Compute Ltd | GPU cloud computing, Q3 | 4 Jul 2024 | £7,100 | £7,100 |\n| CLX-INV-173 | Stratus Compute Ltd | GPU cloud computing, Q4 | 4 Oct 2024 | £5,900 | £5,900 |\n| CLX-INV-180 | Hallamshire Legal Data Ltd | Licence for historic regulatory text corpus | 20 Oct 2023 | £8,400 | £8,400 |\n\nThe software invoices total £20,300 (6,800 + 4,500 + 5,200 + 3,800). The cloud and data invoices total £33,000 (24,600 + 8,400). Consumables total £1,300.\n\n### 7.5 Director's declaration\n\nI, Edmund Ashdown-Pryce, Chief Executive Officer and director of Calderlaw Systems Ltd, confirm that this claim has been prepared from the Company's records, that the work described was carried out by or for the Company in the United Kingdom, and that, to the best of my knowledge and belief, the claim is correct and complete.\n\nSigned: Edmund Ashdown-Pryce\nDate: 4 April 2025\n\n>>>"
+   }
+  ],
+  "max_tokens": 12000
+ },
+ "response_id": "MEkOa90Bl4SR1Q_7s7SYCw",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 4822,
+  "prompt_tokens": 11158,
+  "total_tokens": 15980,
+  "completion_tokens_details": {
+   "text_tokens": 4822
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 11158
+  }
+ },
+ "raw_content": "```json\n{\n \"company\": {\n  \"name\": \"Calderlaw Systems Ltd\",\n  \"company_number\": \"ZZ541228\",\n  \"utr\": \"9999991348\",\n  \"incorporation_date\": \"2016-06-09\",\n  \"registered_office\": \"Floor 2, Tannery Wharf, Mill Lane, Harnby ZZ42 7PB\",\n  \"trading_address\": null,\n  \"vat_number\": \"GB 999 541 228\",\n  \"paye_reference\": \"999/ZZ54122\",\n  \"bank_sort_code\": \"00-00-54\",\n  \"bank_account_ending\": \"1228\",\n  \"turnover\": 2680000,\n  \"employees\": 27,\n  \"website\": null,\n  \"email_domain\": \"calderlaw.example\",\n  \"phone\": \"01632 960 541\"\n },\n \"claim_notification\": {\n  \"status\": \"not_required\",\n  \"date\": null,\n  \"submitted_by\": null,\n  \"quote\": \"No claim notification form was required for this claim. This is not the Company's first R&D claim. An earlier claim was made on 14 June 2024 for the accounting period 1 October 2022 to 30 September 2023\"\n },\n \"first_claim\": false,\n \"agent\": {\n  \"firm\": \"Northgate Grant & Tax Ltd\",\n  \"address\": null,\n  \"contact_name\": \"Darren Holloway\",\n  \"fee_basis\": \"Contingent, 25% of relief obtained\"\n },\n \"senior_officer\": {\n  \"name\": \"Edmund Ashdown-Pryce\",\n  \"position\": \"Chief Executive Officer and director\"\n },\n \"competent_professional\": {\n  \"name\": \"Dr Anneliese Brandt\",\n  \"role\": \"ML Engineer (Lead)\"\n },\n \"directors\": [\n  \"Edmund Ashdown-Pryce\",\n  \"Marian Whitcombe\"\n ],\n \"owners\": [\n  {\n   \"name\": \"Edmund Ashdown-Pryce\",\n   \"company_number\": null,\n   \"kind\": \"person\"\n  },\n  {\n   \"name\": \"Rhys Ottoway\",\n   \"company_number\": null,\n   \"kind\": \"person\"\n  },\n  {\n   \"name\": \"Brightholm Ventures LLP\",\n   \"company_number\": null,\n   \"kind\": \"company\"\n  }\n ],\n \"related_companies\": [],\n \"staff\": [\n  {\n   \"name\": \"Rhys Ottoway\",\n   \"role\": \"Chief Technology Officer\",\n   \"employer\": \"Calderlaw Systems Ltd\",\n   \"seconded_from\": null,\n   \"salary\": 113500,\n   \"rd_pct\": 0.4,\n   \"claimed\": 53433\n  },\n  {\n   \"name\": \"Dr Anneliese Brandt\",\n   \"role\": \"ML Engineer\",\n   \"employer\": \"Calderlaw Systems Ltd\",\n   \"seconded_from\": null,\n   \"salary\": 73000,\n   \"rd_pct\": 0.5,\n   \"claimed\": 42734\n  },\n  {\n   \"name\": \"Kavita Moorcroft\",\n   \"role\": \"ML Engineer\",\n   \"employer\": \"Calderlaw Systems Ltd\",\n   \"seconded_from\": null,\n   \"salary\": 65000,\n   \"rd_pct\": 0.9,\n   \"claimed\": 68368\n  },\n  {\n   \"name\": \"Joel Pentreath\",\n   \"role\": \"Software Engineer\",\n   \"employer\": \"Calderlaw Systems Ltd\",\n   \"seconded_from\": null,\n   \"salary\": 46500,\n   \"rd_pct\": 0.6,\n   \"claimed\": 32392\n  },\n  {\n   \"name\": \"Oluwaseun Adebayo-Hale\",\n   \"role\": \"Senior Software Engineer\",\n   \"employer\": \"Calderlaw Systems Ltd\",\n   \"seconded_from\": null,\n   \"salary\": 81000,\n   \"rd_pct\": 0.6,\n   \"claimed\": 56983\n  },\n  {\n   \"name\": \"Callum Rudgley\",\n   \"role\": \"DevOps Engineer\",\n   \"employer\": \"Calderlaw Systems Ltd\",\n   \"seconded_from\": null,\n   \"salary\": 64500,\n   \"rd_pct\": 0.5,\n   \"claimed\": 37685\n  },\n  {\n   \"name\": \"Fiona Tarbert\",\n   \"role\": \"Product Manager\",\n   \"employer\": \"Calderlaw Systems Ltd\",\n   \"seconded_from\": null,\n   \"salary\": 79500,\n   \"rd_pct\": 0.3,\n   \"claimed\": 27957\n  }\n ],\n \"subcontractors\": [\n  {\n   \"name\": \"Harnby University Centre for Law and Language\",\n   \"connected\": false,\n   \"country\": \"United Kingdom\",\n   \"amount\": 3200,\n   \"description\": \"Annotation guideline review and agreement audit\"\n  }\n ],\n \"epw_providers\": [\n  {\n   \"name\": \"Ferncroft Talent Ltd\",\n   \"connected\": false,\n   \"country\": \"United Kingdom\",\n   \"amount\": 54600,\n   \"description\": \"Two machine-learning engineers\"\n  }\n ],\n \"cost_lines\": [\n  {\n   \"category\": \"staff\",\n   \"description\": \"Rhys Ottoway, CTO\",\n   \"supplier\": null,\n   \"country\": \"United Kingdom\",\n   \"amount\": 53433\n  },\n  {\n   \"category\": \"staff\",\n   \"description\": \"Dr Anneliese Brandt, ML Engineer\",\n   \"supplier\": null,\n   \"country\": \"United Kingdom\",\n   \"amount\": 42734\n  },\n  {\n   \"category\": \"staff\",\n   \"description\": \"Kavita Moorcroft, ML Engineer\",\n   \"supplier\": null,\n   \"country\": \"United Kingdom\",\n   \"amount\": 68368\n  },\n  {\n   \"category\": \"staff\",\n   \"description\": \"Joel Pentreath, Software Engineer\",\n   \"supplier\": null,\n   \"country\": \"United Kingdom\",\n   \"amount\": 32392\n  },\n  {\n   \"category\": \"staff\",\n   \"description\": \"Oluwaseun Adebayo-Hale, Senior Software Engineer\",\n   \"supplier\": null,\n   \"country\": \"United Kingdom\",\n   \"amount\": 56983\n  },\n  {\n   \"category\": \"staff\",\n   \"description\": \"Callum Rudgley, DevOps Engineer\",\n   \"supplier\": null,\n   \"country\": \"United Kingdom\",\n   \"amount\": 37685\n  },\n  {\n   \"category\": \"staff\",\n   \"description\": \"Fiona Tarbert, Product Manager\",\n   \"supplier\": null,\n   \"country\": \"United Kingdom\",\n   \"amount\": 27957\n  },\n  {\n   \"category\": \"epw\",\n   \"description\": \"Contract ML engineers, Oct–Dec 2023, Jan–Mar 2024, Apr–Jun 2024, Jul–Sep 2024 (payments £84,000 at 65%)\",\n   \"supplier\": \"Ferncroft Talent Ltd\",\n   \"country\": \"United Kingdom\",\n   \"amount\": 54600\n  },\n  {\n   \"category\": \"subcontract\",\n   \"description\": \"Annotation guideline review and agreement audit (payment £4,923 at 65%)\",\n   \"supplier\": \"Harnby University Centre for Law and Language\",\n   \"country\": \"United Kingdom\",\n   \"amount\": 3200\n  },\n  {\n   \"category\": \"consumables\",\n   \"description\": \"GPU workstation, Q1\",\n   \"supplier\": \"Metered electricity schedule\",\n   \"country\": \"United Kingdom\",\n   \"amount\": 325\n  },\n  {\n   \"category\": \"consumables\",\n   \"description\": \"GPU workstation, Q2\",\n   \"supplier\": \"Metered electricity schedule\",\n   \"country\": \"United Kingdom\",\n   \"amount\": 325\n  },\n  {\n   \"category\": \"consumables\",\n   \"description\": \"GPU workstation, Q3\",\n   \"supplier\": \"Metered electricity schedule\",\n   \"country\": \"United Kingdom\",\n   \"amount\": 325\n  },\n  {\n   \"category\": \"consumables\",\n   \"description\": \"GPU workstation, Q4\",\n   \"supplier\": \"Metered electricity schedule\",\n   \"country\": \"United Kingdom\",\n   \"amount\": 325\n  },\n  {\n   \"category\": \"software\",\n   \"description\": \"Annotation platform licence\",\n   \"supplier\": \"AnnoteLoom Ltd\",\n   \"country\": null,\n   \"amount\": 6800\n  },\n  {\n   \"category\": \"software\",\n   \"description\": \"Experiment-tracking subscription\",\n   \"supplier\": \"TrialBench Software\",\n   \"country\": null,\n   \"amount\": 4500\n  },\n  {\n   \"category\": \"software\",\n   \"description\": \"Document parsing library licence\",\n   \"supplier\": \"ParseForge Systems\",\n   \"country\": null,\n   \"amount\": 5200\n  },\n  {\n   \"category\": \"software\",\n   \"description\": \"Graph database licence\",\n   \"supplier\": \"Graphwell Databases\",\n   \"country\": null,\n   \"amount\": 3800\n  },\n  {\n   \"category\": \"data_cloud\",\n   \"description\": \"GPU cloud computing, Q1\",\n   \"supplier\": \"Stratus Compute Ltd\",\n   \"country\": \"United Kingdom\",\n   \"amount\": 5200\n  },\n  {\n   \"category\": \"data_cloud\",\n   \"description\": \"GPU cloud computing, Q2\",\n   \"supplier\": \"Stratus Compute Ltd\",\n   \"country\": \"United Kingdom\",\n   \"amount\": 6400\n  },\n  {\n   \"category\": \"data_cloud\",\n   \"description\": \"GPU cloud computing, Q3\",\n   \"supplier\": \"Stratus Compute Ltd\",\n   \"country\": \"United Kingdom\",\n   \"amount\": 7100\n  },\n  {\n   \"category\": \"data_cloud\",\n   \"description\": \"GPU cloud computing, Q4\",\n   \"supplier\": \"Stratus Compute Ltd\",\n   \"country\": \"United Kingdom\",\n   \"amount\": 5900\n  },\n  {\n   \"category\": \"data_cloud\",\n   \"description\": \"Licence for historic regulatory text corpus\",\n   \"supplier\": \"Hallamshire Legal Data Ltd\",\n   \"country\": null,\n   \"amount\": 8400\n  }\n ],\n \"excluded_costs\": [\n  {\n   \"description\": \"Design and build of Statute Watch user interface and alerting features\",\n   \"amount\": null,\n   \"reason\": \"Not R&D; user interface build and commercial product features\"\n  },\n  {\n   \"description\": \"Integration with customer systems and single sign-on\",\n   \"amount\": null,\n   \"reason\": \"Not R&D; customer integration\"\n  },\n  {\n   \"description\": \"Content operations, including routine collection and tagging of documents\",\n   \"amount\": null,\n   \"reason\": \"Not R&D; routine operations\"\n  },\n  {\n   \"description\": \"Marketing, sales and customer support\",\n   \"amount\": null,\n   \"reason\": \"Not R&D; commercial and support activities\"\n  },\n  {\n   \"description\": \"Productionisation, scaling and monitoring of the system after validation\",\n   \"amount\": null,\n   \"reason\": \"Not R&D; post-validation productionisation and operations\"\n  },\n  {\n   \"description\": \"Production hosting of the Statute Watch platform\",\n   \"amount\": null,\n   \"reason\": \"Not R&D; production operations\"\n  }\n ],\n \"references\": [\n  {\n   \"kind\": \"other\",\n   \"value\": \"NGT/CLS/2025-0417\",\n   \"context\": \"Agent reference for Northgate Grant & Tax Ltd\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"CLX-INV-101\",\n   \"context\": \"Invoice from Ferncroft Talent Ltd for contract ML engineers\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"CLX-INV-102\",\n   \"context\": \"Invoice from Ferncroft Talent Ltd for contract ML engineers\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"CLX-INV-103\",\n   \"context\": \"Invoice from Ferncroft Talent Ltd for contract ML engineers\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"CLX-INV-104\",\n   \"context\": \"Invoice from Ferncroft Talent Ltd for contract ML engineers\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"CLX-INV-140\",\n   \"context\": \"Invoice from Harnby University Centre for Law and Language\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"CLX-INV-150\",\n   \"context\": \"Metered electricity schedule for GPU workstation Q1\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"CLX-INV-151\",\n   \"context\": \"Metered electricity schedule for GPU workstation Q2\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"CLX-INV-152\",\n   \"context\": \"Metered electricity schedule for GPU workstation Q3\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"CLX-INV-153\",\n   \"context\": \"Metered electricity schedule for GPU workstation Q4\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"CLX-INV-160\",\n   \"context\": \"Invoice from AnnoteLoom Ltd for annotation platform licence\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"CLX-INV-161\",\n   \"context\": \"Invoice from TrialBench Software for experiment-tracking subscription\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"CLX-INV-162\",\n   \"context\": \"Invoice from ParseForge Systems for document parsing library licence\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"CLX-INV-163\",\n   \"context\": \"Invoice from Graphwell Databases for graph database licence\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"CLX-INV-170\",\n   \"context\": \"Invoice from Stratus Compute Ltd for GPU cloud computing\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"CLX-INV-171\",\n   \"context\": \"Invoice from Stratus Compute Ltd for GPU cloud computing\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"CLX-INV-172\",\n   \"context\": \"Invoice from Stratus Compute Ltd for GPU cloud computing\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"CLX-INV-173\",\n   \"context\": \"Invoice from Stratus Compute Ltd for GPU cloud computing\"\n  },\n  {\n   \"kind\": \"invoice\",\n   \"value\": \"CLX-INV-180\",\n   \"context\": \"Invoice from Hallamshire Legal Data Ltd for text corpus\"\n  },\n  {\n   \"kind\": \"other\",\n   \"value\": \"CLS-DD-01\",\n   \"context\": \"Project initiation and measurable targets document\"\n  },\n  {\n   \"kind\": \"other\",\n   \"value\": \"CLS-DD-02\",\n   \"context\": \"Gold-standard data set specification document\"\n  },\n  {\n   \"kind\": \"other\",\n   \"value\": \"CLS-DD-03\",\n   \"context\": \"Design document of provision reference graph\"\n  },\n  {\n   \"kind\": \"other\",\n   \"value\": \"CLS-DD-04\",\n   \"context\": \"End-to-end validation report\"\n  },\n  {\n   \"kind\": \"other\",\n   \"value\": \"CLS-SR-2023-11\",\n   \"context\": \"Sprint review minutes: baseline results\"\n  },\n  {\n   \"kind\": \"other\",\n   \"value\": \"CLS-SR-2024-02\",\n   \"context\": \"Sprint review minutes: amendment interpretation met\"\n  },\n  {\n   \"kind\": \"other\",\n   \"value\": \"CLS-SR-2024-04\",\n   \"context\": \"Sprint review minutes: cross-reference target met\"\n  },\n  {\n   \"kind\": \"other\",\n   \"value\": \"CLS-SR-2024-06\",\n   \"context\": \"Sprint review minutes: long-provision target met\"\n  },\n  {\n   \"kind\": \"other\",\n   \"value\": \"CLS-SR-2024-08\",\n   \"context\": \"Sprint review minutes: deployment targets met\"\n  },\n  {\n   \"kind\": \"ticket\",\n   \"value\": \"RDX-1 to RDX-212\",\n   \"context\": \"Jira tickets for the RegDelta project\"\n  },\n  {\n   \"kind\": \"experiment\",\n   \"value\": \"CLS-EXP-01 to 06\",\n   \"context\": \"Baseline assessment experiments\"\n  },\n  {\n   \"kind\": \"experiment\",\n   \"value\": \"CLS-EXP-07 to 11\",\n   \"context\": \"Sequence-to-sequence amendment instruction experiments\"\n  },\n  {\n   \"kind\": \"experiment\",\n   \"value\": \"CLS-EXP-12 to 18\",\n   \"context\": \"Span-selection approach experiments\"\n  },\n  {\n   \"kind\": \"experiment\",\n   \"value\": \"CLS-EXP-19 to 24\",\n   \"context\": \"Positional anchor resolution experiments\"\n  },\n  {\n   \"kind\": \"experiment\",\n   \"value\": \"CLS-EXP-25 to 29\",\n   \"context\": \"Depth-limited reference following experiments\"\n  },\n  {\n   \"kind\": \"experiment\",\n   \"value\": \"CLS-EXP-30 to 34\",\n   \"context\": \"Graph neural network experiments\"\n  },\n  {\n   \"kind\": \"experiment\",\n   \"value\": \"CLS-EXP-35 to 37\",\n   \"context\": \"Reference-type features experiments\"\n  },\n  {\n   \"kind\": \"experiment\",\n   \"value\": \"CLS-EXP-38 to 42\",\n   \"context\": \"Truncation and sliding-window experiments\"\n  },\n  {\n   \"kind\": \"experiment\",\n   \"value\": \"CLS-EXP-43 to 49\",\n   \"context\": \"Hierarchical model experiments\"\n  },\n  {\n   \"kind\": \"experiment\",\n   \"value\": \"CLS-EXP-50 to 60\",\n   \"context\": \"Quantisation, distillation and QAT experiments\"\n  }\n ],\n \"projects\": [\n  {\n   \"name\": \"RegDelta\",\n   \"start\": \"2023-10\",\n   \"end\": \"2024-09\",\n   \"status\": \"completed\"\n  }\n ],\n \"grants_or_subsidies\": [],\n \"contracted_out_by_customer\": []\n}\n```",
+ "result": {
+  "company": {
+   "name": "Calderlaw Systems Ltd",
+   "company_number": "ZZ541228",
+   "utr": "9999991348",
+   "incorporation_date": "2016-06-09",
+   "registered_office": "Floor 2, Tannery Wharf, Mill Lane, Harnby ZZ42 7PB",
+   "trading_address": null,
+   "vat_number": "GB 999 541 228",
+   "paye_reference": "999/ZZ54122",
+   "bank_sort_code": "00-00-54",
+   "bank_account_ending": "1228",
+   "turnover": 2680000,
+   "employees": 27,
+   "website": null,
+   "email_domain": "calderlaw.example",
+   "phone": "01632 960 541"
+  },
+  "claim_notification": {
+   "status": "not_required",
+   "date": null,
+   "submitted_by": null,
+   "quote": "No claim notification form was required for this claim. This is not the Company's first R&D claim. An earlier claim was made on 14 June 2024 for the accounting period 1 October 2022 to 30 September 2023"
+  },
+  "first_claim": false,
+  "agent": {
+   "firm": "Northgate Grant & Tax Ltd",
+   "address": null,
+   "contact_name": "Darren Holloway",
+   "fee_basis": "Contingent, 25% of relief obtained"
+  },
+  "senior_officer": {
+   "name": "Edmund Ashdown-Pryce",
+   "position": "Chief Executive Officer and director"
+  },
+  "competent_professional": {
+   "name": "Dr Anneliese Brandt",
+   "role": "ML Engineer (Lead)"
+  },
+  "directors": [
+   "Edmund Ashdown-Pryce",
+   "Marian Whitcombe"
+  ],
+  "owners": [
+   {
+    "name": "Edmund Ashdown-Pryce",
+    "company_number": null,
+    "kind": "person"
+   },
+   {
+    "name": "Rhys Ottoway",
+    "company_number": null,
+    "kind": "person"
+   },
+   {
+    "name": "Brightholm Ventures LLP",
+    "company_number": null,
+    "kind": "company"
+   }
+  ],
+  "related_companies": [],
+  "staff": [
+   {
+    "name": "Rhys Ottoway",
+    "role": "Chief Technology Officer",
+    "employer": "Calderlaw Systems Ltd",
+    "seconded_from": null,
+    "salary": 113500,
+    "rd_pct": 0.4,
+    "claimed": 53433
+   },
+   {
+    "name": "Dr Anneliese Brandt",
+    "role": "ML Engineer",
+    "employer": "Calderlaw Systems Ltd",
+    "seconded_from": null,
+    "salary": 73000,
+    "rd_pct": 0.5,
+    "claimed": 42734
+   },
+   {
+    "name": "Kavita Moorcroft",
+    "role": "ML Engineer",
+    "employer": "Calderlaw Systems Ltd",
+    "seconded_from": null,
+    "salary": 65000,
+    "rd_pct": 0.9,
+    "claimed": 68368
+   },
+   {
+    "name": "Joel Pentreath",
+    "role": "Software Engineer",
+    "employer": "Calderlaw Systems Ltd",
+    "seconded_from": null,
+    "salary": 46500,
+    "rd_pct": 0.6,
+    "claimed": 32392
+   },
+   {
+    "name": "Oluwaseun Adebayo-Hale",
+    "role": "Senior Software Engineer",
+    "employer": "Calderlaw Systems Ltd",
+    "seconded_from": null,
+    "salary": 81000,
+    "rd_pct": 0.6,
+    "claimed": 56983
+   },
+   {
+    "name": "Callum Rudgley",
+    "role": "DevOps Engineer",
+    "employer": "Calderlaw Systems Ltd",
+    "seconded_from": null,
+    "salary": 64500,
+    "rd_pct": 0.5,
+    "claimed": 37685
+   },
+   {
+    "name": "Fiona Tarbert",
+    "role": "Product Manager",
+    "employer": "Calderlaw Systems Ltd",
+    "seconded_from": null,
+    "salary": 79500,
+    "rd_pct": 0.3,
+    "claimed": 27957
+   }
+  ],
+  "subcontractors": [
+   {
+    "name": "Harnby University Centre for Law and Language",
+    "connected": false,
+    "country": "United Kingdom",
+    "amount": 3200,
+    "description": "Annotation guideline review and agreement audit"
+   }
+  ],
+  "epw_providers": [
+   {
+    "name": "Ferncroft Talent Ltd",
+    "connected": false,
+    "country": "United Kingdom",
+    "amount": 54600,
+    "description": "Two machine-learning engineers"
+   }
+  ],
+  "cost_lines": [
+   {
+    "category": "staff",
+    "description": "Rhys Ottoway, CTO",
+    "supplier": null,
+    "country": "United Kingdom",
+    "amount": 53433
+   },
+   {
+    "category": "staff",
+    "description": "Dr Anneliese Brandt, ML Engineer",
+    "supplier": null,
+    "country": "United Kingdom",
+    "amount": 42734
+   },
+   {
+    "category": "staff",
+    "description": "Kavita Moorcroft, ML Engineer",
+    "supplier": null,
+    "country": "United Kingdom",
+    "amount": 68368
+   },
+   {
+    "category": "staff",
+    "description": "Joel Pentreath, Software Engineer",
+    "supplier": null,
+    "country": "United Kingdom",
+    "amount": 32392
+   },
+   {
+    "category": "staff",
+    "description": "Oluwaseun Adebayo-Hale, Senior Software Engineer",
+    "supplier": null,
+    "country": "United Kingdom",
+    "amount": 56983
+   },
+   {
+    "category": "staff",
+    "description": "Callum Rudgley, DevOps Engineer",
+    "supplier": null,
+    "country": "United Kingdom",
+    "amount": 37685
+   },
+   {
+    "category": "staff",
+    "description": "Fiona Tarbert, Product Manager",
+    "supplier": null,
+    "country": "United Kingdom",
+    "amount": 27957
+   },
+   {
+    "category": "epw",
+    "description": "Contract ML engineers, Oct–Dec 2023, Jan–Mar 2024, Apr–Jun 2024, Jul–Sep 2024 (payments £84,000 at 65%)",
+    "supplier": "Ferncroft Talent Ltd",
+    "country": "United Kingdom",
+    "amount": 54600
+   },
+   {
+    "category": "subcontract",
+    "description": "Annotation guideline review and agreement audit (payment £4,923 at 65%)",
+    "supplier": "Harnby University Centre for Law and Language",
+    "country": "United Kingdom",
+    "amount": 3200
+   },
+   {
+    "category": "consumables",
+    "description": "GPU workstation, Q1",
+    "supplier": "Metered electricity schedule",
+    "country": "United Kingdom",
+    "amount": 325
+   },
+   {
+    "category": "consumables",
+    "description": "GPU workstation, Q2",
+    "supplier": "Metered electricity schedule",
+    "country": "United Kingdom",
+    "amount": 325
+   },
+   {
+    "category": "consumables",
+    "description": "GPU workstation, Q3",
+    "supplier": "Metered electricity schedule",
+    "country": "United Kingdom",
+    "amount": 325
+   },
+   {
+    "category": "consumables",
+    "description": "GPU workstation, Q4",
+    "supplier": "Metered electricity schedule",
+    "country": "United Kingdom",
+    "amount": 325
+   },
+   {
+    "category": "software",
+    "description": "Annotation platform licence",
+    "supplier": "AnnoteLoom Ltd",
+    "country": null,
+    "amount": 6800
+   },
+   {
+    "category": "software",
+    "description": "Experiment-tracking subscription",
+    "supplier": "TrialBench Software",
+    "country": null,
+    "amount": 4500
+   },
+   {
+    "category": "software",
+    "description": "Document parsing library licence",
+    "supplier": "ParseForge Systems",
+    "country": null,
+    "amount": 5200
+   },
+   {
+    "category": "software",
+    "description": "Graph database licence",
+    "supplier": "Graphwell Databases",
+    "country": null,
+    "amount": 3800
+   },
+   {
+    "category": "data_cloud",
+    "description": "GPU cloud computing, Q1",
+    "supplier": "Stratus Compute Ltd",
+    "country": "United Kingdom",
+    "amount": 5200
+   },
+   {
+    "category": "data_cloud",
+    "description": "GPU cloud computing, Q2",
+    "supplier": "Stratus Compute Ltd",
+    "country": "United Kingdom",
+    "amount": 6400
+   },
+   {
+    "category": "data_cloud",
+    "description": "GPU cloud computing, Q3",
+    "supplier": "Stratus Compute Ltd",
+    "country": "United Kingdom",
+    "amount": 7100
+   },
+   {
+    "category": "data_cloud",
+    "description": "GPU cloud computing, Q4",
+    "supplier": "Stratus Compute Ltd",
+    "country": "United Kingdom",
+    "amount": 5900
+   },
+   {
+    "category": "data_cloud",
+    "description": "Licence for historic regulatory text corpus",
+    "supplier": "Hallamshire Legal Data Ltd",
+    "country": null,
+    "amount": 8400
+   }
+  ],
+  "excluded_costs": [
+   {
+    "description": "Design and build of Statute Watch user interface and alerting features",
+    "amount": null,
+    "reason": "Not R&D; user interface build and commercial product features"
+   },
+   {
+    "description": "Integration with customer systems and single sign-on",
+    "amount": null,
+    "reason": "Not R&D; customer integration"
+   },
+   {
+    "description": "Content operations, including routine collection and tagging of documents",
+    "amount": null,
+    "reason": "Not R&D; routine operations"
+   },
+   {
+    "description": "Marketing, sales and customer support",
+    "amount": null,
+    "reason": "Not R&D; commercial and support activities"
+   },
+   {
+    "description": "Productionisation, scaling and monitoring of the system after validation",
+    "amount": null,
+    "reason": "Not R&D; post-validation productionisation and operations"
+   },
+   {
+    "description": "Production hosting of the Statute Watch platform",
+    "amount": null,
+    "reason": "Not R&D; production operations"
+   }
+  ],
+  "references": [
+   {
+    "kind": "other",
+    "value": "NGT/CLS/2025-0417",
+    "context": "Agent reference for Northgate Grant & Tax Ltd"
+   },
+   {
+    "kind": "invoice",
+    "value": "CLX-INV-101",
+    "context": "Invoice from Ferncroft Talent Ltd for contract ML engineers"
+   },
+   {
+    "kind": "invoice",
+    "value": "CLX-INV-102",
+    "context": "Invoice from Ferncroft Talent Ltd for contract ML engineers"
+   },
+   {
+    "kind": "invoice",
+    "value": "CLX-INV-103",
+    "context": "Invoice from Ferncroft Talent Ltd for contract ML engineers"
+   },
+   {
+    "kind": "invoice",
+    "value": "CLX-INV-104",
+    "context": "Invoice from Ferncroft Talent Ltd for contract ML engineers"
+   },
+   {
+    "kind": "invoice",
+    "value": "CLX-INV-140",
+    "context": "Invoice from Harnby University Centre for Law and Language"
+   },
+   {
+    "kind": "invoice",
+    "value": "CLX-INV-150",
+    "context": "Metered electricity schedule for GPU workstation Q1"
+   },
+   {
+    "kind": "invoice",
+    "value": "CLX-INV-151",
+    "context": "Metered electricity schedule for GPU workstation Q2"
+   },
+   {
+    "kind": "invoice",
+    "value": "CLX-INV-152",
+    "context": "Metered electricity schedule for GPU workstation Q3"
+   },
+   {
+    "kind": "invoice",
+    "value": "CLX-INV-153",
+    "context": "Metered electricity schedule for GPU workstation Q4"
+   },
+   {
+    "kind": "invoice",
+    "value": "CLX-INV-160",
+    "context": "Invoice from AnnoteLoom Ltd for annotation platform licence"
+   },
+   {
+    "kind": "invoice",
+    "value": "CLX-INV-161",
+    "context": "Invoice from TrialBench Software for experiment-tracking subscription"
+   },
+   {
+    "kind": "invoice",
+    "value": "CLX-INV-162",
+    "context": "Invoice from ParseForge Systems for document parsing library licence"
+   },
+   {
+    "kind": "invoice",
+    "value": "CLX-INV-163",
+    "context": "Invoice from Graphwell Databases for graph database licence"
+   },
+   {
+    "kind": "invoice",
+    "value": "CLX-INV-170",
+    "context": "Invoice from Stratus Compute Ltd for GPU cloud computing"
+   },
+   {
+    "kind": "invoice",
+    "value": "CLX-INV-171",
+    "context": "Invoice from Stratus Compute Ltd for GPU cloud computing"
+   },
+   {
+    "kind": "invoice",
+    "value": "CLX-INV-172",
+    "context": "Invoice from Stratus Compute Ltd for GPU cloud computing"
+   },
+   {
+    "kind": "invoice",
+    "value": "CLX-INV-173",
+    "context": "Invoice from Stratus Compute Ltd for GPU cloud computing"
+   },
+   {
+    "kind": "invoice",
+    "value": "CLX-INV-180",
+    "context": "Invoice from Hallamshire Legal Data Ltd for text corpus"
+   },
+   {
+    "kind": "other",
+    "value": "CLS-DD-01",
+    "context": "Project initiation and measurable targets document"
+   },
+   {
+    "kind": "other",
+    "value": "CLS-DD-02",
+    "context": "Gold-standard data set specification document"
+   },
+   {
+    "kind": "other",
+    "value": "CLS-DD-03",
+    "context": "Design document of provision reference graph"
+   },
+   {
+    "kind": "other",
+    "value": "CLS-DD-04",
+    "context": "End-to-end validation report"
+   },
+   {
+    "kind": "other",
+    "value": "CLS-SR-2023-11",
+    "context": "Sprint review minutes: baseline results"
+   },
+   {
+    "kind": "other",
+    "value": "CLS-SR-2024-02",
+    "context": "Sprint review minutes: amendment interpretation met"
+   },
+   {
+    "kind": "other",
+    "value": "CLS-SR-2024-04",
+    "context": "Sprint review minutes: cross-reference target met"
+   },
+   {
+    "kind": "other",
+    "value": "CLS-SR-2024-06",
+    "context": "Sprint review minutes: long-provision target met"
+   },
+   {
+    "kind": "other",
+    "value": "CLS-SR-2024-08",
+    "context": "Sprint review minutes: deployment targets met"
+   },
+   {
+    "kind": "ticket",
+    "value": "RDX-1 to RDX-212",
+    "context": "Jira tickets for the RegDelta project"
+   },
+   {
+    "kind": "experiment",
+    "value": "CLS-EXP-01 to 06",
+    "context": "Baseline assessment experiments"
+   },
+   {
+    "kind": "experiment",
+    "value": "CLS-EXP-07 to 11",
+    "context": "Sequence-to-sequence amendment instruction experiments"
+   },
+   {
+    "kind": "experiment",
+    "value": "CLS-EXP-12 to 18",
+    "context": "Span-selection approach experiments"
+   },
+   {
+    "kind": "experiment",
+    "value": "CLS-EXP-19 to 24",
+    "context": "Positional anchor resolution experiments"
+   },
+   {
+    "kind": "experiment",
+    "value": "CLS-EXP-25 to 29",
+    "context": "Depth-limited reference following experiments"
+   },
+   {
+    "kind": "experiment",
+    "value": "CLS-EXP-30 to 34",
+    "context": "Graph neural network experiments"
+   },
+   {
+    "kind": "experiment",
+    "value": "CLS-EXP-35 to 37",
+    "context": "Reference-type features experiments"
+   },
+   {
+    "kind": "experiment",
+    "value": "CLS-EXP-38 to 42",
+    "context": "Truncation and sliding-window experiments"
+   },
+   {
+    "kind": "experiment",
+    "value": "CLS-EXP-43 to 49",
+    "context": "Hierarchical model experiments"
+   },
+   {
+    "kind": "experiment",
+    "value": "CLS-EXP-50 to 60",
+    "context": "Quantisation, distillation and QAT experiments"
+   }
+  ],
+  "projects": [
+   {
+    "name": "RegDelta",
+    "start": "2023-10",
+    "end": "2024-09",
+    "status": "completed"
+   }
+  ],
+  "grants_or_subsidies": [],
+  "contracted_out_by_customer": []
+ }
+}

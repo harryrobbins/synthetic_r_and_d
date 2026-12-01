@@ -1,0 +1,21 @@
+# @id R11
+# @title Baseline does not describe the state of the art
+# @challenge Unoriginal
+# @severity 1
+# @usecase Q5
+# @legal DSIT Guidelines paras 6-9 (the advance is measured against overall knowledge in the field); AIF 'knowledge at the start' (SI 2023/813)
+# @ask A description of the state of knowledge in the field at the start (published work, available technology).
+# @explain The knowledge-at-start answer describes the company's own position or generic industry practice, so there is nothing to measure an advance against.
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+INSERT {
+  ?f a rdt:Finding ; rdt:rule <https://rdtax.example/id/rule/R11> ; rdt:aboutClaim ?cl ; rdt:message ?msg .
+  ?f rdt:aboutProject ?p ; rdt:evidence ?a .
+}
+WHERE {
+  ?cl rdt:claimId ?cid ; rdt:hasProject ?p . ?p rdt:hasAssessment ?a ; rdfs:label ?pl .
+  ?a rdt:baselineSpecificity "generic" . OPTIONAL { ?a rdt:baselineQuote ?q }
+  BIND(CONCAT("'", ?pl, "': baseline is generic", COALESCE(CONCAT(" - \"", ?q, "\""), "")) AS ?msg)
+  BIND(IRI(CONCAT("https://rdtax.example/id/finding/R11/", ?cid, "/", MD5(STR(?p)))) AS ?f)
+}

@@ -1,0 +1,68 @@
+{
+ "cache_id": "L019",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "e4de6bfd32c1879b",
+ "created": "2026-12-01T04:17:26+0000",
+ "seconds": 9.6,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Software & AI. Accounting period: 2024-01-01 to 2024-12-31.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Project CONCORD, privacy-preserving cross-carrier load consolidation\n[field_science_technology] Information security. Applied cryptography (secure multi-party computation), confidential computing in trusted execution environments, and measurement of information leakage in optimisation workloads. Combinatorial optimisation under restricted information was used as the test workload, not as a separate objective.\n[knowledge_at_start] Three families of prior approach, all measured in-house. - Generic MPC (secret sharing, garbled circuits): 41 min for 3 parties x 500 shipments (TLV-BM-001). Quadratic. Extrapolated to 5,000 shipments each: over 60 hours. - Deterministic and order-preserving encryption: fast, but inference attack recovered 71% of delivery locations to within 1 km (TLV-ATK-001). - Plain enclave solver: 1.4x plaintext runtime, but page-trace attack reconstructed 54% of shipment adjacency (TLV-ATK-003). No published protocol met all of: several thousand shipments per party, planning-window runtime, bounded leakage, malicious-party detection.\n[advance_sought] Reference protocol and implementation for 3 to 8 carriers, up to 5,000 shipments each. - Runtime under 20 min. - Leakage limited to a padded bucket-count function. - Malicious-party detection with abort, overhead under 2x semi-honest. - Plan quality within 5% of plaintext optimum (vehicle kilometres). Target is about 200x faster than the generic baseline with none of the leakage of property-preserving encryption.\n[uncertainties] - U1. Can bucketing plus padding prune at least 100x while keeping leakage inside a formally stated bound? Padding and pruning conflict. - U2. Can a data-dependent local-search solver run in an enclave without access-pattern leakage at a practical overhead? Literature suggested several hundred times (generic ORAM). - U3. Can active security be added for under 2x, given interaction with dummy padding? - U4. Does plan quality stay within 5% of plaintext optimum under these constraints? None was deducible from published sources.\n[work_to_overcome_uncertainties] Fourteen experiments, E-01 to E-14, January to December 2024. Resolution points: - U1: fixed grid failed leakage test (April); uniform padding gave 9.5x net pruning only (May); adaptive hierarchical buckets reached 140x within bound (28 June, TLV-BM-005). - U2 and U4: Path-ORAM 310x (August); oblivious neighbourhood evaluation 11x (August); fixed schedule 3.4x but 9.1% quality gap (September); adaptive batches 3.9x with 3.8% gap (20 September, TLV-BM-008). - U3: cut-and-choose 6.2x (October); batched MAC checks 1.7x (1 November, TLV-BM-010). Integrated result 13 December 2024: 8 parties x 5,000 shipments in 19 min 40 s (TLV-BM-012). Four externally provided workers contributed to E-01 to E-14 under the direction of the principal engineers; see section 5.8."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "TEoOa7H9KcyX3boPlqvd4Q4",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 1677,
+  "prompt_tokens": 1334,
+  "total_tokens": 3011,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1257,
+   "text_tokens": 420
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1334
+  }
+ },
+ "raw_content": "```json\n{\"projects\": [{\"index\": 0,\n  \"advance_type\": \"scientific_or_technological\",\n  \"advance_quote\": \"Reference protocol and implementation for 3 to 8 carriers, up to 5,000 shipments each. - Runtime under 20 min. - Leakage limited to a padded bucket-count function.\",\n  \"uncertainty_type\": \"technological\",\n  \"uncertainty_quote\": \"Can bucketing plus padding prune at least 100x while keeping leakage inside a formally stated bound? Padding and pruning conflict.\",\n  \"baseline_specificity\": \"specific\",\n  \"baseline_quote\": \"Three families of prior approach, all measured in-house. - Generic MPC (secret sharing, garbled circuits): 41 min for 3 parties x 500 shipments\",\n  \"systematic_evidence\": \"strong\",\n  \"systematic_quote\": \"Fourteen experiments, E-01 to E-14, January to December 2024. Resolution points: - U1: fixed grid failed leakage test (April); uniform padding gave 9.5x net pruning only\",\n  \"third_party_integration\": false,\n  \"third_party_quote\": null,\n  \"customer_directed\": false,\n  \"customer_quote\": null,\n  \"continues_after_resolution\": false,\n  \"after_resolution_quote\": null,\n  \"resources\": [{\"item\": \"Four externally provided workers\",\n                  \"category\": \"epw\",\n                  \"concern\": \"none\",\n                  \"quote\": \"Four externally provided workers contributed to E-01 to E-14 under the direction of the principal engineers; see section 5.8.\"}],\n  \"summary\": \"The project aims to develop a privacy-preserving combinatorial optimisation protocol for cross-carrier load consolidation using secure multi-party computation and trusted execution environments.\"}]}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "Reference protocol and implementation for 3 to 8 carriers, up to 5,000 shipments each. - Runtime under 20 min. - Leakage limited to a padded bucket-count function.",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "Can bucketing plus padding prune at least 100x while keeping leakage inside a formally stated bound? Padding and pruning conflict.",
+    "baseline_specificity": "specific",
+    "baseline_quote": "Three families of prior approach, all measured in-house. - Generic MPC (secret sharing, garbled circuits): 41 min for 3 parties x 500 shipments",
+    "systematic_evidence": "strong",
+    "systematic_quote": "Fourteen experiments, E-01 to E-14, January to December 2024. Resolution points: - U1: fixed grid failed leakage test (April); uniform padding gave 9.5x net pruning only",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "Four externally provided workers",
+      "category": "epw",
+      "concern": "none",
+      "quote": "Four externally provided workers contributed to E-01 to E-14 under the direction of the principal engineers; see section 5.8."
+     }
+    ],
+    "summary": "The project aims to develop a privacy-preserving combinatorial optimisation protocol for cross-carrier load consolidation using secure multi-party computation and trusted execution environments."
+   }
+  ]
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "cache_id": "N073",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "427ed04f0d4b72b3",
+ "created": "2026-12-01T04:15:11+0000",
+ "seconds": 15.3,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Software & AI. Accounting period: 2023-12-01 to 2024-11-30.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Adaptive Insider-Threat Detection with Self-Supervised Temporal Graphs\n[field_science_technology] Artificial intelligence and machine learning: self-supervised temporal graph representations for cyber-security anomaly detection with conformal calibration\n[knowledge_at_start] At project inception on 1 December 2023, we reproduced published baselines on an internal corpus of 42 million security events from 120 endpoints. Isolation Forest (Liu et al., 2008) achieved F1 0.71 with 18% false positives at a 5% analyst alert budget; One-Class SVM (Schölkopf et al., 2001) achieved F1 0.64 with 27% false positives; and a dense autoencoder (Hinton & Salakhutdinov, 2006) achieved F1 0.68. An LSTM sequence model reached F1 0.72 but imposed 11 s p95 latency, and its F1 fell by 23% after seven days under simulated concept drift. No public benchmark matched our enterprise telemetry distribution, label scarcity or adversarial behaviour. MITRE ATT&CK provided taxonomy but not calibrated detection thresholds. The state of the art accordingly gave no reliable route to high precision at low alert volume for low-prevalence insider threat.\n[advance_sought] The intended advance was a measurable capability gap: raise precision from the 0.71 baseline to at least 0.90 while sustaining recall of at least 0.60 at a 2% analyst alert budget; reduce false positives from 18% to no more than 4%; limit F1 degradation to 5% over a 30-day drift horizon through online adaptation; and hold p95 detection latency below 3 s at 50 million events per day. We also sought to bind model state and feature pipelines within a hardware secure enclave with no more than 10% throughput overhead, so that alerts remain attestable. We defined success on a held-out, time-separated corpus whose labels were adjudicated by two analysts. This target was not reported in the literature for comparable event volumes and adversary models.\n[uncertainties] A competent professional could not resolve three uncertainties from the published methods. First, we did not know whether a self-supervised contrastive objective on unlabelled telemetry could learn representations that separate low-prevalence insider threat from benign administrative activity; prior work reports conflicting results under class imbalance, and no benchmark matched our label scarcity. Second, conformal prediction offers calibrated alert scores only under exchangeability, so its validity under non-exchangeable concept drift in adversarial telemetry was uncertain. Third, it was unknown whether temporal graph attention could scale to 50 million daily events with model state and feature pipelines bound in a secure enclave; enclave attestation and memory constraints could impose latency penalties not documented for our architecture. The interactions between these factors were not predictable from first principles.\n[work_to_overcome_uncertainties] We started in December 2023 by assembling the corpus and reproducing the Isolation Forest baseline. In January 2024 we tested hypothesis H1, that a contrastive autoencoder would improve separation. That approach failed, yielding F1 0.62 and 22% false positives at the 5% budget. We pivoted in February to temporal graph attention. In March, H2 applied conformal calibration; false positives fell to 9% but recall dropped to 0.48. April’s enclave prototype imposed 17% overhead, so in May we reworked feature hashing and attestation batching. June produced F1 0.83. July’s drift simulation showed 14% degradation after 21 days; August added online adaptation. By September the hybrid self-supervised graph model with conformal calibration reached precision 0.91 and recall 0.66 at the 2% budget. October’s 30-day drift test still showed 8.7% degradation; November’s adaptive update reduced this to 4.8%. The target was met on 14 November 2024, when R&D stopped and productisation began."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "wEkOa8ibHrmDkdUP5-Ck8A4",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 2356,
+  "prompt_tokens": 1471,
+  "total_tokens": 3827,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1960,
+   "text_tokens": 396
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1471
+  }
+ },
+ "raw_content": "```json\n{\n  \"projects\": [\n    {\n      \"index\": 0,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"raise precision from the 0.71 baseline to at least 0.90 while sustaining recall of at least 0.60 at a 2% analyst alert budget\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"First, we did not know whether a self-supervised contrastive objective on unlabelled telemetry could learn representations that separate low-prevalence insider threat from benign administrative activity\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"Isolation Forest (Liu et al., 2008) achieved F1 0.71 with 18% false positives at a 5% analyst alert budget; One-Class SVM (Schölkopf et al., 2001) achieved F1 0.64\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"In January 2024 we tested hypothesis H1, that a contrastive autoencoder would improve separation. That approach failed, yielding F1 0.62 and 22% false positives\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [],\n      \"summary\": \"The project aims to develop a self-supervised temporal graph model with conformal calibration to detect insider threats with high precision under concept drift within a hardware secure enclave.\"\n    }\n  ]\n}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "raise precision from the 0.71 baseline to at least 0.90 while sustaining recall of at least 0.60 at a 2% analyst alert budget",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "First, we did not know whether a self-supervised contrastive objective on unlabelled telemetry could learn representations that separate low-prevalence insider threat from benign administrative activity",
+    "baseline_specificity": "specific",
+    "baseline_quote": "Isolation Forest (Liu et al., 2008) achieved F1 0.71 with 18% false positives at a 5% analyst alert budget; One-Class SVM (Schölkopf et al., 2001) achieved F1 0.64",
+    "systematic_evidence": "strong",
+    "systematic_quote": "In January 2024 we tested hypothesis H1, that a contrastive autoencoder would improve separation. That approach failed, yielding F1 0.62 and 22% false positives",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [],
+    "summary": "The project aims to develop a self-supervised temporal graph model with conformal calibration to detect insider threats with high precision under concept drift within a hardware secure enclave."
+   }
+  ]
+ }
+}

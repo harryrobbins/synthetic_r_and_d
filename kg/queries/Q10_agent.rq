@@ -1,0 +1,18 @@
+# @title Agent portfolio
+# @question Is the agent's portfolio templated or high-risk?
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+# The agent's other clients' claims with their findings, and this claim's shared-passage links.
+SELECT ?agent ?ocid ?ocompany ?nf ?high ?shared ?sharedWith WHERE {
+  $claim rdt:preparedBy ?ag . ?ag rdfs:label ?agent .
+  {
+    SELECT ?ag ?ocid ?ocompany (COUNT(DISTINCT ?f) AS ?nf) (COUNT(DISTINCT ?fh) AS ?high) WHERE {
+      ?oc rdt:preparedBy ?ag ; rdt:claimId ?ocid ; rdt:claimant/rdfs:label ?ocompany .
+      OPTIONAL { ?f rdt:aboutClaim ?oc }
+      OPTIONAL { ?fh rdt:aboutClaim ?oc ; rdt:rule/rdt:severity 3 }
+    } GROUP BY ?ag ?ocid ?ocompany
+  }
+  OPTIONAL { ?ln rdt:source $claim ; rdt:method ?m ; rdt:score ?shared ; rdt:target/rdt:claimId ?ocid . FILTER(STRSTARTS(?m, "shared-phrases")) BIND(?ocid AS ?sharedWith) }
+}
+ORDER BY DESC(?high) DESC(?nf)

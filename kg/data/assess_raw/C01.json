@@ -1,0 +1,80 @@
+{
+ "cache_id": "C01",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "c28f5f03ebfe6b27",
+ "created": "2026-12-01T04:12:52+0000",
+ "seconds": 11.0,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: not stated. Accounting period: 2024-04-01 to 2025-03-31.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: CVB-P1 \"LONGFLOW\"\n[field_science_technology] Biotechnology, specifically biochemical engineering and enzyme immobilisation for continuous-flow processing.\n[knowledge_at_start] Commercially available immobilised transaminases, typically attached to epoxy-methacrylate resins, lose 40 to 70% of their activity within 100 to 150 hours in packed-bed flow at 30 to 40 °C. The losses arise from leaching of the pyridoxal-5'-phosphate cofactor and from dissociation of the dimeric enzyme into inactive subunits. Published approaches improve stability but reduce initial activity by 50 to 60% and do not translate to rigid supports rated for pressures above 5 bar. The baseline is described in full in section 05.\n[advance_sought] A support chemistry combined with surface-lysine engineering of the enzyme, which keeps the dimer interface cross-linked and retains the cofactor in situ. The target is retained activity above 80% at 500 hours, with initial activity at least 70% of that of the free enzyme.\n[uncertainties] (1) Whether the surface lysine substitutions needed for oriented attachment would destabilise the dimer interface or alter the geometry of the active site. (2) Whether the cofactor could be retained without blocking the active site. (3) Whether a pore architecture compatible with high-pressure flow would allow sufficient enzyme loading without diffusion limitation.\n[work_to_overcome_uncertainties] Uncertainty (1) was addressed through a variant panel from April to July 2024, using size-exclusion chromatography with multi-angle light scattering to confirm dimer integrity, and circular dichroism and activity assays to check active-site geometry. Uncertainty (2) was tested through a polyethyleneimine co-immobilisation route, which the company abandoned in August 2024 because of a loss of selectivity. Uncertainty (3) was addressed by moving to a hierarchical silica support in October 2024. By March 2025 the company had demonstrated 612 hours of continuous flow at 83% retained activity, and initial activity of 74% of free enzyme. Two of the three uncertainties are partly resolved. A scale-up uncertainty remains open into the financial year ending 31 March 2026. From 1 April 2024 to 31 March 2025, continuing feasibility work carried out in the previous period.\n\n### Project 1: CVB-P2 \"PREDICTA\"\n[field_science_technology] Computational biology, specifically predictive modelling of enzyme activity after immobilisation.\n[knowledge_at_start] Structure-prediction and docking tools predict the structure of a free enzyme, but no validated method exists for predicting the activity an enzyme retains after covalent multipoint attachment. Practitioners screen empirically, which is slow and costly when a panel contains hundreds of variants.\n[advance_sought] A surrogate model trained on the company's own dataset of 340 immobilisation experiments, combined with coarse-grained molecular dynamics describing surface accessibility. The target is a Spearman rank correlation coefficient above 0.6 on held-out variants.\n[uncertainties] (1) Whether a coarse-grained surface-accessibility signal carries sufficient information to predict retained activity. (2) Whether the dataset is large enough to train a model that generalises to new variants.\n[work_to_overcome_uncertainties] The model was trained and evaluated between June 2024 and February 2025. On a held-out set of variants the correlation was 0.52. The model is useful for pruning large variant panels before wet-laboratory work, but it did not meet the 0.6 target. The company has concluded that the coarse-grained signal carries useful information, but that the dataset is not yet large enough to resolve the second uncertainty. The project continues into the following period. From 1 April 2024 to 31 March 2025."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "OUkOa-nDHJio28oP4eLUoQc",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 1771,
+  "prompt_tokens": 1446,
+  "total_tokens": 3217,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1132,
+   "text_tokens": 639
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1446
+  }
+ },
+ "raw_content": "```json\n{\n  \"projects\": [\n    {\n      \"index\": 0,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"A support chemistry combined with surface-lysine engineering of the enzyme, which keeps the dimer interface cross-linked and retains the cofactor in situ.\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"Whether the surface lysine substitutions needed for oriented attachment would destabilise the dimer interface or alter the geometry of the active site.\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"Commercially available immobilised transaminases, typically attached to epoxy-methacrylate resins, lose 40 to 70% of their activity within 100 to 150 hours\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"addressed through a variant panel from April to July 2024, using size-exclusion chromatography with multi-angle light scattering to confirm dimer integrity\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [],\n      \"summary\": \"The project seeks to develop an engineered enzyme and support chemistry to achieve high stability and activity retention during continuous-flow processing.\"\n    },\n    {\n      \"index\": 1,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"A surrogate model trained on the company's own dataset of 340 immobilisation experiments, combined with coarse-grained molecular dynamics describing surface accessibility.\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"Whether a coarse-grained surface-accessibility signal carries sufficient information to predict retained activity.\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"no validated method exists for predicting the activity an enzyme retains after covalent multipoint attachment. Practitioners screen empirically\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"The model was trained and evaluated between June 2024 and February 2025. On a held-out set of variants the correlation was 0.52.\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [],\n      \"summary\": \"The project aims to develop a predictive surrogate model combining experimental data and molecular dynamics to forecast enzyme activity following covalent immobilisation.\"\n    }\n  ]\n}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "A support chemistry combined with surface-lysine engineering of the enzyme, which keeps the dimer interface cross-linked and retains the cofactor in situ.",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "Whether the surface lysine substitutions needed for oriented attachment would destabilise the dimer interface or alter the geometry of the active site.",
+    "baseline_specificity": "specific",
+    "baseline_quote": "Commercially available immobilised transaminases, typically attached to epoxy-methacrylate resins, lose 40 to 70% of their activity within 100 to 150 hours",
+    "systematic_evidence": "strong",
+    "systematic_quote": "addressed through a variant panel from April to July 2024, using size-exclusion chromatography with multi-angle light scattering to confirm dimer integrity",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [],
+    "summary": "The project seeks to develop an engineered enzyme and support chemistry to achieve high stability and activity retention during continuous-flow processing."
+   },
+   {
+    "index": 1,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "A surrogate model trained on the company's own dataset of 340 immobilisation experiments, combined with coarse-grained molecular dynamics describing surface accessibility.",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "Whether a coarse-grained surface-accessibility signal carries sufficient information to predict retained activity.",
+    "baseline_specificity": "specific",
+    "baseline_quote": "no validated method exists for predicting the activity an enzyme retains after covalent multipoint attachment. Practitioners screen empirically",
+    "systematic_evidence": "strong",
+    "systematic_quote": "The model was trained and evaluated between June 2024 and February 2025. On a held-out set of variants the correlation was 0.52.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [],
+    "summary": "The project aims to develop a predictive surrogate model combining experimental data and molecular dynamics to forecast enzyme activity following covalent immobilisation."
+   }
+  ]
+ }
+}

@@ -1,0 +1,22 @@
+# @id R27
+# @title Amended claim multiplies a cost category
+# @challenge InflatedCosts
+# @severity 3
+# @usecase Q9
+# @legal CTA 2009 ss.1125-1126ZA (consumables, software, data and cloud must be used directly in the R&D)
+# @ask Invoices for the increased category and how they relate to the R&D.
+# @explain A non-staff category at least doubled between versions. Look for a matching new explanation in the text; if there is none, ask for invoices and the apportionment.
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+INSERT {
+  ?f a rdt:Finding ; rdt:rule <https://rdtax.example/id/rule/R27> ; rdt:aboutClaim ?cl ; rdt:message ?msg .
+  ?f rdt:evidence ?d ; rdt:relatedClaim ?o ; rdt:valueAtStake ?inc .
+}
+WHERE {
+  ?cl rdt:claimId ?cid ; rdt:supersedes ?o ; rdt:hasCostChange ?d . ?d rdt:category ?c ; rdt:before ?b ; rdt:after ?a .
+  FILTER(?c NOT IN ("staffing_costs") && ?b > 0 && ?a / ?b >= 2.0)
+  ?o rdt:claimId ?oid . BIND(?a - ?b AS ?inc)
+  BIND(CONCAT(REPLACE(?c, "_", " "), ": £", STR(xsd:integer(?b)), " in ", ?oid, " to £", STR(xsd:integer(?a)), " (x", STR(ROUND(?a / ?b * 10) / 10), ").") AS ?msg)
+  BIND(IRI(CONCAT("https://rdtax.example/id/finding/R27/", ?cid, "/", MD5(STR(?d)))) AS ?f)
+}

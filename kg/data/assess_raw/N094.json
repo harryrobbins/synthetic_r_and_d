@@ -1,0 +1,61 @@
+{
+ "cache_id": "N094",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "32585bd721ad1247",
+ "created": "2026-12-01T04:16:10+0000",
+ "seconds": 35.5,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Advanced manufacturing. Accounting period: 2024-06-01 to 2025-05-31.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Closed-loop melt-pool control for thin-wall conformal cooling channels\n[field_science_technology] Laser powder bed fusion process metrology: coaxial two-colour pyrometry, high-speed photodiode sensing and reduced-order thermal modelling for closed-loop control\n[knowledge_at_start] At the commencement of the project on 3 June 2024, in-process monitoring of laser powder bed fusion (LPBF) rested on thermographic imaging calibrated to ASTM E1933, which delivers temperature accuracy of approximately ±2% yet cannot resolve features finer than 100 µm once scan speed exceeds 0.8 m·s⁻¹, and on acoustic-emission classification reported in NDT&E International (2021) at 85% accuracy for lack-of-fusion porosity on coupon-scale builds, falling away markedly on production-scale geometry. The company's baseline capability was post-build computed tomography (CT) at 25 µm voxel resolution, which detected porosity above 100 µm only after a 36-hour inspection cycle and permitted no correction during the build. Harnwell held no in-house melt-pool sensing, no reduced-order thermal model fast enough for layer-time computation, and no mechanism for altering laser parameters mid-build. The response of the machine's OEM pyrometer above 1.0 m·s⁻¹ on 0.4 mm sections of the proprietary tool steel was absent from the literature and was not disclosed by the machine supplier.\n[advance_sought] The advance sought was a closed-loop capability that detects and corrects lack-of-fusion porosity of 80 µm or greater during LPBF of 0.4 mm conformal cooling walls at a scan speed of 1.2 m·s⁻¹, within a 45-second layer time for a 200 mm tall insert. Detection rate was to reach 92% with false positives below 8%, and corrected builds were to show a porosity area fraction of 0.1% or less against an uncorrected baseline of 0.8%, with no keyhole porosity introduced and distortion held under 50 µm. No published method at commencement closed the loop at these wall thicknesses and speeds: the 100 µm resolution floor of calibrated thermography sits above the 80 µm target, and no reported inversion of a thermal model had completed inside a production layer time. The advance was to be evidenced by CT comparison of corrected and uncorrected builds of identical geometry across three consecutive builds meeting the porosity and dimensional criteria.\n[uncertainties] It could not be determined in advance whether the melt-pool radiance captured by the OEM pyrometer at 10 kHz and a coaxial photodiode at 50 kHz carried enough information to separate an 80 µm lack-of-fusion defect at 1.2 m·s⁻¹ from powder-bed noise. Published signal-to-noise analyses for comparable sensors stopped below 0.9 m·s⁻¹ and at wall thicknesses of 1 mm or more, so behaviour at the target condition could not be inferred; whether plume and spatter would saturate the photodiode, or whether the thermal signature of a defect would survive the stochastic variation of the bed, could only be settled by experiment. A second uncertainty was whether a reduced-order thermo-mechanical model could be inverted within 45 seconds on the available hardware, published finite-element inversions of comparable fidelity requiring several minutes per layer. It was further unknown whether correction by local reduction of volumetric energy density would avoid keyhole mode in a 0.4 mm wall, where the process window is narrow, and whether repeated corrections would accumulate residual stress beyond the 50 µm distortion limit.\n[work_to_overcome_uncertainties] Work opened on 10 June 2024 with H1, that a 50 kHz coaxial photodiode would register lack-of-fusion porosity as an 8% fall in mean radiance. Coupons of 20×20×10 mm with seeded 100 µm pores gave a 2.1% fall (SD 1.4%), and H1 was rejected on 19 July 2024. H2, wavelet-transform feature extraction, ran from 22 July to 16 August 2024 and reached 76% accuracy over 40 coupons, short of the 92% target. H3 substituted a two-colour pyrometer with a 60 µm spot; on 9 September 2024 it recorded SNR of 14:1 at 1.2 m·s⁻¹ and detected 90 µm pores at 88%. A moving-source analytic reduced-order model built between 30 September and 8 November 2024 overran the layer time by a factor of 2.3; a look-up surrogate trained on 1,200 simulated layers, implemented from 11 November to 6 December 2024, brought inversion to 28 seconds. A correction trial on 13 January 2025 induced keyhole porosity in 3 of 12 samples, so energy reduction was capped at 12% and a dwell-time adjustment added. Corrected builds between 17 and 28 March 2025 achieved 94% detection, 6% false positives, a 0.07% porosity area fraction and 31 µm distortion. R&D closed on 28 March 2025; qualification and production commissioning followed as routine work."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "5kkOa_nDOYilkdUP1pPC0Qo",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 5295,
+  "prompt_tokens": 1790,
+  "total_tokens": 7085,
+  "completion_tokens_details": {
+   "reasoning_tokens": 4902,
+   "text_tokens": 393
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1790
+  }
+ },
+ "raw_content": "```json\n{\n  \"projects\": [\n    {\n      \"index\": 0,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"The advance sought was a closed-loop capability that detects and corrects lack-of-fusion porosity of 80 µm or greater during LPBF of 0.4 mm conformal cooling walls\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"It could not be determined in advance whether the melt-pool radiance captured by the OEM pyrometer at 10 kHz and a coaxial photodiode at 50 kHz carried enough information\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"in-process monitoring of laser powder bed fusion (LPBF) rested on thermographic imaging calibrated to ASTM E1933, which delivers temperature accuracy of approximately ±2%\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"Work opened on 10 June 2024 with H1, that a 50 kHz coaxial photodiode would register lack-of-fusion porosity as an 8% fall in mean radiance.\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [],\n      \"summary\": \"The project aims to develop an in-process closed-loop pyrometric and photodiode control system to detect and correct sub-100 µm porosity in thin-walled LPBF components during high-speed laser scanning.\"\n    }\n  ]\n}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "The advance sought was a closed-loop capability that detects and corrects lack-of-fusion porosity of 80 µm or greater during LPBF of 0.4 mm conformal cooling walls",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "It could not be determined in advance whether the melt-pool radiance captured by the OEM pyrometer at 10 kHz and a coaxial photodiode at 50 kHz carried enough information",
+    "baseline_specificity": "specific",
+    "baseline_quote": "in-process monitoring of laser powder bed fusion (LPBF) rested on thermographic imaging calibrated to ASTM E1933, which delivers temperature accuracy of approximately ±2%",
+    "systematic_evidence": "strong",
+    "systematic_quote": "Work opened on 10 June 2024 with H1, that a 50 kHz coaxial photodiode would register lack-of-fusion porosity as an 8% fall in mean radiance.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [],
+    "summary": "The project aims to develop an in-process closed-loop pyrometric and photodiode control system to detect and correct sub-100 µm porosity in thin-walled LPBF components during high-speed laser scanning."
+   }
+  ]
+ }
+}

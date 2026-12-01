@@ -1,0 +1,61 @@
+{
+ "cache_id": "L016v2",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "8b6e43f34d103a28",
+ "created": "2026-12-01T04:17:11+0000",
+ "seconds": 10.8,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Energy & clean tech. Accounting period: 2024-09-01 to 2025-08-31.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: ZIFLOW – dendrite-free zinc deposition at high current density in an alkaline zinc-iron flow cell\n[field_science_technology] Electrochemistry, covering electrodeposition and electrochemical energy storage in alkaline zinc-iron redox flow cells.\n[knowledge_at_start] As at 2 September 2024, the published position was this. (1) Alkaline zinc-iron flow cells manage 80 to 160 mA/cm² only with polybenzimidazole-type membranes, and at areal zinc capacities under roughly 40 mAh/cm². (2) Cells built with cheap microporous separators are reported to fail through dendrite penetration above about 40 to 50 mA/cm² once areal capacity exceeds 50 to 60 mAh/cm². (3) Polyethylene glycol and quaternary ammonium additives smooth deposits at low loading, but how they behave with ferricyanide over hundreds of cycles is not documented. (4) Pulse and pulse-reverse charging has been reported for zinc-air and zinc-nickel systems below roughly 20 mAh/cm², not for flow cells with thick carbon felt. (5) No source brings together a commodity separator, 100 mA/cm² and 80 mAh/cm². The company's own earlier cell ran to about 40 mA/cm².\n[advance_sought] A 100 cm² zinc-iron flow cell built with a commodity polyolefin separator, running at 100 mA/cm² and 80 mAh/cm² for at least 500 cycles, with coulombic efficiency of at least 98 per cent and no dendritic short-circuit. The advance is a charging method, additive package and electrode structure, none of them available from published knowledge, that keep the zinc deposit compact at this loading. It would widen the operating window of low-cost-separator zinc-iron cells by a factor of two or more in current density, and cut separator cost by over half.\n[uncertainties] (1) Whether any pulse-reverse waveform keeps the deposit compact at 80 mAh/cm² without pushing coulombic efficiency below 98 per cent through the stripping step; published work stops at loadings below 20 mAh/cm². (2) Whether organic additives stay effective over several hundred cycles in the presence of ferricyanide crossover. (3) How current and zinc spread through a 6 mm carbon felt when additives are present; the hydrogen evolution kinetics needed to parameterise a model are unpublished. (4) Whether a microporous separator can resist zincate crossover and zinc penetration for 500 cycles under a compact but heavy deposit.\n[work_to_overcome_uncertainties] (1) A baseline cell failed after 14 cycles at 60 mA/cm² (8 October 2024). (2) Additive screening in half cells picked out a two-component package, fixed on 20 December 2024; polymer replenishment proved necessary. (3) A model fitted to measured kinetics was checked against sectioned felt (February 2025). A direct-current cell with additives failed at cycle 61 (4 February 2025). (4) A factorial series of 27 waveforms identified 8 s forward, 0.4 s reverse at 12 per cent (March 2025). (5) A two-layer felt shifted deposition away from the separator face (April 2025). (6) Cell A reached 540 cycles at 80 mA/cm² (1 July 2025). Cell B reached 310 cycles at 100 mA/cm² before a localised short (29 July 2025). Post-mortem report 22 August 2025."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "PEoOa8C-H9HmnsEP8JOHwQc",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 1598,
+  "prompt_tokens": 1404,
+  "total_tokens": 3002,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1224,
+   "text_tokens": 374
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1404
+  }
+ },
+ "raw_content": "```json\n{\n  \"projects\": [\n    {\n      \"index\": 0,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"The advance is a charging method, additive package and electrode structure, none of them available from published knowledge, that keep the zinc deposit compact at this loading.\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"Whether any pulse-reverse waveform keeps the deposit compact at 80 mAh/cm² without pushing coulombic efficiency below 98 per cent through the stripping step\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"Alkaline zinc-iron flow cells manage 80 to 160 mA/cm² only with polybenzimidazole-type membranes, and at areal zinc capacities under roughly 40 mAh/cm².\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"A factorial series of 27 waveforms identified 8 s forward, 0.4 s reverse at 12 per cent (March 2025).\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [],\n      \"summary\": \"The project aims to develop a charging method, additive formulation, and electrode structure to achieve dendrite-free zinc deposition at high current density using low-cost polyolefin separators in alkaline zinc-iron flow cells.\"\n    }\n  ]\n}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "The advance is a charging method, additive package and electrode structure, none of them available from published knowledge, that keep the zinc deposit compact at this loading.",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "Whether any pulse-reverse waveform keeps the deposit compact at 80 mAh/cm² without pushing coulombic efficiency below 98 per cent through the stripping step",
+    "baseline_specificity": "specific",
+    "baseline_quote": "Alkaline zinc-iron flow cells manage 80 to 160 mA/cm² only with polybenzimidazole-type membranes, and at areal zinc capacities under roughly 40 mAh/cm².",
+    "systematic_evidence": "strong",
+    "systematic_quote": "A factorial series of 27 waveforms identified 8 s forward, 0.4 s reverse at 12 per cent (March 2025).",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [],
+    "summary": "The project aims to develop a charging method, additive formulation, and electrode structure to achieve dendrite-free zinc deposition at high current density using low-cost polyolefin separators in alkaline zinc-iron flow cells."
+   }
+  ]
+ }
+}

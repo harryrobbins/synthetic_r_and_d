@@ -1,0 +1,21 @@
+# @id R14
+# @title The narrative describes a cost the rules exclude
+# @challenge IneligibleCosts
+# @severity 3
+# @usecase Q6
+# @legal CTA 2009 ss.1123-1126A (qualifying categories); s.1126A (consumables transferred for consideration); s.1138A (overseas); capital expenditure is not deductible (s.1042B(3)(a); research and development allowances under CAA 2001 s.439 instead); dividends are not "earnings ... paid because of the employment" under s.1123(2) (an inference from the statute; CIRD is silent)
+# @ask The cost lines for the quoted item, and why it qualifies (or a corrected claim).
+# @explain A resource named in the AIF text is described as production or live service, goods sold to customers, overseas work, a capital asset, dividends, or general business software. If its cost is in the claim, it should come out.
+PREFIX rdt: <https://rdtax.example/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+INSERT {
+  ?f a rdt:Finding ; rdt:rule <https://rdtax.example/id/rule/R14> ; rdt:aboutClaim ?cl ; rdt:message ?msg .
+  ?f rdt:aboutProject ?p ; rdt:evidence ?r .
+}
+WHERE {
+  ?cl rdt:claimId ?cid ; rdt:hasProject ?p . ?p rdt:mentionsResource ?r ; rdfs:label ?pl .
+  ?r rdt:concern ?c ; rdt:item ?it ; rdt:quote ?q . FILTER(?c != "none")
+  BIND(CONCAT("'", ?pl, "': ", ?it, " (", REPLACE(?c, "_", " "), ") - \"", ?q, "\"") AS ?msg)
+  BIND(IRI(CONCAT("https://rdtax.example/id/finding/R14/", ?cid, "/", MD5(STR(?r)))) AS ?f)
+}

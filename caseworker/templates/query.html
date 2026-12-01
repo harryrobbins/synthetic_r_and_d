@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Query the graph{% endblock %}
+{% block content %}
+<h1 class="govuk-heading-xl">Query the knowledge graph</h1>
+<p class="govuk-body-l">Ask your own question in SPARQL. Start from one of the ten caseworker queries, or an example below.</p>
+<div class="govuk-inset-text" id="sparql-offline">The live console needs the local server: run <code>uv run kg/serve.py</code> and open <code>http://127.0.0.1:8768/query.html</code>. Opened from disk, this page can only show the queries.</div>
+<div class="govuk-form-group">
+  <label class="govuk-label govuk-label--s" for="q-example">Example</label>
+  <select class="govuk-select" id="q-example">
+    <option value="ex1">Companies sharing a director, address or bank account</option>
+    <option value="ex2">People claimed above 100% across companies</option>
+    <option value="ex3">Rules by number of returns flagged</option>
+    <option value="ex4">Projects claimed in 3 or more years with their baseline repetition</option>
+    <option value="ex5">Agents ranked by share of returns with a high finding</option>
+    {% for k, q in queries|dictsort %}<option value="{{ k }}">{{ k }}: {{ q.title }}</option>{% endfor %}
+  </select>
+</div>
+<div class="govuk-form-group">
+  <label class="govuk-label govuk-label--s" for="q-text">SPARQL (use <code>$claim</code> for a case, e.g. set it below)</label>
+  <textarea class="govuk-textarea app-code" id="q-text" rows="14" spellcheck="false"></textarea>
+</div>
+<div class="govuk-form-group"><label class="govuk-label govuk-label--s" for="q-claim">$claim</label><input class="govuk-input govuk-input--width-10" id="q-claim" value="C09"></div>
+<button class="govuk-button" id="q-run" type="button">Run query</button>
+<p class="govuk-body-s" id="q-status" aria-live="polite"></p>
+<div id="q-result" class="app-scroll"></div>
+<script type="application/json" id="q-library">{{ {'queries': queries} | tojson | safe }}</script>
+{% endblock %}
+{% block scripts %}<script>App.queryPage();</script>{% endblock %}

@@ -1,0 +1,74 @@
+{
+ "cache_id": "N050",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "3dba040bce557132",
+ "created": "2026-12-01T04:14:19+0000",
+ "seconds": 8.2,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Software & AI. Accounting period: 2024-08-01 to 2025-07-31.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Mentara Adaptive Engine Distributed Architecture Programme\n[field_science_technology] Distributed systems architecture for a cloud-hosted adaptive learning and automated assessment engine\n[knowledge_at_start] At the start of the programme in August 2024, the Mentara platform was built around a single-region service model that could not deliver the seamless, personalised experience schools were asking for. No solution on the market offered the combination of adaptive learning, automated marking and speech assessment at the scale and responsiveness we needed, so we had to build it ourselves. Our existing infrastructure handled modest cohorts but we knew it would not support the cutting-edge, AI-powered personalisation we had planned. We had not previously operated a distributed system of this complexity, and the team's knowledge of multi-region orchestration and low-latency model serving was limited at the outset. We reviewed the general state of cloud-native practice and formed a view that a bespoke distributed engine was the right direction, giving us a platform we could grow with and a clear route to the innovative learner experience we wanted to bring to market.\n[advance_sought] We set out to build a cutting-edge, AI-powered adaptive engine that would scale seamlessly across regions and deliver real-time personalisation and automated feedback to learners. The advance we sought was a step change in the responsiveness and reliability of the Mentara platform, moving from a single-region deployment to a resilient distributed architecture capable of serving large cohorts of schools concurrently. We wanted the engine to adapt learning pathways dynamically, mark work automatically with high confidence and assess spoken responses, all within a seamless user experience. As part of the programme we would stand up production hosting for live customers across multiple regions, treating that operational build-out as a natural extension of the development work and a key way of proving the architecture under real load. Delivering this would give us a platform that no competitor could readily match and would open up the larger school groups and multi-academy trusts we had been targeting.\n[uncertainties] At the outset it was genuinely uncertain whether we could pull off a distributed adaptive engine of this kind. We did not know whether the architecture could be made to perform consistently across regions, whether the automated marking and speech assessment components could be integrated without degrading the learner experience, or how much engineering effort the whole thing would take. There was significant commercial uncertainty too: school budgets are tight and procurement cycles are long, so we could not be sure the market would adopt the new platform quickly enough to justify the investment. We were also unsure whether the team could deliver within the window we had set ourselves, given our limited prior experience of distributed systems at this scale. Balancing the technical ambition against the time and cost of the programme was a constant challenge, and we recognised that a misstep could set the product back considerably.\n[work_to_overcome_uncertainties] We tackled these uncertainties through an iterative development programme running from August 2024 through to the end of the period. The team worked in short sprints, prototyping distributed components, testing the adaptive engine against real learner data and refining the automated marking and speech assessment pipelines. We stood up production hosting for live customers across multiple regions as part of the work, using those deployments to observe the platform under genuine load and to feed what we learned back into the architecture. Each iteration helped us resolve open questions about performance and integration, and we adjusted the design as we went. We also spent time engaging with schools and academy groups to understand adoption barriers and shape the commercial approach. Work continued throughout the period, with the team progressively hardening the platform and expanding the live hosting footprint, and we remain confident the programme will deliver the innovative, seamless experience we set out to achieve."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "kkkOa-enNvfaxs0P6ampIA",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 1167,
+  "prompt_tokens": 1346,
+  "total_tokens": 2513,
+  "completion_tokens_details": {
+   "reasoning_tokens": 715,
+   "text_tokens": 452
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1346
+  }
+ },
+ "raw_content": "```json\n{\"projects\": [{\"index\": 0,\n  \"advance_type\": \"commercial_or_product\",\n  \"advance_quote\": \"The advance we sought was a step change in the responsiveness and reliability of the Mentara platform, moving from a single-region deployment to a resilient distributed architecture\",\n  \"uncertainty_type\": \"commercial_time_or_budget\",\n  \"uncertainty_quote\": \"There was significant commercial uncertainty too: school budgets are tight and procurement cycles are long, so we could not be sure the market would adopt the new platform\",\n  \"baseline_specificity\": \"generic\",\n  \"baseline_quote\": \"We had not previously operated a distributed system of this complexity, and the team's knowledge of multi-region orchestration and low-latency model serving was limited at the outset.\",\n  \"systematic_evidence\": \"some\",\n  \"systematic_quote\": \"The team worked in short sprints, prototyping distributed components, testing the adaptive engine against real learner data and refining the automated marking and speech assessment pipelines.\",\n  \"third_party_integration\": false,\n  \"third_party_quote\": null,\n  \"customer_directed\": false,\n  \"customer_quote\": null,\n  \"continues_after_resolution\": true,\n  \"after_resolution_quote\": \"We stood up production hosting for live customers across multiple regions as part of the work, using those deployments to observe the platform under genuine load\",\n  \"resources\": [\n    {\"item\": \"Production multi-region hosting\", \"category\": \"data_cloud\", \"concern\": \"production_or_live\", \"quote\": \"We stood up production hosting for live customers across multiple regions as part of the work\"},\n    {\"item\": \"Internal engineering team\", \"category\": \"staff\", \"concern\": \"none\", \"quote\": \"The team worked in short sprints, prototyping distributed components, testing the adaptive engine against real learner data\"}\n  ],\n  \"summary\": \"The project attempts to transition an adaptive educational platform to a multi-region distributed cloud architecture to support larger user cohorts.\"}]}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "commercial_or_product",
+    "advance_quote": "The advance we sought was a step change in the responsiveness and reliability of the Mentara platform, moving from a single-region deployment to a resilient distributed architecture",
+    "uncertainty_type": "commercial_time_or_budget",
+    "uncertainty_quote": "There was significant commercial uncertainty too: school budgets are tight and procurement cycles are long, so we could not be sure the market would adopt the new platform",
+    "baseline_specificity": "generic",
+    "baseline_quote": "We had not previously operated a distributed system of this complexity, and the team's knowledge of multi-region orchestration and low-latency model serving was limited at the outset.",
+    "systematic_evidence": "some",
+    "systematic_quote": "The team worked in short sprints, prototyping distributed components, testing the adaptive engine against real learner data and refining the automated marking and speech assessment pipelines.",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": true,
+    "after_resolution_quote": "We stood up production hosting for live customers across multiple regions as part of the work, using those deployments to observe the platform under genuine load",
+    "resources": [
+     {
+      "item": "Production multi-region hosting",
+      "category": "data_cloud",
+      "concern": "production_or_live",
+      "quote": "We stood up production hosting for live customers across multiple regions as part of the work"
+     },
+     {
+      "item": "Internal engineering team",
+      "category": "staff",
+      "concern": "none",
+      "quote": "The team worked in short sprints, prototyping distributed components, testing the adaptive engine against real learner data"
+     }
+    ],
+    "summary": "The project attempts to transition an adaptive educational platform to a multi-region distributed cloud architecture to support larger user cohorts."
+   }
+  ]
+ }
+}

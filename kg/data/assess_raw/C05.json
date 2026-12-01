@@ -1,0 +1,100 @@
+{
+ "cache_id": "C05",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "0459571b58371e39",
+ "created": "2026-12-01T04:12:55+0000",
+ "seconds": 14.3,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: not stated. Accounting period: 2024-08-01 to 2025-07-31.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Hallam Road deep basement: innovative retaining solution in challenging ground conditions\n[field_science_technology] Civil and structural engineering, specifically ground engineering, temporary works and deep basement construction.\n[knowledge_at_start] The baseline was the Company's established practice for basement retention in comparable urban terraced sites, together with the general industry practice understood by experienced groundworks teams at the time the project was scoped. Existing practice was not able to give confidence about the performance of the retaining wall in the ground conditions found at Hallam Road.\n[advance_sought] The Company sought to advance its enhanced capability in deep basement construction. In particular, the Company sought a retaining solution for a two-storey basement beneath a Victorian terrace that could be built safely within a high water table and made ground, while keeping movement of the adjacent party wall within acceptable limits.\n[uncertainties] The principal uncertainties were whether the adjacent party wall would remain stable during excavation, and the nature of the unknown ground conditions beneath and around the excavation. Neither could be readily deduced by a competent professional from desk study information, and both bore directly on the design and sequencing of the temporary works.\n[work_to_overcome_uncertainties] Throughout the claim period the Company sought to achieve an appreciable improvement in the overall knowledge and capability in its field, resolving uncertainties that could not be readily deduced by a competent professional working in the field, in accordance with paragraphs 3, 6 and 13 of the DSIT Guidelines. The Company installed an inclinometer and groundwater monitoring array before excavation, took baseline readings, and set amber and red movement triggers. Designs and temporary works were iteratively developed, tested against defined success criteria, and refined based on observed performance. Each propping stage was reviewed against the monitoring record before the next excavation stage was released.\n\n### Project 1: Digital transformation of site operations\n[field_science_technology] Information and communications technology, specifically construction information systems, site data capture and building information modelling.\n[knowledge_at_start] The baseline was the Company's existing paper-based site diary, photographic records and manual survey practice, together with the typical practice of groundworks contractors of the Company's size at the time the project began.\n[advance_sought] The Company sought to advance its capability to manage site information digitally by integrating a cloud-based site diary application, drone survey capture and a BIM viewer into a single site information flow. The aim was an improvement in the accuracy, timeliness and retrievability of site records across concurrent groundworks projects.\n[uncertainties] The principal technological uncertainty was whether site teams would adopt the technology in daily use, given the varied working patterns, mixed device access and limited digital experience across the operative workforce. Whether the integrated data flow would function reliably on remote sites with limited connectivity was also uncertain.\n[work_to_overcome_uncertainties] Designs and workflows were iteratively developed, tested against defined success criteria, and refined based on observed performance. Pilot use on Hallam Road and two further sites was reviewed at fixed intervals, and changes to the configuration and training were recorded in the project log."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "OUkOa6eaIubsxs0P9JSdqQw",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 2100,
+  "prompt_tokens": 1235,
+  "total_tokens": 3335,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1183,
+   "text_tokens": 917
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1235
+  }
+ },
+ "raw_content": "```json\n{\n  \"projects\": [\n    {\n      \"index\": 0,\n      \"advance_type\": \"commercial_or_product\",\n      \"advance_quote\": \"The Company sought to advance its enhanced capability in deep basement construction. In particular, the Company sought a retaining solution for a two-storey basement beneath a Victorian terrace\",\n      \"uncertainty_type\": \"routine_engineering\",\n      \"uncertainty_quote\": \"The principal uncertainties were whether the adjacent party wall would remain stable during excavation, and the nature of the unknown ground conditions beneath and around the excavation.\",\n      \"baseline_specificity\": \"generic\",\n      \"baseline_quote\": \"The baseline was the Company's established practice for basement retention in comparable urban terraced sites, together with the general industry practice understood by experienced groundworks teams\",\n      \"systematic_evidence\": \"some\",\n      \"systematic_quote\": \"The Company installed an inclinometer and groundwater monitoring array before excavation, took baseline readings, and set amber and red movement triggers. Designs and temporary works were iteratively developed\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [\n        {\n          \"item\": \"Inclinometer and groundwater monitoring array\",\n          \"category\": \"equipment\",\n          \"concern\": \"none\",\n          \"quote\": \"The Company installed an inclinometer and groundwater monitoring array before excavation, took baseline readings, and set amber and red movement triggers.\"\n        }\n      ],\n      \"summary\": \"The project aimed to design and implement a safe temporary works and retaining solution for a two-storey basement excavation under an existing Victorian terrace in challenging ground conditions.\"\n    },\n    {\n      \"index\": 1,\n      \"advance_type\": \"commercial_or_product\",\n      \"advance_quote\": \"The Company sought to advance its capability to manage site information digitally by integrating a cloud-based site diary application, drone survey capture and a BIM viewer into a single site information flow.\",\n      \"uncertainty_type\": \"commercial_time_or_budget\",\n      \"uncertainty_quote\": \"The principal technological uncertainty was whether site teams would adopt the technology in daily use, given the varied working patterns, mixed device access and limited digital experience across the operative workforce.\",\n      \"baseline_specificity\": \"generic\",\n      \"baseline_quote\": \"The baseline was the Company's existing paper-based site diary, photographic records and manual survey practice, together with the typical practice of groundworks contractors of the Company's size\",\n      \"systematic_evidence\": \"some\",\n      \"systematic_quote\": \"Designs and workflows were iteratively developed, tested against defined success criteria, and refined based on observed performance. Pilot use on Hallam Road and two further sites was reviewed\",\n      \"third_party_integration\": true,\n      \"third_party_quote\": \"integrating a cloud-based site diary application, drone survey capture and a BIM viewer into a single site information flow.\",\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [\n        {\n          \"item\": \"Cloud-based site diary application\",\n          \"category\": \"software\",\n          \"concern\": \"general_business_software\",\n          \"quote\": \"integrating a cloud-based site diary application, drone survey capture and a BIM viewer into a single site information flow.\"\n        },\n        {\n          \"item\": \"BIM viewer\",\n          \"category\": \"software\",\n          \"concern\": \"general_business_software\",\n          \"quote\": \"integrating a cloud-based site diary application, drone survey capture and a BIM viewer into a single site information flow.\"\n        }\n      ],\n      \"summary\": \"The project aimed to digitise site operational records by integrating existing commercial applications, drone surveys, and BIM viewers to improve site data management.\"\n    }\n  ]\n}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "commercial_or_product",
+    "advance_quote": "The Company sought to advance its enhanced capability in deep basement construction. In particular, the Company sought a retaining solution for a two-storey basement beneath a Victorian terrace",
+    "uncertainty_type": "routine_engineering",
+    "uncertainty_quote": "The principal uncertainties were whether the adjacent party wall would remain stable during excavation, and the nature of the unknown ground conditions beneath and around the excavation.",
+    "baseline_specificity": "generic",
+    "baseline_quote": "The baseline was the Company's established practice for basement retention in comparable urban terraced sites, together with the general industry practice understood by experienced groundworks teams",
+    "systematic_evidence": "some",
+    "systematic_quote": "The Company installed an inclinometer and groundwater monitoring array before excavation, took baseline readings, and set amber and red movement triggers. Designs and temporary works were iteratively developed",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "Inclinometer and groundwater monitoring array",
+      "category": "equipment",
+      "concern": "none",
+      "quote": "The Company installed an inclinometer and groundwater monitoring array before excavation, took baseline readings, and set amber and red movement triggers."
+     }
+    ],
+    "summary": "The project aimed to design and implement a safe temporary works and retaining solution for a two-storey basement excavation under an existing Victorian terrace in challenging ground conditions."
+   },
+   {
+    "index": 1,
+    "advance_type": "commercial_or_product",
+    "advance_quote": "The Company sought to advance its capability to manage site information digitally by integrating a cloud-based site diary application, drone survey capture and a BIM viewer into a single site information flow.",
+    "uncertainty_type": "commercial_time_or_budget",
+    "uncertainty_quote": "The principal technological uncertainty was whether site teams would adopt the technology in daily use, given the varied working patterns, mixed device access and limited digital experience across the operative workforce.",
+    "baseline_specificity": "generic",
+    "baseline_quote": "The baseline was the Company's existing paper-based site diary, photographic records and manual survey practice, together with the typical practice of groundworks contractors of the Company's size",
+    "systematic_evidence": "some",
+    "systematic_quote": "Designs and workflows were iteratively developed, tested against defined success criteria, and refined based on observed performance. Pilot use on Hallam Road and two further sites was reviewed",
+    "third_party_integration": true,
+    "third_party_quote": "integrating a cloud-based site diary application, drone survey capture and a BIM viewer into a single site information flow.",
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "Cloud-based site diary application",
+      "category": "software",
+      "concern": "general_business_software",
+      "quote": "integrating a cloud-based site diary application, drone survey capture and a BIM viewer into a single site information flow."
+     },
+     {
+      "item": "BIM viewer",
+      "category": "software",
+      "concern": "general_business_software",
+      "quote": "integrating a cloud-based site diary application, drone survey capture and a BIM viewer into a single site information flow."
+     }
+    ],
+    "summary": "The project aimed to digitise site operational records by integrating existing commercial applications, drone surveys, and BIM viewers to improve site data management."
+   }
+  ]
+ }
+}

@@ -1,0 +1,529 @@
+{% extends "base.html" %}
+{% from "_macros.html" import sevtag, finding_list, howfound, status %}
+{% set wide = True %}
+{% block title %}{{ c.cid }} {{ c.row.company }}{% endblock %}
+{% block before %}
+<nav class="govuk-breadcrumbs" aria-label="Breadcrumb">
+  <ol class="govuk-breadcrumbs__list">
+    <li class="govuk-breadcrumbs__list-item"><a class="govuk-breadcrumbs__link" href="../index.html">Worklist</a></li>
+    <li class="govuk-breadcrumbs__list-item">{{ c.cid }}</li>
+  </ol>
+</nav>
+{% endblock %}
+{% block content %}
+<div class="app-case" data-cid="{{ c.cid }}">
+<div class="app-case__nav">
+  <nav class="app-subnav" aria-label="Sections of this case">
+    <p class="govuk-heading-s app-subnav__title">This return</p>
+    <ol class="app-subnav__list">
+      {% for uc, anchor, title, qs in use_cases %}
+      {% set n = (c.by_uc[uc]|length) if uc != 'Q1' else c.findings|length %}
+      <li><a href="#{{ anchor }}"><span class="app-subnav__q">{{ uc }}</span> {{ title }}{% if n %} <span class="app-count">{{ n }}<span class="govuk-visually-hidden"> findings</span></span>{% endif %}</a></li>
+      {% endfor %}
+      {% if c.concepts %}<li><a href="#concepts"><span class="app-subnav__q">◆</span> Concepts and trade</a></li>{% endif %}
+      <li><a href="#text"><span class="app-subnav__q">AIF</span> Project text</a></li>
+      <li><a href="#notes"><span class="app-subnav__q">✎</span> Case notes</a></li>
+    </ol>
+  </nav>
+</div>
+
+<div class="app-case__main">
+<span class="govuk-caption-l">Return {{ c.cid }} · {{ c.scheme_label }}</span>
+<h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{{ c.row.company }}</h1>
+
+<!-- ======================================================= Q1 -->
+<section id="summary" class="app-section">
+  {% if c.validity %}
+  <div class="govuk-error-summary app-validity" role="alert">
+    <h2 class="govuk-error-summary__title">This claim may be invalid</h2>
+    <div class="govuk-error-summary__body">
+      {% for x in c.validity %}<p class="govuk-body"><strong>{{ x.title }}.</strong> {{ x.msg }}</p>{% endfor %}
+      <p class="govuk-body">If confirmed, nothing is payable whatever the merits of the R&amp;D, so check this first. Basis: {{ c.validity[0].legal.split(':')[0]|legal }}.</p>
+    </div>
+  </div>
+  {% endif %}
+  <dl class="govuk-summary-list app-facts">
+    <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Accounting period</dt><dd class="govuk-summary-list__value">{{ c.row.start|ukdate }} to {{ c.row.end|ukdate }}</dd></div>
+    <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Qualifying expenditure</dt><dd class="govuk-summary-list__value">{{ c.row.qe|money }}</dd></div>
+    <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Relief claimed</dt><dd class="govuk-summary-list__value">{{ c.row.benefit|money }}</dd></div>
+    <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Scheme</dt><dd class="govuk-summary-list__value">{{ c.scheme_label }}</dd></div>
+    {% if c.value_in_question %}<div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Expenditure in question</dt><dd class="govuk-summary-list__value">{{ c.value_in_question|money }} <span class="app-muted">(amounts named in findings; may overlap; capped at the claim)</span></dd></div>{% endif %}
+    <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Agent</dt><dd class="govuk-summary-list__value">{{ c.row.agent or 'None named' }}</dd></div>
+    <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Projects described</dt><dd class="govuk-summary-list__value">{{ c.projects|length }}</dd></div>
+  </dl>
+
+  <div class="app-triage">
+    <div class="app-triage__score">
+      <span class="app-triage__n">{{ c.score }}</span>
+      <span class="app-triage__l">triage score<br>rank {{ c.rank }} of {{ c.n_cases }}</span>
+    </div>
+    <div class="app-triage__body">
+      {% if c.by_ch %}
+      <h2 class="govuk-heading-m">What the graph found</h2>
+      <ul class="app-challenges">
+        {% for k, label, items in c.by_ch %}
+        {% set top = items|map(attribute='sev')|max %}
+        <li class="app-challenge">
+          {{ sevtag(top) }} <strong>{{ label }}</strong> <span class="app-muted">({{ items|length }} finding{{ 's' if items|length != 1 }})</span>
+          <ul class="app-challenge__items">
+            {% for rid, g in (items|sort(attribute='sev', reverse=True))|groupby('rid') %}
+            {% if loop.index <= 4 %}<li><strong>{{ g[0].title }}</strong>{% if g|length > 1 %} ({{ g|length }}){% endif %}: {{ g[0].msg|truncate(180) }} <a class="govuk-link app-nowrap" href="#f-{{ g[0].rid }}-{{ (g[0].usecases or 'Q1').split()[0] }}">evidence<span class="govuk-visually-hidden"> for {{ g[0].title }}</span></a></li>{% endif %}
+            {% endfor %}
+          </ul>
+        </li>
+        {% endfor %}
+      </ul>
+      {% if c.asks %}
+      <h2 class="govuk-heading-m">What to ask for</h2>
+      <ul class="govuk-list govuk-list--bullet app-asks">
+        {% for a in c.asks[:8] %}<li>{{ a.ask }} <span class="app-muted">({{ a.rid }})</span></li>{% endfor %}
+      </ul>
+      {% endif %}
+      {% else %}
+      <div class="govuk-inset-text">No risk rule fired on this return. The checks below still show the evidence for each test.</div>
+      {% endif %}
+    </div>
+  </div>
+  <p class="govuk-body-s app-muted">Findings are risk indicators for you to test against the evidence. Each one names the rule that produced it and its legal basis. Machine-read indicators (marked "reads as") quote the return so you can check them.</p>
+  {{ howfound(['Q00_findings', 'Q01_worklist'], []) }}
+</section>
+
+<!-- ======================================================= Q2 -->
+<section id="connections" class="app-section">
+  <h2 class="govuk-heading-l"><span class="app-q">Q2</span> Connected parties</h2>
+  <p class="govuk-body-l app-question">Who else is behind this claim?</p>
+  {{ finding_list(c.by_uc['Q2'], sec='Q2') }}
+  {% if c.linked_companies %}
+  <div class="govuk-warning-text"><span class="govuk-warning-text__icon" aria-hidden="true">!</span>
+    <strong class="govuk-warning-text__text"><span class="govuk-visually-hidden">Warning</span>
+    Shares people, addresses, accounts or references with {{ c.linked_companies|length }} other claimant compan{{ 'y' if c.linked_companies|length == 1 else 'ies' }}: {{ c.linked_companies|join(', ') }}.</strong></div>
+  {% endif %}
+  {% if c.net.nodes|length > 1 %}
+  <figure class="app-figure">
+    <figcaption class="govuk-body-s"><strong>Network around {{ c.row.company }}.</strong> The claimant is outlined. Drag to rearrange; hover for details.</figcaption>
+    <div class="app-legend" aria-hidden="true">
+      {% for t, col in node_colours.items() %}<span><i style="background:{{ col }}"></i>{{ {'TaxAgent':'Agent','RDClaim':'Claim','BankAccount':'Bank account'}.get(t, t) }}</span>{% endfor %}
+    </div>
+    <svg class="app-network" id="network" role="img" aria-label="Network of parties connected to this claim"></svg>
+    <script type="application/json" id="network-data">{{ c.net|tojson|safe }}</script>
+  </figure>
+  <details class="govuk-details">
+    <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Connections as a table ({{ c.net.edges|length }})</span></summary>
+    <div class="govuk-details__text">
+      <table class="govuk-table app-small"><thead><tr class="govuk-table__row"><th class="govuk-table__header">From</th><th class="govuk-table__header">Link</th><th class="govuk-table__header">To</th></tr></thead>
+      <tbody>{% set lab = {} %}{% for n in c.net.nodes %}{% set _ = lab.update({n.id: n.label}) %}{% endfor %}
+      {% for e in c.net.edges %}<tr class="govuk-table__row"><td class="govuk-table__cell">{{ lab[e.s] }}</td><td class="govuk-table__cell">{{ e.rel }}</td><td class="govuk-table__cell">{{ lab[e.o] }}</td></tr>{% endfor %}
+      </tbody></table>
+    </div>
+  </details>
+  {% else %}
+  <p class="govuk-body">No named parties beyond the company itself are recorded for this return.</p>
+  {% endif %}
+  {{ howfound(['Q02_connections'], c.by_uc['Q2']) }}
+</section>
+
+<!-- ======================================================= Q3 -->
+<section id="same-work" class="app-section">
+  <h2 class="govuk-heading-l"><span class="app-q">Q3</span> Same work claimed twice</h2>
+  <p class="govuk-body-l app-question">Is this R&amp;D, or these people, also claimed by another company?</p>
+  {{ finding_list(c.by_uc['Q3'], sec='Q3') }}
+  {% if c.same %}
+  <table class="govuk-table app-small">
+    <caption class="govuk-table__caption govuk-table__caption--s">Closest projects in other companies' returns</caption>
+    <thead><tr class="govuk-table__row">
+      <th class="govuk-table__header">This return's project</th><th class="govuk-table__header">Other return</th>
+      <th class="govuk-table__header">Similarity</th><th class="govuk-table__header">Same period?</th><th class="govuk-table__header">Companies linked?</th></tr></thead>
+    <tbody>
+    {% for r in c.same %}
+    <tr class="govuk-table__row{% if r.linked and r.overlap and r.score >= 0.7 %} app-row-alert{% endif %}">
+      <td class="govuk-table__cell">{{ r.pname }}</td>
+      <td class="govuk-table__cell"><a class="govuk-link" href="{{ r.ocid }}.html">{{ r.ocid }}</a> {{ r.ocompany }}<br><span class="app-muted">{{ r.opname }}</span>
+        {% if r.otext %}<details class="govuk-details app-mini"><summary class="govuk-details__summary"><span class="govuk-details__summary-text">Compare advance sought</span></summary>
+        <div class="govuk-details__text app-compare"><div><h4 class="govuk-heading-s">This return</h4><p class="govuk-body-s">{{ (c.projects[r.project].fields.advance_sought if c.projects|length > r.project else '') }}</p></div>
+        <div><h4 class="govuk-heading-s">{{ r.ocid }}</h4><p class="govuk-body-s">{{ r.otext }}</p></div></div></details>{% endif %}
+      </td>
+      <td class="govuk-table__cell"><span class="app-meter"><span style="width:{{ (r.score * 100)|round(0) }}%"></span></span> {{ '%.2f'|format(r.score) }}</td>
+      <td class="govuk-table__cell">{{ 'Yes' if r.overlap else 'No' }}</td>
+      <td class="govuk-table__cell">{{ 'Yes' if r.linked else 'No' }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="govuk-body-s app-muted">Similarity of meaning, from 0 to 1, comparing each project's baseline, advance, uncertainties and work. Above 0.70 is very rare between different companies (top 0.01%). Projects on the same topic can be similar without being the same work, so a finding also needs the periods to overlap and the companies to be linked by other evidence.</p>
+  {% else %}<p class="govuk-body">No project in another company's return is close to this one.</p>{% endif %}
+  {{ howfound(['Q03_same_work'], c.by_uc['Q3']) }}
+</section>
+
+<!-- ======================================================= Q4 -->
+<section id="is-it-rd" class="app-section">
+  <h2 class="govuk-heading-l"><span class="app-q">Q4</span> Is it R&amp;D?</h2>
+  <p class="govuk-body-l app-question">Does each project meet the DSIT Guidelines and Frascati tests?</p>
+  {{ finding_list(c.by_uc['Q4'], sec='Q4') }}
+  {% for r in c.rd %}
+  <div class="app-card">
+    <h3 class="govuk-heading-m">{{ r.pname }}</h3>
+    {% if r.summary %}<p class="govuk-body app-muted">{{ r.summary }}</p>{% endif %}
+    <p class="govuk-body-s"><strong>Stated field:</strong> {{ r.field }}</p>
+    <table class="govuk-table app-small app-checks">
+      <caption class="govuk-table__caption govuk-table__caption--s">R&amp;D tests for {{ r.pname }} (machine reading of the return: check the quotes)</caption>
+      <thead><tr class="govuk-table__row"><th class="govuk-table__header">Test</th><th class="govuk-table__header">Reading</th><th class="govuk-table__header">What the return says</th></tr></thead>
+      <tbody>
+      {% for test, st, txt, q in r.checks %}
+      <tr class="govuk-table__row"><td class="govuk-table__cell">{{ test }}</td><td class="govuk-table__cell">{{ status(st) }}</td>
+        <td class="govuk-table__cell">{{ txt }}{% if q %}<blockquote class="app-quote">“{{ q }}”</blockquote>{% endif %}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% if r.area_list %}
+    <details class="govuk-details app-mini"><summary class="govuk-details__summary"><span class="govuk-details__summary-text">Where the advance and uncertainties sit, by technology area</span></summary><div class="govuk-details__text">
+    <div class="app-bars" role="img" aria-label="Technology areas of the concepts in the advance and uncertainty statements">
+      <p class="govuk-body-s govuk-!-margin-bottom-1"><strong>Where the advance and uncertainties sit</strong> (share of linked Wikipedia concepts, by technology area)</p>
+      {% for a, n, s in r.area_list %}
+      <div class="app-bar{% if a.startswith('Business') %} app-bar--outside{% endif %}"><span class="app-bar__label">{{ a }}</span>
+        <span class="app-bar__track"><span class="app-bar__fill" style="width:{{ (s * 100)|round(1) }}%" title="{{ n }} concept mention{{ 's' if n != 1 }}"></span></span>
+        <span class="app-bar__value">{{ (s * 100)|round|int }}%</span></div>
+      {% endfor %}
+    </div>
+    <p class="govuk-body-s app-muted">Concepts are Wikipedia articles linked from the text automatically (about 70% precision), so read this as a rough guide.</p>
+    </div></details>
+    {% endif %}
+  </div>
+  {% endfor %}
+  <p class="govuk-body-s app-muted">Tests come from the DSIT Guidelines on the meaning of R&amp;D for tax purposes, aligned with the Frascati Manual's criteria (novel, creative, uncertain, systematic). The results are a machine reading of the AIF text: each one quotes the passage it rests on. Arts, humanities and social sciences are not science for UK tax (DSIT para 15A), although Frascati counts them as R&amp;D.</p>
+  {{ howfound(['Q04_is_it_rd'], c.by_uc['Q4']) }}
+</section>
+
+<!-- ======================================================= Q5 -->
+<section id="originality" class="app-section">
+  <h2 class="govuk-heading-l"><span class="app-q">Q5</span> Is the advance new?</h2>
+  <p class="govuk-body-l app-question">Has this advance already been sought, or is it established knowledge?</p>
+  {{ finding_list(c.by_uc['Q5'], sec='Q5') }}
+  {% for o in c.originality %}
+  <div class="app-card">
+    <h3 class="govuk-heading-s">{{ o.pname }}</h3>
+    {% if o.earlier %}
+    <p class="govuk-body-s govuk-!-margin-bottom-1"><strong>Closest advances sought earlier by other companies</strong></p>
+    <ul class="govuk-list govuk-list--bullet govuk-body-s">
+      {% for e in o.earlier %}<li><a class="govuk-link" href="{{ e.ocid }}.html">{{ e.ocid }}</a> (period ending {{ e.operiod|ukdate }}): {{ e.other }} <span class="app-muted">similarity {{ '%.2f'|format(e.score) }}</span></li>{% endfor %}
+    </ul>
+    {% else %}<p class="govuk-body-s">No earlier return by another company seeks a close advance.</p>{% endif %}
+    {% if o.concepts %}
+    <p class="govuk-body-s govuk-!-margin-bottom-1"><strong>Concepts named in the advance</strong>, with how many of the {{ c.n_cases }} returns name them (common ones are well-trodden ground)</p>
+    <p class="app-chips">{% for k in o.concepts|unique(attribute='concept') %}<span class="app-chip{% if k.df >= 10 %} app-chip--common{% endif %}">{{ k.concept }} <b>{{ k.df }}</b></span>{% endfor %}</p>
+    {% endif %}
+  </div>
+  {% endfor %}
+  {{ howfound(['Q05_originality'], c.by_uc['Q5']) }}
+</section>
+
+<!-- ======================================================= Q6 -->
+<section id="costs" class="app-section">
+  <h2 class="govuk-heading-l"><span class="app-q">Q6</span> Cost eligibility</h2>
+  <p class="govuk-body-l app-question">Are the costs allowed for this period and of this type?</p>
+  {{ finding_list(c.by_uc['Q6'], sec='Q6') }}
+  <table class="govuk-table app-small">
+    <caption class="govuk-table__caption govuk-table__caption--s">Qualifying expenditure by statutory category</caption>
+    <thead><tr class="govuk-table__row"><th class="govuk-table__header">Category</th><th class="govuk-table__header govuk-table__header--numeric">Claimed</th><th class="govuk-table__header">Rule</th></tr></thead>
+    <tbody>
+    {% for l in c.lines %}
+    <tr class="govuk-table__row"><td class="govuk-table__cell">{{ l.cls }}</td><td class="govuk-table__cell govuk-table__cell--numeric">{{ l.amount|money }}</td><td class="govuk-table__cell app-muted">{{ l.basis or '' }}</td></tr>
+    {% endfor %}
+    <tr class="govuk-table__row app-total"><td class="govuk-table__cell"><strong>Total</strong></td><td class="govuk-table__cell govuk-table__cell--numeric"><strong>{{ c.row.qe|money }}</strong></td><td class="govuk-table__cell"></td></tr>
+    </tbody>
+  </table>
+  {% if c.details %}
+  <table class="govuk-table app-small">
+    <caption class="govuk-table__caption govuk-table__caption--s">Cost lines in the claim pack</caption>
+    <thead><tr class="govuk-table__row"><th class="govuk-table__header">Category</th><th class="govuk-table__header">Description</th><th class="govuk-table__header">Country</th><th class="govuk-table__header govuk-table__header--numeric">Amount</th></tr></thead>
+    <tbody>{% for d in c.details %}<tr class="govuk-table__row"><td class="govuk-table__cell">{{ d.category|replace('_', ' ') }}</td><td class="govuk-table__cell">{{ d.desc or '' }}</td><td class="govuk-table__cell">{{ d.country or '' }}</td><td class="govuk-table__cell govuk-table__cell--numeric">{{ d.amount|money }}</td></tr>{% endfor %}
+    <tr class="govuk-table__row app-total"><td class="govuk-table__cell" colspan="3"><strong>Lines total</strong> (claimed total {{ c.row.qe|money }}{% if (c.details_total - c.row.qe)|abs > 1 %}; difference {{ (c.details_total - c.row.qe)|money }}{% endif %})</td><td class="govuk-table__cell govuk-table__cell--numeric"><strong>{{ c.details_total|money }}</strong></td></tr></tbody>
+  </table>
+  {% endif %}
+  {% if c.suppliers %}
+  <table class="govuk-table app-small">
+    <caption class="govuk-table__caption govuk-table__caption--s">Subcontractors and staff providers</caption>
+    <thead><tr class="govuk-table__row"><th class="govuk-table__header">Type</th><th class="govuk-table__header">Supplier</th><th class="govuk-table__header">Work</th><th class="govuk-table__header">Country</th><th class="govuk-table__header">Connected?</th><th class="govuk-table__header govuk-table__header--numeric">Paid</th></tr></thead>
+    <tbody>{% for d in c.suppliers %}<tr class="govuk-table__row{% if d.connected %} app-row-alert{% endif %}"><td class="govuk-table__cell">{{ 'Staff provider (EPW)' if d.category == 'epw' else 'Subcontractor' }}</td><td class="govuk-table__cell">{{ d.supplier or '' }}</td><td class="govuk-table__cell">{{ d.desc or '' }}</td><td class="govuk-table__cell">{{ d.country or '' }}</td><td class="govuk-table__cell">{{ 'Yes' if d.connected else ('No' if d.connected == False else 'Not stated') }}</td><td class="govuk-table__cell govuk-table__cell--numeric">{{ d.amount|money }}</td></tr>{% endfor %}</tbody>
+  </table>
+  {% endif %}
+  {% if c.staff_rows %}
+  <table class="govuk-table app-small">
+    <caption class="govuk-table__caption govuk-table__caption--s">Staff schedule{% if c.staff_expected %}: claimed {{ c.staff_claimed|money }}; recomputed from this table {{ c.staff_expected|money }} (salary + employer NIC at the period's rate + 5% pension, × R&amp;D share){% endif %}</caption>
+    <thead><tr class="govuk-table__row"><th class="govuk-table__header">Role</th><th class="govuk-table__header">Name</th><th class="govuk-table__header">Employer</th><th class="govuk-table__header govuk-table__header--numeric">Salary</th><th class="govuk-table__header govuk-table__header--numeric">R&amp;D share</th></tr></thead>
+    <tbody>{% for s in c.staff_rows|sort(attribute='src') %}<tr class="govuk-table__row"><td class="govuk-table__cell">{{ s.role or '' }}</td><td class="govuk-table__cell">{{ s.name or '' }}</td><td class="govuk-table__cell">{{ s.employer or '' }}</td><td class="govuk-table__cell govuk-table__cell--numeric">{{ s.salary|money }}</td><td class="govuk-table__cell govuk-table__cell--numeric">{{ s.share|pct if s.share is not none else '–' }}</td></tr>{% endfor %}</tbody>
+  </table>
+  {% endif %}
+  {% if c.resources %}
+  <table class="govuk-table app-small">
+    <caption class="govuk-table__caption govuk-table__caption--s">Resources the project text describes</caption>
+    <thead><tr class="govuk-table__row"><th class="govuk-table__header">Project</th><th class="govuk-table__header">Resource</th><th class="govuk-table__header">Category</th><th class="govuk-table__header">Concern</th></tr></thead>
+    <tbody>{% for r in c.resources|sort(attribute='concern', reverse=True) %}<tr class="govuk-table__row{% if r.concern != 'none' %} app-row-alert{% endif %}"><td class="govuk-table__cell">{{ r.pname }}</td><td class="govuk-table__cell">{{ r.desc }}<blockquote class="app-quote">“{{ r.quote }}”</blockquote></td><td class="govuk-table__cell">{{ r.category|replace('_', ' ') }}</td><td class="govuk-table__cell">{{ '–' if r.concern == 'none' else r.concern|replace('_', ' ') }}</td></tr>{% endfor %}</tbody>
+  </table>
+  {% endif %}
+  {{ howfound(['Q06_costs', 'Q06b_staff'], c.by_uc['Q6']) }}
+</section>
+
+<!-- ======================================================= Q7 -->
+<section id="benchmarks" class="app-section">
+  <h2 class="govuk-heading-l"><span class="app-q">Q7</span> Cost benchmarking</h2>
+  <p class="govuk-body-l app-question">Are the costs out of line with similar claimants?</p>
+  {{ finding_list(c.by_uc['Q7'], sec='Q7') }}
+  {% if c.bench %}
+  <p class="govuk-body-s">Peer group: <strong>{{ c.bench[0].group }}</strong> ({{ c.bench[0].n }} other returns). The bar is this return; the black tick is the peer median.</p>
+  <div class="app-bench">
+  {% for b in c.bench %}
+    {% set mx = [b.value, b.median]|max %}
+    {% set scale = (1.0 if b.is_share else (mx * 1.15 if mx > 0 else 1)) %}
+    <div class="app-bench__row{% if b.z >= 3.5 %} app-bench__row--alert{% endif %}">
+      <span class="app-bench__label">{{ b.label }}</span>
+      {% set fv = (b.value|pct(1)) if b.is_share else (('%.2f×'|format(b.value)) if b.is_ratio else b.value|money) %}
+      {% set fm = (b.median|pct(1)) if b.is_share else (('%.2f×'|format(b.median)) if b.is_ratio else b.median|money) %}
+      <span class="app-bench__track" title="This return {{ fv }} · peer median {{ fm }} · robust z {{ '%.1f'|format(b.z) }}">
+        <span class="app-bench__fill" style="width:{{ [100, (b.value / scale * 100)]|min|round(1) }}%"></span>
+        <span class="app-bench__median" style="left:{{ [100, (b.median / scale * 100)]|min|round(1) }}%"></span>
+      </span>
+      <span class="app-bench__value">{{ fv }} <span class="app-muted">vs {{ fm }}</span>{% if b.z >= 3.5 %} <strong class="govuk-tag govuk-tag--orange">Far above peers</strong>{% endif %}</span>
+    </div>
+  {% endfor %}
+  </div>
+  <p class="govuk-body-s app-muted">z is a robust z-score: (value − peer median) ÷ (1.48 × median absolute deviation). 3.5 or more is flagged. Unusual is not wrong: use it to choose which invoices and schedules to ask for.</p>
+  {% else %}<p class="govuk-body">Not enough peers to benchmark.</p>{% endif %}
+  {{ howfound(['Q07_benchmarks'], c.by_uc['Q7']) }}
+</section>
+
+<!-- ======================================================= Q8 -->
+<section id="scheme" class="app-section">
+  <h2 class="govuk-heading-l"><span class="app-q">Q8</span> Scheme and procedure</h2>
+  <p class="govuk-body-l app-question">Is it the right scheme, and was it filed in time?</p>
+  {{ finding_list(c.by_uc['Q8'], sec='Q8') }}
+  <table class="govuk-table app-small app-checks">
+    <caption class="govuk-table__caption govuk-table__caption--s">Scheme and validity tests</caption>
+    <thead><tr class="govuk-table__row"><th class="govuk-table__header">Test</th><th class="govuk-table__header">Result</th><th class="govuk-table__header">Evidence</th></tr></thead>
+    <tbody>{% for t, st, txt in c.s8_checks %}<tr class="govuk-table__row"><td class="govuk-table__cell">{{ t }}</td><td class="govuk-table__cell">{{ status(st) }}</td><td class="govuk-table__cell">{{ txt }}</td></tr>{% endfor %}</tbody>
+  </table>
+  {% if c.s8.nquote %}<blockquote class="app-quote">Claim pack on notification: “{{ c.s8.nquote }}”</blockquote>{% endif %}
+  {{ howfound(['Q08_scheme'], c.by_uc['Q8']) }}
+</section>
+
+<!-- ======================================================= Q9 -->
+<section id="history" class="app-section">
+  <h2 class="govuk-heading-l"><span class="app-q">Q9</span> History: amendments and earlier years</h2>
+  <p class="govuk-body-l app-question">What changed between versions and years, and is it explained?</p>
+  {{ finding_list(c.by_uc['Q9'], sec='Q9') }}
+  {% if c.versions|length > 1 %}
+  <table class="govuk-table app-small">
+    <caption class="govuk-table__caption govuk-table__caption--s">Returns by this company</caption>
+    <thead><tr class="govuk-table__row"><th class="govuk-table__header">Return</th><th class="govuk-table__header">Period from</th><th class="govuk-table__header">Version</th><th class="govuk-table__header">Scheme</th><th class="govuk-table__header govuk-table__header--numeric">Qualifying expenditure</th><th class="govuk-table__header govuk-table__header--numeric">Relief</th><th class="govuk-table__header">Replaces</th><th class="govuk-table__header govuk-table__header--numeric">Change</th><th class="govuk-table__header govuk-table__header--numeric">Wording kept</th></tr></thead>
+    <tbody>{% for v in c.versions %}<tr class="govuk-table__row{% if v.ocid == c.cid %} app-row-current{% endif %}">
+      <td class="govuk-table__cell">{% if v.ocid == c.cid %}<strong>{{ v.ocid }}</strong>{% else %}<a class="govuk-link" href="{{ v.ocid }}.html">{{ v.ocid }}</a>{% endif %}</td>
+      <td class="govuk-table__cell">{{ v.start|ukdate }}</td><td class="govuk-table__cell">{{ v.version }}</td><td class="govuk-table__cell">{{ v.scheme }}</td>
+      <td class="govuk-table__cell govuk-table__cell--numeric">{{ v.qe|money }}</td><td class="govuk-table__cell govuk-table__cell--numeric">{{ v.benefit|money }}</td>
+      <td class="govuk-table__cell">{{ v.supersedes or '' }}</td>
+      <td class="govuk-table__cell govuk-table__cell--numeric">{% if v.qeChange is not none %}{{ '+' if v.qeChange > 0 }}{{ (v.qeChange * 100)|round|int }}%{% endif %}</td>
+      <td class="govuk-table__cell govuk-table__cell--numeric">{% if v.textSame is not none %}{{ v.textSame|pct }}{% endif %}</td></tr>{% endfor %}</tbody>
+  </table>
+  {% else %}<p class="govuk-body">No other return by this company in the graph.</p>{% endif %}
+  {% if c.cost_changes %}
+  <table class="govuk-table app-small">
+    <caption class="govuk-table__caption govuk-table__caption--s">Cost changes against the version this return replaces</caption>
+    <thead><tr class="govuk-table__row"><th class="govuk-table__header">Category</th><th class="govuk-table__header govuk-table__header--numeric">Before</th><th class="govuk-table__header govuk-table__header--numeric">After</th><th class="govuk-table__header govuk-table__header--numeric">Change</th></tr></thead>
+    <tbody>{% for d in c.cost_changes %}<tr class="govuk-table__row"><td class="govuk-table__cell">{{ d.category|replace('_', ' ') }}</td><td class="govuk-table__cell govuk-table__cell--numeric">{{ d.before|money }}</td><td class="govuk-table__cell govuk-table__cell--numeric">{{ d.after|money }}</td><td class="govuk-table__cell govuk-table__cell--numeric">{{ (d.after - d.before)|money }}</td></tr>{% endfor %}</tbody>
+  </table>
+  {% endif %}
+  {% if c.continuations %}
+  <table class="govuk-table app-small">
+    <caption class="govuk-table__caption govuk-table__caption--s">Projects continued from last year: how much of the wording repeats</caption>
+    <thead><tr class="govuk-table__row"><th class="govuk-table__header">Project</th><th class="govuk-table__header">Last claimed in</th><th class="govuk-table__header govuk-table__header--numeric">Year</th><th class="govuk-table__header">Baseline repeated</th><th class="govuk-table__header">Uncertainties repeated</th></tr></thead>
+    <tbody>{% for p in c.continuations %}<tr class="govuk-table__row{% if p.baseRepeat >= 0.12 or p.uncRepeat >= 0.12 %} app-row-alert{% endif %}"><td class="govuk-table__cell">{{ p.pname }}</td><td class="govuk-table__cell"><a class="govuk-link" href="{{ p.prevcid }}.html">{{ p.prevcid }}</a></td><td class="govuk-table__cell govuk-table__cell--numeric">{{ p.years }}</td>
+      <td class="govuk-table__cell"><span class="app-meter app-meter--warn"><span style="width:{{ [100, p.baseRepeat * 300]|min|round(0) }}%"></span></span> {{ p.baseRepeat|pct }}</td>
+      <td class="govuk-table__cell"><span class="app-meter app-meter--warn"><span style="width:{{ [100, p.uncRepeat * 300]|min|round(0) }}%"></span></span> {{ p.uncRepeat|pct }}</td></tr>{% endfor %}</tbody>
+  </table>
+  <p class="govuk-body-s app-muted">Share of 3-word sequences repeated from last year's text. Continuing projects normally repeat under 8%: last year's result becomes this year's baseline. 12% or more is flagged (meters are scaled so that 33% fills the bar).</p>
+  {% endif %}
+  {{ howfound(['Q09_history'], c.by_uc['Q9']) }}
+</section>
+
+<!-- ======================================================= Q10 -->
+<section id="agent" class="app-section">
+  <h2 class="govuk-heading-l"><span class="app-q">Q10</span> Agent portfolio</h2>
+  <p class="govuk-body-l app-question">Is the agent's portfolio templated or high-risk?</p>
+  {{ finding_list(c.by_uc['Q10'], sec='Q10') }}
+  {% if c.agent %}
+  <p class="govuk-body">Agent: <strong>{{ c.agent }}</strong>. {{ c.agent_stats.n }} return{{ 's' if c.agent_stats.n != 1 }} in the graph; {{ c.agent_stats.with_high }} with a high-severity finding. Median triage score {{ c.agent_stats.median_score }} (all returns: {{ c.agent_stats.corpus_median }}).</p>
+  <table class="govuk-table app-small">
+    <caption class="govuk-table__caption govuk-table__caption--s">Returns prepared by {{ c.agent }}</caption>
+    <thead><tr class="govuk-table__row"><th class="govuk-table__header">Return</th><th class="govuk-table__header">Company</th><th class="govuk-table__header govuk-table__header--numeric">Findings</th><th class="govuk-table__header govuk-table__header--numeric">High</th><th class="govuk-table__header govuk-table__header--numeric">Passages shared with this return</th></tr></thead>
+    <tbody>{% for r in c.clients %}<tr class="govuk-table__row{% if r.ocid == c.cid %} app-row-current{% endif %}"><td class="govuk-table__cell"><a class="govuk-link" href="{{ r.ocid }}.html">{{ r.ocid }}</a></td><td class="govuk-table__cell">{{ r.ocompany }}</td><td class="govuk-table__cell govuk-table__cell--numeric">{{ r.nf }}</td><td class="govuk-table__cell govuk-table__cell--numeric">{{ r.high }}</td><td class="govuk-table__cell govuk-table__cell--numeric">{{ r.shared|int if r.shared else '' }}</td></tr>{% endfor %}</tbody>
+  </table>
+  {% else %}<p class="govuk-body">No agent named.</p>{% endif %}
+  {{ howfound(['Q10_agent'], c.by_uc['Q10']) }}
+</section>
+
+
+<!-- ======================================================= concepts and trade -->
+{% if c.concepts %}{% set k = c.concepts %}
+<section id="concepts" class="app-section">
+  <h2 class="govuk-heading-l"><span class="app-q">◆</span> Concepts and trade</h2>
+  <p class="govuk-body-l app-question">What is this work about, and does it relate to the company's trade?</p>
+  {{ finding_list(c.findings|selectattr('rid', 'equalto', 'R38')|list, sec='concepts') }}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      {% if k.map %}
+      <figure class="app-cmap" id="cmap" data-href="../explorer/index.html#c={{ c.cid }}&amp;zoom=1&amp;back=../case/{{ c.cid }}.html%23concepts">
+        <svg viewBox="0 0 {{ k.map.w }} {{ k.map.h }}" role="img" aria-labelledby="cmap-title cmap-desc">
+          <title id="cmap-title">Concept map of {{ c.cid }}</title>
+          <desc id="cmap-desc">The {{ k.map.concepts|length }} concepts this return names most strongly, placed by meaning, with the claim's centre{% if k.fit and k.fit.reg %}, its registered industry code{% endif %} and the industry codes the work fits best. The same concepts are listed in the text below.</desc>
+          <g class="app-cmap__faint">{% for f in k.map.faint %}<circle cx="{{ f.x }}" cy="{{ f.y }}" r="1.6" fill="{{ f.c }}"/>{% endfor %}</g>
+          {% set cm = k.map.markers[0] %}
+          <g class="app-cmap__spokes">{% for n in k.map.concepts %}<line x1="{{ cm.x }}" y1="{{ cm.y }}" x2="{{ n.x }}" y2="{{ n.y }}"/>{% endfor %}
+            {% for m in k.map.markers[1:] %}<line class="app-cmap__sicline{% if m.kind == 'best' %} app-cmap__sicline--best{% endif %}" x1="{{ cm.x }}" y1="{{ cm.y }}" x2="{{ m.x }}" y2="{{ m.y }}"/>{% endfor %}</g>
+          <g class="app-cmap__nodes">{% for n in k.map.concepts %}<circle class="app-cmap__node{% if n.edge %} app-cmap__node--edge{% endif %}" data-u="{{ n.u }}" cx="{{ n.x }}" cy="{{ n.y }}" r="{{ n.r }}" fill="{{ n.colour }}" tabindex="0" aria-label="{{ n.title }}: {{ n.desc }}"><title>{{ n.title }}{% if n.desc %}: {{ n.desc }}{% endif %} ({{ n.area }})</title></circle>{% endfor %}</g>
+          <g class="app-cmap__labels">{% for n in k.map.concepts if n.label %}<text x="{{ n.lx }}" y="{{ n.ly }}" text-anchor="{{ n.anchor }}">{{ n.title|truncate(28, True, '…') }}</text>{% endfor %}</g>
+          <g class="app-cmap__markers">{% for m in k.map.markers %}
+            {% if m.kind == 'claim' %}<circle class="app-cmap__claim" cx="{{ m.x }}" cy="{{ m.y }}" r="9"/><circle class="app-cmap__claimdot" cx="{{ m.x }}" cy="{{ m.y }}" r="3"/>
+            {% else %}<path class="app-cmap__sic{% if m.kind == 'best' %} app-cmap__sic--best{% endif %}" d="M{{ m.x }} {{ m.y - 9 }} L{{ m.x + 9 }} {{ m.y }} L{{ m.x }} {{ m.y + 9 }} L{{ m.x - 9 }} {{ m.y }} Z"><title>{{ m.label }} {{ m.title }} ({{ m.sub }})</title></path>{% endif %}
+            {% if m.lx is not none %}<text class="app-cmap__mlabel" x="{{ m.lx }}" y="{{ m.ly }}" text-anchor="{{ m.anchor }}">{{ m.label }} · {{ m.sub }}</text>{% endif %}{% endfor %}</g>
+        </svg>
+        <figcaption class="govuk-body-s app-muted">Each dot is a Wikipedia article, coloured by technology area; nearby dots mean similar things. Faint dots are neighbouring articles the return does not name. Direction is kept but distance is shown by order, not to scale: pale markers on the edge are further away than any concept the return names. The picture is a guide; every score on this page is computed in the full data.</figcaption>
+      </figure>
+      <a class="govuk-button govuk-button--secondary app-zoom" id="cmap-zoom" data-module="govuk-button" href="../explorer/index.html#c={{ c.cid }}&amp;zoom=1&amp;back=../case/{{ c.cid }}.html%23concepts">Zoom out to the full concept map<span class="govuk-visually-hidden"> for {{ c.cid }}</span></a>
+      {% endif %}
+    </div>
+    <div class="govuk-grid-column-one-third">
+      {% if k.fit %}{% set f = k.fit %}
+      <div class="app-card app-sic">
+        <h3 class="govuk-heading-s govuk-!-margin-bottom-1">Registered activity</h3>
+        {% if f.reg %}
+        <p class="govuk-body-s govuk-!-margin-bottom-1"><span class="app-sic__code">◆ SIC {{ f.reg.code }}</span> {{ f.reg.title }}</p>
+        <p class="govuk-body-s app-muted">{{ f.reg.section }}</p>
+        <p class="govuk-body-s">For the work described, this code ranks <strong>{{ f.reg.rank }} of {{ k.n_sic }}</strong> (<a class="govuk-link" href="../explorer/index.html#c={{ c.cid }}&amp;tab=industry&amp;back=../case/{{ c.cid }}.html%23concepts">see why</a>).
+          {% if f.reg.band == 'poor' %}<strong class="govuk-tag govuk-tag--orange">Poor fit</strong> Among the worst-fitting 10% of returns.
+          {% elif f.reg.band == 'loose' %}<strong class="govuk-tag govuk-tag--yellow">Loose fit</strong>
+          {% elif f.reg.band == 'good' %}<strong class="govuk-tag govuk-tag--green">Good fit</strong>
+          {% else %}<strong class="govuk-tag govuk-tag--grey">Typical fit</strong>{% endif %}</p>
+        {% else %}
+        <p class="govuk-body-s">No SIC code in the return.{% if f.trade %} The company's own description of its trade is used instead.{% endif %}</p>
+        {% endif %}
+        {% if f.best %}<p class="govuk-body-s govuk-!-margin-bottom-1"><strong>Best fit for the work:</strong></p>
+        <p class="govuk-body-s"><span class="app-sic__code app-sic__code--best">◆ SIC {{ f.best[0].code }}</span> {{ f.best[0].title }}</p>{% endif %}
+      </div>
+      {% endif %}
+      {% if k.mix %}
+      <div class="app-bars" role="img" aria-label="Technology areas of the concepts this return names">
+        <p class="govuk-body-s govuk-!-margin-bottom-1"><strong>Technology areas</strong> (share of linked concepts)</p>
+        {% for a, col, x in k.mix[:6] %}
+        <div class="app-bar{% if col == '#8d919b' %} app-bar--outside{% endif %}"><span class="app-bar__label">{{ a }}</span>
+          <span class="app-bar__track"><span class="app-bar__fill" style="width:{{ (x * 100)|round(1) }}%;background:{{ col }}"></span></span>
+          <span class="app-bar__value">{{ (x * 100)|round|int }}%</span></div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if k.fit %}{% set f = k.fit %}
+  <h3 class="govuk-heading-m">Does the work fit the company's trade?</h3>
+  <p class="govuk-body">Relevant R&amp;D must relate to the company's trade, or to a trade it intends to derive from the R&amp;D ({{ 'CTA 2009 s.1042'|legal }}). R&amp;D that may lead to or facilitate an extension of the trade counts ({{ 'CTA 2010 s.1042'|legal }}). The return's text was compared with all {{ k.n_sic }} UK SIC 2007 codes, using the ONS title, explanatory notes and index of activities for each.</p>
+  <dl class="govuk-summary-list app-small">
+    {% if f.reg %}
+    <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Registered code</dt>
+      <dd class="govuk-summary-list__value"><a class="govuk-link" href="../explorer/index.html#s={{ f.reg.code }}&amp;back=../case/{{ c.cid }}.html%23concepts">◆ {{ f.reg.code }} {{ f.reg.title }}</a><br><span class="app-muted">Ranks {{ f.reg.rank }} of {{ k.n_sic }} by meaning, {{ f.reg.word_rank }} by plain word overlap.</span>
+        {% if f.reg.shared %}<p class="app-chips govuk-!-margin-top-1">Concepts both name: {% for x in f.reg.shared %}<a class="app-chip" href="{{ x.wiki }}" title="{{ x.desc }}"><span class="app-dot" style="background:{{ x.colour }}"></span>{{ x.title }}</a>{% endfor %}</p>{% endif %}</dd></div>
+    {% endif %}
+    {% if f.trade %}
+    <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">The company's own description</dt>
+      <dd class="govuk-summary-list__value"><blockquote class="app-quote">“{{ f.trade.quote }}”</blockquote>{% if c.has_pack %}<a class="govuk-link" href="{{ c.cid }}-pack.html#q={{ f.trade.quote[:160]|urlencode }}">Check in the claim pack</a><br>{% endif %}
+        <span class="app-muted">This return's work is closer to that description than {{ (f.trade.pct * 100)|round|int }}% of all returns are. The description itself fits best: {% for b in f.trade.best %}◆ {{ b.code }} {{ b.title }}{% if not loop.last %}; {% endif %}{% endfor %}.</span></dd></div>
+    {% endif %}
+    <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Codes the work fits best</dt>
+      <dd class="govuk-summary-list__value"><ol class="govuk-list govuk-list--number govuk-!-margin-bottom-0">{% for b in f.best %}<li><a class="govuk-link" href="../explorer/index.html#c={{ c.cid }}&amp;s={{ b.code }}&amp;back=../case/{{ c.cid }}.html%23concepts">◆ {{ b.code }} {{ b.title }}</a>{% if f.reg and b.code == f.reg.code %} <strong class="govuk-tag govuk-tag--grey">registered</strong>{% endif %}{% if b.shared %} <span class="app-muted">· {{ b.shared[:3]|map(attribute='title')|join(', ') }}</span>{% endif %}</li>{% endfor %}</ol></dd></div>
+    {% if f.words %}
+    <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">By plain words alone</dt>
+      <dd class="govuk-summary-list__value">◆ {{ f.words[0].code }} {{ f.words[0].title }} <span class="app-muted">(matched on: {{ f.words[0].drivers[:4]|join(', ') }})</span>
+        {% if f.word_disagrees %}<p class="govuk-body-s govuk-!-margin-top-1">Word matching picks a different code from meaning. Words that mean something else in another industry can mislead it; linked concepts do not.</p>{% else %}<p class="govuk-body-s govuk-!-margin-top-1 app-muted">Words and meaning agree.</p>{% endif %}</dd></div>
+    {% endif %}
+  </dl>
+  {% set clashes = (f.reg.clash if f.reg else []) + (f.trade.clash if f.trade else []) %}
+  {% if clashes or (f.reg and f.reg.hidden) %}
+  <h4 class="govuk-heading-s">Words the return shares with the industry description</h4>
+  <table class="govuk-table app-small">
+    <caption class="govuk-table__caption govuk-table__caption--s govuk-visually-hidden">Shared words and what they mean on each side</caption>
+    <thead><tr class="govuk-table__row"><th class="govuk-table__header">Word</th><th class="govuk-table__header">In this return</th><th class="govuk-table__header">In the industry description</th></tr></thead>
+    <tbody>
+    {% for x in clashes %}<tr class="govuk-table__row"><td class="govuk-table__cell"><strong>“{{ x.word }}”</strong><br><span class="app-muted">same word, different meaning</span></td>
+      <td class="govuk-table__cell"><span class="app-dot" style="background:{{ x.here.colour }}"></span>{{ x.here.title }}<br><span class="app-muted">{{ x.here.desc }}</span></td>
+      <td class="govuk-table__cell"><span class="app-dot" style="background:{{ x.there.colour }}"></span>{{ x.there.title }}<br><span class="app-muted">{{ x.there.desc }}</span></td></tr>{% endfor %}
+    {% for x in (f.reg.hidden if f.reg else []) %}<tr class="govuk-table__row"><td class="govuk-table__cell"><strong>“{{ x.here }}” / “{{ x.there }}”</strong><br><span class="app-muted">different words, same meaning</span></td>
+      <td class="govuk-table__cell" colspan="2"><span class="app-dot" style="background:{{ x.c.colour }}"></span>{{ x.c.title }}<br><span class="app-muted">{{ x.c.desc }}</span></td></tr>{% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+  <p class="govuk-body-s app-muted">SIC codes are self-declared at Companies House and often not updated, and a company may research outside its main activity. A poor fit is a question to ask, never a finding on its own.</p>
+  {% endif %}
+
+  {% if k.ambiguous %}
+  <h3 class="govuk-heading-m">Words with more than one meaning</h3>
+  <p class="govuk-body">Each of these words could link to several Wikipedia articles. The one chosen is the closest in meaning to the sentence around it. The company's text is not changed: the link is stored beside the word. Where the same word means something else in other returns or industry codes, plain word matching would wrongly treat them as related.</p>
+  <table class="govuk-table app-small">
+    <caption class="govuk-table__caption govuk-table__caption--s govuk-visually-hidden">Ambiguous words in {{ c.cid }}</caption>
+    <thead><tr class="govuk-table__row"><th class="govuk-table__header">Word</th><th class="govuk-table__header">Meaning here</th><th class="govuk-table__header">Could also be</th><th class="govuk-table__header">Means elsewhere</th></tr></thead>
+    <tbody>{% for r in k.ambiguous %}<tr class="govuk-table__row">
+      <td class="govuk-table__cell"><a class="govuk-link" href="#q={{ r.word|urlencode }}"><strong>{{ r.word }}</strong></a></td>
+      <td class="govuk-table__cell"><span class="app-dot" style="background:{{ r.chosen.colour }}"></span><a class="govuk-link" href="{{ r.chosen.wiki }}">{{ r.chosen.title }}</a><br><span class="app-muted">{{ r.chosen.desc }}</span></td>
+      <td class="govuk-table__cell app-muted">{{ r.alts|join(' · ') }}</td>
+      <td class="govuk-table__cell">{% for e in r.elsewhere %}<span class="app-dot" style="background:{{ e.colour }}"></span>{{ e.title }} <span class="app-muted">in {{ e.docs }} document{{ 's' if e.docs != 1 }}{% if e.ex %}, e.g. {% for d in e.ex %}{% if d.startswith('SIC:') %}SIC {{ d[4:] }}{% elif d.startswith('T:') %}{{ d[2:] }} (trade){% else %}<a class="govuk-link" href="{{ d }}.html">{{ d }}</a>{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}</span><br>{% else %}<span class="app-muted">Not used in another sense</span>{% endfor %}</td>
+    </tr>{% endfor %}</tbody>
+  </table>
+  {% endif %}
+
+  <h3 class="govuk-heading-m">The return's text, with its concepts</h3>
+  <p class="govuk-body">Hover over or focus a marked word to see the Wikipedia concept it was linked to. <span class="app-mark app-mark--u">Solid</span>: only one possible meaning. <span class="app-mark app-mark--e">Double</span>: chosen from several by context. <span class="app-mark app-mark--unresolved">Dotted</span>: ambiguous, left unlinked. <span class="app-mark app-mark--generic">Faint</span>: everyday R&amp;D vocabulary, given little weight. About 7 in 10 links are right, so check one before relying on it.</p>
+  {% for p in k.projects %}
+  <details class="govuk-details app-annot"{% if loop.first %} open{% endif %}>
+    <summary class="govuk-details__summary"><span class="govuk-details__summary-text">{{ p.name }}</span></summary>
+    <div class="govuk-details__text">
+      {% for fl in p.fields %}<h4 class="govuk-heading-s">{{ fl.label }}</h4><p class="govuk-body-s app-pre">{% for s in fl.segs %}{% if s.how %}<span class="app-mark app-mark--{{ s.how[0] if s.how in ('unambiguous', 'embedding') else s.how }}" tabindex="0" {% if s.u is defined %}data-u="{{ s.u }}" style="--c:{{ s.colour }}"{% endif %}
+        data-tip="{% if s.how == 'unresolved' %}Ambiguous: left unlinked. Could be {{ s.alts|join(', ') }}{% else %}{{ s.title }}{% if s.desc %}: {{ s.desc }}{% endif %}{% if s.how == 'embedding' %}. Chosen by context from {{ s.n }} meanings{% if s.alts %}; others: {{ s.alts|join(', ') }}{% endif %}{% elif s.how == 'generic' %}. Everyday R&D vocabulary{% else %}. The only meaning{% endif %}{% endif %}">{{ s.t }}</span>{% else %}{{ s.t }}{% endif %}{% endfor %}</p>{% endfor %}
+    </div>
+  </details>
+  {% endfor %}
+  {% if k.about %}<p class="govuk-body-s govuk-!-margin-top-4"><strong>Closest Wikipedia articles to the text as a whole:</strong> {% for x in k.about %}<a class="govuk-link" href="{{ x.wiki }}" title="{{ x.desc }}">{{ x.title }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+  <details class="govuk-details app-mini"><summary class="govuk-details__summary"><span class="govuk-details__summary-text">How this was found</span></summary><div class="govuk-details__text govuk-body-s">
+    <p>Terms in the text are matched against 17 million Wikipedia titles and redirects. Where a term has several meanings, the one closest in meaning to its paragraph is chosen (text-embedding-3-small); where none is clearly closest, the term is left unlinked. The same linker reads each SIC code's ONS description, so the return and the industry code can be compared concept by concept as well as by overall meaning. Concept links are stored in the knowledge graph as their own facts (<code>rdt:mentions</code>, <code>rdt:aboutConcept</code>, <code>rdt:IndustryFit</code>); the company's text is never edited.</p>
+    <p>Industry codes are poorly linked in Wikipedia itself: only 29 of about 1,000 NACE codes have an English article. Wikidata reaches more through what each industry makes or is part of, and that is used too; the linker covers the rest.</p>
+  </div></details>
+</section>
+{% endif %}
+
+<!-- ======================================================= text -->
+<section id="text" class="app-section">
+  <h2 class="govuk-heading-l">Project text (Additional Information Form)</h2>
+  {% if c.has_pack %}<p class="govuk-body"><a class="govuk-link" href="{{ c.cid }}-pack.html">Read the claim pack as submitted</a></p>{% endif %}
+  {% for p in c.projects %}
+  <details class="govuk-details" id="project-{{ p.index }}">
+    <summary class="govuk-details__summary"><span class="govuk-details__summary-text">{{ p.name }}{% if p.code %} ({{ p.code }}){% endif %}{% if p.spend %}, {{ p.spend|money }}{% endif %}</span></summary>
+    <div class="govuk-details__text">
+      {% for label, t in p.ordered %}<h4 class="govuk-heading-s">{{ label }}</h4><p class="govuk-body-s app-pre">{{ t }}</p>{% endfor %}
+    </div>
+  </details>
+  {% endfor %}
+</section>
+
+<section id="notes" class="app-section">
+  <h2 class="govuk-heading-l">Case notes</h2>
+  <div class="govuk-form-group">
+    <label class="govuk-label" for="notes-text">Your notes on {{ c.cid }} (kept in this browser only)</label>
+    <textarea class="govuk-textarea" id="notes-text" rows="5"></textarea>
+  </div>
+  <div class="govuk-button-group">
+    <button type="button" class="govuk-button" id="copy-summary" data-module="govuk-button">Copy case summary</button>
+    <button type="button" class="govuk-button govuk-button--secondary" id="copy-request" data-module="govuk-button">Copy draft information request</button>
+    <span class="govuk-body-s" id="copy-status" aria-live="polite"></span>
+  </div>
+  <script type="application/json" id="case-summary">{{ {'cid': c.cid, 'company': c.row.company, 'period': (c.row.start|ukdate) ~ ' to ' ~ (c.row.end|ukdate), 'scheme': c.row.scheme, 'qe': c.row.qe|money, 'benefit': c.row.benefit|money, 'score': c.score, 'findings': c.findings|map(attribute='msg')|list, 'rules': c.findings|map(attribute='rid')|list, 'titles': c.findings|map(attribute='title')|list, 'legal': c.findings|map(attribute='legal')|list, 'sev': c.findings|map(attribute='sev')|list, 'asks': c.asks|map(attribute='ask')|list}|tojson|safe }}</script>
+</section>
+</div>
+</div>
+{% endblock %}
+{% block scripts %}<script>App.casePage();</script>{% endblock %}

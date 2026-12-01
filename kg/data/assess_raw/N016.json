@@ -1,0 +1,74 @@
+{
+ "cache_id": "N016",
+ "model": "gemini/gemini-3.7-flash",
+ "prompt_hash": "02f558cb799c187a",
+ "created": "2026-12-01T04:13:31+0000",
+ "seconds": 15.1,
+ "attempt": 1,
+ "meta": null,
+ "request": {
+  "model": "gemini/gemini-3.7-flash",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are an experienced HMRC R&D tax specialist reading the project descriptions in an R&D Additional\nInformation Form. You apply the DSIT Guidelines on the meaning of R&D for tax purposes:\n- an advance must be in overall knowledge or capability in science or technology, not the company's own knowledge,\n  and not a commercial, product, aesthetic or user-experience improvement;\n- scientific or technological uncertainty means a competent professional could not readily know or deduce whether or\n  how it could be achieved; uncertainty about time, budget, market or business success does not count, nor does\n  routine engineering using established methods;\n- R&D ends when the uncertainty is resolved; later deployment, rollout or production is not R&D.\nYou are careful and fair: good claims exist and should be read as such. Every judgement must carry a short quote\ncopied exactly from the text (8-30 words). Return only JSON."
+   },
+   {
+    "role": "user",
+    "content": "Company sector: Automotive & transport. Accounting period: 2024-09-01 to 2025-08-31.\nFor each project below, return:\n{\"projects\": [{\"index\": int,\n  \"advance_type\": \"scientific_or_technological\"|\"commercial_or_product\"|\"aesthetic_or_ux\"|\"unclear\", \"advance_quote\": str,\n  \"uncertainty_type\": \"technological\"|\"commercial_time_or_budget\"|\"routine_engineering\"|\"unclear\", \"uncertainty_quote\": str,\n  \"baseline_specificity\": \"specific\"|\"generic\", \"baseline_quote\": str,\n  \"systematic_evidence\": \"strong\"|\"some\"|\"none\", \"systematic_quote\": str,\n  \"third_party_integration\": bool, \"third_party_quote\": str|null,\n  \"customer_directed\": bool, \"customer_quote\": str|null,\n  \"continues_after_resolution\": bool, \"after_resolution_quote\": str|null,\n  \"resources\": [{\"item\": str, \"category\": \"staff\"|\"epw\"|\"subcontract\"|\"consumables\"|\"software\"|\"data_cloud\"|\"equipment\"|\"other\",\n                  \"concern\": \"none\"|\"production_or_live\"|\"sold_to_customers\"|\"overseas\"|\"capital_asset\"|\"dividend\"|\"general_business_software\"|\"customer_owned\",\n                  \"quote\": str}],\n  \"summary\": str (one neutral sentence: what the project tries to do)}]}\n\nList resources only where the text describes them (at most 8 per project). Use concern \"none\" unless the text itself\ngives a reason to doubt the cost qualifies.\n\nPROJECTS:\n### Project 0: Lightweight Composite Battery Enclosure with Integrated Micro-Channel Cooling\n[field_science_technology] Mechanical engineering: structural composite enclosures with embedded micro-channel cooling for N1 electric vehicle battery packs\n[knowledge_at_start] At the baseline date of 16 August 2024, pack-level thermal management for N1 battery electric vehicles relied on aluminium skived-fin or extruded cold plates bonded to the cell carrier. Okonjo and Feldt (2022) reported cold-plate thermal resistances of 0.08–0.12 K/W at 1.5 L/min, with a mass penalty of 6.5–7.2 kg per module and a coefficient of thermal expansion mismatched to polymer cell frames. Novak et al. (2021) achieved through-thickness conductivity of 1.2–1.6 W/m·K in graphite-loaded composites, insufficient to hold cell-tab temperature below 50 °C at 1.5C continuous discharge in a 40 °C ambient. Doyle and Okonkwo (2023) demonstrated direct-cooled polymer plates at 7.6 K cell ΔT at 1C but with 1.8 bar pressure drop, above the 1.2 bar budget of the vehicle's 12 V coolant pump. ISO 16750-3 and IEC 60529 defined the vibration and sealing envelope, but no published dataset combined a load-bearing composite structure with embedded micro-channel cooling at full pack scale. Our own benchmark of the incumbent aluminium pack on 16 August 2024 measured 38.4 kg enclosure mass, 9.8 K cell-tab ΔT, and a 51.2 °C peak tab temperature at 1.5C continuous in a 40 °C ambient, with 1.15 bar pressure drop.\n[advance_sought] To deliver a load-bearing composite enclosure of ≤24 kg — a ≥37% mass reduction against the 38.4 kg benchmark — that maintains cell-tab ΔT ≤5 K and peak tab temperature ≤45 °C at 2C continuous discharge in a 45 °C ambient, with coolant pressure drop ≤1.2 bar at 6 L/min of 50/50 ethylene-glycol/water, torsional stiffness ≥4.2 kN·m/deg, and IP6K9K sealing after 2,000 thermal cycles between −20 °C and +60 °C. Passing ISO 16750-3 random vibration at N1 severity (30 g, 10–2,000 Hz) and a 1 m drop without loss of coolant integrity were further quantified targets. The advance sought was therefore not the substitution of aluminium by polymer but the demonstration, at full pack scale, of simultaneous thermal, structural and sealing performance that published composite cold-plate work had achieved only in isolation and at cell level. Success was defined as a validated full-scale prototype meeting every threshold under an independent test-house protocol, with cell-tab temperature measured by 24 embedded T-type thermocouples and pressure drop by a calibrated differential transducer.\n[uncertainties] Three uncertainties could not be resolved from the published literature or by routine experimentation. First, whether a boron-nitride-filled polyamide 66 compound could reach through-thickness thermal conductivity ≥2.5 W/m·K while retaining the ≥45 kJ/m² notched Charpy toughness required for load-bearing ribs. Filler loadings sufficient for conductivity (≥45 wt%) typically embrittle the matrix, and no published data existed for the proposed hybrid with an 8 vol% continuous-carbon spreader. Second, whether the adhesive bondline between the composite cooling plate and the cell carrier would survive 2,000 cycles from −20 °C to +60 °C without delamination. The CTE mismatch (28 versus 12 µm/m·K) generates interfacial shear that published lap-shear data, measured at constant temperature, did not represent. Third, whether a micro-channel geometry could deliver ≥4,500 W/m²·K at ≤1.2 bar pressure drop in 50/50 glycol at 45 °C; classical correlations (Dittus–Boelter, Gnielinski) diverge by a factor of two at the proposed hydraulic diameters, and no validated correlation existed for the fishbone topology. The interaction between structural ribs and coolant channels — whether ribs act as thermal shorts or as fin enhancements — was likewise not resolvable by analysis alone.\n[work_to_overcome_uncertainties] Work began on 9 September 2024 with coupon screening of 14 formulations using laser-flash ASTM E1461 for in-plane and through-plane conductivity. The initial hypothesis — that 45 wt% hexagonal boron nitride alone would achieve 2.5 W/m·K — was refuted on 3 October 2024, the best coupon reaching 2.1 W/m·K at a notched Charpy of 28 kJ/m². A hybrid incorporating an 8 vol% continuous-carbon spreader and a 120 µm polyetherimide dielectric film then achieved 2.6 W/m·K through-plane, 210 W/m·K in-plane and 8.4 kV/mm dielectric strength. Prototype P1 (14 November 2024) failed IP6K9K at 0.3 bar after 200 thermal cycles, traced to CTE-driven insert debonding; the insert design was revised with a compliant gasket. P2 (22 January 2025) leaked at a weld line, and micro-computed tomography showed 2.3% porosity, corrected by adjusting moulding dwell time. P3 (17 March 2025) reached 5.6 K ΔT at 2C and 1.4 bar pressure drop, both off target; a fishbone channel iteration in P4 (6 May 2025) achieved 4.7 K and 0.95 bar. P5 passed 30 g vibration and 2,000 thermal cycles on 11 July 2025; a rib-orientation change resolved a 26 g bracket resonance on 5 August 2025. The design was frozen on 22 August 2025, after which tooling, PPAP and series validation were routine engineering."
+   }
+  ],
+  "max_tokens": 16000
+ },
+ "response_id": "XEkOa8G9FsjRvdIPuOSn2QY",
+ "system_fingerprint": null,
+ "usage": {
+  "completion_tokens": 1677,
+  "prompt_tokens": 1994,
+  "total_tokens": 3671,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1131,
+   "text_tokens": 546
+  },
+  "prompt_tokens_details": {
+   "text_tokens": 1994
+  }
+ },
+ "raw_content": "```json\n{\n  \"projects\": [\n    {\n      \"index\": 0,\n      \"advance_type\": \"scientific_or_technological\",\n      \"advance_quote\": \"demonstration, at full pack scale, of simultaneous thermal, structural and sealing performance that published composite cold-plate work had achieved only in isolation and at cell level\",\n      \"uncertainty_type\": \"technological\",\n      \"uncertainty_quote\": \"whether a boron-nitride-filled polyamide 66 compound could reach through-thickness thermal conductivity ≥2.5 W/m·K while retaining the ≥45 kJ/m² notched Charpy toughness required for load-bearing ribs\",\n      \"baseline_specificity\": \"specific\",\n      \"baseline_quote\": \"Novak et al. (2021) achieved through-thickness conductivity of 1.2–1.6 W/m·K in graphite-loaded composites, insufficient to hold cell-tab temperature below 50 °C at 1.5C continuous discharge\",\n      \"systematic_evidence\": \"strong\",\n      \"systematic_quote\": \"Work began on 9 September 2024 with coupon screening of 14 formulations using laser-flash ASTM E1461 for in-plane and through-plane conductivity. The initial hypothesis\",\n      \"third_party_integration\": false,\n      \"third_party_quote\": null,\n      \"customer_directed\": false,\n      \"customer_quote\": null,\n      \"continues_after_resolution\": false,\n      \"after_resolution_quote\": null,\n      \"resources\": [\n        {\n          \"item\": \"Independent test-house testing\",\n          \"category\": \"subcontract\",\n          \"concern\": \"none\",\n          \"quote\": \"Success was defined as a validated full-scale prototype meeting every threshold under an independent test-house protocol\"\n        },\n        {\n          \"item\": \"Test coupons and prototype builds (P1 to P5)\",\n          \"category\": \"consumables\",\n          \"concern\": \"none\",\n          \"quote\": \"coupon screening of 14 formulations using laser-flash ASTM E1461 for in-plane and through-plane conductivity\"\n        }\n      ],\n      \"summary\": \"The project aims to develop a lightweight, load-bearing composite battery enclosure with embedded micro-channel cooling that simultaneously achieves specific structural, thermal, and sealing performance targets for electric vehicles.\"\n    }\n  ]\n}\n```",
+ "result": {
+  "projects": [
+   {
+    "index": 0,
+    "advance_type": "scientific_or_technological",
+    "advance_quote": "demonstration, at full pack scale, of simultaneous thermal, structural and sealing performance that published composite cold-plate work had achieved only in isolation and at cell level",
+    "uncertainty_type": "technological",
+    "uncertainty_quote": "whether a boron-nitride-filled polyamide 66 compound could reach through-thickness thermal conductivity ≥2.5 W/m·K while retaining the ≥45 kJ/m² notched Charpy toughness required for load-bearing ribs",
+    "baseline_specificity": "specific",
+    "baseline_quote": "Novak et al. (2021) achieved through-thickness conductivity of 1.2–1.6 W/m·K in graphite-loaded composites, insufficient to hold cell-tab temperature below 50 °C at 1.5C continuous discharge",
+    "systematic_evidence": "strong",
+    "systematic_quote": "Work began on 9 September 2024 with coupon screening of 14 formulations using laser-flash ASTM E1461 for in-plane and through-plane conductivity. The initial hypothesis",
+    "third_party_integration": false,
+    "third_party_quote": null,
+    "customer_directed": false,
+    "customer_quote": null,
+    "continues_after_resolution": false,
+    "after_resolution_quote": null,
+    "resources": [
+     {
+      "item": "Independent test-house testing",
+      "category": "subcontract",
+      "concern": "none",
+      "quote": "Success was defined as a validated full-scale prototype meeting every threshold under an independent test-house protocol"
+     },
+     {
+      "item": "Test coupons and prototype builds (P1 to P5)",
+      "category": "consumables",
+      "concern": "none",
+      "quote": "coupon screening of 14 formulations using laser-flash ASTM E1461 for in-plane and through-plane conductivity"
+     }
+    ],
+    "summary": "The project aims to develop a lightweight, load-bearing composite battery enclosure with embedded micro-channel cooling that simultaneously achieves specific structural, thermal, and sealing performance targets for electric vehicles."
+   }
+  ]
+ }
+}
