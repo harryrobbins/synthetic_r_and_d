@@ -15,54 +15,140 @@
   <div class="app-stat"><span class="app-stat__n">{{ rows|map(attribute='findings')|sum }}</span><span class="app-stat__l">findings in total</span></div>
 </div>
 
-<div class="app-filters" role="search">
+<div class="app-search" role="search" id="search" hidden>
   <div class="govuk-form-group">
-    <label class="govuk-label govuk-label--s" for="f-text">Search</label>
-    <input class="govuk-input govuk-input--width-20" id="f-text" type="search" placeholder="Claim id, company or agent">
+    <label class="govuk-label govuk-label--m" for="f-text">Search returns</label>
+    <div class="govuk-hint" id="f-text-hint">Words from the return, its findings or the company's trade; a claim id, company or agent. Narrow it with
+      <code>rule:R14</code>, <code>sic:62*</code>, <code>concept:pruning</code>, <code>qe:&gt;500k</code>.</div>
+    <div class="app-search__row">
+      <div class="app-combo">
+        <input class="govuk-input" id="f-text" name="q" type="search" autocomplete="off" spellcheck="false"
+               role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="f-suggest" aria-describedby="f-text-hint">
+        <ul class="app-combo__list" id="f-suggest" role="listbox" aria-label="Suggestions" hidden></ul>
+      </div>
+      <button type="button" class="govuk-button app-search__go" id="f-go" data-module="govuk-button">Search</button>
+    </div>
+    <details class="govuk-details app-tips">
+      <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Search tips and operators</span></summary>
+      <div class="govuk-details__text">
+        <p class="govuk-body-s">Plain words find returns that use all of them (shorter words also match the start of longer ones). Put a phrase in
+          double quotes to match it exactly, and put a minus sign before a word to leave out returns that use it.</p>
+        <table class="govuk-table app-small app-ops">
+          <thead class="govuk-table__head"><tr class="govuk-table__row"><th class="govuk-table__header" scope="col">Type</th><th class="govuk-table__header" scope="col">To find</th></tr></thead>
+          <tbody class="govuk-table__body">
+            <tr class="govuk-table__row"><td class="govuk-table__cell"><code>company:holt</code>, <code>agent:"quorlane"</code></td><td class="govuk-table__cell">Company or agent name contains the words</td></tr>
+            <tr class="govuk-table__row"><td class="govuk-table__cell"><code>rule:R14</code>, <code>challenge:NotRD</code>, <code>sev:high</code></td><td class="govuk-table__cell">A risk rule or challenge fired; highest severity</td></tr>
+            <tr class="govuk-table__row"><td class="govuk-table__cell"><code>sic:62012</code>, <code>sic:62*</code>, <code>fit:poor</code></td><td class="govuk-table__cell">Registered SIC code (a star matches the start); how well the work fits it</td></tr>
+            <tr class="govuk-table__row"><td class="govuk-table__cell"><code>area:"AI and data"</code></td><td class="govuk-table__cell">At least a quarter of the return's concepts are in that technology area</td></tr>
+            <tr class="govuk-table__row"><td class="govuk-table__cell"><code>concept:transformer</code></td><td class="govuk-table__cell">Mentions a Wikipedia concept. If a word has several meanings you choose one, so a search for one sense never returns another.</td></tr>
+            <tr class="govuk-table__row"><td class="govuk-table__cell"><code>fy:2022</code>, <code>qe:&gt;500000</code>, <code>relief:&lt;=50k</code>, <code>score:&gt;=10</code>, <code>qe:1m..5m</code></td><td class="govuk-table__cell">Accounting period ending in a year; figures (also <code>vq:</code> for the value in question)</td></tr>
+            <tr class="govuk-table__row"><td class="govuk-table__cell"><code>has:pack</code>, <code>is:amended</code>, <code>is:amendment</code>, <code>is:linked</code></td><td class="govuk-table__cell">Has a claim pack; replaced by a later version; replaces an earlier one; connected to another return</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
   </div>
-  <div class="govuk-form-group">
-    <label class="govuk-label govuk-label--s" for="f-challenge">Challenge</label>
-    <select class="govuk-select" id="f-challenge">
-      <option value="">Any</option>
-      {% for k, v in challenges.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}
-    </select>
+  <div class="app-sem" id="sem" hidden>
+    <details class="govuk-details" id="sem-details">
+      <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Describe the work in your own words</span></summary>
+      <div class="govuk-details__text">
+        <div class="govuk-form-group">
+          <label class="govuk-label" for="f-sem">Find returns whose projects are about</label>
+          <div class="govuk-hint" id="f-sem-hint">For example: cloud-based site diary for groundworks. Matched by meaning, not by words (embeddings, on the local server).</div>
+          <div class="app-search__row">
+            <input class="govuk-input" id="f-sem" type="text" maxlength="400" aria-describedby="f-sem-hint">
+            <button type="button" class="govuk-button govuk-button--secondary app-search__go" id="f-sem-go" data-module="govuk-button">Find similar</button>
+          </div>
+        </div>
+      </div>
+    </details>
   </div>
-  <div class="govuk-form-group">
-    <label class="govuk-label govuk-label--s" for="f-sev">Highest severity</label>
-    <select class="govuk-select" id="f-sev">
-      <option value="0">Any</option><option value="3">High</option><option value="2">Medium or high</option>
-    </select>
-  </div>
-  <div class="govuk-form-group">
-    <label class="govuk-label govuk-label--s" for="f-cohort">Population</label>
-    <select class="govuk-select" id="f-cohort">
-      <option value="">All</option><option value="small">SME returns (AIF cohorts)</option><option value="large">Large companies (10 years)</option>
-    </select>
-  </div>
-  <p class="govuk-body-s app-filters__count" aria-live="polite"><span id="f-count">{{ rows|length }}</span> shown</p>
 </div>
 
-<table class="govuk-table app-worklist" id="worklist">
+<div class="app-filter-layout" id="filter-layout" hidden>
+  <div class="app-filter" id="filters" aria-label="Filters" role="region">
+    <div class="app-filter__head">
+      <h2 class="govuk-heading-m app-filter__title">Filter</h2>
+      <button type="button" class="govuk-button govuk-button--secondary app-filter__close" id="filters-close">Close<span class="govuk-visually-hidden"> filters</span></button>
+    </div>
+    <div class="app-views" id="views"></div>
+    <form id="filter-form" action="index.html" method="get" novalidate>
+      <div id="facets"></div>
+      <button type="submit" class="govuk-button app-filter__apply" id="filters-apply" data-module="govuk-button">Apply filters</button>
+    </form>
+    <div class="app-filter__foot"><button type="button" class="govuk-button" id="filters-done">Show <span class="js-count">{{ rows|length }}</span> returns</button></div>
+  </div>
+  <div class="app-results">
+    <button type="button" class="govuk-button govuk-button--secondary app-filter-toggle" id="filters-open" aria-controls="filters" aria-expanded="false">Filter<span id="filters-n"></span></button>
+    <div id="mode-banner"></div>
+    <div class="app-selected" id="selected" hidden>
+      <h2 class="govuk-heading-s app-selected__title">Selected filters</h2>
+      <ul class="app-selected__list" id="selected-list"></ul>
+      <p class="govuk-body-s"><a class="govuk-link" href="index.html" id="clear-all">Clear filters</a></p>
+    </div>
+    <div class="app-bar">
+      <p class="govuk-body govuk-!-font-weight-bold app-bar__count" aria-live="polite" id="f-count-wrap"><span id="f-count">{{ rows|length }}</span> <span id="f-count-of">returns</span></p>
+      <div class="app-bar__controls">
+        <div class="app-bar__ctl"><label class="govuk-label govuk-!-font-size-16" for="f-sort">Sort by</label>
+          <select class="govuk-select app-select-s" id="f-sort"></select></div>
+        <div class="app-bar__ctl"><label class="govuk-label govuk-!-font-size-16" for="f-group">Group by</label>
+          <select class="govuk-select app-select-s" id="f-group">
+            <option value="">None</option><option value="agent">Agent</option><option value="group">Linked group</option>
+            <option value="section">SIC section</option><option value="challenge">Challenge</option>
+          </select></div>
+      </div>
+    </div>
+    <div class="app-bar app-bar--tools">
+      <details class="govuk-details app-cols" id="cols">
+        <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Choose columns</span></summary>
+        <div class="govuk-details__text"><div class="govuk-checkboxes govuk-checkboxes--small" id="cols-list"></div></div>
+      </details>
+      <button type="button" class="govuk-button govuk-button--secondary app-tool" id="csv">Download CSV</button>
+      <button type="button" class="govuk-button govuk-button--secondary app-tool" id="save-view" aria-controls="save-form" aria-expanded="false">Save this view</button>
+    </div>
+    <div class="app-save" id="save-form" hidden>
+      <div class="govuk-form-group">
+        <label class="govuk-label" for="save-name">Name for this view</label>
+        <div class="app-search__row"><input class="govuk-input govuk-input--width-20" id="save-name" type="text" maxlength="80">
+          <button type="button" class="govuk-button app-search__go" id="save-ok">Save</button></div>
+      </div>
+    </div>
+    <p class="govuk-body-s" id="tool-status" aria-live="polite"></p>
+    <div id="results"></div>
+    <nav class="govuk-pagination" id="pager" aria-label="Pages of results" hidden></nav>
+    <details class="govuk-details app-how" id="how">
+      <summary class="govuk-details__summary"><span class="govuk-details__summary-text">How this list was made</span></summary>
+      <div class="govuk-details__text">
+        <p class="govuk-body-s">The list is filtered in your browser from <code>data/search_index.json</code>, which the export writes from the knowledge graph.
+          The SPARQL below is the definition of the same filters: it returns the same returns from the graph. Parts that are not in the graph
+          (word search, technology areas, your case status) are listed as comments and applied in the browser only.</p>
+        <pre class="app-code" id="how-sparql"></pre>
+        <p class="govuk-body-s"><a class="govuk-link" id="how-run" href="query.html">Run this query in the query console</a> <span class="app-muted">(needs the local server)</span></p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<div id="static-list">
+<noscript><p class="govuk-body">Searching and filtering need JavaScript. All returns are listed below, highest score first.</p></noscript>
+<table class="govuk-table app-worklist" id="worklist-static">
   <caption class="govuk-table__caption govuk-visually-hidden">Returns ranked by triage score</caption>
   <thead class="govuk-table__head">
     <tr class="govuk-table__row">
       <th scope="col" class="govuk-table__header">Return</th>
       <th scope="col" class="govuk-table__header">Company and period</th>
       <th scope="col" class="govuk-table__header">Scheme</th>
-      <th scope="col" class="govuk-table__header govuk-table__header--numeric" aria-sort="none"><button type="button" class="app-sort" data-key="qe">Qualifying expenditure</button></th>
-      <th scope="col" class="govuk-table__header govuk-table__header--numeric" aria-sort="none"><button type="button" class="app-sort" data-key="benefit">Relief claimed</button></th>
-      <th scope="col" class="govuk-table__header govuk-table__header--numeric" aria-sort="descending"><button type="button" class="app-sort" data-key="score">Score</button></th>
+      <th scope="col" class="govuk-table__header govuk-table__header--numeric">Qualifying expenditure</th>
+      <th scope="col" class="govuk-table__header govuk-table__header--numeric">Relief claimed</th>
+      <th scope="col" class="govuk-table__header govuk-table__header--numeric">Score</th>
       <th scope="col" class="govuk-table__header">Main reasons</th>
     </tr>
   </thead>
   <tbody class="govuk-table__body">
   {% for r in rows %}
-    <tr class="govuk-table__row" data-text="{{ (r.cid ~ ' ' ~ r.company ~ ' ' ~ (r.agent or ''))|lower }}" data-ch="{{ r.challenge_list|join(' ') }}"
-        data-sev="{{ 3 if r.high else (2 if r.medium else (1 if r.note else 0)) }}" data-cohort="{{ 'large' if r.cohort == 'large' else 'small' }}" data-qe="{{ r.qe }}" data-benefit="{{ r.benefit or 0 }}" data-score="{{ r.score }}">
+    <tr class="govuk-table__row">
       <td class="govuk-table__cell"><a class="govuk-link govuk-!-font-weight-bold" href="case/{{ r.cid }}.html">{{ r.cid }}</a></td>
-      <td class="govuk-table__cell">{{ r.company }}<br><span class="app-muted">{{ r.start|ukdate }} to {{ r.end|ukdate }}</span>
-        {% if r.amends %}<br><span class="app-link-note">Amends <a class="govuk-link" href="case/{{ r.amends }}.html">{{ r.amends }}</a></span>{% endif %}
-        {% if r.linked %}<br><span class="app-link-note">Linked: {% for l in r.linked %}<a class="govuk-link" href="case/{{ l }}.html">{{ l }}</a>{{ ', ' if not loop.last }}{% endfor %}</span>{% endif %}</td>
+      <td class="govuk-table__cell">{{ r.company }}<br><span class="app-muted">{{ r.start|ukdate }} to {{ r.end|ukdate }}</span></td>
       <td class="govuk-table__cell">{{ r.scheme_label }}</td>
       <td class="govuk-table__cell govuk-table__cell--numeric">{{ r.qe|money }}</td>
       <td class="govuk-table__cell govuk-table__cell--numeric">{{ r.benefit|money }}</td>
@@ -74,6 +160,9 @@
   {% endfor %}
   </tbody>
 </table>
+</div>
 <p class="govuk-body-s app-muted">Score: for each distinct rule that fired, 6 if high, 3 if medium, 1 if a note. It orders the queue; it is not a probability of error.</p>
 {% endblock %}
-{% block scripts %}<script>App.worklist();</script>{% endblock %}
+{% block scripts %}<script src="static/vendor/minisearch/minisearch.umd.js"></script>
+<script src="static/search.js"></script>
+<script>Worklist.init('data/search_index.json');</script>{% endblock %}

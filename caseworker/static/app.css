@@ -188,3 +188,151 @@ mark.app-ev { background: #fd0; color: #0b0c0c; box-shadow: 0 0 0 2px #fd0; }
 .app-nowrap { white-space: nowrap; }
 .app-finding:target { outline: 3px solid #fd0; outline-offset: 4px; }
 .app-cmap__node--edge { opacity: 0.45; }
+
+/* ---------------------------------------------------------------- worklist: search, filters, list (search.js) */
+code { font-family: "SFMono-Regular", Menlo, Consolas, monospace !important; font-size: 0.9em; background: #f3f2f1; padding: 0 3px; }
+.app-search { max-width: 860px; margin-bottom: 8px; }
+.app-search__row { display: flex; gap: 8px; align-items: flex-start; }
+.app-search__row .govuk-input { flex: 1; min-width: 0; }
+.app-search__go { margin-bottom: 0 !important; flex: none; }
+.app-tips { margin: 10px 0 0 !important; }
+.app-ops code { white-space: nowrap; }
+.app-combo { position: relative; flex: 1; min-width: 0; }
+.app-combo__list { position: absolute; z-index: 20; left: 0; right: 0; top: 100%; margin: 0; padding: 0; list-style: none; background: #fff; border: 2px solid #0b0c0c; border-top: 0; max-height: 320px; overflow-y: auto; }
+.app-combo__opt { padding: 8px 10px; cursor: pointer; border-bottom: 1px solid #f3f2f1; }
+.app-combo__opt:hover, .app-combo__opt[aria-selected="true"] { background: #1d70b8; color: #fff; }
+.app-combo__opt:hover .app-muted, .app-combo__opt[aria-selected="true"] .app-muted { color: #fff; }
+.app-sem .govuk-details { margin-bottom: 16px; }
+.app-filter-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 30px; align-items: start; }
+.app-filter { background: #f3f2f1; padding: 12px 14px 4px; }
+.app-filter__head { display: flex; justify-content: space-between; align-items: center; }
+.app-filter__title { margin: 0 0 8px !important; }
+.app-filter__close, .app-filter__foot, .app-filter-toggle { display: none !important; }
+.app-facet { border-top: 1px solid #b1b4b6; padding: 6px 0; }
+.app-facet__summary { cursor: pointer; font-weight: 700; padding: 4px 0; list-style: none; display: flex; justify-content: space-between; gap: 8px; }
+.app-facet__summary::-webkit-details-marker { display: none; }
+.app-facet__summary::before { content: "▸"; color: #505a5f; margin-right: 6px; }
+.app-facet[open] > .app-facet__summary::before { content: "▾"; }
+.app-facet__name { flex: 1; color: #1d70b8; text-decoration: underline; text-underline-offset: 3px; }
+.app-facet__summary:focus { outline: 3px solid #fd0; background: #fd0; }
+.app-facet__summary:focus .app-facet__name { color: #0b0c0c; }
+.app-facet__sel { font-weight: 400; font-size: 0.85rem; color: #505a5f; white-space: nowrap; }
+.app-facet__body { padding: 6px 0 6px; }
+.app-facet__body .govuk-checkboxes__item, .app-facet__body .govuk-radios__item { margin-bottom: 2px; }
+.app-facet__body .govuk-checkboxes__label, .app-facet__body .govuk-radios__label { font-size: 1rem; }
+.app-facet__count { color: #505a5f; font-size: 0.9rem; white-space: nowrap; }
+.app-facet .is-empty .govuk-checkboxes__label, .app-facet .is-empty .govuk-radios__label { color: #6f777b; }
+.app-facet__group { font-size: 0.85rem; font-weight: 700; color: #505a5f; margin: 10px 0 4px; }
+.app-facet__sub { margin: 0 0 6px 34px; }
+.app-facet__scroll { max-height: 300px; overflow-y: auto; padding: 2px; }
+.app-facet__find { margin-bottom: 8px; }
+.app-facet__mode { margin-bottom: 8px; }
+.app-facet__thr { margin-bottom: 10px !important; }
+.app-range { display: inline-block; width: 48%; margin: 0 2% 8px 0 !important; vertical-align: top; }
+.app-range .govuk-input { min-width: 0; }
+.app-range .govuk-input__wrapper { display: flex; }
+.app-filter__apply { margin: 12px 0 10px !important; }
+.app-views__list li { margin-bottom: 8px; }
+.app-views__list li.is-current > a { font-weight: 700; }
+.app-linkbtn { background: none; border: 0; padding: 0; color: #1d70b8; text-decoration: underline; cursor: pointer; font: inherit; font-size: 0.9rem; }
+.app-linkbtn:focus { outline: 3px solid #fd0; background: #fd0; color: #0b0c0c; }
+.app-selected { margin-bottom: 12px; }
+.app-selected__title { margin-bottom: 6px !important; }
+.app-selected__list { list-style: none; margin: 0 0 6px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.app-tagbtn { border: 0; background: #1d70b8; color: #fff; padding: 5px 10px; font: inherit; font-size: 0.95rem; cursor: pointer; text-align: left; max-width: 100%; }
+.app-tagbtn:hover { background: #003078; }
+.app-tagbtn:focus { outline: 3px solid #fd0; background: #fd0; color: #0b0c0c; box-shadow: 0 2px #0b0c0c; }
+.app-tagbtn__x { margin-left: 4px; }
+.app-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 8px 20px; margin-bottom: 8px; }
+.app-bar__count { margin: 0 0 6px !important; }
+.app-bar__controls { display: flex; gap: 16px; flex-wrap: wrap; }
+.app-bar__ctl .govuk-label { margin-bottom: 2px; }
+.app-select-s { min-width: 0; max-width: 100%; }
+.app-bar--tools { justify-content: flex-start; align-items: flex-start; }
+.app-tool { margin-bottom: 0 !important; }
+.app-cols { margin-bottom: 0 !important; }
+.app-cols .govuk-details__text { padding-top: 8px; padding-bottom: 8px; }
+.app-save { margin-bottom: 8px; }
+.app-worklist .app-group-row th { background: #f3f2f1; padding: 8px 10px; font-size: 1rem; }
+.app-why { list-style: none; margin: 0; padding: 0; font-size: 0.9rem; }
+.app-why li { margin-bottom: 4px; }
+.app-why__k { font-weight: 700; }
+.app-why mark, .app-snip mark { background: #fff7bf; color: inherit; padding: 0 1px; }
+.app-snip { color: #0b0c0c !important; }
+.app-reason--3 { color: #505a5f; }
+.app-status-tag { font-size: 0.75rem !important; padding: 0 5px !important; margin-left: 4px; }
+.app-card-only { display: none; }
+.app-senses { border-left: 5px solid #1d70b8; background: #f3f8fc; padding: 10px 14px 4px; margin-bottom: 14px; }
+.app-senses__list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0 8px; }
+.app-senses__list .govuk-button { margin-bottom: 8px; text-align: left; }
+.app-mode { margin-top: 0; }
+.app-empty { padding: 20px 0; }
+.app-pager__all { margin: 6px 0 0 !important; }
+#pager { flex-wrap: wrap; }
+.app-how .app-code { white-space: pre-wrap; word-break: break-word; max-height: none; }
+
+/* tablets and phones: the filters become a drawer, the table becomes cards */
+@media (max-width: 48.0525em) {
+  .app-filter-layout { display: block; }
+  .app-filter-toggle { display: inline-block !important; margin-bottom: 12px !important; }
+  .app-filter { display: none; }
+  .app-filter.is-open { display: block; position: fixed; inset: 0; z-index: 100; overflow-y: auto; padding: 14px 16px 90px; background: #fff; }
+  .app-filter.is-open .app-filter__close { display: inline-block !important; margin: 0 !important; }
+  .app-filter.is-open .app-filter__foot { display: block !important; position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 16px 0; background: #fff; border-top: 1px solid #b1b4b6; }
+  .app-filter.is-open .app-filter__foot .govuk-button { width: 100%; margin-bottom: 10px; }
+  .app-filter__apply { display: none !important; }
+  body.app-drawer-open { overflow: hidden; }
+}
+@media (max-width: 40.0625em) {
+  .app-search__row { flex-wrap: wrap; }
+  .app-stats { gap: 8px; }
+  .app-stat { min-width: 0; flex: 1 1 40%; padding: 2px 10px; }
+  .app-stat__n { font-size: 1.8rem; }
+  .app-list thead { display: none; }
+  .app-list, .app-list tbody { display: block; }
+  .app-list tr.app-row { display: block; border: 1px solid #b1b4b6; border-left: 5px solid #b1b4b6; padding: 10px 12px 6px; margin-bottom: 10px; }
+  .app-list tr.app-row--sev3 { border-left-color: #d4351c; }
+  .app-list tr.app-row--sev2 { border-left-color: #f47738; }
+  .app-list tr.app-row--sev1 { border-left-color: #1d70b8; }
+  .app-list tr.app-group-row { display: block; margin: 14px 0 6px; }
+  .app-list tr.app-group-row th { display: block; }
+  .app-list td { display: block; border: 0; padding: 2px 0; text-align: left !important; }
+  .app-list td[data-col="company"], .app-list td[data-col="scheme"], .app-list td[data-col="qe"], .app-list td[data-col="benefit"], .app-list td[data-col="score"] { display: none; }
+  .app-list td[data-col="reasons"] .app-reason--3 { display: none; }
+  .app-list td[data-col="vq"]::before, .app-list td[data-col="agent"]::before, .app-list td[data-col="period"]::before,
+  .app-list td[data-col="sic"]::before, .app-list td[data-col="status"]::before { content: attr(data-label) ": "; font-weight: 700; }
+  .app-list td[data-col="return"] { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
+  .app-card-only { display: inline; }
+  .app-card__co { flex: 1 1 100%; order: 3; font-weight: 700; }
+  .app-card__score { margin-left: auto; white-space: nowrap; }
+  .app-bar__controls { width: 100%; }
+  .app-bar__ctl { flex: 1 1 40%; }
+  .app-bar__ctl .govuk-select { width: 100%; }
+  .govuk-pagination__list { display: flex; flex-wrap: wrap; }
+}
+.app-list .govuk-table__cell, .app-list .govuk-table__header { font-size: 1rem; padding: 10px 14px 10px 0; }
+.app-list .app-sort { font-size: 1rem; }
+.app-list td[data-col="reasons"] { min-width: 260px; }
+.app-list td[data-col="why"] { min-width: 300px; }
+.app-list td[data-col="scheme"] { max-width: 150px; }
+.app-list .app-reason { font-size: 0.9rem; }
+.app-facet__mode .govuk-radios__label { white-space: nowrap; }
+.app-list tr.app-row--why td { border-bottom: 0; padding-bottom: 4px; }
+.app-list tr.app-why-row td { padding: 0 0 12px 0; }
+.app-why { border-left: 3px solid #b1b4b6; padding-left: 10px; max-width: 70em; }
+@media (max-width: 40.0625em) {
+  .app-list tr.app-row--why { margin-bottom: 0; border-bottom: 0; }
+  .app-list tr.app-why-row { display: block; border: 1px solid #b1b4b6; border-top: 0; border-left: 5px solid #b1b4b6; padding: 0 12px 8px; margin-bottom: 10px; }
+  .app-list tr.app-why-row.app-row--sev3 { border-left-color: #d4351c; }
+  .app-list tr.app-why-row.app-row--sev2 { border-left-color: #f47738; }
+  .app-list tr.app-why-row.app-row--sev1 { border-left-color: #1d70b8; }
+  .app-list tr.app-why-row td { display: block; padding: 4px 0 0; }
+}
+.app-filter__close, .app-tool, .app-filter-toggle { width: auto !important; }
+.app-filter-toggle { min-width: 140px; }
+@media (max-width: 40.0625em) {
+  .app-bar--tools { gap: 8px; }
+  .app-cols { flex: 1 1 100%; }
+  .app-tool { flex: 1 1 40%; padding: 6px 8px 5px !important; }
+  .app-filter__head { position: sticky; top: -14px; background: #fff; z-index: 2; padding: 6px 0; }
+}

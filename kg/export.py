@@ -20,6 +20,7 @@ from pathlib import Path
 import pyoxigraph as ox
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
+import search_index
 from concept_view import ConceptData
 from evidence import evidence_for, legal_links, render_pack
 
@@ -403,8 +404,11 @@ def main():
     env.globals.update(build=meta, challenges=CHALLENGES, use_cases=USE_CASES, queries=kg.queries,
                        node_colours=NODE_COLOURS, sev_label=SEV_LABEL)
 
-    if SITE.exists():
-        shutil.rmtree(SITE)
+    # empty the site folder rather than replace it: a container (deploy/) bind-mounts this folder, and a deleted and
+    # recreated folder would leave it serving an empty directory until restarted
+    SITE.mkdir(parents=True, exist_ok=True)
+    for child in SITE.iterdir():
+        shutil.rmtree(child) if child.is_dir() and not child.is_symlink() else child.unlink()
     (SITE / "case").mkdir(parents=True)
     shutil.copytree(STATIC, SITE / "static")
     explorer = ROOT / "fingerprint" / "wikiconcepts" / "explorer"
@@ -444,10 +448,13 @@ def main():
     wl.sort(key=lambda r: (-r["score"], r["cid"]))
     (SITE / "index.html").write_text(env.get_template("worklist.html").render(rows=wl, page="worklist", n_dc=sum("DoubleCounting" in r["challenge_list"] for r in wl)))
 
+    for_index = {}
     for r in wl:
         case = build_case(kg, r["cid"], r, scores)
         case["concepts"] = cv.case(r["cid"])
         case["has_pack"] = r["cid"] in PACKS and PACKS[r["cid"]].exists()
+        for_index[r["cid"]] = {"projects": case["projects"], "findings": search_index.findings_for_index(case["findings"]),
+                               "value_in_question": case["value_in_question"], "has_pack": case["has_pack"]}
         if case["has_pack"]:
             (SITE / "case" / f"{r['cid']}-pack.html").write_text(env.get_template("pack.html").render(
                 c=case, body=render_pack(PACKS[r["cid"]]), src=str(PACKS[r["cid"]].relative_to(ROOT)), page="case", root="../"))
@@ -485,6 +492,10 @@ def main():
     (SITE / "data" / "worklist.json").write_text(json.dumps(
         [{k: r[k] for k in ("cid", "company", "start", "end", "scheme", "qe", "benefit", "cohort", "agent", "score", "high",
                             "medium", "note", "challenge_list")} for r in wl], indent=0))
+    index = search_index.build(kg, wl, for_index, cv, titles, CHALLENGES, SCHEME_LABEL, FIELD_LABELS)
+    search_index.write(SITE, index)
+    vec = search_index.write_vectors(kg, SITE / "data")
+    print(f"search index: {len(index['returns'])} returns, {len(index['concepts'])} concepts; vectors: {vec}")
     print(f"exported {len(wl)} cases, {len(fr)} findings, {len(rules)} rules in {time.time() - t0:.0f}s -> {SITE}")
 
 

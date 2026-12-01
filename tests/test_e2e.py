@@ -1,7 +1,7 @@
 """Light end-to-end tests for the R&D tax knowledge graph and the caseworker site.
 
     uv run kg/build.py && uv run kg/export.py          # build the graph and the site first
-    uv run --with pytest --with playwright --with pyoxigraph pytest -q tests/
+    uv run --with pytest --with playwright --with pyoxigraph --with numpy --with jinja2 --with markdown pytest -q tests/
 
 They check the pipeline end to end on the real data: ontology and rules parse, known cases are found (and a clean
 one is not), no ground truth leaks into the graph, every return has a page, and the pages work in a browser.
@@ -20,6 +20,18 @@ ROOT = Path(__file__).resolve().parents[1]
 STORE = ROOT / "kg/out/store"
 SITE = ROOT / "caseworker/site"
 P = "PREFIX rdt: <https://rdtax.example/ontology#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n"
+
+
+def expected_returns():
+    """Returns the inputs hold: every AIF-cohort claim plus every large-company year with an aif.json."""
+    n = sum(1 for _ in open(ROOT / "data/aif_cohort/claims.jsonl"))
+    spec = json.loads((ROOT / "data/large_cohort/spec.json").read_text())
+    n += sum(1 for c in spec["companies"] for y in c["years"]
+             if (ROOT / "data/large_cohort/companies" / c["slug"] / str(y["fy"]) / "aif.json").exists())
+    return n
+
+
+N_RETURNS = expected_returns()
 
 
 @pytest.fixture(scope="session")
@@ -64,9 +76,9 @@ def test_queries_parse(store):
 # ---------------------------------------------------------------------------------------------- the graph's findings
 def test_graph_size(store):
     meta = json.loads((ROOT / "kg/out/build_meta.json").read_text())
-    assert meta["stats"]["claims"] == 259
+    assert meta["stats"]["claims"] == N_RETURNS
     n = next(iter(store.query(P + "SELECT (COUNT(?c) AS ?n) WHERE { ?c a rdt:RDClaim }")))["n"].value
-    assert int(n) == 259
+    assert int(n) == N_RETURNS
 
 
 def test_holt_cluster_found(store):
@@ -133,7 +145,7 @@ def test_site_has_every_case():
         pytest.skip("site not exported")
     html = (SITE / "index.html").read_text()
     ids = sorted(set(re.findall(r'href="case/([^"]+)\.html"', html)))
-    assert len(ids) == 259 and all((SITE / "case" / f"{i}.html").exists() for i in ids)
+    assert len(ids) == N_RETURNS and all((SITE / "case" / f"{i}.html").exists() for i in ids)
     c09 = (SITE / "case/C09.html").read_text()
     for section in ("summary", "connections", "same-work", "is-it-rd", "originality", "costs", "benchmarks", "scheme",
                     "history", "agent"):
@@ -149,12 +161,14 @@ def test_browser_smoke(site_url):
         errors = []
         pg.on("pageerror", lambda e: errors.append(str(e)))
         pg.goto(site_url + "index.html")
+        pg.wait_for_function("window.Worklist && Worklist.ready()")
         total = int(pg.text_content("#f-count"))
-        pg.select_option("#f-challenge", "DoubleCounting")
+        pg.check("#fc-ch input[value=DoubleCounting]")   # the Challenge facet (a select before the filter panel)
         assert 0 < int(pg.text_content("#f-count")) < total
         pg.fill("#f-text", "c09")
-        assert pg.locator("#worklist tbody tr:visible").count() == 1
-        pg.click("text=C09")
+        pg.wait_for_function("Worklist.results().length === 1")
+        assert pg.locator("#worklist tbody tr.app-row:visible").count() == 1
+        pg.click("#worklist a[href='case/C09.html']")
         pg.wait_for_selector("#network circle")
         assert pg.locator("#network circle").count() >= 5
         pg.goto(site_url + "query.html")
@@ -242,3 +256,197 @@ def test_findings_carry_reference_source_and_trace():
         for li in re.findall(r"<q>.*?</li>", s, flags=re.S):
             src = re.search(r"<strong>Source:</strong>\s*([^<·]+)", li)
             assert src and (src.group(1).strip().startswith(("AIF, project", "Claim pack")) or "#q=" not in li), (p.name, li[:160])
+
+
+# ---------------------------------------------------------------------------------------------- worklist search and filters
+INDEX = SITE / "data/search_index.json"
+CHECK_VIEWS = [   # the starter views, plus mixes of facets and operators, each checked against its SPARQL
+    "rule=R23,R24,R25", "ch=DoubleCounting", "qe_min=1000000&fit=loose,poor", "ver=amendment-up", "rule=R37&group=agent",
+    "ch=NotRD,Unoriginal&chm=all&scheme=rdec,merged-profit", "q=rule:R14 fy:2024..2025", "sev=3&pack=yes&conn=no",
+    "vq_min=100k&size=large,none", "q=score:>=10 is:amendment -agent:kingsmere", "sec=Manufacturing&sic=26511&fit=good",
+    "q=concept:leakage sic:6*", "pe_from=2023-01-01&pe_to=2024-12-31&eris_min=20&ben_max=200k", "ver=original,amended&sev=0",
+]
+
+
+@pytest.fixture(scope="session")
+def index():
+    if not INDEX.exists():
+        pytest.skip("site not exported")
+    return json.loads(INDEX.read_text())
+
+
+@pytest.fixture(scope="session")
+def browser():
+    pw = pytest.importorskip("playwright.sync_api")
+    with pw.sync_playwright() as p:
+        b = p.chromium.launch()
+        yield b
+        b.close()
+
+
+def open_list(browser, site_url, qs="", width=1400):
+    pg = browser.new_page(viewport={"width": width, "height": 900})
+    pg.errors = []
+    pg.on("pageerror", lambda e: pg.errors.append(str(e)))
+    pg.goto(site_url + "index.html" + (("?" + qs) if qs else ""))
+    pg.wait_for_function("window.Worklist && Worklist.ready()")
+    return pg
+
+
+def test_search_index_matches_graph(store, index):
+    """Facet values in the browser's index agree with the graph, for a sample of returns."""
+    recs = {r["cid"]: r for r in index["returns"]}
+    assert len(recs) == N_RETURNS and index["schema"] == "rdcase-search-index/1"
+    sample = sorted(recs)[::9]
+    for cid in sample:
+        r = recs[cid]
+        row = next(iter(store.query(P + f'''SELECT ?scheme ?cohort ?qe ?agent ?size ?sic ?rank WHERE {{ ?c rdt:claimId "{cid}" ; rdt:schemeCode ?scheme ;
+            rdt:cohort ?cohort ; rdt:totalQualifyingExpenditure ?qe ; rdt:claimant ?co . OPTIONAL {{ ?c rdt:preparedBy/rdfs:label ?agent }}
+            OPTIONAL {{ ?co rdt:sizeBand ?size }} OPTIONAL {{ ?co rdt:sicCode ?sic }} OPTIONAL {{ ?c rdt:hasIndustryFit/rdt:registeredCodeRank ?rank }} }}''')))
+        g = {k: (row[k].value if row[k] is not None else None) for k in ("scheme", "cohort", "qe", "agent", "size", "sic", "rank")}
+        assert r["scheme"] == g["scheme"] and r["cohort"] == ("large" if g["cohort"] == "large" else "sme"), cid
+        assert abs(r["qe"] - float(g["qe"])) < 1 and r["agent"] == g["agent"] and r["size"] == g["size"] and r["sic"] == g["sic"], cid
+        assert r["fit_rank"] == (int(g["rank"]) if g["rank"] else None), cid
+        assert set(r["rules"]) == rules_on(store, cid), cid
+        pids = {x["p"].value for x in store.query(P + f'''SELECT DISTINCT ?p WHERE {{ ?c rdt:claimId "{cid}" ;
+            rdt:hasProject/rdt:hasStatement/rdt:mentions/rdt:wikipediaPageId ?p }}''')}
+        assert set(r["concepts"]) == pids, cid
+        assert r["pack"] == bool(store.query(P + f'ASK {{ ?c rdt:claimId "{cid}" ; rdt:hasStaffAllocation/rdt:listedIn "pack" }}')), cid
+        for f in r["findings"]:   # each finding's anchor exists on the case page
+            assert f'id="{f["anchor"]}"' in (SITE / "case" / f"{cid}.html").read_text(), (cid, f["anchor"])
+    text = json.loads((SITE / "data/search_text.json").read_text())
+    assert set(text["returns"]) == set(recs)
+    for bad in ("ground_truth", "planted_issue", "engineered_issues", "overclaimed", "answer_key"):   # no answer key in what the browser loads
+        assert bad not in INDEX.read_text() and bad not in (SITE / "data/search_text.json").read_text()
+
+
+def test_list_sparql_agrees_with_browser_filter(store, site_url, browser):
+    """'How this list was made': the SPARQL generated from the filters returns the same returns as the browser."""
+    for qs in CHECK_VIEWS:
+        pg = open_list(browser, site_url, qs.replace(" ", "+"))
+        got = set(pg.evaluate("Worklist.results()"))
+        sparql = pg.evaluate("Worklist.sparql()")
+        assert "applied in the browser only" not in sparql, (qs, sparql)
+        want = {r["cid"].value for r in store.query(sparql)}
+        assert got == want, (qs, sorted(got ^ want)[:10])
+        assert not pg.errors, pg.errors
+        pg.close()
+    assert len(CHECK_VIEWS) >= 5
+
+
+def test_concept_sense_picker(site_url, browser, index):
+    """concept: with a chosen sense never returns a return that only uses the word in another sense."""
+    recs = index["returns"]
+    for word in ("pruning", "leakage"):
+        senses = index["senses"][word]
+        assert len(senses) >= 2
+        pg = open_list(browser, site_url, "q=concept:" + word)
+        assert pg.locator(".app-sense").count() == len(senses)   # the picker offers each meaning
+        for pid in senses:
+            title = index["concepts"][pid][0]
+            pg.goto(site_url + "index.html?q=concept:" + word)
+            pg.wait_for_function("window.Worklist && Worklist.ready()")
+            pg.click(f'.app-sense[data-pid="{pid}"]')   # choose this meaning
+            assert pg.evaluate("Worklist.state().q") == f'concept:"{title}"'
+            got = set(pg.evaluate("Worklist.results()"))
+            want = {r["cid"] for r in recs if pid in r["concepts"]}
+            assert got == want and got, (word, title)
+            others = {r["cid"] for r in recs if pid not in r["concepts"] and set(r["concepts"]) & (set(senses) - {pid})}
+            assert not got & others
+        pg.close()
+
+
+def test_saved_view_round_trips(site_url, browser):
+    qs = "ch=DoubleCounting&sev=3&group=agent&cols=company,score,agent"
+    pg = open_list(browser, site_url, qs)
+    rows = pg.evaluate("Worklist.results()")
+    url = pg.url
+    pg.click("#save-view")
+    pg.fill("#save-name", "Double counting, high")
+    pg.click("#save-ok")
+    pg.goto(site_url + "index.html")
+    pg.wait_for_function("window.Worklist && Worklist.ready()")
+    assert len(pg.evaluate("Worklist.results()")) == N_RETURNS
+    if not pg.locator("#views-box[open]").count():
+        pg.click("#views-box summary")
+    pg.click("text=Double counting, high")
+    assert pg.evaluate("Worklist.results()") == rows
+    assert pg.locator("#worklist thead th[data-col=agent]").count() == 1
+    pg2 = open_list(browser, site_url, url.split("?", 1)[1])   # the URL alone gives the same list
+    assert pg2.evaluate("Worklist.results()") == rows
+    assert pg.locator(".app-group-row").count() >= 2
+    assert not pg.errors + pg2.errors
+    pg.close()
+    pg2.close()
+
+
+def test_search_snippet_links_to_passage(site_url, browser):
+    pg = open_list(browser, site_url, "q=pruning+gpu")
+    pg.wait_for_function("Worklist.textReady()")
+    pg.wait_for_selector(".app-why a")
+    assert 0 < len(pg.evaluate("Worklist.results()")) < 30
+    href = pg.get_attribute(".app-why a[href*='#q=']", "href")
+    pg.click(".app-why a[href*='#q=']")
+    pg.wait_for_selector("mark.app-ev")
+    assert pg.locator("mark.app-ev").first.is_visible(), href
+    pg.close()
+
+
+def test_like_this_from_case_page(site_url, browser):
+    pg = browser.new_page(viewport={"width": 1400, "height": 900})
+    pg.goto(site_url + "case/C09.html")
+    pg.click("text=Find returns like this one")
+    pg.wait_for_function("window.Worklist && Worklist.ready()")
+    got = pg.evaluate("Worklist.results()")
+    assert "C09" not in got and {"C08", "C10"} <= set(got[:4]), got
+    assert "most like" in pg.text_content("#mode-banner")
+    pg.close()
+
+
+def test_phone_layout(site_url, browser):
+    """At 390 px: no sideways scroll, cards instead of a table, and the filter drawer opens and applies."""
+    pg = open_list(browser, site_url, "", width=390)
+    assert pg.evaluate("document.documentElement.scrollWidth") <= 390
+    assert pg.evaluate("getComputedStyle(document.querySelector('#worklist thead')).display") == "none"
+    assert not pg.locator("#filters").is_visible()
+    pg.click("#filters-open")
+    assert pg.locator("#filters").is_visible()
+    pg.check("#fc-scheme input[value=eris]", force=True)
+    n = int(pg.text_content("#filters-done .js-count"))
+    pg.click("#filters-done")
+    assert not pg.locator("#filters").is_visible()
+    assert 0 < n < N_RETURNS and int(pg.text_content("#f-count")) == n
+    pg.fill("#f-text", "concept:pruning qe:>1m")
+    pg.wait_for_timeout(600)
+    assert pg.evaluate("document.documentElement.scrollWidth") <= 390
+    pg.close()
+
+
+def test_case_status_filter(site_url, browser):
+    pg = browser.new_page(viewport={"width": 1400, "height": 900})
+    pg.goto(site_url + "case/C05.html")
+    pg.check("#status-progress")
+    pg.goto(site_url + "index.html?status=progress")
+    pg.wait_for_function("window.Worklist && Worklist.ready()")
+    assert pg.evaluate("Worklist.results()") == ["C05"]
+    pg.close()
+
+
+def test_embed_search_ranks_projects():
+    """The server's semantic search (only with a cached query: the test makes no API call)."""
+    import hashlib
+    import sqlite3
+    import sys
+    if not (SITE / "data/search_vectors.bin").exists():
+        pytest.skip("site not exported")
+    q = "cloud-based site diary for groundworks"
+    k = hashlib.sha1(("openai/text-embedding-3-small\n" + q).encode()).hexdigest()
+    db = ROOT / "kg/cache/embeddings.sqlite"
+    if not db.exists() or not sqlite3.connect(db).execute("SELECT 1 FROM e WHERE k = ?", (k,)).fetchone():
+        pytest.skip("query not in the embedding cache")
+    sys.path.insert(0, str(ROOT / "kg"))
+    import search_api
+    out = search_api.search(q, 5)
+    assert out["cached"] and len(out["results"]) == 5
+    assert out["results"][0]["score"] >= out["results"][-1]["score"]
+    assert ("POST", "/api/embed_search") not in search_api.ROUTES and ("GET", "/api/embed_search") in search_api.ROUTES

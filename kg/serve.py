@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["pyoxigraph>=0.4"]
+# dependencies = ["pyoxigraph>=0.4", "jsonschema>=4.21", "markupsafe>=2.1", "markdown>=3.5"]
 # ///
 """Serve the caseworker site and a read-only SPARQL endpoint over the knowledge graph.
 

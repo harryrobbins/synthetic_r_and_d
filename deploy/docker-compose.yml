@@ -1,0 +1,100 @@
+# R&D caseworker prototype on ms, published at https://rand.surprisingly.ltd through a Cloudflare tunnel.
+#
+#   cd deploy && cp .env.example .env && chmod 600 .env    # fill in keys; see README.md
+#   docker compose build
+#   docker compose up -d app                                # app only, on 127.0.0.1:${APP_PORT}
+#   docker compose --profile tunnel up -d                   # + cloudflared: PUBLIC. Harry's call only.
+#
+# The tunnel sits behind the `tunnel` profile so a bare `docker compose up -d` (what any agent or
+# script runs) never exposes the site. Set COMPOSE_PROFILES=tunnel in .env to make it the default.
+#
+# Built artefacts are not in git and are NOT built here: run `uv run kg/build.py` (kg/out/store) and
+# `uv run kg/export.py` (caseworker/site) on the host first. Everything is bind-mounted read-only;
+# after a rebuild/re-export, `docker compose restart app`.
+#
+# Networks: `internal` has no gateway (app <-> cloudflared only). app also joins ai-proxy-net to reach
+# LiteLLM at http://litellm:4000; only cloudflared gets `egress`. Tunnel public hostname -> http://app:8768
+name: rand-caseworker
+
+x-hardening: &hardening
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "3" }
+
+services:
+  app:
+    <<: *hardening
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: rand-caseworker:latest
+    pull_policy: build
+    # Only the variables the app needs; no env_file, so TUNNEL_TOKEN never reaches this container.
+    environment:
+      LITELLM_PROXY_API_BASE: ${LITELLM_PROXY_API_BASE:-http://litellm:4000}
+      LITELLM_PROXY_API_KEY: ${LITELLM_PROXY_API_KEY:-}     # semantic search (embeddings)
+      AGENT_LITELLM_KEY: ${AGENT_LITELLM_KEY:-}             # chat agent; blanked unless AGENT_PUBLIC=1
+      AGENT_PUBLIC: ${AGENT_PUBLIC:-0}
+    volumes:
+      # Code + rules/queries/packs. ROOT inside the container is /app; no repo-root .env is mounted.
+      - ../kg:/app/kg:ro
+      - ${STORE_DIR:-../kg/out/store}:/app/kg/out/store:ro    # Store.read_only works on a ro mount (tested)
+      - ../caseworker/site:/app/caseworker/site:ro
+      - ../fingerprint/wikiconcepts/explorer/data:/app/fingerprint/wikiconcepts/explorer/data:ro
+      - ../claims:/app/claims:ro
+      - ../data/sic:/app/data/sic:ro
+      # The only writable paths: search's query-embedding cache (sqlite) and the agent's question log.
+      - search-cache:/app/kg/cache
+      - agent-log:/app/kg/out/agent
+    ports:
+      # Loopback only, for checks from this machine. The tunnel uses http://app:8768 on `internal`.
+      - "127.0.0.1:${APP_PORT:-8769}:8768"
+    networks: [internal, ai-proxy-net]
+    read_only: true
+    tmpfs: ["/tmp:size=64m"]
+    mem_limit: 2g
+    pids_limit: 256
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8768/api/status', timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+
+  cloudflared:
+    <<: *hardening
+    profiles: ["tunnel"]
+    image: cloudflare/cloudflared:2026.9.0   # pinned: it is the only way in
+    command: ["tunnel", "--no-autoupdate", "run"]
+    environment:
+      # Not `:?`: compose interpolates every service, so that would break `docker compose up -d app`
+      # without a token. cloudflared itself refuses to start without a valid one.
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+    depends_on:
+      app:
+        condition: service_healthy
+    networks: [internal, egress]
+    read_only: true
+    mem_limit: 128m
+    pids_limit: 64
+
+networks:
+  # ms has exhausted Docker's default address pools: explicit subnets (others use 10.213-216.x).
+  internal:
+    internal: true
+    ipam:
+      config:
+        - subnet: ${INTERNAL_SUBNET:-10.217.1.0/24}
+  egress:
+    ipam:
+      config:
+        - subnet: ${EGRESS_SUBNET:-10.217.2.0/24}
+  ai-proxy-net:
+    external: true   # created by ~/containers/ai-proxy (LiteLLM); start that stack first
+
+volumes:
+  search-cache:
+  agent-log:

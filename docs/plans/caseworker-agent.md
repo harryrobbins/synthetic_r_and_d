@@ -1,6 +1,6 @@
 # Plan: an in-browser caseworker agent over the knowledge graph (agentic graph RAG, with charts)
 
-Status: plan, not started (2026-12-01). Builds on the knowledge graph (`kg/out/store`, 346k triples), the ten
+Status: phases 1-5 built and tested with the scripted model (2026-12-01); waiting for the agent's LiteLLM key to try real models and run the evaluation (phase 7). Builds on the knowledge graph (`kg/out/store`, 346k triples), the ten
 use-case queries (`kg/queries/Q00–Q10`), the evidence links (`kg/evidence.py`), the concept and SIC data
 (`fingerprint/wikiconcepts/explorer/data/`) and the server (`kg/serve.py`).
 
@@ -182,3 +182,21 @@ charts; the third needs phase 5.
 2. A separate LiteLLM key and budget for the agent (recommended), and what cap?
 3. Build the worklist search index first (the agent's search tools reuse it), or start the agent with the graph
    tools only?
+
+## Log
+
+- 2026-12-01: built.
+  - `kg/agent/`: `tools.py` (15 read-only tools, citations and datasets), `charts.py` (Vega-Lite 6 schema
+    validation, field check, data binding, theme from the dataviz palette, compact money axes), `loop.py`
+    (tool-calling loop through LiteLLM, limits, answer checks, scripted "stub" model, JSONL logs in
+    `kg/out/agent/`), `api.py` (`/api/agent/config`, `/api/agent` as Server-Sent Events), `prompt.md`, 8 skills.
+  - `kg/serve.py`: pluggable `/api` routes; `/api/status`.
+  - `caseworker/static/agent.js`, `agent.css`: chat drawer on case pages and the worklist (full screen on phones),
+    model picker, suggested questions, "What I looked at" with SPARQL links to the console, inline citation chips
+    and a sources list, charts with "Show data", answer checks shown, "Add to case notes", per-return history in
+    localStorage. Vega 6.4 / Vega-Lite 6.5 / vega-embed 7.4 vendored (BSD-3) in `caseworker/static/vendor/vega/`.
+  - Tests: `tests/test_agent.py` (6): citations resolve to real pages and anchors, company text marked untrusted,
+    SPARQL read-only, charts bind tool data only (inline data and colours stripped), answer checks catch unknown
+    citations and unsupported figures, the API streams a cited answer with a chart (stub model).
+  - Not yet: real-model runs and the 30-question evaluation (needs `AGENT_LITELLM_KEY`); search tools use a plain
+    text scan until `search_index.json` exists.

@@ -7,6 +7,7 @@
   <meta name="robots" content="noindex, nofollow">
   <link rel="stylesheet" href="{{ root|default('') }}static/govuk/govuk-frontend.min.css">
   <link rel="stylesheet" href="{{ root|default('') }}static/app.css">
+  <link rel="stylesheet" href="{{ root|default('') }}static/agent.css">
 </head>
 <body class="govuk-template__body">
   <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
@@ -49,5 +50,6 @@
   <script type="module">import { initAll } from '{{ root|default('./') }}static/govuk/govuk-frontend.min.js'; initAll();</script>
   <script src="{{ root|default('') }}static/app.js"></script>
   {% block scripts %}{% endblock %}
+  {% if page in ('case', 'worklist') %}<script>window.APP_ROOT = "{{ root|default('') }}";</script><script src="{{ root|default('') }}static/agent.js" defer></script>{% endif %}
 </body>
 </html>

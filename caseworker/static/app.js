@@ -113,6 +113,20 @@ var App = (function () {
     var cid = $('.app-case').dataset.cid, ta = $('#notes-text'), key = 'rdcase-notes-' + cid;
     ta.value = localStorage.getItem(key) || '';
     ta.addEventListener('input', function () { localStorage.setItem(key, ta.value); });
+    // my status (not started / in progress / closed): a worklist filter, kept in this browser like the notes
+    var skey = 'rdcase-status-' + cid, names = { none: 'Not started', progress: 'In progress', closed: 'Closed' };
+    function showStatus() {
+      var v = localStorage.getItem(skey) || 'none', r = document.getElementById('status-' + v);
+      if (r) r.checked = true;
+      if ($('#status-label')) $('#status-label').textContent = names[v];
+    }
+    $$('input[name="case-status"]').forEach(function (r) {
+      r.addEventListener('change', function () {
+        if (r.value === 'none') localStorage.removeItem(skey); else localStorage.setItem(skey, r.value);
+        showStatus();
+      });
+    });
+    showStatus();
     $('#copy-summary').addEventListener('click', function () {
       var s = JSON.parse($('#case-summary').textContent), sev = { 3: 'HIGH', 2: 'MEDIUM', 1: 'NOTE' };
       var lines = ['R&D relief return ' + s.cid + ': ' + s.company, 'Period ' + s.period + '; scheme ' + s.scheme + '; QE ' + s.qe + '; relief claimed ' + s.benefit, 'Triage score ' + s.score, '', 'Findings:'];

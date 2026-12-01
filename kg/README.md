@@ -12,7 +12,7 @@ uv run kg/evaluate.py   # organiser-only: findings vs planted truth -> docs/find
 uv run kg/export.py     # caseworker site -> caseworker/site/ (~75 s)
 uv run kg/serve.py      # site + read-only SPARQL endpoint on http://127.0.0.1:8768/
                         # (--host 100.83.50.97 to reach it from a phone on the tailnet)
-uv run --with pytest --with playwright --with pyoxigraph pytest -q tests/   # 19 end-to-end tests, ~9 s
+uv run --with pytest --with playwright --with pyoxigraph --with numpy --with jinja2 --with markdown pytest -q tests/   # end-to-end tests
 ```
 
 The site is static: `caseworker/site/index.html` opens from disk. Only the query console needs `serve.py`.
@@ -44,7 +44,9 @@ Embeddings (`text-embedding-3-small`) are cached in `kg/cache/embeddings.sqlite`
 | `rules/D01_linked_companies.rq` | Links companies by evidence other than a person's name: address, bank, owner, supplier, employer, references, corporate event. Person matches need this corroboration. |
 | `queries/Q00-Q10.rq` | The worklist and the ten case-page panels. Each page shows the query behind it. |
 | `export.py`, `../caseworker/templates`, `../caseworker/static` | Static site in GOV.UK Frontend style (vendored, MIT). It has no crown, no GOV.UK logotype and no GDS Transport font, and every page carries a prototype banner. |
-| `serve.py` | Static files plus a read-only `/sparql` endpoint. |
+| `search_index.py` | The worklist's search index (`site/data/search_index.json` + `search_text.json`, schema in `docs/plans/worklist-search-and-filters.md`) and the float16 project vectors for "like this" search. |
+| `search_api.py` | `GET /api/embed_search?q=`: free-text search by meaning, loaded by `serve.py`; the worklist shows it only when the server offers it. |
+| `serve.py` | Static files plus a read-only `/sparql` endpoint and optional `/api` routes. |
 | `evaluate.py` | Organiser-only scoring against `data/aif_cohort/ground_truth.csv` and the large cohort's `truth`. |
 
 ## The ten use cases

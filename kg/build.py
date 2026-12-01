@@ -228,10 +228,12 @@ def load_claims():
         r["agent_key"] = r.get("agent_id") or None
         claims.append(r)
     spec = json.loads((ROOT / "data/large_cohort/spec.json").read_text())
+    skipped = []
     for c in spec["companies"]:
         for y in c["years"]:
             p = ROOT / "data/large_cohort/companies" / c["slug"] / str(y["fy"]) / "aif.json"
             if not p.exists():
+                skipped.append(y["claim_id"])
                 continue
             rows = json.loads(p.read_text())
             rows = rows.get("projects", rows) if isinstance(rows, dict) else rows
@@ -254,6 +256,9 @@ def load_claims():
                 "top10_share": y["top10_share"], "agent_key": "ADV-" + c["adviser"], "agent_name": c["adviser_name"],
                 "event": y.get("event") or "", "projects": projects, "postcode": c.get("postcode"),
             })
+    if skipped:   # a return in the spec with no AIF file would otherwise vanish without a word
+        print(f"WARNING: {len(skipped)} large-cohort returns in spec.json have no aif.json and are left out: "
+              f"{', '.join(skipped)}", file=sys.stderr)
     return claims
 
 

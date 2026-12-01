@@ -1,6 +1,6 @@
 # Plan: advanced search and better filtering for the worklist
 
-Status: plan, not started (2026-12-01). Builds on the caseworker site (`kg/export.py`, `caseworker/templates/worklist.html`,
+Status: built, phases 1-7 (2026-12-01); see "Log" and "Search index schema" at the end. Builds on the caseworker site (`kg/export.py`, `caseworker/templates/worklist.html`,
 `caseworker/static/app.js`) and the concept data (`kg/concept_view.py`, `fingerprint/wikiconcepts/explorer/data/`).
 
 ## Goal
@@ -153,3 +153,116 @@ About a week in all; phases 1–2 alone already change the experience.
 
 1. Keep everything static (index in the browser), with semantic search only when `serve.py` runs, as proposed?
 2. Case status in the browser only, or worth a small server-side store (sqlite) so it is shared across devices?
+
+## Search index schema (`site/data/search_index.json`)
+
+Written by `kg/export.py` through `kg/search_index.py`. Everything comes from the graph (SPARQL over `kg/out/store`)
+or the concept explorer's data (`fingerprint/wikiconcepts/explorer/data/`); no ground truth is read. The projects'
+text is in a second file, `search_text.json`, so the page loads fast on a phone (1.2 MB raw / 0.3 MB gzipped for
+the index, 9 MB / 2.5 MB for the text, fetched on the first word search). Both also exist as `.js`
+(`window.SEARCH_INDEX`, `window.SEARCH_TEXT`) for a site opened from disk.
+
+```text
+{
+  "schema": "rdcase-search-index/1", "built": ISO time, "n": 259, "text_file": "search_text.json",
+  "labels": {                       # display names for coded values
+    "challenges": {key: label},     # DoubleCounting, NotRD, ... (export.CHALLENGES order)
+    "schemes": {code: label}, "severity": {"0".."3": label}, "fit": {band: label}, "size": {band: label},
+    "version": {"original"|"amended"|"amendment"|"amendment-up": label}, "cohort": {"sme"|"large": label},
+    "areas": [9 technology area names; index = position in each return's "areas"],
+    "fields": {aif_field_key: label}},
+  "fit_bands": {"good_max": 10, "typical_max": 11, "loose_below": 218},  # on rdt:registeredCodeRank
+  "link_rules": ["R01", "R03".."R07"],  # rules whose rdt:relatedClaim makes two returns "linked"
+  "rules": {rid: {"title", "challenge", "severity"}},
+  "concepts": {wikipedia_page_id: [title, area_index (-1 if none)]},   # those the returns mention
+  "senses": {word: [page_id, ...]},  # words with several meanings in the corpus (disambig.json), for concept:
+  "groups": {"G1": {"label": "Holt group", "members": [cid, ...]}},  # connected components of linked returns
+  "starter_views": [{"id", "name", "description", "query": URL query string for index.html}],
+  "returns": [{
+    "cid", "company", "agent" (label of rdt:preparedBy or null),
+    "start", "end" (period, ISO dates), "fy" (year the period ends),
+    "scheme" (rdt:schemeCode), "cohort" ("sme"|"large"), "size" (rdt:sizeBand or null),
+    "sector", "sic", "sic_title", "sic_section", "sic_division" (registered activity; null if none),
+    "fit" (good|typical|loose|poor|null), "fit_rank" (rdt:registeredCodeRank of 731 codes),
+    "qe", "benefit", "value_in_question" (sum of distinct rdt:valueAtStake, capped at qe; null if none),
+    "eris_intensity" (rdt:rdIntensity as stated, 0-1, or null),
+    "score", "high", "medium", "note" (findings by severity), "max_severity" (0-3),
+    "challenges": [key], "rules": [rid], "reasons": [top three rids],
+    "version": ["original"] or some of ["amendment", "amendment-up", "amended"],
+    "amends" (cid this one supersedes), "qe_change" (rdt:qeChangePct), "amended_by": [cid],
+    "linked": [cid], "group": "G1"|null, "pack": bool (has a long-form claim pack),
+    "areas": [share of the return's concepts per technology area, aligned with labels.areas],
+    "concepts": [wikipedia_page_id]  (every rdt:mentions in the return's AIF statements),
+    "projects": [{"index", "name", "code", "spend"}],   # text in search_text.json
+    "findings": [{"rule", "severity", "message", "anchor"}],  # case/<cid>.html#<anchor> shows it
+    "trade": the company's own description of its trade (quote from the claim pack) or null,
+    "like": [{"cid", "text" (wording similarity), "concepts" (concept cosine), "shared": [page_id]}]  # claims.json similar
+  }]
+}
+search_text.json: {"schema": "rdcase-search-text/1", "fields": {key: label},
+                   "returns": {cid: [{"index": project index, "fields": {aif_field_key: text}}]}}
+```
+
+Links into a case page: `case/<cid>.html#<anchor>` for a finding, `#q=<exact text>` for a passage (highlighted),
+`#project-<index>` for a project. Vectors for `/api/embed_search` are in `search_vectors.bin` (float16, rows =
+projects then claims, 512 dims, unit length) with `search_vectors.json` naming the rows.
+
+## How it works (as built)
+
+- `kg/search_index.py` builds the index at export (2 s); `caseworker/static/search.js` does the rest in the browser;
+  MiniSearch 7.2.0 is vendored in `caseworker/static/vendor/minisearch/` (UMD build and MIT licence from the npm tarball).
+- URL parameters: `q` (search box), `ch` + `chm=all`, `rule`, `sev`, `scheme`, `pop`, `size`, `sec`, `sic`, `fit`, `area`
+  + `areamin`, `agent`, `pe_from`/`pe_to`, `qe_min`/`qe_max`, `ben_min`/`ben_max`, `vq_min`/`vq_max`, `eris_min`/`eris_max`
+  (percent), `ver`, `conn`, `pack`, `status`, `sort`, `group`, `cols`, `page`, `all`, `like` (cid), `sem` (free text).
+  Lists are comma-separated. The old `?challenge=` still works.
+- Search operators: `cid:`, `company:`, `agent:`, `rule:` (comma list), `challenge:`, `sev:`, `sic:` (`62*`), `fit:`,
+  `area:`, `concept:`, `fy:`, `qe:`/`relief:`/`vq:`/`score:` (`>`, `>=`, `<`, `<=`, `a..b`, `500k`, `1.5m`),
+  `has:pack`, `is:amended|amendment|amendment-up|original|linked`, `status:`, `group:<cid>`; `-` negates any of them.
+  A bare claim id opens that return's row.
+- `concept:<word>`: if the word has several meanings (`senses`), the page asks which one, with counts; the choice is
+  written back as `concept:"<article title>"`, which matches only returns whose text was linked to that article.
+- Facet counts are "with the other filters applied" (each facet ignores its own selection).
+- "How this list was made" writes SPARQL from the same state: every facet and operator that is in the graph is a
+  `FILTER(EXISTS {...})`; word search, technology areas, case status, "like this" and meaning search are listed as
+  comments ("applied in the browser only"). A test runs it for the five starter views and nine other mixes.
+- Semantic search: `kg/search_api.py` registers `GET /api/embed_search?q=&k=` with `serve.py`; the page asks
+  `/api/status` and shows "Describe the work in your own words" only when the route is there. The query is embedded
+  with `openai/text-embedding-3-small` (LiteLLM proxy), cached in `kg/cache/embeddings.sqlite` with build.py's key,
+  rate-limited (20 new queries a minute), and ranked against project vectors (best project per return).
+  No numpy, because serve.py's environment has only pyoxigraph.
+
+## Log
+
+- 2026-12-01. Built phases 1-7 in one pass.
+  - **Index and search.** `kg/search_index.py` writes the index, the text and the vectors at export. This adds about
+    2 s to the export, and every one of the 5,739 field vectors came from the build cache. MiniSearch 7.2.0 is
+    vendored; its sha512 was checked against the npm registry. `search.js` provides:
+    - the search box, with snippets that link to the passage (`#q=`) or to the finding's anchor;
+    - 19 facets with counts, removable filter tags and URL state;
+    - operators, with suggestions while typing, and the `concept:` sense picker;
+    - column chooser, group by, pagination at 50 with "Show all", phone cards and CSV export;
+    - saved views and five starter views;
+    - case status on the case page, which the worklist can filter by;
+    - "Find returns like this one", which uses the `similar` list in claims.json;
+    - meaning search through `/api/embed_search`;
+    - "How this list was made".
+  - **Why the text is a second file.** A single index was 10 MB, or 3 MB gzipped, so the project text moved into
+    `search_text.json`. Wide screens fetch it straight away. Phones fetch it only on their first word search.
+  - **Known limits.**
+    - Range facets are From/To boxes, not log sliders. They are easier to use on a phone and with a screen reader.
+    - "Technology area" and "My case status" are not in the graph, so the SPARQL lists them as browser-only
+      comments.
+    - The plan named `/api/embed`; the route is `/api/embed_search`.
+  - **Tests.** Nine new end-to-end tests in `tests/test_e2e.py`:
+    - index against the graph;
+    - SPARQL against the browser for the five starter views and nine other mixes;
+    - the senses of "pruning" and "leakage";
+    - saved view round-trip;
+    - snippet link highlighting the passage;
+    - "like this";
+    - phone layout and drawer;
+    - case status;
+    - the embedding search, run only against a cached query.
+
+    `test_browser_smoke` now ticks the Challenge facet where it used to pick from the old select. Its link click is
+    now scoped to the table, because the filter tag also contains the text "C09".

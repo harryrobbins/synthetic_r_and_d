@@ -30,6 +30,8 @@
 <div class="app-case__main">
 <span class="govuk-caption-l">Return {{ c.cid }} · {{ c.scheme_label }}</span>
 <h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{{ c.row.company }}</h1>
+<p class="govuk-body app-case__links"><a class="govuk-link" href="../index.html?like={{ c.cid|urlencode }}">Find returns like this one</a>
+  <span class="app-muted">·</span> <a class="govuk-link" href="#notes">My status: <span id="status-label">Not started</span></a></p>
 
 <!-- ======================================================= Q1 -->
 <section id="summary" class="app-section">
@@ -512,6 +514,17 @@
 
 <section id="notes" class="app-section">
   <h2 class="govuk-heading-l">Case notes</h2>
+  <div class="govuk-form-group">
+    <fieldset class="govuk-fieldset" aria-describedby="status-hint">
+      <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">Your status for this return</legend>
+      <div class="govuk-hint" id="status-hint">Kept in this browser only. You can filter the worklist by it.</div>
+      <div class="govuk-radios govuk-radios--small govuk-radios--inline" data-module="govuk-radios">
+        {% for v, l in [('none', 'Not started'), ('progress', 'In progress'), ('closed', 'Closed')] %}
+        <div class="govuk-radios__item"><input class="govuk-radios__input" id="status-{{ v }}" name="case-status" type="radio" value="{{ v }}"><label class="govuk-label govuk-radios__label" for="status-{{ v }}">{{ l }}</label></div>
+        {% endfor %}
+      </div>
+    </fieldset>
+  </div>
   <div class="govuk-form-group">
     <label class="govuk-label" for="notes-text">Your notes on {{ c.cid }} (kept in this browser only)</label>
     <textarea class="govuk-textarea" id="notes-text" rows="5"></textarea>

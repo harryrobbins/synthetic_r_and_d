@@ -8,9 +8,9 @@ Triage score = sum over distinct rules that fired of a severity weight (note 1, 
 
 | group | claims | positives | ROC-AUC | precision in top 20% | recall in top 20% |
 |---|---:|---:|---:|---:|---:|
-| all | 259 | 92 | 0.90 | 0.88 | 0.49 |
+| all | 271 | 93 | 0.90 | 0.87 | 0.51 |
 | AIF cohorts 1-3 | 171 | 74 | 0.89 | 0.97 | 0.45 |
-| large companies | 88 | 18 | 0.90 | 0.65 | 0.61 |
+| large companies | 100 | 19 | 0.90 | 0.60 | 0.63 |
 
 Median triage score: compliant 2, overclaimed 11.
 
@@ -34,7 +34,7 @@ A planted issue counts as found if one of its intended rules fired on the claim 
 | `ai_rebadging` | 6 | 6 | 1.00 | R12, R09, R10 |  |
 | `evergreen_project` | 5 | 5 | 1.00 | R33 |  |
 | `cloud_production_costs` | 3 | 3 | 1.00 | R14, R13 |  |
-| `post_resolution_production` | 1 | 1 | 1.00 | R13, R14 |  |
+| `post_resolution_production` | 2 | 2 | 1.00 | R13, R14 |  |
 | `overseas_costs_post_2024` | 2 | 2 | 1.00 | R17, R14, R36 |  |
 | `methodology_drift` | 1 | 0 | 0.00 | R35 | CIN-2019 |
 | `contracted_out_double_claim` | 1 | 1 | 1.00 | R34, R04 |  |
@@ -46,7 +46,7 @@ A planted issue counts as found if one of its intended rules fired on the claim 
 | `c1_not_rd_work` | 3 | 3 | 1.00 | R09, R10, R12 |  |
 | `c1_ineligible_items` | 4 | 1 | 0.25 | R14, R13 | C02, C11, C04 |
 
-Overall: 151 of 169 planted issues found (89%).
+Overall: 152 of 170 planted issues found (89%).
 
 ## 3. Each rule: volume, and share of hits on claims with a planted issue
 
@@ -60,20 +60,20 @@ Overall: 151 of 169 planted issues found (89%).
 | R04 | Pays a subcontractor or staff provider that itself claims R&D relief | 3 | 2 | 100% | 0 | 0 |
 | R05 | Claims staff employed by another claimant company | 7 | 2 | 100% | 0 | 0 |
 | R06 | The same person is claimed for more than 100% of their time | 4 | 2 | 100% | 0 | 0 |
-| R07 | Same project claimed by a linked company for the same period | 28 | 11 | 45% | 6 | 1 |
-| R08 | The advance was already sought in an earlier claim by another company | 63 | 37 | 51% | 18 | 1 |
+| R07 | Same project claimed by a linked company for the same period | 27 | 11 | 45% | 6 | 1 |
+| R08 | The advance was already sought in an earlier claim by another company | 73 | 42 | 50% | 21 | 2 |
 | R09 | Advance described in commercial, product or design terms | 46 | 35 | 80% | 7 | 1 |
-| R10 | Uncertainty is commercial, time/budget or routine | 45 | 34 | 79% | 7 | 1 |
+| R10 | Uncertainty is commercial, time/budget or routine | 46 | 35 | 80% | 7 | 1 |
 | R11 | Baseline does not describe the state of the art | 40 | 28 | 75% | 7 | 0 |
-| R12 | Core of the work is adopting a vendor product or third-party model | 52 | 36 | 64% | 13 | 0 |
-| R13 | Work continues after the uncertainty was resolved | 23 | 18 | 83% | 3 | 0 |
-| R14 | The narrative describes a cost the rules exclude | 55 | 37 | 68% | 12 | 3 |
+| R12 | Core of the work is adopting a vendor product or third-party model | 53 | 37 | 62% | 14 | 0 |
+| R13 | Work continues after the uncertainty was resolved | 24 | 19 | 84% | 3 | 0 |
+| R14 | The narrative describes a cost the rules exclude | 61 | 40 | 65% | 14 | 3 |
 | R15 | A cost described in the narrative is not claimed | 6 | 6 | 100% | 0 | 0 |
-| R16 | Data or cloud costs claimed for a period before they qualified | 6 | 6 | 17% | 5 | 1 |
+| R16 | Data or cloud costs claimed for a period before they qualified | 7 | 7 | 14% | 6 | 2 |
 | R17 | Overseas contracted-out or EPW costs after 1 April 2024 | 11 | 6 | 100% | 0 | 0 |
 | R18 | Payment to a connected subcontractor or staff provider | 5 | 3 | 100% | 0 | 0 |
 | R19 | Staff costs do not reconcile to the staff table | 18 | 18 | 100% | 0 | 0 |
-| R20 | Cost profile far from similar claimants | 55 | 43 | 72% | 12 | 0 |
+| R20 | Cost profile far from similar claimants | 53 | 43 | 74% | 11 | 0 |
 | R21 | R&D intensity only just clears the ERIS threshold | 8 | 8 | 88% | 1 | 0 |
 | R22 | Total relevant expenditure does not match the accounts | 23 | 23 | 57% | 10 | 0 |
 | R23 | ERIS claimed without a trading loss | 0 | 0 | - | 0 | 0 |
@@ -91,9 +91,9 @@ Overall: 151 of 169 planted issues found (89%).
 | R35 | Staff cost per R&D head jumps from last year | 0 | 0 | - | 0 | 0 |
 | R36 | Who did the overseas work, and on whose payroll? | 6 | 5 | 100% | 0 | 0 |
 | R37 | Shares passages with another client of the same agent | 8 | 5 | 100% | 0 | 0 |
-| R38 | Does the R&D relate to the company's trade? The work fits other industries better than the registered one | 21 | 21 | 29% | 15 | 0 |
+| R38 | Does the R&D relate to the company's trade? The work fits other industries better than the registered one | 23 | 23 | 35% | 15 | 0 |
 
 ## 4. Hard negatives (large cohort: failed projects, properly stopped projects, grant-funded RDEC)
 
-13 compliant claims carry a hard negative. Their median triage score is 0, against 0 for all compliant large-company claims.
+16 compliant claims carry a hard negative. Their median triage score is 0, against 0 for all compliant large-company claims.
 
